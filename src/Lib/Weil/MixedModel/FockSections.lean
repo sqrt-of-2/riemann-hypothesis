@@ -252,6 +252,15 @@ lemma exists_norm_fourier_coherent_le {d : EuclideanSpace ℂ p → ℂ} (d_smoo
     _ = _ := by simp [D, field]
 
 omit [DecidableEq p] in
+/-- A continuous family of translates of the Fock vacuum, weighted by a continuous
+compactly supported function, is integrable. -/
+private lemma integrable_smul_realHeisenbergOp_vacVector {d : EuclideanSpace ℂ p → ℂ}
+    (hd : Continuous d) (hds : HasCompactSupport d) {a : EuclideanSpace ℂ p → ι' → ℂ}
+    (ha : Continuous a) (c : ℂ) :
+    Integrable (fun x ↦ d x • c • (realHeisenbergOp (a x) vacVector : fockSpace ε')) :=
+  integrable_of_hasCompactSupport (by fun_prop) hds.smul_right
+
+omit [DecidableEq p] in
 /-- Finite moments of the superposition that `MixedModel.exists_isSchwartzVector_slice_eq`
 integrates. Let `d` be smooth with compact support on `ℂ ^ p`, let `A x` be a smooth family of
 real-linear maps from `ℂ ^ ι` to `ℂ ^ ι'`, let `ξ` be a Schwartz vector of the small Fock space and
@@ -271,7 +280,8 @@ lemma lintegral_fockMoment_realHeisenbergOp_fourier_ne_top {d : EuclideanSpace �
   let G (y : ι → ℂ) (x : EuclideanSpace ℂ p) : fockSpace ε' :=
     d x • ξ y • realHeisenbergOp (A x y) vacVector
   have G_int (y : ι → ℂ) : Integrable (G y) :=
-    integrable_of_hasCompactSupport (by fun_prop) d_supp.smul_right
+    integrable_smul_realHeisenbergOp_vacVector d_smooth.continuous d_supp
+      (by fun_prop : Continuous fun x ↦ A x y) (ξ y)
   let Ĝ (y : ι → ℂ) : EuclideanSpace ℂ p → fockSpace ε' := FourierTransform.fourier (G y)
   -- The weights `(1 + ‖w‖) ^ (-r)` and `(1 + ‖b‖) ^ (-r')` are integrable.
   obtain ⟨r, int_w⟩ : (normalizedVolume ι').HasTemperateGrowth := inferInstance
@@ -367,7 +377,8 @@ lemma MixedModel.exists_isSchwartzVector_slice_eq {τ : (p → ℂ) → ℂ} (h�
   let G (y : ι → ℂ) (x : EuclideanSpace ℂ p) : fockSpace ε' :=
     d x • ξ y • realHeisenbergOp (A x y) vacVector
   have G_int (y : ι → ℂ) : Integrable (G y) :=
-    integrable_of_hasCompactSupport (by fun_prop) d_supp.smul_right
+    integrable_smul_realHeisenbergOp_vacVector d_smooth.continuous d_supp
+      (by fun_prop : Continuous fun x ↦ A x y) (ξ y)
   let Ĝ (y : ι → ℂ) : EuclideanSpace ℂ p → fockSpace ε' := FourierTransform.fourier (G y)
   have Ĝ_meas : StronglyMeasurable (uncurry Ĝ) := by
     simp only [uncurry_def, Ĝ, fourier_eq]
