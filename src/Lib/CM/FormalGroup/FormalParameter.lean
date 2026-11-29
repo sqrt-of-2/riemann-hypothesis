@@ -291,6 +291,20 @@ lemma rescale_mem_range_seriesToCp {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ (p : ℝ) 
   simpa [← rescale_subst C.constantCoeff_formalParam, coeff_rescale, hϖ₀] using
     mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) hϖ n) (norm_nonneg _)
 
+/-- The formal parameter has integral coefficients in degrees below `q = primeNorm d p`.
+Its constant coefficient is zero, its linear coefficient is one, and coefficients in degrees
+from `2` through `q - 1` vanish. -/
+private lemma formalParam_mem_integralBelow :
+    C.formalParam ∈ integralBelow p (primeNorm d p) := by
+  refine mem_integralBelow.2 fun k hk ↦ ?_
+  rcases k with _ | _ | k
+  · simp [constantCoeff_formalParam]
+  · simp [coeff_one_formalParam]
+  · have h_mod : ¬k + 2 ≡ 1 [MOD primeNorm d p - 1] := fun h_mod ↦ by
+      have := Nat.le_of_dvd (by omega) ((Nat.modEq_iff_dvd' (by omega)).1 h_mod.symm)
+      omega
+    simp [formalParam, coeff_congruencePart, h_mod]
+
 /-- If `g` is an integral series in `y`, the `p`-adic Taylor series of `C.translatedY` (that is,
 `g ∈ C.integralSeriesRing`), then its coefficients in degrees below `q = primeNorm d p` are
 integral. -/
@@ -298,17 +312,9 @@ lemma norm_coeff_le_one_of_lt {g : ℂ_[p]⟦X⟧} (hg : g ∈ C.integralSeriesR
     (hn : n < primeNorm d p) : ‖coeff n g‖ ≤ 1 := by
   -- `g` is an integral series in the formal parameter `T = z + O(z ^ q)`.
   obtain ⟨f, rfl⟩ := C.mem_integralSeriesRing_iff_exists_subst_formalParam.1 hg
-  have h_mem : C.formalParam ∈ integralBelow p (primeNorm d p) := by
-    refine mem_integralBelow.2 fun k hk ↦ ?_
-    rcases k with _ | _ | k
-    · simp [constantCoeff_formalParam]
-    · simp [coeff_one_formalParam]
-    · have h_mod : ¬k + 2 ≡ 1 [MOD primeNorm d p - 1] := fun h_mod ↦ by
-        have := Nat.le_of_dvd (by omega) ((Nat.modEq_iff_dvd' (by omega)).1 h_mod.symm)
-        omega
-      simp [formalParam, coeff_congruencePart, h_mod]
   exact mem_integralBelow.1
-    (subst_seriesToCp_mem_integralBelow C.constantCoeff_formalParam h_mem f) n hn
+    (subst_seriesToCp_mem_integralBelow C.constantCoeff_formalParam
+      (formalParam_mem_integralBelow C) f) n hn
 
 end CMLattice
 
