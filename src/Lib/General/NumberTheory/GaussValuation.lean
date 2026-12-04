@@ -3,6 +3,7 @@ module
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.Valuation.AbsolutelyIntegrallyClosed
+import TauCeti.RingTheory.Valuation.AddValuation
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.Topology.Algebra.Valued.ResidueField
@@ -132,17 +133,11 @@ lemma ellVal_eq_zero_iff_isUnit {x : intQpBar ℓ} : ellVal x.val = 0 ↔ IsUnit
   rw [isUnit_iff_dvd_one, dvd_iff_ellVal_le, ← ellAddVal_apply 1, AddValuation.map_one,
     nonpos_iff_eq_zero]
 
-/-- The valuation `ellVal` of a product of integral elements of `ℚ̄_ℓ` is the sum of their
-valuations. -/
-lemma ellVal_multiset_prod (s : Multiset (intQpBar ℓ)) :
-    ellVal s.prod.val = (s.map fun x : intQpBar ℓ ↦ ellVal x.val).sum :=
-  map_multiset_prod (AddValuation.toValuation (ellAddVal (ℓ := ℓ))) s
-
 /-- The valuation `v = ellVal` of a finite product of elements of `ℤ̄_ℓ = intQpBar ℓ` is the sum of
 their valuations. -/
 lemma ellVal_prod (s : Finset ι) (f : ι → intQpBar ℓ) :
     ellVal (∏ i ∈ s, f i).val = ∑ i ∈ s, ellVal (f i).val := by
-  simpa using ellVal_multiset_prod (s.val.map f)
+  exact ellAddVal.map_prod s f
 
 /-! ### Roots of monic polynomials -/
 
@@ -394,7 +389,10 @@ theorem ellVal_eval_eq_add_sum_roots (y : intQpBar ℓ) :
   obtain ⟨q, h_eq, hq⟩ := exists_eq_mul_prod_roots g
   have h_eval : g.eval y = q.eval y * (g.roots.map fun α : intQpBar ℓ ↦ y - α).prod := by
     simpa [eval_multiset_prod] using congrArg (eval y) h_eq
-  rw [h_eval, ellVal_val_mul, hq, ellVal_multiset_prod, Multiset.map_map, Function.comp_def]
+  rw [h_eval, ellVal_val_mul, hq]
+  congr 1
+  simpa only [ellAddVal_apply, Multiset.map_map, Function.comp_def] using
+    ellAddVal.map_multiset_prod (g.roots.map fun α ↦ y - α)
 
 end IntegralRoots
 
@@ -415,8 +413,9 @@ lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar �
   have h_prod : -x = (g.roots.map fun α ↦ -α).prod := by
     simpa [g] using h_splits.eval_eq_prod_roots_of_monic hg.monic 0
   have h_sum : ellVal x.val = (g.roots.map fun α ↦ ellVal α.val).sum := by
-    simp only [← ellVal_neg x, h_prod, ellVal_multiset_prod, Multiset.map_map, Function.comp_def,
-      ellVal_neg]
+    rw [← ellVal_neg x, h_prod]
+    simpa only [ellAddVal_apply, Multiset.map_map, Function.comp_def, ellVal_neg] using
+      ellAddVal.map_multiset_prod (g.roots.map fun α ↦ -α)
   -- take a root of largest valuation
   obtain ⟨x', hx', h_max⟩ := g.roots.exists_max_image (fun α : intQpBar ℓ ↦ ellVal α.val)
     (Multiset.card_pos.1 (hj_pos.trans_eq h_card.symm))
