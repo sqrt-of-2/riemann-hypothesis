@@ -155,28 +155,4 @@ def elabCitations : CommandElab
 depends on and that have neither a citation nor a cross-reference. -/
 syntax (name := uncitedCmd) "#uncited " ident " in" (ppSpace ident)+ : command
 
-@[command_elab uncitedCmd]
-def elabUncited : CommandElab
-  | `(command| #uncited $id:ident in $roots:ident*) => do
-    let root ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-    let env ← getEnv
-    warnIfModule "#uncited"
-    let roots := roots.map (·.getId)
-    let cited : NameHashSet := ((citations env).map (·.declName) ++
-      (crossRefs env).map (·.declName)).foldl (·.insert ·) {}
-    let here := (dependencies env root).toArray.filter fun n =>
-      roots.any (·.isPrefixOf (moduleOf env n)) && !isGenerated env n
-    let uncited := here.filter (!cited.contains ·)
-    let modules := (uncited.map (moduleOf env)).toList.eraseDups.toArray.qsort
-      (·.toString < ·.toString)
-    let mut lines := #[s!"{uncited.size} of the {count here.size "declaration"} of \
-      {", ".intercalate (roots.map (·.toString)).toList} that `{root}` depends on have no \
-      citation{if uncited.isEmpty then "." else ":"}"]
-    for m in modules do
-      let names := ((uncited.filter (moduleOf env · == m)).map
-        (privateToUserName · |>.toString)).qsort (· < ·)
-      lines := lines.push s!"\n{m}\n  {", ".intercalate names.toList}"
-    logInfo (String.intercalate "\n" lines.toList)
-  | _ => throwUnsupportedSyntax
-
 end Lib.Cite
