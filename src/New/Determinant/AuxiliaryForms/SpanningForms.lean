@@ -62,6 +62,7 @@ Notions from other files:
 
 noncomputable section
 
+open TauCeti (GridPath TwoGridPath)
 open TauCeti.OneSidedBound (towerDeg)
 
 namespace New.Data

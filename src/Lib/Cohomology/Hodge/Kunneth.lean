@@ -1,10 +1,13 @@
 module
 
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
+import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Lib.Cohomology.LerayHirsch
 public import Lib.Cohomology.Etale.RelativeChains
 public import Lib.Cohomology.Hodge.Site
+import Lib.Cohomology.Etale.DenseSubfunctors
 import Lib.Cohomology.Hodge.DepthVanishing
+import Lib.General.Algebra.CohomologyBaseChange
 
 /-!
 # Künneth formula: Hodge classes on X × X are sums of external products
@@ -215,7 +218,7 @@ lemma exists_basis_forms_lerayHirsch {k : Type} [Field k] (c : HodgeTest k) :
     ← smul_mul_smul_comm]
   refine (pullbackAlong_cross_sectionEquiv l q _ (b (i, T))).trans ?_
   rw [smulTower_apply, exteriorMap_smul, exteriorMap_smul, ofVectorSpace_apply_self]
-  simp
+  rfl
 
 /-- Moving an endomorphism `ρ` of the coefficients across a cross product. Let `μ : F ⊗ F → F` be a
 pairing for which `ρ` on the second factor has the same effect as `ρ` on the first. Then the product
@@ -232,10 +235,11 @@ private lemma cross_comp_eq_comp_cross {C : Type 1} [Category C] {M N F : AbFunc
   subst h_factor
   -- The two morphisms `F ⊗ M → F` agree by `h_balanced` and the bifunctoriality of `⊗`.
   have h_morphism :
-      (abTensor.flip.map (f ≫ ρ)).app F ≫ μ = (abTensor.flip M).map ρ ≫ (abTensor F).map f ≫ μ :=
+      (abTensor.flip.map (f ≫ ρ)).app F ≫ μ =
+        (abTensor.flip M).map ρ ≫ (abTensor F).map f ≫ μ :=
     calc (abTensor.flip.map (f ≫ ρ)).app F ≫ μ
         = (abTensor F).map f ≫ (abTensor F).map ρ ≫ μ := by simp
-      _ = (abTensor F).map f ≫ (abTensor.flip F).map ρ ≫ μ := by simp_all
+      _ = (abTensor F).map f ≫ (abTensor.flip F).map ρ ≫ μ := by rw [h_balanced]
       _ = (abTensor.flip M).map ρ ≫ (abTensor F).map f ≫ μ := by simp
   -- The image of `x` is natural in the second factor.
   have h_natural :
@@ -296,7 +300,8 @@ private lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
   have h_balanced :
       (abTensor hodgeCoeff).map ρ ≫ exteriorAlg.mulPairing =
         (abTensor.flip hodgeCoeff).map ρ ≫ exteriorAlg.mulPairing := by
-    have h_bilinear (A : HodgeTest k) (u v : exteriorAlg.obj A) : u * r • v = r • u * v := by simp
+    have h_bilinear (A : HodgeTest k) (u v : exteriorAlg.obj A) : u * r • v = r • u * v := by
+      rw [mul_smul_comm, smul_mul_assoc]
     exact abTensor_hom_ext fun A u v ↦ congrArg ULift.up (h_bilinear A u.down v.down)
   rw [h_forms, h_classes, lerayHirsch_single, lerayHirsch_single, TotalH.smul_eq_comp]
   exact cross_comp_eq_comp_cross exteriorAlg.mulPairing ρ h_balanced h_scalar x.val

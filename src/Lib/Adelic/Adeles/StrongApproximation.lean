@@ -3,12 +3,15 @@ module
 public import Mathlib.Algebra.AffineMonoid.Basic
 public import Mathlib.RingTheory.DedekindDomain.Different
 import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.Topology.Algebra.ProperConstSMul
 import Mathlib.Topology.Compactness.Paracompact
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 public import Lib.Adelic.Unitary.Defs
 public import Lib.General.Analysis.FourierTransforms
 public import Lib.Adelic.Adeles.AdditiveCharacter
@@ -292,7 +295,7 @@ lemma one_le_prod_norm_Φ {y : E} (hy_int : IsIntegral ℤ y) (hy : y ≠ 0) :
   obtain ⟨z, rfl⟩ : ∃ z : 𝓞 E, (z : E) = y := ⟨⟨y, hy_int⟩, rfl⟩
   have h_norm : (1 : ℝ) ≤ |(Algebra.norm ℚ (z : E) : ℝ)| := by
     rw [← coe_norm_int]
-    exact_mod_cast one_le_abs (norm_ne_zero_iff.2 (by grind))
+    exact_mod_cast one_le_abs (norm_ne_zero_iff.2 (by simpa using hy))
   rwa [abs_norm_eq_prod_norm_sq, prod_pow, one_le_sq_iff₀ (by positivity)] at h_norm
 
 /-- For `E` totally complex, the trace of `x` is `∑ w, 2 Re (Φ w x)` over the infinite places `w`,
@@ -525,7 +528,8 @@ lemma denseRange_Φ : DenseRange (RingHom.pi Φ : E →+* NumberField.InfinitePl
       (toAdele r + Exchange.idemAdele univ * u : 𝔸 E).1 = RingHom.pi Φ r :=
     funext fun w ↦ by simp
   refine map_mem_closure continuous_fst h_approx ?_
-  simp_all
+  rintro _ ⟨⟨r, u⟩, rfl⟩
+  exact ⟨r, (h_fst r u).symm⟩
 
 end New
 
@@ -680,7 +684,7 @@ lemma IsDualFamily.mul_le_integral_mul_of_le_sum {c : ℝ} {F : 𝔸 E → ℝ} 
       Integrable (fun p : 𝔸 E × ratAdeles E ↦ η p.1 * F (p.2 + p.1)) (μ.prod count) ∧
         ∫ x : 𝔸 E, ∫ g : ratAdeles E, η x * F (g + x) ∂count ∂μ = ∫ x : 𝔸 E, η x * F x := by
     simpa only [Function.comp_def, AddSubgroup.vadd_def, vadd_eq_add, hη_add] using
-      (measurePreserving_addOrbitMeasure (H := ratAdeles E) (ν := count)).fubini
+      (measurePreserving_addQuotMeasure (N := ratAdeles E)).fubini
         (hF.bdd_mul (c := ‖η‖) (by fun_prop) (.of_forall fun x ↦ η.norm_coe_le_norm x))
   -- The inner sum over `E` is at least `η x * c`.
   have h_inner (x : 𝔸 E) (hx : Integrable (fun g : ratAdeles E ↦ η x * F (g + x)) count) :

@@ -100,7 +100,7 @@ lemma abTensor_shortExact [HasFlatValues G] {hfg : f ≫ g = 0}
   have h_exact (c : C) : Function.Exact (f.app c).hom.toIntLinearMap (g.app c).hom.toIntLinearMap :=
     LongExactSeq.exact_of_shortComplex_exact (h_at c).exact
   refine (shortExact_of_app (fun c ↦ ?_) (fun c ↦ ?_) fun c ↦ ?_).2
-  · have hG_flat : Module.Flat ℤ (G.obj c) := Functor.HasFlatValues.flat c
+  · have hG_flat : Module.Flat ℤ (G.obj c) := HasFlatValues.flat c
     exact lTensor_injective_of_exact_of_flat _ (h_surj c) _ (h_at c).ab_injective_f (h_exact c) _
   · exact lTensor_exact (K.obj c) (h_exact c) (h_surj c)
   · exact lTensor_surjective (K.obj c) (h_surj c)

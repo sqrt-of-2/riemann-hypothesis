@@ -60,6 +60,7 @@ See `New.Spanning.MainTerm.EnergyEstimate` for related work.
 
 namespace New.Filling
 
+
 open NumberField MeasureTheory Matrix ENNReal NNReal Fintype Filter Topology Floors FloorGroups Set
   OpenAddSubgroup Finset Complex IntegralPlace CoordChange IsLargeLatticeData ComplexOrder
 
@@ -126,7 +127,7 @@ lemma ψf_adelicFrequency_mul (hψ : P.ψ = S.charOnPlaces T) (b : skewAdjoint (
   have h_local : P.element * b * evalPlaces T y - star (P.element * b * evalPlaces T y) =
       evalPlaces T y * b := by
     rw [star_mul', star_mul', star_evalPlaces, hy, skewAdjoint.star_val_eq]
-    grind
+    linear_combination (evalPlaces T y * b) * P.element_add_star
   have h_trace : x + star x = S.adelicFrequency T b * y := by
     rw [star_mul', star_neg_inv_deltaE, ← adeleOfLocal_star, neg_mul, ← sub_eq_add_neg, ← mul_sub,
       ← map_sub, h_local, adeleOfLocal_evalPlaces_mul, adelicFrequency, mul_assoc, mul_comm y]
@@ -227,7 +228,7 @@ lemma normDensity_indicator_eq_mul (hψ : P.ψ = S.charOnPlaces T) {κ : Type} [
   by_cases hw' : w ∈ L
   · rw [Set.indicator_of_mem (mem_L.2 hw'), Set.indicator_of_mem hw', h_section, NNReal.smul_def,
       real_smul, mul_left_comm]
-  · simp_all
+  · rw [Set.indicator_of_notMem (mem_L.not.2 hw'), Set.indicator_of_notMem hw', zero_smul, zero_mul]
 
 end Factorisation
 
@@ -270,7 +271,8 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
   -- S.unipotentOrder = card (reducedImage besselH) * S.unipotentOrder ^ 2`.
   refine ⟨Nat.card (S.reducedImage besselS) * S.unipotentOrder, ?_, rfl, div_le_of_le_mul ?_⟩
   · have hM : 0 < S.M := two_pos.trans_le two_le_M
-    simp_all
+    have h_card : 0 < Nat.card (S.reducedImage besselS) := Nat.card_pos
+    positivity
   -- for `F.measureH`, the group `F.congruenceSubgroup` has index `card (reducedImage besselH)` in
   -- the integral points
   obtain ⟨h_carried : ∀ᵐ z ∂F.measureH, z ∈ besselH,
@@ -281,7 +283,7 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
   have h_lift : ∀ᵐ z ∂F.measureH, ∃ x ∈ besselH, S.toPlaces T x = z ∧ S.IsIntegralOff T x := by
     filter_upwards [h_carried] with z hz
     obtain ⟨x, h_eq, h_off, -, h_mem⟩ := exists_isIntegralOff_toPlaces_eq z
-    grind
+    exact ⟨x, h_mem hz, h_eq, h_off⟩
   have index : Nat.card (S.reducedImage besselH) * F.measureH F.congruenceSubgroup = 1 := by
     rw [← h_box_mass, h_box]
     exact hF.card_reducedImage_mul_measure_congruenceSubgroup_eq h_lift fun x hx ↦
@@ -307,7 +309,8 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
         ENNReal.ofReal (Nat.card (S.reducedImage besselS) * S.unipotentOrder) *
         F.unipotentMass ^ 2 := by
       rw [← Nat.cast_mul, ENNReal.ofReal_natCast, card_reducedImage_besselS]
-      grind
+      push_cast
+      ring
 
 /-- Let `N⁻¹` be integral off `T`, for the prime `N = S.N`. Let `β = (t t̄ - N²) / N` be positive
 under the embeddings `Φ v` of the CM type, and let `C` be the constant of Siegel's formula in rank
@@ -327,6 +330,7 @@ lemma siegel_constant_eq (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)
     ‖C‖ₑ * (.ofReal (1 + S.b⁻¹ ^ 6) * volÔ E ^ 𝔰.k) * P.modulus u =
       .ofReal ((1 + S.b⁻¹ ^ 6) * card S.Classes * S.siegelConst *
         (∏ v : InfinitePlace E, (‖Φ v t‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)) := by
+  have hN₀ : 0 < S.N := S.N_prime.pos
   obtain ⟨d, h_rank : 1000 * (2 * 𝔰.ϱ + 2) + d = 𝔰.k⟩ := S.thousand_mul_le_k.dest
   -- The product formula for `N = u ū` gives `P.modulus u` as a power of `N⁻¹`.
   have h_formula : P.modulus (evalPlaces T ((S.N : E) : 𝔸f E)) ^ (2⁻¹ : ℝ) =
@@ -432,11 +436,13 @@ lemma IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure
         ∫⁻ y : 𝔰.κ → LocProd T, Ψ y ∂P.normFiberMeasure 𝔰.κ δβ := by
   have h_rank : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
   -- the exponent of the ideal zeta sum is `μ = 3ϱ + 4`, and `2 (μ + 1) ≤ k`
-  have h_degree : 1 * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ) := S.mul_finrank_le_pow.trans' (by grind)
+  have h_degree : 1 * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ) :=
+    S.mul_finrank_le_pow.trans' (by gcongr; lia)
   have h_zeta : idealZeta (Ô E) (𝔰.ϱ + 2 * 𝔰.ϱ + 4) ≤ .ofReal (1 + S.b⁻¹ ^ 6) := by
     grw [← S.half_pow_le_inv_pow_six]
     simpa using idealZeta_intAdeles_pow_le 𝔰.ϱ h_degree
-  have h_card : 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ card 𝔰.κ := by grind
+  have h_card : 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ card 𝔰.κ := by
+    simpa using show 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ 𝔰.k by omega
   rw [normDensity_indicator_eq_mul hF.psi_eq hΨ hβ, eNorm_mul]
   gcongr
   · -- the integral of Gauss sums off `T`
@@ -497,7 +503,7 @@ lemma IsFillingData.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup [S.IsAdm
         (S.translateByClassReps c₁ c₁' γ₁)⁻¹ * S.translateByClassReps c₂ c₂' γ₂ := by
       simp [translateByClassReps, h_leftClass, mul_assoc]
     rw [h_quotient]
-    exact hF.mem_principalLevel_iff.mpr ⟨mul_mem (inv_mem h_off₁) h_off₂, by grind⟩
+    exact hF.mem_principalLevel_iff.mpr ⟨mul_mem (inv_mem h_off₁) h_off₂, by simpa using h_coset⟩
   obtain ⟨hc', hU : γ₁⁻¹ * γ₂ ∈ besselU, -⟩ :=
     eq_and_mem_classUnipotent_of_besselS (mem_partialUnitriangularGroup_of_mem_floorGroup fixes)
       level
@@ -575,7 +581,8 @@ lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [S.IsAdmissi
     {ι J : Type} [Fintype ι] [Fintype J] {c c' : S.Classes} {γ : S.G E} (hγ : γ ∈ floorGroup 𝔰.ϱ)
     {n : ι → S.latticeStabilizer} (h_inj : (fun i : ι ↦ S.reduction (n i)).Injective)
     (hn : ∀ i : ι, S.toPlaces T (n i) ∈ Z.val) {a : J → ℕ → Eˣ} {ρ : J → ℝ} {w : ℝ}
-    (h_weight : ∀ p : J, ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal = w)
+    (h_weight : ∀ p : J,
+      ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal = w)
     (h_off : S.IsIntegralOff T (S.translateByClassReps c c' γ))
     (h_head : ∀ p : J, ∀ l < 𝔰.ϱ,
       (a p l : E) ∈ ratIntegralOff T ∧ ((a p l)⁻¹ : Eˣ).val ∈ ratIntegralOff T) :
@@ -684,7 +691,8 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [S.IsAdmi
   let pair (i : ι) : S.Classes × S.G E := (c' i, γ i)
   let pos (x : Set.range pair) : (S.latticeMiddle (LocProd T)).G :=
     (S.toPlaces T (S.translateByClassReps c₀ x.val.1 x.val.2))⁻¹
-  have h_point (x : Set.range pair) : pos x ∈ floorGroup 𝔰.ϱ ∧ orbitPoint 𝔰.top (pos x) = e := by
+  have h_point (x : Set.range pair) :
+      pos x ∈ floorGroup 𝔰.ϱ ∧ orbitPoint 𝔰.top (pos x) = e := by
     obtain ⟨_, i, rfl⟩ := x
     exact ⟨inv_mem (.map_mem_agreeWithOneOn _
       (translateByClassReps_mem_floorGroup (hγ i) c₀ (c' i))),
@@ -837,7 +845,7 @@ theorem IsFillingData.siegel_sum_le_lintegral_sphere [S.IsAdmissible]
       exact hF.enorm_normDensity_le_mul_lintegral_normFiberMeasure
         (Ψ_lc.continuous.comp isClosedEmbedding_vectorOfLastEntry.continuous)
         (Ψ_supp.comp_isClosedEmbedding isClosedEmbedding_vectorOfLastEntry)
-        (by simp_all) h_level
+        (by rw [star_algebraMap_finAdele, hβ]) h_level
     _ = ‖C‖ₑ * (.ofReal (1 + S.b⁻¹ ^ 6) * volÔ E ^ 𝔰.k) * P.modulus π * ((P.modulus π)⁻¹ * I) := by
       rw [mul_assoc _ (P.modulus π), ENNReal.mul_inv_cancel_left (by simp) (by simp), ← mul_assoc]
     _ = _ := by rw [siegel_constant_eq hT_N piNAt_mul_star hβ_pos (C := C) rfl]

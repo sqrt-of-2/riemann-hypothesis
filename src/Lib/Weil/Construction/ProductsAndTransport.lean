@@ -104,7 +104,8 @@ lemma G.isClosedEmbedding_blockEmb : Topology.IsClosedEmbedding (blockEmb (E := 
   have h_reindex : Topology.IsClosedEmbedding (reindex (E := E) e.symm hs).symm :=
     (reindex e.symm hs).toEquiv.right_inv.isClosedEmbedding (continuous_reindex e.symm hs)
       (continuous_reindex e h_signs)
-  have h_sum : Topology.IsClosedEmbedding (sum : G E s₁ × G E s₂ →* G E (s₁ ⊕ᵥ s₂)) := by fun_prop
+  have h_sum : Topology.IsClosedEmbedding (sum : G E s₁ × G E s₂ →* G E (s₁ ⊕ᵥ s₂)) := by
+    fun_prop
   exact h_reindex.comp h_sum
 
 variable [WeilData E]
@@ -137,8 +138,8 @@ def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
             (ContinuousAddEquiv.mk' Homeomorph.sumArrowHomeomorphProdArrow (by simp [funext_iff])))
           { toFun x := x ∘ e.symm
             invFun x := x ∘ e
-            left_inv := by grind
-            right_inv := by grind
+            left_inv := by cat_disch
+            right_inv := by cat_disch
             map_add' := by cat_disch }
       -- Both `β` and the vacuum are products over the coordinates.
       beta_equiv := by
@@ -364,7 +365,8 @@ variable [RingHomIsometric σ]
 𝒮(V) sending the coefficient function c to σ∘c∘φ. -/
 def map : 𝒮 V₁ →SL[σ] 𝒮 V := IsVacuum.transport D.beta_phi D.vacuumFn_apply
 
-private lemma map_val (f : 𝒮 V₁) (z : n → 𝔸 E) : (D.map (V := V) f).val z = σ (f.val (D.φ z)) :=
+private lemma map_val (f : 𝒮 V₁) (z : n → 𝔸 E) :
+    (D.map (V := V) f).val z = σ (f.val (D.φ z)) :=
   transport_apply D.beta_phi D.vacuumFn_apply f z
 
 private lemma rho_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ} {W : Space E m r}
@@ -458,7 +460,13 @@ private lemma map_rho_adelicSum_real (y : NumberField.InfinitePlace E × n → �
     σ ((V₁.ϱ ((adelicSum E s₁).equiv (D.realEquiv y, 0)) f).val (D.φ x)) =
       (V.ϱ ((adelicSum E s).equiv (y, 0)) (D.map f)).val x := by
   rw [D.apply_adelicSum_real y]
-  exact congrArg (fun g : 𝒮 V ↦ g.val x) (D.map_rho ((adelicSum E s).equiv (y, 0)) f)
+  exact (map_val ..).symm.trans
+    (congrArg (fun g : 𝒮 V ↦ g.val x) (D.map_rho ((adelicSum E s).equiv (y, 0)) f))
+
+/-- `D.realMap v` is `σ ∘ v ∘ D.realEquiv`. -/
+lemma realMap_apply (v : Model (realHeisenberg (realSigns E s₁)))
+    (x : NumberField.InfinitePlace E × n → ℂ) : D.realMap v x = σ (v (D.realEquiv x)) :=
+  transport_apply ..
 
 /-- Transport respects the insertion of a real vector: the transport of v ⊗ f is the transported
 Fock vector `D.realMap v` inserted into the transport of f. -/
@@ -483,8 +491,8 @@ lemma map_integrated (v : Model (realHeisenberg (realSigns E s₁))) (f : 𝒮 V
     (realHeisenberg (realSigns E s)) D.vac_realEquiv).1]
   -- the integrands agree: `D.φ` acts on a real vector `y` by `A`, and `D.map` respects `ϱ`
   refine MeasureTheory.integral_congr_ae (.of_forall fun y ↦ ?_)
-  dsimp only [Rep.left, realMap, transport_apply]
-  rw [smul_eq_mul, smul_eq_mul, map_mul]
+  dsimp only [Rep.left]
+  rw [smul_eq_mul, smul_eq_mul, map_mul, realMap_apply]
   change σ (v (D.realEquiv y)) * σ ((V₁.ϱ _ f).val (D.φ x)) =
     σ (v (D.realEquiv y)) * (V.ϱ _ (D.map f)).val x
   rw [D.map_rho_adelicSum_real y f x]
@@ -496,16 +504,9 @@ def starCoordEquiv {ι κ R : Type*} [Semiring R] [TopologicalSpace R] [Continuo
     (ι → R) ≃ₜ+ (κ → R) where
   toFun x i := u i * Star.star x (e i)
   invFun x := Star.star (fun i ↦ (u i)⁻¹ * x i) ∘ e.symm
-  left_inv x := by
-    simp_all only [Pi.star_apply, Units.inv_mul_cancel_left]
-    ext x_1 : 1
-    simp_all
-  right_inv x := by simp_all
-  map_add' x y := by
-    simp_all only [Pi.star_apply, Pi.add_apply, star_add]
-    ext x_1 : 1
-    simp_all only [Pi.add_apply]
-    grind
+  left_inv x := by aesop
+  right_inv x := by aesop
+  map_add' x y := by aesop
 
 end CoordChange
 

@@ -3,12 +3,10 @@ module
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Data.Finset.Functor
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.RingTheory.Ideal.Int
-import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.RamificationInertia.Tower
 public import Lib.ClassField.Places.Ideles
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.PrimeDensity
+import Mathlib.Algebra.AffineMonoid.Basic
 
 /-!
 # Euler products over primes of a number field and densities at primes of degree one
@@ -243,79 +241,23 @@ lemma eulerProd_erase (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (Q : Finset (Fi
   have h_g_one : ∀ w ∈ Q, g w = 1 := fun w hw ↦ by simp [g, hw]
   rw [h_erased.unique h_congr, prod_eq_one h_g_one, prod_inv_distrib, one_div, inv_inv]
 
-/-- If `f : ℝ → ℂ` is continuous on `(a, ∞)` and `exp (f s)` tends to a nonzero limit `c` as
-`s ↓ a`, then `f` is bounded as `s ↓ a`. -/
-private lemma isBigO_one_of_tendsto_exp {a : ℝ} {f : ℝ → ℂ} {c : ℂ} (hc : c ≠ 0)
-    (hf_cont : ContinuousOn f (Ioi a)) (h_lim : Tendsto (fun s : ℝ ↦ exp (f s)) (𝓝[>] a) (𝓝 c)) :
-    f =O[𝓝[>] a] (1 : ℝ → ℝ) := by
-  have h_exp : Tendsto (fun s : ℝ ↦ exp (f s) / c) (𝓝[>] a) (𝓝 (c / c)) := h_lim.div_const c
-  have h_one : c / c ∈ slitPlane := by simp [div_self hc]
-  obtain ⟨s₁, hs₁, h_slit⟩ :
-      ∃ s₁ ∈ Set.Ioi a, ∀ s ∈ Set.Ioc a s₁, exp (f s) / c ∈ slitPlane :=
-    mem_nhdsGT_iff_exists_Ioc_subset.mp (h_exp (isOpen_slitPlane.mem_nhds h_one))
-  have hf_ioc : ContinuousOn f (Ioc a s₁) := hf_cont.mono fun _ hs ↦ hs.1
-  -- On `(a, s₁]` the function `f - log (exp f / c)` is a continuous logarithm of the constant `c`,
-  -- so it is constant.
-  have h_exp_eq (t : ℝ) (ht : t ∈ Ioc a s₁) : exp (f t - log (exp (f t) / c)) = c := by
-    rw [exp_sub, exp_log (slitPlane_ne_zero (h_slit t ht)), div_div_cancel₀ (exp_ne_zero _)]
-  have h_const (s : ℝ) (hs : s ∈ Set.Ioc a s₁) :
-      f s - log (exp (f s) / c) = f s₁ - log (exp (f s₁) / c) :=
-    isCoveringMap_exp.constOn_of_comp isPreconnected_Ioc
-      (hf_ioc.fun_sub ((hf_ioc.cexp.div_const c).clog h_slit))
-      (fun t ht t' ht' ↦ Subtype.ext ((h_exp_eq t ht).trans (h_exp_eq t' ht').symm)) hs
-      ⟨hs₁, le_rfl⟩
-  let C : ℂ := f s₁ - log (exp (f s₁) / c)
-  have h_bdd : (fun s ↦ C + log (exp (f s) / c)) =O[𝓝[>] a] (1 : ℝ → ℝ) :=
-    ((h_exp.clog h_one).const_add C).isBigO_one ℝ
-  exact h_bdd.congr'
-    (Eventually.mono (Ioc_mem_nhdsGT hs₁) fun s hs ↦ (eq_add_of_sub_eq (h_const s hs)).symm)
-    EventuallyEq.rfl
+/-- For `‖a v‖ ≤ 1` and real `s > 1`, `New.eulerProd a s` is Tau Ceti's Euler product
+`TauCeti.primeEulerProduct a s`: both are the value of the convergent product. -/
+lemma eulerProd_eq_primeEulerProduct (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
+    eulerProd a s = TauCeti.primeEulerProduct a s := by
+  refine (hasProd_eulerProd ha hs).unique ?_
+  simpa [cpow_neg, div_eq_mul_inv] using TauCeti.hasProd_primeEulerProduct ha (s := s) (by simpa)
 
 /-- If `‖a v‖ ≤ 1` for all `v` and `(s - 1) ^ l * eulerProd a s` tends to some `c ≠ 0` as real
-`s ↓ 1`, with `l` a complex number, then `a` has density `l` over the primes of degree one. This
-means `HasPrimeDensity a l`: the sum of `a v * q_v ^ (-s)` over the primes `v` of prime norm `q_v`
-equals `l * log (1 / (s - 1))` plus a term bounded as `s ↓ 1`. (A pole of order `m` is the case
-`l = m`, a zero of order `m` the case `l = -m`.) -/
-lemma hasPrimeDensity_of_tendsto (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) {l : ℂ} {c : ℂ} (hc : c ≠ 0)
-    (h_lim : Tendsto (fun s : ℝ ↦ (s - 1) ^ l * eulerProd a s) (𝓝[>] 1) (𝓝 c)) :
-    HasPrimeDensity a l := by
-  -- `logProd` is a continuous logarithm of `(s - 1) ^ l * eulerProd a s` for `s > 1`. As
-  -- `exp logProd` tends to `c ≠ 0`, `logProd` stays bounded near `1`; and the logarithm of the
-  -- Euler product differs from the sum over the primes of degree one by a bounded error.
-  let L (s : ℝ) (v : FinPlace K) : ℂ := log (1 + -(a v * v.q ^ (-s : ℂ)))
-  let logProd (s : ℝ) : ℂ := (s - 1).log * l + -∑' v, L s v
-  have h_exp_logProd (s : ℝ) (hs_gt : 1 < s) : (s - 1) ^ l * eulerProd a s = exp (logProd s) := by
-    have h_ne : (s : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr (mod_cast hs_gt.ne')
-    rw [eulerProd_eq_exp_neg_tsum_log_of_norm_le_one ha hs_gt, cpow_def_of_ne_zero h_ne, ← exp_add]
-    simp [logProd, L, ofReal_log (sub_nonneg.mpr hs_gt.le)]
-  have hlog_cont : ContinuousOn logProd (Ioi 1) := by
-    refine .add (by fun_prop (disch := grind)) fun s hs_gt ↦ ?_
-    obtain ⟨-, -, h_cont⟩ := eulerProd_eq_exp ha hs_gt
-    exact h_cont.continuousWithinAt
-  have hlog_bdd : logProd =O[𝓝[>] 1] (1 : ℝ → ℝ) :=
-    isBigO_one_of_tendsto_exp hc hlog_cont (tendsto_nhdsWithin_congr h_exp_logProd h_lim)
-  -- The error terms `E s v` are bounded, uniformly in `s > 1`, by a convergent series.
-  let E (s : ℝ) (v : FinPlace K) : ℂ := L s v - ite v.q.Prime (-(a v * v.q ^ (-s : ℂ))) 0
-  have hE_le (s : ℝ) (hs : 1 < s) (v : FinPlace K) : ‖E s v‖ ≤ 2 * (v.q.minFac ^ 2 : ℝ)⁻¹ :=
-    (norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one ha hs.le v).trans_eq
-      (div_eq_mul_inv _ _)
-  have h_sum : Summable fun v : FinPlace K ↦ 2 * (v.q.minFac ^ 2 : ℝ)⁻¹ :=
-    (summable_of_sum_le (fun v ↦ by positivity) sum_inv_minFac_sq_le_finrank).mul_left 2
-  have hE_bdd : (fun s ↦ ∑' v, E s v) =O[𝓝[>] 1] (1 : ℝ → ℝ) :=
-    (isBoundedUnder_of_eventually_le <| eventually_mem_nhdsWithin.mono fun s hs ↦
-      tsum_of_norm_bounded h_sum.hasSum (hE_le s hs)).isBigO_one ℝ
-  -- The bounded error term: the sum of the `E s v` plus `logProd s`.
-  let err (s : ℝ) : ℂ := ∑' v, E s v + logProd s
-  refine ⟨err, hE_bdd.add hlog_bdd, eventually_mem_nhdsWithin.mono fun s hs_gt ↦ ?_⟩
-  -- The terms are `E s v - L s v`, and `-∑' v, L s v = logProd s - log (s - 1) * l`.
-  have h_terms : (fun v : FinPlace K ↦ ite v.q.Prime (a v) 0 * v.q ^ (-s : ℂ)) =
-      fun v ↦ E s v - L s v := by grind
-  have h_value : err s - l * Real.log (s - 1) = ∑' v, E s v - ∑' v, L s v := by
-    simp only [err, logProd]
-    ring
-  rw [h_terms, h_value]
-  exact (h_sum.of_norm_bounded (hE_le s hs_gt)).hasSum.sub
-    (summable_log_one_add_neg_mul_cpow_of_norm_le_one ha hs_gt).hasSum
+`s ↓ 1`, with `l` a real number, then `a` has density `l` over the primes of degree one. This
+means `TauCeti.HasPrimeDensity a l`: the sum of `a v * q_v ^ (-s)` over the primes `v` of prime norm
+`q_v` equals `l * log (1 / (s - 1))` plus a term bounded as `s ↓ 1`. (A pole of order `m` is the
+case `l = m`, a zero of order `m` the case `l = -m`.) -/
+lemma hasPrimeDensity_of_tendsto (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) {l : ℝ} {c : ℂ} (hc : c ≠ 0)
+    (h_lim : Tendsto (fun s : ℝ ↦ ((s - 1) ^ l : ℝ) * eulerProd a s) (𝓝[>] 1) (𝓝 c)) :
+    TauCeti.HasPrimeDensity a l := by
+  simpa using TauCeti.hasPrimeDensity_of_tendsto ha (l := -l) hc <| tendsto_nhdsWithin_congr
+    (fun s hs ↦ by rw [eulerProd_eq_primeEulerProduct ha hs, mul_comm, neg_neg]) h_lim
 
 open Real
 
@@ -351,92 +293,29 @@ lemma eulerProd_ne_zero_and_abs_log_norm_le (ha : ∀ v : FinPlace K, ‖a v‖ 
     _ ≤ ‖z‖ := abs_re_le_norm z
     _ ≤ 2 * finrank ℚ K * 2 ^ (2 - σ) := h_sum
 
-open scoped Classical in
-/-- For a number field `K`, a summable function `t` on the ideals of `𝓞 K` with
-`t (v * I) = t v * t I` for every nonzero prime `v` and ideal `I`, and a finite set `T` of nonzero
-primes of `𝓞 K`, summing `t I` over the ideals not divisible by any prime in `T` gives
-`(∑' I, t I) * ∏ v ∈ T, (1 - t v)`. -/
-private lemma hasSum_sieved_ideal {t : Ideal (𝓞 K) → ℂ} (h_summable : Summable t)
-    (h_t_mul : ∀ (v : FinPlace K) (I : Ideal (𝓞 K)), t (v.asIdeal * I) = t v.asIdeal * t I)
-    (T : Finset (FinPlace K)) :
-    HasSum (fun I : Ideal (𝓞 K) ↦ if ∀ v ∈ T, ¬v.asIdeal ∣ I then t I else 0)
-      ((∑' I, t I) * ∏ v ∈ T, (1 - t v.asIdeal)) := by
-  let sieved (T : Finset (FinPlace K)) (I : Ideal (𝓞 K)) : ℂ :=
-    if ∀ v ∈ T, ¬v.asIdeal ∣ I then t I else 0
-  change HasSum (sieved T) ((∑' I, t I) * ∏ v ∈ T, (1 - t v.asIdeal))
-  induction T using Finset.cons_induction with
-  | empty => simpa [sieved] using h_summable.hasSum
-  | cons v T hv ih =>
-    -- The terms removed at `v` are those of the ideals `v * I`: they are `t v` times the old
-    -- terms at `I`.
-    let removed (I : Ideal (𝓞 K)) : ℂ := sieved T I - sieved (cons v T hv) I
-    have h_mul (I : Ideal (𝓞 K)) : removed (v.asIdeal * I) = t v.asIdeal * sieved T I := by
-      -- `t` is multiplicative; `v ∣ v * I`, and a prime `w ∈ T` (so `w ≠ v`) divides `v * I`
-      -- if and only if it divides `I`.
-      have h_cons_zero : sieved (cons v T hv) (v.asIdeal * I) = 0 :=
-        ite_eq_right fun h ↦ h v (mem_cons_self v T) (dvd_mul_right v.asIdeal I)
-      have h_iff : (∀ w ∈ T, ¬w.asIdeal ∣ v.asIdeal * I) ↔ ∀ w ∈ T, ¬w.asIdeal ∣ I := by
-        refine forall₂_congr fun w hw ↦ ?_
-        simp [(prime w).dvd_mul, prime_dvd_prime_iff_eq (prime w) (prime v),
-          asIdeal_injective.ne (ne_of_mem_of_not_mem hw hv)]
-      simp only [removed, h_cons_zero, sub_zero]
-      simp only [sieved, h_iff, h_t_mul v I, mul_ite, mul_zero]
-    have h_off : ∀ I ∉ Set.range fun J : Ideal (𝓞 K) ↦ v.asIdeal * J, removed I = 0 := by
-      grind [dvd_def]
-    have h_removed :
-        HasSum removed (t v.asIdeal * ((∑' I, t I) * ∏ w ∈ T, (1 - t w.asIdeal))) :=
-      ((mul_right_injective₀ v.ne_bot).hasSum_iff h_off).mp
-        ((ih.mul_left (t v.asIdeal)).congr_fun h_mul)
-    rw [prod_cons, mul_left_comm, one_sub_mul]
-    exact (ih.sub h_removed).congr_fun fun I ↦ (sub_sub_self _ _).symm
-
 /-- Euler product: for `χ` multiplicative on the ideals of `𝓞 K` with `‖χ I‖ ≤ 1` and real `s > 1`,
 the series `∑ I, χ I * N(I) ^ (-s)` converges to the Euler product with coefficients `χ v`. -/
 lemma hasSum_eulerProd (χ : Ideal (𝓞 K) →* ℂ) (hχ : ∀ I : Ideal (𝓞 K), ‖χ I‖ ≤ 1) (hs : 1 < s) :
     HasSum (fun I : Ideal (𝓞 K) ↦ χ I * I.absNorm ^ (-s : ℂ))
       (eulerProd (fun v : FinPlace K ↦ χ v.asIdeal) s) := by
   classical
-  -- Sieve: multiplying the series by the factors `1 - χ v * N v ^ (-s)`, `v ∈ T`, removes the
-  -- ideals divisible by a prime of `T`. As `T` grows only the term `1` of the unit ideal survives,
-  -- so the sum of the series times the inverse of the Euler product is `1`.
-  let t (I : Ideal (𝓞 K)) : ℂ := χ I * I.absNorm ^ (-s : ℂ)
-  let sieved (T : Finset (FinPlace K)) (I : Ideal (𝓞 K)) : ℂ :=
-    if ∀ v ∈ T, ¬v.asIdeal ∣ I then t I else 0
-  have h_norm_le (I : Ideal (𝓞 K)) : ‖t I‖ ≤ (absNorm I : ℝ) ^ (-s) := by
-    grw [norm_mul_le, hχ, norm_cpow_le]
-    simp
-  have h_summable : Summable t := (summable_absNorm_rpow hs).of_norm_bounded h_norm_le
-  have h_t_mul (v : FinPlace K) (I : Ideal (𝓞 K)) : t (v.asIdeal * I) = t v.asIdeal * t I := by
-    simp only [t, map_mul, Nat.cast_mul, natCast_mul_cpow]
-    ring
-  have h_sieve (T : Finset (FinPlace K)) :
-      HasSum (sieved T) ((∑' I, t I) * ∏ v ∈ T, (1 - t v.asIdeal)) :=
-    hasSum_sieved_ideal h_summable h_t_mul T
-  -- Termwise limit: a proper ideal lies in some prime, and is removed once `T` contains it.
-  have h_term (I : Ideal (𝓞 K)) :
-      Tendsto (fun T ↦ sieved T I) atTop (𝓝 (if I = ⊤ then 1 else 0)) := by
-    split_ifs with hI
-    · simp [sieved, t, hI, ← one_eq_top, (prime _).not_dvd_one]
-    · obtain ⟨v, hI_le⟩ : ∃ v : FinPlace K, I ≤ v.asIdeal :=
-        (ideal_ne_top_iff_exists (RingOfIntegers.not_isField K) I).mp hI
-      have h_zero : ∀ T ≥ ({v} : Finset (FinPlace K)), sieved T I = 0 := by grind [dvd_iff_le]
-      exact tendsto_atTop_of_eventually_const h_zero
-  -- Dominated convergence: each sieved term is `t I` or `0`.
-  have h_bound (T : Finset (FinPlace K)) (I : Ideal (𝓞 K)) : ‖sieved T I‖ ≤ ‖t I‖ := by
-    grind [norm_zero]
-  have h_lim_one : Tendsto (fun T : Finset (FinPlace K) ↦ (∑' I, t I) * ∏ v ∈ T, (1 - t v.asIdeal))
-      atTop (𝓝 1) := by
-    have h_dom := tendsto_tsum_of_dominated_convergence h_summable.norm h_term (.of_forall h_bound)
-    rw [tsum_ite_eq] at h_dom
-    exact h_dom.congr fun T ↦ (h_sieve T).tsum_eq
-  -- The partial products of the factors `1 - t v` tend to the inverse of the Euler product.
-  have h_lim_prod : HasProd (fun v : FinPlace K ↦ 1 - t v.asIdeal)
-      (eulerProd (fun v : FinPlace K ↦ χ v.asIdeal) s)⁻¹ := by
-    have h_ne : eulerProd (fun v : FinPlace K ↦ χ v.asIdeal) s ≠ 0 := by
-      simp [eulerProd_eq_exp_neg_tsum_log_of_norm_le_one (fun v ↦ hχ v.asIdeal) hs]
-    simpa only [inv_inv] using (hasProd_eulerProd (fun v ↦ hχ v.asIdeal) hs).inv₀ h_ne
-  exact h_summable.hasSum_iff.mpr
-    (eq_of_mul_inv_eq_one (tendsto_nhds_unique (h_lim_prod.const_mul _) h_lim_one))
+  -- Tau Ceti sums over the nonzero ideals, with `χ` vanishing at `⊥`. Setting `χ ⊥ = 0` keeps `χ`
+  -- multiplicative, as `I * J = ⊥` only if `I = ⊥` or `J = ⊥`, and the term at `⊥` is `0` anyway.
+  let χ₀ : Ideal (𝓞 K) →*₀ ℂ :=
+    { toFun I := if I = ⊥ then 0 else χ I
+      map_zero' := by simp
+      map_one' := by simpa using map_one χ
+      map_mul' I J := by by_cases hI : I = ⊥ <;> by_cases hJ : J = ⊥ <;> simp [hI, hJ] }
+  have h_sum := TauCeti.hasSum_primeEulerProduct χ₀ (fun I ↦ by
+    by_cases hI : I = ⊥ <;> simp [χ₀, hI, hχ]) (s := s) (by simpa)
+  have h_coeff : (fun v : FinPlace K ↦ χ₀ v.asIdeal) = fun v ↦ χ v.asIdeal :=
+    funext fun v ↦ by simp [χ₀, IsDedekindDomain.HeightOneSpectrum.ne_bot]
+  rw [eulerProd_eq_primeEulerProduct (fun v ↦ hχ _) hs, ← h_coeff]
+  refine (hasSum_subtype_iff_of_support_subset
+    (s := (nonZeroDivisors (Ideal (𝓞 K)) : Set (Ideal (𝓞 K)))) fun I hI ↦ ?_).mp (h_sum.congr_fun fun I ↦ ?_)
+  · exact mem_nonZeroDivisors_of_ne_zero fun h ↦ hI (by simp [h, (zero_lt_one.trans hs).ne'])
+  · have hI : (I : Ideal (𝓞 K)) ≠ ⊥ := mem_nonZeroDivisors_iff_ne_zero.mp I.2
+    simp [χ₀, hI, cpow_neg, div_eq_mul_inv]
 
 /-- Densities are linear: if each `a i` has density `l i` over the primes of degree one, then
 `∑ i, w i * a i` has density `∑ i, w i * l i`. -/

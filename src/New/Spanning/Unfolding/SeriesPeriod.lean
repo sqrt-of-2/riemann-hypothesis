@@ -8,6 +8,7 @@ public import New.UpperBound.Objects.PoincareMap
 public import Lib.DiscreteSeries.Bessel.SchurBound
 import Lib.Adelic.QuotientMeasure.MovingTheQuotient
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+import Lib.DiscreteSeries.Haar.TotalMass
 import New.Spanning.Unfolding.Packing
 
 /-!
@@ -92,7 +93,8 @@ lemma besselChar_mul {r r' : New.G E ε}
     (hr : r ∈ Y.besselGroup) (hr' : r' ∈ Y.besselGroup) :
     h.besselChar (r * r') = h.besselChar r * h.besselChar r' := by
   rw [h.mem_besselGroup_iff_mem_besselS] at hr hr'
-  simp [besselChar, map_mul h.adelicEquiv, simpleRootSum_mul hr hr', mul_add, map_add_eq_mul]
+  simp only [besselChar, map_mul h.adelicEquiv, simpleRootSum_mul hr hr', mul_add, map_add_eq_mul,
+    Circle.coe_mul]
 
 /-- The identification `h.adelicEquiv` of the adelic groups of `V` and `S` carries the inclusion
 `Y.inclX` of `H(𝔸)` to the standard inclusion `toBesselH`. -/
@@ -402,7 +404,7 @@ lemma exists_eq_unipotent_mul_inclX [S.IsAdmissible]
   have h_quot : h.besselChar u / S.unipotentChar (S.adelicToFin (h.adelicEquiv u)) = 1 := by
     rw [besselChar, ← S.prod_wave_simpleRootSum_adelicToInf, h_real]
     simp [simpleRootSum_eq_zero_of_mem_besselH (one_mem _), wave]
-  simp_all
+  rwa [h_char, unipotentChar_one, div_one] at h_quot
 
 include h in
 /-- Suppose `V` fits `S` (`h`), `S` is admissible and `ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`,
@@ -423,7 +425,8 @@ lemma sourceFn_mul_of_mem_stdPrincipalLevel [WeilData E] [S.IsAdmissible]
     Subtype.ext h_eq
   have h_fix : algFormRep kw 0 a (algFormRep kw 0 η ψ.val) = algFormRep kw 0 η ψ.val := by
     have h_level : algFormRep kw 0 a ψ.val = ψ.val := by simpa using ψ.property ⟨a, ha⟩
-    rw [← mul_apply_eq_comp, ← map_mul, ← (h.central a).eq, map_mul, mul_apply_eq_comp, h_level]
+    rw [← mul_apply_eq_comp, ← map_mul, ← (h.central a).eq, map_mul, mul_apply_eq_comp,
+      h_level]
   rw [h_split, ← mul_assoc, Y.sourceFn_mul_inclX, h_fix,
     h.sourceFn_eq_besselChar_mul hj_genericConst, h.sourceFn_eq_besselChar_mul hj_genericConst,
     map_mul, (Y.leviPart_eq_one_iff (r := u')).mpr hu, mul_one,
@@ -481,7 +484,7 @@ lemma eq_and_exists_classUnipotent_of_mem_coset [S.IsAdmissible]
       adelicEquiv_ratEquiv] using mul_mem hγg (inv_mem hg)
   obtain ⟨hcd, hσ⟩ := eq_and_mem_classUnipotent_of_besselS
     (h.mem_besselS_of_ratEquiv_mem_besselGroup hγ_bessel) h_mem_level
-  simp_all
+  exact ⟨hcd, ⟨σ, hσ⟩, rfl⟩
 
 variable [WeilData E]
 
@@ -537,7 +540,7 @@ private lemma tsum_classWeight_eq_one_of_mem_coset [S.IsAdmissible]
 action of `R(F) = Y.ratBessel` on `R(𝔸) = Y.besselGroup`: it is measurable and sums to 1 over each
 `R(F)`-orbit. -/
 lemma isCutoff_sum_classWeight [S.IsAdmissible] :
-    IsCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
+    IsOrbitCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
       fun r : Y.besselGroup ↦ ∑ c : S.Classes, h.classWeight c r := by
   refine ⟨by fun_prop, fun r ↦ ?_⟩
   rw [lintegral_count]
@@ -605,7 +608,8 @@ theorem exists_integral_besselMeasure_eq_sum [S.IsAdmissible] :
         refine integral_congr_ae (h_fin.mono fun r hr ↦ ?_)
         simp only [ENNReal.toReal_sum fun c hc ↦ (ENNReal.sum_lt_top.mp hr c hc).ne,
           Finset.sum_smul]
-    _ = ∑ c, ∫ r, (h.classWeight c r).toReal • F r ∂haar := integral_finsetSum _ fun c _ ↦ h_int c
+    _ = ∑ c, ∫ r, (h.classWeight c r).toReal • F r ∂haar :=
+        integral_finsetSum _ fun c _ ↦ h_int c
     _ = _ := by simp only [fun c ↦ (h_class c).2, Finset.mul_sum, Φ]
 
 /-! ### The series represents the period -/
@@ -615,7 +619,8 @@ omit [WeilData E] in
 representative of the class `c`. -/
 lemma sourceFormCoords_apply
     (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) (c : S.Classes) (i : S.BesselCoord) :
-    h.sourceFormCoords ψ (c, i) = h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
+    h.sourceFormCoords ψ (c, i) =
+      h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
   rfl
 
 /-- **The Poincaré series represents a Bessel period.** Suppose `V` with the grading `Y` fits the
@@ -713,7 +718,9 @@ theorem exists_poincareAt_eq_poincareMap_comp :
   obtain ⟨g, t, h_period⟩ := D.filling_fits.exists_integral_poincareSeries_eq_period
     (by
       simp [gradingY, filling, M, field]
-      grind)
+      rw [mul_assoc, mul_assoc, ← div_div, div_self WeilData.j_ne_zero, one_div]
+      simp only [mul_inv_rev]
+      ac_rfl)
   refine ⟨g, t, LinearMap.ext fun φ ↦ ext_inner_left ℂ fun y ↦ ?_⟩
   have hf_level : HasLevel (star (y.val : New.G D.E (D.signsY 0) → ℂ))
       D.filling.stdPrincipalLevel.toSubgroup := fun k hk x ↦

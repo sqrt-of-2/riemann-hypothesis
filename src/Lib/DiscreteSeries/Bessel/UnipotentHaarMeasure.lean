@@ -10,6 +10,7 @@ import Mathlib.CategoryTheory.Countable
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
 import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Topology.Algebra.ProperAction.Torsor
 import Mathlib.Topology.Separation.CompletelyRegular
@@ -282,7 +283,7 @@ theorem exists_measurePreserving_freeEntries
         x.val.1 = a := of_not_not fun hne ↦ hx (by simp [gCol, hne])
     refine sum_bij_ne_zero (fun x _ _ ↦ x.val.2) (by simp) (fun x _ hx y _ hy hxy ↦ ?_)
       (fun i _ hi ↦ ?_) fun x _ hx ↦ by simp [gCol, h_fst hx, mul_comm, Matrix.one_apply]
-    · grind
+    · exact Subtype.ext (Prod.ext ((h_fst hx).trans (h_fst hy).symm) hxy)
     · obtain ⟨hui, hgi⟩ := mul_ne_zero_iff.1 hi
       exact ⟨⟨(a, i), h_free i hui hgi⟩, mem_univ _, by simpa [gCol, mul_comm] using hi, rfl⟩
   have key : linPart (freeEntries p (u - 1)) =
@@ -297,7 +298,7 @@ theorem exists_measurePreserving_freeEntries
       simp [linPart, ← h_row x (eStar x) le_rfl, -map_sub]
   simp only [← map_sub, key, ← map_add]
   congr 1
-  grind
+  noncomm_ring
 
 open scoped Classical in
 /-- Let S ≤ 𝖴 be a subgroup of G₁ that is normalised by the Bessel subgroup and is cut out by
@@ -338,7 +339,7 @@ theorem IsUnimodularHaar.of_freeEntries
     rw [lintegral_smul_measure, smul_eq_mul] at h_int
     exact isUnit_iff.1 (.of_mul_eq_one _ h_int)
   have := IsHaarMeasure.smul (G := S) haar hc.1 hc.2
-  exact { hasCutoff_of_proper with }
+  exact { hasOrbitCutoff_of_properSMul with }
 end
 
 /-- `New.RealPlace.unipotentOf`, the parametrisation of 𝖴⁰, is continuous. -/
@@ -481,7 +482,7 @@ lemma exists_freeEntries_unipotentOf_eq_shear :
         𝔰.isotropicCols * (skewOfReal q.2 * 𝔰.dualColsᴴ) := by
       simp [unipotentOf, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, sub_eq_neg_add,
         add_assoc]
-    simp_all
+    rw [h_matrix, map_add, hE_apply, Matrix.zero_mul, zero_add]
   rw [h_affine, ← h_shift, ← map_add]
   exact congrArg E (Prod.ext (by simp [h_fst]) (add_comm _ _))
 
@@ -496,9 +497,10 @@ theorem injective_freeEntries_besselU0 :
   -- Every element of 𝖴⁰ is some `unipotentOf q`, and `E` and the shear are injective.
   obtain ⟨p, rfl⟩ := mem_besselU0_iff_unipotentOf.1 hu
   obtain ⟨q, rfl⟩ := mem_besselU0_iff_unipotentOf.1 hv
-  have h_image : E (p.1, p.2 + c p.1) = E (q.1, q.2 + c q.1) := by grind
+  have h_image : E (p.1, p.2 + c p.1) = E (q.1, q.2 + c q.1) := by simpa only [h_coord] using huv
   obtain ⟨h_fst, h_snd⟩ := Prod.mk.inj (E.injective h_image)
-  grind
+  obtain rfl : p = q := Prod.ext h_fst (by simpa [h_fst] using h_snd)
+  rfl
 
 open scoped Classical in
 /-- The free-entry coordinates (`New.RealPlace.freeEntries` at `New.RealPlace.IsFreeEntry₀`: the
@@ -554,7 +556,8 @@ theorem injective_freeEntries_besselU :
     refine mem_besselU0_iff_apply.2 fun i j hij ↦ ?_
     obtain h_le | h_lt := le_or_gt (level j) (level i)
     · exact mem_besselU.1 (mul_mem u.property (inv_mem v.property)) i j h_le
-    · grind
+    · obtain ⟨a, rfl, h_free⟩ := h_frame i j h_lt (hij.resolve_left h_lt.not_ge)
+      exact hw_entry h_free
   -- On 𝖴⁰ the coordinates are injective, and its free positions are among those of 𝖴.
   have h_sub : ∀ x : Fin 𝔰.ϱ × 𝔰.BesselIndex, IsFreeEntry₀ x → IsFreeEntry x := by simp
   have hw_one₀ : freeEntries IsFreeEntry₀ w.val.val = freeEntries IsFreeEntry₀ 1 :=
@@ -674,7 +677,7 @@ lemma eichlerMatrix_mul (ω ω' : Matrix 𝔰.κ (Fin 𝔰.ϱ) ℂ) (μ μ' : Ma
   -- `1` that survives is that of the term with `ωᴴ` and the term with `ω'`.
   simp [eichlerMatrix, Matrix.mul_assoc, Matrix.mul_add, Matrix.mul_sub,
     Matrix.add_mul, Matrix.sub_mul, inclMatrix_gram_mul_eq_self, inclMatrix_gram_mul_eq_zero]
-  grind
+  abel
 
 /-- For q = (a, b), the element `New.RealPlace.unipotentOf q` is the Eichler map with ω = aᴴ and
 μ = ½ a aᴴ − sk b, where sk is `New.skewOfReal`. So b gives the skew-hermitian part of μ. -/
@@ -904,7 +907,8 @@ structure IsTube (T : ℝ) (B : Set 𝔰.G₁) (Ω : Set (𝔰.middleGram (1 : �
   /-- For each `y`, the `u` in 𝖴⁰ with `u * y` in the tube have measure at most three times that
   of the base. -/
   measure_slice_le : ∀ y : 𝔰.G₁,
-    𝔰.besselHaar₀ {u : (𝔰.middleGram (1 : ℂ)).besselU0 | (u : 𝔰.G₁) * y ∈ B} ≤ 3 * 𝔰.besselHaar₀ Ω
+    𝔰.besselHaar₀ {u : (𝔰.middleGram (1 : ℂ)).besselU0 | (u : 𝔰.G₁) * y ∈ B} ≤
+      3 * 𝔰.besselHaar₀ Ω
 
 /-- Let `B` be a tube of size `T` along 𝖴⁰ with base `Ω` (`New.RealPlace.IsTube`). For every y in
 G₁, the `New.Shape.besselHaar₀`-measure of {u ∈ 𝖴⁰ : u·y ∈ B}, written as the integral of the

@@ -79,7 +79,7 @@ lemma eventually_exists_map_eq (H : (intQpBar ℓ)[X]) : ∀ᶠ O : CoeffRing �
   filter_upwards [(Finsupp.finite_range H.coeff).eventually_all.2 fun a _ ↦ eventually_mem a.2]
     with O hO
   rw [← mem_lifts, lifts_iff_coeff_lifts]
-  simp_all
+  exact fun k ↦ ⟨⟨H.coeff k, hO _ ⟨k, rfl⟩⟩, by simp⟩
 
 /-- Finitely many polynomials over the integers of `ℚ̄_ℓ` with value `1` at `1` come from such
 polynomials over every large coefficient ring. -/
@@ -181,7 +181,8 @@ lemma eventually_exists_twistedLattice_and_block_lattices [PadicIso ℓ] {t : �
     ∀ᶠ O : CoeffRing ℓ in atTop,
       ∃ (R₀ : 𝓧 → AbsGal D →* Matrix r r O) (ψ' : 𝓧 → AbsGal D →* O) (ζ' : 𝓧 → ↑O)
         (u' : Y → AbsGal D →* Matrix n n O),
-        (∀ x : 𝓧, IsTwistedLattice ψ (R x) (γ x) (R₀ x) (ψ' x) (ζ' x) ∧ Good x O (R₀ x) (ψ' x)) ∧
+        (∀ x : 𝓧,
+          IsTwistedLattice ψ (R x) (γ x) (R₀ x) (ψ' x) (ζ' x) ∧ Good x O (R₀ x) (ψ' x)) ∧
         (∀ x : 𝓧, Submodule.span O (.range (twistRep (.id O) (ψ' x) (R₀ x))) = ⊤) ∧
         (∀ x : Y, IsLatticeIn (u x) (u' x)) ∧
         ∀ (x : 𝓧) (g : AbsGal D), u' x g = reindex ϵ ϵ (blockDiagonal' fun i : Option (Fin t) ↦
@@ -258,7 +259,8 @@ lemma exists_length_le_loss_add_crystallineSelmerLength {ν : ℕ} {w : K → Fi
     grw [← h_sum, sum_option, map_sum]
     refine add_le_add le_rfl (sum_le_sum fun e _ ↦ ?_)
     rw [← map_sum]
-    exact normLength_mono (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v (some e)) ν)
+    exact normLength_mono
+      (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v (some e)) ν)
   -- The local defect and the Selmer length are both finite; choose the truncation after fixing
   -- their sum.
   have h_ne {a : ℕ∞} {b : ℝ≥0∞} (hb : b ≠ ⊤) (hab : O.normLength a ≤ b) : a ≠ ⊤ :=
@@ -390,7 +392,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
   let s' : Finset (AbsGal D) := insert g₀ s ∪ image (withConjInv τ) univ
   have hs'_card : #s' ≤ 2 * (card K + (#s + 1)) := by
     grw [card_union_le, card_insert_le, card_image_le, card_univ, card_prod, card_bool]
-    lia
+    omega
   -- the characters `χ e`, which `g₀` separates up to `ℓ ^ (halfGap h)`
   let χ (e : Fin V.rankDiff) : AbsGal D →* O := cyclotomicInv ℓ D.E O ^ e.val
   have h_sep (e : Fin V.rankDiff) : ∏ e' ∈ {e}ᶜ, (χ e g₀ - χ e' g₀) ∣ ℓ ^ (D.halfGap * h) := by

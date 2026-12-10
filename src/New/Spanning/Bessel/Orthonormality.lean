@@ -2,6 +2,7 @@ module
 
 import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Bessel.Basic
@@ -82,10 +83,10 @@ lemma integral_mul_conj_embedH_mul (s : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (i j
   have h_inv (u : (𝔰.middleGram (1 : ℂ)).besselU) (y : 𝔰.G₁) :
       W (u • y) i * conj (W (u • y) j) = W y i * conj (W y j) := by
     simp [Subgroup.smul_def, hW.map_unipotent_mul, mul_mul_mul_comm _ (W y i), mul_conj']
-  refine (identDistrib_orbitMeasure_comp (F := fun y ↦ W y i * conj (W y j))
+  refine (identDistrib_cutoffMeasure_comp (F := fun y ↦ W y i * conj (W y j))
     (RealPlace.measurePreserving_conj_bessel mem_besselU besselS_le_normalizer_besselU
       h_mem_besselS)
-    (measurePreserving_mul_left _ (RealPlace.embedH s)) (fun u y ↦ ?_) h_inv h_meas).integral_eq
+    (measurePreserving_mul_left _ (RealPlace.embedH s)) (fun u y ↦ ?_) h_meas h_inv).integral_eq
   -- Equivariance: `s * (u * y) = (s * u * s⁻¹) * (s * y)`.
   simp [Subgroup.smul_def, ← mul_assoc]
 
@@ -123,7 +124,8 @@ that every matrix commuting with all `rep h` is scalar. Then the operator `∫ W
 the scalar `‖W‖₂ ^ 2 / |I|`. -/
 lemma integral_mul_conj_eq (h_int : Integrable W besselQuotMeasure)
     (h_irred : ∀ M : Matrix I I ℂ,
-      (∀ h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), Commute M (rep h : Matrix I I ℂ)) → M ∈ Set.range (scalar I))
+      (∀ h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), Commute M (rep h : Matrix I I ℂ)) →
+        M ∈ Set.range (scalar I))
     (i j : I) :
     ∫ y : 𝔰.G₁, W y i * conj (W y j) ∂besselQuotMeasure =
       if i = j then (((∫ y : 𝔰.G₁, ‖W y‖ ^ 2 ∂besselQuotMeasure) / Fintype.card I : ℝ) : ℂ)

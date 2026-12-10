@@ -95,7 +95,9 @@ lemma hermite (ι : k ↪ n) (y : Matrix n k A)
   -- Only the rows at `ι` of `U * y` contribute to the product.
   calc y = U⁻¹.val * (U.val * y) := by simp [← Matrix.mul_assoc]
     _ = U⁻¹.val.submatrix id ι * (U.val * y).submatrix ι id :=
-      submatrix_mul_of_eq_zero_outside _ _ id ι id ι.injective fun a j i hi ↦ by simp_all
+      submatrix_mul_of_eq_zero_outside _ _ id ι id ι.injective fun a j i hi ↦ by
+        change U⁻¹.val a i * (U.val * y) i j = 0
+        rw [hrows i hi j, mul_zero]
 
 omit [DecidableEq n] in
 /-- If (A, R) satisfies `New.IsValuationPair` (any u, v in A are R-multiples of u - e(u - v) for
@@ -151,7 +153,7 @@ lemma isPrimitiveMatrix_iff_mulVec_mem_intVectors [DecidableEq k] {P : Matrix n 
       exact (h_int (b.val.col j)).1 h_col i
     refine ⟨hP, b.val * L, hb.mul hL_int, ?_⟩
     calc b.val * L * P = b.val * (L * (P * b.val)) * b⁻¹.val := by simp [Matrix.mul_assoc]
-      _ = 1 := by simp_all
+      _ = 1 := by rw [hLb, Matrix.mul_one, Units.mul_inv]
 
 omit [Fintype k] in
 /-- Transposed Hermite form: if the subring R of A satisfies `New.IsValuationPair` (any u, v in A

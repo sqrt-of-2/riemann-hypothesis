@@ -2,7 +2,7 @@ module
 
 import TauCeti.Analysis.Complex.Taylor.RapidDecay
 import TauCeti.Analysis.Convex.Lipschitz
-import TauCeti.Probability.Distributions.Gamma.Lipschitz
+import TauCeti.Probability.Distributions.Gamma.Basic
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Probability.Distributions.Gamma
 import Mathlib.Algebra.Order.Star.Real
@@ -71,67 +71,6 @@ lemma iteratedDeriv_transform {R : ℝ → ℝ} {C : ℝ} {Φ : ℂ → ℂ} (hR
 
 variable {R : ℝ → ℝ} {F Φ : ℂ → ℂ} {C L : ℝ}
 
-section SlopeEstimates
-
-variable {H η M : ℝ}
-
-/-- Cauchy's estimate for the derivatives of the slope `(F s - F 1) / (s - 1)`, written
-`dslope F 1`, at `1 + H`: if `F` is holomorphic and at most `M` in norm on the disc of radius
-`H + η` about `1 + H`, the `k`-th one is at most `k! (2 M / η) / (H + η) ^ k`. Indeed
-`|s - 1| ≥ η` on the boundary of the disc. -/
-lemma norm_iteratedDeriv_dslope_le (hH : 0 ≤ H) (hη : 0 < η)
-    (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + η), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ M) (k : ℕ) :
-    ‖iteratedDeriv k (dslope F 1) (1 + H)‖ ≤ k ! * (2 * M / η) / (H + η) ^ k := by
-  have h_one : (1 : ℂ) ∈ ball (1 + H : ℂ) (H + η) := by
-    simp [dist_eq_norm, abs_of_nonneg hH, hη]
-  have h_nhds : closedBall (1 + H : ℂ) (H + η) ∈ 𝓝 1 :=
-    mem_of_superset (isOpen_ball.mem_nhds h_one) ball_subset_closedBall
-  have h_diff : DifferentiableOn ℂ (dslope F 1) (closedBall (1 + H) (H + η)) :=
-    (differentiableOn_dslope h_nhds).2 fun s hs ↦ (hF s hs).left.differentiableWithinAt
-  refine norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k (by positivity)
-    (h_diff.diffContOnCl_ball le_rfl) fun s hs ↦ ?_
-  have h_centre : dist (1 : ℂ) (1 + H) = H := by simp [dist_eq_norm, hH]
-  have h_far : η ≤ ‖s - 1‖ := by
-    linarith [dist_triangle s 1 (1 + H), mem_sphere.1 hs, dist_eq_norm s 1]
-  rw [le_div_iff₀' hη]
-  calc η * ‖dslope F 1 s‖ ≤ ‖(s - 1) • dslope F 1 s‖ := by grw [norm_smul, h_far]
-    _ = ‖F s - F 1‖ := by rw [sub_smul_dslope]
-    _ ≤ ‖F s‖ + ‖F 1‖ := norm_sub_le _ _
-    _ ≤ 2 * M := by
-        linarith [(hF s (sphere_subset_closedBall hs)).right,
-          (hF 1 (ball_subset_closedBall h_one)).right]
-
-/-- The normalised Taylor coefficient `(-H) ^ k H / k! · g⁽ᵏ⁾(1 + H)` of the slope `g = dslope F 1`,
-that is `(F s - F 1) / (s - 1)`, is at most `4 M H / η · exp (-(k + 1) η / (2 H))` in norm if `F`
-is holomorphic and at most `M` in norm on the disc about `1 + H` that reaches to `1 - η`, with
-`0 < η ≤ H`. The exponential bounds the gain `(H / (H + η)) ^ (k + 1)`. -/
-lemma norm_taylorCoeff_dslope_le (hη : 0 < η) (hηH : η ≤ H)
-    (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + η), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ M) (k : ℕ) :
-    ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖ ≤
-      4 * M * H / η * rexp (-((k + 1) * (η / (2 * H)))) := by
-  have hH : 0 < H := hη.trans_le hηH
-  have hM : 0 ≤ M := (norm_nonneg _).trans (hF _ (mem_closedBall_self (by positivity))).right
-  have h_ratio : H / (H + η) ≤ rexp (-(η / (2 * H))) :=
-    calc H / (H + η) = 1 - η / (H + η) := by field
-      _ ≤ 1 - η / (2 * H) := by
-        gcongr
-        linarith
-      _ ≤ rexp (-(η / (2 * H))) := Real.one_sub_le_exp_neg _
-  calc ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖
-      = H ^ k * H / k ! * ‖iteratedDeriv k (dslope F 1) (1 + H)‖ := by simp [abs_of_pos hH]
-    _ ≤ H ^ k * H / k ! * (k ! * (2 * M / η) / (H + η) ^ k) := by
-        gcongr
-        exact norm_iteratedDeriv_dslope_le hH.le hη hF k
-    _ = 2 * M / η * (H + η) * (H / (H + η)) ^ (k + 1) := by
-        rw [div_pow]
-        field
-    _ ≤ 2 * M / η * (H + H) * rexp (-(η / (2 * H))) ^ (k + 1) := by gcongr
-    _ = 4 * M * H / η * rexp (-((k + 1) * (η / (2 * H)))) := by
-        rw [← Real.exp_natCast_mul, Nat.cast_succ]
-        ring_nf
-
-end SlopeEstimates
-
 /-- If `|R v - R u| ≤ L (v - u)` for all steps `0 ≤ u ≤ v ≤ u + 1`, then `R` is Lipschitz with
 constant `L` on `[0, ∞)`. -/
 lemma abs_sub_le_of_unit_steps
@@ -151,6 +90,18 @@ lemma abs_sub_le_of_unit_steps
     · rw [abs_sub_comm (R y), abs_sub_comm y, abs_of_nonneg (sub_nonneg.mpr hyx)]
       exact h_step_le y x hy0 hyx (by linarith [hy.1])
   simpa only [Real.dist_eq, NNReal.coe_mk] using h_lip.dist_le_mul v hv u hu
+
+/-- The mean absolute deviation is at most the standard deviation. -/
+private lemma integral_abs_sub_mean_le_stdDev {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) :
+    (∫ x, |X x - ∫ t, X t ∂μ| ∂μ) ≤ √(variance X μ) := by
+  let Y := fun x ↦ X x - ∫ t, X t ∂μ
+  have hY : MemLp Y 2 μ := hX.sub (memLp_const _)
+  have h := variance_nonneg (fun x ↦ ‖Y x‖) μ
+  rw [variance_eq_sub hY.norm] at h
+  apply Real.le_sqrt_of_sq_le
+  rw [variance_eq_integral hX.aemeasurable]
+  simpa [Y, Real.norm_eq_abs] using sub_nonneg.mp h
 
 /-- Suppose `Φ s = ∫₀^∞ R(v) e^{(1 - s) v} dv` for `re s > 2`, where `R` is measurable and
 `|R(v)| ≤ C e^v` for `v ≥ 0`. For `H > 1`, the coefficient `(-H)^k H Φ⁽ᵏ⁾(1 + H) / k!` is
@@ -186,91 +137,61 @@ lemma norm_taylorCoeff_transform_sub_le_of_lipschitz (hR : Measurable R)
   have R_le (v : ℝ) (hv : 0 ≤ v) : |R v| ≤ (|R 0| + L) * rexp v := by
     have h_sub : |R v - R 0| ≤ L * v := by simpa [abs_of_nonneg hv] using h_lip 0 le_rfl v hv
     nlinarith [abs_sub_abs_le_abs_sub (R v) (R 0), Real.add_one_le_exp v, abs_nonneg (R 0)]
-  have h_lipschitz : LipschitzOnWith (NNReal.mk L hL) R (Ioi 0) :=
-    LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ by
-      simpa only [Real.dist_eq, NNReal.coe_mk] using
-        h_lip y (mem_Ioi.mp hy).le x (mem_Ioi.mp hx).le
+  let P := gammaMeasure ((k : ℝ) + 1) H
   have hshape : 0 < (k : ℝ) + 1 := by positivity
-  have hmean : ((k : ℝ) + 1) / H = u := by rw [H_eq, div_div_cancel₀ hshape.ne']
-  have hwidth : √(k + 1 : ℝ) / H = u / √(k + 1 : ℝ) := by
-    rw [div_eq_div_iff (one_pos.trans hH).ne' (Real.sqrt_pos.2 hshape).ne', ← sq,
-      Real.sq_sqrt hshape.le, H_eq]
-    field_simp [hu.ne']
+  have hrate : 0 < H := one_pos.trans hH
+  let _ : IsProbabilityMeasure P := isProbabilityMeasure_gammaMeasure hshape hrate
+  have hX : MemLp id 2 P := TauCeti.Probability.memLp_id_gammaMeasure hshape hrate
+  have hmean : ∫ v, v ∂P = u := by
+    rw [TauCeti.Probability.integral_id_gammaMeasure hshape hrate, H_eq,
+      div_div_cancel₀ (by positivity)]
+  have hvar : variance id P = (u / √(k + 1 : ℝ)) ^ 2 := by
+    rw [TauCeti.Probability.variance_id_gammaMeasure hshape hrate, H_eq]
+    simp only [div_pow, Real.sq_sqrt (by positivity : 0 ≤ (k : ℝ) + 1)]
+    field
+  have habs : Integrable (fun v ↦ L * |v - u|) P := by
+    simpa [Real.norm_eq_abs] using
+      ((hX.sub (memLp_const u)).norm.integrable (by norm_num)).const_mul L
+  have hbound : ∀ᵐ v ∂P, ‖R v - R u‖ ≤ L * |v - u| := by
+    filter_upwards [TauCeti.Probability.ae_pos_gammaMeasure (k + 1) H] with v hv
+    exact h_lip u hu.le v hv.le
+  have hsub := habs.mono' (show AEStronglyMeasurable (fun v ↦ R v - R u) P by fun_prop) hbound
+  -- Center the integrand before applying the Lipschitz bound.
+  have hcent := integral_add hsub (integrable_const (R u))
+  simp only [sub_add_cancel, integral_const, probReal_univ, one_smul] at hcent
   rw [taylorCoeff_transform_eq_integral_gammaMeasure hR R_le Φ_eq hH k, ← ofReal_sub, norm_real]
-  have h := TauCeti.Probability.norm_integral_gammaMeasure_sub_le hshape
-    (one_pos.trans hH) h_lipschitz
-  simpa only [NNReal.coe_mk, hmean, mul_div_assoc, hwidth] using h
+  change ‖(∫ v, R v ∂P) - R u‖ ≤ _
+  rw [sub_eq_of_eq_add hcent]
+  calc ‖∫ v, R v - R u ∂P‖ ≤ ∫ v, L * |v - u| ∂P := norm_integral_le_of_norm_le habs hbound
+    _ ≤ L * (u / √(k + 1)) := by
+      rw [integral_const_mul]
+      gcongr
+      simpa [id_eq, hmean, hvar, Real.sqrt_sq (by positivity : 0 ≤ u / √(k + 1 : ℝ))]
+        using integral_abs_sub_mean_le_stdDev P hX
 
-/-- For large `u` an even power of `c log u` is at most `u`, and a power of `u` is at most
-`exp (√u / 2)`. -/
-lemma eventually_log_pow_le_and_pow_le_exp_sqrt (c : ℝ) (A j : ℕ) : ∀ᶠ u : ℝ in atTop,
-    (c * u.log) ^ (2 * A) ≤ u ∧ u ^ j ≤ rexp (√u / 2) := by
-  have h_log : (fun u : ℝ ↦ (c * u.log) ^ (2 * A)) =o[atTop] id := by
-    simpa [mul_pow] using
-      (Real.isLittleO_pow_log_id_atTop (n := 2 * A)).const_mul_left (c ^ (2 * A))
-  have h_exp : ∀ᶠ t : ℝ in atTop, ‖t ^ (2 * j)‖ ≤ ‖rexp (2⁻¹ * t)‖ :=
-    (isLittleO_pow_exp_pos_mul_atTop _ (by norm_num)).eventuallyLE
-  filter_upwards [h_log.eventuallyLE, Real.tendsto_sqrt_atTop.eventually h_exp,
-    eventually_ge_atTop 0] with u h_log_le h_exp_le hu
-  refine ⟨(le_abs_self _).trans (h_log_le.trans_eq (abs_of_nonneg hu)), ?_⟩
-  simpa [pow_mul, Real.sq_sqrt hu, abs_of_nonneg hu, div_eq_inv_mul] using h_exp_le
-
-/-- Every point `s` of the disc of radius `H + η` about `1 + H` has `re s ≥ 1 - η` and
-`|s| ≤ 2 H + η + 1`, for `H ≥ 0`. -/
-lemma one_sub_le_re_and_norm_le_of_mem_closedBall {H η : ℝ} (hH : 0 ≤ H) {s : ℂ}
-    (hs : s ∈ closedBall (1 + H : ℂ) (H + η)) : 1 - η ≤ s.re ∧ ‖s‖ ≤ 2 * H + η + 1 := by
-  rw [mem_closedBall_iff_norm] at hs
-  have h_re : |s.re - (1 + H)| ≤ H + η := by simpa using (abs_re_le_norm _).trans hs
-  have h_centre : ‖(1 + H : ℂ)‖ = 1 + H := mod_cast Real.norm_of_nonneg (by linarith)
-  exact ⟨by linarith [abs_le.1 h_re], by linarith [norm_le_norm_sub_add s (1 + H)]⟩
-
-/-- Let `l ≥ 1`, let `H = (k + 1) / u > 1` with `4 H ≤ u ^ (2 B + 5)`, and let `F` be holomorphic
-and at most `l ^ A` on the disc of radius `H + l ^ (-A)` about `1 + H`. If `l ^ (2 A) ≤ u` and
-`u ^ (3 B + 7) ≤ exp (√u / 2)`, the normalised Taylor coefficient of `dslope F 1` at `1 + H` is at
-most `u ^ (-(B + 1))`: the gain is `exp (-u / (2 l ^ A)) ≤ exp (-√u / 2)`. -/
-lemma norm_taylorCoeff_dslope_le_inv_pow {u l H : ℝ} {A B k : ℕ} (hu : 0 < u) (hl : 1 ≤ l)
-    (H_eq : H = (k + 1) / u) (hH : 1 < H) (hH_le : 4 * H ≤ u * u ^ (2 * B + 4))
-    (h_pow : l ^ (2 * A) ≤ u) (h_exp : u ^ (3 * B + 7) ≤ rexp (√u / 2))
-    (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + 1 / l ^ A), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) :
-    ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖ ≤ 1 / u ^ (B + 1) := by
-  have hη_le : 1 / l ^ A ≤ H := by grw [← one_le_pow₀ hl, ← hH, div_one]
-  have h_sqrt : l ^ A ≤ √u := Real.le_sqrt_of_sq_le (by rwa [← pow_mul, mul_comm])
-  have h_gain : √u / 2 ≤ (k + 1) * (1 / l ^ A / (2 * H)) :=
-    calc √u / 2 = u / √u / 2 := by rw [Real.div_sqrt]
-      _ ≤ u / l ^ A / 2 := by gcongr
-      _ = (k + 1) * (1 / l ^ A / (2 * H)) := by
-        rw [H_eq]
-        field
-  calc ‖(-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)‖
-      ≤ 4 * l ^ A * H / (1 / l ^ A) * rexp (-((k + 1) * (1 / l ^ A / (2 * H)))) :=
-        norm_taylorCoeff_dslope_le (by positivity) hη_le hF k
-    _ = l ^ (2 * A) * (4 * H) / rexp ((k + 1) * (1 / l ^ A / (2 * H))) := by
-        rw [Real.exp_neg]
-        field
-    _ ≤ u * (u * u ^ (2 * B + 4)) / u ^ (3 * B + 7) := by
-        grw [h_pow, hH_le, ← h_gain, ← h_exp]
-    _ = 1 / u ^ (B + 1) := by field
-
-/-- Pointwise step of `eventually_abs_le_inv_pow_of_transform`: given a measurable function `R` that
-is `L`-Lipschitz on unit steps on `[0, ∞)` with `dslope F 1 s = ∫₀^∞ R(v) e^{(1 - s) v} dv` for
-`re s > 2`, if `u ≥ L + 8`, `l = (2 * B + 5) * log u ≥ 1`, `l ^ (2 * A) ≤ u`,
-`u ^ (3 * B + 7) ≤ exp (√u / 2)`, and `F` is holomorphic with `‖F s‖ ≤ l ^ A` on
-`re s ≥ 1 - 1 / l ^ A`, `‖s‖ ≤ exp l`, then `|R u| ≤ 1 / u ^ B`. -/
-private lemma abs_le_inv_pow_of_transform_at (hR : Measurable R)
+/-- **Tauberian theorem.** Let `R` be measurable and Lipschitz on `v ≥ 0` (it suffices to test steps
+of length at most `1`), with transform `∫₀^∞ R(v) e^{(1 - s) v} dv = (F s - F 1) / (s - 1)` in
+`re s > 2`. Suppose that for all large `l` the function `F` is holomorphic and at most `l ^ A` on
+`re s ≥ 1 - l ^ (-A)`, `|s| ≤ e ^ l`. Then `|R(u)| ≤ u ^ (-B)` for every `B` and all large `u`. -/
+theorem eventually_abs_le_inv_pow_of_transform (hR : Measurable R)
     (h_lip : ∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u))
-    (Φ_eq : ∀ s : ℂ, 2 < s.re → dslope F 1 s = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v))
-    {A B : ℕ} {u l : ℝ} (l_def : l = (2 * B + 5 : ℕ) * u.log)
-    (hF_region : ∀ s : ℂ, 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ rexp l →
-      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A)
-    (hl_one : 1 ≤ l) (hu_large : L + 8 ≤ u)
-    (h_log_pow_le : l ^ (2 * A) ≤ u) (h_pow_le_exp : u ^ (3 * B + 7) ≤ rexp (√u / 2)) :
-    |R u| ≤ 1 / u ^ B := by
-  -- Compare `R u` with one normalised Taylor coefficient of `dslope F 1` at a point `1 + H`: the
-  -- two differ by `O(u ^ (-(B + 1)))`, and Cauchy's estimate makes the coefficient as small.
-  -- Take `k + 1 ≈ u ^ (2 B + 4)` and `H = (k + 1) / u`, so that the Gamma density has mean `u` and
-  -- standard deviation `u / √(k + 1) ≤ u ^ (-(B + 1))`. With `l = (2 B + 5) log u` and
-  -- `η = l ^ (-A)` the disc of radius `H + η` about `1 + H` lies in the region of `hF_region`.
+    (h_transform : ∀ s : ℂ, 2 < s.re →
+      (F s - F 1) / (s - 1) = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v)) {A : ℕ}
+    (hF : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ rexp l →
+      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) (B : ℕ) :
+    ∀ᶠ u : ℝ in atTop, |R u| ≤ 1 / u ^ B := by
   have hL : 0 ≤ L := by simpa using (abs_nonneg _).trans (h_lip 0 1 le_rfl zero_le_one (by simp))
+  have Φ_eq (s : ℂ) (hs : 2 < s.re) :
+      dslope F 1 s = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v) := by
+    have hs_ne : s ≠ 1 := fun h ↦ by norm_num [h] at hs
+    rw [← h_transform s hs, dslope_of_ne _ hs_ne, slope_def_field]
+  -- Compare `R u` with one normalised Taylor coefficient of `dslope F 1` at a point `1 + H`: the
+  -- two differ by `O(u ^ (-(B + 1)))`, and Cauchy's estimate on a disc reaching left of `re s = 1`
+  -- makes the coefficient as small.
+  filter_upwards [TauCeti.eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow hF (2 * B + 3)
+    (B + 1), eventually_ge_atTop (L + 8)] with u h_cauchy hu_large
+  -- Take `k + 1 ≈ u ^ (2 B + 4)` and `H = (k + 1) / u`, so that the Gamma density has mean `u` and
+  -- standard deviation `u / √(k + 1) ≤ u ^ (-(B + 1))`.
   have hu_one : 1 ≤ u := by linarith
   have hu_pos : 0 < u := one_pos.trans_le hu_one
   let k : ℕ := ⌊u ^ (2 * B + 4)⌋₊
@@ -291,28 +212,5 @@ private lemma abs_le_inv_pow_of_transform_at (hR : Measurable R)
     _ ≤ 1 / u ^ (B + 1) + L / u ^ (B + 1) := norm_sub_le_of_le h_small h_close
     _ = (1 + L) / u / u ^ B := by field
     _ ≤ 1 / u ^ B := by grw [(div_le_one hu_pos).2 (by linarith : 1 + L ≤ u)]
-
-/-- **Tauberian theorem.** Let `R` be measurable and Lipschitz on `v ≥ 0` (it suffices to test steps
-of length at most `1`), with transform `∫₀^∞ R(v) e^{(1 - s) v} dv = (F s - F 1) / (s - 1)` in
-`re s > 2`. Suppose that for all large `l` the function `F` is holomorphic and at most `l ^ A` on
-`re s ≥ 1 - l ^ (-A)`, `|s| ≤ e ^ l`. Then `|R(u)| ≤ u ^ (-B)` for every `B` and all large `u`. -/
-theorem eventually_abs_le_inv_pow_of_transform (hR : Measurable R)
-    (h_lip : ∀ u v : ℝ, 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u))
-    (h_transform : ∀ s : ℂ, 2 < s.re →
-      (F s - F 1) / (s - 1) = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v)) {A : ℕ}
-    (hF : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ, 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ rexp l →
-      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) (B : ℕ) :
-    ∀ᶠ u : ℝ in atTop, |R u| ≤ 1 / u ^ B := by
-  have Φ_eq (s : ℂ) (hs : 2 < s.re) :
-      dslope F 1 s = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v) := by
-    have hs_ne : s ≠ 1 := fun h ↦ by norm_num [h] at hs
-    rw [← h_transform s hs, dslope_of_ne _ hs_ne, slope_def_field]
-  have h_log : Tendsto (fun u : ℝ ↦ (2 * B + 5 : ℕ) * u.log) atTop atTop :=
-    Real.tendsto_log_atTop.const_mul_atTop (by positivity)
-  filter_upwards [h_log.eventually hF, h_log.eventually_ge_atTop 1, eventually_ge_atTop (L + 8),
-    eventually_log_pow_le_and_pow_le_exp_sqrt (2 * B + 5 : ℕ) A (3 * B + 7)]
-    with u hF_region hl_one hu_large ⟨h_log_pow_le, h_pow_le_exp⟩
-  exact abs_le_inv_pow_of_transform_at hR h_lip Φ_eq rfl hF_region hl_one hu_large h_log_pow_le
-    h_pow_le_exp
 
 end New

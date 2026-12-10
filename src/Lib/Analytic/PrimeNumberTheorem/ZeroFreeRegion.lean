@@ -120,7 +120,7 @@ lemma pow_three_le_mul_norm_regularL_pow {η : ℝ} (hη : 0 < η) (hη_le : η 
       norm_regularL_le_sq (χ ^ 2) hl hN re_s₂_ge norm_s₂]
   calc η ^ 3 ≤ η ^ 3 * ((2 / η) ^ 3 * (2 * l * ‖regularL χ s‖) ^ 4 * (2 * l * l ^ 2)) := by
         grw [← trivial_char_le, ← char_le, ← sq_char_le, ← product, mul_one]
-    _ = 256 * l ^ 7 * ‖regularL χ s‖ ^ 4 := by grind
+    _ = 256 * l ^ 7 * ‖regularL χ s‖ ^ 4 := by field
 
 /-- Let `l ≥ 10¹⁰` and `N ≤ e^l`; if `χ²` is principal, let `|𝖿_χ| ≥ 1 / l` within `1 / l` of `1`,
 where `𝖿_χ = regularL χ` is `L(s, χ)`, times `(s - 1) / s` if `χ` is principal.
@@ -135,7 +135,7 @@ lemma div_pow_le_norm_regularL
     have hη_le : 1 / l ^ 25 ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ hl_one) (by positivity)
     have h_const : 256 * 12 ^ 4 ≤ l ^ 6 := by linarith [le_self_pow₀ hl_one (by norm_num : 6 ≠ 0)]
     have h_mul : 256 * l ^ 7 * (12 / l ^ 22) ^ 4 ≤ 256 * l ^ 7 * ‖regularL χ s‖ ^ 4 := calc
-      _ = 256 * 12 ^ 4 / l ^ 81 := by grind
+      _ = 256 * 12 ^ 4 / l ^ 81 := by field
       _ ≤ l ^ 6 / l ^ 81 := by gcongr
       _ = (1 / l ^ 25) ^ 3 := by field
       _ ≤ _ := pow_three_le_mul_norm_regularL_pow χ hl hN (by positivity) hη_le h_far h_re h_norm
@@ -143,7 +143,7 @@ lemma div_pow_le_norm_regularL
       (le_of_mul_le_mul_left h_mul (by positivity))
   · obtain ⟨hχ, h_close⟩ : χ ^ 2 = 1 ∧ ‖s - 1‖ < 1 / l := h_far
     calc 12 / l ^ 22 ≤ l / l ^ 2 := by gcongr <;> linarith
-      _ = 1 / l := by grind
+      _ = 1 / l := by field
       _ ≤ ‖regularL χ s‖ := h_near hχ s h_close.le
 
 variable (h_near : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖regularL χ z‖)
@@ -169,7 +169,7 @@ private lemma le_norm_regularL_and_norm_deriv_le :
       1 - 1 / l / 2 ≤ z.re ∧ ‖z‖ ≤ 2 * rexp l := by
     rw [mem_closedBall_iff_norm] at hz
     have h_dist : |z.re - s.re| ≤ ‖z - s‖ := by simpa using abs_re_le_norm (z - s)
-    exact ⟨by grind, by linarith [norm_le_norm_sub_add z s]⟩
+    exact ⟨by linarith [(abs_le.1 h_dist).1], by linarith [norm_le_norm_sub_add z s]⟩
   have deriv_le (z : ℂ) (hz : z ∈ closedBall s (2 * η)) : ‖deriv (regularL χ) z‖ ≤ 2 * l ^ 3 :=
     norm_deriv_regularL_le χ hl hN (bounds z hz).1 (bounds z hz).2
   have hs_mem : s ∈ closedBall s (2 * η) := mem_closedBall_self (by positivity)
@@ -179,7 +179,7 @@ private lemma le_norm_regularL_and_norm_deriv_le :
   have change_le : ‖regularL χ v - regularL χ s‖ ≤ 4 / l ^ 22 := calc
     _ ≤ 2 * l ^ 3 * ‖v - s‖ :=
       (convex_closedBall s (2 * η)).norm_image_sub_le_of_norm_deriv_le
-        (fun z hz ↦ differentiableAt_regularL χ (by grind)) deriv_le hs_mem
+        (fun z hz ↦ differentiableAt_regularL χ (by linarith [(bounds z hz).1])) deriv_le hs_mem
         (mem_closedBall_iff_norm.2 dist_v.le)
     _ = 4 / l ^ 22 := by
       rw [dist_v]
@@ -220,13 +220,13 @@ lemma norm_logDeriv_entireL_le :
   have h_eq : regularL χ = fun z : ℂ ↦ entireL χ z / u z := by
     ext z
     by_cases hχ : χ = 1 <;> simp [regularL, u, hχ]
-  obtain ⟨h_entire, hu⟩ : entireL χ s ≠ 0 ∧ u s ≠ 0 := by simp_all
+  obtain ⟨h_entire, hu⟩ : entireL χ s ≠ 0 ∧ u s ≠ 0 := by rwa [h_eq, div_ne_zero_iff] at h_ne
   have u_diff : DifferentiableAt ℂ u s := by by_cases hχ : χ = 1 <;> simp [u, hχ]
   have h_split : logDeriv (entireL χ) s = logDeriv (regularL χ) s + logDeriv u s := by
     have h_div : logDeriv (fun z : ℂ ↦ entireL χ z / u z) s =
         logDeriv (entireL χ) s - logDeriv u s :=
       logDeriv_div s h_entire hu (analyticAt_entireL χ s).differentiableAt u_diff
-    simp_all
+    rw [h_eq, h_div, sub_add_cancel]
   have u_bound : ‖logDeriv u s‖ ≤ 2 := by
     have hs_norm : 1 / 2 ≤ ‖s‖ := by
       linarith [re_le_norm s, one_div_le_one_div_of_le two_pos two_le]

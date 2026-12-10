@@ -20,6 +20,7 @@ import Lib.Adelic.AutomorphicForms.RealConvolution
 import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
 import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.Adelic.Unitary.RationalPoints
+import Lib.Adelic.Unitary.WeakApproximation
 import Lib.Adelic.Witt.WittTheorem
 import Lib.DiscreteSeries.Haar.TotalMass
 import Lib.General.LinearAlgebra.BlockEmbeddings
@@ -110,7 +111,8 @@ lemma DescentsVanish.comp_mul_right {V : Space E m t} {S : Set (FinPlace E)} {Y 
     simpa using ((pairThetaKer W V a 1).swap.lift_omega_left hY h₀⁻¹ (φ := f)).symm
   -- The datum `ω(1, h₀⁻¹) f` is again vacuum above `S`, as `h₀` is integral there.
   rw [h_move]
-  exact h_vanish _ (projOn_pairWeil hf (1, h₀⁻¹) (G.onHom_mem_localLevel (one_mem _) (inv_mem hh₀)))
+  exact h_vanish _ (projOn_pairWeil hf (1, h₀⁻¹)
+    (G.onHom_mem_localLevel (one_mem _) (inv_mem hh₀)))
 
 /-- To show that all descents of `Y` by data that are vacua off a set `Σ` of places vanish, it is
 enough to test special data. Here `V` is definite, `A` is a set of finite places disjoint from its
@@ -142,7 +144,8 @@ lemma DescentsVanish.of_schrodingerOp {V : Space E m 1} {A : Set (FinPlace E)}
     ext i w
     by_cases hw : w ∈ A.conjClosure
     · simp [hw]
-    · simp_all
+    · have h_zero : x i w = 0 := hx i w (Or.inl hw)
+      simp [hw, h_zero]
   have h_multiple : (W.hom V).finHeisenbergOp x (vacElem (W.hom V)) = stdLattice.semichar x •
       schrodingerOp (W.hom V) A (schrodingerAct A x (boxIndicator (m × n) A))
         (vacElem (W.hom V)) := by
@@ -318,7 +321,7 @@ lemma centreCoeff_integral_eq_tsum (h_int : D.HasIntegrableTerms V a b f g y)
   -- The means over `z` have the same integrand: the characters of `j β` and of `x` multiply.
   simp_rw [D.integral_pairTheta_radicalCentre_mul h_int hy, ← tsum_mul_left,
     isDualFamily_ratMatrices.add_left]
-  grind
+  exact tsum_congr fun x ↦ by ring
 
 /-- Unfolding. Let `y` be continuous on `U(V)(𝔸)` and left invariant under the rational points, and
 let the terms of the theta kernel at `g` be absolutely integrable against `y`. Let `x` be a rational
@@ -340,7 +343,7 @@ lemma centreCoeff_eq_integral_ratStabilizer (h_int : D.HasIntegrableTerms V a b 
     (S := V.ratStabilizer x) (D := {z : Matrix m p E | zᴴ * V.J * z = xᴴ * V.J * x})
     V.ratEmbed_injective rfl (fun z ↦ by fun_prop) (D.thetaTerm_mul_ratEmbed_mul hΓ)
     rfl (gram_eq_iff_mem_orbit h_gram) (.inl h_int)
-  simp_all
+  exact ⟨h_integrable, h_sum⟩
 
 /-- Unfolding, for a subgroup `S` of `U(V)(𝔸)` that consists of the rational points fixing the
 rational frame `x₀`. Let `x₀` have invertible Gram matrix `β`, let `y` be continuous and left
@@ -475,7 +478,8 @@ lemma mem_range_secondBlock {g : G E (1 : n → ℤˣ)} :
       ext i j : 1
       change g.adeleMatrix (o i) (o (.inl j)) = _
       cases i <;> simp [h_entry, Matrix.one_apply]
-    obtain ⟨a, ha⟩ : ∃ a : U (stdForm E (1 : n₂ → ℤˣ)), U.sum stdForm_sum (1, a) = g'.toUnitary :=
+    obtain ⟨a, ha⟩ : ∃ a : U (stdForm E (1 : n₂ → ℤˣ)),
+        U.sum stdForm_sum (1, a) = g'.toUnitary :=
       (U.mem_range_sum_right stdForm_sum (by simp)).mpr h_cols
     have ha_mat : g'.adeleMatrix = fromBlocks 1 0 0 (a : Matrix n₂ n₂ (𝔸 E)) :=
       (congrArg (fun k : U (stdForm E _) ↦ k.val.val) ha).symm
@@ -570,6 +574,7 @@ lemma smul_eq_of_frameChar_eq [WeilData E] {T : Set (FinPlace E)} {x x' : Matrix
       (r * (invDifferentIdele E * (e • x) p q - invDifferentIdele E * (e • x') p q)) = 1 := by
     rw [← div_eq_one.2 (congrFun h_char_eq (Pi.single (p, q) r)), frameChar, frameChar,
       ← map_sub_eq_div]
+    congr 1
     simp only [single_dotProduct, matrixToVec, Matrix.smul_apply, smul_eq_mul, ← he]
     ring
   exact (invDifferentIdele E).mul_right_inj.1
@@ -577,7 +582,7 @@ lemma smul_eq_of_frameChar_eq [WeilData E] {T : Set (FinPlace E)} {x x' : Matrix
 
 /-- The invariant measure on `U(n₂)(𝔸) \ U(n)(𝔸)`, carried by `U(n)(𝔸)`. -/
 noncomputable abbrev blockQuotMeasure : Measure (G E (1 : n → ℤˣ)) :=
-  cosetMeasure volume volume (secondBlock (E := E) o)
+  Measure.cosetMeasure volume volume (secondBlock (E := E) o)
 
 /-- The block-diagonal embedding `definiteBlockEmb o` is continuous. -/
 @[fun_prop]
@@ -643,7 +648,7 @@ lemma mem_map_Gamma_secondBlock (k : G E (1 : n → ℤˣ)) :
   rw [← comap_Gamma_secondBlock o, map_comap_eq, mem_inf]
   constructor
   · rintro ⟨hk, γ, rfl⟩
-    grind
+    exact ⟨γ, (h_fix γ).1 hk, rfl⟩
   · rintro ⟨γ, hγ, rfl⟩
     exact ⟨(h_fix γ).2 hγ, γ, rfl⟩
 
@@ -710,7 +715,8 @@ lemma exists_theta_homSlice_eq_mul_frameChar (T : Set (FinPlace E)) (u : n × n�
     simp [homSlice_eq_adapted_slice, h_vac, frameWeight, ← conjTranspose_mul]
   -- The Heisenberg translation multiplies the mixed model at `α₀ x` by `ψ_u(x)`.
   have h_half (a r : 𝔸 E) : toAdele (j / 2 : E) * ((a + a) * r) = toAdele (j : E) * (a * r) := by
-    grind
+    conv_rhs => rw [← add_halves (j : E), map_add]
+    ring
   have h_shift : A.homSlice V ((scaleIdele E).val • x) f = (frameChar T x u : ℂ) •
       A.homSlice V ((scaleIdele E).val • x) ((hyperbolicSpace E n₁).hom V).vacElem := by
     simp [homSlice_eq_adapted_slice, f, V, adelicHeisenberg, star_mulVec, dotProduct_mulVec,
@@ -834,7 +840,7 @@ lemma DescentsVanish.integral_frameChar_mul_blockPeriod_eq_zero {T : Set (FinPla
         (blockQuotMeasure o) ∧
       ∫ g, F g ∂ν = ∫ g, ∫ h₂, F (secondBlock o h₂ * g) ∂(stdSpace E n₂).quotMeasure
         ∂blockQuotMeasure o :=
-    integral_quotMeasure_eq_integral_cosetMeasure (stdSpace E n₂).Γ volume volume
+    Subgroup.integral_cutoffMeasure_eq_integral_cosetMeasure (stdSpace E n₂).Γ volume volume
       (isClosedEmbedding_secondBlock o) F_cont.measurable F_inv F_int
   simp only [inner, F_zero] at stages
   exact ⟨stages.left, stages.right.symm⟩
@@ -945,7 +951,7 @@ lemma integral_continuousMap_frameChar_eq_zero {T : Set (FinPlace E)} {Z : Type}
     · intro z z' hz
       funext u
       exact Circle.ext (hz ⟨fun c ↦ c u, by fun_prop⟩ ⟨u, fun _ ↦ rfl⟩)
-  have Λ_zero : Λ = 0 := Λ.ext_on dense fun χ ⟨u, hu⟩ ↦ by simp_all
+  have Λ_zero : Λ = 0 := Λ.ext_on dense fun χ ⟨u, hu⟩ ↦ by simpa [Λ_apply, hu] using hw_zero u
   exact ⟨integrable χ, by simp [← Λ_apply, Λ_zero]⟩
 
 /-- If `x` and `I` are continuous and `secondBlock o`-left-invariant, `x g₀ = movedFrame o 1`, and

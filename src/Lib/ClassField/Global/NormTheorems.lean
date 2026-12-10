@@ -85,7 +85,7 @@ private lemma index_eq_one_of_forall_decompGroup_le {U : Subgroup Γ} [U.Normal]
   -- (`hasPrimeDensity_card_degree_one`); by `h_count` it is the constant `[F : K]`, so
   -- `[F : K] ≤ 1`.
   have h_re_le : (finrank K F : ℂ).re ≤ (1 : ℂ).re :=
-    (hasPrimeDensity_const (K := K) (finrank K F : ℂ)).re_le_re
+    (TauCeti.hasPrimeDensity_const (K := K) (finrank K F : ℂ)).re_le_re
       (hasPrimeDensity_card_degree_one F 1) (.of_forall fun v _ ↦ by simp [h_count v])
   -- The degree `[F : K]` is the index of `U` (`finrank_fixedFieldOf`).
   have h_le : finrank K F ≤ 1 := by simpa using h_re_le
@@ -212,7 +212,7 @@ lemma abelianLift_artinMap_eq_one_iff (a : (𝔸f K)ˣ) :
     refine eq_of_le_of_not_lt (sup_le h_pos_le h_norm_le) fun hlt ↦ ?_
     have h_lt : N.index < W.index := index_strictAnti hlt
     have h_ker_index : N.index = finrank K L := index_ker_abelianLift_comp_artinMap χ
-    lia
+    omega
   -- Membership in `W`, written out, is the right side.
   change a ∈ N ↔ _
   rw [← hW_eq]

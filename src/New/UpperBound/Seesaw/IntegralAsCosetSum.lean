@@ -12,7 +12,6 @@ public import Lib.Weil.Periods.BesselIntegral
 import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
-import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 
 /-!
 # Integrals over a quotient as finite sums over cosets with controlled multiplicity
@@ -149,6 +148,9 @@ lemma lintegral_indicator_inv_coverMultiplicity {S A J : Subgroup (Gf E ι)} [hA
       NNReal) ∂η =
       {x : Gf E ι ⧸ J | coverMultiplicity S A T x ≠ 0}.indicator 1 t := by
   have : DiscreteTopology (Gf E ι ⧸ J) := discreteTopology hJ.isOpen
+  let _ : MulAction S (Gf E ι ⧸ J) := inferInstance
+  let _ : SMul S (Gf E ι ⧸ J) := SemigroupAction.toSMul
+  let _ : HSMul S (Gf E ι ⧸ J) (Gf E ι ⧸ J) := instHSMul
   set R : Set S := {u | u⁻¹ • t ∈ T}
   have hR_meas : MeasurableSet R := ((isOpen_discrete (T : Set (Gf E ι ⧸ J))).preimage
     ((continuous_subtypeVal.comp continuous_inv).smul continuous_const)).measurableSet
@@ -173,7 +175,8 @@ lemma lintegral_indicator_inv_coverMultiplicity {S A J : Subgroup (Gf E ι)} [hA
     rw [hR_mass, indicator_of_mem h_ne, Pi.one_apply, ENNReal.coe_inv (Nat.cast_ne_zero.2 h_ne),
       ENNReal.coe_natCast,
       ENNReal.inv_mul_cancel (Nat.cast_ne_zero.2 h_ne) (ENNReal.natCast_ne_top _)]
-  · simp_all
+  · rw [not_not.mp h_ne, Nat.cast_zero, inv_zero, ENNReal.coe_zero, zero_mul,
+      indicator_of_notMem h_ne]
 
 /-- Let `J` be a level in the finite adelic unitary group `Gf E ι` (an open subgroup of the group
 `stdLevel E ι` of integral points, which has volume one), `T` a finite set of cosets of `J`, and
@@ -409,14 +412,16 @@ lemma _root_.New.Grading.exists_integral_eq_sum_over_cut (A : Subgroup (Gf E ι)
   -- for `Y.besselGroup` on `G E ε`, then apply `integral_eq_sum_over_cut_of_cutoff`.
   have : NeZero (haar : Measure Y.besselGroup) :=
     ⟨fun h ↦ isOpen_univ.measure_ne_zero (haar : Measure Y.besselGroup)
-      ⟨(1 : Y.besselGroup), trivial⟩ (by simp_all)⟩
+      ⟨(1 : Y.besselGroup), trivial⟩ (by rw [h]; rfl)⟩
   let K : TopologicalSpace.PositiveCompacts Y.besselFin :=
     ⟨⟨A.subgroupOf Y.besselFin, hA.isCompact.preimage_val⟩,
       ⟨1, hA.isOpen.preimage_val.interior_eq.ge A.one_mem⟩⟩
   let η : Measure Y.besselFin := haarMeasure K
   obtain ⟨β, hβ_meas, hβ⟩ : ∃ β : G E ε → ENNReal, Measurable β ∧
       ∀ g : G E ε, ∫⁻ r : Y.besselGroup, β (r * g) ∂haar = 1 :=
-    (hasCutoff_of_proper : HasCutoff (haar : Measure Y.besselGroup) (G E ε)).out
+    let ⟨β, hβ⟩ := (hasOrbitCutoff_of_properSMul :
+      HasOrbitCutoff (haar : Measure Y.besselGroup) (G E ε)).exists_isOrbitCutoff
+    ⟨β, hβ.measurable, hβ.lintegral_smul⟩
   exact ⟨∫ g : GInf E ε, a g ∂volume.withDensity (fun g ↦ ∫⁻ u : Y.besselFin, β (g, u) ∂η),
     fun b hf_cont hf_rat hf_int hT_stable hf_supp h_period ↦
       integral_eq_sum_over_cut_of_cutoff A a haarMeasure_self hβ_meas hβ b hf_cont hf_rat hf_int

@@ -35,6 +35,8 @@ and deduces the Albert–Brauer–Hasse–Noether theorem.
   (`New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem`).
 * `New.exists_hasPrimeDensity_addChar_uniformizer`: the values of a character `f` of the quotient by
   `W` at the `ϖ_v` have mean `1 - m` if `f` is trivial and `-m` otherwise, for some `m : ℕ`.
+* `New.exists_localNorm_of_abelianLift_artinAt`: an element of a completion with trivial local
+  symbol is a local norm.
 * `New.albert_brauer_hasse_noether`: a class in H²(Γ, Ωˣ) is zero if it dies at every finite place
   and over a finite extension in which the real places stay real.
 
@@ -99,12 +101,12 @@ variable (Γ) in
 /-- If the field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`New.Ω`,
 the algebraic closure of `ℚ`) as complex conjugation (`New.IsComplexConj`: under some embedding
 `j : Ω →+* ℂ`, `j (c • x)` is the complex conjugate of `j x`). -/
-lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) : ∃ c : Γ, IsComplexConj c := by
+lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) :
+    ∃ c : Γ, IsComplexConj c := by
   -- An extension `j` of the real embedding to `Ω` and its conjugate agree on `K`, so they differ
   -- by an element `c` of `Γ`.
   let j : Ω →+* ℂ := lift Ω w.embedding
-  have h_agree : j.comp (algebraMap K Ω) = (star j).comp (algebraMap K Ω) := by
-    simp [j, InfinitePlace.conjugate_embedding_eq_of_isReal hw]
+  have h_agree : j.comp (algebraMap K Ω) = (star j).comp (algebraMap K Ω) := by aesop
   obtain ⟨c, hc⟩ := exists_apply_smul_eq_of_comp_algebraMap_eq Γ (K := K) j (star j) h_agree
   exact ⟨c, j, hc⟩
 
@@ -159,7 +161,8 @@ omit [TopologicalSpace Γ] in
 private lemma IsComplexConj.smul_mul_eq_one_of_pow_eq_one (hc : IsComplexConj c)
     {N : ℕ} (hN : N ≠ 0) {ζ : Ω} (hζ : ζ ^ N = 1) : (c • ζ) * ζ = 1 := by
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
-  have h_norm : ‖j ζ‖ = 1 := norm_eq_one_of_pow_eq_one (by rw [← map_pow, hζ, map_one]) hN
+  have h_norm : ‖j ζ‖ = 1 :=
+    norm_eq_one_of_pow_eq_one (by rw [← map_pow, hζ, map_one]) hN
   apply j.injective
   simp [hj, conj_mul', h_norm]
 
@@ -316,7 +319,8 @@ private lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
   -- The means are `1 - m g` or `-m g` with `m g : ℕ`, and the positive index is at most their sum
   -- times `[L : K]`, so every `m g` vanishes.
   choose m hm using exists_hasPrimeDensity_addChar_uniformizer (K := K) hW_open hW_pos
-  have h_le : (W.index : ℂ).re ≤ (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
+  have h_le : (W.index : ℂ).re ≤
+      (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
     index_re_le_sum_of_hasPrimeDensity L hW_open h_norm _ hm
   have h_pos : (0 : ℝ) < (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
     (Nat.cast_pos.mpr Nat.card_pos).trans_le h_le
@@ -388,8 +392,7 @@ idele of the norm of `x`. -/
 @[local simp]
 lemma map_adeleNorm_principalIdele (x : Lˣ) :
     (principalIdele x).map (adeleNorm K L) = principalIdele (x.map (Algebra.norm K)) := by
-  ext v : 3
-  simp
+  aesop
 
 /-- For a finite adele `y` of `L` and a finite place `v` of `K`, the `v`-component of the adelic
 norm of `y` is a limit, in the completion of `K` at `v`, of norms of elements of `L`. -/
@@ -400,8 +403,7 @@ lemma adeleNorm_mem_closure {y : 𝔸f L} {v : IsDedekindDomain.HeightOneSpectru
   -- norm.
   have h_cont : Continuous fun y ↦ adeleNorm K L y v := (continuous_evalAt v).comp (by fun_prop)
   have h_on_L (x : L) : adeleNorm K L (algebraMap L (𝔸f L) x) v =
-      algebraMap K (v.adicCompletion K) (Algebra.norm K x) := by
-    rw [adeleNorm_algebraMap]; rfl
+      algebraMap K (v.adicCompletion K) (Algebra.norm K x) := by aesop
   exact map_mem_closure h_cont (denseRange_algebraMap_finAdele y)
     (Set.mapsTo_range_iff.mpr fun x ↦ ⟨x, (h_on_L x).symm⟩)
 
@@ -436,6 +438,22 @@ lemma abelianLift_artinMap_adeleNorm (y : (𝔸f L)ˣ) :
     abelianLift χ (artinMap Γ (Units.map (adeleNorm K L) y)) = 1 := by
   rw [abelianLift_artinMap_eq_finprod, finprod_eq_one_of_forall_eq_one fun _ ↦
     abelianLift_artinAt_eq_one_of_mem_closure adeleNorm_mem_closure]
+
+/-- The kernel of the local symbol consists of local norms. Let L be the field cut out by χ, let w
+be a finite place of L over the place v = `w.below K` of K, and let x be a unit of the completion
+K_v of K at v with `χ (artinAt Γ v x)` trivial. Then there is a unit y of the completion
+`LocField w` of L at w whose local norm to K_v is x. -/
+lemma exists_localNorm_of_abelianLift_artinAt {w : FinPlace L} {x : (LocField (w.below K))ˣ}
+    (hx : abelianLift χ (artinAt Γ (w.below K) x) = 1) :
+    ∃ y : (LocField w)ˣ, localNorm K w y = x := by
+  rw [w.isPlaceOver_placeOver.isPlaceOver_below.abelianLift_artinAt] at hx
+  -- Inside the decomposition group, `χ` kills exactly the elements that come from `Gal(Ω/L)`.
+  have h_ker (g : decompGroup Γ (placeOver w)) :
+      (χ : Γ → QZ) g = 0 ↔ ∃ g' : decompGroup (ker χ) (placeOver w), (ker χ).subtype g' = g := by
+    aesop
+  exact (w.isPlaceOver_placeOver.isNormCompatible (ker χ).subtype 1 (fun _ _ ↦ rfl)
+    (IsScalarTower.algebraMap_apply K L Ω)).exists_localNorm_eq
+    (χ := QZChar.comap (subgroupIncl _) χ) h_ker hx
 
 open InfinitePlace Subgroup Finset Nat SUnit DiscreteModule MulSemiringAction Function
 
@@ -534,7 +552,8 @@ private lemma albert_brauer_hasse_noether_of_normal_prime (α : (unitsModule Γ)
     exists_ker_eq_of_isCyclic ⟨U, hU_open⟩ (isCyclic_of_prime_card (hp := ⟨h_prime⟩) rfl)
   obtain ⟨x, rfl⟩ : ∃ x : Kˣ, α = cyclicClass unitsRep χ (DiscreteUnits.ofBase Γ Ω (.ofMul x)) :=
     ((cyclicClass_spec χ).left α).mp h_res
-  have h_symbol (v : FinPlace K) : abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 :=
+  have h_symbol (v : FinPlace K) :
+      abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 :=
     v.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.mpr (h_dec v.isPlaceOver_placeOver)
   exact (cyclicClass_eq_zero_iff_norm (L := fixedFieldOf (ker χ)) x).mpr
     (exists_map_norm_eq_of_abelianLift_artinAt_eq_one (by rwa [finrank_fixedFieldOf]) h_conj

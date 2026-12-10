@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.Tactic.Monotonicity.Lemmas
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Kernels.ThetaLiftGauge
@@ -153,7 +154,8 @@ lemma IsMarked.neighborCharge_add_of_conjugate (hΛ : D.IsMarked Λ) {ι : Type}
     neighborCharge Λ J σ 1 b + neighborCharge Λ J τ h b = 1 := by
   classical
   have hs := hΛ.star_notMem _ hσ
-  by_cases hb : b ∈ J (inducedPlace σ) <;> simp [neighborCharge, markedIndices, hτ, hσ, hs, hb]
+  by_cases hb : b ∈ J (inducedPlace σ) <;>
+    simp [neighborCharge, markedIndices, hτ, hσ, hs, hb]
 
 /-- Let `J l` be a set of indices for each prime `l`, and let `τ' = -p ^ e τ` be the partner of the
 infinite place `τ` for an exponent `e` in `partnerExponents P.d p`. Suppose that the prime induced
@@ -171,10 +173,11 @@ lemma IsMarked.neighborCharge_ne_zero_or_partner (hΛ : D.IsMarked Λ) {ι : Typ
   have total : neighborCharge Λ J τ 1 b +
       neighborCharge Λ J (P.partner D.towerExp p e τ) h b = 1 := by
     obtain hτ | ⟨rfl, h_partner⟩ := h_inducing
-    · exact hΛ.neighborCharge_add_of_conjugate J (by grind) h_conj h b
+    · exact hΛ.neighborCharge_add_of_conjugate J (by simpa using hτ) h_conj h b
     · rw [add_comm]
-      exact hΛ.neighborCharge_add_of_conjugate J (by grind) (by simp_all) 1 b
-  lia
+      exact hΛ.neighborCharge_add_of_conjugate J (by simpa using h_partner)
+        (by rw [h_conj, star_star]) 1 b
+  omega
 
 /-- Suppose that each component `g l` lies in the double coset `basicDoubleCoset ι l i` of
 `diag(ϖ 1_i, 1)` under the group `localIntGL` of integral invertible matrices, for some `i ≤ 𝔯`.
@@ -199,9 +202,10 @@ lemma IsMarked.exists_eq_mul_neighborDiagonal_mul (hΛ : D.IsMarked Λ) {ι : Ty
       simp [← v_algebraMap_eq_valuation, ← hΛ.valuation_natCast_eq_exp_neg_one l.property]
     rw [neighborDiagonal, ← basicDoubleCoset_eq (diagGL_ite_mem_basicDoubleCoset h_unif (J l)),
       hJ l l.property]
-    simp_all
+    exact hg l
   have h_decomp (l : Λ) :
-      ∃ a ∈ localIntGL ι l.val, ∃ b ∈ localIntGL ι l.val, g l = a * neighborDiagonal p Λ J l * b :=
+      ∃ a ∈ localIntGL ι l.val, ∃ b ∈ localIntGL ι l.val,
+        g l = a * neighborDiagonal p Λ J l * b :=
     DoubleCoset.mem_doubleCoset.1 (h_coset l)
   choose a ha b hb h_eq using h_decomp
   exact ⟨J, a, b, fun l hl ↦ (hJ l hl).trans_le (hi _), ha, hb, funext h_eq⟩
@@ -243,7 +247,7 @@ lemma IsMarked.map_ofSplitPlaces_neighborDiagonal (hΛ : D.IsMarked Λ) {ι : Ty
     star_star]
   congr! 2 with b
   simp only [neighborExponent, markedIndices, mem_filter, mem_univ, true_and]
-  grind
+  grind [hΛ.star_notMem, star_star]
 
 /-- Let `Λ` be a marked set of primes (`D.IsMarked Λ`). For any `J` and `j`, the sum over places `τ`
 of `∑ b, neighborExponent Λ J τ b` times `D.lastEntry (j + 1) τ` is `0`: the weights on `X_{j+1}`
@@ -281,7 +285,7 @@ lemma IsMarked.sum_neighborExponent_add_neighborCharge_le (hΛ : D.IsMarked Λ) 
   have h_inducing (τ : D.Φ) (hτ : τ ∈ placesInducing Λ) : ∑ h, ∑ c, ∑ b,
       cost τ h.val ((T τ).val h c b) ≤
       (if τ ∈ D.aPlaces then D.a else 0) + r * D.lowColumns j τ := by
-    have h_mem : inducedPlace τ ∈ Λ := by grind
+    have h_mem : inducedPlace τ ∈ Λ := by simpa using hτ
     have h_box (h : ℕ) (b : D.X (j + 1)) : cost τ h b =
         (if b ∈ J (inducedPlace τ) then 1 else 0) +
           if h = 1 ∧ b ∉ J (inducedPlace τ) then 1 else 0 := by
@@ -292,11 +296,12 @@ lemma IsMarked.sum_neighborExponent_add_neighborCharge_le (hΛ : D.IsMarked Λ) 
   have h_other (τ : D.Φ) (hτ : τ ∉ placesInducing Λ) (h : ℕ) (b : D.X (j + 1)) :
       cost τ h b = 0 := by
     simp only [cost, neighborCharge, neighborExponent, hτ, false_and, false_or, ite_false]
-    grind
+    split_ifs <;> simp
   calc ∑ τ, ∑ h, ∑ c, ∑ b, cost τ h.val ((T τ).val h c b)
       = ∑ τ ∈ placesInducing Λ, ∑ h, ∑ c, ∑ b, cost τ h.val ((T τ).val h c b) :=
         (sum_subset (subset_univ _) fun τ _ hτ ↦ by simp [h_other τ hτ]).symm
-    _ ≤ ∑ τ ∈ placesInducing Λ, ((if τ ∈ D.aPlaces then D.a else 0) + r * D.lowColumns j τ : ℝ) :=
+    _ ≤ ∑ τ ∈ placesInducing Λ,
+          ((if τ ∈ D.aPlaces then D.a else 0) + r * D.lowColumns j τ : ℝ) :=
         sum_le_sum h_inducing
     _ = _ := by simp [sum_heckeScalingExponent, sum_add_distrib, mul_sum, inter_comm, mul_comm]
 
@@ -395,7 +400,9 @@ lemma IsMarked.notMem_asIdeal (hQ : p.Coprime ϑ.normQ) (hΛ : D.IsMarked Λ)
   have h_MN : ↑(D.M * D.N) ∉ l.asIdeal := by rwa [l.natCast_mem_iff_dvd (hΛ.natCast_mem_asIdeal hl)]
   rw [Nat.cast_mul, ← piM_mul_star, l.isPrime.mul_mem_iff_mem_or_mem,
     l.isPrime.mul_mem_iff_mem_or_mem, not_or, not_or] at h_MN
-  simp_all
+  obtain ⟨⟨h_piM, h_piMBar⟩, h_N⟩ := h_MN
+  refine ⟨h_level, h_piM, ?_, h_N⟩
+  simpa using h_piMBar
 
 /-- Let `Λ` be a marked set of primes above a prime `p` coprime to the level of `ϑ`. At `l ∈ Λ` the
 base change `x ↦ ν(x/x̄)` of the twist `ν = rankTwist` of the character of each lift of the chain,
@@ -620,7 +627,8 @@ where the rank grows by `t + 1` at each lift. Put `z = p ^ h` and `q = z ^ 2` wi
 `p ^ (f r t)`. -/
 lemma pow_mul_pow_choose_two_dvd {h i r : ℕ} (h_le_f : 2 * h ≤ D.f) (hi : i ≤ r) (hr : r ≤ D.t) :
     (p ^ h) ^ ((D.t + 1) * i) * ((p ^ h) ^ 2) ^ i.choose 2 ∣ p ^ (D.f * r * D.t) := by
-  have h_choose : i + 2 * i.choose 2 = i * i := by induction i <;> grind [Nat.choose_one_right]
+  have h_choose : i + 2 * i.choose 2 = i * i := by
+    induction i <;> grind [Nat.choose_one_right]
   have h_power : (p ^ h) ^ ((D.t + 1) * i) * ((p ^ h) ^ 2) ^ i.choose 2 =
       p ^ (h * (D.t * i + i * i)) := by
     rw [← h_choose]
@@ -723,7 +731,7 @@ lemma IsWeakChainDatum.exists_sum_heckeSplit_chain_eq_pow_smul (H : IsWeakChainD
     calc ∑ i' ≤ r, ((∑ i ∈ Icc i' r, c i * d i i' : embValRing) : ℂ) • T (e + 1) i' (Θ (F φ))
         = ∑ i ≤ r, (c i : ℂ) • ∑ i' ≤ i, (d i i' : ℂ) • T (e + 1) i' (Θ (F φ)) := by
           simp only [smul_sum, smul_smul]
-          rw [sum_comm' (t' := Iic r) (s' := fun i' ↦ Icc i' r) (by simp; lia)]
+          rw [sum_comm' (t' := Iic r) (s' := fun i' ↦ Icc i' r) (by simp; omega)]
           simp [sum_smul]
       _ = (p : ℂ) ^ (D.f * r * D.t) • Θ (∑ i ≤ r, (c i : ℂ) • T e i (F φ)) := by
           rw [map_sum, smul_sum]
@@ -975,7 +983,7 @@ lemma IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator (H : IsWeakChain
         refine hΛ.ω_heckeSplit_mem_raises ϑ.toTameChar j l hl_split i fun u hu ↦ ?_
         refine t_raises x hx _ hj fun l' ↦ ?_
         obtain rfl | h_ne := eq_or_ne l' l
-        · have h_one : g l' = 1 := by grind
+        · have h_one : g l' = 1 := by simpa using hg l'
           simpa [hl, h_one] using ⟨i, hi, hu⟩
         · simpa [h_ne] using hg l'
       have h_scalar (i : ℕ) :
@@ -985,7 +993,7 @@ lemma IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator (H : IsWeakChain
       simp only [List.map_cons, List.sum_cons, mul_apply_eq_comp, LinearMap.sum_apply,
         LinearMap.smul_apply, map_sum, map_smul]
       refine sum_mem fun i hi ↦ smul_mem_raises _ (h_coset i (mem_Iic.1 hi)) ?_
-      grind
+      exact (h_scalar i).trans_eq (by simp [β, add_assoc])
 
 /-- Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)`
 of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. Let
@@ -1004,7 +1012,8 @@ theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum �
   -- Move one of the `m` copies of `Y` into the datum of each lift, then bound the chain by the
   -- bounds for the new data.
   let Y : Module.End embValRing D.SourceForm := (Λ.attach.toList.map hΛ.scaledHeckeOperator).prod
-  choose t ht using fun j ↦ H.exists_lift_eq_chain_scaledHeckeOperator hQ hΛ j Λ.attach.nodup_toList
+  choose t ht using fun j ↦
+    H.exists_lift_eq_chain_scaledHeckeOperator hQ hΛ j Λ.attach.nodup_toList
   have h_chain (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
       chain (D.liftKernel ϑ) (fun j ↦ t j (D.translateDatum x j)) j v =
         chain (D.liftKernel ϑ) (D.translateDatum x) j ((Y ^ j) v) := by
@@ -1022,6 +1031,7 @@ theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum �
   refine GaugeLe.restrictToY D hp_N ?_
   refine H.gaugeLe_chain hQ t (fun j x hx a b hb ↦ (ht j x hx).1 a b (D.isLevel_levelX.le hb))
     1 (fun x hx j hj ↦ ?_) hv_gauge
-  simpa [← Nat.cast_sum, sum_attach, -List.map_subtype, Prod.mk_one_one] using (ht j x hx).2.2 1 hj
+  simpa [← Nat.cast_sum, sum_attach, -List.map_subtype, Prod.mk_one_one] using
+    (ht j x hx).2.2 1 hj
 
 end New.Data

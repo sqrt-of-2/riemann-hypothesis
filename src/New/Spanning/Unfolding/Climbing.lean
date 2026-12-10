@@ -5,13 +5,13 @@ import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Unfolding.Terms
 import Lib.Adelic.Adeles.StrongApproximation
+import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 import Lib.Adelic.Unitary.CongruenceLevels
 import Lib.Base
 import New.Spanning.RemainingTerms.BorderedDeterminant
 import New.Spanning.Unfolding.AmplitudeSums
 import New.Spanning.Unfolding.CutoffIntegral
 import New.Spanning.Unfolding.Packing
-import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 
 /-!
 # Residue lifts, lattice charts and common flag vectors: which filling terms contribute
@@ -168,7 +168,8 @@ lemma mem_vectorFixer {i : Fin 2} {w : S.chosenPlaces i} {d : S.FrameVector w} {
 /-- To fix a vector modulo the chosen place `w` is to fix it by the component at `w`. -/
 lemma mem_vectorFixer_false {i : Fin 2} {w : S.chosenPlaces i}
     {v : {v : Fin (𝔰.ϱ + 1) → ResField (w : FinPlace E) // v ≠ 0}} {s : S.ResidueGL} :
-    s ∈ S.vectorFixer w (false, v) ↔ (s i w).val *ᵥ frameImage 1 *ᵥ v.val = frameImage 1 *ᵥ v.val :=
+    s ∈ S.vectorFixer w (false, v) ↔
+      (s i w).val *ᵥ frameImage 1 *ᵥ v.val = frameImage 1 *ᵥ v.val :=
   .rfl
 
 /-- To fix a vector modulo the conjugate of `w` is to fix, by the inverse transpose of the component
@@ -187,6 +188,7 @@ lemma mem_vectorFixer_true {i : Fin 2} {w : S.chosenPlaces i}
   -- The inverse adjoint is the conjugate of the inverse transpose by `J⁻¹`.
   change (J⁻¹ * invTransposeGL (s i w) * J⁻¹⁻¹) • x = x ↔ invTransposeGL (s i w) • J • x = J • x
   rw [inv_inv, mul_smul, mul_smul, inv_smul_eq_iff]
+
 
 /-- The element `s` meets at the place `p` of `E` above `M`: modulo `p`, the span of the frame and
 its image under `s` share a nonzero vector. -/
@@ -439,7 +441,7 @@ lemma tsum_indicator_smul_eq_tsum_stabilizer {H X : Type*} [Group H] [MulAction 
       ∑' u : stabilizer H (a x • x), f (a x • x) (u * a x) := by
   classical
   have h_mem (u : H) : u • a x • x = a (u • a x • x) • u • a x • x ↔ u • a x • x = a x • x := by
-    simp_all
+    rw [ha (u • a x • x), ← mul_smul, Quotient.sound (s := orbitRel H X) (mem_orbit x _), ← ha]
   calc _ = ∑' u : H, {z : X | z = a z • z}.indicator 1 ((u * a x) • x) *
         f ((u * a x) • x) (u * a x) := ((Equiv.mulRight (a x)).tsum_eq _).symm
     _ = ∑' u : H, (stabilizer H (a x • x) : Set H).indicator
@@ -485,11 +487,9 @@ lemma integral_besselKernel_eq_zero_of_not_charsAgree {γ : S.G E} (side : FullO
       ((S.unipotentChar (S.ratToFin u))⁻¹ * S.unipotentChar (S.ratToFin u')) •
         S.besselKernel side γ y := by
     rw [← besselKernel_besselU_mul hu hu', mul_inv_eq_of_eq_mul h_comm]
-  let : SMulInvariantMeasure Γ (InfinitePlace E → 𝔰.G₁) volume :=
-    ⟨fun γ s _ ↦ measure_preimage_mul _ γ.val s⟩
-  rw [← hβ.integral_orbitMeasure h_inv]
-  exact integral_quotMeasure_eq_zero_of_twist volume (fun g hg ↦ h_inv ⟨g, hg⟩)
-    continuous_besselKernel (by simp [unipotentChar]) (mt eq_of_inv_mul_eq_one h_ne) h_twist
+  rw [← hβ.integral_cutoffMeasure continuous_besselKernel.measurable h_inv]
+  exact Subgroup.integral_cutoffMeasure_eq_zero_of_twist volume continuous_besselKernel
+    (fun g hg ↦ h_inv ⟨g, hg⟩) (by simp [unipotentChar]) (mt eq_of_inv_mul_eq_one h_ne) h_twist
 
 /-- Let `E` contain a primitive root of unity of order `5040`, let the filling data satisfy the
 standing hypotheses `S.IsAdmissible`, and let `T` be a set of rational elements that is stable under
@@ -603,8 +603,10 @@ lemma PairOccursInColumnsAt.of_le
     (h_start : PairOccursInColumnsAt P P' μ μ' j) (hjl : j ≤ l) :
     PairOccursInColumnsAt P P' μ μ' l := by
   induction l using Fin.induction with
-  | zero => simp_all
-  | succ i ih => grind
+  | zero => rwa [Fin.le_zero_iff.1 hjl] at h_start
+  | succ i ih =>
+    obtain rfl | h_lt := hjl.eq_or_lt
+    exacts [h_start, h_step i (ih (le_castSucc_iff.2 h_lt))]
 
 /-- If every linear form `m` that kills the columns of index below `j` of `P` and `P'` takes the
 same value on `μ` times column `j` of `P` and `μ'` times column `j` of `P'`, then some vector lies
@@ -727,7 +729,7 @@ lemma CharsAgree.mul_star_ne_zero_of_isTopIndex (h_agree : S.CharsAgree γ) {x y
     {j : Fin (𝔰.ϱ + 1)} (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y) (hx : x ≠ 0)
     (h_top : IsTopIndex x y j) : x j * star (x j) ≠ 0 := by
   obtain hxj | hyj : x j ≠ 0 ∨ y j ≠ 0 := h_top.ne_zero_or_ne_zero hx
-  · simp_all
+  · exact mul_ne_zero hxj (star_ne_zero.2 hxj)
   · simp [h_agree.mul_star_eq_of_isTopIndex hxy h_top, hyj]
 
 end New.Filling
@@ -753,7 +755,8 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
 conjugate first, `S.actionAt (S.reduction k) w` is the integral matrix of `k` reduced entrywise by
 `S.reduceAboveM w`. -/
 lemma actionAt_reduction (k : S.latticeStabilizer) (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool) :
-    S.actionAt (S.reduction k) w = (intGL.map (S.reduceAboveM w) ⟨k.val.val, k.property⟩).val := by
+    S.actionAt (S.reduction k) w =
+      (intGL.map (S.reduceAboveM w) ⟨k.val.val, k.property⟩).val := by
   rw [actionAt, ← intGL_map_reduceAboveM]
 
 /-- The action modulo a place `w` above `M` is multiplicative. -/
@@ -814,7 +817,8 @@ lemma exists_eichler_mem_latticeStabilizer (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x
   obtain ⟨u, hu, hu_sum, hu_eq⟩ := exists_mem_besselU_eq_eichlerMap a x r hv hx hm
   let u' : S.GFin := U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
   have hu'_sum : simpleRootSum u' = (simpleRootSum u : Ô E) := (map_sum (Ô E).subtype _ _).symm
-  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by simp_all, fun w hw ↦ ?_⟩
+  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by rw [hu'_sum, hu_sum, Subring.coe_mul],
+    fun w hw ↦ ?_⟩
   change u.val.val.map (S.reduceAboveM w) = _
   -- The last term of `eichlerMap` carries the factor `star x`, so it vanishes modulo `w`.
   have h_x (k) : S.reduceAboveM w (star (r • frameImage 1 *ᵥ x) k) = 0 := by
@@ -920,7 +924,8 @@ lemma vecMul_frameImage_dotProduct_cons_init_eq_of_agrees {k : S.latticeStabiliz
     refine eq_of_forall_actionAt_eq b fun q ↦ ?_
     obtain rfl | hq := eq_or_ne q p
     · -- Both sides are `γ + r (f x) (m γ)`.
-      have h_vec : γ *ᵥ frameImage 1 *ᵥ y = frameImage 1 *ᵥ x := by rw [hxy, ← frameImage_mulVec]
+      have h_vec : γ *ᵥ frameImage 1 *ᵥ y = frameImage 1 *ᵥ x := by
+        rw [hxy, ← frameImage_mulVec]
       simp [actionAt_mul, hu_at, hu'_at, ← hγ, add_mul, mul_add, vecMulVec_mul, mul_vecMulVec,
         h_vec]
     · simp [actionAt_mul, hu_ne q hq, hu'_ne q hq]
@@ -985,7 +990,7 @@ lemma meetNorm_le_genIndex_star {s : S.ResidueGL} {δ : Ô E} (h_unit : IsUnit (
   -- The index is `|Ô / δ|`, and `Ô / δ` maps onto the product of the residue fields at the set `A`
   -- of places where `s` meets.
   have h_index : genIndex (star (δ : 𝔸f E)) = Nat.card (Ô E ⧸ Ideal.span {δ}) := by
-    simpa using genIndex_eq_card isOpen_Ô isCompact_Ô δ.property (by grind)
+    simpa using genIndex_eq_card isOpen_Ô isCompact_Ô δ.property (by simpa using h_unit)
   have h_finite : Finite (Ô E ⧸ Ideal.span {δ}) := finite_of_card_ne_zero
     (Nat.cast_ne_zero.1 (h_index.symm.trans_ne (genIndex_pos h_unit.unit).ne'))
   let A : Finset ((Σ i : Fin 2, S.chosenPlaces i) × Bool) := {w | S.MeetsAt s w}
@@ -1037,7 +1042,8 @@ lemma reduceAboveM_det_eq_zero_of_meetsAt {k : S.latticeStabilizer} (hk : S.Agre
   rw [h_red] at hxy
   -- Modulo `w`, `Q` kills `(x, -y)`, and only the two last columns of `Q` take part in the product.
   have h_ker : Q.map (S.reduceAboveM w) *ᵥ (x ⊕ᵥ -y) = 0 := by
-    simp [hQ, ← mulVec_mulVec, ← submatrix_map, mulVec_neg, hxy, fromCols_map, -Bool.cond_eq_ite]
+    simp [hQ, ← mulVec_mulVec, ← submatrix_map, mulVec_neg, hxy, fromCols_map,
+      -Bool.cond_eq_ite]
   have h_ker_last : (S.reduceAboveM w).mapMatrix (Q.submatrix id (lastIndices 𝔰 ρ)) *ᵥ
       ((x ⊕ᵥ -y) ∘ lastIndices 𝔰 ρ) = 0 := by
     simpa [funext_iff, mulVec_eq_sum, sum_univ_castSucc, reindex_equiv ρ.symm, lastIndices, h_left,
@@ -1045,7 +1051,7 @@ lemma reduceAboveM_det_eq_zero_of_meetsAt {k : S.latticeStabilizer} (hk : S.Agre
   have h_last : x 𝔰.top = 0 ∧ y 𝔰.top = 0 := by
     simpa [lastIndices, funext_iff, reindex_equiv ρ.symm] using
       eq_zero_of_mulVec_eq_zero (by rwa [← RingHom.map_det]) h_ker_last
-  simp_all
+  exact not_and_or.2 h_not_both h_last
 
 /-- Let `k` stabilize the lattice, and let its reduction agree: integral unipotent `u`, `u'` with
 `u k ≡ k u'` modulo `M`, the product of the two level primes, have the same unipotent character. Let
@@ -1172,7 +1178,7 @@ lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰
     rintro rfl
     exact hy_ne (frameImage_mulVec_eq_zero_iff.1 (by simpa using hxy.symm))
   obtain ⟨l, hl, -, hyl⟩ := h_agree.exists_coords_ne_zero_of_common_vector h_least hxy hx
-  simp_all
+  exact hyl (h_above l hl)
 
 /-- Let the characters of `γ` agree, and let `S.termDisc γ = 0`, which says that the spans of the
 frame `f` and of `γ f` share a nonzero vector. Then `γ` has a cell rank `j`. That is, for one `ζ`

@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.Topology.Connected.Separation
@@ -115,7 +116,7 @@ lemma le_natAbs_descentPair_jump_and_le {j : ℕ} (hj : j ∈ D.LiftIndex) (σ :
   have ht_le : D.k + D.t + 1 ≤ D.halfGap := D.k_add_t_add_one_le_halfGap
   have h_gap := D.gap_eq_two_mul_halfGap
   have hi_bound : D.gap ≤ i * D.gap ∧ i * D.gap ≤ D.m * D.gap :=
-    ⟨Nat.le_mul_of_pos_left _ (by lia), Nat.mul_le_mul_right _ (by lia)⟩
+    ⟨Nat.le_mul_of_pos_left _ (by omega), Nat.mul_le_mul_right _ (by omega)⟩
   have hj_bound : D.gap ≤ j * D.gap ∧ j * D.gap ≤ D.m * D.gap :=
     ⟨Nat.le_mul_of_pos_left _ hj_pos, by gcongr⟩
   have h_apart : i * D.gap ≤ j * D.gap ∨ (j + 1) * D.gap ≤ i * D.gap :=
@@ -126,7 +127,7 @@ lemma le_natAbs_descentPair_jump_and_le {j : ℕ} (hj : j ∈ D.LiftIndex) (σ :
   obtain hσ | hσ : (cmSign σ : ℤ) = 1 ∨ (cmSign σ : ℤ) = -1 := Int.isUnit_iff.1 (cmSign σ).isUnit
   all_goals
     rw [hσ] at hu
-    lia
+    omega
 
 /-- Let `D` be admissible data, `1 ≤ j ≤ m = D.m` and `σ` a complex embedding of the CM field `D.E`
 over the infinite place `v`. The jumps (Hodge–Tate weights) of the `j`-th descent pair at `σ` are
@@ -213,8 +214,8 @@ lemma isMainSummandWeights_mainPair {p : D.CriticalPair} {j : ℕ} (hp : p.IsMai
   have ht : D.t = 5 * D.r := rfl
   obtain ⟨_, _⟩ := hp.z_mem
   refine
-    { rank_mem := ⟨le_rfl, by lia⟩
-      t_le := by lia
+    { rank_mem := ⟨le_rfl, by omega⟩
+      t_le := by omega
       low_or_high := ⟨j, hp.j_mem.2, fun σ _ hu ↦
         .inr (abs_mainPair_weight_add_liftWeight_le hp σ (mem_singleton.1 hu))⟩
       card_small_le σ := by
@@ -249,7 +250,7 @@ lemma apply_one_eq_of_heckePolyEval_eq (r_pos : 0 < Fintype.card r) (n_pos : 0 <
       heckePolyEval n w s X = qPochhammer w.q t (α * X) * heckePolyEval r w z (β * X)) :
     s 1 = β * z 1 + (∑ i ∈ Finset.range t, (w.q : ℂ) ^ i) * α * z 0 := by
   have deriv_eq : -deriv (fun X ↦ heckePolyEval n w s X) 0 = -deriv (fun X ↦
-      qPochhammer w.q t (α * X) * heckePolyEval r w z (β * X)) 0 := by simp_all
+      qPochhammer w.q t (α * X) * heckePolyEval r w z (β * X)) 0 := by rw [funext h_eq]
   simp (disch := fun_prop) only [heckePolyEval, qPochhammer, smul_eq_mul, deriv_fun_mul,
     deriv_fun_finsetProd, deriv_fun_sum, deriv_fun_pow] at deriv_eq
   simpa [← sum_mul, zero_pow_eq, n_pos, r_pos, sum_range_succ'] using deriv_eq
@@ -281,8 +282,7 @@ lemma IsRepOfType.isMainSummandLike_twistByChar [PadicIso ℓ]
   have ψ_inv_eq_one : ∀ w : FinPlace D.E, ¬D.IsChosen w → O.tamePart⁻¹ w = 1 := by
     obtain ⟨j, -, _ : O.tamePart = D.chiMLocal ^ (j : ℤ) * (1 : D.Twist).tamePart⟩ :=
       hO.exists_tamePart_eq_chiMLocal_zpow_mul
-    intro w hw
-    simp [hψ, D.chiMLocal_eq_one_of_not_isChosen hw, show (1 : D.Twist).tamePart w = 1 from rfl]
+    aesop
   have h_weight_eq : (O.rankDiff - 1 : ℕ) + (2 * a - 0) = (card r - 1 : ℕ) := by
     grind [IsLiftSetting]
   have h_type (σ : D.E →+* ℂ) (u : ℤ) : u + -(O.hasWeight.inv.toAlgebraic 0 a).val.2.toAdd σ =
@@ -439,7 +439,7 @@ lemma exists_isMainSummand_of_isRepOfType (ι : PadicIso ℓ) [DecidableEq n]
       (nhds (string g)) := tendsto_mostFrobeniiAt string
   have trace_eq := tendsto_nhds_unique_of_eventuallyEq lim_lift (lim_summand.add lim_string)
     (((eventually_trace_frob_eq_of_hasLiftHeckePolynomial ι hO ha hμ hy_lifts hy_eig).filter_mono
-      inf_le_left).mono fun x hx ↦ by grind)
+      inf_le_left).mono fun x hx ↦ by simpa only [mul_neg] using hx)
   simpa [TameChar.invAvatar, Units.smul_def] using trace_eq
 
 /-- Let the weight `(d, κ)` give at each infinite place `v` of the CM field `D.E` (the type `D.Φ`) a
@@ -463,7 +463,7 @@ lemma map_jumps_sub_eq_map_targetParameter {d : D.Φ → ℕ → ℕ} {κ : D.Φ
     grind [Data.rowIndexOfNumber, paramW, decreasingPosition_paramW, Multiset.mem_range]
   simp only [Function.comp_apply, cmSign, Nat.cast_sum, apply_ite Units.val, Units.val_neg,
     Units.val_one]
-  grind
+  grind [Data.t, D.r_odd]
 
 /-- A nonzero function with Hecke polynomial `Q w` at every split place `w` off the chosen places
 and their conjugates is an eigenform for the system `Q`. -/
@@ -596,7 +596,8 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
         p (w, 1) = -(heckePoly w.q (card D.RowIndex) fun i : ℕ ↦ p (w, i)).coeff (D.r - 1) := by
       rw [card_rowIndex]
       simp [Nat.sub_sub_self D.r_odd.pos]
-    simpa only [h_trace, h_hecke, map_neg, id_eq] using (hR.tendsto_charpoly_coeff g (D.r - 1)).neg
+    simpa only [h_trace, h_hecke, map_neg, id_eq] using
+      (hR.tendsto_charpoly_coeff g (D.r - 1)).neg
   · -- the shifted jumps are those of `isMainSummandWeights_descentPair`
     have h_weight (v : D.Φ) : O.weight v = -D.liftWeight j v := rfl
     have h_rankDiff : O.rankDiff = D.t := by simp [DescentPair.rankDiff]

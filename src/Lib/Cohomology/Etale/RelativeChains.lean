@@ -101,7 +101,7 @@ instance : HasFlatValues (relFreeAb U) := by
   exact .of_retract s _ hs
 
 /-- For set-valued functors X, Y, the map ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y] sending [(x, y)] to [x] ⊗ [y]. -/
-noncomputable def freeAb.prod (X Y : C ⥤ Type 1) : freeAb (X ⊗ Y : C ⥤ Type 1) ⟶ abTensor (freeAb X) (freeAb Y) :=
+def freeAb.prod (X Y : C ⥤ Type 1) : freeAb (X ⊗ Y : C ⥤ Type 1) ⟶ abTensor (freeAb X) (freeAb Y) :=
   desc (fun _ x ↦ FreeAddCommGroup.of x.1 ⊗ₜ FreeAddCommGroup.of x.2) fun _ _ _ _ ↦ rfl
 
 /-- The map `ℤ[V × V'] → ℤ[V] ⊗ ℤ[V']`, `[(x, y)] ↦ [x] ⊗ [y]`, is an isomorphism. -/
@@ -136,7 +136,8 @@ lemma relFreeAb.mem_of_map_eq_zero (φ : freeAb V' ⟶ N) {A : C} (S : AddSubgro
     -- for `y` in `U(A)`, `l [y] = 0`: a preimage `x` of `y` under `u` has `u x ∈ U(A)`, and with no
     -- preimage `l [y] = 0` by definition
     refine dite_eq_right_iff.2 fun hx ↦ (eq_zero_iff _).2 (h_over _ ?_)
-    grind
+    rw [hx.choose_spec]
+    exact y.property
   obtain ⟨s, hs⟩ : freeAb.map u A t ∈ (freeAb.map U.ι A).hom.range := (eq_zero_iff _).1 ht
   refine (eq_zero_iff _).1 ?_
   calc mk' S (φ A t) = l (freeAb.map u A t) := (DFunLike.congr_fun h_fac t).symm
@@ -157,10 +158,7 @@ def locallyZero (F N : AbFunctor C) (A : C) : AddSubgroup (N.obj A) :=
     -- `0` is locally zero: every map kills it.
     ⟨0, IsCohomDense.of_top_le fun _ _ _ ↦ map_zero (N.map _).hom⟩
     -- a difference dies where both sections die, and that intersection is dense
-    fun _ hs _ ht ↦ (hs.inf ht).mono fun _ _ h_both ↦ (N.map _).hom.ker.add_mem h_both.1 (by
-      simp_all only [Set.mem_ofPred_eq, Subfunctor.min_obj, Subfunctor.preimage_obj,
-        Functor.comp_obj, Set.mem_inter_iff, Set.mem_preimage, yoneda_obj_obj, neg_mem_iff, mem_ker]
-      exact h_both.2)
+    fun _ hs _ ht ↦ (hs.inf ht).mono fun _ _ h_both ↦ (N.map _).hom.ker.add_mem h_both.1 (by aesop)
 
 /-- If every section of N is locally zero for F (`New.Variety.locallyZero`), then Ext^n(N, F) = 0
 for all n. -/
@@ -214,7 +212,8 @@ lemma isCohomEquiv_of_locallyZero
     -- elaboration times out.
     (isCohomEquiv_quotient_of_acyclic (kerComplex_shortExact onto_surj) ker_acyclic :)
   have cok_acyclic n : Subsingleton (H (abCoker α) F n) :=
-    subsingleton_of_forall_eq 0 (cohomology_eq_zero_of_locallyZero (fun A ↦ Quot.ind (h_coker A)) n)
+    subsingleton_of_forall_eq 0
+      (cohomology_eq_zero_of_locallyZero (fun A ↦ Quot.ind (h_coker A)) n)
   have eqv_incl : IsCohomEquiv F (kerComplex (abCoker.π α)).f :=
     (isCohomEquiv_iff_subsingleton
       (kerComplex_shortExact (α := abCoker.π α) fun _ ↦ mk_surjective)).2 cok_acyclic
@@ -323,7 +322,7 @@ lemma shortExact_triple (U : Subfunctor V) [Mono u] :
     · -- the composite vanishes on generators, which land in the image of `u`
       exact mem_of_mk_mem (.comap _ (ker _)) fun x ↦ mk_eq_zero (by simp)
     · -- the kernel lies in the image: apply `mem_of_map_eq_zero` to the identity of `V`
-      refine mem_of_map_eq_zero (𝟙 V) (π U) (range _) (by simp_all) ?_
+      refine mem_of_map_eq_zero (𝟙 V) (π U) (range _) (by bound) ?_
       rintro y (⟨x, rfl⟩ | hy)
       · exact ⟨mk _ x, rfl⟩
       · exact ⟨0, (mk_eq_zero hy).symm⟩
@@ -379,7 +378,11 @@ lemma range_homOfLe_eq_preimage_of_inf_eq {D : Subfunctor V} (hD : A ⊓ B = D) 
     range (homOfLe (hD.ge.trans inf_le_right)) = A.preimage B.ι := by
   subst D
   ext c x
-  simp
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact y.property.1
+  · intro hx
+    exact ⟨⟨x.val, hx, x.property⟩, rfl⟩
 
 /-- For subfunctors `A`, `B` of `V` with `A ⊓ B = D`, the restriction and quotient maps form a short
 exact sequence `0 → ℤ[D]/ℤ[U ∩ D] → ℤ[B]/ℤ[U ∩ B] → ℤ[B]/ℤ[(A ∪ U) ∩ B] → 0`. -/
@@ -413,7 +416,8 @@ private lemma relFreeAb.pull_hom_contravariant_id {S S' : ShortComplex (AbFuncto
     (hS : S.ShortExact) (hS' : S'.ShortExact) (F : AbFunctor C)
     (τ₁ : S'.X₁ ⟶ S.X₁) (τ₂ : S'.X₂ ⟶ S.X₂) (τ₃ : S'.X₃ ⟶ S.X₃)
     (comm₁₂ : τ₁ ≫ S.f = S'.f ≫ τ₂) (comm₂₃ : τ₂ ≫ S.g = S'.g ≫ τ₃) :
-    (contravariant hS F).Hom (contravariant hS' F) (H.map F τ₃) (H.map F τ₂) (H.map F τ₁) :=
+    (contravariant hS F).Hom (contravariant hS' F)
+      (H.map F τ₃) (H.map F τ₂) (H.map F τ₁) :=
   have h := pull_hom_contravariant hS hS' (.id F) ⟨τ₁, τ₂, τ₃, comm₁₂, comm₂₃⟩
   ⟨fun n x ↦ by simpa only [id_pull] using h.comm_f n x,
    fun n x ↦ by simpa only [id_pull] using h.comm_g n x,
@@ -429,12 +433,14 @@ private lemma relFreeAb.gluing_chase {S S' : ShortComplex (AbFunctor C)} {F : Ab
     (comm₁₂ : τ₁ ≫ S.f = S'.f ≫ τ₂) (comm₂₃ : τ₂ ≫ S.g = S'.g ≫ τ₃)
     (h_exc : IsCohomEquiv F τ₃)
     (h_vanish : ∀ n < d, Subsingleton (H S'.X₁ F n)) :
-    (∀ n ≤ d, ∀ {z : H S.X₂ F n}, H.map F τ₂ n z = 0 → H.map F S.f n z = 0 → z = 0) ∧
+    (∀ n ≤ d, ∀ {z : H S.X₂ F n},
+      H.map F τ₂ n z = 0 → H.map F S.f n z = 0 → z = 0) ∧
     (∀ (xB : H S'.X₂ F d) (xA : H S.X₁ F d),
       H.map F τ₁ d xA = H.map F S'.f d xB →
       ∃ z : H S.X₂ F d, H.map F τ₂ d z = xB ∧ H.map F S.f d z = xA) :=
   have ladder := pull_hom_contravariant_id hS hS' F τ₁ τ₂ τ₃ comm₁₂ comm₂₃
-  ⟨fun n hn _ hzB hzA ↦ longExactSeq_eq_zero_of_maps ladder hn (h_exc n).injective h_vanish hzB hzA,
+  ⟨fun n hn _ hzB hzA ↦
+      longExactSeq_eq_zero_of_maps ladder hn (h_exc n).injective h_vanish hzB hzA,
     fun xB xA h_compat ↦
       ladder.exists_preimage (h_exc d).surjective (h_exc _).injective xB xA h_compat⟩
 
@@ -455,7 +461,8 @@ private lemma relFreeAb.mayerVietoris_step {F : AbFunctor C} {d : ℕ}
         H.map F (restrict U (le_sup_left.trans hAB.le)) d z = xA) := by
   have hB : B ≤ E := le_sup_right.trans hAB.le
   have hA : A ≤ E := le_sup_left.trans hAB.le
-  have h_exc : IsCohomEquiv F (map (homOfLe hB) (U := A.preimage E.ι ⊔ U.preimage E.ι) le_rfl) := by
+  have h_exc : IsCohomEquiv F (map (homOfLe hB)
+      (U := A.preimage E.ι ⊔ U.preimage E.ι) le_rfl) := by
     refine excision _ (.of_top_le fun c v _ ↦ ?_) rfl
     have hv : v.val ∈ A.obj c ∨ v.val ∈ B.obj c := hAB.ge c v.property
     exact hv.elim (fun hvA ↦ Or.inr (Or.inl hvA)) fun hvB ↦ Or.inl ⟨⟨v.val, hvB⟩, rfl⟩
@@ -512,7 +519,7 @@ lemma relFreeAb.eq_zero_and_exists_glued_of_iSup {F : AbFunctor C} {d : ℕ}
     obtain ⟨h_uniq, h_glue⟩ := mayerVietoris_step U hAB hD h_inter_vanish
     refine ⟨fun n hn z hz ↦ h_uniq n hn (hz 0) (inj_old n hn fun i ↦ ?_), ?_⟩
     · rw [← H.map_comp, restrict_comp_restrict]
-      simp_all
+      exact hz i.succ
     · have h_compat :
           H.map F (restrict U (hD.ge.trans inf_le_left)) d y =
             H.map F (restrict U (hD.ge.trans inf_le_right)) d (x 0) := by
@@ -523,7 +530,7 @@ lemma relFreeAb.eq_zero_and_exists_glued_of_iSup {F : AbFunctor C} {d : ℕ}
       obtain ⟨z, hz₀, hzA⟩ := h_glue (x 0) y h_compat
       refine ⟨z, fun i ↦ ?_⟩
       induction i using Fin.cases with
-      | zero => simp_all
+      | zero => exact hz₀
       | succ i =>
         rw [← restrict_comp_restrict U (le_iSup (fun j : Fin r ↦ W j.succ) i)
           (le_sup_left.trans hAB.le), H.map_comp, hzA, hy i]
@@ -549,7 +556,7 @@ lemma relFreeAb.exists_glued_class {r : ℕ} {F : AbFunctor C} {d : ℕ} (S : Se
 
 /-- For `U ⊆ V` and `W ⊆ X`, the map `ℤ[V × X] / ℤ[U × X ∪ V × W] → ℤ[V] / ℤ[U] ⊗ ℤ[X] / ℤ[W]` that
 sends `[(v, w)]` to `[v] ⊗ [w]`. -/
-noncomputable def relFreeAb.prod (W : Subfunctor X) :
+def relFreeAb.prod (W : Subfunctor X) :
     relFreeAb (U.preimage (fst V X) ⊔ Subfunctor.preimage W (snd V X)) ⟶
       (abTensor.obj (relFreeAb U)).obj (relFreeAb W) :=
   abCoker.desc

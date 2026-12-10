@@ -169,7 +169,8 @@ variable (S) in
 modulo `piN`. -/
 def RowVanishesModPiN (u : Gf E 𝔰.κ) (y : stdLevel E 𝔰.κ) (L : Submodule (Ô E) (𝔰.κ → 𝔸f E)) :
     Prop :=
-  ∀ v ∈ L, (((y⁻¹ : Gf E 𝔰.κ) : Matrix 𝔰.κ 𝔰.κ (𝔸f E)) *ᵥ u.val.inv *ᵥ v) 𝔰.k₀ ∈ Ô E ∙ S.piN.val
+  ∀ v ∈ L,
+    (((y⁻¹ : Gf E 𝔰.κ) : Matrix 𝔰.κ 𝔰.κ (𝔸f E)) *ᵥ u.val.inv *ᵥ v) 𝔰.k₀ ∈ Ô E ∙ S.piN.val
 
 variable (S) in
 /-- The term `(disc L) ^ (-k)`, for the discriminant in rank `r`, if the form of `y` on `u Ô ^ κ`
@@ -234,9 +235,8 @@ lemma map_le_and_rowVanishesModPiN_of_out_eq {c : S.Classes} {η : U (stdSpace E
   · rintro _ ⟨v, hv, rfl⟩
     exact (mem_intVectors_and_row_mem_span_piN_of_mem_classLatticeX₀ hc (h_le hv)).right
 
-omit [HasPrimitiveRoot5040 E] in
-/-- Let `S` be filling data over `E`, and let the chosen representative of the class `c` be
-`η u y` with `η` rational and `y` integral. The sum of
+/-- Let `E` contain a primitive 5040th root of unity, let `S` be filling data over `E`, and let the
+chosen representative of the class `c` be `η u y` with `η` rational and `y` integral. The sum of
 `(disc L) ^ (-k)`, `k = #κ`, over the lattices `L` of rank `r` and discriminant at most
 `S.discriminantBound` in `Λ ∩ X₀` is at most the same sum over those in `u Ô ^ κ` on which the form
 "row `𝔰.k₀` of `y⁻¹ u⁻¹`" vanishes modulo `S.piN`. -/
@@ -261,7 +261,7 @@ lemma tsum_discriminant_inv_le_of_out_eq [HasEnoughRootsOfUnity E 5040] {c : S.C
     obtain ⟨L, hL, h_le, h_small⟩ := L
     obtain ⟨h_rank, h_disc⟩ := hL.map_of_unitary hH
     obtain ⟨h_map_le, h_kills⟩ := map_le_and_rowVanishesModPiN_of_out_eq hc h_le
-    grind
+    exact ⟨⟨h_rank, h_map_le, h_disc.trans_le h_small⟩, h_kills, h_disc⟩
   let move (L : S.BoundedDiscSublattice r (S.classLatticeX₀ c)) :
     S.BoundedDiscSublattice r (unimodularLattice u) :=
     ⟨L.val.map P, (h_map L).1⟩
@@ -417,7 +417,8 @@ lemma encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ) {y : S.LatticeStabilizerCos
     choose a ha h_value using h_entry
     exact ⟨a, ha, funext h_value⟩
   have h_apart (φ : S.LatticeStabilizerCoset) (_ : φ ∈ B) (φ' : S.LatticeStabilizerCoset)
-    (_ : φ' ∈ B) (h_congr : row φ - row φ' ∈ S.piN • intVectors (Ô E) 𝔰.κ) : φ = φ' := by
+    (_ : φ' ∈ B)
+      (h_congr : row φ - row φ' ∈ S.piN • intVectors (Ô E) 𝔰.κ) : φ = φ' := by
     obtain ⟨a, ha, h_value⟩ := h_congr
     rw [← hy φ, ← hy φ']
     refine QuotientGroup.eq.2 (inv_mul_mem_of_inverseRowsCongruent (colLattice_le fun i ↦ ?_))
@@ -461,7 +462,7 @@ lemma exists_saturatedLattice_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
     (isPrimitiveMatrix_mul_sublatticeBasis u.val.val_inv V).hasLeftInv.of_mul
   have h_index : submoduleIndex (colLattice (Ô E) (m * A.val)) (saturatedLattice u.val.val_inv V) =
       genIndex A.val.det := submoduleIndex_colLattice_mul h_inv hA
-  refine ⟨V, rfl, colLattice_mul_le m hA, ?_, by grind, ?_⟩
+  refine ⟨V, rfl, colLattice_mul_le m hA, ?_, by rw [h_index, h_disc], ?_⟩
   · exact Nat.cast_ne_zero.1 (h_index.trans_ne (genIndex_pos A.det).ne')
   · rw [h_index]
     exact encard_rowVanishesModPiN_le u hy h_rank hA
@@ -474,7 +475,8 @@ lemma mul_inv_pow_le_of_mul_le {d i H : ℝ} (hd : 1 ≤ d) (hi : 1 ≤ i) (hH :
   have hi_le : i ≤ H := (le_mul_of_one_le_left (by positivity) hd).trans hH
   have hH_pos : 0 < H := by linarith
   calc i * ((d * i) ^ k)⁻¹
-    _ = i * (d * i) ^ (μ + 1) * (d ^ (k + μ + 1) * i ^ (k + μ + 1))⁻¹ := by field
+    _ = i * (d * i) ^ (μ + 1) * (d ^ (k + μ + 1) * i ^ (k + μ + 1))⁻¹ := by
+      field
     _ ≤ H * H ^ (μ + 1) * (d ^ (k + 1) * i ^ (r + μ))⁻¹ := by
       have hd_pow : d ^ (k + 1) ≤ d ^ (k + μ + 1) := pow_le_pow_right₀ hd (by lia)
       have hi_pow : i ^ (r + μ) ≤ i ^ (k + μ + 1) := pow_le_pow_right₀ hi (by lia)
@@ -633,14 +635,15 @@ lemma sum_tsum_discWeightIfRowVanishes_le [HasEnoughRootsOfUnity E 5040]
         ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L.val ≤ C *
           (subspaceDiscWeight u l V * w V M) := by
     obtain ⟨V, h_sub, h_term⟩ := exists_sum_discWeightIfRowVanishes_le u hy h_rank (2 * 𝔰.ϱ + 4) L
-    grind
+    exact ⟨V, ⟨L.val, h_sub⟩, rfl, h_term⟩
   choose span M hM h_term using h_span
   let sort (L : S.BoundedDiscSublattice r (unimodularLattice u)) : Σ V : Submodule E (𝔰.κ → E),
     Sub V :=
     ⟨span L, M L⟩
   have h_sort : Function.Injective sort := by
     intro L L' h
-    grind
+    have h_eq : (sort L).snd.val = (sort L').snd.val := by rw [h]
+    exact Subtype.ext (by rwa [← hM L, ← hM L'])
   calc _ = ∑' L : S.BoundedDiscSublattice r (unimodularLattice u), ∑ φ : S.LatticeStabilizerCoset,
           S.discWeightIfRowVanishes u (y φ) r L.val :=
       (Summable.tsum_finsetSum fun _ _ ↦ CompleteLattice.summable).symm
@@ -679,7 +682,14 @@ lemma tailScale_nonneg (S : Filling E 𝔰) : 0 ≤ S.tailScale := by
 most `10 ^ 5 n ^ 9`. This bounds an exponent of the size parameter in
 `pow_mul_discriminantBound_pow_le`. -/
 lemma add_mul_succ_pow_three_le (ϱ : ℕ) :
-    1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := by grind
+    1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := by
+  have h_one : 1 ≤ (ϱ + 1) ^ 9 := Nat.one_le_pow _ _ ϱ.succ_pos
+  have h_linear : 2 * ϱ + 4 + 2 ≤ 6 * (ϱ + 1) := by lia
+  have h_cube : (ϱ + 1) ^ 3 ≤ (ϱ + 1) ^ 8 := by gcongr; lia
+  calc 1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1
+    _ ≤ (ϱ + 1) ^ 9 + (ϱ + 1) ^ 8 * (6 * (ϱ + 1)) + (ϱ + 1) ^ 9 := by gcongr
+    _ = 8 * (ϱ + 1) ^ 9 := by ring
+    _ ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := Nat.mul_le_mul_right _ (by norm_num)
 
 /-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`. The product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter
@@ -807,6 +817,7 @@ theorem sum_discriminant_inv_le [HasEnoughRootsOfUnity E 5040] {S : Filling E �
       ENNReal.ofReal_le_ofReal (S.mul_rootDiscr_pow_le_tailScale_pow_div l)
     _ = ENNReal.ofReal ((S.N ^ 𝔰.k / S.b) ^ numInfPlaces E *
           (S.tailScale ^ (l + 1) / S.N ^ (𝔰.k * numInfPlaces E))) := by
+      congr 1
       rw [div_pow, ← pow_mul]
       field_simp
     _ ≤ ENNReal.ofReal

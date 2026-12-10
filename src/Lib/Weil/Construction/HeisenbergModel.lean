@@ -180,28 +180,18 @@ lemma beta_mul_beta : H.β x y * H.β y x = 1 := H.toDatum.apply_mul_apply_swap 
 @[simp]
 lemma beta_zero_right : H.β y 0 = 1 := H.toDatum.apply_zero y
 
-/-- Negating the first argument flips the multiplier: `H.β (-x) y = H.β y x`. -/
 @[simp]
 lemma beta_neg_left : H.β (-x) y = H.β y x := H.toDatum.neg_apply x y
 
 @[simp]
 lemma beta_neg_right : H.β x (-y) = H.β y x := H.toDatum.apply_neg x y
 
-/-- Complex conjugation of `H.β x y` yields the transposed multiplier `H.β y x`. -/
 @[simp]
 lemma conj_beta : starRingEnd ℂ (H.β x y) = H.β y x := H.toDatum.conj_apply x y
 
 /-- In a Heisenberg representation, `ρ 0` is the identity. -/
 @[simp]
 lemma Rep.rho_zero_apply : R.ρ 0 w = w := R.toRepresentation.zero_apply w
-
-/-- A vacuum has `L²` norm one. -/
-lemma IsVacuum.integral_norm_sq_eq_one (he : H.IsVacuum μ e) : ∫ x : W, ‖e x‖ ^ 2 ∂μ = 1 :=
-  (isVacuum_toDatum (he := he)).integral_norm_sq_eq_one
-
-/-- A vacuum is bounded by one in absolute value. -/
-lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 :=
-  (isVacuum_toDatum (he := he)).norm_le_one x
 
 end New.Heisenberg
 
@@ -253,8 +243,8 @@ open MeasureTheory ComplexConjugate TauCeti.ReproducingModel
 namespace New.Heisenberg
 
 variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
-  (H : Heisenberg W) [MeasurableSpace W] {μ : Measure W}
-  {e : W → ℂ} [he : IsVacuum H μ e]
+  (H : Heisenberg W) [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W]
+  {μ : Measure W} {e : W → ℂ} [he : IsVacuum H μ e]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
@@ -262,63 +252,17 @@ variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
 reproducing model `TauCeti.ReproducingModel` of Tau Ceti. Its elements are continuous functions
 on `W`, and it is a Banach space. We use it on second countable groups only, where the Heisenberg
 operators act continuously. -/
+@[nolint unusedArguments]
 abbrev IsVacuum.Model [SecondCountableTopology W] : Type _ := TauCeti.ReproducingModel H.toDatum μ e
 
-variable {H} in
-include he in
-/-- The kernel β(y, x) e(x - y) of the reproducing identity of a vacuum e has norm at most one. -/
-lemma IsVacuum.norm_beta_mul_le_one (x y : W) : ‖H.β y x * e (x - y)‖ ≤ 1 := by
-  simpa [H.norm_eq_one] using he.norm_le_one (x - y)
+/-- The complex subspace of integrable functions v on W satisfying the reproducing identity
+v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y) for every x (`New.Heisenberg.IsVacuum.mem_modelSubmodule`);
+`Model H` is this subspace as a type. -/
+@[nolint unusedArguments]
+abbrev IsVacuum.modelSubmodule [SecondCountableTopology W] : Submodule ℂ (W → ℂ) :=
+  TauCeti.reproducingSubmodule H.toDatum μ e
 
-variable {H} in
-include he in
-/-- Multiplication by the kernel β(y, x) e(x - y) does not increase the absolute value. -/
-lemma IsVacuum.norm_mul_beta_mul_le (x y : W) (a : ℂ) : ‖a * (H.β y x * e (x - y))‖ ≤ ‖a‖ := by
-  rw [norm_mul]
-  exact mul_le_of_le_one_right (norm_nonneg a) (norm_beta_mul_le_one x y)
-
-variable [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W]
-
-/-- For an integrable f, the function y ↦ f(y) β(y, x) e(x - y) (f times the kernel of the
-reproducing identity) is integrable: the kernel is continuous and has norm at most one. -/
-lemma IsVacuum.integrable_mul_kernel (x : W) {f : W → ℂ} (hf : Integrable f μ) :
-    Integrable (fun y : W ↦ f y * (H.β y x * e (x - y))) μ := by
-  -- The kernel `H.β y x * e (x - y)` is continuous and of norm at most one.
-  have h_cont : Continuous e := he.cont
-  exact hf.mono (by fun_prop) (.of_forall fun y ↦ norm_mul_beta_mul_le x y (f y))
-
-variable [μ.IsAddHaarMeasure]
-
-/-- The complex subspace of integrable functions v on W satisfying the reproducing identity v(x) = ∫
-v(y) β(y,x) e(x−y) dμ(y) for every x. -/
-def IsVacuum.modelSubmodule : Submodule ℂ (W → ℂ) where
-  carrier := {v : W → ℂ | Integrable v μ ∧ ∀ x : W, ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ = v x}
-  add_mem' := by simp_all [add_mul, integrable_mul_kernel, integral_add]
-  zero_mem' := by simp
-  smul_mem' := by simp_all [mul_assoc, Integrable.smul, integral_const_mul]
-
-/-- The space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y), as a type; it carries the
-L¹ norm. -/
-def IsVacuum.Model : Type _ := ↥he.modelSubmodule
-
-deriving instance AddCommGroup, Module ℂ for (he.Model)
-
--- An element of the model is read as a function on `W`.
-instance : CoeFun he.Model fun _ ↦ W → ℂ := ⟨val⟩
-
-/-- The complex-linear map sending a function in the reproducing space to its class in L¹(W, μ). -/
-def IsVacuum.toL1 : he.Model →ₗ[ℂ] W →₁[μ] ℂ where
-  toFun v := v.property.1.toL1
-  map_add' := by tauto
-  map_smul' := by tauto
-
-instance : NormedAddCommGroup he.Model :=
-  .induced _ _ he.toL1 fun v w h ↦ Subtype.ext <| funext fun x ↦ by
-    -- functions that agree almost everywhere have the same reproducing integrals
-    rw [← v.prop.2 x, ← w.prop.2 x]
-    exact integral_congr_ae (.mul_right (by simp_all [IsVacuum.toL1, coe]))
-
-instance : NormedSpace ℂ he.Model := .induced ..
+variable [SecondCountableTopology W] [μ.IsAddHaarMeasure]
 
 namespace IsVacuum
 
@@ -330,14 +274,9 @@ section
 
 omit [μ.IsAddHaarMeasure]
 
-@[simp]
 lemma add_apply : (v + w) x = v x + w x := TauCeti.ReproducingModel.add_apply v w x
 
-@[simp]
 lemma smul_apply (c : ℂ) : (c • v) x = c * v x := TauCeti.ReproducingModel.smul_apply v x c
-
-@[simp]
-lemma zero_apply : (0 : Model H) x = 0 := TauCeti.ReproducingModel.zero_apply x
 
 /-- An element of the model is a function in `modelSubmodule H`, and its value as such is its
 value as a function. -/
@@ -437,8 +376,6 @@ lemma modelInner_heisenbergOp_vacElem : modelInner (heisenbergOp x vacElem) v = 
   exact innerSL_heisenbergRep_vacuum v x
 
 omit [μ.IsAddHaarMeasure] in
-/-- Expresses `modelInner v v` as the real `L²` integral `∫ x, ‖v x‖ ^ 2 ∂μ`, used in
-`eq_zero_of_modelInner_self` to prove definiteness. -/
 lemma modelInner_self : modelInner v v = ∫ x : W, ‖v x‖ ^ 2 ∂μ := by
   simp only [modelInner_apply, RCLike.conj_mul]
   -- The integrand is the real function `‖v x‖ ^ 2`, cast to `ℂ`.
@@ -450,46 +387,6 @@ lemma eq_zero_of_modelInner_self {v : he.Model} (h : he.modelInner v v = 0) : v 
   eq_zero_of_innerSL_self h
 
 end IsVacuum
-
-omit [μ.IsAddHaarMeasure] in
-/-- If a sequence `u : ℕ → he.Model` has summable norms, then its pointwise sum satisfies the
-reproducing identity `∫ y, (∑' n, u n y) * (H.β y x * e (x - y)) = ∑' n, u n x` at every `x`. -/
-private lemma tsum_reproducing_of_summable_norm {u : ℕ → he.Model}
-    (hu : Summable fun n : ℕ ↦ ‖u n‖) (x : W) :
-    ∫ y : W, (∑' n : ℕ, u n y) * (H.β y x * e (x - y)) ∂μ = ∑' n : ℕ, u n x := by
-  -- Exchange the sum and the integral, then use the reproducing identity of each `u n`.
-  have h_int_n (n : ℕ) : Integrable (fun y : W ↦ u n y * (H.β y x * e (x - y))) μ :=
-    IsVacuum.integrable_mul_kernel H x (u n).integrable
-  have h_norm_le (n : ℕ) : ∫ y : W, ‖u n y * (H.β y x * e (x - y))‖ ∂μ ≤ ‖u n‖ := by
-    rw [IsVacuum.norm_eq_integral_norm (u n)]
-    exact integral_mono (h_int_n n).norm (u n).integrable.norm
-      fun y ↦ IsVacuum.norm_mul_beta_mul_le x y (u n y)
-  have h_summable : Summable fun n : ℕ ↦ ∫ y : W, ‖u n y * (H.β y x * e (x - y))‖ ∂μ :=
-    Summable.of_nonneg_of_le (fun n ↦ integral_nonneg fun y ↦ norm_nonneg _) h_norm_le hu
-  calc ∫ y : W, (∑' n : ℕ, u n y) * (H.β y x * e (x - y)) ∂μ
-      = ∫ y : W, ∑' n : ℕ, u n y * (H.β y x * e (x - y)) ∂μ := by simp_rw [tsum_mul_right]
-    _ = ∑' n : ℕ, ∫ y : W, u n y * (H.β y x * e (x - y)) ∂μ :=
-      (integral_tsum_of_summable_integral_norm h_int_n h_summable).symm
-    _ = ∑' n : ℕ, u n x := tsum_congr fun n ↦ (u n).integral_mul_beta_mul_eq x
-
-/-- The model is complete, hence a Banach space. -/
-instance : CompleteSpace he.Model := by
-  -- An absolutely summable series has a sum in `L¹`, which is represented by the pointwise sum;
-  -- that function satisfies the reproducing identity, term by term.
-  refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u hu ↦ ?_
-  have h_ae : ⇑(∑' n : ℕ, IsVacuum.toL1 H (u n)) =ᵐ[μ] fun x : W ↦ ∑' n : ℕ, u n x :=
-    (Lp.coeFn_tsum (tsum_eNorm_ne_top_iff_summable_norm.mpr hu)).trans
-      ((ae_all_iff.mpr fun n ↦ (u n).integrable.coeFn_toL1).mono fun _ ↦ tsum_congr)
-  have h_int : Integrable (fun x : W ↦ ∑' n : ℕ, u n x) μ := .congr (by fun_prop) h_ae
-  let v : he.Model := ⟨fun x : W ↦ ∑' n : ℕ, u n x, h_int,
-    tsum_reproducing_of_summable_norm H hu⟩
-  have h_tsum_eq : ∑' n : ℕ, IsVacuum.toL1 H (u n) = IsVacuum.toL1 H v :=
-    Lp.ext (h_ae.trans h_int.coeFn_toL1.symm)
-  have h_sum : HasSum (fun n : ℕ ↦ IsVacuum.toL1 H (u n)) (IsVacuum.toL1 H v) := by
-    rw [← h_tsum_eq]
-    exact (Summable.of_norm (f := fun n ↦ IsVacuum.toL1 H (u n)) hu).hasSum
-  -- The topology of the model is induced from `L¹`.
-  exact ⟨v, ((Topology.IsInducing.hasSum_iff ⟨rfl⟩ u v).mp h_sum).tendsto_sum_nat⟩
 
 variable {H} [CompleteSpace X]
   (R : H.Rep X) (T : X →L[ℂ] Y) (x : W) (v w : IsVacuum.Model H) (f : X) [CompleteSpace Y]
@@ -561,14 +458,6 @@ operator form with one vector the vacuum. -/
 @[simp]
 lemma integrated_eq_smul : he.heisenbergRep.integrated v w = w 0 • v :=
   TauCeti.ReproducingModel.integrated_eq_smul v w
-
-/-- Schur's lemma for the model: a bounded operator that commutes with the Heisenberg operators is a
-scalar, namely the value at `0` of the image of the vacuum. -/
-lemma eq_smul_one_of_commute (T : Model H →L[ℂ] Model H)
-    (hT : ∀ y : W, Commute T (heisenbergOp y)) :
-    T = T vacElem 0 • 1 := by
-  rw [vacElem_eq_vacuum]
-  exact TauCeti.ReproducingModel.eq_smul_one_of_commute T hT
 
 /-- A bounded continuous K from W to a Banach space X yields a bounded linear map L from the model
 to X (in the proof, L v = ∫ v y • K y) that behaves as if it sent the translate

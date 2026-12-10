@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
@@ -83,7 +84,7 @@ lemma New.HasWeightNormSqLe.one :
   -- The coordinate vector is evaluation at `0`; its polynomial is an empty product of minors.
   have h_kernel : weylKernel (fun _ : Φ ↦ n) 0 (0 : (Σ _ : Φ, n) × ℕ → ℂ) = 1 := by
     simp [weylKernel, highestPoly, tableauPoly]
-  refine ⟨weylEval (fun _ ↦ n) 0 0, by simp_all, ?_⟩
+  refine ⟨weylEval (fun _ ↦ n) 0 0, by rw [toPoly_weylEval, h_kernel], ?_⟩
   simp [weylNormSq, GL.star_weylEval, h_kernel]
 
 /-- If `F` is the polynomial of a vector of the Weyl module of weight `κ` with squared norm for the
@@ -101,7 +102,7 @@ lemma New.HasWeightNormSqLe.mul {κ κ' : Φ → ℕ → ℕ} {F G : MatrixPoly 
     exact SetLike.mul_mem_graded (range_toPoly.le ⟨ξ, hξ⟩) (range_toPoly.le ⟨η, hη⟩)
   obtain ⟨ζ, hζ : toPoly (fun _ ↦ n) (κ + κ') ζ = F * G⟩ := range_toPoly.ge hFG_mem
   have hζ_le : weylNormSq ζ ≤ weylNormSq ξ * weylNormSq η :=
-    weylNormSq_le_mul_of_toPoly_eq (by simp_all)
+    weylNormSq_le_mul_of_toPoly_eq (by rw [hζ, hξ, hη])
   exact ⟨ζ, hζ, hζ_le.trans
     (mul_le_mul hξ_le hη_le (weylNormSq_nonneg η) ((weylNormSq_nonneg ξ).trans hξ_le))⟩
 
@@ -120,7 +121,6 @@ def New.HasWeightNormSqLeIf (p : Prop) (κ : Φ → ℕ → ℕ) (F : MatrixPoly
     Prop :=
   ∃ ξ : WeylIndex n κ → ℂ, toPoly (fun _ : Φ ↦ n) κ ξ = F ∧ (p → weylNormSq ξ ≤ b)
 
-omit [DecidableEq n] in
 /-- `F` has weight `κ` and, under `p`, squared norm at most `b` exactly when it has weight `κ` and
 squared norm at most some `c` with `c ≤ b` under `p`. -/
 lemma New.hasWeightNormSqLeIf_iff {p : Prop} {κ : Φ → ℕ → ℕ} {F : MatrixPoly (Σ _ : Φ, n) ℂ}
@@ -512,10 +512,12 @@ lemma prod_sum_norm_sq_le_M_pow (j : D.LiftIndex) {h : ℕ} (h_rest : D.posRank 
   have h_cols : card (Fin (D.posRank j - h) ⊕ AddedIndex j) ≤ 12 * D.m + 1 := by
     grind [card_sum, Fintype.card_fin]
   -- Each column has squared length at most `(r + 11 m + 1) M ^ 8 ≤ M ^ 9`.
-  have h_col (b : Fin (D.posRank j - h) ⊕ AddedIndex j) : ∑ a, ‖Z a b‖ ^ 2 ≤ (D.M ^ 9 : ℝ) := calc
+  have h_col (b : Fin (D.posRank j - h) ⊕ AddedIndex j) :
+      ∑ a, ‖Z a b‖ ^ 2 ≤ (D.M ^ 9 : ℝ) := calc
     _ ≤ ∑ _a : Fin (2 * D.m) ⊕ FirstFactorIndex j, (D.M ^ 4 : ℝ) ^ 2 :=
         sum_le_sum fun a _ ↦ pow_le_pow_left₀ (norm_nonneg _) (hZ a b) 2
-    _ = (D.r + 11 * D.m + 1 : ℕ) * (D.M ^ 4 : ℝ) ^ 2 := by simp_all
+    _ = (D.r + 11 * D.m + 1 : ℕ) * (D.M ^ 4 : ℝ) ^ 2 := by
+        rw [sum_const, card_univ, h_rows, nsmul_eq_mul]
     _ ≤ D.M ^ 9 := D.le_of_hasLogBound
   refine (prod_le_prod₀ (fun b _ ↦ by positivity) fun b _ ↦ h_col b).trans ?_
   simpa using pow_le_pow_right₀ (D.le_of_hasLogBound : (1 : ℝ) ≤ D.M ^ 9) h_cols
@@ -630,7 +632,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
   have h_clear := eval_map_inFirstCols_stackedDet j i Y φ z τ l h_height h_le h_rest
   obtain ⟨ξ, h_eval, h_norm⟩ := exists_toPoly_eq_det_and_weylNormSq_le τ h_lt
     ((posEquiv j).trans colSplit) Z
-  refine ⟨ξ, funext fun x ↦ by simp_all, ?_⟩
+  refine ⟨ξ, funext fun x ↦ by rw [h_eval, h_clear], ?_⟩
   rintro ⟨hY_small, hz_small⟩
   have hZ : ∀ a b, ‖Z a b‖ ≤ D.M ^ 4 := by
     -- Each entry is `0`, `1`, an entry of `Y` or a value of `z`.

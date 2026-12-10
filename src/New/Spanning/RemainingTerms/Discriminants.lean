@@ -1,12 +1,18 @@
 module
 
 import Mathlib.Algebra.Order.Star.Real
+import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 import TauCeti.LinearAlgebra.Matrix.Range
+import TauCeti.NumberTheory.NumberField.Global.Adeles.Lattice
+import TauCeti.LinearAlgebra.Submodule.Prod.Index
 public import TauCeti.LinearAlgebra.Submodule.Zeta
-public import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
+import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
+import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 public import Lib.SiegelWeil.Mass
 public import New.Spanning.RemainingTerms.SiegelLemma
 import Lib.Adelic.Adeles.LocalFactors
+import Lib.Adelic.Unitary.CongruenceLevels
+import Lib.Adelic.Witt.WittTheorem
 import Lib.General.NumberTheory.LatticeCovolumes
 
 /-!
@@ -253,11 +259,17 @@ that of `L` times this index. -/
 lemma IsLatticeOfRank.discriminant_eq_mul_submoduleIndex {L M : Submodule (Ô E) (κ → 𝔸f E)}
     (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
     discriminant r M = discriminant r L * submoduleIndex M L := by
-  rw [discriminant, discriminant]
-  exact NumberField.FiniteAdeleRing.IsLatticeOfRank.latticeDiscriminant_eq_mul_relIndex
-    (isLatticeOfRank_iff_tau.mp hL) h_le h_index
+  -- If `x a` is a basis of `L`, then `x a A` is a basis of `M`, and the index is that of `det A`.
+  obtain ⟨x, a, hx, rfl⟩ := hL
+  obtain ⟨A, hM, h_det⟩ : ∃ A : GL (Fin r) (𝔸f E),
+      colLattice (Ô E) (finAdeleMatrix x * a.val * A.val) = M ∧
+      (submoduleIndex M (colLattice (Ô E) (finAdeleMatrix x * a.val)) : ℝ) = genIndex A.val.det :=
+    exists_colLattice_mul_eq_of_le h_le h_index
+  have h_basis : finAdeleMatrix x * (a * A).val = finAdeleMatrix x * a.val * A.val :=
+    (Matrix.mul_assoc ..).symm
+  rw [h_det, ← hM, ← h_basis, discriminant_colLattice hx, discriminant_colLattice hx, h_basis,
+    sqrt_genIndex_det_gram_mul]
 
-omit [HasPrimitiveRoot5040 E] in
 /-- An `Ô E`-submodule `M` of finite index in a lattice `L` of rank `r` is a lattice of the same
 rank, and its discriminant is the discriminant of `L` times the index `submoduleIndex M L` of `M` in
 `L`. -/
@@ -316,7 +328,6 @@ lemma IsLatticeOfRank.discriminant_map_of_unitary [DecidableEq κ] {L : Submodul
   rw [map_colLattice_finAdeleMatrix_mul, discriminant_colLattice h_inv,
     discriminant_colLattice hx, h_gram]
 
-omit [HasPrimitiveRoot5040 E] in
 /-- An isometry `η` of the standard hermitian form over `E` (`ηᴴ * η = 1`) maps a lattice of rank
 `r` to a lattice of rank `r` with the same discriminant. -/
 lemma IsLatticeOfRank.map_of_unitary [DecidableEq κ] {L : Submodule (Ô E) (κ → 𝔸f E)}
@@ -406,7 +417,7 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul [DecidableEq κ]
     rw [← hW, ← hx.card_eq_finrank_colSpan, Fintype.card_fin]
   obtain ⟨A, hA_int, hA⟩ := exists_integral_sublatticeBasis_factor h_left_inv hW.le
     (det_gram_ne_zero hx) a (colLattice_le_preimageLattice_iff.1 h_le)
-  refine ⟨W, A, rfl, hA_int, by simp_all, ?_⟩
+  refine ⟨W, A, rfl, hA_int, by rw [← hA], ?_⟩
   rw [discriminant_colLattice hx, hA, sqrt_genIndex_det_gram_mul, sublatticeDiscriminant]
 
 end
@@ -434,29 +445,8 @@ theorem IsLatticeOfRank.tsum_submoduleIndex_inv_pow_le {L : Submodule (Ô E) (κ
     (hL : IsLatticeOfRank r L) (μ : ℕ) :
     ∑' M : {M : Submodule (Ô E) (κ → 𝔸f E) // M ≤ L ∧ submoduleIndex M L ≠ 0},
       (submoduleIndex M.val L : ℝ≥0∞)⁻¹ ^ (r + μ) ≤ idealZeta (Ô E) μ ^ r := by
-  have h_index (M : Submodule (Ô E) (κ → 𝔸f E)) :
-      (M.comap L.subtype).cardQuot = submoduleIndex M L := by
-    have h_range : L.subtype.toAddMonoidHom.range = L.toAddSubgroup := by
-      ext x
-      exact ⟨fun ⟨y, hy⟩ ↦ hy ▸ y.property, fun hx ↦ ⟨⟨x, hx⟩, rfl⟩⟩
-    exact (M.toAddSubgroup.index_comap L.subtype.toAddMonoidHom).trans (by rw [h_range])
-  let pull (M : {M : Submodule (Ô E) (κ → 𝔸f E) // M ≤ L ∧ submoduleIndex M L ≠ 0}) :
-      {M : Submodule (Ô E) L // M.cardQuot ≠ 0} :=
-    ⟨M.val.comap L.subtype, h_index M.val ▸ M.property.2⟩
-  have h_inj : Function.Injective pull := by
-    intro M N h
-    have h_comap : M.val.comap L.subtype = N.val.comap L.subtype := congrArg Subtype.val h
-    exact Subtype.ext (by
-      simpa [Submodule.map_comap_subtype, inf_eq_right.mpr M.property.1,
-        inf_eq_right.mpr N.property.1] using congrArg (Submodule.map L.subtype) h_comap)
-  calc
-    _ = ∑' M, ((pull M).val.cardQuot : ℝ≥0∞)⁻¹ ^ (r + μ) :=
-      tsum_congr fun M ↦ by rw [show (pull M).val = M.val.comap L.subtype from rfl, h_index]
-    _ ≤ submoduleZeta (Ô E) L (r + μ) := submoduleZeta_def (Ô E) L (r + μ) ▸
-      tsum_comp_le_tsum_of_injective h_inj fun M ↦ (M.val.cardQuot : ℝ≥0∞)⁻¹ ^ (r + μ)
-    _ ≤ submoduleZeta (Ô E) (Ô E) μ ^ r :=
-      NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le (isLatticeOfRank_iff_tau.mp hL) μ
-    _ = _ := by rw [submoduleZeta_def (Ô E) (Ô E) μ]; rfl
+  obtain ⟨x, a, -, rfl⟩ := hL
+  exact tsum_submoduleIndex_colLattice_inv_pow_le _ μ
 
 end New.Filling
 

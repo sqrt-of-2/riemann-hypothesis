@@ -78,7 +78,7 @@ lemma integrableOn_laplace_of_abs_le {C : ℝ} (hE : Measurable E)
     _ ≤ C * v.exp * ((1 - s.re) * v).exp := by grw [hE_growth v hv.le]
     _ = C * ((2 - s.re) * v).exp := by
       rw [mul_assoc, ← Real.exp_add]
-      grind
+      ring_nf
 
 /-- Let `Φ` be meromorphic on `re s > 0`. If its value at `s` is the Laplace transform of `E`
 at `s - 1` for `re s > 2`, and `(z - ρ) Φ(z) → r ρ` at every `ρ` with positive real part, then
@@ -124,31 +124,32 @@ lemma norm_sum_dirichletCharacter_sub_one_div_totient_le {q : ℕ} [NeZero q]
 
 /-! ### The logarithmic derivative of a Dirichlet L-function -/
 
-/-- The local pole-removed Dirichlet L-function agrees with Tau Ceti's. -/
-lemma entireL_eq_entireLFunction : entireL χ = χ.entireLFunction := by
-  classical
-  by_cases h : χ = 1
-  · subst χ
-    simp [entireL]
-  · rw [DirichletCharacter.entireLFunction_of_ne_one h]
-    simp [entireL, h]
-
 @[fun_prop]
 lemma analyticAt_entireL (s : ℂ) : AnalyticAt ℂ (entireL χ) s := by
-  rw [entireL_eq_entireLFunction]
-  exact χ.analyticAt_entireLFunction s
+  refine Differentiable.analyticAt ?_ s
+  rw [entireL]
+  split_ifs with hχ
+  exacts [differentiable_LFunctionTrivChar₁ N, differentiable_LFunction hχ]
 
 /-- Away from `s = 1`, removing the possible pole preserves nonvanishing: for a Dirichlet character
 `χ` and a complex number `s ≠ 1`, the entire function `entireL χ`, which is `L(s, χ)` or
 `(s - 1) L(s, χ)`, is nonzero at `s` if and only if `L(s, χ)` is. -/
 lemma entireL_ne_zero_iff (hs : s ≠ 1) : entireL χ s ≠ 0 ↔ χ.LFunction s ≠ 0 := by
   rw [entireL]
-  grind
+  split_ifs with hχ
+  · subst χ
+    rw [LFunctionTrivChar₁, Function.update_of_ne hs, mul_ne_zero_iff]
+    exact and_iff_right (sub_ne_zero.2 hs)
+  · rfl
 
 /-- `entireL χ` has no zero in `re s ≥ 1`. -/
 lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0 := by
-  rw [entireL_eq_entireLFunction]
-  exact χ.entireLFunction_ne_zero_of_one_le_re hs
+  obtain rfl | hs_ne := eq_or_ne s 1
+  · rw [entireL]
+    split_ifs with hχ
+    · exact LFunctionTrivChar₁_apply_one_ne_zero N
+    · exact LFunction_ne_zero_of_one_le_re χ (.inl hχ) hs
+  · exact (entireL_ne_zero_iff χ hs_ne).2 (LFunction_ne_zero_of_one_le_re χ (.inr hs_ne) hs)
 
 /-- For `re s > 1`, the series `∑ χ(n) Λ(n) n^{-s}` has the sum `-L'/L(s, χ)`, written through
 `entireL χ`, which is `L(s, χ)`, or `(s - 1) L(s, χ)` for principal `χ`. The term `1 / (s - 1)` is
@@ -156,14 +157,25 @@ present only for `χ = 1`. -/
 lemma LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ χ n * Λ n) s
       ((if χ = 1 then 1 else 0) / (s - 1) - logDeriv (entireL χ) s) := by
-  rw [entireL_eq_entireLFunction]
-  by_cases h : χ = 1 <;> simpa only [h, ite_true, ite_false] using χ.LSeriesHasSum_twist_vonMangoldt hs
+  refine LSeriesHasSum_iff.2 ⟨χ.LSeriesSummable_twist_vonMangoldt hs, ?_⟩
+  -- The series is `-L' / L`; for `χ = 1` the factor `s - 1` of `entireL` adds `1 / (s - 1)` to the
+  -- logarithmic derivative.
+  have hs_ne : s ≠ 1 := ne_of_apply_ne re hs.ne'
+  change LSeries ((fun n : ℕ ↦ χ n) * fun n : ℕ ↦ (Λ n : ℂ)) s = _
+  rw [neg_eq_iff_eq_neg.mp (χ.logDeriv_LFunction_eq_neg_LSeries hs).symm, entireL]
+  obtain rfl | hχ := eq_or_ne χ 1
+  · rw [ite_eq_left rfl, ite_eq_left rfl, logDeriv_apply, logDeriv_apply,
+      deriv_LFunctionTrivChar₁_apply_of_ne_one N hs_ne, LFunctionTrivChar₁,
+      Function.update_of_ne hs_ne, LFunctionTrivChar]
+    field [sub_ne_zero.2 hs_ne, LFunction_ne_zero_of_one_le_re 1 (.inr hs_ne) hs.le]
+  · simp [hχ]
 
 /-- Since `entireL χ` is entire and nonzero at `s = 1`, its order of vanishing at any `s`
 is finite, making `analyticOrderNatAt` exact for the logarithmic derivative residue. -/
 lemma analyticOrderAt_entireL_ne_top (s : ℂ) : analyticOrderAt (entireL χ) s ≠ ⊤ := by
-  rw [entireL_eq_entireLFunction]
-  exact χ.analyticOrderAt_entireLFunction_ne_top s
+  -- An entire function of infinite order at a point is zero, but `entireL χ 1 ≠ 0`.
+  exact fun h_top ↦ entireL_ne_zero χ le_rfl
+    (congrFun ((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 h_top) 1)
 
 /-- Bridges `analyticOrderNatAt` to nonvanishing of `entireL χ s`, using finite order
 (`analyticOrderAt_entireL_ne_top`) so `Nat.cast` is faithful. -/
@@ -178,7 +190,15 @@ principal `χ`, has at most a simple pole at `s`. Its residue is the order of va
 lemma tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt (s : ℂ) :
     Tendsto (fun z : ℂ ↦ (z - s) * logDeriv (entireL χ) z) (𝓝[≠] s)
       (𝓝 (analyticOrderNatAt (entireL χ) s : ℂ)) := by
-  rw [entireL_eq_entireLFunction]
-  exact χ.tendsto_sub_mul_logDeriv_entireLFunction s
+  let n := analyticOrderNatAt (entireL χ) s
+  have h_ord : meromorphicOrderAt (entireL χ) s = ((n : ℤ) : WithTop ℤ) := by
+    rw [(analyticAt_entireL χ s).meromorphicOrderAt_eq,
+      ← Nat.cast_analyticOrderNatAt (analyticOrderAt_entireL_ne_top χ s)]
+    rfl
+  have h_meromorphic := (analyticAt_entireL χ s).meromorphicAt
+  rw [← Int.cast_natCast,
+    ← TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt h_meromorphic h_ord]
+  exact TauCeti.Contour.tendsto_sub_mul_nhds_residue h_meromorphic.logDeriv
+    (TauCeti.Contour.neg_one_le_meromorphicOrderAt_logDeriv h_meromorphic)
 
 end New

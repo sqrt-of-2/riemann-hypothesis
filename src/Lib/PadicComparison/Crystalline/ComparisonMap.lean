@@ -2,6 +2,7 @@ module
 
 import Mathlib.Algebra.Order.Star.Rat
 import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.KrullDimension.PID
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
@@ -12,6 +13,7 @@ public import Lib.PadicComparison.Primitive.PeriodCoefficients
 public import Lib.PadicComparison.Completion
 public import Lib.PadicComparison.Descent.TestCovers
 public import Lib.PadicComparison.ToricTower
+import Lib.Cohomology.Etale.DenseSubfunctors
 public import Lib.PadicComparison.Crystalline.DividedPowerEnvelope -- shake: keep (needed public by an exposed definition)
 import Lib.PadicHodge.PeriodRings.DeRhamPeriods
 
@@ -156,7 +158,7 @@ lemma exists_crysPeriodAlgebra {N : ℕ} {y : OC} (hy : ↑p ∣ y ^ N) :
   -- The usual map sends the ideal `(p, ξ)` into `(p)`, and its powers into the powers of `(p)`.
   have p_dvd_algebraMap_of_mem {a : Ainf} (ha : a ∈ span {↑p, xi}) :
       (p : Amax) ∣ algebraMap Ainf Amax a := by
-    simpa using p_pow_dvd_of_mem_pow (n := 1) (by simp_all)
+    simpa using p_pow_dvd_of_mem_pow (n := 1) (by rwa [pow_one])
   let σ : FrobGal := (.ofAdd (N ⊔ 3), 1)
   -- `σ μ = [ε] ^ p ^ max N 3 - 1` lies in `(p, ξ) ^ max N 3`, as `[ε] ≡ 1` modulo `ξ`.
   have h_xi_dvd : xi ∣ teichmuller p epsTilt - 1 := Dvd.intro tau (xi_mul_tau.trans mu_eq)
@@ -266,7 +268,7 @@ lemma testToPdReduction_theta (c : PadicTest) (x : WittVector p (PreTilt c.ProdR
       (tilt.whiskerLeft toAm ≫ by exact crysThickening.whiskerLeft toPdReduction)
   have h_comp : testToPdReduction = thetaIso.inv ≫ β := by
     unfold testToPdReduction
-    grind
+    rfl
   rw [h_comp]
   change β c (thetaIso.inv c (fontaineTheta c.ProdRing p x)) = _
   exact (congrArg (β c) h_cancel).trans rfl
@@ -460,7 +462,8 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
   let wittCoeff : WittVector p OFlat →+* WittVector p b := map (algebraMap OFlat b)
   let wittTeich : Multiplicative G →* WittVector p b :=
     (teichmuller p).comp (includeLeftRingHom.toMonoidHom.comp (of OFlat G))
-  let wittMap : W →+* WittVector p b := liftNCRingHom wittCoeff wittTeich fun _ _ ↦ .all ..
+  let wittMap : W →+* WittVector p b :=
+    liftNCRingHom wittCoeff wittTeich fun _ _ ↦ .all ..
   let wittAlgebra : Algebra W (WittVector p b) := wittMap.toAlgebra
   have h_constantCoeff_comp :
       constantCoeff.comp (algebraMap W (WittVector p b)) = algebraMap W b := by
@@ -472,7 +475,8 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
   obtain ⟨h_constantCoeff_surj, -⟩ := h_mod
   let e : (WittVector p b ⧸ ker coeff₀) ≃ₐ[W] b :=
     quotientKerAlgEquivOfSurjective h_constantCoeff_surj
-  have h_complete : IsAdicComplete (ker coeff₀) (WittVector p b) := h_ker.symm ▸ h_ct.complete
+  have h_complete : IsAdicComplete (ker coeff₀) (WittVector p b) :=
+    h_ker.symm ▸ h_ct.complete
   obtain ⟨κ, hκ⟩ : ∃ κ : T →ₐ[W] WittVector p b,
       (Ideal.Quotient.mkₐ W (ker coeff₀)).comp κ = e.symm.toAlgHom.comp includeRight :=
     FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete (e.symm.toAlgHom.comp includeRight)
@@ -483,7 +487,8 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
       κ (algebraMap Ainf T a) = WittVector.map (algebraMap OFlat b) a := by
     rw [IsScalarTower.algebraMap_apply Ainf W T, κ.commutes]
     have h_single : algebraMap Ainf W a = single (0 : G) a := rfl
-    have h_eval : wittMap (single (0 : G) a) = wittCoeff a * wittTeich 1 := liftNCRingHom_single ..
+    have h_eval : wittMap (single (0 : G) a) = wittCoeff a * wittTeich 1 :=
+      liftNCRingHom_single ..
     exact (congrArg wittMap h_single).trans (h_eval.trans
       ((congrArg (wittCoeff a * ·) (map_one wittTeich)).trans (mul_one _)))
   let k : .of Ainf T ⟶ wittFunctor.obj b := CommAlg.homOfRingHom κ.toRingHom hκ_algebraMap
@@ -576,7 +581,7 @@ lemma CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd [h : CrysPeriodAlgebra]
     simp [x, ι, ← map_pow, ← ofAdd_nsmul, ← cast_def, ← division_def]
   have h_pow_den : ι x ^ a.den - 1 = ι mu := by
     simp [x, ι, ← epsPow_one, ← map_pow, ← ofAdd_nsmul, mu_eq]
-  grind
+  rwa [h_pow_num, h_pow_den] at h_dvd_pow
 
 /-- The split of c ∈ ℚ≥0 into its fractional part c − ⌊c⌋, in [0, 1), and its integral part ⌊c⌋. -/
 private def _root_.NNRat.equivIcoProdNat : ℚ≥0 ≃ Set.Ico (0 : ℚ≥0) 1 × ℕ where
@@ -694,7 +699,7 @@ lemma compatibleRootsAreLines_crysTest [h : CrysPeriodAlgebra] :
     exact congrArg (pdQuotientMap _ · * _) (integersToPdQuotient_untilt _)
   -- `γ` fixes the image of `A`
   have hγ_i : i ≫ γ = i := congrArg ULift.down hγ_maps
-  have hγ_fix : (i ≫ γ).hom.hom = i.hom.hom := by simp_all
+  have hγ_fix : (i ≫ γ).hom.hom = i.hom.hom := by rw [hγ_i]
   let γ' : E →ₐ[A] E := ⟨γ.hom.hom, fun c ↦ DFunLike.congr_fun hγ_fix c⟩
   -- the basis `v ^ a * y n` of the uncompleted envelope, with `z ^ n = n ! * y n`
   obtain ⟨y, b, hb, hz⟩ : ∃ (y : ℕ → preEnvelope {z})
@@ -761,7 +766,7 @@ lemma IsClosedClass.of_prod_nat {C : Type 1} [Category C] {P : (TimesBNat C ⥤ 
     P (freeAb Y) := by
   obtain ⟨-, h_two_of_three⟩ := hP
   obtain ⟨w, h_exact⟩ := shortExact_induced Y
-  grind
+  exact (h_two_of_three _ h_exact h).mp h
 
 variable {C C' : Type 1} [Category C] [Category C']
   {F : AbFunctor C} {F' : AbFunctor C'} {c : Comparison (C := C) (C' := C') F F'}
@@ -817,7 +822,7 @@ lemma Comparison.IsBijective.isBijectiveOn_of_compatibleRoots {n : ℕ} {U : Com
       · rintro ⟨hy, h_roots⟩
         have h_first : MonoidHom.comp f.down.hom (r 0) = s₀ := h_roots 0
         refine ⟨Subtype.ext (Prod.ext (congrArg ULift.up h_first) hy), ?_⟩
-        simp_all
+        exact fun i ↦ h_roots i.succ
       · rintro ⟨h_point, h_tail⟩
         have h_pair := congrArg Subtype.val h_point
         refine ⟨congrArg Prod.snd h_pair, Fin.cases ?_ h_tail⟩
@@ -1014,7 +1019,7 @@ private lemma exists_bijective_pointMap_cech_pdReductionLift
   have h_inj : Injective fun a : (pdReductionLift G).obj B ↦ a.val.2 := by
     rintro ⟨⟨⟨φa⟩, la⟩, ha⟩ ⟨⟨⟨φb⟩, lb⟩, hb⟩ (rfl : la = lb)
     obtain rfl : φa = φb := CommAlgCat.hom_ext (AlgHom.ext fun g ↦ (ha g).symm.trans (hb g))
-    simp
+    rfl
   -- The `b`-lift of the `i`-th point of `g · z` is the image under `g` of the variable `X (i, b)`.
   have h_lift_pointMap (i : Fin (m + 1)) (b : G) :
       (((pointMap z).app B g).val i).val.2 b =
@@ -1067,7 +1072,8 @@ variable {C C' C'' : Type 1} [Category.{0} C] [Category.{0} C'] [Category.{0} C'
 
 /-- For an adjunction L ⊣ U, a functor φ into the source of U and a functor Θ to A-algebras, the
 map of A-modules Θ(L(U(φ c))) → Θ(φ c) induced by the counit, natural in c. -/
-private def counitCoeff : (φ ⋙ U) ⋙ (L ⋙ Θ) ⋙ asModules (𝟭 (CommAlg A)) ⟶ asModules (φ ⋙ Θ) :=
+private def counitCoeff :
+    (φ ⋙ U) ⋙ (L ⋙ Θ) ⋙ asModules (𝟭 (CommAlg A)) ⟶ asModules (φ ⋙ Θ) :=
   φ.whiskerLeft (whiskerRight adj.counit (asModules Θ))
 
 /-- Let L ⊣ U. If restriction along φ, via v : Y'' ⟶ Y ∘ U ∘ φ, is bijective on the cohomology of Y
@@ -1271,7 +1277,8 @@ lemma span_range_crysComparison_pull_eq_top (hi_iso : IsIso i) [IsDomain S]
         (H (freeAb.obj (PadicTest.algFunctor ⋙ restrictAlg R OC ⋙ V.toFunctor))
           (moduleCoeff (asModules (crysThickening ⋙ ι _) ⋙ tensorWith Bmax Bmax)) n))
     (n : ℕ) :
-    Submodule.span Bmax (Set.range (crysComparison.pull (freeAbMap (toCrysPoints V i)) n)) = ⊤ := by
+    Submodule.span Bmax
+      (Set.range (crysComparison.pull (freeAbMap (toCrysPoints V i)) n)) = ⊤ := by
   -- Work on `p`-torsion-free complete `S`-algebras `D`, with `N` the free abelian group on the
   -- points of `V` in `D / 𝔡`. We identify the period cohomology with `Bmax ⊗ Amax ⊗ H^n(N, D)`, so
   -- that the elements `1 ⊗ 1 ⊗ z` go to crystalline classes. Flat base change applies because

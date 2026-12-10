@@ -59,11 +59,13 @@ lemma abs_max_sub_max_le_mul_max {R : Type*} [Field R] [LinearOrder R] [IsStrict
   rcases le_or_gt (r / 3) D with _ | hD_lt
   · -- Both tents vanish.
     have h_max_low : max ((r - ε * r) / 3 - D') 0 = 0 := max_eq_right (by linarith)
-    simp_all
+    have h_max_mid : max (r / 3 - D) 0 = 0 := max_eq_right (by linarith)
+    rw [h_max_low, h_max_mid, sub_zero, abs_zero]
+    positivity
   · -- The tent loses at most `2 * ε * r / 3`, while `r - D > 2 * r / 3`.
     have h_top := mul_le_mul_of_nonneg_left (le_max_left (r - D) 0) hε.le
     have h_εD := mul_lt_mul_of_pos_left hD_lt hε
-    grind
+    exact (abs_max_sub_max_le_abs _ _ 0).trans (abs_le.mpr ⟨by linarith, by linarith⟩)
 
 namespace New.ZetaIntegral
 
@@ -73,7 +75,8 @@ namespace New.ZetaIntegral
 def principalIdeles (K : Type*) [Field K] [NumberField K] : Subgroup ((mixedSpace K)ˣ × (𝔸f K)ˣ) :=
   ((Units.map (mixedEmbedding K).toMonoidHom).prod principalIdele).range
 
-variable {K : Type*} [Field K] [NumberField K] (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
+variable {K : Type*} [Field K] [NumberField K]
+  (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
 
 /-- The module of an idele, a homomorphism to ℝ: the absolute value of the norm to ℝ of its
 infinite part times the module `New.finIdeleAbs` of its finite part. -/
@@ -156,7 +159,7 @@ finite part minus `1` is integral. -/
 lemma dist_le_and_mem_of_adelicTent_ne_zero {x : mixedSpace K × 𝔸f K}
     (hx : adelicTent r d x ≠ 0) : dist x.fst 1 ≤ r ∧ d.val * (x.snd - 1) ∈ Ô K := by
   obtain ⟨h_dist, h_mem⟩ := (adelicTent_ne_zero_iff r d).mp hx
-  grind
+  exact ⟨h_dist.le, h_mem⟩
 
 /-- The tent `adelicTent r d`, composed with multiplication by an idele `a`, has compact support. -/
 lemma hasCompactSupport_adelicTent_mul :
@@ -251,7 +254,7 @@ lemma map_val_val_mem_range_of_mem_principalIdeles {b : (mixedSpace K)ˣ × (�
     (hb : b ∈ principalIdeles K) :
     b.map val val ∈ (diagonalEmbedding K).range := by
   obtain ⟨x, rfl⟩ := hb
-  simp
+  exact ⟨x, rfl⟩
 
 /-- A principal idele, as an element of the image of `K` in `mixedSpace K × 𝔸f K`. -/
 private def principalIdelesToRange :
@@ -380,7 +383,7 @@ private lemma exists_principal_mul_small {F : Set (mixedSpace K × 𝔸f K)} {n 
   -- than the volume of `F`.
   have h_scale : (ideleModule b)⁻¹ * t ^ finrank ℚ K = n := by
     rw [hb, Real.rpow_inv_natCast_pow (by positivity) finrank_pos.ne']
-    grind
+    field_simp
   have h_vol : volume F < volume ((b.map val val * ·) ⁻¹' adelicBox d (t * (r / 6))) := by
     rwa [hF_vol, volume_preimage_idele_mul_adelicBox d ht b, h_scale, ENNReal.ofReal_natCast]
   obtain ⟨γ, _, hγ_fin⟩ := exists_principal_mul_mem_box d b hF h_vol
@@ -420,12 +423,14 @@ private lemma abs_integral_sub_thetaSum_le {R t l : ℝ} (hr_pos : 0 < r) (hr : 
       ((h_sum r hr.le).mul_left (R * t)) <|
       norm_setIntegral_vadd_sub_adelicTent_le r d hR ht hr_pos hF_sub hF_meas hF_vol hγ_small hγ_fin
   -- Change variables by `b * γ`, of module `l`.
-  have h_module : ideleModule (b * γ.val) = l := by simp_all
+  have h_module : ideleModule (b * γ.val) = l := by
+    rw [map_mul, ideleModule_principal_eq_one, mul_one, hb]
   have h_change : ∫ x, adelicTent ρ d x ∂(ENNReal.ofReal l⁻¹ • volume) = ∫ x, f ρ x := by
     rw [← h_module]
     exact ((measurePreserving_idele_mul (b * γ.val)).hasLaw.integral_comp (by fun_prop)).symm
   rw [h_change]
-  calc |(∫ x, f ρ x) - thetaSum d (r / 3) b| ≤ R * t * thetaSum d r b := h_bound
+  calc |(∫ x, f ρ x) - thetaSum d (r / 3) b|
+      ≤ R * t * thetaSum d r b := h_bound
     _ ≤ R * t * |thetaSum d r b| := mul_le_mul_of_nonneg_left (le_abs_self _) (mul_pos hR ht).le
 
 /-- The principal ideles are discrete. Let `0 < r < 1` and let `thetaSum d ρ b` be the sum of the

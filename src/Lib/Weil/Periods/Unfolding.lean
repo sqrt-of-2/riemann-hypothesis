@@ -6,8 +6,9 @@ import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import Lib.Weil.Periods.ConstantTerm
 import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
+import Lib.Adelic.QuotientMeasure.UnfoldingInStages
+import Lib.Cohomology.Etale.Basic
 import Lib.Weil.DualPair.ThetaLiftConvergence
-import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 
 /-!
 # One step of the seesaw unfolding of the theta integral over the Bessel group
@@ -70,7 +71,8 @@ lemma New.exists_equiv_quotient_prod_block {Λ Y : Type*} [Group Λ] [MulAction 
   have f_inj : Function.Injective f := by
     rintro ⟨q, y⟩ ⟨q', y'⟩ h_eq
     have h_smul : q.out • (y : Y) = q'.out • (y' : Y) := congrArg Subtype.val h_eq
-    have h_mem : q.out⁻¹ * q'.out ∈ S := (hC _ _ y'.property).1 (by simp [mul_smul, ← h_smul])
+    have h_mem : q.out⁻¹ * q'.out ∈ S :=
+      (hC _ _ y'.property).1 (by simp [mul_smul, ← h_smul])
     obtain rfl : q = q' := by simpa using QuotientGroup.eq.2 h_mem
     exact Prod.ext rfl (Subtype.ext (MulAction.injective _ h_smul))
   have f_surj : Function.Surjective f := by
@@ -208,7 +210,7 @@ lemma exists_tsum_enorm_classTerm_le :
     _ ≤ ∑' w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d, ‖classTerm α Φ W w (δ * h) (γ * r)‖ₑ :=
         tsum_comp_le_tsum_of_injective (MulAction.injective (γ₀, δ)).injOn.injective
           fun w ↦ ‖classTerm α Φ W w (δ * h) (γ * r)‖ₑ
-    _ ≤ b * ‖ρ Ψ‖ₑ := by simp_all
+    _ ≤ b * ‖ρ Ψ‖ₑ := by simpa only [term_eq] using hb (ρ Ψ)
     _ ≤ b * (‖ρ‖ₑ * a) := by grw [ρ.le_opENorm, Ψ_le]
     _ = ‖ρ‖ₑ * (b * a : NNReal) := by rw [ENNReal.coe_mul, mul_left_comm]
 
@@ -243,7 +245,8 @@ lemma exists_classTerm_mul_eq_of_not_survives (hd : ∀ b : ι', d (Y'.stringRev
       (HasDegreeGe Y.gradeOf Y.gradeOf 2 (V.ratCoordMatrix u - 1) ∧
         HasDegreeGe d Y.gradeOf 1 (w.out.val * (V.ratCoordMatrix u - 1))) ∧
       V.homBicharacter V' (Y.stringMap Y' * V.ratCoordMatrix u) (Y.stringMap Y') ≠
-        V.homBicharacter V' (w.out.val * V.ratCoordMatrix u) w.out := by grind
+        V.homBicharacter V' (w.out.val * V.ratCoordMatrix u) w.out := by
+    simpa only [not_forall, exists_prop] using h_killed
   -- The constant is the quotient of the two phases (`IsEquivariant.unipotent_mul_constTerm`).
   let u' : Y.besselGroup := ⟨u, Y.unipotent_le_besselGroup hu⟩
   exact ⟨u', _, by simp [Heisenberg.norm_eq_one], div_ne_one_of_ne phase_ne,
@@ -301,7 +304,7 @@ private lemma tsum_integral_classTerm_orbit_eq_zero
     term_smul stab_eq mem_orbit
   obtain ⟨-, -, sum_eq⟩ := unfold (.inl (lintegral_tsum_enorm_classTerm_lt_top Y' α Φ hW hd h S))
   exact sum_eq.trans
-    (integral_quotMeasure_eq_zero_of_twist _ fixes (by fun_prop) c_norm c_ne twist)
+    (Subgroup.integral_cutoffMeasure_eq_zero_of_twist _ (by fun_prop) fixes c_norm c_ne twist)
 
 /-- Let `W` on `Y.besselGroup` be equivariant (`New.Grading.IsEquivariant`) and let `d` be odd under
 `Y'.stringReversal`. Let `S` be a set of classes of rational matrices modulo `Y.nonnegMaps d` that
@@ -534,7 +537,8 @@ lemma exists_tsum_enorm_unfoldStep_mul_le {y : G E ε' → ℂ} (hy_rapid : V'.I
     _ = ∑' w : Y.agreeingTranslates Y',
           ‖∫ r, classTerm α Φ W w.val h r * y h ∂Y.besselMeasure‖ₑ := by
         rw [← e.tsum_eq, tsum_prod']
-    _ ≤ ∑' w : Y.agreeingTranslates Y', ∫⁻ r, ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure :=
+    _ ≤ ∑' w : Y.agreeingTranslates Y',
+          ∫⁻ r, ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure :=
         tsum_le_tsum fun w ↦ eNorm_integral_le_lintegral_eNorm _
     _ = ∫⁻ r, ∑' w : Y.agreeingTranslates Y',
           ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure := by

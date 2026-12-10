@@ -17,6 +17,7 @@ import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import TauCeti.Topology.Algebra.Group.Units
+import TauCeti.MeasureTheory.Measure.Haar.IntegralUnique
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence
 public import Lib.General.LinearAlgebra.HermitianMatrices

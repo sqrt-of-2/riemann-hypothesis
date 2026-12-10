@@ -51,6 +51,15 @@ lemma lambdaKResidueClass_eq_ite (n : ℕ) :
   simp [lambdaKResidueClass, ArithmeticFunction.vonMangoldt.residueClass, Set.indicator,
     Subsingleton.elim (n : ZMod 1) 1]
 
+/-- For `0 < z ≤ A` with `A` an integer, the sum of `Λ_K(n) (A / n - A / z)₊` over the `n ≤ A` with
+`n ≡ 1` modulo `q` equals `A (R_q(z) + log z / φ(q) + c_q)`. -/
+lemma sum_lambdaKResidueClass_mul_posPart [NeZero q] (A : ℕ) {z : ℝ} (hz : 0 < z) (hzA : z ≤ A) :
+    ∑ n ∈ Icc 1 A, lambdaKResidueClass d q n * (A / n - A / z : ℝ)⁺ =
+      A * (primeRemainder d q z + log z / q.totient + (logDerivMean d q 1).re) := by
+  have hA : (A : ℝ) ≠ 0 := (hz.trans_le hzA).ne'
+  rw [primeRemainder_eq_sum A hz hzA, ← sum_div]
+  field
+
 namespace Data
 
 open Parameters
@@ -110,11 +119,12 @@ lemma card_filter_mem_bPlaces (n : ℕ) :
 
 private lemma sum_apply_weight (s : Finset D.Φ) (place : D.Φ → D.Φ) (g : ℝ → ℝ) :
     ∑ τ ∈ s, g (D.weight (place τ)) =
-      #s * g (D.a / D.x₁) + #{τ ∈ s | place τ ∈ D.bPlaces} * (g (D.a / D.x) - g (D.a / D.x₁)) := by
+      #s * g (D.a / D.x₁) +
+        #{τ ∈ s | place τ ∈ D.bPlaces} * (g (D.a / D.x) - g (D.a / D.x₁)) := by
   have h (σ : D.Φ) : g (D.weight σ) = g (D.a / D.x₁) +
       if σ ∈ D.bPlaces then g (D.a / D.x) - g (D.a / D.x₁) else 0 := by
     rw [cast_weight]
-    grind
+    split_ifs <;> ring
   simp only [h, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
 
 /-- The contribution of one integer `n` to the sum of the prime sums `D.primeSum D.a τ` over the
@@ -169,9 +179,9 @@ lemma card_aPlaces_mul_mainPrimeSum :
         #D.bPlaces * ((D.logX - D.logX₁) / P.q₀.totient)) := by
   have hf : (#D.aPlaces * P.q₀.totient : ℝ) ≠ 0 := by
     rw [← Nat.cast_mul, ← f_eq_card_aPlaces_mul]
-    simp
+    exact (HasLogBound.pos D).ne'
   rw [mainPrimeSum, sum_log_weight, f_eq_card_aPlaces_mul, Nat.cast_mul]
-  grind
+  field [left_ne_zero_of_mul hf, right_ne_zero_of_mul hf]
 
 /-- The total remainder `∑_{τ ∈ Φ_a} (D.primeSum a τ - D.mainPrimeSum)` is
 `a (#Φ_b (R_{q₀}(x) - R_{q₀}(x₁)) + #Φ_a R₁(x₁))`. -/

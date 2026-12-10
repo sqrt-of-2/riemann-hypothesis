@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Function.Floor
 public import New.Reduction.Zeros.PrimeError
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail
 import Lib.Analytic.PrimeNumberTheorem.Tauberian
-import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFreeRegion
+import Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion
 
 /-!
 # The prime number theorem for the remainders `R_q`
@@ -115,7 +115,7 @@ lemma abs_primeRemainder_sub_le_log {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :
         rw [Real.norm_eq_abs, abs_div, abs_of_pos (pow_pos ht_pos 2)]
         calc |countError d q t| / t ^ 2 ≤ (13 * t) / t ^ 2 :=
               div_le_div_of_nonneg_right (abs_countError_le ht_pos.le) (sq_nonneg t)
-          _ = 13 * (1 / t) := by grind
+          _ = 13 * (1 / t) := by field_simp
       · exact ContinuousOn.intervalIntegrable_of_Icc hyz
           (continuousOn_const.mul (continuousOn_const.div continuousOn_id
             fun t ht ↦ (hy_pos.trans_le ht.1).ne'))
@@ -126,8 +126,11 @@ lemma abs_primeRemainder_sub_le_log {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :
 lemma abs_primeRemainder_sub_le {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :
     |primeRemainder d q z - primeRemainder d q y| ≤ 13 * ((z - y) / y) := by
   have hy_pos : 0 < y := zero_lt_one.trans_le hy
-  rw [primeRemainder_eq_tauCeti hy_pos, primeRemainder_eq_tauCeti (hy_pos.trans_le hyz)]
-  simpa only [mul_div_assoc] using TauCeti.OneSidedBound.abs_primeRemainder_sub_le d q hy_pos hyz
+  calc |primeRemainder d q z - primeRemainder d q y| ≤ 13 * Real.log (z / y) :=
+        abs_primeRemainder_sub_le_log hy hyz
+    _ ≤ 13 * (z / y - 1) := by
+      grw [Real.log_le_sub_one_of_pos (div_pos (hy_pos.trans_le hyz) hy_pos)]
+    _ = 13 * ((z - y) / y) := by rw [sub_div, div_self hy_pos.ne']
 
 /-- In logarithmic coordinates the weighted prime remainder is 13-Lipschitz on `[0, ∞)`. -/
 lemma abs_primeRemainder_exp_sub_le {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) :
@@ -189,9 +192,7 @@ lemma eventually_norm_logDerivMean_div_le : ∀ᶠ l : ℝ in atTop, ∀ s : ℂ
   have h_char : ∀ᶠ l : ℝ in atTop, ∀ (ψ : DirichletCharacter ℂ q) (s : ℂ),
       1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ rexp l →
         entireL ψ s ≠ 0 ∧ ‖logDeriv (entireL ψ) s‖ ≤ 2 * l ^ 25 :=
-    eventually_all.2 fun ψ ↦ by
-      rw [entireL_eq_entireLFunction]
-      exact ψ.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le
+    eventually_all.2 eventually_norm_logDeriv_entireL_le
   have h_twist : ∀ᶠ l : ℝ in atTop, ∀ (ψ : DirichletCharacter ℂ q) (s : ℂ),
       1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ rexp l →
         entireL (ψ.legendreTwist d) s ≠ 0 ∧

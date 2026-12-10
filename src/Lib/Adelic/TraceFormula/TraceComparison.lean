@@ -117,7 +117,7 @@ lemma integral_mul_tripleKernel_tripleRotate (φ : TestFunction (Gf E n)) (he : 
       f (V.tripleRotate γ p) = b p * V.tripleKernel e φ γ p := by
     simp only [f, hab, V.tripleKernel_tripleRotate]
   simpa only [h_comp] using V.integral_comp_tripleRotate (f := f) (by fun_prop) ha
-    (by simp_all)
+    (by simpa only [h_comp] using hb)
     fun t ht x q ↦ by simp only [f, ha_inv t ht, V.tripleKernel_ratEmbed_mul φ ht]
 
 /-- Integrability of the triple kernel `P = V.tripleKernel e φ γ` and its three products with the
@@ -191,7 +191,9 @@ lemma mul_orbitalIntegral_eq_zero (hB : 13 * card n ^ 3 ≤ B)
     exact V.integral_mul_tripleKernel_mul φ he (b := fun x y ↦ H (x.1 * y) - H x.1) h₁₂ h₁
   -- The rotation carries `a₁` to `a₂` and `a₂` to `a₃`, so the three integrals agree.
   have h_incr {t : U V.J} (ht : Commute γ t) (a b : GInf E s) :
-      H ((V.ratEmbed t).1 * a) - H ((V.ratEmbed t).1 * b) = H a - H b := by grind
+      H ((V.ratEmbed t).1 * a) - H ((V.ratEmbed t).1 * b) = H a - H b := by
+    obtain ⟨r, hr⟩ := h_cent t ht
+    simp [hr]
   have h₂₁ : ∫ p, a₂ p * P p ∂m = ∫ p, a₁ p * P p ∂m :=
     V.integral_mul_tripleKernel_tripleRotate φ h_meas (by fun_prop) h₁ h₂ (fun p ↦ rfl)
       fun t ht x q ↦ by simp only [a₁, Prod.fst_mul, mul_assoc, h_incr ht]
@@ -276,7 +278,7 @@ theorem geometricSide_singleton_eq_zero_of_norm_ne_one [Nonempty n] (hB : 13 * c
     exact hc (V.orbitalIntegral_eq_zero hB φ he hR h_root)
   refine (V.hasSum_classIntegral hB φ he.decay he.continuous.measurable hR).unique ?_
   rw [_root_.funext h_class]
-  simp
+  exact hasSum_zero
 
 /-! ### All roots on the unit circle -/
 
@@ -312,7 +314,9 @@ theorem orbitalIntegral_eq_prod_mul (φ : TestFunction (Gf E n)) {l : InfinitePl
       (fun u ↦ V.fixesLeft_orbitalIntegrand (typeKernel l s) φ γ _ u.2),
     ← integral_fintype_prod_eq_prod, ← integral_prod_mul, ← integral_mul_left_eq_self _ g]
   refine integral_congr_ae (.of_forall fun x ↦ ?_)
-  simp [typeKernel, orbitalIntegrand, hγ, mul_assoc, mul_left_comm]
+  simp only [typeKernel, orbitalIntegrand, hγ, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel_left,
+    Prod.fst_mul, Prod.fst_inv, Prod.snd_mul, Prod.snd_inv, Pi.mul_apply, Pi.inv_apply,
+    mul_smul_comm]
 
 /-- Let `y` be an elliptic isometry (multiplier `1`) of a form with Gram matrix `1` in the finite
 frame `x` and the sign `s i` on the eigenline of the root `z w (σ w i)`. Then there is a space of
@@ -334,7 +338,7 @@ lemma exists_ratEmbed_eq_diagTorus {x : GL n (𝔸f E)} {y : GL n E} {σ : Infin
     have h_sign (i : n) : 0 < d i * s i := by
       simpa only [eval_interpolate_univ_node, Function.comp_apply, symm_apply_apply]
         using (h_pos_iff _).1 (h_pos w) i
-    simp_all
+    exact h_signs s h_sign
   choose k h_gram h_eigen using h_basis
   let W : Space E n s :=
     { J := β
@@ -363,7 +367,8 @@ lemma map_embFin_centralizer_le {s' : n → ℤˣ} (W : Space E n s') {y : GL n 
   -- `a` is an isometry of `V` or `W` exactly if its conjugate by the frame is unitary.
   have ha' : a ∈ U W.J := by
     rw [mem_unitaryGroupOf_iff, star_eq_conjTranspose, ← W.mem_U_one_iff_gram_eq gram_xFin,
-      ← h_conj a h_comm, V.mem_U_one_iff_gram_eq gram_xFin]
+        ← h_conj a h_comm,
+      V.mem_U_one_iff_gram_eq gram_xFin]
     exact mem_unitaryGroupOf_iff.1 ha
   refine ⟨⟨a, ha'⟩, mem_centralizer_singleton_iff.2 (Subtype.ext h_comm.symm), ?_⟩
   simp [Gf.val_ext_iff, coe_embFin, h_conj a h_comm]
@@ -381,15 +386,16 @@ lemma map_embFin_centralizer_eq {s' : n → ℤˣ} (W : Space E n s') {y : GL n 
 of its conjugate in `V`, given a space `W` whose finite frame conjugates the centraliser of `y` as
 `W₀` does and a rational isometry `b` from `W` to `V` whose action becomes conjugation by `g` under
 `ratEmbed`. -/
-private lemma isCutoff_centralizer_of_ratEmbed_conj {s₀ : n → ℤˣ} (W₀ : Space E n s₀)
+private lemma isOrbitCutoff_centralizer_of_ratEmbed_conj {s₀ : n → ℤˣ} (W₀ : Space E n s₀)
     (W : Space E n s) {y : GL n E} (hy₀ : y ∈ U W₀.J) (hy : y ∈ U W.J)
     (same_conj : ∀ a : GL n E, Commute y a →
       W₀.xFin⁻¹ * toFinGL a * W₀.xFin = W.xFin⁻¹ * toFinGL a * W.xFin)
     {b : GL n E} {g : G E s} (hb : (b : Matrix n n E)ᴴ * V.J * b = W.J)
     (emb_conj : ∀ a : U W.J, V.ratEmbed (U.conj b hb a) = g * W.ratEmbed a * g⁻¹)
     {β : Gf E n → ℝ≥0∞}
-    (hβ : IsCutoff (Measure.count : Measure ↥(W₀.Γf ⊓ (centralizer {⟨y, hy₀⟩}).map W₀.embFin)) β) :
-    IsCutoff (Measure.count : Measure ((centralizer {U.conj b hb ⟨y, hy⟩}).map V.ratEmbed))
+    (hβ : IsOrbitCutoff
+      (Measure.count : Measure ↥(W₀.Γf ⊓ (centralizer {⟨y, hy₀⟩}).map W₀.embFin)) β) :
+    IsOrbitCutoff (Measure.count : Measure ((centralizer {U.conj b hb ⟨y, hy⟩}).map V.ratEmbed))
       fun x : G E s ↦ β (g⁻¹ * x).2 := by
   set conj : U W.J ≃* U V.J := U.conj b hb
   let γ : U V.J := conj ⟨y, hy⟩
@@ -398,11 +404,11 @@ private lemma isCutoff_centralizer_of_ratEmbed_conj {s₀ : n → ℤˣ} (W₀ :
     rw [inf_eq_right.2 (map_le_range _ _), W₀.map_embFin_centralizer_eq W hy₀ hy same_conj,
       ← Subgroup.map_map, MulEquiv.map_centralizer, Set.image_singleton]
     simp [γ]
-  have hβ_meas : Measurable β := hβ.1
+  have hβ_meas : Measurable β := hβ.measurable
   refine ⟨by fun_prop, fun x ↦ ?_⟩
   have emb_eq (a : U V.J) : V.ratEmbed a = g * W.ratEmbed (conj.symm a) * g⁻¹ := by
     rw [← emb_conj, MulEquiv.apply_symm_apply]
-  rw [← hβ.2 (g⁻¹ * x).2, centralizer_eq, lintegral_count, lintegral_count]
+  rw [← hβ.lintegral_smul (g⁻¹ * x).2, centralizer_eq, lintegral_count, lintegral_count]
   calc _ = ∑' a : centralizer {γ}, β (g⁻¹ * (V.ratEmbed a * x)).2 :=
         tsum_image (fun t : G E s ↦ β (g⁻¹ * (t * x)).2) V.ratEmbed_injective.injOn
     _ = ∑' a : centralizer {γ}, β (W.embFin (conj.symm a) * (g⁻¹ * x).2) := by
@@ -439,7 +445,7 @@ theorem exists_classIntegral_eq (hB : 13 * card n ^ 3 ≤ B)
   -- The constant is the finite orbital integral in the definite space `W₀` with frame `u`.
   obtain ⟨W₀, rfl, hy₀, -⟩ := exists_ratEmbed_eq_diagTorus (s := 1) (σ := 1) hu hz
   -- The centraliser is cut with `W₀.Γf`, which contains it, so that it is seen to be discrete.
-  obtain ⟨β, hβ⟩ : ∃ β : Gf E n → ℝ≥0∞, IsCutoff
+  obtain ⟨β, hβ⟩ : ∃ β : Gf E n → ℝ≥0∞, IsOrbitCutoff
       (Measure.count : Measure ↥(W₀.Γf ⊓ (centralizer {⟨y, hy₀⟩}).map W₀.embFin)) β :=
     HasOrbitCutoff.exists_isOrbitCutoff
   refine ⟨∫ v, (β v).toReal • φ.val (v⁻¹ * W₀.embFin ⟨y, hy₀⟩ * v),
@@ -457,9 +463,9 @@ theorem exists_classIntegral_eq (hB : 13 * card n ^ 3 ≤ B)
   have embf_eq : W₀.embFin ⟨y, hy₀⟩ = W.embFin ⟨y, hy⟩ := by
     simp [Gf.val_ext_iff, coe_embFin, same_conj]
   -- So `β` of the finite part of `g⁻¹ x` is a cutoff for the centraliser of `γ` in `V`.
-  have cutoff : IsCutoff (Measure.count : Measure ((centralizer {γ}).map V.ratEmbed))
+  have cutoff : IsOrbitCutoff (Measure.count : Measure ((centralizer {γ}).map V.ratEmbed))
       fun x : G E s ↦ β (g⁻¹ * x).2 :=
-    V.isCutoff_centralizer_of_ratEmbed_conj W₀ W hy₀ hy same_conj hb emb_conj hβ
+    V.isOrbitCutoff_centralizer_of_ratEmbed_conj W₀ W hy₀ hy same_conj hb emb_conj hβ
   have h_poly : γ.val.val.charpoly = y.val.charpoly := by simp [γ, conj]
   have h_irr : Irreducible γ.val.val.charpoly := by
     simpa only [h_poly] using hy_irr
@@ -540,7 +546,8 @@ theorem exists_tsum_signedClasses_eq (hB : 13 * card n ^ 3 ≤ B)
   have h_repr (a : signedClasses (n := n) R 1) : ∃ (u : GL n (𝔸f E)) (y : GL n E),
       y.val.charpoly = R ∧ HasSignType 1 1 y {1} u ∧ frameClass (u, y) = a := a.property
   choose u y h_poly h_sign h_rep using h_repr
-  choose C hC using fun a ↦ exists_classIntegral_eq hB φ (h_sign a) (z := z) (by simp_all)
+  choose C hC using fun a ↦
+    exists_classIntegral_eq hB φ (h_sign a) (z := z) (by simpa only [h_poly] using hz)
   refine ⟨∑' a, C a, fun {s} V l he σ ↦ ?_⟩
   obtain ⟨f, h_image, hf⟩ :=
     exists_perm_signedClasses (ε := 1) (by simp) (prod_prod_comp_symm_eq_one hE s σ) R
@@ -576,7 +583,7 @@ lemma frameClass_mem_signedClasses_iff (ε : InfinitePlace E → n → ℤˣ) :
     map_conjTranspose_mul_mul (Φ w) (by simp) g.val V.J
   rw [← (g.map (Φ w)).isUnit.posDef_star_left_conjugate_iff, mul_assoc, mul_assoc,
     ← aeval_semiconj h_conj, ← h_poly, ← mul_assoc, ← mul_assoc, ← h_form]
-  grind
+  exact h_pos w
 
 /-- Let `γ` be an elliptic rational point of `V`. For a permutation `σ` take the polynomial with
 value `s (σ⁻¹ i)` at the `i`-th eigenvalue of `γ` at `w`. The `σ` for which `V.J` times this
@@ -649,8 +656,9 @@ lemma sum_prod_integral_dsKernel [Nonempty n] (hE : Even (Core.numInfPlaces E))
     (Orbital.harish_chandra_degree_and_orbital (h_gap w)).2 (z w) (z w).injective
   have h_sign : ∏ _ : InfinitePlace E, ε = 1 := by
     rw [prod_const, ← pow_mul]
-    simp_all
-  calc ∑ σ : InfinitePlace E → Perm n, ∏ w, I w (σ w) = ∏ w, ∑ σ, I w σ := (Fintype.prod_sum I).symm
+    exact (hE.mul_left _).neg_one_pow
+  calc ∑ σ : InfinitePlace E → Perm n, ∏ w, I w (σ w)
+      = ∏ w, ∑ σ, I w σ := (Fintype.prod_sum I).symm
     _ = ∏ w, ε * ∑ σ, I w σ := by rw [prod_mul_distrib, h_sign, one_mul]
     _ = _ := by simp only [h_place, prod_mul_distrib, Nat.cast_prod]
 
@@ -696,7 +704,7 @@ theorem exists_geometricSide_singleton_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤
     hasSum_sum fun σ _ ↦ hasSum_subtype_iff_indicator.1 (h_sum.summable.subtype (· ∈ S σ)).hasSum
   refine mul_left_cancel₀ hN ?_
   calc N * V.geometricSide hB he {R} φ
-      = ∑ σ, ∑' a : S σ, I a := (h_sum.mul_left _).unique (by simp_all)
+      = ∑ σ, ∑' a : S σ, I a := (h_sum.mul_left _).unique (by simpa only [h_count] using h_parts)
     _ = (∑ σ : InfinitePlace E → Perm n, ∏ w, ∫ h : USign s,
           (toHCParam s (l w)).dsKernel (h⁻¹ * diagTorus s (z w ∘ σ w) * h)) * c := by
         rw [sum_mul]
@@ -746,7 +754,7 @@ theorem trace_comparison [HasEnoughRootsOfUnity E 5040] (hE : Even (Core.numInfP
       · let z (v : InfinitePlace E) : n ↪ Circle :=
           (numberedRoots (Φ v) R).codRestrict _ fun i ↦ mem_sphere_zero_iff_norm.2 (h_norm v i)
         obtain ⟨c, hc⟩ := Space.exists_geometricSide_singleton_eq hB φ hE hR (z := z) fun _ _ ↦ rfl
-        simp_all
+        rw [hc V he h_gap, hc V' he' h_gap']
       · obtain ⟨v, i, h_root⟩ : ∃ v i, ‖numberedRoots (Φ v) R i‖ ≠ 1 := by simpa using h_norm
         rw [V.geometricSide_singleton_eq_zero_of_norm_ne_one hB φ he hR h_root,
           V'.geometricSide_singleton_eq_zero_of_norm_ne_one hB φ he' hR h_root]

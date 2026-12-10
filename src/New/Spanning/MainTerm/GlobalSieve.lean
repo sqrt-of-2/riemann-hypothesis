@@ -9,8 +9,8 @@ import TauCeti.NumberTheory.NumberField.Discriminant.Archimedean
 public import TauCeti.NumberTheory.NumberField.FrequencySum
 public import New.Spanning.Unfolding.BesselLevelStructure
 public import Lib.Adelic.Adeles.SemilocalProducts
+import Lib.Cohomology.Etale.Basic
 import New.Spanning.RemainingTerms.Box
-import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # One-sided Poisson summation, sums over frequencies, and the sieve over all places
@@ -132,9 +132,11 @@ lemma absNorm_denIdeal_le {y : E} (hy : y ∈ ratIntegralOff T) :
     ext a
     have h_off : algebraMap E (𝔸f E) (algebraMap (𝓞 E) E a * y) ∈ integralOff T := by
       simpa only [map_mul] using mul_mem ((mem_Ô_iff T).1 (h_integral a)).right hy
-    have h_mem : a ∈ Algebra.denIdeal (R := 𝓞 E) E y ↔ IsIntegral ℤ (algebraMap (𝓞 E) E a * y) := by
+    have h_mem : a ∈ Algebra.denIdeal (R := 𝓞 E) E y ↔
+        IsIntegral ℤ (algebraMap (𝓞 E) E a * y) := by
       simp [IsIntegralClosure.isIntegral_iff (A := 𝓞 E), eq_comm]
-    rw [Submodule.mem_toAddSubgroup, h_mem, ← algebraMap_mem_Ô, mem_Ô_iff T, and_iff_left h_off]
+    rw [Submodule.mem_toAddSubgroup, h_mem, ← algebraMap_mem_Ô, mem_Ô_iff T,
+      and_iff_left h_off]
     simp [D, f, mul_comm]
   have h_range : f.range ≤ O.toAddSubgroup := by
     rintro _ ⟨a, rfl⟩
@@ -163,12 +165,12 @@ lemma frequency_term_le {B : ℝ} (k : ℕ) {c : InfinitePlace E → ℂ} {x : I
     have h_min : min 1 (‖c v‖⁻¹ * ‖Φ v y‖⁻¹) ≤ B * (max 1 ‖Φ v y‖)⁻¹ := by
       rcases le_total 1 ‖Φ v y‖ with h_ge | h_le
       · grw [min_le_right, h_lower v, h_upper v, max_eq_right h_ge]
-      · simp_all
+      · grw [min_le_left, max_eq_left h_le, inv_one, mul_one, hB]
     have h_cancel : (‖c v‖⁻¹ * ‖Φ v y‖⁻¹) ^ k * ‖Φ v y‖ ^ k = ‖c v‖⁻¹ ^ k := by
       rw [← mul_pow, inv_mul_cancel_right₀ (by simpa using hy₀)]
     rw [dampedPower, norm_mul, mul_inv, mul_right_comm, h_cancel, mul_assoc, ← mul_pow]
     gcongr
-    simp_all
+    exact h_lower v
   set d : ℝ := (Ideal.absNorm (Algebra.denIdeal (R := 𝓞 E) E y) : ℝ)
   have h_one_le : 1 ≤ d := by
     simpa [d, Nat.one_le_iff_ne_zero, Ideal.absNorm_eq_zero_iff] using
@@ -196,7 +198,7 @@ theorem sum_frequencies_le (B : ℝ) (k : ℕ) (X : Finset E) (c : InfinitePlace
       ∏ v : InfinitePlace E, |x v| ^ k * (S.b * B ^ 2) ^ 3 := by
   -- The inverse cubes of the heights have sum at most `64 * 38 * exp 4` per infinite place.
   have h_const : 64 * 38 * Real.exp 4 ≤ S.b ^ 3 := by
-    have h_exp : Real.exp 4 = Real.exp 1 ^ 4 := by simp
+    have h_exp : Real.exp 4 = Real.exp 1 ^ 4 := by simp [← Real.exp_natCast_mul]
     grw [h_exp, Real.exp_one_lt_three.le, ← S.thousand_le_b]
     norm_num
   calc
@@ -265,7 +267,8 @@ lemma stdAddChar_div_deltaE {y : E} (hy : y ∈ ratIntegralOff T) {z : 𝔸 E}
     have h_wave (v : InfinitePlace E) :
         2 * π * .I / Φ v S.deltaE * Φ v y * z.1 v = 2 * π * .I * w v := by ring
     calc
-      _ = (fourierChar (∑ v, 2 * (w v).re) : ℂ) := by simp_all
+      _ = (fourierChar (∑ v, 2 * (w v).re) : ℂ) := by
+        simp_rw [h_arg, neg_re, mul_neg, sum_neg_distrib, neg_neg]
       _ = ∏ v, (fourierChar (2 * (w v).re) : ℂ) := by
         simp only [fourierChar_apply, mul_sum, ofReal_sum, sum_mul, Complex.exp_sum]
       _ = _ := by simp only [h_wave, wave_two_pi_I_mul]
@@ -564,7 +567,8 @@ noncomputable def scaledHead {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) (t : E
 
 /-- The constant of Poisson summation in the entry `a`: the volume of the integral finite adeles
 divided by the Jacobian of the scaling at the infinite places. -/
-noncomputable def poissonConst (a : ℕ) : ℝ := volÔ E / ∏ v : InfinitePlace E, S.frameScaleSq v a ^ 2
+noncomputable def poissonConst (a : ℕ) : ℝ :=
+  volÔ E / ∏ v : InfinitePlace E, S.frameScaleSq v a ^ 2
 
 lemma poissonConst_nonneg (a : ℕ) : 0 ≤ S.poissonConst a :=
   div_nonneg (by positivity) (by positivity)
@@ -691,7 +695,8 @@ lemma re_le_of_last_entries_ne [S.IsAdmissible]
       ε * (Λ (i + 1) (S.scaledHead T p t) * Λ (i + 1) (S.scaledHead T q s)) := by
   let y : E := (S.M : E)⁻¹ * (t.val⁻¹.val - s.val⁻¹.val)
   let ξ : (InfinitePlace E → ℂ) × LocProd T := ratPoint T (fun v ↦ S.M / S.frameScaleSq v i) y
-  have y_ne : y ≠ 0 := by simp [y, sub_eq_zero, Units.val_inj, hts, Nat.Prime.ne_zero]
+  have y_ne : y ≠ 0 := by
+    simp [y, sub_eq_zero, Units.val_inj, hts, Nat.Prime.ne_zero]
   have y_mem : y ∈ ratIntegralOff T := mul_mem hM_inv (sub_mem (hA t t.property) (hA s s.property))
   have ξ_unit : IsUnit ξ := by
     simp [ξ, y_ne, ratPoint, Prod.isUnit_iff, Pi.isUnit_iff, IsUnit.map,
@@ -706,11 +711,13 @@ lemma re_le_of_last_entries_ne [S.IsAdmissible]
     -- The frequency `ξ'` of the sieve system at these two heads is `ξ`.
     generalize hξ'_def : (_ : (InfinitePlace E → ℂ) × LocProd T) - _ = ξ' at h_raw
     have hξ : ξ' = ξ := by
-      simp [ξ', ξ, scaledHead, scaledEntry, ratPoint, padTuple, y, field, funext_iff,
+      rw [← hξ'_def]
+      simp [ξ, scaledHead, scaledEntry, ratPoint, padTuple, y, field, funext_iff,
         IsUnit.map, (S.frameScaleSq_pos _ i).ne', ↓map_sub, ↓map_mul, ↓map_units_inv]
       intro v
       field [Nat.Prime.ne_zero]
-    simp_all
+    rw [hξ] at h_raw
+    exact h_raw ξ_unit
   grw [re_le_norm, h_off, hβ_le]
   exact mul_nonneg (hΛ _ _) (hΛ _ _)
 
@@ -736,7 +743,8 @@ lemma re_sum_sum_le_densitySum_add [S.IsAdmissible]
       ∑ p, f p = ∑ t : A, ∑ p : Fin i → A, f (Fin.snoc p t) := by
     simp [← (Fin.snocEquiv fun _ ↦ A).sum_comp, sum_prod_type, Fin.snocEquiv]
   let w (t : A) (p : Fin i → A) : ℝ := Λ (i + 1) (S.scaledHead T p t)
-  let d (t s : A) (p q : Fin i → A) : ℝ := (J (i + 1) (S.scaledHead T p t) (S.scaledHead T q s)).re
+  let d (t s : A) (p q : Fin i → A) : ℝ :=
+    (J (i + 1) (S.scaledHead T p t) (S.scaledHead T q s)).re
   calc
     _ = ∑ t, ∑ p, ∑ s, ∑ q, d t s p q := by simp only [d, re_sum, h_split, scaledHead_snoc]
     _ ≤ ∑ t, ∑ p, (∑ q, d t t p q + ∑ s ∈ univ.erase t, ∑ q, ε * (w t p * w s q)) := by
@@ -898,7 +906,7 @@ lemma headProduct_injective {A : Finset Eˣ} {i : ℕ} :
   -- `p j` is the quotient of two consecutive products.
   funext j
   have h_quot : headProduct p (j + 1) / headProduct p j =
-      headProduct q (j + 1) / headProduct q j := by simp_all
+      headProduct q (j + 1) / headProduct q j := by rw [h_all (j + 1) j.isLt, h_all j j.isLt.le]
   simpa [headProduct, prod_range_succ, padTuple, prod_eq_zero_iff, Units.val_inj] using h_quot
 
 /-- The product formula for the weights. Let `δ ≠ 0` be integral off `T`, and let `r` bound
@@ -913,7 +921,7 @@ lemma prod_max_inv_norm_mul_sqrt_genIndex_le {δ : E} (hδ₀ : δ ≠ 0) (hδT 
   have h_place (v : InfinitePlace E) : max 1 ‖c v * Φ v δ‖⁻¹ * ‖Φ v δ‖ ≤ r := by
     rw [max_mul_of_nonneg _ _ (norm_nonneg _), one_mul, norm_mul, mul_inv,
       inv_mul_cancel_right₀ (by simpa using hδ₀)]
-    simp_all
+    exact max_le (hδ v) (hc v)
   grw [sqrt_genIndex_le_prod_norm T hδ₀ hδT, ← prod_mul_distrib, h_place, prod_const, card_univ]
 
 /-- Let `S` satisfy the standing hypotheses (`IsAdmissible`), among them `1 ≤ |κ_v|` and
@@ -1108,7 +1116,8 @@ lemma sq_sum_globalWeight_le [S.IsAdmissible] {A : Finset Eˣ}
     (∑ p : Fin i → A, S.globalWeight T i (S.scaledHead T p 1)) ^ 2 ≤
       S.b ^ (400 * 𝔰.n ^ 9 * numInfPlaces E) * ∏ a ∈ range i, S.poissonConst a := by
   have hb : 1 ≤ S.b := S.one_le_b
-  have h_prod : 0 ≤ ∏ a ∈ range i, S.poissonConst a := prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
+  have h_prod : 0 ≤ ∏ a ∈ range i, S.poissonConst a :=
+    prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
   have h_exp : 130 * 𝔰.n ^ 9 * numInfPlaces E * 2 + 100 * 𝔰.n ^ 2 * numInfPlaces E ≤
       400 * 𝔰.n ^ 9 * numInfPlaces E := by
     grw [Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by norm_num : 2 ≤ 9)]

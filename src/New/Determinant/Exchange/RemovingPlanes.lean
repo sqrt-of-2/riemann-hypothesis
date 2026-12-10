@@ -184,8 +184,9 @@ lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V�
     (pairThetaKer W₁ V₁ α β).swap.theta_rat_mul γ γ.property h
   have same_distrib : ProbabilityTheory.IdentDistrib (fun h : G E t ↦ kernel₁ (k' * h)) kernel₁
       V.quotMeasure V₁.quotMeasure :=
-    identDistrib_orbitMeasure_comp ((MulAut.conj k').subtypeEquiv Γ_conj).measurePreserving_count
-      (measurePreserving_mul_left _ k') (by simp [Subgroup.smul_def, mul_assoc]) kernel₁_inv
+    identDistrib_cutoffMeasure_comp ((MulAut.conj k').subtypeEquiv Γ_conj).measurePreserving_count
+      (measurePreserving_mul_left _ k') (by simp [Subgroup.smul_def, mul_assoc]) (by fun_prop)
+      kernel₁_inv
   calc thetaIntegral W V α β (localDatum W V v Φ hπ) g
     _ = ∫ h, u * kernel₁ (k' * h) ∂V.quotMeasure := congrArg _ (funext kernel_eq)
     _ = u * thetaIntegral W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g) := by

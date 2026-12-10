@@ -1,5 +1,7 @@
 module
 
+import TauCeti.Topology.Algebra.Group.Units
+import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Frames.BesselVector
 
 /-!
@@ -103,7 +105,8 @@ lemma exists_out_inv_mul_mem {y : T.G}
     (hy : ∃ u ∈ T.besselU, u⁻¹ * y ∈ F.congruenceSubgroup) :
     ∃ w : F.UnipotentCosets, (w.out : T.G)⁻¹ * y ∈ F.congruenceSubgroup := by
   obtain ⟨u, hu, huy⟩ := hy
-  exact ⟨(⟨u, hu⟩ : T.besselU), by simpa using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
+  exact ⟨(⟨u, hu⟩ : T.besselU),
+    by simpa using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
 
 /-- If `s` normalises `K(M) = F.congruenceSubgroup`, then `s⁻¹ z ∈ K(M)` iff `z s⁻¹ ∈ K(M)`. -/
 lemma inv_mul_mem_congruenceSubgroup_iff {s z : T.G}
@@ -146,7 +149,7 @@ private lemma kloosterman_pair_eq_of_coset_eq {w₁ w₂ : F.UnipotentCosets × 
   rw [inv_mul_mem_congruenceSubgroup_iff hs] at h₁ h₂
   obtain rfl : u₁ = u₂ :=
     unipotentCosets_eq_of_inv_mul_mem (by simpa [mul_assoc] using mul_mem h₁ (inv_mem h₂))
-  simp
+  rfl
 
 /-- Let `K(M) = F.congruenceSubgroup` be the principal congruence subgroup of level
 `M = F.levelUnit` and `χ = extendedBesselChar F.levelUnit` be the finite Bessel function. For
