@@ -498,8 +498,7 @@ lemma thetaQuotient_eq_one (hD : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 
   -- `W 0 ≠ 0`. The relation `q (ω z) = q ^ (ω ω̄)` gives `ω ^ n = ω ω̄` in degree `n`; moduli give
   -- `n = 2`, so `ω` would be real.
   by_contra h_ne
-  obtain ⟨n, W, hW, h_fac⟩ :
-      ∃ (n : ℕ) (W : ℂ⟦X⟧), ¬X ∣ W ∧ thetaQuotient C σ D - 1 = X ^ n * W :=
+  obtain ⟨n, W, hW, h_fac⟩ : ∃ (n : ℕ) (W : ℂ⟦X⟧), ¬X ∣ W ∧ thetaQuotient C σ D - 1 = X ^ n * W :=
     WfDvdMonoid.max_power_factor (sub_ne_zero.2 h_ne) irreducible_X
   let ω : ℂ := quadGen d
   have hω_mem : ω ∈ quadInt d := quadGen_mem_quadInt
@@ -666,8 +665,7 @@ lemma exists_quadInt_of_twistedTranslate_theta_eq_zero {n : ℤ} {s w z : ℂ}
   replace hz : n * z + s * (2 * n ^ 2 * w) + C.t ∈ C.Λ := by simpa [thetaShift_apply] using hz
   -- Twice a point congruent to `C.t` modulo the lattice is a period.
   obtain ⟨b, hb, hb_eq⟩ : ∃ b ∈ quadInt d, 2 * n ^ 2 * w * b =
-      n • (n * z + s * (2 * n ^ 2 * w) + C.t + (n * z + s * (2 * n ^ 2 * w) + C.t -
-        (C.t + C.t))) :=
+      n • (n * z + s * (2 * n ^ 2 * w) + C.t + (n * z + s * (2 * n ^ 2 * w) + C.t - (C.t + C.t))) :=
     hΛ.1 (zsmul_mem (add_mem hz (sub_mem hz C.two_t_mem)) n)
   refine ⟨b, hb, mul_left_cancel₀ (a := (2 * n ^ 2 : ℂ)) (by simp [hn]) ?_⟩
   grind
@@ -705,8 +703,7 @@ lemma eq_one_of_taylorVia_twistedTranslate_theta {n : ℤ} {s w w' c μ : ℂ}
       μ ^ ((n * n).natAbs * N) *
         σ (D.twistedTranslate 1 (s * (2 * n ^ 2 * w')) D.θ (-(n * (n * s * w')))) := by
     simpa using hN (D.twistedTranslate_theta_comp_intCast_mul_mem hs hv) hg_ser hg.1
-  have h_plain : C.θ (n * (n * s * w)) =
-      μ ^ ((n * n).natAbs * N) * σ (D.θ (n * (n * s * w'))) := by
+  have h_plain : C.θ (n * (n * s * w)) = μ ^ ((n * n).natAbs * N) * σ (D.θ (n * (n * s * w'))) := by
     have h_scaled : taylorAtZero (fun z : ℂ ↦ C.θ (n * z)) =
         taylorVia σ (fun z : ℂ ↦ D.θ (n * z)) := ext (by simp [hθ])
     simpa using hN (h_scaled_mem D) h_scaled (h_scaled_mem C).1

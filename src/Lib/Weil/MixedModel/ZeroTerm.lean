@@ -417,8 +417,7 @@ lemma IsAdapted.finFrameVector_mem_integralBox {D : V.Splitting V₀ p} {g : G E
     simpa [mem_stdLattice, integralBox, and_comm, and_left_comm] using this
   refine ⟨fun h_int ↦ ?_, fun h_int ↦ frame_int.mulVec (by simp_all [intVectors])⟩
   -- The adjoint recovers the three parts, so they are integral.
-  simpa [↓adjoint_mulVec_finFrameVector, intVectors] using
-    frame_int.conjTranspose.mulVec h_int
+  simpa [↓adjoint_mulVec_finFrameVector, intVectors] using frame_int.conjTranspose.mulVec h_int
 
 /-! ### The law at the finite places -/
 
@@ -563,8 +562,7 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw {E : Type u_1} {n : Type u_3}
   rw [h_real, h_fin, ← haz, (adelicSum E 1).vac_equiv]
   by_cases hz : z ∈ stdLattice E p
   · simp [hz, stdLattice.finVac, sq, star_dotProduct_self_eq_sum, realVac, mul_comm (exp _),
-    mul_assoc,
-      integralBox, h_line, smul_smul, norm_exp, ← exp_add, Set.conjClosure]
+    mul_assoc, integralBox, h_line, smul_smul, norm_exp, ← exp_add, Set.conjClosure]
   · simp [hz, stdLattice.finVac, integralBox, Set.conjClosure]
 
 /-- For an adapted point `g`, the partial Fourier transform `sliceDatum` of a single translate of
@@ -718,8 +716,7 @@ lemma summable_norm_slice : Summable fun ξ : p → E ↦ ‖D.slice (toAdele �
 /-- For a splitting `D` of `V` as `(l E^p ⊕ k E^p) ⊥ ι V₀` and f in 𝒮(V), the family θ_{V₀}(f[ξ]), ξ
 in E^p, is summable with sum θ_V(f). Here f[ξ] = `D.slice ξ f` in 𝒮(V₀) is the zero term along `k`
 of ϱ(lξ)f. -/
-lemma hasSum_theta_slice :
-    HasSum (fun x : p → E ↦ V₀.θ (D.slice (toAdele ∘ x) f)) (V.θ f) := by
+lemma hasSum_theta_slice : HasSum (fun x : p → E ↦ V₀.θ (D.slice (toAdele ∘ x) f)) (V.θ f) := by
   -- Fourier inversion at 0 for the periodic function b ↦ f(k b) on 𝔸^p: the numbers
   -- θ(`D.slice ξ f`) are its Fourier coefficients for the characters b ↦ β(b, ξ)².
   have h_dual : IsDualFamily (New.ratVectors E p) fun ξ b ↦

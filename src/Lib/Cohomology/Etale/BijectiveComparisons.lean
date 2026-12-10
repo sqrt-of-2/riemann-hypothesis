@@ -289,8 +289,7 @@ lemma exists_map_extClass_comp {S T : ShortComplex (AbFunctor C)} (hS : S.ShortE
     (y : S.X₃ ⟶ T.X₃) (h_comm : S.g ≫ y = γ ≫ T.g) :
     ∃ z : S.X₁ ⟶ F,
       (∀ (A : C) (s : S.X₁.obj A) (w : F.obj A),
-        (∃ t : T.X₁.obj A, T.f.app A t = γ.app A (S.f.app A s) ∧ β.app A t = w) →
-          w = z.app A s) ∧
+        (∃ t : T.X₁.obj A, T.f.app A t = γ.app A (S.f.app A s) ∧ β.app A t = w) → w = z.app A s) ∧
       (H.push N y n x).comp (hT.extClass.comp (mk₀ β) rfl) rfl =
         H.push N z (n + 1) (x.comp hS.extClass rfl) := by
   -- `γ` restricts to a map `z₁ : S.X₁ ⟶ T.X₁`, which completes a morphism of short exact sequences.
@@ -391,8 +390,7 @@ lemma pull_cocycleClass (c : Comparison F F') (u : V' ⟶ c.functor ⋙ V) (v : 
             fun i : Fin n ↦ hR A _ (t.property i)⟩)) =
         (π (boundary R' n) ≫ y').app A (of t))
     {α : relFreeAb U' ⟶ c.functor ⋙ relFreeAb U}
-    (hα : ∀ (A : C') (x : V'.obj A),
-      α.app A (relFreeAb.mk U' x) = relFreeAb.mk U (u.app A x)) :
+    (hα : ∀ (A : C') (x : V'.obj A), α.app A (relFreeAb.mk U' x) = relFreeAb.mk U (u.app A x)) :
     c.pull α n (cocycleClass hU y) = cocycleClass hU' y' := by
   -- `u` and `v` map a point with witnesses for `R'` to a point with witnesses for `R`.
   let q (m : ℕ) : witnessed R' m ⟶ c.functor ⋙ witnessed R m :=
@@ -560,8 +558,7 @@ theorem cech_descent_step (h_four : StepwiseFourLemma f) {r : ℕ}
     induction k generalizing m with
     | zero => simp [BijectiveUpTo]
     | succ k ih =>
-      exact h_four_iso (freeAb.mapIso (e _)) (.refl _) (hk _)
-        (ih (by grind [BijectiveUpTo]) _)
+      exact h_four_iso (freeAb.mapIso (e _)) (.refl _) (hk _) (ih (by grind [BijectiveUpTo]) _)
   -- Every point of the image has a witness, so every chain without witnesses is a boundary and
   -- the chains with one witness modulo boundaries are `freeAb` of the image.
   have h_zero : π (boundary R 0) = 0 := by
@@ -874,8 +871,7 @@ lemma bijectiveUpTo_of_cech_pred (w : p' ≫ u = v ≫ c.functor.whiskerLeft p) 
       (allBijective_iff_forall_bijectiveUpTo.mp hv r) h_cech
   -- The images have the same cohomology as `Y'` and `Y`.
   have h_comm : freeAb.map (range p').ι ≫ freeAbMap u =
-      τ (freeAb (range leftToRight).toFunctor) ≫
-        whiskerLeft c.functor (freeAb.map (range p).ι) :=
+      τ (freeAb (range leftToRight).toFunctor) ≫ whiskerLeft c.functor (freeAb.map (range p).ι) :=
     freeAb.hom_ext fun _ _ ↦ rfl
   exact (BijectiveUpTo.congr hp hp' (map_pull_eq_pull_map h_comm)).mpr h_range
 
@@ -941,8 +937,7 @@ lemma isBijective_of_fibers (t : E ⟶ Y) (h_pb : IsPullback v p' (c.functor.whi
     have h_cech_pullback (m : ℕ) :
         IsPullback ((cechFunctor m).map (homMk' v₁ v h_sq.symm)) (proj q' m 0 ≫ q')
           (c.functor.whiskerLeft (proj q m 0 ≫ q)) v := by
-      refine isPullback_iff.mpr
-        ⟨fun B z ↦ (z.val 0).snd.property.symm, fun B y g hg ↦ ⟨?_, ?_, ?_⟩⟩
+      refine isPullback_iff.mpr ⟨fun B z ↦ (z.val 0).snd.property.symm, fun B y g hg ↦ ⟨?_, ?_, ?_⟩⟩
       · -- over a point `y` of `E'` and a tuple `g` lies the tuple that puts `y` beside each
         -- `g i`: each `g i` has the image of `g 0` in `E`, which is `v y`
         exact ⟨fun i ↦ ⟨(g.val i).fst, (y, (g.val i).snd), hg.symm.trans (g.property 0 i)⟩,

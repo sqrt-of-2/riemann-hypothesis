@@ -60,8 +60,7 @@ variable (J) in
 /-- The image of the measure `m` under `g ↦ g E` is at most the fibre measure `dY / dT` of the Gram
 map on the tuples with the Gram matrix of `E`. -/
 def LeGramFiber (E : Matrix ι n ℂ) (m : Measure (U J)) : Prop :=
-  LeFibreMeasure volume volume (gramCoords J) (gramCoords J E)
-    (m.map fun g : U J ↦ g.val.val * E)
+  LeFibreMeasure volume volume (gramCoords J) (gramCoords J E) (m.map fun g : U J ↦ g.val.val * E)
 
 omit [IsHermitianInvolution J] in
 /-- For a section `σ` of the Gram map on `V`, the factor `γ = Y σ(T)⁻¹` depends continuously on

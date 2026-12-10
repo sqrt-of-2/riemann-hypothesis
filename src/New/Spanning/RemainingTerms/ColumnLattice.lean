@@ -91,8 +91,7 @@ def integralColumns (S : Filling E 𝔰) (c : S.Classes) : AddSubgroup (Matrix �
 
 variable (ι) in
 /-- The image of the tuples of vectors of `Λ ∩ X₀` in the product of the complex places. -/
-def columnLattice (S : Filling E 𝔰) (c : S.Classes) :
-    AddSubgroup (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
+def columnLattice (S : Filling E 𝔰) (c : S.Classes) : AddSubgroup (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
   (S.integralColumns ι c).map (conjColumnsAtInfinity E 𝔰 ι)
 
 /-- A point is in the lattice of columns if and only if it is the image under
@@ -120,8 +119,7 @@ lemma isIntegral_conjTranspose_mul {S : Filling E 𝔰} {c : S.Classes}
 
 /-- A nonzero vector of `Λ ∩ X₀`, for the lattice `Λ` of the class `c`, has length at least `1` at
 some place, so the lattice of columns is discrete. -/
-instance {S : Filling E 𝔰} {c : S.Classes} :
-    DiscreteTopology (S.columnLattice ι c) := by
+instance {S : Filling E 𝔰} {c : S.Classes} : DiscreteTopology (S.columnLattice ι c) := by
   refine discreteTopology_of_isOpen_singleton_zero ?_
   -- The tuples all of whose vectors are short at every place form a neighbourhood of zero.
   let U : Set (InfinitePlace E → ι → 𝔰.κ → ℂ) :=

@@ -662,8 +662,7 @@ element `a` of `E` (embedded diagonally by `toAdele`) that lies in `B` after mul
 `2 ^ (-e)` at the infinite places, that is by `twoAtInfinity E ^ (-e)`, is zero. -/
 lemma New.Core.exists_eq_zero_of_zpow_mul_mem {E : Type*} [Field E] [CMType E] {B : Set (𝔸 E)}
     (hB : IsCompact B) :
-    ∃ c : ℤ, ∀ e : ℤ, e < c → ∀ {a : E},
-      (twoAtInfinity E ^ (-e)).val * toAdele a ∈ B → a = 0 := by
+    ∃ c : ℤ, ∀ e : ℤ, e < c → ∀ {a : E}, (twoAtInfinity E ^ (-e)).val * toAdele a ∈ B → a = 0 := by
   -- The set `F` of rational points of `box * B` is finite, so some `N : ℕ` is not a quotient of two
   -- of its elements. But for `e < -N` both `N * a` and `a` lie in `F`, which forces `a = 0`.
   let box : Set (𝔸 E) := Metric.closedBall 0 1 ×ˢ Ô E

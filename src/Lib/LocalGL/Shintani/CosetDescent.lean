@@ -397,8 +397,7 @@ lemma Lift.mul (h : Lift Z F F') (h' : Lift Z G G') : Lift Z (F * G) (F' * G') :
   intro m
   let b (a : ℕ) (j : Fin m) : Bool := decide (j.val < a)
   choose Φ hΦ hΦ_k hΦ_k' using fun (a : ℕ) (i : Bool) ↦
-    (show Lift Z (cond i F G) (cond i F' G') by grind).hasCommonLift
-      {j // b a j = i}
+    (show Lift Z (cond i F G) (cond i F' G') by grind).hasCommonLift {j // b a j = i}
   -- `P a`: the elements whose matrix part is block upper triangular for the levels `b a`.
   let P (a : ℕ) : Subgroup (GalSemidirect k k' (Fin m)) :=
     { carrier := {s | s.left ∈ parabolic (b a)}

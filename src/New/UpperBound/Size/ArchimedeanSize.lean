@@ -146,8 +146,7 @@ lemma two_mul_sum_gain_mul_log :
       ∑ p ∈ range ⌈D.x₁⌉₊ with p.Prime, ∑ τ ∈ D.aPlaces, 2 * D.localPrimeSum p D.a τ * log p :=
     (sum_congr rfl fun τ _ ↦ D.primeSum_eq_sum_localPrimeSum le_rfl τ le_rfl).trans sum_comm
   have h_allPlaces : ∑ τ : D.Φ, D.primeSum (D.weight τ) τ =
-      ∑ p ∈ range ⌈D.x₁⌉₊ with p.Prime,
-        ∑ τ : D.Φ, 2 * D.localPrimeSum p (D.weight τ) τ * log p :=
+      ∑ p ∈ range ⌈D.x₁⌉₊ with p.Prime, ∑ τ : D.Φ, 2 * D.localPrimeSum p (D.weight τ) τ * log p :=
     (sum_congr rfl fun τ _ ↦
       D.primeSum_eq_sum_localPrimeSum le_rfl τ D.le_of_hasLogBound).trans sum_comm
   rw [h_primes, h_aPlaces, h_allPlaces, mul_sum, mul_sum, mul_sum, ← sum_add_distrib]

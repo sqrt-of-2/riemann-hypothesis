@@ -497,8 +497,7 @@ private lemma lintegral_cube_fixerBall_sq_le {I : Type}
     (h_disc : ∀ Y ∈ ball Z (P ^ 6)⁻¹, c ≤ gramDiscReal Y)
     (h_cell : ∀ Y ∈ ball Z (P ^ 6)⁻¹, IsBoundedInCell Y P)
     {e : (𝔰.FrameCoord → ℝ) ≃L[ℝ] 𝔰.FrameMatrix}
-    (e_map_preserving :
-      MeasurePreserving (fun x : 𝔰.FrameCoord → ℝ ↦ Z + e x) volume volume)
+    (e_map_preserving : MeasurePreserving (fun x : 𝔰.FrameCoord → ℝ ↦ Z + e x) volume volume)
     (cube_subset : (Icc 0 fun _ : 𝔰.FrameCoord ↦ (P ^ 8)⁻¹ : Set (𝔰.FrameCoord → ℝ)) ⊆
       (fun x ↦ Z + e x) ⁻¹' ball Z (P ^ 6)⁻¹)
     {v : 𝔰.G₁ → EuclideanSpace ℂ I} (hv_meas : Measurable v)
@@ -506,27 +505,22 @@ private lemma lintegral_cube_fixerBall_sq_le {I : Type}
     {K : ENNReal} (hv_le : ∫⁻ g : 𝔰.G₁, ‖v g‖ₑ ^ 2 ∂besselQuotMeasure ≤ K) :
     ∫⁻ x in (Icc 0 fun _ : 𝔰.FrameCoord ↦ (P ^ 8)⁻¹ : Set (𝔰.FrameCoord → ℝ)),
         ∫⁻ ω in 𝔰.fixerBall (P ^ 20),
-          ‖v (gramSection (Z + e x) * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2
-            ∂𝔰.fixerMeasure c ≤
+          ‖v (gramSection (Z + e x) * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2 ∂𝔰.fixerMeasure c ≤
       .ofReal ((2 * P ^ 2) ^ (2 * 𝔰.n ^ 2)) * K := by
   have hv_sq_inv : besselS.FixesLeft fun g : 𝔰.G₁ ↦ ‖v g‖ₑ ^ 2 :=
     fun s hs g ↦ congrArg (· ^ 2) (hv_inv s hs g)
   calc
     _ ≤ ∫⁻ x in (fun x ↦ Z + e x) ⁻¹' ball Z (P ^ 6)⁻¹,
           ∫⁻ ω,
-            ‖v (gramSection (Z + e x) * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2
-              ∂𝔰.fixerMeasure c := by
+            ‖v (gramSection (Z + e x) * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2 ∂𝔰.fixerMeasure c := by
       grw [← cube_subset, setLIntegral_le_lintegral (𝔰.fixerBall (P ^ 20))]
     _ = ∫⁻ Y in ball Z (P ^ 6)⁻¹,
-          ∫⁻ ω,
-            ‖v (gramSection Y * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2
-              ∂𝔰.fixerMeasure c :=
+          ∫⁻ ω, ‖v (gramSection Y * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2 ∂𝔰.fixerMeasure c :=
       e_map_preserving.setLIntegral_comp_preimage_emb
         (e.toHomeomorph.trans (Homeomorph.addLeft Z)).measurableEmbedding
         (fun Y ↦ ∫⁻ ω, ‖v (gramSection Y * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹)‖ₑ ^ 2
           ∂𝔰.fixerMeasure c) (ball Z (P ^ 6)⁻¹)
-    _ ≤ .ofReal ((2 * P ^ 2) ^ (2 * 𝔰.n ^ 2)) *
-          ∫⁻ g, ‖v g‖ₑ ^ 2 ∂besselQuotMeasure :=
+    _ ≤ .ofReal ((2 * P ^ 2) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ g, ‖v g‖ₑ ^ 2 ∂besselQuotMeasure :=
       lintegral_lintegral_gramSection_le h_one hc measurableSet_ball h_disc h_cell
         (hv_meas.eNorm.pow_const 2) hv_sq_inv
     _ ≤ _ := by grw [hv_le]

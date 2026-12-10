@@ -163,8 +163,7 @@ abbrev K : IntermediateField ℚ ℂ := QuadField P.d
 
 /-- The number `q₂ = (q₀ d) ^ (s + 6)`, a multiple of `q₁ d`; the three primes of the data are `≡ 1`
 modulo its square. -/
-def q₂ : ℕ := (P.q₀ * P.d) ^ (s + 6)
-  deriving NeZero
+def q₂ : ℕ := (P.q₀ * P.d) ^ (s + 6) deriving NeZero
 
 variable {P s} in
 /-- Let `P` consist of the modulus `q₀` and the prime `d`. The product `q₁ d`, where
@@ -179,8 +178,7 @@ lemma coprime_q₁_d : (P.q₁ s).Coprime P.d := P.toTauCeti_q₁ s ▸ P.toTauC
 
 /-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
 2^s q₀. -/
-def E : Type := CyclotomicField (P.q₁ s) P.K
-  deriving Field, Algebra P.K, NumberField
+def E : Type := CyclotomicField (P.q₁ s) P.K deriving Field, Algebra P.K, NumberField
 
 /-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
 Gal(E/K) (`New.Parameters.galOfPlace`). -/

@@ -557,8 +557,7 @@ lemma exists_slope_totalTiedLength_lt [Fintype ι] [DecidableEq ι] {ϖ : O} {e 
     · exact (h_row m hm).trans (length_mono inf_le_left)
     · refine length_mono (((T j).tiedSelmer_update_le hl.notMem _).trans ?_)
       simpa [hj] using (T j).tiedSelmer_insert_inf_ker_le hJ hl (h_dvd m hm)
-  have h_fin (j : ι) (m : ℕ) (hm : m ∈ Icc 1 e) :
-      length O ((T j).tiedSelmer J J x j (ϖ ^ m)) ≠ ⊤ :=
+  have h_fin (j : ι) (m : ℕ) (hm : m ∈ Icc 1 e) : length O ((T j).tiedSelmer J J x j (ϖ ^ m)) ≠ ⊤ :=
     have := (T j).finite_tiedSelmer (h_dvd m hm) J J x j
     length_ne_top
   -- Where the inclusion fails, the group gets shorter.
@@ -672,8 +671,7 @@ lengths of `Hom_G(T / a, (T / a)^{*c})`, with `*c` the dual twisted by complex c
 `a ≠ 0` of the excess length of the local cocycles over `T / a`. -/
 theorem exists_isTiedPrimes_card_le_and_length_le [Finite ι]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) (M : ℕ)
-    (h_room : ∀ i : ι,
-      2 * Fintype.card (n i) * addVal O (ℓ ^ M) + 1 < Nat.card (ResidueField O))
+    (h_room : ∀ i : ι, 2 * Fintype.card (n i) * addVal O (ℓ ^ M) + 1 < Nat.card (ResidueField O))
     {W : Set Gal(Ω/E)} (hW : W ∈ nhds g₀) :
     ∃ s : ℕ, ∀ N > M, ∃ (P₀ : FinPlace E) (J : Finset (FinPlace E))
       (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)),

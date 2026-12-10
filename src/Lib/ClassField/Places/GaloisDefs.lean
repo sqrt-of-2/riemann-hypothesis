@@ -47,8 +47,7 @@ namespace New
 
 /-- The field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is algebraically
 closed and is algebraic over `ℚ`. -/
-def Ω : Type := AlgebraicClosure ℚ
-  deriving Field, IsAlgClosed, CharZero
+def Ω : Type := AlgebraicClosure ℚ deriving Field, IsAlgClosed, CharZero
 
 instance : Algebra.IsAlgebraic ℚ Ω := AlgebraicClosure.isAlgebraic ℚ
 

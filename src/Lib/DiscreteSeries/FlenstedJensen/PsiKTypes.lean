@@ -66,7 +66,6 @@ namespace New
 
 open U
 
-
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
 
 /-- For g in U(diag ε) and a weight w, the product of principal minors m_w = `New.weightMinors` w
@@ -126,8 +125,7 @@ theorem dsCoeff_inv (hg : l.HasGap h) (g : USign ε) : l.dsCoeff ↑g⁻¹ = con
   have h_denom (u : maxCompactU ε) :=
     weightMinors_unitary_inv ((u : USign ε)⁻¹ * z * (u : USign ε)) (-paramAddRho l)
   simp [mul_assoc, Matrix.mul_inv_rev] at h_self h_inv h_denom
-  simp [h_inv, h_self, mul_comm, ← maxCompactU.coe_inv, h_denom,
-    ← integral_conj]
+  simp [h_inv, h_self, mul_comm, ← maxCompactU.coe_inv, h_denom, ← integral_conj]
 
 /-- Let `l = 2λ` be a parameter of gap `h`: its entries are distinct and congruent to `card n - 1`
 mod 2, and `|λ i - λ j| ≥ h` whenever `ε i ≠ ε j`. Let c_λ = `l.dsCoeff` be the function

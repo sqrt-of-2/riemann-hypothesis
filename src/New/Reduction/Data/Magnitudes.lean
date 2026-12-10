@@ -270,7 +270,6 @@ lemma HasLogBound.of_lower_of_upper {F l l' c : ℝ} {u : Bool}
     (h_exp : if u then l' ≤ c else c ≤ l) : HasLogBound D u F c :=
   .of_mem_Icc F F ⟨le_rfl, le_rfl⟩ h_exp
 
-
 /-- A non-zero natural number `A` lies between `exp 0` and `exp A`. -/
 instance (priority := low) hasLogBound_natCast [NeZero A] :
     HasLogBound D u A (if u then A else 0) := by
@@ -489,13 +488,11 @@ instance : HasLogBound D u π (if u then 4 else 0) := by
 
 /-- The number `m` of lifts lies between `x^(1/2)` and `2 x^(1/2)`. -/
 instance : HasLogBound D u D.m (D.logX / 2 + (if u then 2 else 0)) :=
-  .of_mem_Icc (exp (D.logX / 2)) (2 * exp (D.logX / 2)) D.m_mem
-    (by grind)
+  .of_mem_Icc (exp (D.logX / 2)) (2 * exp (D.logX / 2)) D.m_mem (by grind)
 
 /-- The rank `r` lies between `x⁵` and `3 x⁵`. -/
 instance : HasLogBound D u D.r (5 * D.logX + (if u then 3 else 0)) :=
-  .of_mem_Icc (exp (5 * D.logX)) (3 * exp (5 * D.logX)) D.r_mem
-    (by grind)
+  .of_mem_Icc (exp (5 * D.logX)) (3 * exp (5 * D.logX)) D.r_mem (by grind)
 
 /-- The constant `P.constantBound` is at most `log b`, since `100 P.constantBound ≤ log log b`. -/
 instance : D.HasLogUpper P.constantBound (Real.log D.logB) := by
@@ -575,8 +572,7 @@ instance : HasLogBound D u (D.n D.m) (5.5 * D.logX + (if u then 12 else 0)) := b
 
 /-- The primes `p₀`, `p₁` lie between `b¹⁰` and `b¹¹`. -/
 instance (i : Fin 2) : HasLogBound D u (D.levelPrime i) ((if u then 11 else 10) * D.logB) :=
-  .of_mem_Icc (D.b ^ 10) (D.b ^ 11) (D.levelPrime_mem i)
-    (by simp_all)
+  .of_mem_Icc (D.b ^ 10) (D.b ^ 11) (D.levelPrime_mem i) (by simp_all)
 
 /-- `b²⁰ ≤ M ≤ b²²` for `M = p₀ p₁`. -/
 lemma M_mem_Icc : (D.M : ℝ) ∈ Set.Icc (D.b ^ 20) (D.b ^ 22) := by

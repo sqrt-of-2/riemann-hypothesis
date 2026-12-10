@@ -132,8 +132,7 @@ lemma exists_isTableauBasis :
     have h_tableau : tableauPoly R id T = minorProduct R cols_T := by
       simp [tableauPoly, minorProduct, cols_T, J, Fintype.prod_sigma]
     rw [h_tableau]
-    simpa [← Set.range_comp, h_prod] using
-      hI.nabla_le_span R (minorProduct_mem_nabla cols_T)
+    simpa [← Set.range_comp, h_prod] using hI.nabla_le_span R (minorProduct_mem_nabla cols_T)
   · simpa [J, Fintype.prod_sigma, ← diagramWeight_eq_columnWeight, diagramWeight_apply] using
       hI.character ()
 
@@ -477,8 +476,7 @@ matrix `schur κ` of the diagonal matrices diag(x_τ), times the product over τ
 determinants of x_τ ∘ e_τ, is the product over τ of the determinants of the matrices with (i, j)
 entry x_τ(e_τ(i))^{λ(τ, a_τ − 1 − j) + j}. -/
 lemma weyl_character {a : Φ → ℕ} (e : ∀ τ : Φ, Fin (a τ) ≃ n τ) (x : ∀ τ : Φ, n τ → ℂ) :
-    (schur κ fun τ : Φ ↦ Matrix.diagonal (x τ)).trace *
-        ∏ τ : Φ, (vandermonde (x τ ∘ e τ)).det =
+    (schur κ fun τ : Φ ↦ Matrix.diagonal (x τ)).trace * ∏ τ : Φ, (vandermonde (x τ ∘ e τ)).det =
       ∏ τ : Φ, det (of fun i j : Fin (a τ) ↦
         x τ (e τ i) ^ (diagramWeight (rankAt n) κ (τ, j.rev) + j)) := by
   -- At each place the character identity is part of the choice of the standard set. By

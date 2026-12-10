@@ -161,8 +161,7 @@ lemma Lift.relLength_trans {L L' L'' : Submodule A M} {m n : ℕ}
 
 /-- The length of `S` is the sum of the lengths of its image under `f` and the kernel of `f` on
 `S`. -/
-lemma length_map_add_length_inf_ker :
-    length A (S.map f) + length A ↥(S ⊓ f.ker) = length A S := by
+lemma length_map_add_length_inf_ker : length A (S.map f) + length A ↥(S ⊓ f.ker) = length A S := by
   rw [← relLength_ker S f, relLength_add_length_inf]
 
 /-- The relative length of the bottom submodule `⊥` equals the absolute module length. -/
@@ -206,8 +205,7 @@ lemma comp_mem_obeying_iff_of_injective (hφ : Function.Injective φ) :
 
 /-- The reduction modulo `a` of a function `z ∈ Z` is killed by all linear relations of `Z`. -/
 lemma mkQ_mem_obeying_relationsOn (z : Γ → n → O) (hz : z ∈ Z) :
-    (fun (g : Γ) (i : n) ↦ (Ideal.span {a}).mkQ (z g i)) ∈
-      obeying (relationsOn Z) (QuotSpan a) :=
+    (fun (g : Γ) (i : n) ↦ (Ideal.span {a}).mkQ (z g i)) ∈ obeying (relationsOn Z) (QuotSpan a) :=
   (comp_mem_obeying_iff _).2 fun f hf i ↦ by rw [hf z hz, Pi.zero_apply, map_zero]
 
 /-- The set of matrix-valued relations, one for each pair (g, h), expressing the cocycle
@@ -406,8 +404,7 @@ lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠
     simpa [← toLin'_apply, symm_apply_eq] using hgb
   have hN : N.det ≠ 0 := fun h_zero ↦ by simpa [h_zero, ha, eq_comm] using congrArg det hNM
   let Nt : End O (n → QuotSpan a) := Nᵀ • 1
-  have h_pair (v : n → O) (x : n → QuotSpan a) :
-      ∑ j, v j • Nt x j = ∑ i, (N *ᵥ v) i • x i := by
+  have h_pair (v : n → O) (x : n → QuotSpan a) : ∑ j, v j • Nt x j = ∑ i, (N *ᵥ v) i • x i := by
     simpa [Nt, mulVec, dotProduct, Finset.sum_smul, Finset.smul_sum, smul_smul, mul_comm] using
       Finset.sum_comm
   have h_orth (v : n → O) : v ∈ M.toLin'.range ↔
@@ -625,8 +622,7 @@ variable {Φ z N p} in
 `Ψ : O^n → O / p` that vanishes on every `v` with `Φ v ∈ N`. -/
 lemma mem_formsMod {f : G → Unit → QuotSpan p} :
     f ∈ formsMod Φ z N p ↔
-      ∃ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p,
-        (∀ ⦃v : n → O⦄, Φ v ∈ N → Ψ v = 0) ∧ Ψ ∘ z = f :=
+      ∃ Ψ : (n → O) →ₗ[O] Unit → QuotSpan p, (∀ ⦃v : n → O⦄, Φ v ∈ N → Ψ v = 0) ∧ Ψ ∘ z = f :=
   Iff.rfl
 
 variable {Φ N p}

@@ -151,8 +151,7 @@ Then `x / (l * π) ∈ valRingBelow L A` iff `w x ≤ w (l * π)`. -/
 private lemma New.div_mul_mem_valRingBelow_iff [CharZero Ω] (l : ℕ) [NeZero l] (π : Lˣ)
     {x : L} :
     x / (l * π) ∈ valRingBelow L A ↔
-      (A.valuation.comap (algebraMap L Ω)) x ≤
-        (A.valuation.comap (algebraMap L Ω)) (l * π) := by
+      (A.valuation.comap (algebraMap L Ω)) x ≤ (A.valuation.comap (algebraMap L Ω)) (l * π) := by
   simp [div_le_one₀, pos_iff, NeZero.ne]
 
 /-- The principal unit subgroup `1 + l π O` inside the unit group `f.ker` (where `f : Y →ₗ[ℤ] ℤ`

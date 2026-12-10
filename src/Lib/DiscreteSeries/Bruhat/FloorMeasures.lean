@@ -212,8 +212,7 @@ lemma exists_heisenbergElem_mulVec_eq {w : 𝔰.BesselIndex → A}
     grind
   use ⟨v, skewPart (star element * d)⟩
   have h_coef : star element * d - element * star d - element * star (inclMatrix A (↑) *ᵥ v) ⬝ᵥ
-    T.splitGram *ᵥ
-      inclMatrix A (↑) *ᵥ v = d := by
+    T.splitGram *ᵥ inclMatrix A (↑) *ᵥ v = d := by
     grind
   rw [heisenbergElem_mulVec_single_eStar]
   simp [h_coef, -mulVec_mulVec]
@@ -632,8 +631,7 @@ lemma measurable_floorWeyl [H : IsHermitianUnit T.splitGram] :
   classical
   have h_isUnit : Measurable fun c : A ↦ IsUnit c :=
     Units.measurableEmbedding_val.measurableSet_range.mem
-  refine measurable_unitary_of_coe
-    (measurable_pi_iff.2 fun i ↦ measurable_pi_iff.2 fun j ↦ ?_)
+  refine measurable_unitary_of_coe (measurable_pi_iff.2 fun i ↦ measurable_pi_iff.2 fun j ↦ ?_)
   simp only [floorWeyl, weylOn, eq_ite_iff, not_and, Pi.star_apply, isUnit_star, star_star,
     of_apply]
   -- each entry is constant, `c`, or its conjugate inverse, on pieces cut out by `IsUnit c`
@@ -791,8 +789,7 @@ lemma mconv_comm_of_ae (h : ∀ᵐ s : T.G ∂μ, dirac s ∗ₘ ν = ν ∗ₘ 
     _ = lintegral (ν ∗ₘ μ) f := (lintegral_mconv_symm hf).symm
 
 /-- A descending convolution of `i + j` terms splits after the first `i` indices. -/
-lemma descConv_add (i j a : ℕ) :
-    descConv σ a (i + j) = descConv σ (a + i) j ∗ₘ descConv σ a i := by
+lemma descConv_add (i j a : ℕ) : descConv σ a (i + j) = descConv σ (a + i) j ∗ₘ descConv σ a i := by
   fun_induction descConv σ a i with
   | case1 a => simp
   | case2 a i ih =>
@@ -1011,8 +1008,7 @@ lemma Place.lintegral_damped_fourier_le (ξ : A) {G : A → ℝ} (hG : Continuou
       fun_prop
     _ ≤ ∫⁻ z : ι → A, (∏ i, ‖∫ v, G v * P.ψ (star v * ξ * z i)‖ₑ) * ∫⁻ w, ‖f w‖ₑ ^ 2 :=
       lintegral_mono h_diff
-    _ = (∫⁻ a : A, ‖∫ v : A, G v * P.ψ (star v * ξ * a)‖ₑ) ^ card ι *
-          ∫⁻ w : ι → A, ‖f w‖ₑ ^ 2 := by
+    _ = (∫⁻ a : A, ‖∫ v : A, G v * P.ψ (star v * ξ * a)‖ₑ) ^ card ι * ∫⁻ w : ι → A, ‖f w‖ₑ ^ 2 := by
       rw [lintegral_mul_const _ (by fun_prop), card, ← Finset.prod_const (lintegral ..),
         ← TauCeti.lintegral_fintype_prod_eq_prod _ (by fun_prop), volume_pi]
 omit [DecidableEq ι] in

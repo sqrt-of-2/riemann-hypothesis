@@ -256,8 +256,7 @@ lemma pairWeil_ofSplitPlace (a b : AutChar E) (hw : w.IsSplit) (hf : (S.hom T).p
               (b.spaceChar (card m)).val (locFullIdele w g.det) *
               (√(ideleAbs (locFullIdele w g.det)) : ℂ) ^ card m /
               (√(ideleAbs (locFullIdele w h.det)) : ℂ) ^ card n) *
-            if ∀ (i : m) (j : n),
-              v ((h⁻¹.val * (vecToMatrix x).map (evalAt w) * g.val) i j) ≤ 1
+            if ∀ (i : m) (j : n), v ((h⁻¹.val * (vecToMatrix x).map (evalAt w) * g.val) i j) ≤ 1
             then 1 else 0) f := by
   classical
   have h_loc_g : (ofSplitPlace hw g).val.val.map (evalAt w) = g.val :=
@@ -310,8 +309,7 @@ lemma sum_heckePolyCoeff_smul_pairWeil
       (a.spaceChar (card n)).val (locFullIdele w (transposeGL (basicCosetRep U)).det) /
           (√(ideleAbs (locFullIdele w (transposeGL (basicCosetRep U)).det)) : ℂ) ^ card n =
         a.frobValue n w ^ Module.finrank (ResField w) U :=
-    spaceChar_div_sqrt_ideleAbs_pow ha
-      (by simpa using (basicCosetRep_mem_basicDoubleCoset U).2.2)
+    spaceChar_div_sqrt_ideleAbs_pow ha (by simpa using (basicCosetRep_mem_basicDoubleCoset U).2.2)
   have h_frob_S (U : Submodule (ResField w) (n → ResField w)) :
       (b.spaceChar (card m)).val (locFullIdele w (basicCosetRep U).det) /
           (√(ideleAbs (locFullIdele w (basicCosetRep U).det)) : ℂ) ^ card m =

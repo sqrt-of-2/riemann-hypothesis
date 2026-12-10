@@ -138,8 +138,7 @@ Then the infinite places of `E` (the type `P.Φ s`) are in bijection with the fi
 that contain `a`. -/
 lemma nonempty_infinitePlace_equiv_finPlace (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d]) {a : 𝓞 (P.E s)}
     {c : ℕ} (h_norm : a * star a = p * c) (h_coprime : p.Coprime c) :
-    Nonempty
-      (P.Φ s ≃ {w : FinPlace (P.E s) // a ∈ w.asIdeal ∧ (p : 𝓞 (P.E s)) ∈ w.asIdeal}) := by
+    Nonempty (P.Φ s ≃ {w : FinPlace (P.E s) // a ∈ w.asIdeal ∧ (p : 𝓞 (P.E s)) ∈ w.asIdeal}) := by
   classical
   -- Fix `w` above `p` and send `v` to the one of `v • w`, `star (v • w)` that contains `a`.
   obtain ⟨w, hw⟩ := FinPlace.exists_natCast_mem (P.E s) p
@@ -158,17 +157,11 @@ lemma nonempty_infinitePlace_equiv_finPlace (hp_mod : p ≡ 1 [MOD P.q₁ s * P.
   · -- `place u = place v` makes `v • w` equal to `u • w` or to its conjugate
     have place_eq : place u = place v := congrArg Subtype.val huv
     have h_or : v • w = u • w ∨ v • w = star (u • w) := by
-      rcases place_cases u with hu | hu <;> rcases place_cases v with hv | hv
-      · simp_all
-      · simp_all
-      · simp_all
-      · simp_all
+      rcases place_cases u with hu | hu <;> rcases place_cases v with hv | hv <;> simp_all
     exact eq_of_smul_eq_or_smul_eq_star hp_mod hw h_or
   · -- `w'` is `v • w` or its conjugate for some `v`, and `a` lies in just one of the two
     obtain ⟨w', ha_mem, hp_mem⟩ := w'
-    obtain ⟨v, rfl | rfl⟩ := exists_smul_eq_or_star hw hp_mem
-    · grind
-    · grind
+    obtain ⟨v, rfl | rfl⟩ := exists_smul_eq_or_star hw hp_mem <;> grind
 
 end SplitPrimes
 

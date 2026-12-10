@@ -359,8 +359,7 @@ theorem exists_isTwistMeasure_of_z_eq_one {p : D.CriticalPair} (h_ram : p.IsRami
         Exchange.lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar)⁻¹ 1 :=
     exists_mul_norm_sq_detPeriod_eq h_ram
   refine ⟨fun ϑ ↦ ‖D.chosenGroupOrder * N * Λ ϑ‖ ^ 2,
-    ⟨?_, h_measure, fun ϑ ϑ' v hv hQ hχ hψ ↦ ?_,
-      fun ϑ ↦ ?_⟩⟩
+    ⟨?_, h_measure, fun ϑ ϑ' v hv hQ hχ hψ ↦ ?_, fun ϑ ↦ ?_⟩⟩
   · obtain ⟨h_ne_zero, -, -⟩ := Λ_twist 1
     simp [NeZero.ne, hN, h_ne_zero]
   · -- The squared norm of `(1 - X) * (1 - v.q * X)` is the stated product of inverse Euler factors.
@@ -372,8 +371,7 @@ theorem exists_isTwistMeasure_of_z_eq_one {p : D.CriticalPair} (h_ram : p.IsRami
     ring
   · -- Compare `Λ_twist` at `ϑ` and at `1`: the two values of `lValueProd` differ by the factor
     -- in `lValueProd_eq_mul_prod_ratio_sq`, and `C ≠ 0` cancels.
-    have h_sq : (‖Λ ϑ.toTameChar‖ : ℂ) ^ 2 =
-        ‖Λ TameChar.one‖ ^ 2 * (ϑ.normQ * p.ratio ϑ ^ 2) := by
+    have h_sq : (‖Λ ϑ.toTameChar‖ : ℂ) ^ 2 = ‖Λ TameChar.one‖ ^ 2 * (ϑ.normQ * p.ratio ϑ ^ 2) := by
       have h_ratio : Exchange.lValueProd ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
           (p.character * ϑ.toAutChar ^ (1 : ℤˣ).val)⁻¹ p.z = ϑ.normQ ^ p.z ^ 2 *
             (Exchange.lValueProd {w : FinPlace D.E | D.IsChosen w} p.character⁻¹ p.z *
@@ -383,8 +381,7 @@ theorem exists_isTwistMeasure_of_z_eq_one {p : D.CriticalPair} (h_ram : p.IsRami
       obtain ⟨-, -, h_ϑ⟩ := Λ_twist ϑ
       -- With `z = 1` the product has one factor, the square of the ratio; divide by `C` after
       -- casting the identities for `ϑ` and `1` to `ℝ`.
-      simp [ratio, lowerPoint, hz,
-        toAutChar_one_and_toTwist_one_and_Q_one] at h_ratio h_one h_ϑ ⊢
+      simp [ratio, lowerPoint, hz, toAutChar_one_and_toTwist_one_and_Q_one] at h_ratio h_one h_ϑ ⊢
       norm_cast at *
       grind
     simp only [norm_mul, mul_pow, ofReal_mul, pow_one, h_sq]

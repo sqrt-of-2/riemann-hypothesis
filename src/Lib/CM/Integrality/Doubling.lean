@@ -122,8 +122,7 @@ lemma theta_two_mul (z : ℂ) : C.θ (2 * z) = C.θ z ^ 4 - C.σ z ^ 4 := by
   -- `x θ² = σ²`.
   revert z
   refine C.eq_of_eq_off_lattice C.t (by fun_prop) (by fun_prop) fun z hz ↦ ?_
-  have h_add : C.θ (z + z) * C.θ (z - z) =
-      C.θ z ^ 2 * (C.θ z ^ 2 - C.translatedX z * C.σ z ^ 2) :=
+  have h_add : C.θ (z + z) * C.θ (z - z) = C.θ z ^ 2 * (C.θ z ^ 2 - C.translatedX z * C.σ z ^ 2) :=
     C.theta_add_mul_theta_sub hz z
   have hσ : C.σ z ^ 2 = C.translatedX z * C.θ z ^ 2 := C.sigma_sq_eq_translatedX_mul_theta_sq hz
   rw [sub_self, theta_zero, mul_one, ← two_mul] at h_add

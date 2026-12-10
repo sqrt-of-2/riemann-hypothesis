@@ -384,11 +384,9 @@ lemma lintegral_slice_eq_hyperboloid (c : ℂ)
           inclMatrix ℂ (inr ∘ inl : 𝔰.MiddleIndex → 𝔰.BesselIndex) *ᵥ (x ⊕ᵥ fun _ : Unit ↦ c)
         f (star v ⬝ᵥ (𝔰.middleGram (1 : ℂ)).splitGram *ᵥ v, v)) =
       ∫⁻ t : ℝ, .ofReal (sphereDensity 𝔰.k (2 * t + ‖c‖ ^ 2)⁺) *
-        ∫⁻ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ),
-          f ((2 * t : ℝ), hyperboloidPoint (2 * t) (c, u)) := by
+        ∫⁻ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), f ((2 * t : ℝ), hyperboloidPoint (2 * t) (c, u)) := by
   let F (r : ℝ) : ENNReal :=
-    ∫⁻ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ),
-      f ((r - ‖c‖ ^ 2 : ℝ), hyperboloidPoint (r - ‖c‖ ^ 2) (c, u))
+    ∫⁻ u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), f ((r - ‖c‖ ^ 2 : ℝ), hyperboloidPoint (r - ‖c‖ ^ 2) (c, u))
   have h_point {r : ℝ} (u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
       inclMatrix ℂ (inr ∘ inl : 𝔰.MiddleIndex → 𝔰.BesselIndex) *ᵥ
           ((u.val.val *ᵥ √r • Pi.single 𝔰.k₀ 1) ⊕ᵥ fun _ ↦ c) =

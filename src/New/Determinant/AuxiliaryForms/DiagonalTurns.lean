@@ -236,8 +236,7 @@ def rowPeriod (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) �
     periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
       (rowLineKernel j x.1 ((D.diagonalCorner j).newRow S) p) z ((q true).formMap S true x.2.2)
       (transposedMove ((D.diagonalCorner j).newMatrix S).toCols₂
-        (liftMove ((D.diagonalCorner j).newMatrix S).toCols₁
-          ((q false).formMap S false x.2.1)))
+        (liftMove ((D.diagonalCorner j).newMatrix S).toCols₁ ((q false).formMap S false x.2.1)))
 
 end DiagonalPaths
 

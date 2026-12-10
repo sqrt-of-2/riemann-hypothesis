@@ -247,8 +247,7 @@ def kernelForm (g : Gf E Unit) : X.descentPair.FormV :=
     mem_smoothFunctions_of_eigen _ isOpen_levelOf h_level,
       fun γ h ↦ by
         have h_eq := X.liftKernel.equivariant 1 γ (X.liftKernel.ω (g, h) X.descentPair.blockDatum) 1
-        simp only [Kernel.omega_omega, Prod.mk_mul_mk, map_one, one_mul, one_apply_eq_self]
-          at h_eq
+        simp only [Kernel.omega_omega, Prod.mk_mul_mk, map_one, one_mul, one_apply_eq_self] at h_eq
         exact h_eq⟩,
     fun k ↦ Subtype.ext (h_level k)⟩
 
@@ -282,8 +281,7 @@ lemma kernelForm_invariant :
     refine Subtype.ext (Subtype.ext (funext fun h ↦ ?_))
     have h_omega : X.descentPair.pairThetaKernel.ω ((1, k.val), 1, 1) X.descentPair.blockDatum.val =
         X.descentPair.blockDatum.val := by
-      have h_smul := X.descentPair.omega_blockDatum_eq_smul k 1 1
-        (by simp_all)
+      have h_smul := X.descentPair.omega_blockDatum_eq_smul k 1 1 (by simp_all)
       simp_all
     simpa [kernelForm, kernelValue, rep_apply_apply] using
       congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h
@@ -877,8 +875,7 @@ lemma LValueData.map_trivialLift {P : Parameters} {s : ℕ} (n : Type) [Fintype 
             one_lt_card := X.one_lt_card
             unramified := hψ_unramified }
         ∀ (_hm : Fintype.card n = 2 * m) (_he : placePerm s σ = e)
-          (_hμ : ∀ v : unitary (𝔸 (P.E s)), (v : 𝔸 (P.E s)).fst = 1 →
-            μ.val v = σ (X.u1Char.val v))
+          (_hμ : ∀ v : unitary (𝔸 (P.E s)), (v : 𝔸 (P.E s)).fst = 1 → μ.val v = σ (X.u1Char.val v))
           (h : Gf (P.E s) n) (i : WeylIndex n X.descentPair.columnCount),
           σ ((P.jetScale s ^ (∑ τ : NumberField.InfinitePlace (P.E s), X.rowLength τ) •
               X.trivialLift) h i) =

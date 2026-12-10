@@ -348,8 +348,7 @@ theorem norm_fromBlocks_zero_zero {m : Type*} [Fintype m] [DecidableEq m]
       map_star' := by simp [star_eq_conjTranspose, fromBlocks_conjTranspose] }
   exact NonUnitalStarAlgHom.norm_map φ (fun p q h ↦ by simpa [φ, Prod.ext_iff] using h) (x, b)
 
-variable {J : Matrix n n ℂ}
-  [IsHermitianInvolution (n := n) J] (g : U J)
+variable {J : Matrix n n ℂ} [IsHermitianInvolution (n := n) J] (g : U J)
 
 /-- A hermitian involution is a unit. -/
 theorem IsHermitianInvolution.isUnit : IsUnit J := .of_mul_eq_one _ mul_self

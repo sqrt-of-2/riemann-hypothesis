@@ -257,8 +257,7 @@ lemma piPrimeInt_dvd_sum_linearSeries_sub_coupling {n J : Type} [Fintype n] [Fin
   -- `ν j (τ, c)` is the coordinate `c` of `u j` at the partner of `τ`.
   let ν (j : J) (x : P.Φ s × n) : valRingCp p :=
     ⟨ιₚ (Φ (P.partner s p e x.1) (u j x.2)), (hu j x.2).norm_le_one (ιₚ.comp _)⟩
-  have h_pow (j : J) :
-      C (piPrimeInt P.d) ∣ linearSeries (μ j) ^ p ^ e - ∑ x, ν j x • X x ^ p ^ e :=
+  have h_pow (j : J) : C (piPrimeInt P.d) ∣ linearSeries (μ j) ^ p ^ e - ∑ x, ν j x • X x ^ p ^ e :=
     dvd_pow_sub_sum_partner he (hu j) (hμ j) fun _ ↦ rfl
   have h_identity (x : P.Φ s × n) :
       ∑ j, (m j * ν j x) • linearSeries (μ j) = X (P.partner s p e x.1, x.2) :=

@@ -353,8 +353,7 @@ lemma torusEval_rootProd_noncompact {l : HCParam ε} (hl : l.Injective) (x : n �
       refine prod_nbij' (fun p ↦ if ε p.1 = 1 then p else p.swap)
         (fun p ↦ if l p.2 < l p.1 then p else p.swap) ?_ ?_ ?_ ?_ ?_
       -- Each of the five conditions is a case split on the signs and on the order of `l a`, `l b`.
-      all_goals
-        grind [mem_oppositePairs]
+      all_goals grind [mem_oppositePairs]
     _ = _ := prod_mul_distrib
 
 /-- For injective `l`, the values of the product `l.rootProd Ne` over the positive noncompact roots
@@ -485,8 +484,7 @@ noncomputable def _root_.New.HCParam.kTypeChar (ν : HCParam ε) : C(maxCompactU
     -- an integral over the compact group `maxCompactU ε` depends continuously on the parameter `g`
     rw [← (haarK ε).restrict_univ]
     exact (continuous_parametric_integral_of_continuous (by fun_prop (disch :=
-      simp [GeneralLinearGroup.det_ne_zero]))
-        isCompact_univ).div_const _
+      simp [GeneralLinearGroup.det_ne_zero])) isCompact_univ).div_const _
 
 omit [DecidableEq n] in
 /-- Let `q τ` enumerate the block `{i | ε i = τ}` by increasing `l`, and let `ν` be dominant:
@@ -495,8 +493,7 @@ omit [DecidableEq n] in
 sum of `κ τ h` for `k < h < N τ`, where `N τ = rankAt _ τ` is the size of the block. -/
 lemma exists_eq_const_add_partition (hν : IsKDominant ε (-l) ν)
     (q : ∀ τ : ℤˣ, Fin (Fintype.card {i : n // ε i = τ}) ≃ {i : n // ε i = τ})
-    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})),
-      l (q τ a) < l (q τ b) ↔ a < b) :
+    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})), l (q τ a) < l (q τ b) ↔ a < b) :
     ∃ (κ : ℤˣ → ℕ → ℕ) (e : ℤˣ → ℤ),
       ∀ (τ : ℤˣ) (k : ℕ) (hk : k < Fintype.card {i : n // ε i = τ}),
         ν (q τ (Fin.rev ⟨k, hk⟩)) =
@@ -663,8 +660,7 @@ omit [DecidableEq n] in
 which `l` is below `l (q τ j)` are the `q τ i` with `i < j`. -/
 lemma filter_lt_eq_map_Iio
     (q : ∀ τ : ℤˣ, Fin (Fintype.card {i : n // ε i = τ}) ≃ {i : n // ε i = τ})
-    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})),
-      l (q τ a) < l (q τ b) ↔ a < b)
+    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})), l (q τ a) < l (q τ b) ↔ a < b)
     (τ : ℤˣ) (j : Fin (Fintype.card {i : n // ε i = τ})) :
     ({b : n | τ = ε b ∧ l b < l (q τ j)} : Finset n) = (Iio j).map (q τ).asEmbedding := by
   ext b
@@ -679,16 +675,14 @@ lemma filter_lt_eq_map_Iio
 the compact roots is the product over the blocks of Vandermonde determinants. -/
 lemma torusEval_rootProd_eq_prod_vandermonde
     (q : ∀ τ : ℤˣ, Fin (Fintype.card {i : n // ε i = τ}) ≃ {i : n // ε i = τ})
-    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})),
-      l (q τ a) < l (q τ b) ↔ a < b)
+    (hq : ∀ (τ : ℤˣ) (a b : Fin (Fintype.card {i : n // ε i = τ})), l (q τ a) < l (q τ b) ↔ a < b)
     (x : n → Circle) :
     torusEval x (l.rootProd Eq) =
       ∏ τ : ℤˣ, (vandermonde ((fun a : {i : n // ε i = τ} ↦ (x a : ℂ)) ∘ q τ)).det := by
   rw [torusEval_rootProd, ← Fintype.prod_fiberwise ε]
   congr with τ
   calc ∏ a : {i : n // ε i = τ}, ∏ b : n with ε a = ε b ∧ l b < l a, (x a - x b : ℂ)
-    _ = ∏ j : Fin (Fintype.card {i : n // ε i = τ}), ∏ i ∈ Iio j,
-          (x (q τ j) - x (q τ i) : ℂ) := by
+    _ = ∏ j : Fin (Fintype.card {i : n // ε i = τ}), ∏ i ∈ Iio j, (x (q τ j) - x (q τ i) : ℂ) := by
       rw [← (q τ).prod_comp]
       simp [(q τ _).property, filter_lt_eq_map_Iio q hq]
     _ = ∏ i : Fin (Fintype.card {i : n // ε i = τ}), ∏ j ∈ Ioi i,
@@ -844,8 +838,7 @@ lemma exists_conj_diagTorusK (k : maxCompactU ε) :
   have hy_eq : e (blockDiagonal' U) = (y : Matrix n n ℂ) := hy.symm
   have hy_star : e (blockDiagonal' fun t ↦ star (U t)) = (y : Matrix n n ℂ)⁻¹ := by
     simp [e, hy, ↓maxCompactU.coe_inv, star_eq_conjTranspose]
-  have h_conj : H =
-      (y : Matrix n n ℂ) * diagonal (fun i ↦ (θ i : ℂ)) * (y : Matrix n n ℂ)⁻¹ := by
+  have h_conj : H = (y : Matrix n n ℂ) * diagonal (fun i ↦ (θ i : ℂ)) * (y : Matrix n n ℂ)⁻¹ := by
     rw [← h_recover, h_spectral, blockDiagonal'_mul, blockDiagonal'_mul, map_mul, map_mul, hy_eq,
       h_eigenvalues, hy_star]
   have h_diag : (X : Matrix n n ℂ) =

@@ -669,9 +669,7 @@ lemma existsUnique_unramified_char {φ : Γ} (hφ : IsFrob A (residueCard k A) �
 noncomputable def unramifiedCharOfFrobValue {φ : Γ}
     (hφ : IsFrob A (residueCard k A) φ) : QZ →+ QZChar Γ := by
   choose χ hχ h_unique using existsUnique_unramified_char hφ
-  refine AddMonoidHom.mk' χ fun r s ↦ (h_unique _ _ ⟨?_, ?_⟩).symm
-  · simp_all
-  · simp_all
+  refine AddMonoidHom.mk' χ fun r s ↦ (h_unique _ _ ⟨?_, ?_⟩).symm <;> simp_all
 
 /-- The character assigned to `r` vanishes on inertia and sends Frobenius to `r`. -/
 lemma unramifiedCharOfFrobValue_spec {φ : Γ} (hφ : IsFrob A (residueCard k A) φ) (r : QZ) :

@@ -159,8 +159,7 @@ lemma exists_isPullbackVia (u : κ × ι → PointFn Y.left)
   obtain ⟨hu_sec, hu_unit⟩ := hu
   -- for each `s`: a section `r s` of `N` (`hr`) with `r s = u * F^* s` locally (`h_eq`)
   choose r hr h_eq _ using fun s : L.H0 R ↦
-    exists_section_mul (𝟙 Y.left) hu_sec ((H0.isSection_val s).pull F.left)
-      (h_fibre := by simp)
+    exists_section_mul (𝟙 Y.left) hu_sec ((H0.isSection_val s).pull F.left) (h_fibre := by simp)
   simp only [Category.comp_id] at h_eq
   -- it is additive and `R`-linear in `s`, as the local formula `h_eq` is
   refine ⟨⟨⟨fun s ↦ ⟨r s, hr s⟩, fun s s' ↦ ?_⟩, fun c s ↦ ?_⟩, ⟨hu_sec, hu_unit⟩, h_eq⟩
@@ -189,8 +188,7 @@ lemma IsSectionLift.pull_eq_of_coordSection {L' : LineBundle X'.left ι}
   refine h'.ext_of_transition_eq_mul (h.pull f) fun i j k A t hi hj ↦ ?_
   -- the value of `Φ (coordSection h k)` at `t`, read on `L'` and on `L.pull f`
   let α : A := (preimage (t ≫ X'.hom)).hom a
-  have h_val (k : ι) :
-      α * L'.transition i k A t = u (i, j) A t * (L.pull f).transition j k A t :=
+  have h_val (k : ι) : α * L'.transition i k A t = u (i, j) A t * (L.pull f).transition j k A t :=
     calc α * L'.transition i k A t = (Φ (coordSection h k)).val i A t := by
           rw [h_coord, H0_smul, coordSection_val]
       _ = u (i, j) A t * (L.pull f).transition j k A t := hΦ (coordSection h k) i j A t hi hj
@@ -573,8 +571,7 @@ private lemma mul_neg_one_zero_mul (h_span : span R (range (coordSection hN)) = 
   -- Both sides send the coordinate `coordSection hN t` to a multiple of `coordSection hN (s - t)`.
   refine LinearMap.ext_on_range h_span ?_
   -- The scalars agree, since each `c s` is a character of `H` and `c s (-t) = c t s`.
-  have h_coeff (t : H) :
-      c s t * (c 0 (s + t) * c (s + s) (-s + -t)) = c 0 t * c s (-t) := by
+  have h_coeff (t : H) : c s t * (c 0 (s + t) * c (s + s) (-s + -t)) = c 0 t * c s (-t) := by
     grind only [IsThetaStructure, map_add_eq_mul, add_neg_cancel]
   simp [hU_coord, smul_smul, h_coeff]
 

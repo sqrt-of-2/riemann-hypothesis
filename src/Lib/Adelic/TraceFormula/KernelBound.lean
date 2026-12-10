@@ -125,8 +125,7 @@ variable (E s) in
 /-- The box of the points whose real components are within distance `δ` of the identity and whose
 finite component lies in `J`. -/
 def levelBox (δ : ℝ) (J : Subgroup (Gf E n)) : Set (G E s) :=
-  (Set.univ.pi fun _ : InfinitePlace E ↦ {z : USign s | ‖z.val.val - 1‖ ≤ δ}) ×ˢ
-    (J : Set (Gf E n))
+  (Set.univ.pi fun _ : InfinitePlace E ↦ {z : USign s | ‖z.val.val - 1‖ ≤ δ}) ×ˢ (J : Set (Gf E n))
 
 omit [Nonempty n] in
 /-- A point lies in the box `levelBox E s δ J` if and only if each real component is within

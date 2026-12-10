@@ -61,8 +61,7 @@ See `New.Spanning.MainTerm.EnergyEstimate` for related work.
 
 namespace New.Filling
 
-open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi
-  IntegralPlace
+open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi IntegralPlace
 
 section OnePlace
 

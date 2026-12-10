@@ -159,8 +159,7 @@ of the terms of the rational points in `Z`) are bounded in `g`, then the partial
 function of `g`, is fixed by right convolution with `k`. -/
 lemma realConv_partialKernel {k : GInf E s → ℂ} (φ : TestFunction (Gf E n))
     (he : IsIdempotentKernel k) {Z : Set (U V.J)} {x : G E s} {T : ℝ}
-    (hT : ∀ g : G E s,
-      ∑' γ : U V.J, ‖V.kernelTerm k φ (Z.indicator 1) g γ x‖ₑ ≤ ENNReal.ofReal T) :
+    (hT : ∀ g : G E s, ∑' γ : U V.J, ‖V.kernelTerm k φ (Z.indicator 1) g γ x‖ₑ ≤ ENNReal.ofReal T) :
     realConv k (fun g : G E s ↦ V.partialKernel k φ Z g x) =
       fun g : G E s ↦ V.partialKernel k φ Z g x := by
   ext g
@@ -217,7 +216,6 @@ lemma majorant_le_pow_mul {B : ℕ} {φ : Gf E n → ℂ} {A j : ℕ} (hB : A + 
       _ = r ^ j * (archOpNorm y.1 ^ A)⁻¹ := by field_simp; ring
   simpa [majorant, mul_left_comm] using mul_le_mul_of_nonneg_left h_gain (norm_nonneg (φ y.2))
 
-
 /-- The bound for the kernel, with the gain from rational points that are large at infinity. Let
 `k` have decay of order `B ≥ 8 n² + 1 + j` against the product of the operator norms at the
 infinite places (here `n` is short for `card n`), and let `r` times this product be at least `1`
@@ -230,8 +228,7 @@ theorem exists_tsum_enorm_kernelTerm_le {B : ℕ} {k : GInf E s → ℂ} {j : �
       ‖k g‖ * (∏ w : InfinitePlace E, ‖((g w : GL n ℂ) : Matrix n n ℂ)‖) ^ B ≤ C) :
     ∃ C ≥ (0 : ℝ), ∀ (Z : Set (U V.J)) (g x : G E s), ∀ r ≥ (0 : ℝ),
       (∀ γ ∈ Z, (φ : Gf E n → ℂ) (g⁻¹ * V.ratEmbed γ * x).2 ≠ 0 →
-        1 ≤ r * ∏ w : InfinitePlace E,
-          ‖(((g⁻¹ * V.ratEmbed γ * x).1 w : GL n ℂ) : Matrix n n ℂ)‖) →
+        1 ≤ r * ∏ w : InfinitePlace E, ‖(((g⁻¹ * V.ratEmbed γ * x).1 w : GL n ℂ) : Matrix n n ℂ)‖) →
       ∑' γ : U V.J, ‖V.kernelTerm k φ (Z.indicator 1) g γ x‖ₑ ≤
         ENNReal.ofReal (C * r ^ j * V.height x ^ (4 * Core.numInfPlaces E * card n ^ 2)) := by
   obtain ⟨C, hC⟩ := hk

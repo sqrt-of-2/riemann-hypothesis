@@ -133,8 +133,7 @@ of `V` divided by `flipScale E` and the inverse point of `V''`. -/
 lemma inv_xFin_flipSum :
     (flipSum V V'').xFin⁻¹.val =
       fromBlocks ((flipScale E)⁻¹.val • V.xFin⁻¹.val) 0 0 V''.xFin⁻¹.val := by
-  simp [flipScale, xFin, Space.sum, flipSpace, ← map_inv, ← smul_eq_mul_diagonal,
-    ← Matrix.ext_iff]
+  simp [flipScale, xFin, Space.sum, flipSpace, ← map_inv, ← smul_eq_mul_diagonal, ← Matrix.ext_iff]
 
 variable (V V'') in
 /-- A vector `y` of finite adeles indexed by `ι ⊕ ι''` lies in the lattice of `V⁻ ⊕ V''`, that is
@@ -413,8 +412,7 @@ lemma evalAt_neighbourLift_eq_zero (hP : IsSplitLevel P N) (hκ : IsScalingAtM N
   · -- Here `i` and `l` lie in different blocks, and the point of `V⁻ ⊕ V''` is block diagonal.
     have h_val : v (selfOrConj β l w) = v ((selfOrConj β j * κ j) w) := h_match l j hl w
     rw [inv_xFin_flipSum]
-    rcases i with i | i <;> rcases l with l | l <;>
-      first | exact h_ne.elim h_val | simp
+    rcases i with i | i <;> rcases l with l | l <;> first | exact h_ne.elim h_val | simp
 
 /-- Let `P` contain one place of each conjugate pair above `N` (`hP`) and let `κ` be scaling factors
 with values `1` or `δ`, trivial above `N` (`hκ`). Let `D` be double-lift data for `Y`, `Y'`, `Y''`
@@ -459,8 +457,7 @@ lemma latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec (hP : IsSplitLevel 
       let r₁ : 𝔸f E := (1 : Matrix (X' ⊕ Unit) (X' ⊕ Unit) (𝔸f E)) r.2 j.2
       change e * (flipScale E * u * neighbourCoeff X X'' P π j.1 * r₁) =
         flipScale E * u * neighbourCoeff X X'' P π j.1 * r₁
-      linear_combination (flipScale E : 𝔸f E) * u * r₁ *
-        idem_conjClosure_mul_neighbourCoeff hπ j.1
+      linear_combination (flipScale E : 𝔸f E) * u * r₁ * idem_conjClosure_mul_neighbourCoeff hπ j.1
   have h_isotropic : cᴴ *ᵥ D.splitting.isotropicBasisFinᴴ *ᵥ y = 0 := by
     rw [← h_support, conjTranspose_smul, he, star_idem_conjClosure, smul_mulVec, ← mulVec_smul,
       mem_vanishingAbove.1 (mulVec_mem_vanishingAbove _ hy), mulVec_zero]

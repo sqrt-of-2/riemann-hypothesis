@@ -667,8 +667,7 @@ private lemma sum_range_eq_sum_units_add_multiples {A : Type*} [AddCommMonoid A]
   -- A number below `N lⁿ⁺¹` at which `f` is not zero is a unit or a multiple of `l`.
   have h_level : N * l ^ (n + 1) = l * (N * l ^ n) := by ring
   have h_lt (y : ℕ) : l * y < N * l ^ (n + 1) ↔ y < N * l ^ n := by simp [h_level, L.out.pos]
-  have h_inj : Injective
-      (Sum.elim (fun u : (ZMod (N * l ^ (n + 1)))ˣ ↦ u.val.val) fun y ↦ l * y) :=
+  have h_inj : Injective (Sum.elim (fun u : (ZMod (N * l ^ (n + 1)))ˣ ↦ u.val.val) fun y ↦ l * y) :=
     ((ZMod.val_injective _).comp Units.val_injective).sumElim (mul_right_injective₀ (NeZero.ne l))
       fun u y h_eq ↦ L.out.ne_one
         (eq_one_of_dvd_coprimes (val_coe_unit_coprime u) ⟨y, h_eq⟩ ⟨_, h_level⟩)
@@ -834,8 +833,7 @@ private lemma sum_floorDiff_mul_eq_zero {a : ℕ} (hla : l.Coprime a) (ha : a �
   have hz_tors (g : Gal(Ω/ℚ)) : l ^ ν • z g = 0 := nsmul_quot_eq_zero dvd_rfl (z g)
   have hJ_fix (g : cycloGalGroup (N * l ^ ν)) :
       galUnitsRep g (J (ofZMod (N * l ^ ν) 1)) = J (ofZMod (N * l ^ ν) 1) := by
-    rw [hJ_level.galUnitsRep_apply (h_tors 1) g 1 (by simp [MonoidHom.mem_ker.1 g.prop]),
-      one_nsmul]
+    rw [hJ_level.galUnitsRep_apply (h_tors 1) g 1 (by simp [MonoidHom.mem_ker.1 g.prop]), one_nsmul]
   have hJ_away (A : ValuationSubring Ω)
       (hA_p : A.valuation (p : Ω) = 1) :
       (∃ r : DiscreteUnits Ω, A.valuation (J (ofZMod (N * l ^ ν) 1) - l ^ ν • r).toMul = 1 ∧
@@ -1010,16 +1008,14 @@ lemma mem_vanishingCocycles_of_mem_insert {a m : ℕ} (ha : a ≡ 1 [MOD N]) (hl
       (inertiaOff N l T) := by
   -- Local constancy and the cocycle identity come from `hy`; it remains to show that `y` vanishes
   -- on the inertia groups of the places above neither `l` nor a prime of `T`.
-  refine ⟨isLocallyConstant_of_mem_vanishingCocycles hy,
-    apply_mul_of_mem_vanishingCocycles hy, ?_⟩
+  refine ⟨isLocallyConstant_of_mem_vanishingCocycles hy, apply_mul_of_mem_vanishingCocycles hy, ?_⟩
   rintro τ ⟨A, ⟨h_fix, h_val, hτ⟩, hA⟩
   by_cases hAr : A.valuation (r : Ω) < 1
   · obtain ⟨σ, hσ, h_detect⟩ := exists_isFrob_forall_isTrivialAbove (e := e) (ψ := ψ) (ν := ν) hr
       hAr
     -- A place that is not above `r` lies above no prime of `insert r T`, or `z` is trivial there.
     have h_away (B : ClosurePlace) (hB : B.valuation (r : Ω) = 1) :
-        (∀ t ∈ insert r T, ¬B.valuation (t : Ω) < 1) ∨
-          ∀ g ∈ decompGroup Gal(Ω/ℚ) B, z g = 0 := by
+        (∀ t ∈ insert r T, ¬B.valuation (t : Ω) < 1) ∨ ∀ g ∈ decompGroup Gal(Ω/ℚ) B, z g = 0 := by
       rw [or_iff_not_imp_right, forall_mem_insert]
       exact fun h_nontrivial ↦ ⟨hB.not_lt, fun t ht hBt ↦ h_nontrivial (hzT t ht B hBt)⟩
     -- `z σ ≠ 0`, since `σ` detects triviality above `r`.
@@ -1166,8 +1162,7 @@ detecting Frobenius elements. If `i ≤ m` and `S ⊆ Q` has at most `i` primes 
 private lemma nsmul_mem_vanishingCocycles_of_isTight {a m : ℕ} [NeZero a] (ha : a ≡ 1 [MOD N])
     (hla : l.Coprime a) (h_two : IsUnit (2 : O)) (h_totient : IsUnit (φ (N * l) : O))
     (h_pow : IsUnit (a ^ e - 1 : O))
-    (h_blind : ∀ δ : Fin m → Gal(Ω/ℚ),
-      ∃ x ∈ component l e ψ ν, (∀ j : Fin m, x (δ j) = 0) ∧ x ≠ 0)
+    (h_blind : ∀ δ : Fin m → Gal(Ω/ℚ), ∃ x ∈ component l e ψ ν, (∀ j : Fin m, x (δ j) = 0) ∧ x ≠ 0)
     {γ : Gal(Ω/ℚ)} (hγ_unit : IsUnit (cyclotomicPowDirichlet l (e + 1) ψ γ - 1 : O))
     {Q : Finset Primes} (hQ_mod : ∀ r ∈ Q, r ≡ 1 [MOD a * (N * l ^ m)])
     (hQ_frob : ∀ (y : vanishingCocycles (cyclotomicPowDirichlet l (e + 1) ψ) (QuotSpan (l ^ m : O))

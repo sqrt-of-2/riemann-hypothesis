@@ -905,8 +905,7 @@ private lemma exists_frobPow_periodTensorMap_eq [L : PadicPlaceEmbedding E A ℓ
   choose T q u hT using fun η ↦ exists_finite_groupRing_quotient Δ (τ := τ η) (h_cont η)
   have hT_free (η : I) : Free ℤ_[ℓ] (T η) := (hT η).free
   have hT_finite (η : I) : Module.Finite ℤ_[ℓ] (T η) := (hT η).finite
-  have hu (η : I) (o : κ η) (z : ℤ_[ℓ][Gal(Ω/E)]) :
-      u η o (q η z) = groupRingHom (τ η o) z :=
+  have hu (η : I) (o : κ η) (z : ℤ_[ℓ][Gal(Ω/E)]) : u η o (q η z) = groupRingHom (τ η o) z :=
     (hT η).factors o z
   -- `δ : Amax` is a unit in `Bmax`, and `δ ⊗ t` lies in the span of the invariants for every
   -- crystalline lattice with jumps in `[0, 2 d]`.

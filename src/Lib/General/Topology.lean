@@ -128,8 +128,7 @@ lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} [Fact ℓ.Prime] [Compac
   -- and an open S ≥ ker κ holds the kernel of κ modulo ℓ^(k+2) for large k.
   let red (k : ℕ) : ℤ_[ℓ]ˣ →* (ZMod (ℓ ^ (k + 2)))ˣ :=
     Units.map (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom
-  have exists_gen (k : ℕ) : ∃ γ : Γ, ∀ g : Γ,
-      ∃ n : ℤ, (red k).comp κ γ ^ n = (red k).comp κ g := by
+  have exists_gen (k : ℕ) : ∃ γ : Γ, ∀ g : Γ, ∃ n : ℤ, (red k).comp κ γ ^ n = (red k).comp κ g := by
     obtain ⟨⟨_, γ, rfl⟩, hγ⟩ := (isCyclic_range_toZModPow κ hκ_four k).exists_generator
     exact ⟨γ, fun g ↦ (mem_zpowers_iff.mp (hγ ⟨_, g, rfl⟩)).imp fun n hn ↦ Subtype.ext_iff.mp hn⟩
   choose γ hγ using exists_gen

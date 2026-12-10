@@ -761,8 +761,7 @@ theorem IsSteep.exists_volume_le_mul_norm_integral_dsCoeff [Nonempty n] {B β : 
   have h_proper : IsProperMap fun g : USign ε ↦ (j g).1 :=
     (Homeomorph.smul (ConjAct.toConjAct w)).isProperMap.comp isProperMap_inl
   have h_zero (x : X) : (-l).lowestKType (e (Sum.inl x)) = 0 := by simp [h_steep.weight_eq_zero]
-  have h_lowers (g : USign ε) :
-      LowersFlag 0 v (((j g).1 : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) - 1) 0 :=
+  have h_lowers (g : USign ε) : LowersFlag 0 v (((j g).1 : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) - 1) 0 :=
     lowersFlag_conj_inl_sub_one hw g
   have h_induces (g : USign ε) : InducesOn 0 v i₀
       (((j g).1 : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) - 1) (((j g).2 : Matrix n n ℂ) - 1) :=

@@ -80,8 +80,7 @@ structure IsStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.
     x ∈ localLevel (D.Y j) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}
   /-- On `T` the multiplicity divides a power of `ϑ.normQ`. -/
   multiplicity_dvd_pow : ∀ x : Gf D.E (D.Y j), ↑x ∈ T →
-    ∃ n : ℕ,
-      coverMultiplicity (D.gradingY j hj).besselFin (stdLevel D.E (D.Y j)) T x ∣ ϑ.normQ ^ n
+    ∃ n : ℕ, coverMultiplicity (D.gradingY j hj).besselFin (stdLevel D.E (D.Y j)) T x ∣ ϑ.normQ ^ n
   /-- The multiplicity is nonzero at the points whose `R_j`-orbit meets the lattice bounds. -/
   ne_zero_of_hasBoundedOrbit : ∀ x : Gf D.E (D.Y j),
     (D.gradingY j hj).HasBoundedOrbit (twistIdele ϑ).val j x →
@@ -301,8 +300,7 @@ of `S` by a tuple `h` of group elements such that `h i` is the image of an eleme
 `D.levelX i` of `U(X_i)` for `i < k` and `h i = 1` for `i ≥ k`. -/
 lemma cutSum_comp_smul (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) {h : ∀ i : ℕ, Gf D.E (D.Y i)}
-    (h_low : ∀ (i : ℕ) (hi : i < k),
-      ∃ b ∈ D.levelX i, h i = (D.gradingY i (by lia)).inclXFin b)
+    (h_low : ∀ (i : ℕ) (hi : i < k), ∃ b ∈ D.levelX i, h i = (D.gradingY i (by lia)).inclXFin b)
     (h_high : ∀ i : ℕ, k ≤ i → h i = 1) :
     (cutSum ϑ k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c i) =
       cutSum ϑ k hk S := by

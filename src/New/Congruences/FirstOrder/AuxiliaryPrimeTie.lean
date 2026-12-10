@@ -550,8 +550,7 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel (ℓ :
     (hd : d • l.val ∈ ellIntegralForms)
     (h_proj : (heckeAction (A * δ₀)).val l = n₀ • (heckeAction A).val y)
     (h_lift : (heckeAction δ₀).val y = n₀ • y)
-    (h_low : ∀ S : Finset J, S ≠ univ →
-      (heckeAction (𝒟.coeff (∑ j ∈ S, .single j 1))).val y = 0) :
+    (h_low : ∀ S : Finset J, S ≠ univ → (heckeAction (𝒟.coeff (∑ j ∈ S, .single j 1))).val y = 0) :
     d • c • ((heckeAction (A ^ (Fintype.card J + 1) * 𝒟.coeff (∑ j : J, .single j 1))).val y :
       V.forms κ) ∈ ellIntegralForms := by
   let : DecidableEq J := Classical.decEq J
@@ -579,8 +578,7 @@ theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel (ℓ :
   obtain ⟨W, hW⟩ := ker _ _
     (map_smul_heckeAction_pow_mul_sum_eq Q σ hN A δ₀ n₀ i comm tied factor h𝒟)
   obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∀ z : D.formsOfLevel Q.place,
-    z.val ∈ D.formsOfLevel ![] →
-      ((∑ g, D.residueRep Q g) * Ψ).val z = c • z :=
+    z.val ∈ D.formsOfLevel ![] → ((∑ g, D.residueRep Q g) * Ψ).val z = c • z :=
     exists_norm_apply_eq_smul Q hQ
   let u : D.formsOfLevel Q.place := Ψ.val (d • l)
   have norm_u : (∑ g, D.residueRep Q g).val u = d • c • l := by

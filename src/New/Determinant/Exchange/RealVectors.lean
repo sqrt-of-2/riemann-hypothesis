@@ -115,8 +115,7 @@ private lemma realSlice_symm_zero_eq_of_slice_eq (D : X.Splitting W₁ b) [IsBas
         (zeroTerm_integrated (isAdapted_homSource D.symm V') Λ f).symm
       _ = ∫ x, (D.homSource V').slice x ((X.hom V').integrated Λ f) :=
         symm_homSource_zeroTerm_eq_integral D V' _
-      _ = ∫ x,
-          (W₁.hom V').integrated v ((D.homSource V').slice x ((X.hom V').projReal f)) := by
+      _ = ∫ x, (W₁.hom V').integrated v ((D.homSource V').slice x ((X.hom V').projReal f)) := by
         simpa [hc, ν, integral_domSMul, star, -coe_units_inv] using congrArg (c • ·) h
       _ = (W₁.hom V').integrated v ((D.symm.homSource V').zeroTerm ((X.hom V').projReal f)) := by
         rw [symm_homSource_zeroTerm_eq_integral,
@@ -367,8 +366,7 @@ structure IsWittBump {ι : Type*} [Fintype ι] (J : Matrix m m ℂ) (x₀ : Matr
   exists_mul_eq : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι,
     ∃ c : Matrix b b ℂ, (k (x i) : Matrix m m ℂ) * x₀ * c = x i
   /-- Where `σ` does not vanish, `γ` inverts the Gram matrix of each frame. -/
-  inv_gram : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι,
-    γ ((x i)ᴴ * J * x i) = ((x i)ᴴ * J * x i)⁻¹
+  inv_gram : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι, γ ((x i)ᴴ * J * x i) = ((x i)ᴴ * J * x i)⁻¹
   /-- Where `σ` does not vanish, the Gram matrix of each frame is invertible. -/
   det_gram_ne_zero : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι, ((x i)ᴴ * J * x i).det ≠ 0
 

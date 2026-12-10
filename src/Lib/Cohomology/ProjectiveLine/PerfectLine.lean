@@ -99,8 +99,6 @@ def pointOrTorus : ULift.{1} Bool → CommAlg OFlat
   | ⟨true⟩ => monoidAlg ℚ
   | ⟨false⟩ => CommAlgCat.of OFlat OFlat
 
-
-
 /-- For O^♭-algebras B_i indexed by Bool and an endofunctor ψ of O^♭-algebras (default the
 identity), the functor S ↦ ⊔_i Hom(ψ(B_i), S^♭) on p-adic tests. -/
 abbrev tiltPointsSum : PadicTest ⥤ Type 1 := sigma fun a ↦ tilt ⋙ reprBy (ψ (B a))
@@ -292,8 +290,7 @@ lemma oneSub_comp_gluing :
     have h_torus : (oneSub (pointOrTorusTwist χ)).app A (ofTorus (ψ := 𝟭 _) t') =
         ofTorus (ψ := 𝟭 _) t' - ofTorus (ψ := 𝟭 _) (charTwist χ (AddMonoidHom.id ℚ) ≫ t') :=
       freeAb.desc_of (Y := tiltPointsSum pointOrTorus) _ _ A ⟨⟨true⟩, ⟨t'⟩⟩
-    simp [gluing_ofTorus, h_torus, oneSub_ofDisc, discTwist,
-      charTwist_comp_discToTorus_assoc]
+    simp [gluing_ofTorus, h_torus, oneSub_ofDisc, discTwist, charTwist_comp_discToTorus_assoc]
     grind
 
 /-- The gluing map is a monomorphism: on each test it has a retraction. -/

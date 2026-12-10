@@ -367,8 +367,7 @@ lemma exists_idele_star_eq_uniformizer :
   classical
   let b : (𝔸f E)ˣ := ∏ v ∈ 𝔠.ramifiedPlaces, locIdele v (uniformizer v)
   -- The unconjugated idele has the chosen uniformisers at the ramified places.
-  have h_at (v : FinPlace E) :
-      ideleAt v b = if v ∈ 𝔠.ramifiedPlaces then uniformizer v else 1 :=
+  have h_at (v : FinPlace E) : ideleAt v b = if v ∈ 𝔠.ramifiedPlaces then uniformizer v else 1 :=
     ideleAt_prod_locIdele 𝔠.ramifiedPlaces uniformizer
   -- Take the conjugate of the uniformiser idele `b`.
   refine ⟨star b, fun v hv ↦ ?_, funext fun i ↦ ?_, ?_⟩

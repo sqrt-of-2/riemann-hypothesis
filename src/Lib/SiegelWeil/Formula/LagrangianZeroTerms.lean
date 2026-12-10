@@ -139,8 +139,7 @@ lemma exists_mulVec_add_mulVec_of_orthogonal (y : n → E) (hy : D₁.kᴴ *ᵥ 
     ∃ (a : r → E) (w : n₁ → E), D₁.k *ᵥ a + D₁.i *ᵥ w = y := by
   refine ⟨(D₁.lᴴ * S.J) *ᵥ y, (S₁.J⁻¹ * D₁.iᴴ * S.J) *ᵥ y, ?_⟩
   -- The component along `l` vanishes because `y` is orthogonal to `k`.
-  simpa [add_mulVec, ← mulVec_mulVec, hy] using
-    congrArg (· *ᵥ y) D₁.sum_rat_frame_mul_coord_eq_one
+  simpa [add_mulVec, ← mulVec_mulVec, hy] using congrArg (· *ᵥ y) D₁.sum_rat_frame_mul_coord_eq_one
 
 variable (P : CompleteSplitting S p) (L : Lagrangian S) (γ : U S.J) (x : p → ℕ)
 
@@ -288,8 +287,7 @@ omit [WeilData E] in
 /-- Let `D₁` split `S` over `S₁`, and let `L` be a Lagrangian of `S` that contains the columns of
 `D₁.k`. The preimage of `L` under the embedding `D₁.i` is its own orthogonal complement in `S₁`. -/
 lemma mem_comap_iff_forall_dot_eq_zero {L : Lagrangian S} (hL : colSpan D₁.k ≤ L) (y : n₁ → E) :
-    y ∈ L.val.comap D₁.i.mulVecLin ↔
-      ∀ x ∈ L.val.comap D₁.i.mulVecLin, star x ⬝ᵥ S₁.J *ᵥ y = 0 := by
+    y ∈ L.val.comap D₁.i.mulVecLin ↔ ∀ x ∈ L.val.comap D₁.i.mulVecLin, star x ⬝ᵥ S₁.J *ᵥ y = 0 := by
   have h_isometry (a : r → E) (w : n₁ → E) :
       star (D₁.k *ᵥ a + D₁.i *ᵥ w) ⬝ᵥ S.J *ᵥ D₁.i *ᵥ y = star w ⬝ᵥ S₁.J *ᵥ y := by
     simp [star_mulVec_dotProduct, ← Matrix.mul_assoc]
@@ -530,8 +528,7 @@ lemma _root_.New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : T
       = D.slice x (V.ω (D.radicalElement 0 z) (V.ω (D.levi (γ, 1)) (V.ω h V.vacElem))) := by
         simp_all
     _ = ψx • (chiAdelic γ.det)⁻¹ • D.slice (γ.valᴴ *ᵥ x) (V.ω h V.vacElem) := by
-        rw [D.slice_omega_radicalElement_zero hz, D.slice_omega_levi, map_one,
-          one_apply_eq_self]
+        rw [D.slice_omega_radicalElement_zero hz, D.slice_omega_levi, map_one, one_apply_eq_self]
     _ = ((chiAdelic γ.det)⁻¹ * c * ψx * ‖vacuumFn (γ.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
         rw [hc, smul_smul, smul_smul]
         grind
@@ -972,8 +969,7 @@ lemma New.SiegelWeil.eq_zero_of_le_tsum_zeroTerm {E n m : Type} {p : ℕ} [Field
   -- The sum `σ` of the norms of the zero terms of the vacuum is a supersolution, term by term.
   let σ (g : G E s) : ℝ :=
     ∑' L : Lagrangian S, ‖L.zeroTerm T (splitWeil S T (g, 1) (vacElem (S.hom T)))‖
-  have super (g : G E s) :
-      ∑ U, ‖c U‖ * σ (g * γ U) ≤ ‖qPochhammer w.q (card m) (-1)‖ * σ g := by
+  have super (g : G E s) : ∑ U, ‖c U‖ * σ (g * γ U) ≤ ‖qPochhammer w.q (card m) (-1)‖ * σ g := by
     refine hasSum_le (fun L ↦ ?_) (hasSum_sum fun U _ ↦ (h_summable _).norm.hasSum.mul_left _)
       ((h_summable _).norm.hasSum.mul_left _)
     have invariant (h : G E t) (f : 𝒮 (S.hom T)) :

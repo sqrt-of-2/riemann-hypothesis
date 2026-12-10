@@ -99,7 +99,6 @@ def evalClassReps [IsTopologicalGroup G] (r : DoubleCosets e.range K → G) :
     levelSpace (smoothFormRep e ρ) K χ →ₗ[ℂ] DoubleCosets e.range K → W :=
   ((funLeft ℂ W r).domRestrict (SmoothForm e ρ)).domRestrict (levelSpace (smoothFormRep e ρ) K χ)
 
-
 /-- Evaluation of forms of level `(K, χ)` at representatives `r c` of the double cosets `c` in
 `e(Γ) \ G / K` is injective. -/
 lemma evalClassReps_injective [IsTopologicalGroup G] {r : DoubleCosets e.range K → G}

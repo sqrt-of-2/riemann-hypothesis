@@ -152,8 +152,7 @@ section
 `1` and vanishes off the translates of the box `‖x‖ ≤ ρ` by the Bessel unipotent group. -/
 lemma isCut_complexData : hF.complexData.IsCut F := by
   have h_bes : IsBesselFunction rep F := hF.isBesselFunction .cut
-  refine ⟨⟨h_bes.toIsBoundedMeasurable, by simpa using h_bes.map_unipotent_mul⟩,
-    fun {x} hx ↦ ?_⟩
+  refine ⟨⟨h_bes.toIsBoundedMeasurable, by simpa using h_bes.map_unipotent_mul⟩, fun {x} hx ↦ ?_⟩
   have h_size : besselLength x ≤ ρ := hF.rho_eq.ge.trans' (hF.inCut_of_ne_zero x hx)
   exact RealPlace.exists_norm_le_of_besselLength_le h_size
 

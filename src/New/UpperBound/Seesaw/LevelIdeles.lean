@@ -75,8 +75,7 @@ lemma v_alpha_mul_star_eq_ideleA_norm_mul_M :
     rw [D.piM_mul_star]
     simp
   -- `D.chosenIdele` has the valuations of `D.piM`, whose norm is `M`.
-  have h_norm : v ((D.chosenIdele * star D.chosenIdele.val) w) =
-      w.valuation D.E (D.M : D.E) := by
+  have h_norm : v ((D.chosenIdele * star D.chosenIdele.val) w) = w.valuation D.E (D.M : D.E) := by
     simp [← h_piM_mul_star, v_chosenIdele]
   rw [← h_α, ← h_norm]
   simp [mul_assoc, mul_comm, mul_left_comm]

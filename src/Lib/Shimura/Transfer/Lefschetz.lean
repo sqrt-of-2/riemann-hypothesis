@@ -114,8 +114,7 @@ private lemma realVecAction_one_sub_two_smul_mem_and_det_ne_zero {x : GL n (𝔸
   -- integer.
   let Λ : Submodule ℤ (RealVectors E n) := classLattice x ⊥ (.refl ℝ (RealVectors E n))
   -- `β z` is integral in the frame `x`, so it acts on the lattice by a `ℤ`-linear map `A`.
-  have hβz (i k : n) :
-      (x⁻¹.val * ((β : E) • z).map (algebraMap E (𝔸f E)) * x.val :) i k ∈ Ô E := by
+  have hβz (i k : n) : (x⁻¹.val * ((β : E) • z).map (algebraMap E (𝔸f E)) * x.val :) i k ∈ Ô E := by
     -- `-algebraMap_smul` keeps `β` a scalar of `E`, where `map_smul'` pulls it out of the map.
     simpa [-algebraMap_smul, map_smul'] using mul_mem (coe_mem_Ô β) (hz i k)
   let A : Λ →ₗ[ℤ] Λ :=
@@ -344,8 +343,7 @@ private lemma exists_isFixedPair_of_countTerm_ne_zero
     (h_reg : IsRegularHecke b) (α : Fin ν → 𝓞 E) {ω : E[X] → n → ℂ}
     {c : MulAction.orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n)}
     (hc : countTerm True b ω c ≠ 0) :
-    ∃ p : ModuliPoint E n ν, IsFixedPair b α p c.out.snd ∧
-      tripleClass 𝔑 p.frame c.out.snd = c := by
+    ∃ p : ModuliPoint E n ν, IsFixedPair b α p c.out.snd ∧ tripleClass 𝔑 p.frame c.out.snd = c := by
   obtain ⟨h_sig, h_term⟩ := ite_ne_right_iff.mp hc
   have h_ne := left_ne_zero_of_mul h_term
   let p : ModuliPoint E n ν := ⟨_, _, 0, h_sig,

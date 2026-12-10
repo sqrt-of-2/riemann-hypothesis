@@ -534,8 +534,7 @@ lemma exists_tsum_enorm_unfoldStep_mul_le {y : G E ε' → ℂ} (hy_rapid : V'.I
     _ = ∑' w : Y.agreeingTranslates Y',
           ‖∫ r, classTerm α Φ W w.val h r * y h ∂Y.besselMeasure‖ₑ := by
         rw [← e.tsum_eq, tsum_prod']
-    _ ≤ ∑' w : Y.agreeingTranslates Y',
-          ∫⁻ r, ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure :=
+    _ ≤ ∑' w : Y.agreeingTranslates Y', ∫⁻ r, ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure :=
         tsum_le_tsum fun w ↦ eNorm_integral_le_lintegral_eNorm _
     _ = ∫⁻ r, ∑' w : Y.agreeingTranslates Y',
           ‖classTerm α Φ W w.val h r * y h‖ₑ ∂Y.besselMeasure := by

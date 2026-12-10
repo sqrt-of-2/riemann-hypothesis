@@ -22,8 +22,7 @@ open Matrix NumberField
 
 namespace New
 
-variable {E : Type*} [Field E] [NumberField E] {n k : Type*}
-  [Fintype n] [Fintype k] [DecidableEq k]
+variable {E : Type*} [Field E] [NumberField E] {n k : Type*} [Fintype n] [Fintype k] [DecidableEq k]
 
 /-- The columns are orthonormal at each infinite place. At the finite places both the matrix and
 a left inverse have integral entries. -/

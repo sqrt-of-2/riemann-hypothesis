@@ -92,8 +92,7 @@ lemma commute_affineAction_iff {A : ClosurePlace} {v : FinPlace E} (hA : IsPlace
     (hq : A.valuation (q : ℕ) = 1)
     (h_pow : ∀ g ∈ inertiaGroup Gal(Ω/E) A, affineAction hc g ^ q = 1) {φ γ : Gal(Ω/E)}
     (hφ : IsFrob A k φ ∨ IsFrob A k φ⁻¹) (hγ : γ ∈ inertiaGroup Gal(Ω/E) A) :
-    Commute (affineAction hc φ) (affineAction hc γ) ↔
-      k ≡ 1 [MOD orderOf (affineAction hc γ)] := by
+    Commute (affineAction hc φ) (affineAction hc γ) ↔ k ≡ 1 [MOD orderOf (affineAction hc γ)] := by
   have h_near := affineAction_eq_one_near hc (hc_lc.eventually_eq 1) h_open
   let f := affineAction hc
   have at_frob {σ : Gal(Ω/E)} (hf : IsFrob A k σ) :

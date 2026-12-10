@@ -527,8 +527,7 @@ lemma stdClassSum_gramForm_kernelVector_eq_zero (hO_fits : O.FitsParams l₀)
     change (conjWeylMatrix κ 0 u⁻¹ *ᵥ kernelVector O b 𝔪 Ψ κ g h) j = _
     simp only [pairTheta, datum, modDatum, (by simp : (g, u, h) = (g, 1, h) * (1, u, 1)),
       ← rep_apply_apply, pairWeil_integrated_right, realPairWeil_fockLetters]
-    simp [h_def, pairTheta, datum, modDatum, weylRep, schur_map, -map_inv, mulVec,
-      dotProduct]
+    simp [h_def, pairTheta, datum, modDatum, weylRep, schur_map, -map_inv, mulVec, dotProduct]
   -- It remains to show that `K` fixes the pairing: it fixes the kernel and the value of `Ξ`.
   refine (stdClassSum_gramForm_eq_zero hO_fits h_twist h_reflect hθ h_hecke h_rank ε C hC _
     (fun j ↦ ⟨1, g, b, datum j, h_vacuum j, by simp [h_coord]⟩) h₁ hx).2 K fun k hk h ↦ ?_

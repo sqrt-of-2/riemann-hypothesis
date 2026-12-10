@@ -741,8 +741,7 @@ lemma det_map_polyChar_tame_rows {κ : Type} [Fintype κ] [DecidableEq κ] [Fint
     ((of (Sum.elim (fun w : W ↦
         Pi.single (inl w) (aeval (MonoidAlgebra.of (MvPolynomial J O) G (δ w)) (o w))) L)).map
           (polyChar J ξ)).det =
-      .C (∏ w : W, (o w).eval 1) *
-        ((of fun k k' : κ ↦ L k (inr k')).map (polyChar J ξ)).det := by
+      .C (∏ w : W, (o w).eval 1) * ((of fun k k' : κ ↦ L k (inr k')).map (polyChar J ξ)).det := by
   set P : Matrix (W ⊕ κ) (W ⊕ κ) (MvPolynomial J O) := (of (Sum.elim (fun w : W ↦
     Pi.single (inl w) (aeval (MonoidAlgebra.of (MvPolynomial J O) G (δ w)) (o w))) L)).map
       (polyChar J ξ) with hP

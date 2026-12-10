@@ -505,8 +505,7 @@ open Matrix
 
 namespace New
 
-variable {R n k : Type*} [DecidableEq k] [CommRing R] [Fintype n]
-  (O : Subring R) (X : Matrix n k R)
+variable {R n k : Type*} [DecidableEq k] [CommRing R] [Fintype n] (O : Subring R) (X : Matrix n k R)
 
 /-- The n × k matrix X over R has a left inverse over R. -/
 abbrev HasLeftInv : Prop := ∃ L : Matrix k n R, L * X = 1

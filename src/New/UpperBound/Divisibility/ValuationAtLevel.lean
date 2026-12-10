@@ -112,8 +112,7 @@ lemma norm_detCharAt_diagN_le {i : ℕ} (hi : i ≤ 2 * D.m) (k j : ℕ) (S : Fi
       G.det (s := (1 : D.X j → ℤˣ)) (1, D.diagPoint j S) =
         divStar (detOn D.nonInducedPlaces (D.diagPoint j S).val) :=
     G.detFin_of_mem_supportedOn isConjDisjoint (embedGL_mem_supportedOn _)
-  change ‖ιₚ ((D.chainChar ϑ i).val
-    (divStar (detOn D.nonInducedPlaces (D.diagPoint j S).val)))‖ ≤ _
+  change ‖ιₚ ((D.chainChar ϑ i).val (divStar (detOn D.nonInducedPlaces (D.diagPoint j S).val)))‖ ≤ _
   rw [← h_detFin]
   have h_arch : (G.det (s := (1 : D.X j → ℤˣ)) (1, D.diagPoint j S) : 𝔸 D.E).fst = 1 := by
     ext w
@@ -157,8 +156,7 @@ lemma projOn_translateDatum_mem_standardData (x : D.Translations) (j : ℕ) (δ 
     {𝔪 : Modulus D.E} (h_places : 𝔪.places = Set.range ((↑) : D.nonInducedPlaces → FinPlace D.E)) :
     (D.homX j).projOn 𝔪.places (D.translateDatum x j).val ∈
       Parameters.standardData (p := D.N) (D.homX j) δ := by
-  change (D.homX j).projOn 𝔪.places
-    ((D.homX j).finHeisenbergOp (x j) (P.intVacuum (D.homX j))) ∈ _
+  change (D.homX j).projOn 𝔪.places ((D.homX j).finHeisenbergOp (x j) (P.intVacuum (D.homX j))) ∈ _
   rw [projOn_finHeisenbergOp _ (by simp [intVacuum]), boxIndicator_apply]
   split_ifs
   · rw [one_smul]

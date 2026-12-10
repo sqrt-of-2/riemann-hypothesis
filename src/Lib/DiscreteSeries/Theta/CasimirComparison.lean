@@ -121,8 +121,7 @@ theorem casimirValue_sub_center (w : ℂ) :
     mod_cast three_mul_sum_twoRho_sq hg.injective
   have h_sum : 2 * ∑ a, (l.lowestKType a : ℂ) = ∑ a, (l a : ℂ) :=
     mod_cast hg.two_mul_sum_lowestKType
-  have h_value : (l.casimirValue : ℂ) =
-      (∑ a, (l a : ℂ) ^ 2 - ∑ a, (twoRho l ⊤ a : ℂ) ^ 2) / 4 := by
+  have h_value : (l.casimirValue : ℂ) = (∑ a, (l a : ℂ) ^ 2 - ∑ a, (twoRho l ⊤ a : ℂ) ^ 2) / 4 := by
     simp [casimirValue, ← sum_div, sum_sub_distrib]
   have h_term (a : n) : (l a / 2 - w : ℂ) ^ 2 = (l a : ℂ) ^ 2 / 4 - w * l a + w ^ 2 := by ring
   have h_square : ∑ a, (l a / 2 - w : ℂ) ^ 2 =

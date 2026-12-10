@@ -120,8 +120,7 @@ structure New.Variety.Model {E : Type} [Field E] [CMBase E] (n : Type)
   point_surjective (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n)) : (point i).Surjective
   /-- π[a]_i = π[b]_i exactly when `a` and `b` are isomorphic at level K(𝔑). -/
   point_eq_iff (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n)) (a b : ModuliPoint E n ν) :
-    point i a ≫ leg i ⟦1⟧ = point i b ≫ leg i ⟦1⟧ ↔
-      ∃ z : GL n E, a.IsLevelIso (levelGU n 𝔑) z b
+    point i a ≫ leg i ⟦1⟧ = point i b ≫ leg i ⟦1⟧ ↔ ∃ z : GL n E, a.IsLevelIso (levelGU n 𝔑) z b
   /-- For `g` in `GUPlus E n` with g ∈ s_i, m_α p_g [a]_i = π[a·(g, α)]_i. -/
   point_leg {i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n)} g (α : Fin ν → 𝓞 E)
     (a : ModuliPoint E n ν) : ↑g ∈ legIndices i →
@@ -761,8 +760,7 @@ lemma Model.exists_isHeckeAction
   -- and the two products of `tauHecke` act alike on the trivial coset.
   have h_deep (a b : SafePlace 𝔑 × ℕ) : ∀ᶠ i in Filter.atTop, T.legPullback F i ⟦1⟧ ∘ₗ (t a * t b) =
       cosetSum (T.legPullback F i) (tauHecke a * tauHecke b : heckeAlgebra n k 𝔑).val := by
-    filter_upwards [h_word k [a, b] (b := 1) (subset_span ⟨1, (GUPlus E n).one_mem, rfl⟩)]
-      with i hi
+    filter_upwards [h_word k [a, b] (b := 1) (subset_span ⟨1, (GUPlus E n).one_mem, rfl⟩)] with i hi
     simpa [cosetSum, cosetFn] using (hi (AddMonoidHom.id _)).symm
   obtain ⟨i, h_left, h_right⟩ := ((h_deep s s').and (h_deep s' s)).exists
   refine (cancel_left (h_inj i)).mp ?_
@@ -833,8 +831,7 @@ variable {E : Type} [Field E] [CMBase E] {D : PEL E} {R : CommRingCat} {Z : Sche
 
 /-- On the abelian scheme of an object y over a local ring, multiplication by a non-zero element
 a of O_E is finite, flat and surjective. -/
-lemma ThetaObject.isIsogeny_smul_id {a : 𝓞 E} (ha : a ≠ 0) :
-    IsIsogeny (a • 𝟙 y.groupScheme) := by
+lemma ThetaObject.isIsogeny_smul_id {a : 𝓞 E} (ha : a ≠ 0) : IsIsogeny (a • 𝟙 y.groupScheme) := by
   -- `a` divides its norm `N ≠ 0`. Multiplication by `N` is quasi-finite and onto, and it factors
   -- through `a` on either side; so `a` is quasi-finite and onto, hence an isogeny.
   let N : ℕ := (span {a}).absNorm

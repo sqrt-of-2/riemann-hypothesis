@@ -646,8 +646,7 @@ private lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (rin
     {c t : 𝓞 E} (hc : x₀.baseHom c = 0) (hc_ne : c ≠ 0) (ht : t - 1 ∈ ker x₀.baseHom)
     (hct : t • ker x₀.baseHom ≤ Ideal.span {c}) {b : ℤ} (hb : x₀.baseHom (D.β - b) = 0)
     (h_coprime : IsCoprime (D.β - b) (star D.β - b))
-    (h_level :
-      Ideal.span {D.level} ⊔ ker x₀.baseHom * Ideal.span {↑(ringChar k), star D.β - b} = ⊤)
+    (h_level : Ideal.span {D.level} ⊔ ker x₀.baseHom * Ideal.span {↑(ringChar k), star D.β - b} = ⊤)
     (ω : ∀ ⦃C : CommRingCat⦄ ⦃s : Spec C ⟶ Spec (of (TrivSqZeroExt k (M →ₗ[k] k)))⦄,
       (Over.mk s ⟶ x.groupScheme) → C)
     (ω_smul : ∀ ⦃C C' : CommRingCat⦄ ⦃ψ : C ⟶ C'⦄ [IsSqZeroExt ψ]
@@ -665,8 +664,7 @@ private lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (rin
       ∀ ⦃C₁ : CommRingCat⦄ ⦃χ : C ⟶ C₁⦄ ⦃s₁ : Spec C₁ ⟶ Spec (of (TrivSqZeroExt k (M →ₗ[k] k)))⦄
         (a : Over.mk s₁ ⟶ Over.mk s), a.left = Spec.map χ → ω (a ≫ z) = χ (ω z))
     (Y : ∀ ⦃C : Type⦄ [CommRing C] [Algebra k C] [IsLocalRing C],
-      (specOver k C ⟶ x₀.groupScheme) →
-        (Over.mk (specMap (sqZeroMap (ofId k C))) ⟶ x.groupScheme))
+      (specOver k C ⟶ x₀.groupScheme) → (Over.mk (specMap (sqZeroMap (ofId k C))) ⟶ x.groupScheme))
     (hY : ∀ ⦃C : Type⦄ [CommRing C] [Algebra k C] [IsLocalRing C]
       (y : specOver k C ⟶ x₀.groupScheme),
       toSqZeroSpec C ≫ Y y = hp.isGroupBaseChange.pointEquiv y)
@@ -835,8 +833,7 @@ lemma _root_.New.Variety.finrank_tangent_le_card_index_sub_one [IsAlgClosed k]
       ω (c • Y y.val) = ω (c • Z) := by
     have h_diff : IsInfinitesimal (ofHom (fstHom C C _).toRingHom) (Z - Y y.val) :=
       isInfinitesimal_of_comp_eq_zero _ (by simp [hY, hZ, AddGrpObj.comp_sub])
-    simpa [← smul_add, ω_smul h_diff, hc] using
-      (ω_add (h_diff.smul c) (c_Y_infinitesimal y)).symm
+    simpa [← smul_add, ω_smul h_diff, hc] using (ω_add (h_diff.smul c) (c_Y_infinitesimal y)).symm
   let f (C : Type) [CommRing C] [Algebra k C] [IsLocalRing C] :
       placeTorsion x₀ C →ₛₗ[x₀.baseHom] M →ₗ[k] C :=
     { toFun y := snd (ω (c • Y y.val))

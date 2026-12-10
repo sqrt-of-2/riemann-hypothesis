@@ -47,8 +47,7 @@ lemma card_residueRing_twistModulus (e : ℕ) (ϑ : D.TameChar) :
     Fintype.card (D.twistModulus ϑ e).ResidueRing =
       (∏ i : (i : Fin 2) × D.ChosenPlace i, (D.chosenPlace i).q) ^ e * ϑ.normQ := by
   -- the places of `Q` in `D.levelPlaces ϑ` are the elements of `ϑ.Q`
-  have h_twist :
-      ∏ i : (D.levelPlaces ϑ).TwistIndex, ((D.levelPlaces ϑ).twistPlace i).q = ϑ.normQ :=
+  have h_twist : ∏ i : (D.levelPlaces ϑ).TwistIndex, ((D.levelPlaces ϑ).twistPlace i).q = ϑ.normQ :=
     prod_coe_sort ϑ.Q FinPlace.q
   rw [LevelPlaces.card_levelModulus_residueRing, h_twist]
   rfl

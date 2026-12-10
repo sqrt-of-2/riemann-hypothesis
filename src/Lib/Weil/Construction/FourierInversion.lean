@@ -479,8 +479,7 @@ has norm one. The norm therefore reads the value at the same translated point. -
 lemma Space.norm_map_finHeisenbergOp_rho_finVec_apply {ε : n → ℤˣ} (V : Space E n ε)
     {R F : Type*} [NormedField R] [FunLike F ℂ R] [MonoidHomClass F ℂ R] (ι : F)
     (a b x : n → 𝔸f E) (φ : 𝒮 V) :
-    ‖ι (V.finHeisenbergOp a (V.ϱ (finVec b) φ) (finVec x))‖ =
-      ‖ι (φ (finVec (x + (a + b))))‖ := by
+    ‖ι (V.finHeisenbergOp a (V.ϱ (finVec b) φ) (finVec x))‖ = ‖ι (φ (finVec (x + (a + b))))‖ := by
   have h_root (z : 𝔸f E) : ‖ι (selfDualAddChar E z)‖ = 1 :=
     ((ι : ℂ →* R).isOfFinOrder (isOfFinOrder_ψf _)).norm_eq_one
   rw [V.finHeisenbergOp_rho_finVec_apply, map_mul, norm_mul, h_root, one_mul]

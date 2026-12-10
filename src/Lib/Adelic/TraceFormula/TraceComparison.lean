@@ -650,8 +650,7 @@ lemma sum_prod_integral_dsKernel [Nonempty n] (hE : Even (Core.numInfPlaces E))
   have h_sign : ∏ _ : InfinitePlace E, ε = 1 := by
     rw [prod_const, ← pow_mul]
     simp_all
-  calc ∑ σ : InfinitePlace E → Perm n, ∏ w, I w (σ w)
-      = ∏ w, ∑ σ, I w σ := (Fintype.prod_sum I).symm
+  calc ∑ σ : InfinitePlace E → Perm n, ∏ w, I w (σ w) = ∏ w, ∑ σ, I w σ := (Fintype.prod_sum I).symm
     _ = ∏ w, ε * ∑ σ, I w σ := by rw [prod_mul_distrib, h_sign, one_mul]
     _ = _ := by simp only [h_place, prod_mul_distrib, Nat.cast_prod]
 

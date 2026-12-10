@@ -344,8 +344,7 @@ instance comp_add (y : n → 𝔸f E) : IsSchwartzBruhat S fun x : n → 𝔸f E
 variable [DecidableEq n] in
 /-- The composite of a Schwartz–Bruhat function above `S` with an invertible matrix over the finite
 adeles is Schwartz–Bruhat above `S`. -/
-instance comp_mulVec (g : GL n (𝔸f E)) :
-    IsSchwartzBruhat S fun x : n → 𝔸f E ↦ Ψ (g.val *ᵥ x) := by
+instance comp_mulVec (g : GL n (𝔸f E)) : IsSchwartzBruhat S fun x : n → 𝔸f E ↦ Ψ (g.val *ᵥ x) := by
   simpa using comp g.inv (by simp) 0
 
 open scoped Pointwise in
@@ -543,8 +542,7 @@ lemma schrodingerAct_idem (y : n → 𝔸f E) :
     schrodingerAct S (idem S • y) Ψ = fun x : n → 𝔸f E ↦ Ψ (x + y) := by
   -- The phase is `selfDualAddChar E 0 = 1`, as `idem S * star (idem S) = 0`, and `Ψ` only sees the
   -- part at `S`.
-  have h_exp (x : n → 𝔸f E) :
-      half * star (idem S • y) ⬝ᵥ idem S • (x + (x + idem S • y)) = 0 := by
+  have h_exp (x : n → 𝔸f E) : half * star (idem S • y) ⬝ᵥ idem S • (x + (x + idem S • y)) = 0 := by
     simp only [star_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
     linear_combination (half * (star y ⬝ᵥ (x + (x + idem S • y)))) * idem_mul_star hS
   have h_part (x : n → 𝔸f E) : Ψ (x + idem S • y) = Ψ (x + y) := by
@@ -590,8 +588,7 @@ instance (y : n → 𝔸f E) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := by
     -- The phase and `Ψ` only see the part of `x` at `S`.
     have h_vec : idem S • (idem S • x + (idem S • x + y)) = idem S • (x + (x + y)) := by
       simp only [smul_add, smul_smul, idem_mul_self]
-    rw [schrodingerAct_apply, schrodingerAct_apply, h_vec, ← hΨ.idem_smul,
-      ← hΨ.idem_smul (x + y)]
+    rw [schrodingerAct_apply, schrodingerAct_apply, h_vec, ← hΨ.idem_smul, ← hΨ.idem_smul (x + y)]
     simp only [smul_add, smul_smul, idem_mul_self]
   · simp only [schrodingerAct_apply]
     -- Where the product is not zero, `Ψ (x + y)` is not zero.

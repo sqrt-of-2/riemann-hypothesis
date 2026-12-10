@@ -423,8 +423,7 @@ lemma sourceFn_mul_of_mem_stdPrincipalLevel [WeilData E] [S.IsAdmissible]
     Subtype.ext h_eq
   have h_fix : algFormRep kw 0 a (algFormRep kw 0 η ψ.val) = algFormRep kw 0 η ψ.val := by
     have h_level : algFormRep kw 0 a ψ.val = ψ.val := by simpa using ψ.property ⟨a, ha⟩
-    rw [← mul_apply_eq_comp, ← map_mul, ← (h.central a).eq, map_mul, mul_apply_eq_comp,
-      h_level]
+    rw [← mul_apply_eq_comp, ← map_mul, ← (h.central a).eq, map_mul, mul_apply_eq_comp, h_level]
   rw [h_split, ← mul_assoc, Y.sourceFn_mul_inclX, h_fix,
     h.sourceFn_eq_besselChar_mul hj_genericConst, h.sourceFn_eq_besselChar_mul hj_genericConst,
     map_mul, (Y.leviPart_eq_one_iff (r := u')).mpr hu, mul_one,
@@ -616,8 +615,7 @@ omit [WeilData E] in
 representative of the class `c`. -/
 lemma sourceFormCoords_apply
     (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) (c : S.Classes) (i : S.BesselCoord) :
-    h.sourceFormCoords ψ (c, i) =
-      h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
+    h.sourceFormCoords ψ (c, i) = h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
   rfl
 
 /-- **The Poincaré series represents a Bessel period.** Suppose `V` with the grading `Y` fits the

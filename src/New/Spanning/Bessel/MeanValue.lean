@@ -551,8 +551,7 @@ matrices `Y` of the size of `e`, and `dT` is Lebesgue measure in the real coordi
 (`hermOfReal`). By the definition of `LeGramFiber` this means: if `K ≥ 0` is lower semicontinuous
 and `∫_{T(Y) ∈ S} K dY ≤ C vol(S)` for all open `S` inside some neighbourhood of `T₀`, then
 `∫ K dl ≤ C`. -/
-theorem leGramFibre_gramSectionMeasure :
-    LeGramFiber 𝔰.J₁ 𝔰.frameCols (gramSectionMeasure 𝔰) := by
+theorem leGramFibre_gramSectionMeasure : LeGramFiber 𝔰.J₁ 𝔰.frameCols (gramSectionMeasure 𝔰) := by
   -- The tuples with `Z` in the open cell have the coordinates `tuple t (Z, s)`, with the density
   -- `density t (Z, s)` for `dt` and `μ = dZ ds`. At the coordinates `t₀` of the Gram matrix of `e`
   -- the point is `s γ_Z e` and the sphere has the squared radius `oneSubNormSqInvCorner Z`.

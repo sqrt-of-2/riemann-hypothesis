@@ -136,8 +136,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
     (h_sup : principalIdele.range ⊔ idelesUnitOff T = ⊤) {U : Subgroup (𝔸f E)ˣ}
     (hU_open : U.IsOpen) (h_pow_mem : ∀ b ∈ idelesUnitOff T, b ^ p ∈ U)
     (h_principal : ∀ x : Eˣ, principalIdele x ∈ U → ψ (principalIdele x) = 1) :
-    ∃ χ : ↥(QZChar Gal(Ω/E)),
-      p • χ = 0 ∧ ∀ a ∈ U, abelianLift χ (artinMap Gal(Ω/E) a) = ψ a := by
+    ∃ χ : ↥(QZChar Gal(Ω/E)), p • χ = 0 ∧ ∀ a ∈ U, abelianLift χ (artinMap Gal(Ω/E) a) = ψ a := by
   -- As `ℚ/ℤ` is divisible, `ψ` on `U` extends to a character `θ` of the finite ideles that kills
   -- the principal ideles; by the existence theorem `θ` comes from a Galois character.
   have h_kill (a : U) (ha : U.subtype a ∈ principalIdele.range) : ψ.domRestrict U a = 1 := by
@@ -357,8 +356,7 @@ instance : IsCMField (stepField χ) := by
       { c * cmConj with
         commutes' e := by
           change c (cmConj (algebraMap E Ω e)) = algebraMap E Ω e
-          rw [cmConj_algebraMap,
-            apply_eq_complexConj_of_isCMField hc (algebraMap E Ω)]
+          rw [cmConj_algebraMap, apply_eq_complexConj_of_isCMField hc (algebraMap E Ω)]
           exact congrArg (algebraMap E Ω) (star_star e) }
     have h_inv : conjGal g * g = 1 := by
       ext z
@@ -730,8 +728,7 @@ lemma New.nonempty_weilData_of_not_dvd_differentIdeal {E L : Type} [Field E] [CM
     exists_reduction_and_idele_generator (E := L) (differentIdeal_ne_bot (A := ℤ))
   obtain ⟨s, hs⟩ : IsUnit (algebraMap L (𝔸f L) (algebraMap E L j) * g.val) := by simp [j_ne_zero]
   have hs_ord (u : FinPlace L) : (v (s.val u)).log =
-      (u.valuation L (algebraMap E L j)).log -
-        multiplicity u.asIdeal (differentIdeal ℤ (𝓞 L)) := by
+      (u.valuation L (algebraMap E L j)).log - multiplicity u.asIdeal (differentIdeal ℤ (𝓞 L)) := by
     simp [hs, hg_val, j_ne_zero, sub_eq_add_neg]
   have hs_star (u : FinPlace L) : (v (s.val (star u))).log = (v (s.val u)).log := by
     have hj : (star u).valuation L (algebraMap E L j) = u.valuation L (algebraMap E L j) := by
@@ -848,8 +845,7 @@ private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [Embedded
   -- on ideles at `w` the character `ψ` is trivial, and `ψ ∘ star` is `χ` there
   have hν_w (x : (LocField w)ˣ) : abelianLift ν (artinAt Gal(Ω/E) w x) = 1 := by
     simpa [ψ, star_locIdele, hw.symm] using h_grun w x (.inl (by simp [S]))
-  have h_sym_w (x : (LocField w)ˣ) :
-      abelianLift (symmetrize ν) (artinAt Gal(Ω/E) w x) = χ x := by
+  have h_sym_w (x : (LocField w)ˣ) : abelianLift (symmetrize ν) (artinAt Gal(Ω/E) w x) = χ x := by
     have h_conj :
         abelianLift ν (artinMap Gal(Ω/E) (star (locIdele w x))) = ψ (star (locIdele w x)) := by
       rw [star_locIdele, h_grun _ _ (.inl (by simp [S]))]

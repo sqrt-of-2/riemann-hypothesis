@@ -159,8 +159,7 @@ lemma taylorCoeff_transform_eq_integral_gammaMeasure {H : ℝ} (hR : Measurable 
     (R_le : ∀ v : ℝ, 0 ≤ v → |R v| ≤ C * rexp v)
     (Φ_eq : ∀ s : ℂ, 2 < s.re → Φ s = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v))
     (hH : 1 < H) (k : ℕ) :
-    (-H) ^ k * H / k ! * iteratedDeriv k Φ (1 + H) =
-      (∫ v, R v ∂gammaMeasure (k + 1) H : ℝ) := by
+    (-H) ^ k * H / k ! * iteratedDeriv k Φ (1 + H) = (∫ v, R v ∂gammaMeasure (k + 1) H : ℝ) := by
   obtain ⟨_, h_deriv⟩ := iteratedDeriv_transform hR R_le Φ_eq k (1 + H)
     (by simpa using (by linarith : 2 < 1 + H))
   rw [h_deriv, TauCeti.Probability.integral_gammaMeasure_eq_integral_Ioi

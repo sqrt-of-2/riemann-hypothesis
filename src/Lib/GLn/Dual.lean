@@ -852,8 +852,7 @@ lemma mixedCartan_mulVec_cartanProduct {Φ n N m : Type} [Fintype Φ] [Decidable
   -- to take for `y` and `η` the translates of evaluation vectors by invertible `u` and `w`, where
   -- `exists_mixedCartan_mulVec_eq_tensor_weylEval` puts `T y η` in the image of `mixedCartan`.
   let T : (WeylIndexFamily (fun _ : Φ ↦ N) kp → K) →ₗ[K] (WeylIndexFamily (fun _ : Φ ↦ m) km → K)
-    →ₗ[K]
-      WeylIndex n kp × WeylIndex n km → K :=
+    →ₗ[K] WeylIndex n kp × WeylIndex n km → K :=
     ((vecMulVecBilin K K).compl₁₂ (schur kp fun _ : Φ ↦ inclMatrix K (ε ∘ inl)).mulVecLin
       (schur km fun _ : Φ ↦ inclMatrix K (ε ∘ inr)).mulVecLin).compr₂
         (.pi fun p : WeylIndex n kp × WeylIndex n km ↦ entryLinearMap K K p.1 p.2)

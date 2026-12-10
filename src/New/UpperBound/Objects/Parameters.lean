@@ -213,10 +213,7 @@ lemma exists_equiv_diagonal_signs (j : ℕ) :
     zify [D.t_odd.pos]
     ring
   · rw [negCount_sumElim, negCount_gridSigns, negCount_gridSigns]
-    rcases Nat.even_or_odd (min j D.m) with h | h <;>
-      simp [negCount, h.neg_one_pow]
-    · grind
-    · grind
+    rcases Nat.even_or_odd (min j D.m) with h | h <;> simp [negCount, h.neg_one_pow] <;> grind
 
 /-- A bijection from the index set of `Y` at `(j, j)` plus one point to that of `Ỹ`. It is the
 identity for `j = 0`. Otherwise it is chosen to match the signs (`exists_equiv_diagonal_signs`). -/
@@ -784,16 +781,14 @@ lemma gridSigns_eq_mul_sign (hj : o + j ≤ D.m) (h_zero : o = 0 ∨ i = 0) (x :
   · -- An up block lies above all down centres, and it occurs only for `o = 0`.
     obtain rfl : o = 0 := by lia
     have h_sign : entrySign 0 j 0 = 1 := by simp [entrySign_eq_neg_one_pow]
-    refine h_sign.symm.trans
-      (D.entrySign_eq_mul_sign τ D.m.zero_le (fun l' hl' ↦ ?_) fun l' _ ↦ ?_)
+    refine h_sign.symm.trans (D.entrySign_eq_mul_sign τ D.m.zero_le (fun l' hl' ↦ ?_) fun l' _ ↦ ?_)
     · have h_far : D.liftWeight (l + 1) τ + D.gap ≤ D.liftWeight (l' + 1) τ :=
         D.liftWeight_succ_add_gap_le τ (by lia)
       lia
     · grind
   · -- The missing down centres above a down block are those with `l' < o`.
     have h_sign : entrySign o j o = 1 := by simp [entrySign_eq_neg_one_pow, ← two_mul]
-    refine h_sign.symm.trans
-      (D.entrySign_eq_mul_sign τ (by lia) (fun l' _ ↦ ?_) fun l' hl' ↦ ?_)
+    refine h_sign.symm.trans (D.entrySign_eq_mul_sign τ (by lia) (fun l' _ ↦ ?_) fun l' hl' ↦ ?_)
     · grind
     · have h_lt : l' < o + l → D.liftWeight (l' + 1) τ + D.gap ≤ D.liftWeight (o + l + 1) τ :=
         D.liftWeight_succ_add_gap_le τ

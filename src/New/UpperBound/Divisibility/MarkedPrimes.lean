@@ -259,8 +259,7 @@ structure HasExceptionalOrbits (D : Data P) (p : ℕ) [Fact p.Prime] [PadicPlace
 modulo `q₀` is odd and at most `r = ceilLogLifts p`, the least number with `m ≤ p ^ r`. Then the
 properties of `New.Data.HasExceptionalOrbits` hold: `o₀` is odd, `o₀ ≤ r`, and the order `o` of
 the place named by `-p` is a multiple of `m`. -/
-theorem IsExceptional.hasExceptionalOrbits (h : D.IsExceptional p) :
-    D.HasExceptionalOrbits p where
+theorem IsExceptional.hasExceptionalOrbits (h : D.IsExceptional p) : D.HasExceptionalOrbits p where
   odd_o₀ := h.odd_o₀
   o₀_le_ceilLogLifts := by grind [IsExceptional]
   m_dvd_orderOf := h.m_dvd_orderOf

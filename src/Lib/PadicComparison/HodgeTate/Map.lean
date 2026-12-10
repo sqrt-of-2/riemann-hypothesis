@@ -78,7 +78,6 @@ section HodgeTatePairs
 open CategoryTheory HodgeTest TrivSqZeroExt ExteriorAlgebra AddCommGrpCat TotalH thickeningOver
   CommAlgCat CliffordAlgebra
 
-
 variable {p : ℕ} {k : Type} [Field k] [EmbeddedInQpBar p k]
 
 /-! ### The category of pairs -/
@@ -519,7 +518,6 @@ def HodgeTatePair.cross {M L : AbFunctor HodgeTatePair} [HasFlatValues M]
     refine (homClass_comp ..).symm.trans ((congrArg TotalH.homClass ?_).trans (homClass_comp ..))
     exact abTensor_hom_ext fun _ _ _ ↦ congrArg _ (smul_mul_assoc ..)
 
-
 /-- The cocycle on `formCoeff ⊗ formCoeff` (`Λ ⊗ Λ`, `Λ = ⋀ M`) with values in two copies of it.
 At a morphism `f`, its `true` component is `D(f) ⊗ Λ(f)` and its `false` component is
 `Λ(f) ⊗ D(f)`, where `D` is `contractionCocycle`. -/
@@ -601,8 +599,7 @@ lemma cup_comp_tensorContractionCocycle_π_false {a : ℕ}
   refine Eq.trans ?_ (congrArg
     (fun e ↦ comp (map (abTensor.obj M) y)
       ((-1 : ℤ) ^ a • comp e (map (abTensor.flip.obj formCoeff) x.toTotalH)))
-    (TotalH.map_extClass (Φ := abTensor.obj M)
-      contractionCocycle.shortExact_extension).symm)
+    (TotalH.map_extClass (Φ := abTensor.obj M) contractionCocycle.shortExact_extension).symm)
   refine Eq.trans ?_ (congrArg _
     (extClass_sign_comm (abTensor_shortExact contractionCocycle.shortExact_extension) x))
   refine congrArg (_ ∘ _) <| .trans (tensorContractionCocycle.cohomClass_comp_eq_extClass
@@ -708,7 +705,6 @@ lemma contractionPow_cup {a : ℕ} {M L : AbFunctor HodgeTatePair} [HasFlatValue
         ← contractionPow]
 
 end HodgeTatePair
-
 
 /-- Product formula: let `N`, `N'` be functors from `k`-algebras to abelian groups, `x` a Hodge
 class of degree `a` on `N` (with flat values) and `y` one of degree `b` on `N'`. Their product

@@ -181,8 +181,7 @@ lemma eventually_exists_twistedLattice_and_block_lattices [PadicIso ℓ] {t : �
     ∀ᶠ O : CoeffRing ℓ in atTop,
       ∃ (R₀ : 𝓧 → AbsGal D →* Matrix r r O) (ψ' : 𝓧 → AbsGal D →* O) (ζ' : 𝓧 → ↑O)
         (u' : Y → AbsGal D →* Matrix n n O),
-        (∀ x : 𝓧,
-          IsTwistedLattice ψ (R x) (γ x) (R₀ x) (ψ' x) (ζ' x) ∧ Good x O (R₀ x) (ψ' x)) ∧
+        (∀ x : 𝓧, IsTwistedLattice ψ (R x) (γ x) (R₀ x) (ψ' x) (ζ' x) ∧ Good x O (R₀ x) (ψ' x)) ∧
         (∀ x : 𝓧, Submodule.span O (.range (twistRep (.id O) (ψ' x) (R₀ x))) = ⊤) ∧
         (∀ x : Y, IsLatticeIn (u x) (u' x)) ∧
         ∀ (x : 𝓧) (g : AbsGal D), u' x g = reindex ϵ ϵ (blockDiagonal' fun i : Option (Fin t) ↦
@@ -259,8 +258,7 @@ lemma exists_length_le_loss_add_crystallineSelmerLength {ν : ℕ} {w : K → Fi
     grw [← h_sum, sum_option, map_sum]
     refine add_le_add le_rfl (sum_le_sum fun e _ ↦ ?_)
     rw [← map_sum]
-    exact normLength_mono
-      (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v (some e)) ν)
+    exact normLength_mono (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v (some e)) ν)
   -- The local defect and the Selmer length are both finite; choose the truncation after fixing
   -- their sum.
   have h_ne {a : ℕ∞} {b : ℝ≥0∞} (hb : b ≠ ⊤) (hab : O.normLength a ≤ b) : a ≠ ⊤ :=

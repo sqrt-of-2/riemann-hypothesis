@@ -496,8 +496,7 @@ lemma exists_lifts_linkDiscSq_le [Fintype τ] [HasEnoughRootsOfUnity E 5040] [De
     exact (pow_pos hj.minorNorm_pos 2).ne' h_minor
   obtain ⟨h_ne, h_le⟩ :
       S.isotropicRowsIndex j k * S.isotropicRowsIndex j k⁻¹ * S.torsionIndex k ≠ 0 ∧
-        S.isotropicRowsIndex j k * S.isotropicRowsIndex j k⁻¹ * S.torsionIndex k ≤
-          latticeIndex :=
+        S.isotropicRowsIndex j k * S.isotropicRowsIndex j k⁻¹ * S.torsionIndex k ≤ latticeIndex :=
     ne_zero_and_le_of_dvd h_index_ne h_dvd
   refine ⟨e, h_lifts, ?_, ?_⟩
   · unfold w

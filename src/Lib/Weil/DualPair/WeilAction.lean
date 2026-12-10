@@ -117,8 +117,7 @@ lemma star_matrixToVec_dotProduct_matrixToVec [Semiring R] [StarRing R] [Fintype
     (x y : Matrix m' m R) :
     star (matrixToVec x) ⬝ᵥ matrixToVec y = trace (xᴴ * y) := by
   -- both sides are `∑ j, ∑ i, star (x i j) * y i j`
-  simp only [dotProduct, trace, diag_apply, Pi.star_apply,
-    matrixToVec]
+  simp only [dotProduct, trace, diag_apply, Pi.star_apply, matrixToVec]
   exact Fintype.sum_prod_type_right _
 
 /-- On vectors indexed by pairs, `A ⊗ₖ Bᵀ` is the map `x ↦ A x B`. -/
@@ -307,8 +306,7 @@ variable {E : Type} [Field E] [NumberField E]
   {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {s : n → ℤˣ} {s' : n' → ℤˣ} (γ γ' : NumberField.InfinitePlace E → ℤ)
 
-open Matrix Kronecker
-  Fock Fintype Finset Space MvPolynomial Heisenberg.IsVacuum AutChar
+open Matrix Kronecker Fock Fintype Finset Space MvPolynomial Heisenberg.IsVacuum AutChar
 
 /-- The Fock space for the signs s′_i s_j of Hom(S,T), repeated at every infinite place. -/
 abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [DecidableEq n]
@@ -534,8 +532,7 @@ lemma realPairWeil_polyVector {x : GInf E s} {y : GInf E s'}
 
 end
 
-open Matrix Kronecker
-  Fock Fintype Finset Space MvPolynomial Heisenberg.IsVacuum AutChar
+open Matrix Kronecker Fock Fintype Finset Space MvPolynomial Heisenberg.IsVacuum AutChar
 
 variable {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n']
   [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {γ γ' : NumberField.InfinitePlace E → ℤ} [WeilData E]

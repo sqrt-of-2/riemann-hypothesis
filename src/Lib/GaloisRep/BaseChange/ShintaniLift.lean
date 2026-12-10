@@ -337,8 +337,7 @@ private lemma isMatchingPairAbove_inflateConj {σ : Gal(E'/E)} {φ : Gal(ResFiel
             (orderOf φ)
           refine h_reduce.trans ?_
           rw [← h_order, ← hg] at h_eq
-          simp [h_eq, reduceGL_map_locMap _ _ h_residue,
-            atPlace_baseChangeGf]
+          simp [h_eq, reduceGL_map_locMap _ _ h_residue, atPlace_baseChangeGf]
         have h_prime : (finrank (ResField (u.below E)) (ResField u)).Prime := by
           simpa [h_degree] using hμ.out
         have h_value : S ⟨reduceGL ⟨_, ha⟩, φ⟩ = Ξ.evalGL (reduceGL ⟨_, h_int.mpr ha⟩) :=

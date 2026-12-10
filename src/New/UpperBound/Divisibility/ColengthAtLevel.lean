@@ -42,8 +42,7 @@ values of source forms. A basis vector is a family of tableaux (`WeylIndex`), on
 place `τ : D.Φ` of `E`; its degree in `a` is the number of entries equal to `a` (`tableauWeight`),
 summed over `τ`. -/
 noncomputable def sumDegreeOf (a : D.X 0) : ℕ :=
-  ∑ i : StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount, ∑ τ : D.Φ,
-    tableauWeight i.2 τ a
+  ∑ i : StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount, ∑ τ : D.Φ, tableauWeight i.2 τ a
 
 /-- The summed degree `D.sumDegreeOf a`, the degree in the variable `a` summed over all pairs of a
 class and a basis vector of the values of source forms, is the same for all variables `a` of

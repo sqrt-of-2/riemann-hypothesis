@@ -262,8 +262,7 @@ lemma pow_smul_mem_span_of_unit {N : ℕ} (hN : 0 < N) {ev₀ : c.S⟦X⟧ →�
     -- Without `-nsmul_eq_mul` simp loops (maximum recursion depth); the scalar stays as in `g_map`.
     simp [M, g_map, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one]
   have hMM' : f V * g (p ^ (4 * δ) • 1 - M * M') = (0 : ℕ) := by
-    simp [M, M', g_map, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one, smul_smul, ← pow_add,
-      ← add_mul]
+    simp [M, M', g_map, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one, smul_smul, ← pow_add, ← add_mul]
   have h_smul_eq_add : p ^ (4 * δ) • x = (p ^ (4 * δ) • 1 - M * M') *ᵥ x + M *ᵥ M' *ᵥ x := by
     rw [sub_mulVec, smul_mulVec, one_mulVec, mulVec_mulVec, sub_add_cancel]
   rw [h_smul_eq_add]
@@ -311,9 +310,7 @@ lemma exists_ainfToBPlus_eq_p_pow_mul_sub_z_mul
       (simp [W'', ← smul_algebraMap_eq_algebraMap_smul t (A _), smul_sub, hA, ht_z, mu_eq, mul_sub,
          mul_assoc, Matrix.mul_apply, ← mul_sum, sub_mul, Matrix.one_apply, sub_eq_zero]
        ring) )
-      -ainfToBPlus c.z ^ (n + 1) *
-          (ainfToBPlus α * hD + W j * h_lte) -
-        ainfToBPlus α * hY_ij
+      -ainfToBPlus c.z ^ (n + 1) * (ainfToBPlus α * hD + W j * h_lte) - ainfToBPlus α * hY_ij
   -- Divide by `tau * z ^ (n + 1)` in `Ainf` and apply the `S_B`-linear projection onto `S_B`.
   have h_dvd : ainfToBPlus (tau * c.z ^ (n + 1)) ∣
       ainfToBPlus (c.E ^ 0 * (α * (∑ l : d, A l * G l j - t • A j))) := by simp_all
@@ -472,13 +469,11 @@ structure IsRadiusFactorization (c : Chart) (Z : Matrix d d BPlus) (l b : ℕ)
   /-- Every `g` in `G_p` that fixes the constants Λ fixes `C`. -/
   smul_C_eq : ∀ g : Gp p, FixesLambda c.f g → g • C = C
   /-- After `l` Frobenius steps, `Z` is `φ ^ l (E) ^ b` times `C * V`. -/
-  map_frobEnd_eq :
-    Z.map frobEnd^[l] = (c.frobE l).val ^ b • (C * V.val.map (algebraMap Amax BPlus))
+  map_frobEnd_eq : Z.map frobEnd^[l] = (c.frobE l).val ^ b • (C * V.val.map (algebraMap Amax BPlus))
   /-- For `e * A ≤ p ^ l * δ`, the `y` with `V y` natural modulo `E ^ A` span at least
   `p ^ (4 * δ) • S ^ d`. -/
   pow_smul_mem_span (A δ : ℕ) (h_le : c.e * A ≤ p ^ l * δ) (x : d → c.S) :
-    p ^ (4 * δ) • x ∈
-      Submodule.span c.S (natCongruentSet c (V.val.map (algebraMap Amax BPlus)) A)
+    p ^ (4 * δ) • x ∈ Submodule.span c.S (natCongruentSet c (V.val.map (algebraMap Amax BPlus)) A)
 
 /-- Let `t` fix Λ and θ(z) (`c.FixesThetaZ t`), let `Z` be a matrix over S_B (`c.bicommutant`)
 with `Z' * Z = E ^ h • 1`, and let `t • Z = Z * G` for a matrix `G` over A_inf. Then `τ * z`

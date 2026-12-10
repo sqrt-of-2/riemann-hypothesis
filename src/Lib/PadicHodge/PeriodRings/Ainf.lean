@@ -125,8 +125,7 @@ end CFlatDeriving
 
 /-- The ring W(C^♭) of p-typical Witt vectors over the fraction field C^♭ of O^♭. -/
 @[instance_reducible]
-def WittCFlat : Type := WittVector p CFlat
-  deriving CommRing, IsDomain
+def WittCFlat : Type := WittVector p CFlat deriving CommRing, IsDomain
 
 /-- Fontaine's ring homomorphism θ from A_inf to the ring of integers of C_p, sending the
 Teichmüller lift [x] to x^♯. -/
@@ -152,8 +151,7 @@ lemma exists_tilt_lift_of_character (a : Multiplicative ℚ →* ℂ_[p])
   -- The values of `a` are roots of unity, so they lie in `OC`.
   have h_mem (s : Multiplicative ℚ) : a s ∈ valRingCp p := by
     have h_den : s ^ s.toAdd.den = .ofAdd 1 ^ s.toAdd.num := by
-      exact congrArg Multiplicative.ofAdd (by
-        simp)
+      exact congrArg Multiplicative.ofAdd (by simp)
     have h_fin : IsOfFinOrder (a s ^ s.toAdd.den) := by simp [← map_pow, h_den, ha]
     exact mem_valRingCp.mpr (h_fin.of_pow s.toAdd.den_nz).norm_eq_one.le
   -- Send `s` to the compatible sequence `a (s / p ^ n)` of `p`-power roots of `a s` in `OC`,
@@ -731,8 +729,7 @@ lemma mu_dvd_of_theta_frobEnd (h_theta : ∀ j : ℕ, theta (frobEnd^[j] a) = 0)
 
 /-- If a in A_inf satisfies θ(φ^j a) = 0 for all j ≥ 1, then τ = [ε^{1/p}] − 1 divides a in
 A_inf. -/
-lemma tau_dvd_of_theta_frobEnd (h_theta : ∀ j : ℕ, theta (frobEnd^[j + 1] a) = 0) :
-    tau ∣ a := by
+lemma tau_dvd_of_theta_frobEnd (h_theta : ∀ j : ℕ, theta (frobEnd^[j + 1] a) = 0) : tau ∣ a := by
   -- `φ a` is killed by every `θ ∘ φ ^ j`, so `φ τ = μ` divides `φ a`; then apply the bijection `φ`.
   have h_phi : frobEnd tau ∣ frobEnd a := by simpa using mu_dvd_of_theta_frobEnd h_theta
   exact (map_dvd_iff (MulEquiv.ofBijective (frobEnd : Ainf →+* Ainf) frobEnd_bijective)).mp h_phi

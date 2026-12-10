@@ -417,8 +417,7 @@ lemma New.exists_pow_mul_norm_fourier_le {T : Type u} [NormedAddCommGroup T]
     let c' : (T × V × ℂ) × V → ℂ := fun ((s, v, a), x) ↦
       a * (I * c (s, x) + fderiv ℝ (fun y ↦ c (s, y)) x v) +
         c (s, x) * fderiv ℝ (fun y ↦ q (s, y)) x v
-    have h_supp : ∀ (p : T × V × ℂ) (x : V), x ∉ K →
-        c' (p, x) = 0 := fun (s, v, a) x hx ↦ by
+    have h_supp : ∀ (p : T × V × ℂ) (x : V), x ∉ K → c' (p, x) = 0 := fun (s, v, a) x hx ↦ by
       have h_near : (fun y ↦ c (s, y)) =ᶠ[nhds x] fun _ ↦ 0 :=
         Filter.eventuallyEq_of_mem (hK.isClosed.compl_mem_nhds hx) (h_zero s)
       simp [c', h_near.fderiv_eq, h_zero s x hx]

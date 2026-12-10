@@ -152,8 +152,7 @@ lemma cokerKerIndex_natCast_eq_pow_finrank : cokerKerIndex (l : End ℤ A) = l ^
     simp [ker_eq_bot', NeZero.ne, ← natCast_zsmul]
   have coker_card :
       Nat.card ((A ⧸ torsion ℤ A) ⧸ range (l : End ℤ (A ⧸ torsion ℤ A))) = l ^ finrank ℤ A :=
-    (index_range_nsmul (M := A ⧸ torsion ℤ A) l).trans
-      (by simp [finrank_quotient_eq_of_le_torsion])
+    (index_range_nsmul (M := A ⧸ torsion ℤ A) l).trans (by simp [finrank_quotient_eq_of_le_torsion])
   rw [cokerKerIndex_natCast_eq_of_ne_zero _ idx_ne, cokerKerIndex, ker_eq, coker_card]
   simp
 
@@ -454,8 +453,7 @@ private lemma exact_subgroupComap_sub_one {g : Gal(L/K)}
   · -- `y` is fixed by `g`, hence by the whole group, so it comes from `Kˣ`.
     have h_fixed_g : g • val y = val y := congrArg val hy
     obtain ⟨x, hx⟩ := (DiscreteUnits.ofBase_bijective (Γ := Gal(L/K)) (K := K)).surjective
-      ⟨((Additive.toMul y : U) : Lˣ),
-        fun g' ↦ ext (smul_eq_self_of_mem_zpowers (hg g') h_fixed_g)⟩
+      ⟨((Additive.toMul y : U) : Lˣ), fun g' ↦ ext (smul_eq_self_of_mem_zpowers (hg g') h_fixed_g)⟩
     exact (range_restrictPreimage ..).ge ⟨x, Subtype.ext_iff.mp hx⟩
   · rintro ⟨x, rfl⟩
     exact Subtype.ext (ext (g.commutes _))

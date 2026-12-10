@@ -112,8 +112,7 @@ lemma map_top_coeff_mul_C_sub_X_mul_C_eq_zero {N : Finset J → R} {der : J → 
       ∃ N' : R, N S = N' * Nm j ∧ N (insert j S) = N' * der j)
     {j : J} {t r : T} (h_norm : Nm j * ac t = 0) (h_tie : σ (der j * ac t) = σ (Nm j * ac r))
     (G : MvPolynomial J T) :
-    σ (∑ S : Finset J,
-      N Sᶜ * ac ((G * (.C t - .X j * .C r)).coeff (∑ i ∈ S, .single i 1))) = 0 :=
+    σ (∑ S : Finset J, N Sᶜ * ac ((G * (.C t - .X j * .C r)).coeff (∑ i ∈ S, .single i 1))) = 0 :=
   TauCeti.map_top_coeff_mul_C_sub_X_mul_C_eq_zero ac h_factor h_norm h_tie G
 
 end Family
@@ -168,7 +167,6 @@ noncomputable def firstEntry : residueLineStabilizer F N →* Fˣ :=
     { toFun g := (g : GL (Fin N) F) 0 0
       map_one' := by simp
       map_mul' g h := mul_apply_zero_of_mem_residueLineStabilizer (g : GL (Fin N) F) h.property 0 }
-
 
 variable [Finite F]
 
@@ -249,8 +247,7 @@ lemma firstEntry_reduceGL {N : ℕ} [NeZero N] {g : localIntGL (Fin N) w}
 /-- The determinant of the reduction of `g ∈ GL_N(O_w)` is the reduction `residueUnit` of the
 determinant of `g`, a unit of `O_w`. -/
 lemma det_reduceGL {N : ℕ} (g : localIntGL (Fin N) w) :
-    GeneralLinearGroup.det (reduceGL g) =
-      residueUnit (g : GL (Fin N) (LocField w)).val.det :=
+    GeneralLinearGroup.det (reduceGL g) = residueUnit (g : GL (Fin N) (LocField w)).val.det :=
   eq_residueUnit (RingHom.map_det ..).symm (𝒪[LocField w].subtype.map_det _)
 
 /-- If `g ∈ GL_N(O_w)` lies in the pro-`p` Iwahori subgroup (its reduction is upper triangular with

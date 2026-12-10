@@ -265,8 +265,7 @@ end New
 
 namespace New
 
-open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
-  Complex
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle Complex
 
 variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {n : Type _} [Fintype n] [DecidableEq n]
@@ -828,8 +827,7 @@ end New.Space
 
 namespace New
 
-open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
-  Complex
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle Complex
 
 variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {n : Type _} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
@@ -868,8 +866,7 @@ private lemma prod_lineTheta_mul_star_eq {θ : Model (adelicHeisenberg E s) →L
       HasSum (t i x y) (lineTheta (s i) x * star (lineTheta (s i) y)) := by
     obtain ⟨h_inv₁, h_mean₁⟩ :=
       (signedSpace E fun _ : Unit ↦ s i).exists_isThetaFunctional.choose_spec
-    exact (piUnique _).symm.hasSum_iff.mpr
-      (h_inv₁.hasSum_modelInner h_inv₁ h_mean₁ (v i y) (v i x))
+    exact (piUnique _).symm.hasSum_iff.mpr (h_inv₁.hasSum_modelInner h_inv₁ h_mean₁ (v i y) (v i x))
   -- The term of the series of θ at `γ : n → E` is the product of the terms at the `γ i`.
   have h_term (x y : n → 𝔸 E) (γ : n → E) :
       ∏ i, t i (x i) (y i) (γ i) =

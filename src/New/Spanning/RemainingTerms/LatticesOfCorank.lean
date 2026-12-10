@@ -169,8 +169,7 @@ variable (S) in
 modulo `piN`. -/
 def RowVanishesModPiN (u : Gf E 𝔰.κ) (y : stdLevel E 𝔰.κ) (L : Submodule (Ô E) (𝔰.κ → 𝔸f E)) :
     Prop :=
-  ∀ v ∈ L,
-    (((y⁻¹ : Gf E 𝔰.κ) : Matrix 𝔰.κ 𝔰.κ (𝔸f E)) *ᵥ u.val.inv *ᵥ v) 𝔰.k₀ ∈ Ô E ∙ S.piN.val
+  ∀ v ∈ L, (((y⁻¹ : Gf E 𝔰.κ) : Matrix 𝔰.κ 𝔰.κ (𝔸f E)) *ᵥ u.val.inv *ᵥ v) 𝔰.k₀ ∈ Ô E ∙ S.piN.val
 
 variable (S) in
 /-- The term `(disc L) ^ (-k)`, for the discriminant in rank `r`, if the form of `y` on `u Ô ^ κ`
@@ -418,8 +417,7 @@ lemma encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ) {y : S.LatticeStabilizerCos
     choose a ha h_value using h_entry
     exact ⟨a, ha, funext h_value⟩
   have h_apart (φ : S.LatticeStabilizerCoset) (_ : φ ∈ B) (φ' : S.LatticeStabilizerCoset)
-    (_ : φ' ∈ B)
-      (h_congr : row φ - row φ' ∈ S.piN • intVectors (Ô E) 𝔰.κ) : φ = φ' := by
+    (_ : φ' ∈ B) (h_congr : row φ - row φ' ∈ S.piN • intVectors (Ô E) 𝔰.κ) : φ = φ' := by
     obtain ⟨a, ha, h_value⟩ := h_congr
     rw [← hy φ, ← hy φ']
     refine QuotientGroup.eq.2 (inv_mul_mem_of_inverseRowsCongruent (colLattice_le fun i ↦ ?_))

@@ -148,8 +148,7 @@ part of rank `r` is the whole of it. -/
 lemma rankPart_labelChar : (labelChar T c).rankPart r = labelChar T c := by
   refine hc.induction_irreducible_mul K (Hall.ext (by simp))
     fun P r c _ξ hP_monic hP_irred _hP_coeff _hP_root ih ↦ Hall.ext fun m g ↦ ?_
-  rw [map_mul, labelChar_eq_greenTau T hP_irred hP_monic, rankPart, ite_eq_left_iff,
-    mul_simClassOf]
+  rw [map_mul, labelChar_eq_greenTau T hP_irred hP_monic, rankPart, ite_eq_left_iff, mul_simClassOf]
   intro h_dim_ne
   -- In a term of the product at `g`, the dimensions of the subspace `U` and of the quotient add up
   -- to that of `g`; so one differs from `P.natDegree` or the other from `r`, and a factor vanishes.

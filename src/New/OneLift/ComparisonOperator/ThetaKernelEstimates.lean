@@ -299,8 +299,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
   choose lift hlift using fun i j ↦ 𝔪.reduction_surjective (t i j)
   -- `tLift` is an integral lift of the transpose of `t`, so the trace of `x * t` is a dot product
   let tLift (p : n' × n) : Ô E := lift p.2 p.1
-  have h_char :
-      traceChar t ∘ vecToMatrix = fun x ↦ 𝔪.primAddChar (x ⬝ᵥ 𝔪.reduction ∘ tLift) := by
+  have h_char : traceChar t ∘ vecToMatrix = fun x ↦ 𝔪.primAddChar (x ⬝ᵥ 𝔪.reduction ∘ tLift) := by
     simp [funext_iff, tLift, hlift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar,
       vecToMatrix]
   let y : n' × n → 𝔸 E := finVec (star (idem 𝔪.places • 𝔪.generator⁻¹.val • Subtype.val ∘ tLift))
@@ -427,8 +426,7 @@ lemma sum_dataInner_traceChar_div_card {𝔪 : Modulus E} (p : G E (homSigns s s
     let x : n' × n → 𝔸 E := ((S.hom T).move p).vecAtPoint y
     (∑ t : Matrix n n' 𝔪.ResidueRing,
         (S.hom T).dataInner ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) v))
-          ((S.hom T).ϱ ((S.hom T).vecAtPoint y)
-            ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) w)))) /
+          ((S.hom T).ϱ ((S.hom T).vecAtPoint y) ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) w)))) /
         Fintype.card (Matrix n n' 𝔪.ResidueRing) =
       if ∃ hx : ∀ i : n' × n, finCoord x i ∈ Ô E,
           ∀ i : n' × n, 𝔪.reduction ⟨finCoord x i, hx i⟩ = 0 then
@@ -442,8 +440,7 @@ lemma sum_dataInner_traceChar_div_card {𝔪 : Modulus E} (p : G E (homSigns s s
       𝔪.reduction ⟨idem 𝔪.places * r, hr'⟩ = 𝔪.reduction ⟨r, hr⟩ := 𝔪.reduction_idem_mul ⟨r, hr⟩
   have h_term (t : Matrix n n' 𝔪.ResidueRing) :
       (S.hom T).dataInner ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) v))
-          ((S.hom T).ϱ ((S.hom T).vecAtPoint y)
-            ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) w))) =
+          ((S.hom T).ϱ ((S.hom T).vecAtPoint y) ((S.hom T).ω p (modDatum S T 𝔪 (traceChar t) w))) =
         𝔪.liftFn (traceChar t ∘ vecToMatrix) (finCoord x) *
           (fockInner v (realHeisenbergOp (realCoord x) w) * vacuumFn (finVec (finCoord x))) := by
     simp [x, dataInner_omega_left, omega_rho, rep_apply_apply, dataInner_traceChar, vecAtPoint_move]
@@ -996,8 +993,7 @@ lemma norm_integral_mul_holMinorsPi_mul_le (h_rank : card n ≤ D.t) (ho : IsPos
       2 * δ * M * D.b ^ nStar D * ∫ h : GInf D.E s, ‖holMinorsPi s u h‖ ^ 2 := by
   -- Orthogonality lets us replace `K` by the small function `K - K'`.
   have hM : 0 ≤ M := (norm_nonneg _).trans (hW_le 1)
-  have hdiff_le (h : GInf D.E s) :
-      ‖(W * (K - K')) h‖ ≤ 2 * δ * M * maxOpNorm h ^ (6 * nStar D) :=
+  have hdiff_le (h : GInf D.E s) : ‖(W * (K - K')) h‖ ≤ 2 * δ * M * maxOpNorm h ^ (6 * nStar D) :=
     calc ‖W h * (K h - K' h)‖ ≤ M * (‖K h - K₀ h‖ + ‖K' h - K₀ h‖) := by
           grw [norm_mul, hW_le, norm_sub_le_norm_sub_add_norm_sub _ (K₀ h), norm_sub_rev (K₀ h)]
       _ ≤ M * (δ * maxOpNorm h ^ (6 * nStar D) + δ * maxOpNorm h ^ (6 * nStar D)) := by
@@ -1023,8 +1019,7 @@ then `(∫ |m_u|²) |f 1| |c| ≤ B`. -/
 lemma integral_mul_norm_apply_one_mul_le (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ)) {f : GInf D.E s → ℂ} (hf : IsHolOfWeight s o u f)
     {W : UnitAddCircle → GInf D.E s → ℂ} {c : ℂ} {B : ℝ} (hc : c ≠ 0)
-    (hW_mean : ∀ h : GInf D.E s,
-      ∫ θ : UnitAddCircle, W θ h = starRingEnd ℂ (holMinorsPi s u h * c))
+    (hW_mean : ∀ h : GInf D.E s, ∫ θ : UnitAddCircle, W θ h = starRingEnd ℂ (holMinorsPi s u h * c))
     (h_int : Integrable (Function.uncurry fun (θ : UnitAddCircle) (h : GInf D.E s) ↦ f h * W θ h)
       (volume.prod volume))
     (h_le : ∀ θ : UnitAddCircle, Integrable (fun h : GInf D.E s ↦ f h * W θ h) →

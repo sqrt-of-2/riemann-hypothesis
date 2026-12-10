@@ -87,8 +87,7 @@ lemma constantCoeff_seriesToCp (g : (valRingCp p)⟦X⟧) :
     constantCoeff (seriesToCp g) = (constantCoeff g : valRingCp p) := rfl
 
 /-- The derivative of `seriesToCp g` is `seriesToCp` of the derivative of `g`. -/
-lemma derivative_seriesToCp (g : (valRingCp p)⟦X⟧) :
-    d⁄dX (seriesToCp g) = seriesToCp (d⁄dX g) :=
+lemma derivative_seriesToCp (g : (valRingCp p)⟦X⟧) : d⁄dX (seriesToCp g) = seriesToCp (d⁄dX g) :=
   (map_pderiv (valRingCp p).subtype () g).symm
 
 /-- The series `T = X + ⋯` generates the subring `A` of `ℂ_[p]⟦X⟧`: `A = 𝔬[[T]]` consists exactly
@@ -162,7 +161,6 @@ lemma smul_mem (hB : IsSeriesGenerator B T) {c : ℂ_[p]} {f : ℂ_[p]⟦X⟧} (
   rw [subst_smul (.of_constantCoeff_zero' hZ₀), coeff_smul, norm_smul]
   exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans (hf n)
 
-
 /-- If `T` generates `B` in the sense of `IsSeriesGenerator`, then the linear coefficient of every
 `f ∈ B` has norm at most one. -/
 lemma norm_coeff_one_le_one (hB : IsSeriesGenerator B T) {f : ℂ_[p]⟦X⟧} (hf : f ∈ B) :
@@ -171,7 +169,6 @@ lemma norm_coeff_one_le_one (hB : IsSeriesGenerator B T) {f : ℂ_[p]⟦X⟧} (h
   obtain ⟨g, rfl⟩ := (hB.mem_iff f).1 hf
   simpa [coeff_one_subst hB.constantCoeff_eq_zero, hB.coeff_one] using
     mem_range_seriesToCp.1 ⟨g, rfl⟩ 1
-
 
 /-- Let `B = 𝔬[[T]]` be the ring of series in `T` over the valuation ring `𝔬` of `ℂ_[p]`. Any
 `f = X + ⋯` in `B` generates the same ring: `𝔬[[f]] = B`. -/

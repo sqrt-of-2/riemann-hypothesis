@@ -449,8 +449,7 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
   -- vector `γ⁻¹ t - γ'⁻¹ t'` lies in `A`, and `γ' γ⁻¹ t - t = (t' - t) + γ' (γ⁻¹ t - γ'⁻¹ t')`.
   let γinv : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (γ⁻¹ : S.G E)
   let γinv' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (γ'⁻¹ : S.G E)
-  obtain ⟨h_inv_dual, h_inv_z⟩ :
-      (∀ b : Fin 𝔰.ϱ, (γinv *ᵥ t) (eStar b) = 0) ∧ (γinv *ᵥ t) 𝔰.z = 0 :=
+  obtain ⟨h_inv_dual, h_inv_z⟩ : (∀ b : Fin 𝔰.ϱ, (γinv *ᵥ t) (eStar b) = 0) ∧ (γinv *ᵥ t) 𝔰.z = 0 :=
     (frameImage_conjTranspose_mulVec_eq_zero_iff γ t).1 h_orth
   obtain ⟨ht_dual, ht_z, ht_part⟩ :
       (∀ b : Fin 𝔰.ϱ, t (eStar b) = 0) ∧ t 𝔰.z = 0 ∧ t ∘ 𝔰.indexX₀ = v := by
@@ -480,8 +479,7 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     · exact sub_eq_zero.2 (h_inv_z.trans h_inv_z'.symm)
     · exact sub_eq_zero.2 ((h_inv_dual b).trans (h_inv_dual' b).symm)
   have h_decomp : (γ' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ (γinv *ᵥ t) - t =
-      t' - t +
-        (γ' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E).mulVecLin (γinv *ᵥ t - γinv' *ᵥ t') := by
+      t' - t + (γ' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E).mulVecLin (γinv *ᵥ t - γinv' *ᵥ t') := by
     simp [γinv', mulVec_sub]
   rw [colSpan_isotropicFramePair, isotropicSpan_eq_map (γ' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E),
     h_decomp]
@@ -864,8 +862,7 @@ the number of infinite places. The bound may be divided by `x` if `c⁺ = 0` and
 theorem pairDiscriminant_sq_le (h_agrees : S.Agrees s) (h_meet : x ≤ S.meetNorm s)
     (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ S.termsOver c s c')
     (h_cell : S.HasCellRank j γ) (h_cell' : S.HasCellRank j' γ') :
-    (S.pairDiscriminant c c' γ γ' *
-        (if 𝔰.ϱ < j ∧ S.linkCorank γ γ' = 0 then x else 1 : ℕ)) ^ 2 ≤
+    (S.pairDiscriminant c c' γ γ' * (if 𝔰.ϱ < j ∧ S.linkCorank γ γ' = 0 then x else 1 : ℕ)) ^ 2 ≤
       (2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E) *
         (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') := by
   -- Apply the same estimate in both orders to bound the square of the discriminant.
@@ -926,8 +923,7 @@ lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ 
     exact (div_le_self (le_sup_of_le_right (by positivity))
       (one_le_mul_of_one_le_of_one_le h_index h_index_inv)).trans h_max
   have h_exponent : 23 * (2 * min 𝔰.ϱ j * numInfPlaces E) +
-      (60 * 𝔰.n * numInfPlaces E + 270 * 𝔰.n ^ 2 * numInfPlaces E) ≤
-        𝔰.n ^ 3 * numInfPlaces E := by
+      (60 * 𝔰.n * numInfPlaces E + 270 * 𝔰.n ^ 2 * numInfPlaces E) ≤ 𝔰.n ^ 3 * numInfPlaces E := by
     have h_min : min 𝔰.ϱ j ≤ 𝔰.n := (min_le_left _ _).trans (Nat.le_succ _)
     have h_square : 𝔰.n ≤ 𝔰.n ^ 2 := Nat.le_self_pow two_ne_zero _
     have h_cube : 376 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)

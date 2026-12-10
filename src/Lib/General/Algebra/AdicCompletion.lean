@@ -713,8 +713,7 @@ lemma mem_of_coord {P : Submodule S A} {n : ℕ} {y : A} (hP : I ^ n • ⊤ ≤
 
 /-- If `A` is `I`-adically separated, an element whose coordinates in a topological basis `c` are
 all zero is zero. -/
-lemma eq_zero_of_coord [H : IsHausdorff I A] {y : A} (h : ∀ i : c.Index, c.coord i y = 0) :
-    y = 0 :=
+lemma eq_zero_of_coord [H : IsHausdorff I A] {y : A} (h : ∀ i : c.Index, c.coord i y = 0) : y = 0 :=
   H.haus y fun n ↦ SModEq.zero.2 (c.mem_of_coord le_rfl fun i ↦ by simp [h])
 
 end New.Lift.AdicBasis

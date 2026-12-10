@@ -575,8 +575,7 @@ lemma oscillatorRep_detTwist_inl (γ γ' : ℤ) :
       -- The commutation relations `canonical_commutation` shift `γ'` by `card R`.
       refine LinearMap.ext fun Q ↦ ?_
       obtain rfl | h_ne := eq_or_ne a b <;>
-        simp [glOp, add_comm, smul_eq_C_mul, Finset.sum_add_distrib,
-          canonical_commutation, *]
+        simp [glOp, add_comm, smul_eq_C_mul, Finset.sum_add_distrib, canonical_commutation, *]
     · simp [coe_pairHom, exp_neg, kroneckerBilinear]
   · -- `1 ⊗ z⁻¹ᵀ` is positive definite and keeps the rows.
     refine fockInner_detTwist_pos Prod.fst hP_ne hz_pos ?_ (fun i j hij ↦ ?_) ?_

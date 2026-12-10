@@ -214,8 +214,7 @@ lemma isCohomEquiv_of_locallyZero
     -- elaboration times out.
     (isCohomEquiv_quotient_of_acyclic (kerComplex_shortExact onto_surj) ker_acyclic :)
   have cok_acyclic n : Subsingleton (H (abCoker α) F n) :=
-    subsingleton_of_forall_eq 0
-      (cohomology_eq_zero_of_locallyZero (fun A ↦ Quot.ind (h_coker A)) n)
+    subsingleton_of_forall_eq 0 (cohomology_eq_zero_of_locallyZero (fun A ↦ Quot.ind (h_coker A)) n)
   have eqv_incl : IsCohomEquiv F (kerComplex (abCoker.π α)).f :=
     (isCohomEquiv_iff_subsingleton
       (kerComplex_shortExact (α := abCoker.π α) fun _ ↦ mk_surjective)).2 cok_acyclic
@@ -414,8 +413,7 @@ private lemma relFreeAb.pull_hom_contravariant_id {S S' : ShortComplex (AbFuncto
     (hS : S.ShortExact) (hS' : S'.ShortExact) (F : AbFunctor C)
     (τ₁ : S'.X₁ ⟶ S.X₁) (τ₂ : S'.X₂ ⟶ S.X₂) (τ₃ : S'.X₃ ⟶ S.X₃)
     (comm₁₂ : τ₁ ≫ S.f = S'.f ≫ τ₂) (comm₂₃ : τ₂ ≫ S.g = S'.g ≫ τ₃) :
-    (contravariant hS F).Hom (contravariant hS' F)
-      (H.map F τ₃) (H.map F τ₂) (H.map F τ₁) :=
+    (contravariant hS F).Hom (contravariant hS' F) (H.map F τ₃) (H.map F τ₂) (H.map F τ₁) :=
   have h := pull_hom_contravariant hS hS' (.id F) ⟨τ₁, τ₂, τ₃, comm₁₂, comm₂₃⟩
   ⟨fun n x ↦ by simpa only [id_pull] using h.comm_f n x,
    fun n x ↦ by simpa only [id_pull] using h.comm_g n x,
@@ -431,8 +429,7 @@ private lemma relFreeAb.gluing_chase {S S' : ShortComplex (AbFunctor C)} {F : Ab
     (comm₁₂ : τ₁ ≫ S.f = S'.f ≫ τ₂) (comm₂₃ : τ₂ ≫ S.g = S'.g ≫ τ₃)
     (h_exc : IsCohomEquiv F τ₃)
     (h_vanish : ∀ n < d, Subsingleton (H S'.X₁ F n)) :
-    (∀ n ≤ d, ∀ {z : H S.X₂ F n},
-      H.map F τ₂ n z = 0 → H.map F S.f n z = 0 → z = 0) ∧
+    (∀ n ≤ d, ∀ {z : H S.X₂ F n}, H.map F τ₂ n z = 0 → H.map F S.f n z = 0 → z = 0) ∧
     (∀ (xB : H S'.X₂ F d) (xA : H S.X₁ F d),
       H.map F τ₁ d xA = H.map F S'.f d xB →
       ∃ z : H S.X₂ F d, H.map F τ₂ d z = xB ∧ H.map F S.f d z = xA) :=
@@ -458,8 +455,7 @@ private lemma relFreeAb.mayerVietoris_step {F : AbFunctor C} {d : ℕ}
         H.map F (restrict U (le_sup_left.trans hAB.le)) d z = xA) := by
   have hB : B ≤ E := le_sup_right.trans hAB.le
   have hA : A ≤ E := le_sup_left.trans hAB.le
-  have h_exc : IsCohomEquiv F (map (homOfLe hB)
-      (U := A.preimage E.ι ⊔ U.preimage E.ι) le_rfl) := by
+  have h_exc : IsCohomEquiv F (map (homOfLe hB) (U := A.preimage E.ι ⊔ U.preimage E.ι) le_rfl) := by
     refine excision _ (.of_top_le fun c v _ ↦ ?_) rfl
     have hv : v.val ∈ A.obj c ∨ v.val ∈ B.obj c := hAB.ge c v.property
     exact hv.elim (fun hvA ↦ Or.inr (Or.inl hvA)) fun hvB ↦ Or.inl ⟨⟨v.val, hvB⟩, rfl⟩

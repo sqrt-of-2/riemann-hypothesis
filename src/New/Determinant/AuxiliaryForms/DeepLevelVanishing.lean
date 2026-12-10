@@ -463,8 +463,7 @@ lemma norm_dsKernel_mul_pow_le {l : HCParam s} (h_gap : l.HasLargeGap (4 * A))
   have kernel_le : ‖dsKernel l r‖ ≤ l.formalDegree * (2 / ρ) ^ (4 * A) := by
     grw [← norm_dsCoeff_le_pow h_gap le_add_self r]
     simp [dsKernel, abs_of_pos hdeg]
-  have norm_le :
-      ‖((inl s 1 r * ω : USign (s ⊕ᵥ 1)) : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ≤ ρ * σ :=
+  have norm_le : ‖((inl s 1 r * ω : USign (s ⊕ᵥ 1)) : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ≤ ρ * σ :=
     (norm_mul_le _ _).trans_eq (by simp [ρ, σ, one_le_norm])
   calc
     _ ≤ l.formalDegree * (2 / ρ) ^ (4 * A) * ((2 * (ρ * β) ^ 2) ^ A * β ^ A) := by
@@ -558,8 +557,7 @@ lemma norm_le_half_of_le_firstMinimum {l : NumberField.InfinitePlace D.E → HCP
     (h_gap' : ∀ w : NumberField.InfinitePlace D.E, (l' w).HasLargeGap (2 * A))
     (hl : ∀ (w : NumberField.InfinitePlace D.E) (i : n), |l w i| ≤ L)
     {ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))}
-    (hω : ∀ w : NumberField.InfinitePlace D.E,
-      ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β)
+    (hω : ∀ w : NumberField.InfinitePlace D.E, ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β)
     (h_pair : ∀ w : NumberField.InfinitePlace D.E,
       volume.real {r : USign s | ‖(r : Matrix n n ℂ) - 1‖ ≤ 1} ≤ β ^ N *
         ‖∫ r : USign s, (l w).dsCoeff r *
@@ -631,8 +629,7 @@ theorem eq_zero_of_petersson_translate_eq_zero
     (h_gap' : ∀ w : NumberField.InfinitePlace D.E, (l' w).HasLargeGap (2 * A))
     (hl : ∀ (w : NumberField.InfinitePlace D.E) (i : n), |l w i| ≤ L)
     {ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))}
-    (hω : ∀ w : NumberField.InfinitePlace D.E,
-      ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β)
+    (hω : ∀ w : NumberField.InfinitePlace D.E, ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β)
     (h_pair : ∀ w : NumberField.InfinitePlace D.E,
       volume.real {r : USign s | ‖(r : Matrix n n ℂ) - 1‖ ≤ 1} ≤ β ^ N *
         ‖∫ r : USign s, (l w).dsCoeff r *
@@ -680,8 +677,7 @@ lemma exists_forall_eq_zero_of_petersson_restrict_eq_zero {t : n ⊕ Unit → �
     (h_cusp : D.M * cuspConst D.E n D.cyclotomicConductor ^ 2 ≤ β)
     (h_rank_pow : 2000 * (card n + L + 1) ^ 6 ≤ β) (h_places : D.f ≤ β)
     (h_pow_le : β ^ (20 * A * (D.f + 1)) ≤ m)
-    (h_level : ∀ w : NumberField.InfinitePlace D.E,
-      m ^ (3 * card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖)
+    (h_level : ∀ w : NumberField.InfinitePlace D.E, m ^ (3 * card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖)
     (h_place : ∀ w : NumberField.InfinitePlace D.E, ∃ ω : USign (s ⊕ᵥ (1 : Unit → ℤˣ)),
       ‖(ω : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β ∧
       volume.real {r : USign s | ‖(r : Matrix n n ℂ) - 1‖ ≤ 1} ≤ β ^ N *

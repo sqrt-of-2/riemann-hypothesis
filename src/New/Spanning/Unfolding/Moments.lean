@@ -370,8 +370,7 @@ lemma HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate [HasEnoughRootsOfUnity
   set d : V := ρ t (P φ) - P (S.besselTranslate t φ) with hd
   have h_orth (s : S.ResidueGL) (φ' : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) :
       ⟪ρ s (P φ'), d⟫_ℂ = 0 := by
-    have h_apply : P.adjoint (ρ (s⁻¹ * t) (P φ)) =
-        P.adjoint (ρ s⁻¹ (P (S.besselTranslate t φ))) :=
+    have h_apply : P.adjoint (ρ (s⁻¹ * t) (P φ)) = P.adjoint (ρ s⁻¹ (P (S.besselTranslate t φ))) :=
       LinearMap.congr_fun (hP.adjoint_comp_rep_mul_right s⁻¹ ht) φ
     have h_zero : P.adjoint (ρ s⁻¹ d) = 0 := by simp_all
     rw [← hρ s⁻¹, ρ.inv_self_apply, ← LinearMap.adjoint_inner_right, h_zero, inner_zero_right]
@@ -551,8 +550,7 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [HasEnoughRootsOf
   have h_near : hilbertSchmidtNorm (P.adjoint ∘ₗ P - one) ≤ hilbertSchmidtNorm one / 3 := by
     refine le_of_pow_le_pow_left₀ (n := 2) (by simp)
       (div_nonneg (hilbertSchmidtNorm_nonneg _) zero_le_three) ?_
-    grw [hP.hilbertSchmidtNorm_sub_one_sq_le, div_pow, hilbertSchmidtNorm_one_sq_eq_sourceDim,
-      ← hb]
+    grw [hP.hilbertSchmidtNorm_sub_one_sq_le, div_pow, hilbertSchmidtNorm_one_sq_eq_sourceDim, ← hb]
     grind
   rw [← hilbertSchmidtNorm_one_sq_eq_sourceDim]
   nlinarith [hilbertSchmidtNorm_nonneg (P.adjoint ∘ₗ P), hilbertSchmidtNorm_nonneg one]

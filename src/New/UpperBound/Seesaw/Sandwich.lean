@@ -256,8 +256,7 @@ lemma SpansLattice.hasLatticeBounds_or_latticeSplitsAt {Y : Grading V N (X ⊕ U
     by_contra! h_upper
     exact h_fail ⟨h_lower, smul_le_iff_forall.2 h_upper⟩
   -- The vector `q ^ k y` of `Λ⁺` is not in `Λ⁻`, so it generates `Λ⁺` over `Λ⁻` at some `w ∣ N`.
-  exact odd_and_exists_mem_latticeSplitsAt_of_notMem hL hπ hq h_lower h_dual
-    hy hy_notMem
+  exact odd_and_exists_mem_latticeSplitsAt_of_notMem hL hπ hq h_lower h_dual hy hy_notMem
 
 /-- Suppose that each translate `r x` by the finite Bessel subgroup `Y.besselFin` whose lattice is
 graded (closed under the projections to the grades) has the bounds `Y.HasLatticeBounds q k`. Then

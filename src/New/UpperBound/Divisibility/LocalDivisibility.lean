@@ -185,8 +185,7 @@ lemma gaugeLe_restrictedChain_of_mem_raises (hN : p ≠ D.N) {r : ℕ → ℝ}
       D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ r j))
     {v : D.SourceForm} (hv : v ∈ D.integralSourceForms) :
     GaugeLe 1 (p ^ ∑ j ∈ range D.m, r j) (restrictedChain ϑ Ψ v) := by
-  exact GaugeLe.restrictToY D hN (hΨ.gaugeLe_chain hQ (t := 1) (by simp) (d := 1)
-    h_raises hv.2)
+  exact GaugeLe.restrictToY D hN (hΨ.gaugeLe_chain hQ (t := 1) (by simp) (d := 1) h_raises hv.2)
 
 variable {v : D.SourceForm} (hv : v ∈ D.integralSourceForms)
 

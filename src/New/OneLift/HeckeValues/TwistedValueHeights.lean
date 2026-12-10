@@ -203,8 +203,7 @@ theorem pointForm_mem_integralForms {l : ℕ} [Fact l.Prime] {E r n : Type} [Fie
 
 section ClassSum
 
-variable {n : Type} [Fintype n] [DecidableEq n]
-  {X : LValueData D.E n} {m : ℕ} {q : D.CriticalPair}
+variable {n : Type} [Fintype n] [DecidableEq n] {X : LValueData D.E n} {m : ℕ} {q : D.CriticalPair}
 
 /-- For a pair `q = (ν, z)` that is flat (`HasEmptyRow`: the character has weight `-z` at every
 infinite place, and the index type has `2 z ≥ 4` elements) on `Fin m` and a function `F` on
@@ -296,8 +295,7 @@ theorem CriticalPair.smul_apply_trivialLiftClassSum {ϑ : D.TameChar}
     have h_eq : inner ℂ (Y.kernelForm g) Y.trivialLift =
         stdClassSum Y.descentPair.levelGroup fun h ↦
           gramForm (evalForm h (Y.kernelForm g)) (evalForm h Y.trivialLift) :=
-      LevelPlaces.LevelForm.innerAt_eq_stdClassSum (RingEquiv.refl ℂ)
-        (Y.kernelForm g) Y.trivialLift
+      LevelPlaces.LevelForm.innerAt_eq_stdClassSum (RingEquiv.refl ℂ) (Y.kernelForm g) Y.trivialLift
     rw [h_eq, map_classSum (starRingEnd ℂ)]
   have h_norm_eq : (‖Y.trivialLift‖ : ℂ) ^ 2 = stdClassSum Y.chosenLevel 1 *
       stdClassSum Y.descentPair.levelGroup fun h ↦
@@ -460,8 +458,7 @@ theorem inner_pointForm_kernelForm (hq : q.HasEmptyRow (Fin (2 * p.z - 20)))
       rw [Modulus.matrix_eq_iff_map_modulusResidue_eq X.isConjApart_chosenPlace.injective
         X.ideal_levelModulus_one_false]
       have h_test_eq (i : (k : Fin 2) × D.ChosenPlace k) :
-          (T.map (Ideal.Quotient.mk 𝔪.ideal)).map
-              (levelResidueAt (S := X.toLevelPlaces) (.inl i)) =
+          (T.map (Ideal.Quotient.mk 𝔪.ideal)).map (levelResidueAt (S := X.toLevelPlaces) (.inl i)) =
             testColumn hq hp ϑ x₀ i ↔
             (((T.submatrix (.inl ∘ .inl) id).map (algebraMap _ (ResField (D.chosenPlace i))) =
                   x₀.map (modulusResidue (X.levelModulus 1 false)
@@ -1136,8 +1133,7 @@ theorem heightLe_inv_ratio_mainPairHeightBound {θ : PrimePadicIso → D.MFoldTw
     have h_mul : ‖ι.iso (c₀ * ρ ι)‖ * ι.prime ^ (-D.localPrimeSumTotal ι.prime) *
         (‖ι.iso (star c₀ * ρ ι)‖ * ι.prime ^ (-D.localPrimeSumTotal ι.prime)) ≤
         ‖ι.iso (inner ℂ Ξ (φ ι))‖ * ‖ι.iso (inner ℂ (φ ι) Ξ')‖ := by
-      simpa [φ, ρ, star_ratio] using
-        mul_le_mul h_le h_le' (by positivity) (norm_nonneg _)
+      simpa [φ, ρ, star_ratio] using mul_le_mul h_le h_le' (by positivity) (norm_nonneg _)
     simp only [map_mul, map_pow, norm_mul, norm_pow] at h_mul ⊢
     exact le_trans (le_of_eq (by ring)) h_mul
   choose Ξ Ξ' hΞ hΞ' h_both using exists_tests

@@ -423,8 +423,7 @@ lemma reduction_congr {x y : Ô E} (hxy : ∀ w : FinPlace E, w ∈ 𝔪.places 
 
 /-- Setting the components outside the primes dividing `𝔪` to `0` does not change the reduction
 modulo `𝔪`. -/
-lemma reduction_idem_mul :
-    𝔪.reduction (⟨idem 𝔪.places, idem_mem_Ô 𝔪.places⟩ * x) = 𝔪.reduction x :=
+lemma reduction_idem_mul : 𝔪.reduction (⟨idem 𝔪.places, idem_mem_Ô 𝔪.places⟩ * x) = 𝔪.reduction x :=
   𝔪.reduction_congr fun w hw ↦ by simp [hw]
 
 /-! ### Lifting functions modulo `𝔪` -/
@@ -692,8 +691,7 @@ lemma schrodingerOp_single_eq_mean_translate_projOn {s : n → ℤˣ} (V : Space
     simp [← Finset.mul_sum, ← AddChar.map_add_eq_mul, neg_add_eq_sub, ← sub_dotProduct,
       sum_addChar_dotProduct 𝔪.isPrimitive_primAddChar, sub_eq_zero, Pi.single_apply]
   -- A vector supported at the places conjugate to those of `𝔪` has norm zero.
-  have h_norm (w : n → 𝔸f E) :
-      star (star (idem 𝔪.places • w)) ⬝ᵥ star (idem 𝔪.places • w) = 0 := by
+  have h_norm (w : n → 𝔸f E) : star (star (idem 𝔪.places • w)) ⬝ᵥ star (idem 𝔪.places • w) = 0 := by
     rw [star_star, star_smul, smul_dotProduct, dotProduct_smul, smul_smul,
       idem_mul_star 𝔪.isConjDisjoint_places, zero_smul]
   have h_term (b : n → 𝔪.ResidueRing) :

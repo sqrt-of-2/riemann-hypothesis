@@ -158,8 +158,7 @@ private lemma lowerMask_apply (Z : Matrix n n ℂ) (i j : n) :
     lowerMask ε o Z i j = if o j < o i ∧ ε i = ε j then Z i j else 0 := rfl
 
 private lemma signMatrix_mul_conjTranspose_mul_apply (A : Matrix n n ℂ) (i j : n) :
-    (signMatrix ε * Aᴴ * signMatrix ε) i j =
-      ((ε i : ℤ) : ℂ) * conj (A j i) * ((ε j : ℤ) : ℂ) := by
+    (signMatrix ε * Aᴴ * signMatrix ε) i j = ((ε i : ℤ) : ℂ) * conj (A j i) * ((ε j : ℤ) : ℂ) := by
   rw [signMatrix, mul_diagonal, diagonal_mul, conjTranspose_apply, star_def]
 
 private lemma lowerLiePart_zero_eq (Z : Matrix n n ℂ) :
@@ -300,8 +299,7 @@ theorem kTypeNormSq_pos (w : HCParam ε) : 0 < w.kTypeNormSq := by
       fun k ↦ GeneralLinearGroup.det_ne_zero k.val.val).norm.pow 2
   unfold HCParam.kTypeNormSq
   exact integral_pos_of_integrable_nonneg_ne_zero (x := 1) h_cont
-    (h_cont.integrable_of_hasCompactSupport (.of_compactSpace _)) (fun k ↦ sq_nonneg _) (by
-      simp)
+    (h_cont.integrable_of_hasCompactSupport (.of_compactSpace _)) (fun k ↦ sq_nonneg _) (by simp)
 
 /-- For `|s| = 1` the matrix `diag (s ^ o)` is invertible and triangular for the order `o`. -/
 @[simp]
@@ -398,8 +396,7 @@ theorem isHolOfWeight_weightMinors {u : Φ → n → ℤ} (ho : o.Injective) (a 
       diagChar (u τ) (b τ) * weightMinors (u τ) (a * h τ) := by
     rw [← mul_assoc, (hu τ).weightMinors_mul_borel ho (det_ah τ) (h_block τ).2 (b_borel τ),
       mul_comm]
-  refine ⟨Finset.analyticAt_fun_prod univ fun τ _ ↦ ?_,
-    by simp only [minors_mul, prod_mul_distrib]⟩
+  refine ⟨Finset.analyticAt_fun_prod univ fun τ _ ↦ ?_, by simp only [minors_mul, prod_mul_distrib]⟩
   exact (analyticAt_weightMinors (det_ahb τ)).comp_of_eq
     (analyticAt_const.mul ((proj (R := ℂ) (φ := fun _ : Φ ↦ Matrix n n ℂ) τ).analyticAt _)) rfl
 
@@ -779,8 +776,7 @@ lemma diagonal_mul_one_add_lowerMask (s : Circle) (Z : Matrix n n ℂ) :
   simp only [diagonal_mul, mul_diagonal, Matrix.add_apply, of_apply]
   by_cases h : o j < o i ∧ ε i = ε j
   · have h_pow : (s : ℂ) ^ (o i - o j).toNat * (s : ℂ) ^ o j = (s : ℂ) ^ o i := by
-      rw [← zpow_natCast, ← zpow_add₀ (coe_ne_zero s), Int.toNat_of_nonneg (by lia),
-        sub_add_cancel]
+      rw [← zpow_natCast, ← zpow_add₀ (coe_ne_zero s), Int.toNat_of_nonneg (by lia), sub_add_cancel]
     have h_ne : i ≠ j := fun h_eq ↦ h.1.ne (congrArg o h_eq.symm)
     rw [Matrix.one_apply_ne h_ne, zero_add, zero_add, ← h_pow]
     grind

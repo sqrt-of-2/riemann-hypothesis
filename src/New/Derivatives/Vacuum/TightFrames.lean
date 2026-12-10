@@ -104,8 +104,7 @@ def cmPeriod : ℂˣ :=
 variable {P} in
 /-- The lattice of the CM curve `cmCurve` is `Ω₀ 𝓞_K`, the multiple by `Ω₀` of the unit ideal of
 `K = ℚ(i√d)`. -/
-lemma latticeModule_cmCurve :
-    P.cmCurve.latticeModule = QuadField.scaledIdeal P.d (P.cmPeriod, 1) :=
+lemma latticeModule_cmCurve : P.cmCurve.latticeModule = QuadField.scaledIdeal P.d (P.cmPeriod, 1) :=
   (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose_spec.choose_spec
 
 /-- The CM curve with period lattice `cmPeriod 𝓞_K` has area `‖cmPeriod‖ ^ 2 * √d / 2`. -/
@@ -998,8 +997,7 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
     refine prod_congr rfl fun i _ ↦ ?_
     rw [Function.comp_apply, map_neg, resolutionLinearForm_realImage, ← mul_neg]
     rfl
-  have h_int (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)) :
-      ‖ιₚ (F (finVec y))‖ ≤ 1 :=
+  have h_int (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)) : ‖ιₚ (F (finVec y))‖ ≤ 1 :=
     h_prod.norm_iota_apply_le_one hN_ne hN hw.finiteImage_mem hx ha y
   grind
 

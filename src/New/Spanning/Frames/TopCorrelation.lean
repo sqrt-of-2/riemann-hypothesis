@@ -96,8 +96,7 @@ at the points of `C`. Then for all scalars `b` near `0` one has `φ (x + b • v
 lemma eventually_forall_apply_add_smul_eq {A n : Type} {α : Type*} [SemilocalField A]
     {Q C L : Set (n → A)} (hC : IsCompact C) (hL : IsCompact L) {φ : (n → A) → α}
     (h_loc : ∀ e ∈ C, ∀ᶠ x : n → A in nhds e, x ∈ Q → φ x = φ e) :
-    ∀ᶠ b : A in nhds 0, ∀ z ∈ C ×ˢ L,
-      z.1 ∈ Q → z.1 + b • z.2 ∈ Q → φ (z.1 + b • z.2) = φ z.1 := by
+    ∀ᶠ b : A in nhds 0, ∀ z ∈ C ×ˢ L, z.1 ∈ Q → z.1 + b • z.2 ∈ Q → φ (z.1 + b • z.2) = φ z.1 := by
   refine (hC.prod hL).eventually_forall_of_forall_eventually fun (x, v) ⟨hx, _⟩ ↦ ?_
   -- For `(b, x', v')` near `(0, x, v)`, both `x'` and `x' + b • v'` are close to `x`.
   have h_fst : Tendsto (fun ((_, x', _) : A × (n → A) × (n → A)) ↦ x') (nhds (0, x, v)) (nhds x) :=
@@ -119,8 +118,7 @@ lemma exists_unit_forall_apply_eq_of_inv_smul_sub_mem {A n : Type} {α : Type*} 
   -- Units are dense, since almost every element is a unit.
   obtain ⟨_, ⟨u, rfl⟩, hu⟩ : ∃ b : A, IsUnit b ∧ ∀ z ∈ C ×ˢ L,
       z.1 ∈ Q → z.1 + b • z.2 ∈ Q → φ (z.1 + b • z.2) = φ z.1 :=
-    (dense_of_ae P.ae_isUnit).inter_nhds_nonempty
-      (eventually_forall_apply_add_smul_eq hC hL h_loc)
+    (dense_of_ae P.ae_isUnit).inter_nhds_nonempty (eventually_forall_apply_add_smul_eq hC hL h_loc)
   refine ⟨u, fun x hx y ⟨hyC, hyQ⟩ hxy ↦ ?_⟩
   -- Take `b = u` and `v = u⁻¹ • (x - y)`, so that `y + b • v = x`.
   simpa [← Units.smul_def, hx] using hu (y, u⁻¹ • (x - y)) ⟨hyC, hxy⟩ hyQ
@@ -260,7 +258,6 @@ lemma IntegralPlace.modulus_eq_of_inv_mul_mem_units {A : Type} [SemilocalField A
   rw [← mul_one (P.modulus a), ← h_one, ← map_mul, ← Units.val_mul, mul_inv_cancel_left]
 
 section Correlation
-
 
 variable {A ι : Type} {𝔰 : Shape} [SemilocalField A] [StarRing A] {m : ℕ} {T : 𝔰.Form A}
   [P : IntegralPlace A] [IsHermitianUnit T.splitGram] [Fintype ι] [DecidableEq ι]
@@ -407,8 +404,7 @@ private lemma eventually_besselOrbitalIntegral_mul_eq_self :
       · exact Γ.hasMatrixSize_of_ne_zero (isCut_besselVector Z) head_p.self_of_nhds (inv_mem hl) hy
           h_p
     have h_arg : (weylElem 𝔰.ϱ r * (l * s)⁻¹)⁻¹ * y =
-        (weylElem 𝔰.ϱ p * l⁻¹)⁻¹ * y *
-          (y⁻¹ * weylElem 𝔰.ϱ p * s * (weylElem 𝔰.ϱ r)⁻¹ * y) := by
+        (weylElem 𝔰.ϱ p * l⁻¹)⁻¹ * y * (y⁻¹ * weylElem 𝔰.ϱ p * s * (weylElem 𝔰.ϱ r)⁻¹ * y) := by
       group
     exact h_ne (by rw [h_arg, besselVector_mul_right Z _ (h_cong y hC)])
   exact besselOrbitalIntegral_congr F.groupMeasure W_eq

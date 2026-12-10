@@ -218,8 +218,7 @@ private lemma coe_integralInverse_mul_eq (x : n × r → 𝔸f E)
 agrees with the residue of `x` at `inr l`. -/
 private lemma levelResidueAt_twistPlace_inv_mul (x : n × r → 𝔸f E)
     (h_inv_mul : ∀ (i : n) (j : r),
-      idem (O.levelModulus 2).places *
-        matrixToVec (L.point⁻¹.val.val * vecToMatrix x) (i, j) ∈ Ô E)
+      idem (O.levelModulus 2).places * matrixToVec (L.point⁻¹.val.val * vecToMatrix x) (i, j) ∈ Ô E)
     (hx : ∀ (i : n) (j : r), idem (O.levelModulus 2).places * x (i, j) ∈ Ô E)
     (l : O.TwistIndex) (i : n) (j : r) :
     levelResidueAt (inr l) ((O.levelModulus 2).reduction
@@ -242,8 +241,7 @@ private lemma idem_mul_inv_mul_mem_of_reducedInverse_mul_eq (x : n × r → 𝔸
     (hx : ∀ (i : n) (j : r), idem (O.levelModulus 2).places * x (i, j) ∈ Ô E)
     (h_cond : L.reducedInverse *
         ((levelIntMatrix x hx).map (O.levelModulus 2).reduction).map reduceToChosenModulusSq =
-        O.chosenModulusSq.reduction O.genIntAdele •
-          inclMatrix O.chosenModulusSq.ResidueRing O.incl)
+        O.chosenModulusSq.reduction O.genIntAdele • inclMatrix O.chosenModulusSq.ResidueRing O.incl)
     (i : n) (j : r) :
     idem (O.levelModulus 2).places *
       matrixToVec (L.point⁻¹.val.val * vecToMatrix x) (i, j) ∈ Ô E := by
@@ -616,8 +614,7 @@ lemma norm_schur_diagonal_piecewise_inv_le [DecidableEq l] (S : Finset l)
     (κ : NumberField.InfinitePlace E → ℕ → ℕ) (i j : WeylIndex l κ) :
     ‖schur κ (fun _ : NumberField.InfinitePlace E ↦
         diagonal (S.piecewise (M : l → ℂ_[p])⁻¹ 1)) i j‖ ≤
-      ‖(M : ℂ_[p])‖⁻¹ ^
-        (∑ τ : NumberField.InfinitePlace E, #S * (range (card l)).sum (κ τ)) := by
+      ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ : NumberField.InfinitePlace E, #S * (range (card l)).sum (κ τ)) := by
   -- The diagonal entry at a filling `i` is `M⁻¹` to the number of entries of `i` in `S`. These
   -- number at most the boxes in the first `#S` rows, and a row has one box at most in each column.
   simp only [schur_diagonal, diagonal_apply]
@@ -748,8 +745,7 @@ private lemma block_inv_columns [DecidableEq N] [DecidableEq m]
       inclMatrix (𝔸f E) (e ∘ Sum.inr) * h'⁻¹.val.val := by
   rw [← map_inv, Prod.inv_mk, U.block_val]
   constructor <;> refine Matrix.ext fun i j ↦ ?_ <;>
-    obtain ⟨i | i, rfl⟩ := e.surjective i <;>
-      simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
+    obtain ⟨i | i, rfl⟩ := e.surjective i <;> simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
 
 /-- The sup norm of `(vecMulVec x y)ᵀ.vec`, the products `x i * y j` indexed by the pairs `(i, j)`,
 is at most `‖x‖ * ‖y‖`. -/
@@ -806,8 +802,7 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
   rw [weylGauge, map_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2 (f := ιₚ), hη,
     weylRep_mulVec_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
   rw [denominatorExponent, sum_add_distrib, pow_add, mul_mul_mul_comm, cartanProduct_apply]
-  refine (norm_mulVec_le (c := 1) (by simp [norm_intCast_le_one]) _).trans
-    ((one_mul _).trans_le ?_)
+  refine (norm_mulVec_le (c := 1) (by simp [norm_intCast_le_one]) _).trans ((one_mul _).trans_le ?_)
   -- `g` is unitary, so the transpose of `g` is the conjugate of `g⁻¹`, and conjugation on `E`
   -- turns the conjugate embedding back into the given one.
   have h_transpose (τ : NumberField.InfinitePlace E) :

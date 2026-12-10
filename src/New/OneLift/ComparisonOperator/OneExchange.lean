@@ -122,8 +122,7 @@ lemma columnDatum_submatrix_of_fixesColsOff {e : r ↪ N} {z : Matrix N N R} (hz
     simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add]
   have h_w_all : w * (1 + u * (inclMatrix R e)ᵀ).map φ = w ↔ w * u.map φ = 0 := by
     simp [Matrix.map_add, map_inclMatrix, Matrix.mul_add, transpose_map, ← w.mul_assoc,
-      (mul_left_injective_of_inv _ _ (inclMatrix_transpose_mul_self e)).eq_iff'
-        (Matrix.zero_mul _)]
+      (mul_left_injective_of_inv _ _ (inclMatrix_transpose_mul_self e)).eq_iff' (Matrix.zero_mul _)]
   simp only [columnDatum, h_cols, h_det, h_w_cols, h_w_all]
 
 open scoped Classical in
@@ -647,8 +646,7 @@ lemma stdClassSum_rowStabilizer_eq {r c S : Type} [Fintype r] [DecidableEq r]
   have right_inv₀ : 𝔪.levelOfSubgroup H ≤ rightStabilizer (θ Φ₀) := by
     rintro _ ⟨k, hk, rfl : k.val = _⟩ h
     simpa [Φ₀, twistedTranslate_rowStabilizerDatum_of_mem χ hF hk] using θ_tr Φ₀ k h
-  have θ_sum (h : Gf E b) :
-      θ Φ h = ∑ q : GL b 𝔪.ResidueRing ⧸ H, θ Φ₀ (h * (liftMod q.out).1) := by
+  have θ_sum (h : Gf E b) : θ Φ h = ∑ q : GL b 𝔪.ResidueRing ⧸ H, θ Φ₀ (h * (liftMod q.out).1) := by
     simpa [θ_tr, Φ, Φ₀, θ, ← modKernelBilin_apply] using
       congrArg (θ · h) (fullDatum_eq_sum_twistedTranslate χ hF)
   exact stdClassSum_tower H right_inv (fixesLeft_modKernelStdSpace hα hP Φ₀) right_inv₀ θ_sum

@@ -292,8 +292,7 @@ theorem _root_.New.LeGramFiber.mconv_fixerHaar_le {m : Measure 𝔰.G₁} [SFini
   have h_fix : ∀ᵐ g : 𝔰.G₁ ∂ν, g.val.val * 𝔰.frameCols = 𝔰.frameCols :=
     ae_map_mul_eq measurable_subtypeVal fun u ↦ mul_frameCols_of_mem_besselU0 u.property
   have h_pairs : LeGramFiber 𝔰.J₁ (inclMatrix ℂ (e ∘ Sum.inl)) (m ∗ₘ (((2 : ℝ≥0∞) ^ 𝔰.ϱ)⁻¹ • ν)) :=
-    hm.append (.refl _) (by ext i (j | j) <;> rfl) leFiberMeasure_dualCols
-      (ae_smul_measure h_fix _)
+    hm.append (.refl _) (by ext i (j | j) <;> rfl) leFiberMeasure_dualCols (ae_smul_measure h_fix _)
   have h_const : (2 : ℝ) ^ 𝔰.ϱ * (volU 𝔰.r / volU 𝔰.k / 2 ^ (2 * 𝔰.ϱ + 1)) =
       volU 𝔰.r / volU 𝔰.k / 2 ^ (𝔰.ϱ + 1) := by field
   calc

@@ -568,8 +568,7 @@ structure IsBaseChangeLevel (H : Subgroup (Gf E n))
   /-- Each `K u` lies in `GL_n(O_u)`. -/
   le_localIntGL (u : FinPlace E') : K u ≤ localIntGL n u
   /-- The group cut out by `K` above any set `S` and its conjugates is a matching level. -/
-  isMatchingLevel (S : Set (FinPlace E)) :
-    IsMatchingLevel σ μ S (localLevel n (placesAbove E' S) K)
+  isMatchingLevel (S : Set (FinPlace E)) : IsMatchingLevel σ μ S (localLevel n (placesAbove E' S) K)
   /-- The elements over `E` that lie in `K u` at every `u` lie in `H`. -/
   comap_le : (localLevel n univ K).comap baseChangeGf ≤ H
   /-- `K u = GL_n(O_u)` at the places `u` above an unramified place `w` and its conjugate, when
@@ -846,8 +845,7 @@ lemma isMatchingLevel_congruenceLevel {m : Ô E'} {k : 𝔸f E'} (hmk : m * k = 
   have h_mem_ker (y y' : Ô E') (h_inv : (1 + (m * y).val) * (1 + (m * y').val) = 1) :
       .mkOfMulEqOne _ _ h_inv ∈ kerCompNorm E' μ := by
     have h_unit : Units.mkOfMulEqOne _ _ h_inv ∈ idelesUnitOff (∅ : Set (FinPlace E')) :=
-      idelesUnitOff_empty.ge ((Submonoid.mem_units_iff ..).2
-        ⟨(1 + m * y).prop, (1 + m * y').prop⟩)
+      idelesUnitOff_empty.ge ((Submonoid.mem_units_iff ..).2 ⟨(1 + m * y).prop, (1 + m * y').prop⟩)
     exact h_idele y y.prop _ h_unit (add_sub_cancel_right _ _)
   -- The inputs on `Ô E'`: `σ` is tame at level `0`, and commutes with `star` and with the
   -- inclusion into `𝔸f E'`.

@@ -278,8 +278,7 @@ lemma coeff_mul_alternant_of_level_le {ε : n → ℤˣ} {o κ : n → ℤ} {h m
     (Q * alternant 1 κ).coeff γ = (Q * alternant ε κ).coeff γ := by
   -- A permutation `v` that moves a sign raises the level of `κ` by at least `h`, which `level`
   -- excludes.
-  have fixes (β : n → ℤ) (hβ : Q.coeff β ≠ 0) (v : Perm n) (hv : κ ∘ v = -β + γ) :
-      ε ∘ v = ε := by
+  have fixes (β : n → ℤ) (hβ : Q.coeff β ≠ 0) (v : Perm n) (hv : κ ∘ v = -β + γ) : ε ∘ v = ε := by
     funext i
     by_contra ne
     have gain : o ⬝ᵥ κ + |κ i - κ (v i)| ≤ o ⬝ᵥ κ ∘ v := dotProduct_add_gain_le_comp_perm o κ ho v i

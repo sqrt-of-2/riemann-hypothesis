@@ -144,8 +144,7 @@ lemma exists_discreteLog [NumberField E] {P : FinPlace E} {q k : ℕ} (hk : P.q 
   -- Use the residue field of LocInt P, in which the generator g was specified.
   let unitPartResidue : (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
     v.unitPartResidue (uniformizer P) hπ
-  have h_residue_one (t : (LocField P)ˣ) (ht : v (t.val - 1) < 1) :
-      unitPartResidue t = 1 := by
+  have h_residue_one (t : (LocField P)ˣ) (ht : v (t.val - 1) < 1) : unitPartResidue t = 1 := by
     have ht_unit : v t.val = 1 := by simpa using v.map_one_add_of_lt ht
     have hu' := (v.mem_unitGroup_iff _ t).2 ht_unit
     exact (v.unitPartResidue_coe _ _ ⟨t, hu'⟩).trans
@@ -331,8 +330,7 @@ lemma mem_ker_inf_stabilizer_of_mem_normalClosure {q : ℕ} [NeZero q] {T R : Se
     rintro g ⟨w, hw, A, hA, hg⟩ b
     have hA_conj : IsPlaceOver (b • A) w := hA.smul b
     have hq_unit : (b • A) (q : Ω) = 1 := hq w _ (hRT w hw) hA_conj
-    refine ⟨cyclotomicCharMod_eq_one_of_mem_inertiaGroup (hg.conj b) hq_unit,
-      mem_iInf.2 fun u ↦ ?_⟩
+    refine ⟨cyclotomicCharMod_eq_one_of_mem_inertiaGroup (hg.conj b) hq_unit, mem_iInf.2 fun u ↦ ?_⟩
     -- `u` is a unit at `w`, so inertia above `w` fixes its `q`-th roots
     have hu_unit : w.valuation E (u.val.toMul : Eˣ) = 1 := u.val.toMul.property w (hRT w hw)
     exact Cohomology.inertia_fixes_root_of_unit (hg.conj b) hq_unit (hy _)

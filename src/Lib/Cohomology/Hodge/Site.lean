@@ -129,9 +129,7 @@ def HodgeTest.sqZeroExt : HodgeTest k ⥤ CommAlg k where
   map {_ Y} f :=
     ofHom
       { toFun x := (f.1 x.fst, f.2 x.snd)
-        map_one' := by
-          apply TrivSqZeroExt.ext <;>
-            simp
+        map_one' := by apply TrivSqZeroExt.ext <;> simp
         map_mul' := by
           intro x y
           apply TrivSqZeroExt.ext
@@ -151,8 +149,7 @@ def HodgeTest.sqZeroExt : HodgeTest k ⥤ CommAlg k where
             simp only [fst_add, snd_add, _root_.map_add, fst_mk, snd_mk] <;> rfl
         commutes' := by
           intro r
-          apply TrivSqZeroExt.ext <;>
-            simp [Algebra.algebraMap_eq_smul_one, _root_.map_smul] }
+          apply TrivSqZeroExt.ext <;> simp [Algebra.algebraMap_eq_smul_one, _root_.map_smul] }
 
 /-- The functor sending a pair (A, M) to the exterior algebra ⋀_A M, as a k-algebra. -/
 def exteriorAlg : HodgeTest k ⥤ AlgCat k where
@@ -236,8 +233,7 @@ lemma HodgeTest.repr_withIndex_map (x :
   -- Expand `x` in the basis; the map is `f`-semilinear and fixes the basis forms
   -- (`exteriorMap_formBasis`).
   have h_form (t : Finset ι) : exteriorMap ((withIndex ι).map f).2 (formBasis t) = formBasis t := by
-    simpa using
-      exteriorMap_formBasis ((withIndex ι).map f) (.refl _) (withIndex_map_snd_single f) t
+    simpa using exteriorMap_formBasis ((withIndex ι).map f) (.refl _) (withIndex_map_snd_single f) t
   conv_lhs => rw [← formBasis.sum_repr x, _root_.map_sum]
   simp only [exteriorMap_smul, h_form]
   exact congrFun (formBasis.repr_sum_self _) s

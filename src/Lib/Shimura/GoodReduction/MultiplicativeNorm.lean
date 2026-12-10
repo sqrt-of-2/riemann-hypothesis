@@ -602,8 +602,7 @@ lemma hasShiftBound_one_of_ker {A : LatticeForm L} {w : torsionPoints L} (hd : s
     refine ciSup_le ((h.torsionAction_surjective d).forall.mpr fun q ↦ ?_)
     rcases le_max_iff.mp (step q) with hle | hle
     · grw [← le_max_left, le_sqrt_iff_sq_le,
-      ← le_iSup_of_mem_sizes (mul_shift_mem_sizes hφ hφ w) (T q),
-        ← hle, sq]
+      ← le_iSup_of_mem_sizes (mul_shift_mem_sizes hφ hφ w) (T q), ← hle, sq]
     · exact le_max_of_le_right hle
   calc φ y ^ 2
     _ ≤ iSup φ ^ 2 := by grw [le_iSup_of_mem_sizes hφ y]
@@ -780,8 +779,7 @@ lemma eventually_hasShiftBound
   -- size at `y` is `φ (x - y) φ (x + y)`, where `φ` is the size of `f`.
   have hP_mem : (fun y : V ↦ (-B x x).exp * f (x - y) * f (x + y)) ∈ Θ := by
     refine ⟨by fun_prop, fun l hl z ↦ ?_⟩
-    have hf_back :
-        f (x - z) = χ l * Complex.exp (B l (x - z - l) + B l l / 2) * f (x - z - l) := by
+    have hf_back : f (x - z) = χ l * Complex.exp (B l (x - z - l) + B l l / 2) * f (x - z - l) := by
       rw [← hf_per l hl (x - z - l), sub_add_cancel]
     simp [← add_assoc, ← sub_sub, hf_back, hf_per, hl, exp_add, exp_sub, two_mul, field,
       h.multiplier_sq l hl]

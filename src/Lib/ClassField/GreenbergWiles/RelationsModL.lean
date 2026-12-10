@@ -54,8 +54,7 @@ lemma card_torsionBy_le_of_surjective {Y B : Type} [AddCommGroup Y] [AddCommGrou
   have : Finite (QuotSMulTop (ℓ : ℤ) Y) := Quotient.finite _
   -- For finite A, A[ℓ] has the same order as A/ℓA. The map Y/ℓY → B/ℓB is onto.
   simpa [TauCeti.natCard_quotSMulTop_eq_natCard_torsionBy, Submodule.mem_torsionBy_iff] using
-    Nat.card_le_card_of_surjective _
-      (QuotSMulTop.map_surjective (ℓ : ℤ) (f := p.toIntLinearMap) hp)
+    Nat.card_le_card_of_surjective _ (QuotSMulTop.map_surjective (ℓ : ℤ) (f := p.toIntLinearMap) hp)
 
 namespace RelationSetting
 
@@ -328,8 +327,7 @@ contains both is all of `H`. -/
 lemma exists_generator_mod_ker
     (H : Subgroup Gal(Ω/K)) (hH : IsClosed (H : Set Gal(Ω/K))) :
     ∃ γ : H, ∀ F ≥ (κ.domRestrict H).ker, F.IsOpen → γ ∈ F → ∀ g : H, g ∈ F :=
-  Selmer.exists_procyclic_generator (κ.domRestrict H) hκ.continuousOn.domRestrict
-    fun g ↦ hκ_four g
+  Selmer.exists_procyclic_generator (κ.domRestrict H) hκ.continuousOn.domRestrict fun g ↦ hκ_four g
 
 open Classical in
 /-- Let `κ` be continuous with values in `1 + 4 ℤ_ℓ`. Suppose the local condition at each prime `v`

@@ -106,8 +106,7 @@ instance : Field (flatFq f) := (Finite.isField_of_domain _).toField
 /-- The ring Λ = W(k) of p-typical Witt vectors over the field k of elements x of O^♭ with
 x^{p^f} = x. -/
 @[reducible]
-def WittFq : Type := WittVector p (flatFq f)
-  deriving CommRing
+def WittFq : Type := WittVector p (flatFq f) deriving CommRing
 
 instance : Algebra (WittFq f) Ainf := inferInstance
 
@@ -493,8 +492,7 @@ private lemma frobEnd_seriesMap (q : (WittFq c.f)⟦X⟧) :
   have hFX : F X = c.seriesMap X ^ p := by simp [F, c.seriesMap_X, frobEnd_teichmuller]
   have hGX : G X = c.seriesMap X ^ p := by simp [G]
   have h_consts (a : WittFq c.f) : F (C a) = G (C a) := by
-    change frobEnd (c.seriesMap (C a)) =
-      c.seriesMap (expand p out (PowerSeries.map σ (C a)))
+    change frobEnd (c.seriesMap (C a)) = c.seriesMap (expand p out (PowerSeries.map σ (C a)))
     rw [PowerSeries.map_C, PowerSeries.expand_C, C_eq_algebraMap, C_eq_algebraMap,
       AlgHom.commutes, AlgHom.commutes, frobEnd_eq_frobenius]
     exact (WittVector.map_frobenius (flatFq c.f).subtype a).symm
@@ -583,8 +581,7 @@ lemma weierstrass_division (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) 
   -- that corresponds to `φ^n E`.
   let G : (WittFq c.f)⟦X⟧ := c.seriesEquiv.symm (c.frobE n)
   have hp : (p : (ResidueField (WittFq c.f))⟦X⟧) = 0 := by
-    simpa using congrArg C
-      ((residue_eq_zero_iff (p : WittFq c.f)).mpr (irreducible p).not_isUnit)
+    simpa using congrArg C ((residue_eq_zero_iff (p : WittFq c.f)).mpr (irreducible p).not_isUnit)
   -- `φ^n E = z ^ N * φ^n A + p`, with `A` the unit series of the chart. Here and below the power
   -- `c.φ ^ n` is kept as a ring map (`-RingHom.coe_pow`), so that `phi_pow_z`, `IsUnit.map` apply.
   have h_frobE : c.frobE n = c.z ^ N * (c.φ ^ n) (c.seriesEquiv c.unitSeries) + p := by

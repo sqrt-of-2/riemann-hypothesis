@@ -258,8 +258,7 @@ private lemma tendsto_map_formSkewPart_cayleyTransform (g : G E s) (e : 𝔸 E) 
         (V.formSkewPart (cayleyTransform (c.val • p.1))).map (f.comp toAdele))
       (comap (fun p : Matrix n n E × Matrix n n (𝔸 E) ↦ p.1.map toAdele + e • p.2)
         (𝓝 (V.toRatCoords g)))
-      (𝓝 (cayleyTransform ((f.comp toAdele) c •
-        (V.toRatCoords g : Matrix n n (𝔸 E)).map f))) := by
+      (𝓝 (cayleyTransform ((f.comp toAdele) c • (V.toRatCoords g : Matrix n n (𝔸 E)).map f))) := by
   let φ : E →+* K := f.comp toAdele
   let γ : Matrix n n (𝔸 E) := V.toRatCoords g
   have h_norm : φ (star c.val) * φ c = 1 := by rw [← map_mul, c.prop.left, map_one]

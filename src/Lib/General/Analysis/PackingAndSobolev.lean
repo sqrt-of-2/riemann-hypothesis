@@ -191,8 +191,7 @@ lemma lintegral_sobolev_trace {Ω E L : Type*} [MeasurableSpace Ω] {σ : Measur
   have g_meas (t : ℝ) : Measurable (g t) := hg.comp measurable_prodMk_left
   have h_meas (l : L) (t : ℝ) : Measurable (h l t) := (hh l).comp measurable_prodMk_left
   calc ∫⁻ ω : Ω, ‖g 0 ω‖ₑ ^ 2 ∂σ
-    _ ≤ ∫⁻ ω, (∫⁻ t in Icc 0 ε,
-        .ofReal (2 / ε * (‖g t ω‖ ^ 2 + (∑ l, Λ * ‖h l t ω‖) ^ 2))) ∂σ :=
+    _ ≤ ∫⁻ ω, (∫⁻ t in Icc 0 ε, .ofReal (2 / ε * (‖g t ω‖ ^ 2 + (∑ l, Λ * ‖h l t ω‖) ^ 2))) ∂σ :=
       lintegral_mono_ae (h_deriv.mono fun ω hω ↦ sobolev_trace hε hε_le hω)
     _ ≤ ∫⁻ t in Icc 0 ε, (∫⁻ ω,
         .ofReal (2 / ε * (‖g t ω‖ ^ 2 + card L * ∑ l, (Λ * ‖h l t ω‖) ^ 2)) ∂σ) := by

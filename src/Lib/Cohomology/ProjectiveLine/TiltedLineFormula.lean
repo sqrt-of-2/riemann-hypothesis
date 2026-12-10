@@ -185,8 +185,7 @@ lemma isLerayHirschBasis_of_forall_isField [InvertsPrime A ℓ] {F : AbFunctor D
     have ev_m (Q : PrimeSpectrum c.obj) : ev Q m = coef P := ext fun _ ↦ rfl
     -- the difference `z` has finitely many non-zero degrees, and each vanishes near `P`
     let z : TotalH (restrictAlong g (freeAb (reprBy c))) F := y - lerayHirsch θ _ (s c m)
-    have h_near (n : ℕ) :
-        ∀ᶠ Q in nhds P, H.map F ((restrictAlong g).map (r Q)) n (z n) = 0 :=
+    have h_near (n : ℕ) : ∀ᶠ Q in nhds P, H.map F ((restrictAlong g).map (r Q)) n (z n) = 0 :=
       (h_detect.isOpen_setOf_map_eq_zero c n (z n)).mem_nhds ((coef_iff m P).mp (ev_m P).symm n)
     filter_upwards [(DFinsupp.finite_support z).eventually_all.mpr fun n _ ↦ h_near n] with Q hQ
     refine ((coef_iff m Q).mpr fun n ↦ ?_).trans (ev_m Q)
@@ -606,8 +605,7 @@ lemma exists_isTodaCancellation {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'} {δ : 
   -- `f` maps `c₁` to `S`: it restricts to `β` on the coimage of `σ` and induces `j` on the
   -- cokernel.
   have hδα₁ : δ' ≫ α₁ = i ≫ 0 := by simp [← cancel_mono S.f, reassoc_of% h_comm, hα₁, hδf]
-  have h_square :
-      CommSq (pushout.desc α₁ 0 hδα₁) (cokernel.π (kernel.ι σ)) S.f (ι ≫ f) :=
+  have h_square : CommSq (pushout.desc α₁ 0 hδα₁) (cokernel.π (kernel.ι σ)) S.f (ι ≫ f) :=
     ⟨by ext1 <;> simp [ι, σ, hα₁, hδf]⟩
   let β : Abelian.coimage σ ⟶ S.X₁ := h_square.lift
   have hβ : cokernel.π (kernel.ι σ) ≫ β = pushout.desc α₁ 0 hδα₁ := h_square.fac_left
@@ -689,7 +687,6 @@ lemma TorsionCoeff.sliceEquiv_mulClass (v : TotalH S M.functor) :
   refine (congrArg (pullbackAlong (tensorPoint (freeAb.map tautologicalSection) (π ⋙ S)))
       h_res).trans ?_
   exact M.onElements.mulClass_eq_comp_etaAt (S := π ⋙ S) η _ rfl _
-
 
 /-- Let `Θ` be a theory along `g` with coefficient `F` (an `ℓ`-torsion coefficient with Zariski
 descent that behaves well on closed loci), `S` a functor with flat ℤ-module values, and `x` a class
@@ -889,8 +886,7 @@ lemma hasLineFormula_of_isTodaCancellation {B K : AbFunctor C} {i : W' ⟶ W} {�
       comp (TotalH.map Φ ω) s := by
     have h_eta : comp (TotalH.map Φ (etaClass g).toTotalH) m =
         comp (TotalH.map (restrictAlong π) x) Θ.cupClass.toTotalH := by
-      change comp
-        (TotalH.map (restrictAlong π ⋙ abTensor (π ⋙ S)) (etaClass g).toTotalH) m = _
+      change comp (TotalH.map (restrictAlong π ⋙ abTensor (π ⋙ S)) (etaClass g).toTotalH) m = _
       rw [← TotalH.map_map, map_restrictAlong_etaClass]
       exact hx
     have h_lhs :
@@ -905,12 +901,10 @@ lemma hasLineFormula_of_isTodaCancellation {B K : AbFunctor C} {i : W' ⟶ W} {�
       (map_comp_assoc ..).trans (congrArg (comp · s) (TotalH.map_map ..))
     have h_mid :=
       congrArg (fun z ↦ comp (TotalH.map (restrictAlong π) z) Θ.cupClass.toTotalH) hw.symm
-    exact (congrArg (pullbackAlong (Φ.map j)) h_eta).trans <|
-      h_lhs.trans (h_mid.trans h_rhs)
+    exact (congrArg (pullbackAlong (Φ.map j)) h_eta).trans <| h_lhs.trans (h_mid.trans h_rhs)
   -- Acyclicity over the points of `ℙ¹` is that of `h_c × ℙ¹`, after swapping two tensor factors.
   have h_acyclic_Φ (n : ℕ) : Subsingleton (H (Φ (cokernel i)) Θ.onElements.functor n) := by
-    let swap : abTensor (abTensor S L) (cokernel i) ≅
-        abTensor (abTensor S (cokernel i)) L :=
+    let swap : abTensor (abTensor S L) (cokernel i) ≅ abTensor (abTensor S (cokernel i)) L :=
       NatIso.ofComponents (fun _ ↦ (rightComm ℤ _ _ _).toAddCommGrpIso) fun _ ↦
         AddCommGrpCat.hom_ext <| AddMonoidHom.toIntLinearMap_injective <|
           TensorProduct.ext_threefold fun _ _ _ ↦ rfl
@@ -1052,8 +1046,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
           ((cocycle _).extension.X₂.map j).hom (F c (0, 0) - F c (xc - 1, 1))
         rw [_root_.map_sub, F_nat c d j (0, 0), F_nat c d j (xc - 1, 1)]
         simp [xc, xd]
-        have h_coordinate :
-            R.map j (xc - 1) = xd - 1 :=
+        have h_coordinate : R.map j (xc - 1) = xd - 1 :=
           (map_sub (R.map j).hom _ _).trans
             (congrArg₂ (· - ·) (ρ_nat c d j x) (map_one (R.map j).hom))
         exact congrArg (fun a : R d ↦ F d (a, 1)) h_coordinate.symm)
@@ -1092,8 +1085,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
         (f.app c).hom ((gluing.app c).hom (FreeAddCommGroup.of y₀))
       rw [h_a, h_glue, h_f_app]
       simp [z, evalZero]
-      exact (map_zero ((cocycle (genericTestOver A)).extension.f.app c).hom).trans
-        (sub_self _).symm
+      exact (map_zero ((cocycle (genericTestOver A)).extension.f.app c).hom).trans (sub_self _).symm
     · let y' : (PadicTest.tilt ⋙ reprBy (monoidAlg ℚ)).obj c := y
       let X : R c := ρ c (y'.down.hom (single 1 1))
       let X' : R c := ρ c (y'.down.hom (single (-1) 1))
@@ -1103,8 +1095,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
       -- The first component of `v` is the unit `X`, with inverse `X'`.
       have h_rows : (v + F c (0, X')).1.down.val • unimodularRow (B := R c) ⟨⟦(0, X')⟧⟩ =
           (F c (X - 1, 1)).1.down.val • unimodularRow (B := R c) ⟨⟦(X - 1, 1)⟧⟩ := by
-        change (v.1.down.val * (ε (R.obj c) (0, X')).val) • _ =
-          (ε (R.obj c) (X - 1, 1)).val • _
+        change (v.1.down.val * (ε (R.obj c) (0, X')).val) • _ = (ε (R.obj c) (X - 1, 1)).val • _
         rw [mul_smul, ← hε, ← hε]
         simpa using ⟨rfl, Units.mul_inv _⟩
       obtain ⟨h_unit, h_point⟩ := eq_and_eq_of_smul_unimodularRow_eq h_rows
@@ -1117,8 +1108,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
       have h_a : (α.app c).hom (FreeAddCommGroup.of y₁) = pow c y' := h_alpha c y'
       have h_rhs : (f.app c).hom ((gluing.app c).hom (FreeAddCommGroup.of y₁)) =
           (f.app c).hom (FreeAddCommGroup.of z₀) - (f.app c).hom (FreeAddCommGroup.of z₁) :=
-        (congrArg (f.app c).hom (gluing_apply_torus c y')).trans
-          (_root_.map_sub (f.app c).hom _ _)
+        (congrArg (f.app c).hom (gluing_apply_torus c y')).trans (_root_.map_sub (f.app c).hom _ _)
       change ((cocycle _).extension.f.app c).hom
           (((kummerSeq (genericTestOver A)).g.app c).hom ((α.app c).hom (FreeAddCommGroup.of y₁))) =
         (f.app c).hom ((gluing.app c).hom (FreeAddCommGroup.of y₁))
@@ -1147,8 +1137,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
     rintro c ⟨⟨_ | _⟩, y⟩
     · let y₀ : (tiltPointsSum pointOrTorus).obj c := ⟨⟨false⟩, y⟩
       let z : twoDiscs.obj c := ⟨⟨false⟩, ⟨evalZero (PadicTest.tilt.obj c)⟩⟩
-      have h_twist : ((oneSub (pointOrTorusTwist χ)).app c).hom
-          (FreeAddCommGroup.of y₀) = 0 := by
+      have h_twist : ((oneSub (pointOrTorusTwist χ)).app c).hom (FreeAddCommGroup.of y₀) = 0 := by
         change FreeAddCommGroup.lift _ (FreeAddCommGroup.of y₀) = _
         rw [FreeAddCommGroup.lift_apply_of]
         change Sub.sub (FreeAddCommGroup.of y₀)

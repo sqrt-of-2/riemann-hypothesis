@@ -168,8 +168,7 @@ lemma exists_isPrimitiveMatrix_mul_finAdeleMatrix (hLH : L * H = 1) (V : Submodu
   obtain ⟨y, ⟨l, hl⟩, hy⟩ := exists_hasLeftInv_colSpan_eq V
   have h_left : finAdeleMatrix l * L * (H * finAdeleMatrix y) = 1 := by
     simp [← L.mul_assoc, hLH, hl, ← Matrix.map_mul, Matrix.mul_assoc]
-  obtain ⟨a, -, ha⟩ := isValuationPair_Ô.exists_isPrimitiveMatrix_mul
-    ⟨finAdeleMatrix l * L, h_left⟩
+  obtain ⟨a, -, ha⟩ := isValuationPair_Ô.exists_isPrimitiveMatrix_mul ⟨finAdeleMatrix l * L, h_left⟩
   exact ⟨y, a, ⟨l, hl⟩, hy, by rwa [← H.mul_assoc]⟩
 
 open scoped Classical in
@@ -356,8 +355,7 @@ lemma sublatticeDiscriminant_mul_index_sq_le (hLH : L * H = 1) (V : Submodule E 
   let n : ℕ := submoduleIndex (colLattice (Ô E) A.val) (intVectors (Ô E) (Fin (finrank E V)))
   have hn : (n : ℝ) = genIndex A.val.det := submoduleIndex_colLattice_intVectors hA_int
   have hn_ne : n ≠ 0 := Nat.cast_ne_zero.1 (hn.trans_ne (genIndex_pos A.det).ne')
-  have h_maps :
-      colLattice (Ô E) A.val ≤ K.comap ((Y * (H * m)).mulVecLin.restrictScalars (Ô E)) :=
+  have h_maps : colLattice (Ô E) A.val ≤ K.comap ((Y * (H * m)).mulVecLin.restrictScalars (Ô E)) :=
     colLattice_le fun j ↦ show (Y * (H * m) * A.val).col j ∈ K by
       simpa only [Matrix.mul_assoc] using h_mem j
   have h_dvd : sublatticeIndex hLH V Y K ∣ n := submoduleIndex_dvd_of_le _ h_maps le_sup_left
@@ -377,8 +375,7 @@ infinite places, and `numInfPlaces E` the number of infinite places.
 
 section SiegelLemma
 
-open NumberField Matrix Module Finset Fintype ENNReal Space AddSubgroup RingHom New.Core
-  Prod
+open NumberField Matrix Module Finset Fintype ENNReal Space AddSubgroup RingHom New.Core Prod
 
 section Steps
 
@@ -451,8 +448,7 @@ lemma sublatticeDiscriminant_eq_of_orthogonal [HasEnoughRootsOfUnity E 5040] (u 
     set F : Matrix κ (Fin (finrank E V)) (𝔸f E) := u.val.inv * m
     -- Take the extra columns to be zero, with `c = 1`; the Gram matrix is then block diagonal.
     have h_block : (fromCols F 0)ᴴ * (1 : Matrix κ κ (𝔸f E)) * fromCols F (0 : Matrix κ κ (𝔸f E)) +
-        fromBlocks 0 0 0 ((1 : (𝔸f E)ˣ) • 1) =
-          fromBlocks (Fᴴ * F) 0 0 (1 : Matrix κ κ (𝔸f E)) := by
+        fromBlocks 0 0 0 ((1 : (𝔸f E)ˣ) • 1) = fromBlocks (Fᴴ * F) 0 0 (1 : Matrix κ κ (𝔸f E)) := by
       rw [Matrix.mul_one, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols]
       simp [fromBlocks_add]
     simpa [↓h_index, ↓h_block] using genIndex_det_orthogonal_mul_submoduleIndex_sq

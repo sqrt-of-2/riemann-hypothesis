@@ -184,8 +184,7 @@ private lemma dotProduct_mem_stableProducts {v : Matrix (Fin 𝔰.ϱ) F.FreeInde
     rw [← form_mulVec_mulVec σ, h_frame]
     simp [-mulVec_mulVec]
   refine ⟨_, h_short.isStable h_orth, h_form.trans ?_⟩
-  simp only [star_mulVec_dotProduct, conjTranspose_conjTranspose,
-    IsHermitianUnit.conjTranspose_eq]
+  simp only [star_mulVec_dotProduct, conjTranspose_conjTranspose, IsHermitianUnit.conjTranspose_eq]
 
 /-- Let X' be the span of the columns of `F.orthonormalPart`, and let W be the set of common vectors
 for g, x and v: the w in X' killed by the rows of v and short from g and g x. Let φ(u) bound the
@@ -653,8 +652,7 @@ lemma inv_depth_heisenbergElem_mul_le {g y : T.G} {φ : (F.FreeIndex → A) → 
   refine ⟨_, h_close, _, h_short, ?_⟩
   -- by unitarity `g` and `y` drop out, and the identity for the Heisenberg group is left
   rw [form_mulVec_mulVec, form_inv_mulVec_inv_mulVec_cancel,
-    form_sub_form_heisenbergElem_inv_mulVec a h_congr
-      (isOrthogonalBelow_orthonormalPart_mulVec u),
+    form_sub_form_heisenbergElem_inv_mulVec a h_congr (isOrthogonalBelow_orthonormalPart_mulVec u),
     star_smul_orthonormalPart_dotProduct]
 
 /-- Let g lie in the box `F.boxSet` and let g⁻¹ y lie in the position ball (`Γ.positionsOfSize`).
@@ -686,8 +684,7 @@ lemma lintegral_heisenbergMeasure_inv_depth_le {g y : T.G} (hg : g ∈ F.boxSet)
     setLIntegral_orthonormalPart_le (.inl rfl) (hφ.lintegral_le (17 + 4))
   -- The skew variable adds `17 + 2` to the exponent, and the sum is at most `4600 n` as `n ≥ 1`.
   rw [← one_mul (F.floorModulus a * _)]
-  refine lintegral_heisenbergMeasure_le (j := 17) F.levelUnit h_volume
-    fun t h_ne ↦ ?_
+  refine lintegral_heisenbergMeasure_le (j := 17) F.levelUnit h_volume fun t h_ne ↦ ?_
   have h_close : P.heisenbergElem a t * y ∈ Γ.closeBelow a g := mem_of_indicator_ne_zero h_ne
   constructor
   · exact Γ.exists_lift_of_mem_closeBelow a hg hy (heisenbergElem_mem_floorUnipotent a t) h_close
@@ -748,8 +745,7 @@ n = `𝔰.n`. -/
 private lemma lintegral_depthWeight_le_of_mem_boxSet {g : T.G} (hg : g ∈ F.boxSet) {i : ℕ}
     (hi : i ≤ 𝔰.ϱ) (y : T.G) :
     ∫⁻ ν, Γ.positionsOfSize.indicator (F.depthWeight i g) (g⁻¹ * (ν * y))
-      ∂ascConv heisenbergMeasure i ≤ ∏ l ∈ .range i,
-        F.floorModulus l * Γ.loss ^ (4600 * 𝔰.n) := by
+      ∂ascConv heisenbergMeasure i ≤ ∏ l ∈ .range i, F.floorModulus l * Γ.loss ^ (4600 * 𝔰.n) := by
   induction i generalizing y with
   | zero => simp [depthWeight, ascConv, indicator_apply_le']
   | succ a ih =>

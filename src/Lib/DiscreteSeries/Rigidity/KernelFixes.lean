@@ -256,8 +256,7 @@ theorem exists_integration_by_parts :
       (fun g ↦ by fun_prop)
   refine ⟨l.formalDegree • P, ?_, fun Y f v ↦ ?_⟩
   · -- the generator `(-l).dsGenerator` is the conjugate of `l.dsCoeff`
-    have h_kernel :
-        l.dsKernel = (l.formalDegree • (-l).dsGenerator : (-l).DsModule).val.val :=
+    have h_kernel : l.dsKernel = (l.formalDegree • (-l).dsGenerator : (-l).DsModule).val.val :=
       funext fun g ↦ by simp [dsKernel]
     rw [h_kernel]
     exact P.map_smul l.formalDegree (-l).dsGenerator

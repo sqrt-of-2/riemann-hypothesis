@@ -168,8 +168,7 @@ lemma mem_vectorFixer {i : Fin 2} {w : S.chosenPlaces i} {d : S.FrameVector w} {
 /-- To fix a vector modulo the chosen place `w` is to fix it by the component at `w`. -/
 lemma mem_vectorFixer_false {i : Fin 2} {w : S.chosenPlaces i}
     {v : {v : Fin (𝔰.ϱ + 1) → ResField (w : FinPlace E) // v ≠ 0}} {s : S.ResidueGL} :
-    s ∈ S.vectorFixer w (false, v) ↔
-      (s i w).val *ᵥ frameImage 1 *ᵥ v.val = frameImage 1 *ᵥ v.val :=
+    s ∈ S.vectorFixer w (false, v) ↔ (s i w).val *ᵥ frameImage 1 *ᵥ v.val = frameImage 1 *ᵥ v.val :=
   .rfl
 
 /-- To fix a vector modulo the conjugate of `w` is to fix, by the inverse transpose of the component
@@ -188,7 +187,6 @@ lemma mem_vectorFixer_true {i : Fin 2} {w : S.chosenPlaces i}
   -- The inverse adjoint is the conjugate of the inverse transpose by `J⁻¹`.
   change (J⁻¹ * invTransposeGL (s i w) * J⁻¹⁻¹) • x = x ↔ invTransposeGL (s i w) • J • x = J • x
   rw [inv_inv, mul_smul, mul_smul, inv_smul_eq_iff]
-
 
 /-- The element `s` meets at the place `p` of `E` above `M`: modulo `p`, the span of the frame and
 its image under `s` share a nonzero vector. -/
@@ -755,8 +753,7 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
 conjugate first, `S.actionAt (S.reduction k) w` is the integral matrix of `k` reduced entrywise by
 `S.reduceAboveM w`. -/
 lemma actionAt_reduction (k : S.latticeStabilizer) (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool) :
-    S.actionAt (S.reduction k) w =
-      (intGL.map (S.reduceAboveM w) ⟨k.val.val, k.property⟩).val := by
+    S.actionAt (S.reduction k) w = (intGL.map (S.reduceAboveM w) ⟨k.val.val, k.property⟩).val := by
   rw [actionAt, ← intGL_map_reduceAboveM]
 
 /-- The action modulo a place `w` above `M` is multiplicative. -/
@@ -817,8 +814,7 @@ lemma exists_eichler_mem_latticeStabilizer (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x
   obtain ⟨u, hu, hu_sum, hu_eq⟩ := exists_mem_besselU_eq_eichlerMap a x r hv hx hm
   let u' : S.GFin := U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
   have hu'_sum : simpleRootSum u' = (simpleRootSum u : Ô E) := (map_sum (Ô E).subtype _ _).symm
-  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by simp_all,
-    fun w hw ↦ ?_⟩
+  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by simp_all, fun w hw ↦ ?_⟩
   change u.val.val.map (S.reduceAboveM w) = _
   -- The last term of `eichlerMap` carries the factor `star x`, so it vanishes modulo `w`.
   have h_x (k) : S.reduceAboveM w (star (r • frameImage 1 *ᵥ x) k) = 0 := by
@@ -1041,8 +1037,7 @@ lemma reduceAboveM_det_eq_zero_of_meetsAt {k : S.latticeStabilizer} (hk : S.Agre
   rw [h_red] at hxy
   -- Modulo `w`, `Q` kills `(x, -y)`, and only the two last columns of `Q` take part in the product.
   have h_ker : Q.map (S.reduceAboveM w) *ᵥ (x ⊕ᵥ -y) = 0 := by
-    simp [hQ, ← mulVec_mulVec, ← submatrix_map, mulVec_neg, hxy, fromCols_map,
-      -Bool.cond_eq_ite]
+    simp [hQ, ← mulVec_mulVec, ← submatrix_map, mulVec_neg, hxy, fromCols_map, -Bool.cond_eq_ite]
   have h_ker_last : (S.reduceAboveM w).mapMatrix (Q.submatrix id (lastIndices 𝔰 ρ)) *ᵥ
       ((x ⊕ᵥ -y) ∘ lastIndices 𝔰 ρ) = 0 := by
     simpa [funext_iff, mulVec_eq_sum, sum_univ_castSucc, reindex_equiv ρ.symm, lastIndices, h_left,

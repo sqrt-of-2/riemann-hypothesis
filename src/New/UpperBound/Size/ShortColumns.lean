@@ -188,12 +188,10 @@ lemma norm_weylRep_mulVec_det_smul_weylEval_le_one {p : ℕ} [Fact p.Prime] [Pad
     (norm_schur_mulVec_le .refl h_entry _).trans (norm_weylEval_le_one_of_integral hy)
   -- Acting with `g⁻¹` after `Y₀` gives the determinants `d τ` times the Schur matrix of `g⁻¹ Y₀`.
   calc
-    _ = ‖(∏ τ, (d τ).val) •
-          (schur κ (fun τ ↦ (gInv τ).val * (Y₀p τ).val) *ᵥ weylEval _ κ y)‖ := by
+    _ = ‖(∏ τ, (d τ).val) • (schur κ (fun τ ↦ (gInv τ).val * (Y₀p τ).val) *ᵥ weylEval _ κ y)‖ := by
       rw [mulVec_mulVec, Matrix.mul_smul, weylRep_mul_weylRep_zero, smul_smul, ← prod_mul_distrib,
         smul_mulVec, Units.smul_def, Units.coe_prod]
-    _ = (∏ τ, ‖(d τ).val‖) *
-          ‖schur κ (fun τ ↦ (gInv τ).val * (Y₀p τ).val) *ᵥ weylEval _ κ y‖ := by
+    _ = (∏ τ, ‖(d τ).val‖) * ‖schur κ (fun τ ↦ (gInv τ).val * (Y₀p τ).val) *ᵥ weylEval _ κ y‖ := by
       rw [norm_smul, norm_prod]
     _ ≤ 1 := (mul_le_of_le_one_left (norm_nonneg _) h_prod).trans h_schur
 
@@ -490,8 +488,7 @@ def IsScalingAt {P : Parameters} (D : Data P) (w : D.piNPlaces) (z : unitary (�
 There is a scaling `z` at `w` whose component `z_w` generates the units of the residue field:
 `z_w ^ i` is congruent to `1` modulo `w` if and only if `N - 1` divides `i`. -/
 lemma exists_isScalingAt_valuation_pow_iff {P : Parameters} (D : Data P) (w : D.piNPlaces) :
-    ∃ z : unitary (𝔸f D.E),
-      D.IsScalingAt w z ∧ ∀ i : ℕ, v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i := by
+    ∃ z : unitary (𝔸f D.E), D.IsScalingAt w z ∧ ∀ i : ℕ, v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i := by
   -- Let `x` be a local unit at `w` that generates the cyclic group of units of the residue field,
   -- which has `D.N - 1` elements; take the idele of `x` divided by its conjugate.
   obtain ⟨x, hx⟩ : ∃ x : (LocInt w.val).unitGroup,

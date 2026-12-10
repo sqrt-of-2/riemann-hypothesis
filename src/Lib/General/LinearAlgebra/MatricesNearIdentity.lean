@@ -293,8 +293,7 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
     (hx : x ∈ spectrum ℝ (X + star X)) : 0 < x := by
   -- Subtract the scalar matrix `2` from `X + star X` and bound its spectrum by its norm.
   have hshift : x - 2 ∈ spectrum ℝ ((X - 1) + star (X - 1)) := by
-    have h := (spectrum.add_mem_iff (r := x - 2) (s := 2) (a := X + star X)).mp
-      (by grind)
+    have h := (spectrum.add_mem_iff (r := x - 2) (s := 2) (a := X + star X)).mp (by grind)
     convert h using 2
     simp only [← one_add_one_eq_two, map_add, map_one, star_sub, star_one]
     grind

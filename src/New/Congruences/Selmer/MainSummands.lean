@@ -234,8 +234,7 @@ lemma IsMainSummandLike.normLength_placeTerms_add_firstPrimeTerms_le
     (hrow : IsMainSummandLike D t J R) (hu : IsLatticeIn R u)
     {S : Finset (FinPlace D.E)} (hS : ↑S = placesDividing D.E ℓ ∪ placesAboveM D) {w : FinPlace D.E}
     (hw_chosen : D.IsChosen w) (hw : w ∈ placesAboveM D \ placesDividing D.E ℓ) :
-    O.normLength (placeTerms ℓ u S +
-        firstPrimeTerms ℓ u w.isPlaceOver_placeOver.tameGenerator) ≤
+    O.normLength (placeTerms ℓ u S + firstPrimeTerms ℓ u w.isPlaceOver_placeOver.tameGenerator) ≤
       (4 * D.f + 2) * card n * padicValNat ℓ D.chosenGroupOrder := by
   -- At most `4 f` places of `S` are prime to `ℓ`, and the tame generator gives two more terms.
   classical
@@ -268,8 +267,7 @@ lemma IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit
     obtain ⟨Q, hQ⟩ := hu
     have h_conj : (u γ).map O.val.val = y • 1 := (hQ γ).symm.trans (by simp [hRγ])
     exact ⟨u γ i i, by simpa using congrFun₂ h_conj i i⟩
-  exact ⟨γ, hγ, ζ, hΦ_inj (by simpa [hΦ_u]),
-    (O.isUnit_iff_norm_eq_one _).2 hy_unit⟩
+  exact ⟨γ, hγ, ζ, hΦ_inj (by simpa [hΦ_u]), (O.isUnit_iff_norm_eq_one _).2 hy_unit⟩
 
 /-- Given an `O`-lattice `u` in `R` whose range spans all `n × n` matrices over `O` and whose
 congruence term satisfies the global bound `h_global`, construct a `SelmerDatum` for `u` with

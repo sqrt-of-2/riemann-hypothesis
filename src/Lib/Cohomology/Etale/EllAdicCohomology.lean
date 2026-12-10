@@ -61,8 +61,7 @@ def ellAdicPull (n : ℕ) {M N : AbFunctor TestRing} :
       change r ⊗ₜ H.map ellAdicCoeff (α + β) n x =
         r ⊗ₜ H.map ellAdicCoeff α n x + r ⊗ₜ H.map ellAdicCoeff β n x
       rw [← tmul_add]
-      exact congrArg (r ⊗ₜ ·)
-        (DFunLike.congr_fun ((H.mapHom ellAdicCoeff M N n).map_add α β) x)
+      exact congrArg (r ⊗ₜ ·) (DFunLike.congr_fun ((H.mapHom ellAdicCoeff M N n).map_add α β) x)
 
 /-- Pulling back along `β` and then along `α` is pulling back along `α ≫ β`. -/
 lemma ellAdicPull.comp {M N K : AbFunctor TestRing} (α : M ⟶ N) (β : N ⟶ K)

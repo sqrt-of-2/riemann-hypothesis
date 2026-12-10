@@ -700,8 +700,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass :
     simpa [h_count, Option.exists, Fin.exists_iff] using h_jump
   -- The jumps of the class and of its dual lie in opposite windows.
   have h_win (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) :
-      FitsWindows (D.halfGap ^ 2 + 1) (-cmSign (σ γ)) (farWindowStart D i (σ γ)) (4 * D.t)
-          (U γ) ∧
+      FitsWindows (D.halfGap ^ 2 + 1) (-cmSign (σ γ)) (farWindowStart D i (σ γ)) (4 * D.t) (U γ) ∧
         FitsWindows (D.halfGap ^ 2 + 1) (cmSign (σ γ)) (farWindowStart D i (σ γ)) (4 * D.t)
           ((U γ).image fun u : ℤ ↦ -u - 1) :=
     fitsWindows_and_image_neg_sub_one hJ.t_le (h_mem (σ γ)) (hU γ)

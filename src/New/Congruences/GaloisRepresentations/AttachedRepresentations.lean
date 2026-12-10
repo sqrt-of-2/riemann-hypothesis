@@ -606,8 +606,7 @@ theorem IsConjSelfDual.twist_avatar {R : GalRep ℓ D.E m} {k : ℕ} {a : AutCha
       (Units.continuous_val.comp hR.continuous)
   refine ⟨.of_coeHom_comp h_cont, hR.nondeg.twist μ, fun g ↦ ?_⟩
   -- The twist shifts the power of the cyclotomic character by `2 * j - k'`, as `hb` requires.
-  have hμ_conj : μ (conjGal g) =
-      cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ g ^ (2 * j - k') * (μ g)⁻¹ :=
+  have hμ_conj : μ (conjGal g) = cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ g ^ (2 * j - k') * (μ g)⁻¹ :=
     eq_mul_inv_of_mul_eq (avatar_conjGal_mul_avatar ha k' j g)
   have h_exp : 2 * j - k' = (k - 1 : ℕ) - (b - 1 : ℕ) := eq_sub_of_add_eq' hb
   have h_trace : (R (conjGal g)).val.trace =

@@ -271,8 +271,7 @@ exp(-π q) has lower integral 1. -/
 theorem lintegral_gaussian_eq_one : ∫⁻ x : V, ‖rexp (-π * q x)‖ₑ = 1 := by
   -- The Gaussian is integrable because its integral is `1 ≠ 0`, and it equals its norm.
   have h_one : ∫ x, rexp (-π * q x) = 1 := by simpa using h_gauss.integral_exp_eq pi_pos
-  rw [← ofReal_integral_norm_eq_lintegral_eNorm
-    (.of_integral_ne_zero (h_one.trans_ne one_ne_zero))]
+  rw [← ofReal_integral_norm_eq_lintegral_eNorm (.of_integral_ne_zero (h_one.trans_ne one_ne_zero))]
   simpa using h_one
 
 /-- Suppose `∫ exp (-t q) = (π / t) ^ a` on `V` and `∫ exp (-t q') = (π / t) ^ b` on `W` for all
@@ -400,8 +399,7 @@ lemma volU_pos (j : ℕ) : 0 < volU j := by
 
 section
 
-variable {J J' y} [IsHermitianInvolution J']
-  {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable {J J' y} [IsHermitianInvolution J'] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The Cayley coordinate chart `cayleyChart J` is a measurable map. -/
 @[fun_prop]

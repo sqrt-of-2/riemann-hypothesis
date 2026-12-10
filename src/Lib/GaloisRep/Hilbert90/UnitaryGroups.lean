@@ -508,8 +508,7 @@ namespace New
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L] {σ : Gal(L/K)} {u : 𝔸f L}
 
 /-- The `i`-th iterate of the action of `σ` on finite adeles is the action of `σ ^ i`. -/
-lemma adeleMap_gal_pow (i : ℕ) :
-    adeleMap (σ : L →+* L) ^ i = adeleMap (↑(σ ^ i) : L →+* L) :=
+lemma adeleMap_gal_pow (i : ℕ) : adeleMap (σ : L →+* L) ^ i = adeleMap (↑(σ ^ i) : L →+* L) :=
   (map_pow galAdeleHom σ i).symm
 
 /-- Hilbert's Theorem 90 for finite ideles. Let `σ ∈ Gal(L/K)` have order `n`, and let the finite

@@ -122,8 +122,7 @@ lemma mem_jetRing_of_mem_multiSeriesRing (hF : F ∈ C.multiSeriesRing μ) : F �
   Subring.subset_closure (.inl (.inl hF))
 
 /-- The series `θ(μ_i z)` lies in `jetRing`. -/
-lemma theta_mem_jetRing (i : I) :
-    (taylorVia ιₚ C.θ).subst (linearSeries (μ i)) ∈ C.jetRing μ :=
+lemma theta_mem_jetRing (i : I) : (taylorVia ιₚ C.θ).subst (linearSeries (μ i)) ∈ C.jetRing μ :=
   Subring.subset_closure (.inl (.inr ⟨i, rfl⟩))
 
 /-- The series `g'(μ_i z)`, where `g = -log θ`, lies in `jetRing`. -/
@@ -132,8 +131,7 @@ lemma derivative_negLogTheta_mem_jetRing (i : I) :
   Subring.subset_closure (.inr ⟨i, rfl⟩)
 
 /-- The ring `jetRing` is stable under multiplication by integral constants. -/
-lemma smul_mem_jetRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hF : F ∈ C.jetRing μ) :
-    c • F ∈ C.jetRing μ := by
+lemma smul_mem_jetRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hF : F ∈ C.jetRing μ) : c • F ∈ C.jetRing μ := by
   rw [smul_eq_C_mul]
   exact mul_mem (C.mem_jetRing_of_mem_multiSeriesRing (C.C_mem_multiSeriesRing hc)) hF
 

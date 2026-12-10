@@ -335,9 +335,7 @@ lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det =
   have μ_lt (a : n) (ha : a ∉ Set.range ι) : v (μ a) < v (μ (ι b)) := by
     simpa [μ_apply, μ, inclMatrix_mulVec_apply_of_notMem_range ι lam ha] using h_pos
   refine exists_isAnnihilatingRow_of_max (by rw [inclMatrix_mulVec_vecMul, h_ann]) ?_
-    (fun a ↦ ?_) fun _ ↦ μ_lt
-  · grind
-  · grind
+    (fun a ↦ ?_) fun _ ↦ μ_lt <;> grind
 
 omit [DecidableEq n] in
 /-- Let the block `x'` of the rows `ι` of `x` be invertible, and let `x x'⁻¹` have, in a row `a`
@@ -740,8 +738,7 @@ lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 
     rw [matrixAt_leftMul, hZ, ← hτ, Matrix.map_mul]
     simp
   let τ₀ : descentResidueLevel O.toLevelPlaces O.incl := levelOf.reduction _ _ h
-  have h_red (j) :
-      ((τ j).val * Z j).map (residue _) = (τ₀.val j).val * (Z j).map (residue _) := by
+  have h_red (j) : ((τ j).val * Z j).map (residue _) = (τ₀.val j).val * (Z j).map (residue _) := by
     have h_at : τ₀.val j = GeneralLinearGroup.map (residue _) (τ j) :=
       reduceAt_eq_of_atPlace (hτ j).symm
     simp_all

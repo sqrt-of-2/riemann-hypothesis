@@ -91,8 +91,7 @@ noncomputable abbrev U.mapEnd {σ : R →+* R} (hσ : ∀ x : R, σ (star x) = s
 lemma twistedNorm_conj (τ : G →* G) (p : ℕ) {y : G} (hy : τ^[p] y = y) (δ : G) :
     twistedNorm τ p (y⁻¹ * δ * τ y) = y⁻¹ * twistedNorm τ p δ * y := by
   -- The product telescopes: its `i`-th factor is `(τ^[i] y)⁻¹ * τ^[i] δ * τ^[i + 1] y`.
-  have h_partial (k : ℕ) :
-      twistedNorm τ k (y⁻¹ * δ * τ y) = y⁻¹ * twistedNorm τ k δ * τ^[k] y := by
+  have h_partial (k : ℕ) : twistedNorm τ k (y⁻¹ * δ * τ y) = y⁻¹ * twistedNorm τ k δ * τ^[k] y := by
     induction k with
     | zero => simp [twistedNorm]
     | succ k ih =>

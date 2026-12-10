@@ -594,12 +594,10 @@ lemma eq_top_of_schurMap_eq_leviMonomialValues
       schurMap O τ d c = schurMap O τ d (leviMonomialValues τ ι d a) → c ∈ V) :
     V = ⊤ := by
   -- The block part of a matrix lies in the Levi subgroup if its determinant is a unit.
-  have h_unit_one :
-      IsUnit (eval (vec (1 : Matrix (Fin k) (Fin k) W)) (leviGeneric W τ).det) := by
+  have h_unit_one : IsUnit (eval (vec (1 : Matrix (Fin k) (Fin k) W)) (leviGeneric W τ).det) := by
     simp [RingHom.map_det, show (leviGeneric W τ).map (eval (vec 1)) = 1 from
       leviGeneric_map_eval τ 1]
-  refine eq_top_of_eval_monomial ι d (isHomogeneous_det_leviGeneric τ) hW h_unit_one
-    fun b hb ↦ ?_
+  refine eq_top_of_eval_monomial ι d (isHomogeneous_det_leviGeneric τ) hW h_unit_one fun b hb ↦ ?_
   rw [RingHom.map_det, RingHom.mapMatrix_apply] at hb
   let g : GL (Fin k) W := GeneralLinearGroup.mk'' ((leviGeneric W τ).map (eval b)) hb
   have hg_levi : g ∈ levi W τ := by

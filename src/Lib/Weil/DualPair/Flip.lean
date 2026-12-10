@@ -378,8 +378,7 @@ private lemma Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fi
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E) in
 /-- The module of the idele `𝔪.generator` is the inverse of the number N𝔪 of elements of O_E/𝔪. -/
-lemma Modulus.finIdeleAbs_generator :
-    finIdeleAbs 𝔪.generator = (card 𝔪.ResidueRing : ℝ)⁻¹ := by
+lemma Modulus.finIdeleAbs_generator : finIdeleAbs 𝔪.generator = (card 𝔪.ResidueRing : ℝ)⁻¹ := by
   -- The idele generates the kernel of the reduction of `Ô E` onto `𝔪.ResidueRing`.
   have h_ker : Ideal.span {(⟨𝔪.generator.val, 𝔪.generator_mem⟩ : Ô E)} =
       RingHom.ker 𝔪.reduction := by

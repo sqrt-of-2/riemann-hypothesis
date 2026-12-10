@@ -253,13 +253,11 @@ lemma exists_sub_orthogonal_of_zeroTermFin_ne_zero (D : V.Splitting V₀ p) (M M
     have h_adjoint : star t.val * (kᴴ * (M' * Lᴴ)) = 1 := by
       simpa [Matrix.mul_assoc, star_eq_conjTranspose] using congrArg conjTranspose h_inv
     simp only [mulVec_mulVec, h_adjoint, one_mulVec]
-  refine ⟨Lᴴ *ᵥ v, hL.conjTranspose.mulVec hv_mem,
-    mulVec_injective_of_isUnit t.isUnit.star ?_⟩
+  refine ⟨Lᴴ *ᵥ v, hL.conjTranspose.mulVec hv_mem, mulVec_injective_of_isUnit t.isUnit.star ?_⟩
   simp only [mulVec_sub, ← hv, h_solve, sub_self, mulVec_zero]
 
 /-- The finite part of the embedding of `V₀` in `V`, in the coordinates of the lattices. -/
-noncomputable abbrev _root_.New.Space.Splitting.iFin (D : V.Splitting V₀ p) :
-    Matrix n n₀ (𝔸f E) :=
+noncomputable abbrev _root_.New.Space.Splitting.iFin (D : V.Splitting V₀ p) : Matrix n n₀ (𝔸f E) :=
   D.iAdelic.map snd
 
 /-- The finite part of the isotropic frame, in the coordinates of the lattice. Its columns span the
@@ -520,8 +518,7 @@ lemma mem_zeroTermLattice_iff_selfDualAddChar (D : V.Splitting V₀ p) {w : n₀
 /-- If `L' = zeroTermLattice D` contains the image of the standard lattice under a unitary element,
 the two lattices are equal, because each is its own dual. -/
 lemma zeroTermLattice_eq_map_of_le (D : V.Splitting V₀ p) {g : Gf E n₀}
-    (h_le : (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g) ≤
-      zeroTermLattice D) :
+    (h_le : (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g) ≤ zeroTermLattice D) :
     zeroTermLattice D = (stdLattice E n₀).map (DistribSMul.toAddMonoidHom (n₀ → 𝔸f E) g) :=
   le_antisymm (fun _ hw ↦ (mem_map_stdLattice_iff_selfDualAddChar g).2 fun x hx ↦
     (mem_zeroTermLattice_iff_selfDualAddChar D).1 hw x (h_le hx)) h_le
@@ -666,8 +663,7 @@ lemma GradeZeroPart.card_weight_eq_card_neg_weight (Z : GradeZeroPart V V'' w) (
 
 /-- The splitting of `V` over its weight-zero part `V''` whose isotropic frame `k` consists of the
 basis vectors of positive weight; `inclMatrix E u` has the basis vectors `e_{u j}` as columns. -/
-def GradeZeroPart.splitting (Z : GradeZeroPart V V'' w) :
-    V.Splitting V'' {i : ι // 0 < w i} where
+def GradeZeroPart.splitting (Z : GradeZeroPart V V'' w) : V.Splitting V'' {i : ι // 0 < w i} where
   k := inclMatrix E (Subtype.val : {i : ι // 0 < w i} → ι)
   l := V.J⁻¹ * inclMatrix E (Subtype.val : {i // 0 < w i} → ι)
   i := Z.incl

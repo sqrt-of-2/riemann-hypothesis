@@ -92,8 +92,7 @@ variable {p : ℕ}
 /-- The terms `partnerTerm p j S τ e = (L τ / p ^ e - L τ' - c τ')₊ + (l τ / p ^ e - l τ')₊ - c
 τ / p ^ e`, where `τ' = (-p ^ e) τ`, `L = longRow S`, `c = lowColumns j` and `l = lowBoxes j` (zero
 unless `e ∈ positivePartnerExponents P.d p`), are summable over `e`. -/
-lemma summable_partnerTerm (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) :
-    Summable (partnerTerm p j S τ) := by
+lemma summable_partnerTerm (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) : Summable (partnerTerm p j S τ) := by
   -- Each term is bounded in absolute value by a constant times `1 / p ^ e`.
   refine (hasSum_div_pow_positivePartnerExponents P.d p
     (longRow S τ + D.lowBoxes j τ + D.lowColumns j τ)).summable.of_norm_bounded fun e ↦ ?_
@@ -241,8 +240,7 @@ lemma mul_weight_le_lowBoxes (j : ℕ) (σ : D.Φ) : D.k * (D.weight σ : ℝ) �
 number `D.lowColumns j σ` of columns at `σ` of height below `n_{j+1}` and other than `1` is at most
 `D.weight σ + x ^ 60`, where `x` is the scale `D.x`: there are about `D.weight σ` of height `k` and
 at most `D.gap` of every other height. -/
-lemma lowColumns_le (hj : j < D.m) (σ : D.Φ) :
-    D.lowColumns j σ ≤ (D.weight σ : ℝ) + D.x ^ 60 := by
+lemma lowColumns_le (hj : j < D.m) (σ : D.Φ) : D.lowColumns j σ ≤ (D.weight σ : ℝ) + D.x ^ 60 := by
   -- The size of the rank, as an instance for `D.le_of_hasLogBound`, which compares orders of
   -- magnitude.
   have := D.hasLogUpper_of_le (D.n_mono hj)

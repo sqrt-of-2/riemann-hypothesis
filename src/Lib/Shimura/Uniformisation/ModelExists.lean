@@ -335,8 +335,7 @@ lemma expMap_apply_toRealVectors_eq_torsionPoint_of_two_smul_mem_ker
     (hG : ∀ (c : 𝓞 E) (z : Fin (abelianDim E D.Index) → ℂ),
       u.expMap (G (cmEmbedding c) z) = c • u.expMap z)
     (l : D.Index → Fin (abelianDim E D.Index) → ℂ)
-    (hl : ∀ j : D.Index,
-      u.expMap (l j) = e.torsionPoint (frameTorsionClass 1 (Pi.single j 2⁻¹)))
+    (hl : ∀ j : D.Index, u.expMap (l j) = e.torsionPoint (frameTorsionClass 1 (Pi.single j 2⁻¹)))
     (y : D.Index → E) (hy : 2 • y ∈ (frameTorsionClass 1).ker) :
     u.expMap ((∑ j : D.Index, (coeLM ℝ).flip (2 • l j) ∘ₗ G ∘ₗ .proj j :
         RealVectors E D.Index →ₗ[ℝ] Fin (abelianDim E D.Index) → ℂ) (toRealVectors y)) =

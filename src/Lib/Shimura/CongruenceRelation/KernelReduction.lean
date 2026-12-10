@@ -579,8 +579,7 @@ divide `g` for each `θ j` through `o`. Some `F` vanishes along all `θ j`, and 
 lemma exists_dvd_pow_card_of_sections {O S B J : Type*} [CommRing O] [CommRing S]
     [Algebra O S] [Algebra O k] [CommSemiring B] [Finite J] {o : S →ₐ[O] k} {T : S}
     (θ : J → S →ₐ[O] O) {χ : S →+* B} (hχ : ∀ a : S, o a ≠ 0 → IsUnit (χ a)) {g : B}
-    (hg : ∀ j : J, (∀ a : S, algebraMap O k (θ j a) = o a) →
-      χ (algebraMap O S (θ j T) - T) ∣ g) :
+    (hg : ∀ j : J, (∀ a : S, algebraMap O k (θ j a) = o a) → χ (algebraMap O S (θ j T) - T) ∣ g) :
     ∃ F : S, (∀ j : J, θ j F = 0) ∧
       χ F ∣ g ^ Nat.card {j : J // ∀ a : S, algebraMap O k (θ j a) = o a} := by
   classical
@@ -647,8 +646,7 @@ private lemma exists_spec_map_comp_eq_torsionPoint_of_smul_eq_zero {S : CommAlgC
       w ≫ (d • 𝟙 y.groupScheme) = 0 → ∃ u : W ⟶ specOver V S, u ≫ ι = w)
     {s : AdelicTorsion E D.Index} (hs : d • s = 0) :
     ∃ θ : S →ₐ[V] V, Spec.map (ofHom θ) ≫ ι.left = (e.torsionPoint s).left := by
-  obtain ⟨θ, hθ⟩ : ∃ θ : S →ₐ[V] V,
-      specOver.map θ ≫ ι = toUnit (specOver V V) ≫ e.torsionPoint s :=
+  obtain ⟨θ, hθ⟩ : ∃ θ : S →ₐ[V] V, specOver.map θ ≫ ι = toUnit (specOver V V) ≫ e.torsionPoint s :=
     specOver.map_bijective.surjective.exists.mp (ι_lift _ (by simp [hs, ← map_smul]))
   exact ⟨θ, by simpa [specOver.map, OverMorphism.ext_iff] using hθ⟩
 
@@ -880,8 +878,7 @@ lemma exists_param_pow_card_eq_zero (hw : D.IsGoodAt (ker x.baseHom))
     let T : Submodule (𝓞 E) (AdelicTorsion E D.Index) :=
       torsionBySet (𝓞 E) (AdelicTorsion E D.Index) (ker x.baseHom)
     ∃ ν : T →+ placeTorsion x k,
-      (∃ s ∈ T, s ≠ 0 ∧
-        toUnit ((Over.map (specMap φ)).obj (specOver k k)) ≫ e.torsionPoint s = 0) ∧
+      (∃ s ∈ T, s ≠ 0 ∧ toUnit ((Over.map (specMap φ)).obj (specOver k k)) ≫ e.torsionPoint s = 0) ∧
       ∀ (B : Type) [CommRing B] [IsLocalRing B] [Algebra k B] (z : placeTorsion x B)
         (π : B →ₐ[k] k), ∃ t : B,
         π t = 0 ∧

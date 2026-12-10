@@ -175,8 +175,7 @@ variable (S) in
 `New.Filling.IsResidueDomain` (one exists for admissible data) and lie in the cut at every infinite
 place `v`, that is, `besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)`. -/
 def boxedPoints : Set (InfinitePlace E → 𝔰.G₁) :=
-  {y ∈ S.reducedPoints S.residueDomain |
-    ∀ v : InfinitePlace E, InCut (y v) S.b}
+  {y ∈ S.reducedPoints S.residueDomain | ∀ v : InfinitePlace E, InCut (y v) S.b}
 
 /-- A boxed point `y` lies in the cut at every infinite place `v`, that is,
 `besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)`. -/

@@ -178,8 +178,7 @@ open ComplexConjugate Submodule LinearMap Finset
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {S : Type*} [CommSemiring S] [Algebra S ℂ]
-  {G : Type*} [Group G] {χ ψ f : G → ℂ}
+variable {S : Type*} [CommSemiring S] [Algebra S ℂ] {G : Type*} [Group G] {χ ψ f : G → ℂ}
 
 /-! ### The algebra spanned by the characters -/
 
@@ -541,8 +540,7 @@ lemma exists_isExpansionFamily : ∃ (n : ℕ) (χ : Fin n → G → ℂ), IsExp
     fun {φ} hφ ↦ funext fun g ↦ ?_⟩
   let Φ : TauCeti.ClassFunction ℂ G := ⟨φ, TauCeti.ClassFunction.mem_iff.2 hφ⟩
   have h_pair (i : Fin (Fintype.card (ConjClasses G))) :
-      TauCeti.ClassFunction.characterPairing
-          (TauCeti.ClassFunction.ofCharacter (ρ (e.symm i))) Φ =
+      TauCeti.ClassFunction.characterPairing (TauCeti.ClassFunction.ofCharacter (ρ (e.symm i))) Φ =
         classInner (χ i) φ := by
     rw [TauCeti.ClassFunction.characterPairing_apply, classInner, finMean,
       finsum_eq_sum_of_fintype, div_eq_inv_mul]

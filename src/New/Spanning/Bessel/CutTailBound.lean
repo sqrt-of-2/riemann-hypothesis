@@ -55,7 +55,6 @@ variable {𝔰 : Shape} {I : Type} {ε : 𝔰.BesselIndex → ℤˣ} [Fintype I]
   [p : UnitarySignFrame 𝔰 ε] {rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ} {l : HCParam ε}
   {A L : ℕ}
 
-
 private lemma measurable_norm_U {ι : Type*} [Fintype ι] [DecidableEq ι] {J : Matrix ι ι ℂ} :
     Measurable fun g : U J ↦ ‖g.val.val‖ :=
   (Units.continuous_val.comp continuous_subtypeVal).norm.measurable
@@ -121,8 +120,7 @@ lemma formalDegree_mul_lintegral_decay_le {M : ℕ} (hM : M = 9 * 𝔰.r ^ 2) :
   have hb0 : 0 ≤ b := zero_le_one.trans hb1
   have hr : 0 < 𝔰.r ^ 2 := pow_pos Fintype.card_pos 2
   have h_deg : 0 ≤ l.formalDegree := (formalDegree_pos h_gap).le
-  have h1 : ENNReal.ofReal l.formalDegree *
-        (∫⁻ g : 𝔰.G₁, ENNReal.ofReal ((2 / ‖g.val.val‖) ^ M)) ≤
+  have h1 : ENNReal.ofReal l.formalDegree * (∫⁻ g : 𝔰.G₁, ENNReal.ofReal ((2 / ‖g.val.val‖) ^ M)) ≤
       ENNReal.ofReal (b ^ (50 * 𝔰.r ^ 2 + 1) * 2 ^ M) :=
     (lintegral_const_mul_le _ _).trans <|
       (lintegral_congr fun g ↦ (ofReal_mul h_deg).symm).trans_le <|
@@ -226,8 +224,7 @@ lemma scaledBesselLength_pow_mul_enorm_besselAverage_le (h_gap : l.HasLargeGap A
   · rw [scaledBesselLength, max_eq_right h_large]
     have h_norm_pos : 0 < ‖g.val.val‖ := one_pos.trans_le (U.one_le_norm g)
     calc (besselLength y / b ^ (6 * 𝔰.n)) ^ i * ‖l.dsCoeffInFrame g‖
-        ≤ (‖g.val.val‖ / 2) ^ i *
-            ((2 / ‖g.val.val‖) ^ i * (2 / ‖g.val.val‖) ^ (9 * 𝔰.r ^ 2)) :=
+        ≤ (‖g.val.val‖ / 2) ^ i * ((2 / ‖g.val.val‖) ^ i * (2 / ‖g.val.val‖) ^ (9 * 𝔰.r ^ 2)) :=
           mul_le_mul (pow_le_pow_left₀ (zero_le_one.trans h_large) h_size i)
             (h_decay i hi) (norm_nonneg _) (pow_nonneg (div_nonneg h_norm_pos.le zero_le_two) i)
       _ = (2 / ‖g.val.val‖) ^ (9 * 𝔰.r ^ 2) := by
@@ -510,8 +507,7 @@ lemma exists_isDecayMajorant_besselAverage {f m : ℕ} {b : ℝ} {x : 𝔰.G₁}
       (lintegral_decay_le_besselBallVolume x y)
   have h_integral : a * ∫⁻ y, ‖c‖ₑ * Φ y ∂besselQuotMeasure ≤
       .ofReal (b ^ (400 * 𝔰.r ^ 2)) * card I :=
-    bound_mul_lintegral_besselAverage_majorant_le h_gap hL h_volume hb_large hm hL_le hc
-      hφ_meas
+    bound_mul_lintegral_besselAverage_majorant_le h_gap hL h_volume hb_large hm hL_le hc hφ_meas
   exact ⟨fun y ↦ ‖c‖ₑ * Φ y, a,
     { measurable := measurable_const.mul hΦ_meas
       fixesLeft s hs y := congrArg (‖c‖ₑ * ·) (lintegral_besselGraph_mul_eq φ hs y)

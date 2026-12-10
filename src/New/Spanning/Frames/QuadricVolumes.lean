@@ -81,8 +81,7 @@ lemma mem_vecsOfSize_of_floorBasis_mulVec {x : Fin 2 ⊕ FloorPairs b m ⊕ ι �
 distinct vectors each, disjoint from each other and from the basis of X', which `F.freeIndex`
 indexes: the three index maps together form an injective map. -/
 lemma exists_blocks (Γ : Gauge F) :
-    ∃ blk₁ blk₂ : Fin F.blockRank → ι,
-      Function.Injective (F.freeIndex ⊕ᵥ (blk₁ ⊕ᵥ blk₂)) := by
+    ∃ blk₁ blk₂ : Fin F.blockRank → ι, Function.Injective (F.freeIndex ⊕ᵥ (blk₁ ⊕ᵥ blk₂)) := by
   have h_room : 2 * F.blockRank ≤ Fintype.card ι := Γ.two_mul_blockRank_le
   let e : Fin (Fintype.card ι) ≃ ι := (Fintype.equivFin ι).symm
   refine ⟨fun i ↦ e ⟨Fintype.card ι - 2 * F.blockRank + i, by lia⟩,
@@ -254,8 +253,7 @@ lemma lintegral_heisenbergElem_skewMeasure_le {Φ : T.G → ℝ≥0∞} {Ψ : (�
     (hΦ : ∀ t : ({k : 𝔰.BesselIndex // a + 1 ≤ floorOf k} → A) × skewAdjoint A,
       Φ (heisenbergElem a t) ≠ 0 →
         (∃ w : 𝔰.BesselIndex → A,
-          CongrBelow a
-            (((heisenbergElem (T := T) a t)⁻¹.val.val - 1) *ᵥ Pi.single (eStar a) 1) w ∧
+          CongrBelow a (((heisenbergElem (T := T) a t)⁻¹.val.val - 1) *ᵥ Pi.single (eStar a) 1) w ∧
           u⁻¹.val • w ∈ Γ.vecsOfSize j) ∧
         Φ (heisenbergElem a t) ≤ C * Ψ (u⁻¹.val • inclMatrix A Subtype.val *ᵥ t.1))
     (v : {k : 𝔰.BesselIndex // a + 1 ≤ floorOf k} → A) :
@@ -296,8 +294,7 @@ lemma lintegral_heisenbergMeasure_le {Φ : T.G → ℝ≥0∞} {Ψ : (𝔰.Besse
     (hΦ : ∀ t : ({k : 𝔰.BesselIndex // a + 1 ≤ floorOf k} → A) × skewAdjoint A,
       Φ (heisenbergElem a t) ≠ 0 →
         (∃ v : 𝔰.BesselIndex → A,
-          CongrBelow a
-            (((heisenbergElem (T := T) a t)⁻¹.val.val - 1) *ᵥ Pi.single (eStar a) 1) v ∧
+          CongrBelow a (((heisenbergElem (T := T) a t)⁻¹.val.val - 1) *ᵥ Pi.single (eStar a) 1) v ∧
           u⁻¹.val • v ∈ Γ.vecsOfSize j) ∧
         Φ (heisenbergElem a t) ≤ C * Ψ (u⁻¹.val • inclMatrix A Subtype.val *ᵥ t.1))
     (hB : F.floorModulus a u * (Γ.loss ^ (j + 2) * I) ≤ B := by

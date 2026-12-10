@@ -102,8 +102,7 @@ variable (K) in
 def chosenRoot : K := Classical.epsilon fun x : K ↦ P.aeval x = 0
 
 omit [Finite k] in
-theorem aeval_chosenRoot {P : k[X]} {x : K} (hx : P.aeval x = 0) :
-    P.aeval (chosenRoot K P) = 0 :=
+theorem aeval_chosenRoot {P : k[X]} {x : K} (hx : P.aeval x = 0) : P.aeval (chosenRoot K P) = 0 :=
   Classical.epsilon_spec (p := fun x : K ↦ P.aeval x = 0) ⟨x, hx⟩
 
 omit [Finite k] in
@@ -116,8 +115,7 @@ theorem chosenRoot_X_sub_C (a : k) : chosenRoot K (X - C a) = algebraMap k K a :
 where `d = deg P`, `x = chosenRoot K P` and `θ_x` is formed with `Q = |k| ^ d`. -/
 def greenTau : Hall k :=
   (-1 : ℂ) ^ P.natDegree •
-    (greenCuspidal k (thetaChar T (Nat.card k ^ P.natDegree) (chosenRoot K P))).rankPart
-      P.natDegree
+    (greenCuspidal k (thetaChar T (Nat.card k ^ P.natDegree) (chosenRoot K P))).rankPart P.natDegree
 
 open scoped Classical in
 /-- The multiplicative map c ↦ Ξ_c: the product, by parabolic induction, of τ_P over the monic
@@ -228,8 +226,7 @@ variable [IsFaithfulMulChar K T]
 /-- Let `T` be faithful (`New.IsFaithfulMulChar`) and `a` a unit of the finite field `k`. If θ_a,
 formed with Q = |k|, is trivial on the units of `k`, then `a = 1`. -/
 lemma eq_one_of_thetaChar_algebraMap_eq_one {a : kˣ}
-    (h_theta_one :
-      ∀ y : kˣ, thetaChar T (Nat.card k) (algebraMap k K a) (algebraMap k K y) = 1) :
+    (h_theta_one : ∀ y : kˣ, thetaChar T (Nat.card k) (algebraMap k K a) (algebraMap k K y) = 1) :
     a = 1 := by
   set e := T.thetaExponent (Nat.card k - 1) (algebraMap k K a)
   have hTa := T.apply_eq_exp_pow_thetaExponent (sub_ne_zero_of_lt one_lt_card)
@@ -248,8 +245,7 @@ lemma eq_one_of_thetaChar_algebraMap_eq_one {a : kˣ}
     rw [← card_units, ← IsCyclic.exponent_eq_card]
     exact Monoid.exponent_dvd_of_forall_pow_eq_one h_pow
   -- Hence `T a`, the `e`-th power of a root of unity of that order, is `1`.
-  have h_prim :
-      IsPrimitiveRoot (exp (2 * Real.pi * I / (Nat.card k - 1 : ℕ))) (Nat.card k - 1) :=
+  have h_prim : IsPrimitiveRoot (exp (2 * Real.pi * I / (Nat.card k - 1 : ℕ))) (Nat.card k - 1) :=
     isPrimitiveRoot_exp _ (sub_ne_zero_of_lt one_lt_card)
   rw [(h_prim.pow_eq_one_iff_dvd e).mpr h_dvd] at hTa
   exact val_eq_one.mp (h_one hTa)

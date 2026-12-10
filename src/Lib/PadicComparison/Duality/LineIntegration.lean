@@ -143,8 +143,7 @@ def extendToZeros :
 /-- The defining property of `I.extendToZeros Θ q x`: its image under `I.zerosEquiv Θ q` is the
 pull-back of `x` along the section `q`. -/
 lemma zerosEquiv_extendToZeros (x : TotalH (abCoker (ℓ • 𝟙 (g ⋙ relFreeAb I.topPoints)))
-  Θ.functor) :
-    I.zerosEquiv Θ q (I.extendToZeros Θ q x) = pullbackAlong (I.atSectionMod q) x :=
+  Θ.functor) : I.zerosEquiv Θ q (I.extendToZeros Θ q x) = pullbackAlong (I.atSectionMod q) x :=
   (I.zerosEquiv Θ q).apply_symm_apply _
 
 /-- Let `I` be a family of ideals on the points of a functor `X` on tests, `q` a section of `X`
@@ -171,8 +170,7 @@ lemma extendToZeros_naturality {C' : Type 1} [Category C'] (φ : C' ⥤ C) (K : 
   have R_atSectionMod := mapThenComp_pullbackAlong b (I.atSectionMod q) x
   -- `zerosEquiv K q'` of the left side is `R` of the pull-back of `x` along `q`, restricted
   have h_left :=
-    R_zerosEquiv.symm.trans
-      ((congrArg R (I.zerosEquiv_extendToZeros Θ q x)).trans R_atSectionMod)
+    R_zerosEquiv.symm.trans ((congrArg R (I.zerosEquiv_extendToZeros Θ q x)).trans R_atSectionMod)
   -- and so is `zerosEquiv K q'` of the right side (`(R x :)`: elaborate `R x` on its own)
   have h_right := I.zerosEquiv_extendToZeros K q' (R x :)
   apply (I.zerosEquiv K q').injective
@@ -322,8 +320,7 @@ lemma exists_move_kernel (K : TorsionCoeff g)
         ∀ (C' : Type 1) [Category C'] (φ : C' ⥤ C) (Θ : Theory (φ ⋙ g))
           (T : TotalH ((restrictAlong φ).obj K.functor) Θ.functor)
           (w : TotalH (φ ⋙ g ⋙ relFreeAb I.topPoints) Θ.functor),
-          mapThenComp (restrictAlong φ) T δ =
-              pullbackAlong (φ.whiskerLeft (I.atSection (t q))) w →
+          mapThenComp (restrictAlong φ) T δ = pullbackAlong (φ.whiskerLeft (I.atSection (t q))) w →
             mapThenComp (restrictAlong φ) T δ' =
               pullbackAlong (φ.whiskerLeft (I.atSection (t q')))
                 (foldr d (fun (j : Fin d) ↦ comp.flip (Θ.etaAt (φ.whiskerLeft
@@ -340,8 +337,7 @@ lemma exists_move_kernel (K : TorsionCoeff g)
     simp only [forall_fin_succ_pi]
     intro x q x' q' δ₀
     have t_congr_tail : ∀ {r r' : Fin d → (projLineAlong g).sections} (c : C),
-        (∀ j : Fin d, (r j).val c = (r' j).val c) →
-          (t (cons x r)).val c = (t (cons x r')).val c :=
+        (∀ j : Fin d, (r j).val c = (r' j).val c) → (t (cons x r)).val c = (t (cons x r')).val c :=
       fun c hr ↦ t_congr c (cases rfl hr)
     -- the induction hypothesis moves the last `d` coordinates, with first coordinate `x`
     obtain ⟨δ, hδ⟩ := ih (fun r ↦ t (cons x r)) t_congr_tail q q' δ₀

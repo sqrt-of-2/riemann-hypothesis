@@ -160,8 +160,7 @@ instance : CommSemiring (LocInt w) := CommRing.toCommSemiring
 
 /-- The residue field of the completion E_w of E at the finite place w. -/
 @[instance_reducible]
-def ResField : Type _ := IsLocalRing.ResidueField (LocInt w)
-  deriving Field, Algebra (𝓞 E)
+def ResField : Type _ := IsLocalRing.ResidueField (LocInt w) deriving Field, Algebra (𝓞 E)
 
 /-- The absolute norm of the prime ideal w, that is, the order of its residue field. -/
 abbrev FinPlace.q : ℕ := w.asIdeal.absNorm

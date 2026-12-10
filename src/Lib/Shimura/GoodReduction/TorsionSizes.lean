@@ -116,8 +116,7 @@ structure HasGoodReduction (χ : V → ℂ) (v : Valuation ℂ ℝ≥0) (r : ℕ
 /-- For the size function φ of every twisted theta function of degree B, (sup φ)² ≤ C · sup_x
 φ(x) φ(x + w), x over the torsion points. -/
 def LatticeForm.HasShiftBound (w : ↥(torsionPoints L)) (C : ℝ≥0) : Prop :=
-  ∀ φ ∈ B.sizes v, ∀ y : ↥(torsionPoints L),
-    φ y ^ 2 ≤ C * ⨆ x : ↥(torsionPoints L), φ x * φ (x + w)
+  ∀ φ ∈ B.sizes v, ∀ y : ↥(torsionPoints L), φ y ^ 2 ≤ C * ⨆ x : ↥(torsionPoints L), φ x * φ (x + w)
 
 open LatticeForm
 
@@ -410,8 +409,7 @@ function of type `(B, χ)`. -/
 lemma exists_torsion_thetaShift_mul_mem {ζ : V → ℂ} (hB : IsAppellHumbert B χ)
     (h_pos : IsPosRiemann B) (hζ : IsAppellHumbert B' ζ) (hf : f ∈ B'.thetaSpace ζ)
     (hg : g ∈ (B + -B').thetaSpace (χ * ζ⁻¹)) (t : torsionPoints L) :
-    ∃ u : torsionPoints L,
-      B'.thetaShift (u - t) f * (B + -B').thetaShift u g ∈ B.thetaSpace χ := by
+    ∃ u : torsionPoints L, B'.thetaShift (u - t) f * (B + -B').thetaShift u g ∈ B.thetaSpace χ := by
   -- With `E`, `E'` the Riemann forms of `B`, `B'`, solve `E(u, ·) = E'(t, ·)`. If `r • t ∈ L`,
   -- then `r • u` lies in the dual lattice of `B`, so `u` is torsion.
   obtain ⟨N, hN, hNL⟩ := hB.exists_nsmul_mem_of_mem_dualLattice (hp := h_pos)
@@ -493,8 +491,7 @@ functions of type (B, χ), then it holds in degree B'. -/
 lemma LatticeForm.HasShiftBound.of_isPosRiemann_sub (h_ample : IsAmpleType B χ)
     (h_pos : IsPosRiemann (B + -B'))
     (h_shift : ∀ f ∈ B.thetaSpace χ, ∀ y : ↥(torsionPoints L),
-      B.sizeAt v f y ^ 2 ≤
-        C * ⨆ x : ↥(torsionPoints L), B.sizeAt v f x * B.sizeAt v f (x + w)) :
+      B.sizeAt v f y ^ 2 ≤ C * ⨆ x : ↥(torsionPoints L), B.sizeAt v f x * B.sizeAt v f (x + w)) :
     B'.HasShiftBound v w C := by
   -- Let `φ` be the size of `f`, of degree `B'` and multiplier `ζ`, and `σ` the size of a nonzero
   -- `g` of degree `B - B'` and multiplier `χ / ζ`. Apply `sizeAt_sq_mul_sizeAt_sq_le`, take the

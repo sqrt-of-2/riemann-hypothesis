@@ -30,9 +30,7 @@ def upperBlocks : Submodule k (Matrix n n k) :=
 
 /-- A matrix `Z` lies in `upperBlocks ε` if and only if `ε * Z = Z` and
 `Z * ε = 0`. -/
-lemma mem_upperBlocks_iff {Z : Matrix n n k} :
-    Z ∈ upperBlocks ε ↔ ε * Z = Z ∧ Z * ε = 0 :=
-  Iff.rfl
+lemma mem_upperBlocks_iff {Z : Matrix n n k} : Z ∈ upperBlocks ε ↔ ε * Z = Z ∧ Z * ε = 0 := Iff.rfl
 
 /-- An upper right block `Y` (that is, `ε Y = Y` and `Y ε = 0`) satisfies `Y Z = 0` for every matrix
 `Z` with `ε Z = Z`. -/

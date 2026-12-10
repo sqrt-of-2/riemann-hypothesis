@@ -197,8 +197,7 @@ lemma card_dual_cocycles_le_of_trivial [Finite M] {d : ℕ}
   let e := Module.finBasis (ZMod l) M
   -- `K`: the cocycles in `Ωˣ` killed by `l`; Kummer theory counts them.
   let K : Submodule ℤ ↥(Z1 (unitsModule Γ).ρ) := (l : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker
-  have K_card :
-      Nat.card K = l ^ 2 * Nat.card (valRingBelow k A ⧸ span {(l : valRingBelow k A)}) :=
+  have K_card : Nat.card K = l ^ 2 * Nat.card (valRingBelow k A ⧸ span {(l : valRingBelow k A)}) :=
     IsLocalGalois.card_ker_natCast_Z1_unitsModule l
   have : Finite K := IsLocalGalois.finite_ker_natCast_Z1_unitsModule (k := k) (A := A) l
   -- The values of a cocycle at the basis vectors are cocycles in `Ωˣ` killed by `l`.

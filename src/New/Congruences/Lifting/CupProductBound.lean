@@ -1114,8 +1114,7 @@ lemma p_pow_mul_z_pow_mem_liftIdeal_of_le {S : PairingSide O} {r c κ m n : ℕ}
   | refl => exact mem_of_dvd _ (mul_dvd_mul_right (pow_dvd_pow _ (by lia)) _) h_mem
   | @step n _ ih =>
     -- The step costs `v_p(n + 1) + 1`, and `v_p((n + 1)!) = v_p(n + 1) + v_p(n!)`.
-    have h_pred : (p : Ainf) ^ (c + padicValNat p (n + 1) + 1) * k.z.val ^ n ∈
-        S.liftIdeal r 0 i :=
+    have h_pred : (p : Ainf) ^ (c + padicValNat p (n + 1) + 1) * k.z.val ^ n ∈ S.liftIdeal r 0 i :=
       p_pow_mul_z_pow_pred_mem_liftIdeal n.succ_pos h_mem
     rw [padicValNat_factorial_succ] at h_cost
     grind
@@ -1282,8 +1281,7 @@ lemma killsCokernel_zero_of_jumps_le {S : PairingSide O} {ω ω' J κ : ℕ} {i 
   -- Start from a power `z ^ a` in the ideals modulo `p ^ (κ + 1)`, come back through the `J`
   -- letters, remove the power of `z` that is left, and use Nakayama's lemma.
   obtain ⟨a, ha_mem, ha_le⟩ : ∃ a : ℕ,
-      (∀ j : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 j) ∧
-        (p - 1) * a ≤ k.e * (ω + κ) :=
+      (∀ j : Letter, k.z.val ^ a ∈ S.liftIdeal (p ^ (κ + 1)) 0 j) ∧ (p - 1) * a ≤ k.e * (ω + κ) :=
     exists_z_pow_mem_liftIdeal h_jumps κ
   obtain ⟨c, n, h_mem, hc_le, hn_le⟩ : ∃ c n : ℕ,
       (p : Ainf) ^ c * k.z.val ^ n ∈ S.liftIdeal (p ^ (κ + 1)) 0 i ∧

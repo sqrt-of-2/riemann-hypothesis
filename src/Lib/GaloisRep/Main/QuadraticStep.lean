@@ -451,8 +451,7 @@ lemma exists_isQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMF
     symmetrise_sqrtChar_apply_eq_zero_iff hb hb_conj hb_ne (by simp [hi, ht]) g
   have h_dec {A : ClosurePlace} {w : FinPlace E} (hA : IsPlaceOver A w)
       (hw : 2 ∈ w.asIdeal ∨ ↑n ∈ w.asIdeal) : decompGroup Gal(Ω/E) A ≤ ker (symmetrize χ) :=
-    fun g hg ↦ (h_sym g).mpr <|
-      apply_sqrt_eq_self_of_mem_pow hA (hk w) hg hy (u := 1) (by grind)
+    fun g hg ↦ (h_sym g).mpr <| apply_sqrt_eq_self_of_mem_pow hA (hk w) hg hy (u := 1) (by grind)
   obtain ⟨h_local, -, h_unif⟩ :=
     P.isPlaceOver_placeOver.isLocalGalois_and_residueCard_eq_and_isUniformizer Gal(Ω/E)
   obtain ⟨σ, hσ_inertia, hσ⟩ := h_local.exists_inertia_smul_eq_of_pow_eq

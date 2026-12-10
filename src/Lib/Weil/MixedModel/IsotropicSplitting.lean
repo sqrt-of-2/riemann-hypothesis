@@ -646,8 +646,7 @@ lemma ActsOnFrame.inv {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
 coordinate. -/
 lemma lCoord_mul_inv_adeleMatrix (hk : D.ActsOnFrame g a) :
     D.lCoord * g⁻¹.adeleMatrix = aᴴ * D.lCoord := by
-  simpa [lCoord, adeleMatrix_inv, Matrix.mul_assoc] using
-    congrArg (fun M ↦ Mᴴ * stdForm E s) hk
+  simpa [lCoord, adeleMatrix_inv, Matrix.mul_assoc] using congrArg (fun M ↦ Mᴴ * stdForm E s) hk
 
 /-- If an element `g` of `G E s` acts on the adelic frame `kAdelic` by an invertible `a`
 (`g k = k a`), then `g` multiplies the `l`-coordinate by `a⁻ᴴ`: `lCoord g = a⁻ᴴ lCoord`. -/
@@ -904,8 +903,7 @@ lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
       -- The coefficients of `k X l` and `k a lᴴ Yᴴ ε₀ Y l` agree as `j⁻¹ j = 1` and
       -- `2⁻¹ + 2⁻¹ = 1`.
       have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by grind
-      match_scalars <;>
-        simp [hj, ← neg_add, (toAdele_half_add_half (E := E))]
+      match_scalars <;> simp [hj, ← neg_add, (toAdele_half_add_half (E := E))]
   · -- The matrix of `g₀` is the `V₀`-block of `g`.
     simp [g₀, hg, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_add]
 

@@ -217,8 +217,7 @@ theorem exists_hasNormalForm_jetSeries [Fintype n] [DecidableEq n] {ε : n → �
   have h_factor : c * P.jetScale s = c * P.periodFactor s * (P.areaScale / P.cmPeriod) := by
     rw [jetScale, mul_assoc, mul_div_assoc]
   rw [h_factor, V.jetSeries_mul_eq_rescale, map_rescale, h_series]
-  exact ⟨ϖ, _, hϖ,
-    (h_normalForm_thetaProd u m h_resolution h_integral H hH).rescale ⟨_, h_scale⟩⟩
+  exact ⟨ϖ, _, hϖ, (h_normalForm_thetaProd u m h_resolution h_integral H hH).rescale ⟨_, h_scale⟩⟩
 
 variable [Fintype n] [DecidableEq n] [PadicPlace p] {n' : Type} [Fintype n'] [DecidableEq n']
   {κ : P.Φ s → ℕ → ℕ} {f : 𝒮 ((stdSpace (E P s) n).hom (stdSpace (E P s) n'))} {c : ℂ}

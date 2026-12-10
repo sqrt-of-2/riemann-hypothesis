@@ -775,8 +775,7 @@ lemma New.classSum_eq_mul_normDensity [WeilData E] [DecidableEq κ] (h_card : 3 
     (∀ h : Gf E κ, Summable (σ h)) ∧
     ((classSum stdRatPoints K fun h : Gf E κ ↦ (∑' x : κ → E, σ h x : NNReal) : ℝ) : ℂ) =
       (classSum stdRatPoints K 1 * √√|NumberField.discr E| *
-        ∏ v : InfinitePlace E,
-          π ^ card κ / (card κ - 1)! * (Φ v α).re ^ (card κ - 1) : ℝ) *
+        ∏ v : InfinitePlace E, π ^ card κ / (card κ - 1)! * (Φ v α).re ^ (card κ - 1) : ℝ) *
         normDensity Φ₀ α := by
   intro σ
   obtain ⟨h_summable, sum_left, h_int⟩ :=

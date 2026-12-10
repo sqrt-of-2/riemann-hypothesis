@@ -833,8 +833,7 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
   have h_field : (fixedFieldOf (decompGroup U A)).toSubfield =
       (fixedFieldOf (V : Subgroup (decompGroup Γ A))).toSubfield := by
     ext x
-    exact ⟨fun hx ⟨⟨g, hgA⟩, hgU⟩ ↦ hx ⟨⟨g, hgU⟩, hgA⟩,
-      fun hx ⟨⟨g, hgU⟩, hgA⟩ ↦ hx ⟨⟨g, hgA⟩, hgU⟩⟩
+    exact ⟨fun hx ⟨⟨g, hgA⟩, hgU⟩ ↦ hx ⟨⟨g, hgU⟩, hgA⟩, fun hx ⟨⟨g, hgU⟩, hgA⟩ ↦ hx ⟨⟨g, hgA⟩, hgU⟩⟩
   have h_res_eq : residueCard (fixedFieldOf (decompGroup U A)) A =
       residueCard (fixedFieldOf (V : Subgroup (decompGroup Γ A))) A :=
     congr(residueCard $h_field A)

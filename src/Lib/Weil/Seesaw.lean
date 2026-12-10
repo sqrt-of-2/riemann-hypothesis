@@ -463,8 +463,7 @@ lemma Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
       exact h_sub S.x⁻¹.val (toAdele ∘ ξ)
     simp_all
   have h_mem (ξ : n → E) : ξ ∘ e.symm ∈ V'.baseLattice ↔ ξ ∈ V.baseLattice := by
-    change (∀ j : m, (V'.vecAtPoint (ξ ∘ e.symm) j).2 ∈ Ô E) ↔
-      ∀ i : n, (V.vecAtPoint ξ i).2 ∈ Ô E
+    change (∀ j : m, (V'.vecAtPoint (ξ ∘ e.symm) j).2 ∈ Ô E) ↔ ∀ i : n, (V.vecAtPoint ξ i).2 ∈ Ô E
     rw [h_vec]
     exact ⟨fun h i ↦ by simpa only [Function.comp_apply, Equiv.symm_apply_apply] using h (e i),
       fun h j ↦ h (e.symm j)⟩
@@ -642,8 +641,7 @@ lemma Exchange.integral_kernel_mul_forms_eq_integral_periodPairing
       N.weightFn g * modKernel T' S' a' b' 𝔪 Ψ' p (N.comparisonMap g) x =
         M.weightFn x * modKernel S T a b 𝔪 Ψ Q g (M.comparisonMap x)) :
     ∫ g : G E s, ∫ x : G E s', N.weightFn g * y g *
-        (modKernel T' S' a' b' 𝔪 Ψ' p (N.comparisonMap g) x * f x)
-          ∂S'.quotMeasure ∂S.quotMeasure =
+        (modKernel T' S' a' b' 𝔪 Ψ' p (N.comparisonMap g) x * f x) ∂S'.quotMeasure ∂S.quotMeasure =
       ∫ r : GInf E t, α r * periodPairing hk' M r f U := by
   -- By Fubini the integral over `g` may be taken inside; by the kernel identity it is then the
   -- lift of `y` with datum `Q` at `M.comparisonMap x`.
@@ -658,8 +656,7 @@ lemma Exchange.integral_kernel_mul_forms_eq_integral_periodPairing
   have h_rhs :
       ∫ r : GInf E t, α r * periodPairing hk' M r f U =
         ∫ x : G E s', ∫ r : GInf E t,
-          α r * (M.weightFn x * f x * U (M.comparisonMap x * (r, 1)))
-            ∂volume ∂S'.quotMeasure := by
+          α r * (M.weightFn x * f x * U (M.comparisonMap x * (r, 1))) ∂volume ∂S'.quotMeasure := by
     calc ∫ r : GInf E t, α r * periodPairing hk' M r f U
         = ∫ r : GInf E t, ∫ x : G E s',
             α r * (M.weightFn x * f x * U (M.comparisonMap x * (r, 1))) ∂S'.quotMeasure :=

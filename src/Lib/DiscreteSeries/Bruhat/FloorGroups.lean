@@ -520,8 +520,7 @@ lemma conj_mem_unipotentBelow (hσ : σ ∈ floorGroup l) (hg : g ∈ unipotentB
     · exact mem_floorGroup.1 (inv_mem hσ) i j hj
     · have hi := floorOf_level_cases i
       dsimp only at hij
-      exact apply_eq_one_apply_of_mem_floorGroup (inv_mem hσ) i j
-        (.inl ⟨by grind, by grind⟩)
+      exact apply_eq_one_apply_of_mem_floorGroup (inv_mem hσ) i j (.inl ⟨by grind, by grind⟩)
   conj_mem_unitriangular (d := σ⁻¹.val) h_tri hg
 
 /-- The fixer `H_{l+1}` of the floors up to `l` normalises the step `𝒩_l = H_l ∩ 𝒩_{<l+1}`. -/
@@ -544,8 +543,7 @@ lemma superdiag_conj_eq (hg : g ∈ unipotentBelow l) (hs : s ∈ floorGroup (l 
       apply_eq_one_apply_of_mem_floorGroup hs _ k (.inl (by grind))
     have h_col (k : 𝔰.BesselIndex) : s⁻¹.val k (𝔰.besselFrame a.succ) =
         (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) k (𝔰.besselFrame a.succ) :=
-      apply_eq_one_apply_of_mem_floorGroup (inv_mem hs) k _
-        (.inr (by grind))
+      apply_eq_one_apply_of_mem_floorGroup (inv_mem hs) k _ (.inr (by grind))
     simp only [Subgroup.coe_mul, Units.val_mul, Matrix.mul_apply, h_row, h_col]
     simp [Matrix.one_apply, besselFrame_castSucc]
   · -- Both matrices lie in `unipotentBelow l`, where this entry vanishes.
@@ -620,8 +618,7 @@ the frame vector `f_b` vanishes in the rows of floor below `b` and is that of `�
 rows. -/
 lemma floorGroup_apply_besselFrame (hσ : σ ∈ floorGroup b)
     (hs : s ∈ partialUnitriangularGroup (b + 1)) (i : 𝔰.BesselIndex) :
-    σ.val i (𝔰.besselFrame b) =
-      if floorOf i < b then 0 else (σ * s).val i (𝔰.besselFrame b) := by
+    σ.val i (𝔰.besselFrame b) = if floorOf i < b then 0 else (σ * s).val i (𝔰.besselFrame b) := by
   split_ifs with hi
   · rw [apply_eq_one_apply_of_mem_floorGroup hσ i _ (.inl ⟨hi, hi.trans_le b.is_le⟩),
       one_apply_ne (by grind)]
@@ -705,8 +702,7 @@ lemma commute_weylOn {p : ℕ → A} (hP : ∀ a : ℕ, P a → a < l) (hs : s �
 @[simp]
 lemma weylElem_zero : (weylElem 0 p : T.G) = 1 := by
   ext i k
-  exact weylOn_apply_of_not_swapped i
-    (by simp)
+  exact weylOn_apply_of_not_swapped i (by simp)
 
 /-- The Weyl element of length `l + 1` is the Weyl element of floor `l` with parameter `p l` times
 the Weyl element of length `l`. -/
@@ -968,8 +964,7 @@ omit [StarRing R] in
 /-- A right factor that fixes the basis vectors outside `κ` does not change the image of the
 frame. -/
 lemma frameImage_mul_of_mem_agreeWithOneOn {g : GL 𝔰.BesselIndex R}
-    (hg : g ∈ agreeWithOneOn (fun _ j : 𝔰.BesselIndex ↦ floorOf j < 𝔰.n) R
-      fun _ _ _ hj ↦ Or.inr hj)
+    (hg : g ∈ agreeWithOneOn (fun _ j : 𝔰.BesselIndex ↦ floorOf j < 𝔰.n) R fun _ _ _ hj ↦ Or.inr hj)
     (x : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) :
     frameImage (x * g.val) = frameImage x := by
   ext i b
@@ -996,8 +991,7 @@ some `a`. -/
 private lemma exists_besselFrame_of_floor_and_level {j : 𝔰.BesselIndex}
     (h_floor : floorOf j < 𝔰.n) (h_level : BesselIndex.level j < 𝔰.n) :
     ∃ a : Fin (𝔰.ϱ + 1), 𝔰.besselFrame a = j :=
-  ⟨⟨floorOf j, h_floor⟩, (eq_besselFrame_of_floorOf_eq rfl
-    (by grind)).symm⟩
+  ⟨⟨floorOf j, h_floor⟩, (eq_besselFrame_of_floorOf_eq rfl (by grind)).symm⟩
 
 /-- An isometry that fixes every frame vector lies in the Bessel subgroup `S`. -/
 lemma mem_besselS_of_mem_besselFixer (hs : s ∈ besselFixer) : s ∈ besselS := by
@@ -1088,8 +1082,7 @@ lemma inv_mul_simpleRootSum_mem (hu : u ∈ unitaryLevel Q g T.splitGram) :
     (g⁻¹ : Rˣ) * simpleRootSum u ∈ Q := by
   rw [simpleRootSum, mul_sum]
   refine sum_mem fun a _ ↦ ?_
-  have h_entry :
-      (g⁻¹ • (u.val.val - 1)) (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) ∈ Q :=
+  have h_entry : (g⁻¹ • (u.val.val - 1)) (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) ∈ Q :=
     (mem_unitaryLevel_def.1 hu).right _ _
   have h_ne : 𝔰.besselFrame a.castSucc ≠ 𝔰.besselFrame a.succ :=
     besselFrame_injective.ne castSucc_lt_succ.ne

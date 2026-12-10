@@ -199,8 +199,7 @@ lemma NormOnePairOccursFrom.besselU_mul {j : ℕ} {γ u : T.G} (hu : u ∈ besse
       · simp [frameMatrix_unitriangular hu b i h_lt.le, hi.symm]
       · simp [h_above i (hb.trans_lt h_gt)]
     simp [mulVec_apply_eq_sum, sum_eq_single b h_off, frameMatrix_unitriangular hu b b le_rfl]
-  refine ⟨frameMatrix u *ᵥ x, y, ?_, (h_entry a le_rfl).trans hx_lead, hy_lead,
-    fun b hb ↦ by grind⟩
+  refine ⟨frameMatrix u *ᵥ x, y, ?_, (h_entry a le_rfl).trans hx_lead, hy_lead, fun b hb ↦ by grind⟩
   calc frameImage 1 *ᵥ frameMatrix u *ᵥ x
     _ = u.val.val *ᵥ frameImage 1 *ᵥ x := by
       simp [← submatrix_mul_besselFrame, frameImage_mulVec u.val.val, hu]
@@ -417,8 +416,7 @@ lemma dotProduct_positiveGram_mulVec_eq_sum_add (a b : 𝔰.MiddleIndex → E) :
 lemma dotProduct_ratMiddle_mulVec_eq_sum_sub (a b : 𝔰.MiddleIndex → E) :
     star a ⬝ᵥ S.ratMiddle E *ᵥ b =
       ∑ j : 𝔰.κ, star (a (inl j)) * b (inl j) - S.N * (star (a (inr ())) * b (inr ())) := by
-  simp [Shape.middleGram, dotProduct, mulVec, mul_left_comm, sub_eq_add_neg,
-    Matrix.one_apply]
+  simp [Shape.middleGram, dotProduct, mulVec, mul_left_comm, sub_eq_add_neg, Matrix.one_apply]
 
 /-- The form of the space `X₀ ⊥ E z⁺` is anisotropic: only the zero vector has norm `0`. -/
 lemma eq_zero_of_positiveGram_form_eq_zero {a : 𝔰.MiddleIndex → E}

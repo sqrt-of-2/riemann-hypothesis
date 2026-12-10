@@ -175,8 +175,7 @@ lemma HasCellRank.norm_det_subframeBlock (h_rank : S.HasCellRank j γ) (v : Infi
         ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ := by
   have h_pair : NormOnePairOccursFrom j (S.ratToInf γ v) := h_rank.normOnePairOccursFrom.ratToInf v
   rw [← norm_det_submatrix_realFrameGram]
-  exact RealPlace.norm_det_subframeBlock (min_le_left 𝔰.ϱ j) (hZ := rfl) h_pair j.is_le
-    (hij := rfl)
+  exact RealPlace.norm_det_subframeBlock (min_le_left 𝔰.ϱ j) (hZ := rfl) h_pair j.is_le (hij := rfl)
 
 /-- A matrix product `P * M` with `P` integral has the conjugates of its rows in every `Ô`-module
 that contains the conjugates of the rows of `M`. -/
@@ -560,8 +559,7 @@ lemma HasCellRank.exists_majorant_lintegral_le_kernelBound [S.IsAdmissible]
         .ofReal ((volumeRatio g (y v))⁻¹ ^ (𝔰.k + min 𝔰.ϱ j)) ≤ φ A := by
   have h_box : y v ∈ frameBox S.frameBoxRadius := mem_frameBox_of_mem_boxedPoints hy v
   have h_cut : InCut (y v) S.b := inCut_of_mem_boxedPoints hy v
-  have h_seven : 7 ≤ 𝔰.k := by
-    grind [S.pow_le_k]
+  have h_seven : 7 ≤ 𝔰.k := by grind [S.pow_le_k]
   obtain ⟨φ₀, h_meas, h_int, h_le⟩ := exists_majorant_volumeRatio_inv_pow (min_le_left 𝔰.ϱ j)
     h_box h_cut j.is_le (hij := rfl) h_seven hg₀_gram hg₀_pair (h_rank.det_subframeBlock_ne_zero v)
   -- Pass to the parameters of the shift; the term `+ 0` is the form that
@@ -881,8 +879,7 @@ lemma tsum_schurIntegral_le [S.IsAdmissible] [HasEnoughRootsOfUnity E 5040]
       F (S.ratToInf u * y) = F y := tsum_schurWeight_ratToInf_mul hu y
   have h_pos : volume D ≠ 0 := (zero_lt_one.trans_le hD_vol).ne'
   calc
-    _ = ∫⁻ y : NumberField.InfinitePlace E → 𝔰.G₁,
-        S.boxCutoff c y * S.besselCutNormSq y * F y := by
+    _ = ∫⁻ y : NumberField.InfinitePlace E → 𝔰.G₁, S.boxCutoff c y * S.besselCutNormSq y * F y := by
       simp (disch := fun_prop) only [schurIntegral, ← lintegral_tsum, ENNReal.tsum_mul_left, F]
     _ ≤ C * (.ofReal S.unipotentCovolume * card S.BesselCoord) :=
       lintegral_boxCutoff_le_of_average c volume measurable_eichlerShift eichlerShift_mem

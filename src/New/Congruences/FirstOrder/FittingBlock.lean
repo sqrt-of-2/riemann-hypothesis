@@ -208,16 +208,14 @@ structure IsTraceIdeal (𝒥 : Submodule S (Y → MvPolynomial J L)) {A : Type*}
   charpoly_coeff_mem (g : G) (n : ℕ) :
     (fun x : Y ↦ MvPolynomial.C (algebraMap A L ((u x g).charpoly.coeff n))) ∈ S
   /-- The `S`-module `𝒥` contains `p` times the trace of `u x g`. -/
-  smul_trace_mem (g : G) :
-    (fun x : Y ↦ MvPolynomial.C (algebraMap A L (p • (u x g).trace))) ∈ 𝒥
+  smul_trace_mem (g : G) : (fun x : Y ↦ MvPolynomial.C (algebraMap A L (p • (u x g).trace))) ∈ 𝒥
   /-- The `S`-module `𝒥` contains the trace of
   `(τ i - 1 - X (k i) * (φ i - 1) * ε (k i) (φ i)) * g` under `u x`. -/
   trace_relation_mem (g : G) (i : K) :
     (fun x : Y ↦
       MvPolynomial.C (algebraMap A L ((u x (τ i) - 1) * u x g).trace) -
         MvPolynomial.X (k i) *
-          MvPolynomial.C
-            (algebraMap A L (((X - 1) * ε (k i)).aeval (u x (φ i)) * u x g).trace)) ∈ 𝒥
+          MvPolynomial.C (algebraMap A L (((X - 1) * ε (k i)).aeval (u x (φ i)) * u x g).trace)) ∈ 𝒥
 
 variable [Group G] (u : Y → G →* Matrix σ σ O) (𝒥 : Submodule S (Y → MvPolynomial J L))
 
@@ -329,15 +327,13 @@ lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Rin
   -- (`exists_common_unit_row`). The rows of `ι`: `∑ e π e w e l` with `w e l` from `hB`, which is
   -- `μ e` times row `l` of `B e` on `χ e`, and zero on `ι₀`.
   choose w hw hw_zero hw_eq using hB
-  have unit_row (i : ι₀) :
-      ∃ v ∈ N, ∀ (e : E) (j : ι₀), χ e (v (.inl j)) = if j = i then 1 else 0 :=
+  have unit_row (i : ι₀) : ∃ v ∈ N, ∀ (e : E) (j : ι₀), χ e (v (.inl j)) = if j = i then 1 else 0 :=
     exists_common_unit_row χ N Sum.inl h_gen i
   choose v hv hv_eq using unit_row
   let M : Matrix (ι₀ ⊕ ι) (ι₀ ⊕ ι) R := Sum.elim v fun l ↦ ∑ e', π e' • w e' l
   have h_first (e : E) (i j : ι₀) : χ e (M (.inl i) (.inl j)) = if j = i then 1 else 0 :=
     hv_eq i e j
-  have h_last (e : E) (l : ι) (k : ι₀ ⊕ ι) :
-      χ e (M (.inr l) k) = μ e * χ e (w e l k) := by
+  have h_last (e : E) (l : ι) (k : ι₀ ⊕ ι) : χ e (M (.inr l) k) = μ e * χ e (w e l k) := by
     simp [M, Finset.sum_apply, hπ]
   refine ⟨M, fun k ↦ ?_, fun e ↦ ?_⟩
   · rcases k with i | l

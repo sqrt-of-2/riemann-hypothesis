@@ -327,8 +327,7 @@ lemma hasIntegrableTerms_integrated_schrodingerOp :
       g := by
   -- The integrand is bounded and the measure is finite.
   obtain ⟨C, h_le⟩ := D.exists_tsum_thetaTerm_schrodingerOp_le T a b hP hΨ φ hv h_supp
-  exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _
-    ⟨C, fun k ↦ by simp_all⟩
+  exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _ ⟨C, fun k ↦ by simp_all⟩
 
 end SchrodingerOp
 

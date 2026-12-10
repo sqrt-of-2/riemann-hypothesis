@@ -139,8 +139,7 @@ lemma DiscreteSeries.IsAnalyticFamily.analyticAt_integral {mK : MeasurableSpace 
     AnalyticAt ℂ (fun x : E ↦ ∫ k : K, f x k ∂μ) p := by
   obtain ⟨g, hg, h_eq⟩ := hf
   -- The integral is the continuous functional `strongIntegral μ (evalCLM ℂ)` applied to `g`.
-  refine (((strongIntegral μ (evalCLM ℂ)).analyticAt (g p)).comp hg).congr
-    (h_eq.mono fun x hx ↦ ?_)
+  refine (((strongIntegral μ (evalCLM ℂ)).analyticAt (g p)).comp hg).congr (h_eq.mono fun x hx ↦ ?_)
   simp [strongIntegral_eval, hx]
 
 variable [FiniteDimensional ℂ E]
@@ -280,8 +279,7 @@ lemma New.analyticAt_integral {f : E → X → F} {z : E} {g : X → ℝ}
   obtain ⟨U, hU, h_open, hz⟩ := _root_.eventually_nhds_iff.1 h_dom
   have h_analytic : AnalyticOnNhd ℂ (fun w : E ↦ ∫ x : X, f w x ∂μ) U :=
     TauCeti.analyticOnNhd_integral_of_dominated h_open (fun w _ ↦ hf w)
-      (fun _ hw ↦ ⟨U, h_open.mem_nhds hw, g, hg,
-        ae_of_all μ fun x v hv ↦ (hU v hv x).2⟩)
+      (fun _ hw ↦ ⟨U, h_open.mem_nhds hw, g, hg, ae_of_all μ fun x v hv ↦ (hU v hv x).2⟩)
       (ae_of_all μ fun x w hw ↦ (hU w hw x).1.differentiableWithinAt)
   exact h_analytic z hz
 

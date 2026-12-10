@@ -162,8 +162,7 @@ lemma exists_mem_eventually_specializes {P : Type} [FinComplexSpace P] {U : Set 
   have h_an (f : Γ(X, W)) : AnalyticOnNhd ℂ (val f) N := fun e he ↦ by
     obtain ⟨heU, heW⟩ := hN e he
     exact (hφ e heU (isRegularOn_ofSection f) heW).2
-  obtain ⟨b, hbN, hbV, h_ne⟩ : ∃ b ∈ N,
-      b ∈ V ∧ ∀ f : Γ(X, W), ∀ e ∈ N, val f e ≠ 0 → val f b ≠ 0 :=
+  obtain ⟨b, hbN, hbV, h_ne⟩ : ∃ b ∈ N, b ∈ V ∧ ∀ f : Γ(X, W), ∀ e ∈ N, val f e ≠ 0 → val f b ≠ 0 :=
     exists_mem_forall_ne_zero_of_analyticOnNhd val hN_open hN_conn.isPreconnected h_an hV
       (mem_closure_iff.1 hcV N hN_open hcN)
   -- Test the specialisation on basic opens of `W`: a point lies in the basic open of `f` exactly
@@ -462,8 +461,7 @@ lemma IsGaloisCovering.exists_simply_transitive_action {R : CommRingCat} {W Z : 
       map_mul' g h := congrArg MulOpposite.op (h_mul g h) }
   refine ⟨σ, h_act, fun K _ _ x y ↦ ?_⟩
   have : CharZero K := h_char K (specMap (algebraMap A K))
-  have h_fibre :
-      (specMap (x : B →+* K) ≫ p) ≫ c.left = (specMap (y : B →+* K) ≫ p) ≫ c.left := by
+  have h_fibre : (specMap (x : B →+* K) ≫ p) ≫ c.left = (specMap (y : B →+* K) ≫ p) ≫ c.left := by
     simp [hp.w, ← Spec.map_comp_assoc, ← ofHom_comp]
   simpa [σ, ← h_comp, h_cancel, AlgHom.ext_iff] using hG.torsor K _ _ h_fibre
 
@@ -510,8 +508,7 @@ lemma IsGaloisCovering.isNilpotent_of_forall_mem {R : CommRingCat} {W Z : Over (
     IsNilpotent b := by
   -- Every prime of `B` is conjugate to one containing `I`.
   refine nilpotent_iff_mem_prime.mpr fun 𝔮 h𝔮 ↦ ?_
-  obtain ⟨Q, hQ, hQ_prime, h_under⟩ :
-      ∃ Q ≥ I, Q.IsPrime ∧ Q.comap (algebraMap A B) = 𝔮.under A :=
+  obtain ⟨Q, hQ, hQ_prime, h_under⟩ : ∃ Q ≥ I, Q.IsPrime ∧ Q.comap (algebraMap A B) = 𝔮.under A :=
     exists_ideal_over_prime_of_isIntegral (𝔮.under A) I (hI.trans_le bot_le)
   let Q' : Spec (of B) := ⟨Q, hQ_prime⟩
   let 𝔮' : Spec (of B) := ⟨𝔮, h𝔮⟩

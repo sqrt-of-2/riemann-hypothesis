@@ -519,8 +519,7 @@ lemma exists_equiv_constTerm_eq_theta_slice (hd : ∀ b : ι', d (Y'.stringRever
   -- The frames `k` and `l` are dual, so `P l = J⁻¹ k` has a left inverse and `P l k† J = P`.
   have P_mul_l : P * D.l = J⁻¹ * D.k := by
     rw [hP, Matrix.mul_assoc, Matrix.mul_assoc, D.gram_kl, Matrix.mul_one]
-  have left_inv (c : {r // 0 < Y.mapDegree d r} → E) :
-      (D.lᴴ * J * J) *ᵥ P *ᵥ D.l *ᵥ c = c := by
+  have left_inv (c : {r // 0 < Y.mapDegree d r} → E) : (D.lᴴ * J * J) *ᵥ P *ᵥ D.l *ᵥ c = c := by
     rw [mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, P_mul_l, Matrix.mul_assoc,
       mul_inv_cancel_left_of_invertible, D.gram_lk, one_mulVec]
   have inj : Injective (cls ∘ D.l.mulVec) := fun a b hab ↦ by grind
@@ -652,8 +651,7 @@ function averaged is the value at `0` of the translate of `f` by the adjoint of 
 `ψ (j tr (y T))`, where `ψ = stdAddChar E` and `j = WeilData.j`. -/
 lemma tsum_constTerm_agreesWithStringMap (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
     (hd_le : d ≤ Y'.gradeOf ⊔ 0) :
-    ∑' x : Y.agreeingClasses Y' d,
-        Y.constTerm d f (x : ratMatrices E ι' ι ⧸ Y.nonnegMaps d).out =
+    ∑' x : Y.agreeingClasses Y' d, Y.constTerm d f (x : ratMatrices E ι' ι ⧸ Y.nonnegMaps d).out =
       quotMean (ratMatrices E ι ι') fun v : Matrix ι ι' (𝔸 E) ↦
         let y : Matrix ι ι' (𝔸 E) :=
           of fun (a : ι) (b : ι') ↦ if 0 ⊔ Y'.gradeOf b < Y.gradeOf a then v a b else 0

@@ -817,8 +817,7 @@ decreasing order, lowered by 2u − 1 for u = m − j + w_j − (r − 1)/2. Wit
 lemma hcParameter_descentPair_sub (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) {p : ℕ}
     (hp : p < D.r + D.t) :
     hcParameter (D.descentPair ϑ j).columnCount (D.descentPair ϑ j).detExp
-      (card (D.RowIndex ⊕ Fin D.t)) τ p -
-        2 * (D.m - j + D.liftWeight j τ - D.r / 2) + 1 =
+      (card (D.RowIndex ⊕ Fin D.t)) τ p - 2 * (D.m - j + D.liftWeight j τ - D.r / 2) + 1 =
       if p < D.posRank j then 2 * D.targetParameter τ p
       else if p < D.posRank j + D.t then
         2 * -(D.liftWeight j τ : ℤ) + D.t - 1 - 2 * (p - D.posRank j : ℕ)

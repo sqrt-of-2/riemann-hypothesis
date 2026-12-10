@@ -58,7 +58,6 @@ open CategoryTheory Limits Abelian.Ext AddCommGrpCat ShortComplex LinearMap Tota
 
 variable {C : Type 1} [Category C] {F G F' G' : AbFunctor C}
 
-
 /-! ### The sign rule for connecting classes -/
 
 /-- Let `Φ`, `Ψ` be exact functors and `Ξ` a functor to `AbFunctor C`, with natural maps
@@ -98,8 +97,7 @@ lemma abTensor_shortExact [HasFlatValues G] {hfg : f ≫ g = 0}
       ((ShortComplex.mk f g hfg).map ((evaluation C AddCommGrpCat).obj c)).ShortExact :=
     hS.map_of_exact _
   have h_surj (c : C) : Function.Surjective (g.app c).hom.toIntLinearMap := (h_at c).ab_surjective_g
-  have h_exact (c : C) :
-      Function.Exact (f.app c).hom.toIntLinearMap (g.app c).hom.toIntLinearMap :=
+  have h_exact (c : C) : Function.Exact (f.app c).hom.toIntLinearMap (g.app c).hom.toIntLinearMap :=
     LongExactSeq.exact_of_shortComplex_exact (h_at c).exact
   refine (shortExact_of_app (fun c ↦ ?_) (fun c ↦ ?_) fun c ↦ ?_).2
   · have hG_flat : Module.Flat ℤ (G.obj c) := Functor.HasFlatValues.flat c

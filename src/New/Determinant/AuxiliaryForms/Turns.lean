@@ -447,8 +447,7 @@ lemma turned_tupleAction (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges 
     edgeChar ϑ (c.lowExt, c.snd) (g c.snd).val.det * edgeCharProd g w
   have h_moved := hc.areMatched_columnFourier (ψ := ψ) (c.newRow S * (c.sndGL g).val) hΨ' ε
     (tupleAction g S)
-  have h_fourier :
-      c.columnFourier ψ Ψ' S (c.newRow S) = fun y ↦ a * H ((c.sumGL g)⁻¹.val * y) :=
+  have h_fourier : c.columnFourier ψ Ψ' S (c.newRow S) = fun y ↦ a * H ((c.sumGL g)⁻¹.val * y) :=
     funext fun y ↦ by
       simpa [a, H] using (hc.columnFourier_tupleAction y (c.newRow S) hΨ' hg 1 S).symm
   rw [turned, turned, hc.newRow_tupleAction hg, hc.newMatrix_tupleAction hg,

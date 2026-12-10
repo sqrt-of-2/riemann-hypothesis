@@ -369,8 +369,7 @@ lemma ReadsAt.sliceDatum_eq_prod_setIntegral_smul (h : ReadsAt S π)
       Φ (vecToMatrix ((D.frameAt 1 u).map (fun a : 𝔸 E ↦ π a.2) *ᵥ
           ((fun a : 𝔸 E ↦ π a.2) ∘ x ⊕ᵥ z ⊕ᵥ matrixToVec y))) =
         (∏ i : p, if z i ∈ O then f i (z i) else 0) * Ψ y) :
-    D.sliceDatum S 1 u (fun y : r' × n' → 𝔸f E ↦ Φ ((vecToMatrix y).map π))
-        (fun i : p ↦ (x i).2) =
+    D.sliceDatum S 1 u (fun y : r' × n' → 𝔸f E ↦ Φ ((vecToMatrix y).map π)) (fun i : p ↦ (x i).2) =
       (∏ i : p, ∫ t : F in V.O, h.ψ (π (Star.star (x i).2) * t) * f i t) •
         fun y : r × n → 𝔸f E ↦ Ψ ((vecToMatrix y).map π) := by
   ext y
@@ -387,8 +386,7 @@ lemma ReadsAt.sliceDatum_eq_prod_setIntegral_smul (h : ReadsAt S π)
     simp [g, h_prod, Set.indicator_apply, ← mul_assoc, ← Finset.prod_mul_distrib]
   -- the integrand of `sliceDatum` is `g ∘ π`; by `h_prod`, `g` factors over the coordinates
   calc D.sliceDatum S 1 u (fun y ↦ Φ ((vecToMatrix y).map π)) (fun i ↦ (x i).2) y
-      = ∫ b : p → 𝔸f E in (integralBox p Sᶜ : Set (p → 𝔸f E)),
-          g (π ∘ b) ∂latticeMeasure E p := by
+      = ∫ b : p → 𝔸f E in (integralBox p Sᶜ : Set (p → 𝔸f E)), g (π ∘ b) ∂latticeMeasure E p := by
         simp [g, c, sliceDatum, finFrameVector, ← h.psi_apply, ↓dotProduct_smul, vecToMatrix,
           Matrix.map, dotProduct, mulVec, AddChar.map_sum_eq_prod, matrixToVec]
     _ = ∫ z, g z := h.measurePreserving_comp.hasLaw.integral_comp hg.aestronglyMeasurable
@@ -467,8 +465,7 @@ def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W p) [k : IsBaseAdapted A]
     dualI := A.iCoord.map read
     isIntMatrix_and_mul_eq_one := by
       -- The matrices are square by `A.card_eq`, so one of the two products suffices.
-      simp +arith [↓mul_eq_one_comm_of_card_eq _ n', A.card_eq, ← add_assoc,
-        fromCols_mul_fromRows]
+      simp +arith [↓mul_eq_one_comm_of_card_eq _ n', A.card_eq, ← add_assoc, fromCols_mul_fromRows]
       obtain ⟨-, h_int⟩ := k.isOrthoIntegral
       refine ⟨?_, ?_, ?_⟩
       · simp_all [IsIntMatrix, h.mem_iff, mul_mem, read]
@@ -476,7 +473,6 @@ def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W p) [k : IsBaseAdapted A]
           star_mem_Ô, stdForm, read]
       · simpa [map_add, -RingHom.coe_comp] using!
           congrArg read.mapMatrix A.sum_frame_mul_coord_eq_one }
-
 
 end NamedSlices
 

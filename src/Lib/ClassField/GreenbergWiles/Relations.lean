@@ -314,8 +314,7 @@ of the `q`-units fixed by `U`, let the split primes `s` be indexed by the cosets
 Frobenius element at the coset of `g ∈ U` lie in that coset, and let `ν` kill the values at the tame
 generators `γ i` of the cocycles in `Z(range s.v)`. Then the coefficient of `ν` at the trivial coset
 is zero. -/
-lemma form_one_eq_zero
-    (a : M) : ν 1 a = 0 := by
+lemma form_one_eq_zero (a : M) : ν 1 a = 0 := by
   have h_coset : (s.φ 1 : Gal(Ω/K) ⧸ O.toSubgroup) = ↑(s.φ 1 * (1 * s.φ 1 * 1⁻¹)) := by
     simpa using φ_coset 1
   have h_add : ν 1 a = ν 1 a + ν 1 a := by
@@ -477,8 +476,7 @@ of the `q`-units fixed by `U`, let the split primes `s` be indexed by the cosets
 `s.φ g ∈ g O` for `g ∈ U`, and let `ν` kill the values at the tame generators `γ i` of the cocycles
 in `Z(range s.v)`. Then the coefficient of `ν` at the coset of the Frobenius element `s.φ i` is the
 coefficient at `i`. -/
-lemma form_frobenius_eq
-    (i : Gal(Ω/K) ⧸ O.toSubgroup) : ν (s.φ i) = ν i := by
+lemma form_frobenius_eq (i : Gal(Ω/K) ⧸ O.toSubgroup) : ν (s.φ i) = ν i := by
   -- Compare the coefficients at `i`, at the coset of `s.φ i` and at `1`.
   have φ_one : s.φ 1 ∈ O.toSubgroup := by simpa using φ_coset 1
   obtain ⟨-, hi_mem⟩ := s.isFrob i

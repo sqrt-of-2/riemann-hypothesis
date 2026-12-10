@@ -559,8 +559,7 @@ lemma New.isL2Contraction_of_columns {I : Type*} [Fintype I] [DecidableEq I]
   have h_col_meas (j : I) : Measurable fun x : T ↦ ‖∫ y : 𝔰.G₁, β j y • W (g x * y)‖ₑ ^ 2 :=
     (continuous_eNorm.measurable.comp <| New.measurable_integral <|
       ((hβ_meas j).comp measurable_snd).smul <|
-        W.continuous.measurable.comp
-          ((hg.comp measurable_fst).mul measurable_snd)).pow_const 2
+        W.continuous.measurable.comp ((hg.comp measurable_fst).mul measurable_snd)).pow_const 2
   calc ∫⁻ x, ∑ i : I × I, ‖∫ y in A, φ y * (W (s * g x * y) i.1 * star (W (t x * y) i.2))‖ₑ ^ 2
         ∂μ[|S]
       = (μ S)⁻¹ * ∑ j : I, ∫⁻ x in S, ‖∫ y, β j y • W (g x * y)‖ₑ ^ 2 ∂μ := by
@@ -741,8 +740,7 @@ structure New.BesselSystem.IsKernelBound
   measureReal_univ_le : ν.real .univ ≤ C
   /-- For almost every `x`, `A` contains every `z` in `frameBox M` such that `g x * z` has
   `besselLength` at most `M`. -/
-  ae_mem_of_besselLength_le :
-    ∀ᵐ x : T ∂m, ∀ z ∈ frameBox M, besselLength (g x * z) ≤ M → z ∈ A
+  ae_mem_of_besselLength_le : ∀ᵐ x : T ∂m, ∀ z ∈ frameBox M, besselLength (g x * z) ≤ M → z ∈ A
 
 /-- The conclusion of the open cell bound at `γ` in `G₁` and scale `ρ`, for the uncut function
 `W = X.besselFn .full` of a Bessel system `X`. The shifts `t x`, with `x` drawn from `m`, fix the
@@ -863,8 +861,7 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {M : ℝ}
   obtain ⟨A, Ω, h_tube⟩ := exists_tube (𝔰 := 𝔰) (T := M₀ ^ 5) (by linarith)
   have hA_norm : ∀ y ∈ A, ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ P ^ 20 := fun y hy ↦
     (h_tube.norm_le y hy).trans
-      ((pow_le_pow_left₀ (by linarith) h_pow_le 10).trans
-        (pow_le_pow_right₀ hP_one (by norm_num)))
+      ((pow_le_pow_left₀ (by linarith) h_pow_le 10).trans (pow_le_pow_right₀ hP_one (by norm_num)))
   have h_mass : ∫⁻ y, A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2 ≤
       .ofReal (M₀ ^ 5) * 𝔰.besselHaar₀ Ω * .ofReal ((M * (P ^ 20 * P ^ 20)) ^ (2 * 𝔰.n ^ 2)) *
         card X.Index :=

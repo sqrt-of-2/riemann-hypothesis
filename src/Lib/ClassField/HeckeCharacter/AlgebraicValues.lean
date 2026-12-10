@@ -177,8 +177,7 @@ Hecke character is a unit at `ι : ℂ →+* ℂ_[p]`. -/
 theorem norm_padic_eq_one {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p])
     (hy : ∀ w : FinPlace K, (p : 𝓞 K) ∈ w.asIdeal → Valued.v (y.val w) = 1) :
     ‖ι (θ.val.fst y)‖ = 1 := by
-  have h_unit (τ : K →+* ℂ) :
-      ‖adeleExtension (ι.comp τ) y.val‖ = ‖adeleExtension (ι.comp τ) 1‖ :=
+  have h_unit (τ : K →+* ℂ) : ‖adeleExtension (ι.comp τ) y.val‖ = ‖adeleExtension (ι.comp τ) 1‖ :=
     (norm_adeleExtension_eq_iff _ _).2 (by simpa using hy _ (natCast_mem_placeOfEmb _))
   simp [θ.norm_padic_eq_prod y ι, h_unit]
 
@@ -411,7 +410,6 @@ theorem norm_baseChange_locIdele_of_valuation_eq_p {p : ℕ} [hp : Fact p.Prime]
     placeOfEmb_comp_star]
   split_ifs <;> simp_all [norm_p_eq_inv, zpow_neg, hp0.ne']
 
-
 end AutChar.HasWeight
 
 /-! ## The character `υ |·| ^ (-1 / 2)` on finite ideles -/
@@ -437,8 +435,7 @@ def chiFinAlgebraic : AlgHeckeChar E :=
 character. For every finite idele `x`, the finite-idele character underlying the algebraic Hecke
 character `chiFinAlgebraic`, evaluated at `x` and read in `ℂ`, equals
 `chiFin x = υ(x)|x|^(-1/2)`. -/
-lemma chiFinAlgebraic_apply (x : (𝔸f E)ˣ) :
-    (chiFinAlgebraic.val.fst x : ℂ) = chiFin x := by
+lemma chiFinAlgebraic_apply (x : (𝔸f E)ˣ) : (chiFinAlgebraic.val.fst x : ℂ) = chiFin x := by
   simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic, HeckeChar.finPart, chiFin, chiAdelic,
     finIdeleAbs]
 

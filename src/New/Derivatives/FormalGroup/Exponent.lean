@@ -135,10 +135,7 @@ ramified in `ℚ(√-d)`, with norm `q_p = primeNorm d p = p`, or inert, with `(
 `q_p = p²`. -/
 lemma ramified_or_inert :
     p = d ∧ primeNorm d p = p ∨ p ≠ d ∧ chiK d p = -1 ∧ primeNorm d p = p ^ 2 := by
-  rcases chiK_cases d p with ⟨hd, h_zero⟩ | ⟨hd, h_split | h_inert⟩
-  · simp_all
-  · simp_all
-  · simp_all
+  rcases chiK_cases d p with ⟨hd, h_zero⟩ | ⟨hd, h_split | h_inert⟩ <;> simp_all
 
 /-- At a non-split prime `p` (one with `chiK d p ≠ 1`), the degree `i₀ = leastFlatDegree d p` is
 less than `q_p - 1`, where `q_p = primeNorm d p`. -/
@@ -531,8 +528,7 @@ lemma C_dvd_pow_sub_primePowerSeries_odd_mul_even
     (hq : primeNorm d p = p ^ 2) :
     C (piPrimeInt d) ∣ Y ^ (p + 1) - primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
       primePowerSeries (valRingCp p) p {i : ℕ | Even i} := by
-  have h_powers (n : ℕ) :
-      (∃ j : ℕ, n = primeNorm d p ^ j) ↔ ∃ i ∈ {i : ℕ | Even i}, n = p ^ i := by
+  have h_powers (n : ℕ) : (∃ j : ℕ, n = primeNorm d p ^ j) ↔ ∃ i ∈ {i : ℕ | Even i}, n = p ^ i := by
     simp [hq, ← pow_mul, even_iff_exists_two_mul]
   rw [← map_reducePiPrime_eq_iff, map_pow, map_reducePiPrime_eq_primePowerSeries hY h_powers,
     pow_succ, primePowerSeries_even_pow, map_mul, map_primePowerSeries, map_primePowerSeries]

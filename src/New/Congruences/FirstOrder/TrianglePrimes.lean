@@ -325,8 +325,7 @@ lemma evenClasses_eventually_eq_two_nsmul {ν : ℕ} (e : ℕ) {δ g u : Gal(Ω/
   have ⟨hc_sel, hc_even, _⟩ := hc
   obtain ⟨hc_coc, hc_unr, -, -⟩ := mem_selmerModule_iff.mp hc_sel
   refine sub_eq_zero.mp (eq_zero_of_forall_mem_Z1_of_mem_evenClasses hc fun φ hφ ↦ ?_)
-  have h_mem :
-      (fun a : Gal(Ω/E) ↦ φ (c a)) ∈ Z1 V.ρ ⊓ .pi (inertiaAbove (placesDividing E ℓ)ᶜ) ⊥ :=
+  have h_mem : (fun a : Gal(Ω/E) ↦ φ (c a)) ∈ Z1 V.ρ ⊓ .pi (inertiaAbove (placesDividing E ℓ)ᶜ) ⊥ :=
     ⟨hφ, by simp +contextual [hc_unr]⟩
   have h_add (a b : Gal(Ω/E)) (ha : cyclotomicChar Ω ℓ a = 1)
     (_ : cyclotomicCharMod Ω (ℓ ^ ν) b = 1) :

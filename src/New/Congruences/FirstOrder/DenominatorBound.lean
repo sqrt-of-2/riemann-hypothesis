@@ -183,7 +183,6 @@ abbrev IsLiftWithTwistedLattice {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePr
     ∃ γ : Gal(Ω/D.E), HasTwistedLattice ϑ.invAvatar R γ ∧
       (x = x₀ → HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ sel)
 
-
 /-- The bound `sel + 2 t′ ram + r′ loc + err` for the valuations of the eigenvalues of the operator
 that clears denominators. Here `r′ = card r`, `t′ = O.rankDiff`, `loc = localDefectBound D ℓ` and
 `err = denominatorError D ℓ`; `ram` bounds the ramification of the twist and `sel` the lengths of
@@ -442,8 +441,7 @@ lemma exists_prod_sub_det_one_sub_eq_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Ty
   -- One factor for each such `x`.
   let Reg : Type := {x : Y // ∃ g : G, ¬(u x g).charpoly.IsRoot 1}
   obtain ⟨elt, value, h_value, h_ne⟩ : ∃ (elt : Reg → G) (value : Reg → EllAdicIntegers),
-      (∀ x : Reg,
-        algebraMap EllAdicIntegers (PadicAlgCl ℓ) (value x) = (1 - u x.val (elt x)).det) ∧
+      (∀ x : Reg, algebraMap EllAdicIntegers (PadicAlgCl ℓ) (value x) = (1 - u x.val (elt x)).det) ∧
       ∀ x : Reg, value x ≠ 0 :=
     exists_det_one_sub_ne_zero (fun (x : Reg) (g : G) ↦ u x.val g) (fun x ↦ h_int x.val)
       fun x ↦ x.prop
@@ -512,8 +510,7 @@ lemma exists_isCommonRibetElement_ellVal_le {r n : Type} [Fintype r] [DecidableE
       IsCommonRibetElement 𝒥
         (fun (g : AbsGal D) (x : Y) ↦ (1 - (normalizedRep O (sys x).galRep g).val).det) x₀ d ∧
       ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * d) ≤ liftValuationBound ℓ O ram sel := by
-  choose jumps R hR h_trace γ h_lattice h_selmer using
-    fun x : sys ⁻¹' 𝓧 ↦ h_lift (sys x) x.prop
+  choose jumps R hR h_trace γ h_lattice h_selmer using fun x : sys ⁻¹' 𝓧 ↦ h_lift (sys x) x.prop
   obtain ⟨d, hd, hd_le⟩ :=
     ribet_columns hc hϑ h_le h_tri h_isRepOfType h_quad hR h_trace h_lattice h𝒥 he
     x₀ (h_selmer x₀ rfl) h_sel_ne_top
@@ -658,8 +655,7 @@ lemma exists_heckePolyOnForms_eq_zero {r n : Type} [Fintype r] [DecidableEq r] [
       (frequently_isSplit_notMem_places O)).exists
   refine ⟨w, hw, hS, fun x v hv hv₀ h_weak ↦ ?_⟩
   have h_hecke : HasHeckePolyAt (toSmoothForm v :
-    Gf D.E n → WeylIndex n (O.columnCount, O.detExp).1 → ℂ) w hw
-      (x.heckePolyAt w) :=
+    Gf D.E n → WeylIndex n (O.columnCount, O.detExp).1 → ℂ) w hw (x.heckePolyAt w) :=
     hasHeckePolyAt_of_mem_eigenformsAt (h_eigen x ⟨v.toSmoothForm, hv, hv₀⟩ hv) hw
   -- The numbers `O.charW.frobValue r w * q ^ i`, `i < O.rankDiff`, are roots of the Hecke
   -- polynomial of `v` at `w`. The last of them is `(O.liftHeckeRoot w)⁻¹`, so the reversed
@@ -914,8 +910,7 @@ lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts (ϑ : D.
   -- One Hecke polynomial kills the forms of base level whose systems are weak lifts.
   obtain ⟨h_aux, -⟩ := hϑ
   obtain ⟨B, h_base⟩ : ∃ B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp)
-    D.chosenGroupOrder,
-      ∀ v ∈ (typeProjection O c).range, v.toSmoothForm ∈ B.formsOfLevel ![] := by
+    D.chosenGroupOrder, ∀ v ∈ (typeProjection O c).range, v.toSmoothForm ∈ B.formsOfLevel ![] := by
     obtain ⟨_, B, h_base, -⟩ := exists_baseLevel hc h_aux
     exact ⟨B, h_base⟩
   obtain ⟨w, hw, hS, h_kill⟩ := exists_heckePolyOnForms_eq_zero B
@@ -1270,8 +1265,6 @@ theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [T
     (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :
     DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) := by
   obtain ⟨Λ, h_det, h_int, h_pair⟩ := exists_operator_det_clearingBound ϑ hϑ h_span
-  refine ⟨Λ, h_det, fun y hy hy_test ↦ ⟨?_, fun y' hy' ↦ ?_⟩⟩
-  · simp_all
-  · simp_all
+  refine ⟨Λ, h_det, fun y hy hy_test ↦ ⟨?_, fun y' hy' ↦ ?_⟩⟩ <;> simp_all
 
 end New.Selmer

@@ -611,8 +611,7 @@ lemma deriv_add_of_mem_sections {n : ℕ} {F : ℂ → ℂ} (hF : F ∈ C.sectio
     (C.multiplier l * cexp (C.hermitianForm l w + C.hermitianForm l l / 2)) ^ n
   have h_law : (fun w : ℂ ↦ F (w + l)) = fun w : ℂ ↦ e w * F w := funext (F_add l hl)
   -- The product rule, in which the term with the derivative of the factor `e` vanishes with `F z`.
-  rw [← deriv_comp_add_const, h_law, deriv_fun_mul (by fun_prop) (F_diff z), hz, mul_zero,
-    zero_add]
+  rw [← deriv_comp_add_const, h_law, deriv_fun_mul (by fun_prop) (F_diff z), hz, mul_zero, zero_add]
 
 /-- The degree a + 2b + 3c of a triple of exponents (a, b, c): the degree of the monomial
 `New.CMLattice.monomialSection` of the triple as a section. -/
@@ -726,8 +725,7 @@ lemma exists_mul_eq_of_mem_sections {e : ℕ} (D : CMLattice e) (u : ℂ) {m k :
     (hg_eq : g = fun z : ℂ ↦ D.twistedTranslate 1 u D.θ (a * z))
     (h_zero : ∀ z : ℂ, g z = 0 → f z = 0) : ∃ c ∈ S, c * g = f := by
   have h_simple (z : ℂ) (hz : g z = 0) : deriv g z ≠ 0 := by
-    simpa only [hg_eq] using D.deriv_twistedTranslate_theta_comp_mul_ne_zero u ha
-      (by simp_all)
+    simpa only [hg_eq] using D.deriv_twistedTranslate_theta_comp_mul_ne_zero u ha (by simp_all)
   obtain ⟨f_diff, f_add⟩ := C.mem_sections_iff.1 hf
   obtain ⟨g_diff, g_add⟩ := C.mem_sections_iff.1 hg
   let c : ℂ → ℂ := fun z : ℂ ↦ if g z = 0 then deriv f z / deriv g z else f z / g z

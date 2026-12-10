@@ -350,8 +350,7 @@ lemma _root_.New.IsBesselFunction.integral_dsKernel_mul_eq_of_convolve_eq {𝔰 
     ∫ g : USign ε, l.dsKernel g * F (y * frameEquiv.symm g) j = F y j := by
   have h_ker : IsIdempotentKernel fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g :=
     isIdempotentKernel_dsCoeffInFrame h_gap
-  have h_inv (g : 𝔰.G₁) :
-      l.formalDegree * l.dsCoeffInFrame g⁻¹ = l.dsKernel (frameEquiv g) :=
+  have h_inv (g : 𝔰.G₁) : l.formalDegree * l.dsCoeffInFrame g⁻¹ = l.dsKernel (frameEquiv g) :=
     (h_ker.apply_inv g).trans (by simp [HCParam.dsKernel, HCParam.dsCoeffInFrame])
   calc ∫ g : USign ε, l.dsKernel g * F (y * frameEquiv.symm g) j
       = ∫ g : 𝔰.G₁, ((l.formalDegree * l.dsCoeffInFrame g⁻¹) • F (y * g)) j := by
@@ -615,8 +614,7 @@ lemma isDiscreteSeriesBessel_filling_besselSystem (v : D.Φ) :
 X_j of D. It is the preimage, under the embedding `inclHFin` of the finite adelic points of U(X₀) in
 those of U(Y₀), of `New.Filling.principalLevel`, the level K(M) of the elements that satisfy the
 congruence modulo π and reduce to 1 at the chosen places. -/
-lemma levelX_zero_eq_comap :
-    D.levelX 0 = D.filling.principalLevel.comap D.filling.inclHFin := by
+lemma levelX_zero_eq_comap : D.levelX 0 = D.filling.principalLevel.comap D.filling.inclHFin := by
   -- Both sides say that `k` satisfies the congruence modulo `piN` and reduces to `1` at the chosen
   -- places; the left side also asks for `k ∈ stdLevel` (integrality), which the congruence
   -- contains.

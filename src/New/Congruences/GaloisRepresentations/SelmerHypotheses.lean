@@ -269,8 +269,7 @@ lemma IsTwistedLattice.cyclotomicChar_eq_one {O : CoeffRing ℓ} {u : AbsGal D �
 `γ` acts by a scalar `ζ'` (`IsTwistedLattice`). -/
 def HasTwistedLattice : Prop :=
   ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
-    ∃ (u : AbsGal D →* Matrix n n O) (ψ' : AbsGal D →* O) (ζ' : ↑O),
-      IsTwistedLattice ψ R γ u ψ' ζ'
+    ∃ (u : AbsGal D →* Matrix n n O) (ψ' : AbsGal D →* O) (ζ' : ↑O), IsTwistedLattice ψ R γ u ψ' ζ'
 
 end SelmerLength
 
@@ -537,8 +536,7 @@ section AptTuples
 
 open Fintype GaloisRep Gf Module.End LinearMap
 
-variable {P : Parameters} {D : Data P}
-  {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+variable {P : Parameters} {D : Data P} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
 
 section Labels
 

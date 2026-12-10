@@ -180,8 +180,7 @@ triangular `N`. Here `frameCols` has columns `e₁, …, e_ϱ, z` and `isotropic
 lemma exists_sub_one_mul_frameCols_eq (s : 𝔰.besselGraph) :
     ∃ N : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) ℂ,
       (∀ (a : Fin 𝔰.ϱ) (b : Fin (𝔰.ϱ + 1)), b.val ≤ a.val → N a b = 0) ∧
-      ((s.val.fst : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) * 𝔰.frameCols =
-        𝔰.isotropicCols * N ∧
+      ((s.val.fst : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) * 𝔰.frameCols = 𝔰.isotropicCols * N ∧
       ∑ a : Fin 𝔰.ϱ, N a a.succ = simpleRootSum s.val.fst := by
   -- Each frame column of s - 1 is supported on rows of strictly lower level.
   let M := (s.val.fst : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1
@@ -301,8 +300,7 @@ lemma norm_frame_mulVec_le {M : ℝ} (hM : 0 ≤ M) {w : 𝔰.BesselIndex → �
     simp_all
   refine (l2_opNorm_mulVec p.matrix.val (WithLp.toLp 2 w)).trans ?_
   rw [CStarRing.norm_of_mem_unitary p.mem_unitary, one_mul, EuclideanSpace.norm_eq]
-  calc √(∑ i : 𝔰.BesselIndex, ‖w i‖ ^ 2)
-      ≤ √(𝔰.r * M ^ 2) := Real.sqrt_le_sqrt h_sum
+  calc √(∑ i : 𝔰.BesselIndex, ‖w i‖ ^ 2) ≤ √(𝔰.r * M ^ 2) := Real.sqrt_le_sqrt h_sum
     _ = √𝔰.r * M := by simp_all
 
 /-- Bound `besselLength x ≤ 8 * 𝔰.n * (√𝔰.r * M)` once `(x.val * p.matrix).val * v =`
@@ -527,8 +525,7 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
     pow_le_pow_left₀ (by grind) hb _
   calc _ ≤ 8 * 𝔰.n * (𝔰.r * (b ^ 2) ^ (2 * 𝔰.ϱ + 2)) :=
         mul_le_mul_of_nonneg_left
-          (mul_le_mul h_sqrt h_pow (pow_nonneg (by grind) _)
-            (zero_le_one.trans hr))
+          (mul_le_mul h_sqrt h_pow (pow_nonneg (by grind) _) (zero_le_one.trans hr))
           (by linarith)
     _ = 8 * 𝔰.n * 𝔰.r * b ^ (4 * (𝔰.ϱ + 1)) := by
         rw [← mul_assoc, ← pow_mul]
@@ -663,7 +660,6 @@ open Matrix Fintype Complex Norms.L2Operator MeasureTheory ComplexConjugate ENNR
 
 variable {𝔰 : Shape} {I : Type*} {ε : 𝔰.BesselIndex → ℤˣ} [Fintype I] [DecidableEq I]
   [UnitarySignFrame 𝔰 ε]
-
 
 private lemma continuous_uncurry_smul_mul_left {G S E : Type*} [TopologicalSpace G] [Mul G]
     [ContinuousMul G] [TopologicalSpace S] [TopologicalSpace E] [SMul ℂ E] [ContinuousSMul ℂ E]
@@ -833,8 +829,7 @@ on the unipotent group `𝖴`. Then `W = besselAverage l rep x v`, given by
 `W(u y) = ψ(u) W(y)` for `u` in `𝖴` and `W(h y) = rep h W(y)` for `h` in `H`. -/
 lemma isBesselFunction_besselAverage (h_cont : Continuous rep) (hv_norm : ‖v‖ = 1)
     (h_gap : l.HasLargeGap excess) : IsBesselFunction rep (besselAverage l rep x v) where
-  stronglyMeasurable := by
-    exact (continuous_besselIntegrand x h_cont).stronglyMeasurable.integral_prod_right
+  stronglyMeasurable := (continuous_besselIntegrand x h_cont).stronglyMeasurable.integral_prod_right
   bounded :=
     have h_le (y : 𝔰.G₁) : ‖besselAverage l rep x v y‖ₑ ≤
         .ofReal (16 ^ (9 * 𝔰.r ^ 2)) * besselBallVolume (ε := ε) x :=
@@ -927,8 +922,7 @@ lemma convolve_besselAverage (h_cont : Continuous rep) (hv_norm : ‖v‖ = 1)
 `|c_λ(x⁻¹ s y)|` over `s` in `R`, where `c_λ = l.dsCoeffInFrame`. -/
 lemma enorm_besselAverage_le (hv_norm : ‖v‖ = 1) (y : 𝔰.G₁) :
     ‖besselAverage l rep x v y‖ₑ ≤
-      ∫⁻ s : 𝔰.besselGraph, ‖l.dsCoeffInFrame (x⁻¹ * (s.val.fst * y))‖ₑ
-        ∂𝔰.besselGraphMeasure := by
+      ∫⁻ s : 𝔰.besselGraph, ‖l.dsCoeffInFrame (x⁻¹ * (s.val.fst * y))‖ₑ ∂𝔰.besselGraphMeasure := by
   simp_rw [← enorm_besselIntegrand (rep := rep) x hv_norm]
   exact eNorm_integral_le_lintegral_eNorm _
 

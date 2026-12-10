@@ -426,8 +426,7 @@ omit [μ.IsAddHaarMeasure] in
 lemma conj_modelInner : conj (modelInner v w) = modelInner w v := conj_innerSL v w
 
 /-- The Heisenberg operators preserve the inner product of the model. -/
-lemma modelInner_heisenbergOp :
-    modelInner (heisenbergOp x v) (heisenbergOp x w) = modelInner v w :=
+lemma modelInner_heisenbergOp : modelInner (heisenbergOp x v) (heisenbergOp x w) = modelInner v w :=
   innerSL_heisenbergRep v w x
 
 /-- Reproducing property: for v in the reproducing space of a vacuum e and x in W, the inner

@@ -150,8 +150,7 @@ lemma theta_eq_theta_omega {W V : Space E n s} {g : G E s}
   -- Let `p` carry the sum of lines to `W`; then `g p` carries it to `V`, and both sides are the
   -- theta functional of the sum of lines at `ω(p⁻¹) f`.
   obtain ⟨p, hp⟩ := exists_mapsTo_ratVectors (V := signedSpace E s) (W := W)
-  have hgp (y : n → 𝔸 E) (hy : y ∈ (signedSpace E s).ratVectors) :
-      (g * p) • y ∈ V.ratVectors := by
+  have hgp (y : n → 𝔸 E) (hy : y ∈ (signedSpace E s).ratVectors) : (g * p) • y ∈ V.ratVectors := by
     simpa only [mul_smul] using h_rat _ (hp y hy)
   have h_eq : W.θ (V.ω p (V.ω p⁻¹ f)) = V.θ (V.ω (g * p) (V.ω p⁻¹ f)) :=
     (theta_omega_eq_of_mapsTo_ratVectors hp _).trans
@@ -164,8 +163,7 @@ and let `γ` be in the adelic unitary group `G E s`. The space `V.move γ = (J, 
 matrix as `V` and its point moved by `γ`. Its theta functional is `θ_V ∘ ω(γ)`, that is,
 `(V.move γ).θ f = V.θ (V.ω γ f)` for every `f` in the Banach space `𝒮 V`, where `ω` is the Weil
 representation. -/
-lemma theta_move (V : Space E n s) (γ : G E s) (f : 𝒮 V) :
-    (V.move γ).θ f = V.θ (V.ω γ f) := by
+lemma theta_move (V : Space E n s) (γ : G E s) (f : 𝒮 V) : (V.move γ).θ f = V.θ (V.ω γ f) := by
   refine theta_eq_theta_omega (fun _ ⟨y, hy⟩ ↦ ⟨y, ?_⟩) f
   simp [← hy, move, G.adeleMatrix, vecAtPoint]
 

@@ -403,8 +403,7 @@ omit [Fintype X] in
 lemma transpose_edgeRestriction_mulVec [Fintype E]
     (ψ : E × Exponents N k n → O) (x : X) (α : Exponents N k n) :
     ((T.edgeRestriction n r src g)ᵀ *ᵥ ψ) (x, α) = ∑ e : E with src e = x,
-      ((T.depthScaling k n r * T.letterRep n (g e))ᵀ *ᵥ
-        fun β : Exponents N k n ↦ ψ (e, β)) α := by
+      ((T.depthScaling k n r * T.letterRep n (g e))ᵀ *ᵥ fun β : Exponents N k n ↦ ψ (e, β)) α := by
   simp [edgeRestriction, mulVec, dotProduct, Fintype.sum_prod_type, sum_filter, -transpose_mul]
 
 section SurjectiveEdges

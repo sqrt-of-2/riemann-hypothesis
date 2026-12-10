@@ -123,8 +123,7 @@ that every matrix commuting with all `rep h` is scalar. Then the operator `∫ W
 the scalar `‖W‖₂ ^ 2 / |I|`. -/
 lemma integral_mul_conj_eq (h_int : Integrable W besselQuotMeasure)
     (h_irred : ∀ M : Matrix I I ℂ,
-      (∀ h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), Commute M (rep h : Matrix I I ℂ)) →
-        M ∈ Set.range (scalar I))
+      (∀ h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ), Commute M (rep h : Matrix I I ℂ)) → M ∈ Set.range (scalar I))
     (i j : I) :
     ∫ y : 𝔰.G₁, W y i * conj (W y j) ∂besselQuotMeasure =
       if i = j then (((∫ y : 𝔰.G₁, ‖W y‖ ^ 2 ∂besselQuotMeasure) / Fintype.card I : ℝ) : ℂ)

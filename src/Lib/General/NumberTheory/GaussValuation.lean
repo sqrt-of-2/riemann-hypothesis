@@ -248,8 +248,7 @@ lemma gaussVal_one : gaussVal ρ (1 : (intQpBar ℓ)[X]) = 0 := by
 
 /-- Gauss's lemma: the Gauss valuation `v_ρ` of a product of two integral polynomials is the sum of
 their Gauss valuations. Evaluate at a point that is generic for `f`, `g` and `f g`. -/
-lemma gaussVal_mul (f g : (intQpBar ℓ)[X]) :
-    gaussVal ρ (f * g) = gaussVal ρ f + gaussVal ρ g := by
+lemma gaussVal_mul (f g : (intQpBar ℓ)[X]) : gaussVal ρ (f * g) = gaussVal ρ f + gaussVal ρ g := by
   obtain ⟨y, -, hy⟩ := exists_forall_ellVal_eval_eq_gaussVal ρ ![f, g, f * g]
   calc gaussVal ρ (f * g) = ellVal ((f * g).eval y).val := (hy 2).symm
     _ = ellVal (f.eval y).val + ellVal (g.eval y).val := by rw [eval_mul, ellVal_val_mul]
@@ -420,8 +419,7 @@ is at most `h`, then `v(ζ ^ j - 1) = ℓ ^ t / φ(ℓ ^ (h + 1))`; here `v = el
 Euler's function. -/
 lemma ellVal_pow_sub_one_of_isPrimitiveRoot {h j : ℕ} {ζ : intQpBar ℓ}
     (hζ : IsPrimitiveRoot ζ (ℓ ^ (h + 1))) (hj : j ≠ 0) (hjh : padicValNat ℓ j ≤ h) :
-    ellVal (ζ ^ j - 1).val =
-      (ℓ ^ padicValNat ℓ j : ℕ) * (Nat.totient (ℓ ^ (h + 1)) : ℝ≥0∞)⁻¹ := by
+    ellVal (ζ ^ j - 1).val = (ℓ ^ padicValNat ℓ j : ℕ) * (Nat.totient (ℓ ^ (h + 1)) : ℝ≥0∞)⁻¹ := by
   -- write `j = ℓ ^ t j'` and `h = t + k`; then `ζ ^ j` has order `ℓ ^ (k + 1)`
   have hℓ : ℓ.Prime := Fact.out
   let t := padicValNat ℓ j

@@ -764,8 +764,7 @@ has the jumps of the weight and, if `u` is split, the Hecke polynomial kills geo
 lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [CMType E] [EmbeddedNumberField E] [HasEnoughRootsOfUnity E 5040] (ha : Odd a)
     [HasQuadSubfield D E] {u : FinPlace E}
-    (hsp : ∀ v : FinPlace E,
-      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
+    (hsp : ∀ v : FinPlace E, ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
     SphericalCompat (ℓ := ℓ) E (Fin a) a u := by
   -- Approximate the `ℓ`-adic model of `f` by eigenforms that are wildly ramified at a place `v`
   -- above `ℓ` and whose weights equal `κ` at the infinite places that induce `u` or its conjugate

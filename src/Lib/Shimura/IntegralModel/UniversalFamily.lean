@@ -440,8 +440,7 @@ of `M` on `y` to those on `x`. If the pulled-back coordinates of `N ^ (c ^ 2)` s
 private lemma apply_mem_of_forall_apply_sectionLift_mem (hx : x.IsPullbackAlong (Spec.map b) y)
     (h_cst : HasConstFunctions x.groupScheme.hom) (c : ℕ)
     (h_lin : (y.lineBundle.pow (c ^ 2)).IsLinearSystem)
-    (h_span :
-      span B (range (coordSection (X := x.groupScheme) (h_lin.pull hx.schemeMap.left))) = ⊤)
+    (h_span : span B (range (coordSection (X := x.groupScheme) (h_lin.pull hx.schemeMap.left))) = ⊤)
     (Q : (y.lineBundle.pull (c • 𝟙 y.groupScheme).left).H0 O →ₛₗ[b.hom]
       (x.lineBundle.pull (c • 𝟙 x.groupScheme).left).H0 B)
     (hQ : IsSectionLift (x.lineBundle.pull (c • 𝟙 x.groupScheme).left)
@@ -743,8 +742,7 @@ lemma fibrePower_ext_iff {t t' : T ⟶ (X.fibrePower κ).left} :
   rintro ⟨h_hom, h_proj⟩
   -- Maps with the same base point are maps over the base into a product, which agree when all
   -- their projections agree.
-  have h_over :
-      (homMk t h_hom : Over.mk (t' ≫ (X.fibrePower κ).hom) ⟶ X.fibrePower κ) = homMk t' :=
+  have h_over : (homMk t h_hom : Over.mk (t' ≫ (X.fibrePower κ).hom) ⟶ X.fibrePower κ) = homMk t' :=
     Pi.hom_ext _ _ fun i ↦ OverMorphism.ext (by simpa using h_proj i)
   exact congrArg (fun f ↦ f.left) h_over
 
@@ -821,8 +819,7 @@ lemma torsionClass_mulVec_eq_of_mem_levelGU {n : Type} [Fintype n] [DecidableEq 
 same polarisation form are equal. The proof compares the forms on the vectors c eⱼ and (ξ⁻¹)* eᵢ,
 and uses that the trace form of E is non-degenerate and that ξ ≠ 0. -/
 lemma eq_of_polarisationForm_eq {β β' : Matrix D.Index D.Index E}
-    (h_form : ∀ y w : RealVectors E D.Index,
-      polarisationForm D β y w = polarisationForm D β' y w) :
+    (h_form : ∀ y w : RealVectors E D.Index, polarisationForm D β y w = polarisationForm D β' y w) :
     β = β' := by
   have hξ : D.ξ ≠ 0 := fun hξ_zero ↦ by simpa [hξ_zero] using D.xi_im_pos_and_re_eq_zero v₀
   ext i j
@@ -1031,7 +1028,6 @@ infinite level. -/
 abbrev GraphClosure (γ : J → (𝓞 E)⁰ × GUPlus E D.Index) (ν : ℕ) : Type 1 :=
   ReducedClosure fun j a ↦ U.datumPoint (ν := ν) (γ j).1 (ModuliPoint.act a (γ j).2)
 
-
 /-- The chosen point `datumPoint 𝔪 a` is the point of a with its 𝔪-torsion. -/
 lemma isPointOf_datumPoint : U.family.IsPointOf 𝔪 a (datumPoint 𝔪 a).left :=
   (U.exists_isPointOf 𝔪 a).choose_spec
@@ -1189,7 +1185,6 @@ lemma smooth_and_isDenseFamily_and_exists_comp_eq_act (ν : ℕ) :
   ⟨smoothOfRelativeDimension_fibrePower ν, isDenseFamily_datumPoint ν, exists_comp_datumPoint_act ν⟩
 
 end Variety.UniversalFamily
-
 
 end New
 

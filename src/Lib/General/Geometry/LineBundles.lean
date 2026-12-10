@@ -845,8 +845,7 @@ lemma inv :
     have hj_inv : u j A t * inverse (u j A t) = 1 := mul_inverse_cancel _ (u_unit j A t hj)
     apply (u_unit i A t hi).mul_left_cancel
     rw [mul_inverse_cancel _ (u_unit i A t hi), u_eq i j A t hi hj, inv_transition]
-    linear_combination
-      -(u j A t * inverse (u j A t)) * transition_mul_transition L hi hj - hj_inv
+    linear_combination -(u j A t * inverse (u j A t)) * transition_mul_transition L hi hj - hj_inv
 
 /-- The products of the values of a frame of `L` and a frame of `M` form a frame of `L.mul M`. -/
 lemma mul {v : κ → PointFn X} (hv : M.IsFrame v) :

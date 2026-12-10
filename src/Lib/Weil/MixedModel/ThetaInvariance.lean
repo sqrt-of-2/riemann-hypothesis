@@ -435,8 +435,7 @@ lemma zeroTerm_omega {a : Matrix p p (𝔸 E)} (hk : D.ActsOnFrame g a) (d : (�
   obtain ⟨t, b', h_comm⟩ := D.exists_levi_mul_radicalElement_eq c b
   let m : G E s := D.levi (t, 1) * D.radicalElement c b'
   -- Both sides are `zeroTerm u` times the product of `z b`, `z b'` and `(chiAdelic t.det)⁻¹`.
-  have h_unip (u : 𝒮 V) :
-      D.zeroTerm (V.ω (D.radicalElement c b * m) u) = D.zeroTerm (V.ω m u) := by
+  have h_unip (u : 𝒮 V) : D.zeroTerm (V.ω (D.radicalElement c b * m) u) = D.zeroTerm (V.ω m u) := by
     conv_rhs => rw [show m = _ from h_comm]
     simp [m, hz, zeroTerm_omega_levi, smul_comm (z b')]
   -- `ω m` is onto, so `radicalElement c b` can be dropped in front of the Levi factor too.

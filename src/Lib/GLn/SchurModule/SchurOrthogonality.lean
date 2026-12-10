@@ -327,8 +327,7 @@ group U(n)^Φ: for f linear into ℂ and any vectors a, b, c, ∫ ⟨a, ρ(x⁻�
 ⟨a, c⟩ f(b), with ⟨·,·⟩ = `New.gramForm`, and dx the Haar measure `volume`, of total mass one. -/
 lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ)
     (a b c : WeylIndex n κ → ℂ) :
-    ∫ x : Φ → USign (1 : n → ℤˣ),
-        f (conjWeylRep κ e x c) * gramForm a (conjWeylRep κ e x⁻¹ b) =
+    ∫ x : Φ → USign (1 : n → ℤˣ), f (conjWeylRep κ e x c) * gramForm a (conjWeylRep κ e x⁻¹ b) =
       (Fintype.card (WeylIndex n κ) : ℂ)⁻¹ * gramForm a c * f b := by
   -- Average the rank-one map `v ↦ gramForm a v • c` over the group. The mean `B` commutes with
   -- the representation, so by Schur's lemma it is a scalar `z`; the trace determines `z`.

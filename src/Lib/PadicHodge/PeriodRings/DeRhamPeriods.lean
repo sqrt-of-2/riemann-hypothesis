@@ -315,8 +315,7 @@ instance : SMulDistribClass (Gp p) R BdRPlus :=
 
 /-- The de Rham period field B_dR, defined as the fraction field of the ring B_dR⁺. -/
 @[instance_reducible]
-def BdR : Type := FractionRing BdRPlus
-  deriving Field
+def BdR : Type := FractionRing BdRPlus deriving Field
 
 variable [Algebra R BdRPlus] [Algebra S BdRPlus] [IsScalarTower R S BdRPlus]
   [FaithfulSMul R BdRPlus] in
@@ -336,8 +335,7 @@ instance : Algebra Bmax BdR :=
 instance : IsScalarTower R Bmax BdR := of_algebraMap_eq fun _ ↦ .symm (lift_eq _ _)
 
 instance : FaithfulSMul Bmax BdR :=
-  .of_injective (ofId Bmax BdR)
-    ((lift_injective_iff _).mpr (by simp [injective_BPlus_Bmax.eq_iff]))
+  .of_injective (ofId Bmax BdR) ((lift_injective_iff _).mpr (by simp [injective_BPlus_Bmax.eq_iff]))
 
 attribute [local instance] FormallyEtale.of_isSeparable
 
@@ -469,9 +467,7 @@ lemma Bmax.fundamental_sequence_surjective (a : Bmax) (β : BdR) :
   -- Take `y₀` congruent to `β` and correct `φ y₀ - y₀` by an element `y₁` of `B ∩ B_dR⁺`.
   obtain ⟨y₀, x₀, h₀⟩ := exists_coe_eq_sub β
   obtain ⟨y₁, x₁, h_phi, h₁⟩ := exists_frobEnd_sub_eq_and_coe_eq (a - (frobEnd y₀ - y₀))
-  refine ⟨y₀ + y₁, x₀ + x₁, ?_, ?_⟩
-  · grind
-  · grind
+  refine ⟨y₀ + y₁, x₀ + x₁, ?_, ?_⟩ <;> grind
 
 end BdR
 

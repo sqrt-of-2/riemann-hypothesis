@@ -101,8 +101,7 @@ lemma liouville_gram [Fintype σ] [Fintype τ]
     simp only [abs_norm_eq_prod_norm_sq, ← prod_pow, ← prod_mul_distrib, ← mul_pow]
     grw [h_place]
   -- The generalised index of the pairing determinant is `[det v] * |Nm det (aᴴ Q b)| * [det v']`.
-  have h_le :
-      x ≤ genIndex v.val.det * (|↑(norm ℚ (aᴴ * Q * b).det)| * genIndex v'.val.det) := by
+  have h_le : x ≤ genIndex v.val.det * (|↑(norm ℚ (aᴴ * Q * b).det)| * genIndex v'.val.det) := by
     simpa [h_det, ← mapMatrix_apply, ← map_det] using h_index
   grw [h_le, mul_pow, mul_pow, h_norm]
 
@@ -346,8 +345,7 @@ lemma framePair_translateByClassReps_mul_classCoord {S : Filling E 𝔰} {ι ρ 
     (c c' : S.Classes) (γ : S.G E) (g : ι → Fin (𝔰.ϱ + 1) ⊕ Fin (𝔰.ϱ + 1))
     (t : Matrix 𝔰.BesselIndex ρ E) :
     ((framePair (S.translateByClassReps c c' γ)).submatrix id g)ᴴ *
-      (S.latticeMiddle (𝔸f E)).splitGram *
-        (S.classCoord c * finAdeleMatrix t) =
+      (S.latticeMiddle (𝔸f E)).splitGram * (S.classCoord c * finAdeleMatrix t) =
       finAdeleMatrix (((framePair γ).submatrix id g)ᴴ * S.ratGram * t) := by
   -- selecting columns commutes with the change of coordinates
   have h_select : (framePair (S.translateByClassReps c c' γ)).submatrix id g =
@@ -600,8 +598,7 @@ lemma HasCellRank.isLeast_normOnePairOccursFrom {j : Fin (𝔰.ϱ + 2)} (h_rank 
   -- The vector shared at the index `i < j` gives a nonzero `x'` in the kernel of the products.
   let a : Fin (𝔰.ϱ + 1) := ⟨i, by lia⟩
   obtain ⟨x, x', hxx', -, hx', h_above⟩ : ∃ x x' : Fin (𝔰.ϱ + 1) → E,
-      frameImage 1 *ᵥ x = frameImage γ *ᵥ x' ∧ x a = ζ ∧ x' a = 1 ∧
-        ∀ b > a, x b = 0 ∧ x' b = 0 :=
+      frameImage 1 *ᵥ x = frameImage γ *ᵥ x' ∧ x a = ζ ∧ x' a = 1 ∧ ∀ b > a, x b = 0 ∧ x' b = 0 :=
       h_pairs a le_rfl
   have hx_top : x 𝔰.top = 0 := (h_above 𝔰.top (Fin.lt_def.2 (hij.trans_le hj_le))).1
   have h_products : S.frameProducts γ *ᵥ x' = 0 := by
@@ -734,8 +731,7 @@ lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {γ : S.G E} (h : S.HasCe
   have h_last : S.frameProducts γ 𝔰.top ⬝ᵥ y = -S.N * x 𝔰.top := by
     simpa [mulVec] using congrFun (frameProducts_mulVec_of_frameImage_eq hxy) 𝔰.top
   have h_unit (v : NumberField.InfinitePlace E) : ‖Φ v (x 𝔰.top)‖ ^ 2 = 1 := by
-    simpa [hy_top, sq] using
-      congrArg (fun t : E ↦ ‖Φ v t‖) (star_mul_last_eq_of_frameImage_eq hxy)
+    simpa [hy_top, sq] using congrArg (fun t : E ↦ ‖Φ v t‖) (star_mul_last_eq_of_frameImage_eq hxy)
   rw [det_updateRow_of_mulVec_eq_single h_padded, det_paddedLeading, h_last, minorNorm,
     show j.val - 𝔰.ϱ = 0 by lia, abs_norm_eq_prod_norm_sq, abs_norm_eq_prod_norm_sq]
   simp [mul_pow, h_unit, Finset.prod_mul_distrib, ← pow_mul]

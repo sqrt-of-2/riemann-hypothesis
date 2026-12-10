@@ -92,8 +92,7 @@ lemma norm_primeNorm (hp : chiK d p ≠ 1) : ‖(primeNorm d p : ℂ_[p])‖ = �
 /-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
 `|π_p| ≤ p ^ (-1 / (p - 1))` in `ℂ_[p]`, as `p ≥ 3` (the prime `2` splits) and the valuation of
 `π_p` is at least `1 / 2`. -/
-lemma norm_piPrime_le_rpow (hp : chiK d p ≠ 1) :
-    ‖ιₚ (piPrime d p)‖ ≤ p ^ (-(1 / (p - 1)) : ℝ) := by
+lemma norm_piPrime_le_rpow (hp : chiK d p ≠ 1) : ‖ιₚ (piPrime d p)‖ ≤ p ^ (-(1 / (p - 1)) : ℝ) := by
   have h_three : (3 : ℝ) ≤ p :=
     mod_cast (Fact.out : p.Prime).two_le.lt_of_ne' (ne_two_of_chiK_ne_one hp)
   have h_exponent : 1 / (p - 1 : ℝ) ≤ piPrimeValuation d p :=
@@ -316,8 +315,7 @@ lemma derivative_derivative_taylorVia_translatedX :
     d⁄dX (d⁄dX (taylorVia ι C.translatedX)) = 6 * taylorVia ι C.translatedX ^ 2 +
       .C (ι C.a₁) ^ 2 * taylorVia ι C.translatedX + 2 := by
   have h_deriv : d⁄dX (d⁄dX (taylorVia ι C.translatedX)) =
-      2 * d⁄dX (taylorVia ι C.translatedY) +
-        .C (ι C.a₁) * d⁄dX (taylorVia ι C.translatedX) := by
+      2 * d⁄dX (taylorVia ι C.translatedY) + .C (ι C.a₁) * d⁄dX (taylorVia ι C.translatedX) := by
     conv_lhs => rw [derivative_taylorVia_translatedX]
     simp [two_mul, Derivation.leibniz]
   rw [h_deriv, derivative_taylorVia_translatedY, derivative_taylorVia_translatedX]

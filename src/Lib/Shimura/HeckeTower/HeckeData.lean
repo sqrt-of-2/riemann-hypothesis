@@ -532,8 +532,7 @@ lemma exists_isScalarFrame_of_gram_eq (a : (𝔸f ℚ)ˣ)
     · exact ⟨-ν, by simp [h_gram, hs, ν, principalIdele, Matrix.map_neg, mul_smul, map_smul']⟩
 
 /-- A matrix `x` with `xᴴ x` the scalar matrix of a finite idele of `ℚ` is a similitude. -/
-lemma mem_GU_of_gram_eq (a : (𝔸f ℚ)ˣ) (h_gram : xᴴ * x.val = finAdeleIncl ℚ E a • 1) :
-    x ∈ GU E n :=
+lemma mem_GU_of_gram_eq (a : (𝔸f ℚ)ˣ) (h_gram : xᴴ * x.val = finAdeleIncl ℚ E a • 1) : x ∈ GU E n :=
   let ⟨c, _, h_frame⟩ := exists_isScalarFrame_of_gram_eq a h_gram
   ⟨c, h_frame⟩
 

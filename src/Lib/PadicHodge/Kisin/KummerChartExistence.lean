@@ -110,8 +110,7 @@ variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {f : ℕ+}
 
 /-- The group ℤ × Γ (ℤ written multiplicatively); on rings with bijective Frobenius φ, such as
 A_inf, the pair (n, g) acts as φ^n j(g). -/
-def FrobGroup (Γ : GroupOverGp p) : Type := Multiplicative ℤ × Γ
-  deriving Group
+def FrobGroup (Γ : GroupOverGp p) : Type := Multiplicative ℤ × Γ deriving Group
 
 /-- The projection ℤ × Γ → Γ. -/
 def FrobGroup.snd : FrobGroup Γ →* Γ := MonoidHom.snd (Multiplicative ℤ) Γ

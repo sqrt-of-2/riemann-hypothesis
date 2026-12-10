@@ -512,8 +512,7 @@ lemma existsUnique_algHom_lift {S T B C : Type*} [CommRing S] [CommRing T] [Comm
     (hker : IsNilpotent (RingHom.ker (g : B →+* C))) :
     ∃! f' : T →ₐ[S] B, g.comp f' = f := by
   have h_lift := FormallySmooth.comp_liftOfSurjective f g hg hker
-  exact ⟨_, h_lift, fun f' hf' ↦ FormallyUnramified.lift_unique' g hker _ _
-    (hf'.trans h_lift.symm)⟩
+  exact ⟨_, h_lift, fun f' hf' ↦ FormallyUnramified.lift_unique' g hker _ _ (hf'.trans h_lift.symm)⟩
 
 /-- The ring homomorphism k[X_i] → R sending X_i to x_i. -/
 abbrev polyEval : MvPolynomial (Fin d) k →+* R := (aeval (R := k) x).toRingHom
@@ -568,8 +567,7 @@ uniquely along square-zero extensions B → A once lifts of the ζ(x_i) are pres
 k[X_i] → R, X_i ↦ x_i, is étale. -/
 lemma etale_polyEval_of_existsUnique_lift [FiniteType k R]
     (h_lift : ∀ ⦃A B : CommAlg k⦄ (π : B ⟶ A), IsSquareZero π → ∀ (ζ : R ⟶ A) (b : Fin d → B),
-      (∀ i : Fin d, π (b i) = ζ (x i)) →
-        ∃! s : R ⟶ B, s ≫ π = ζ ∧ ∀ i : Fin d, s (x i) = b i) :
+      (∀ i : Fin d, π (b i) = ζ (x i)) → ∃! s : R ⟶ B, s ≫ π = ζ ∧ ∀ i : Fin d, s (x i) = b i) :
     (polyEval x).Etale := by
   let : Algebra (MvPolynomial (Fin d) k) R := (polyEval x).toAlgebra
   suffices h_formal : FormallyEtale (MvPolynomial (Fin d) k) R from
@@ -611,8 +609,7 @@ extensions B → A of k-algebras once lifts of the ζ(x_i) are prescribed. -/
 lemma etale_polyEval_iff [FiniteType k R] :
     (polyEval x).Etale ↔
       ∀ ⦃A B : CommAlg k⦄ (π : B ⟶ A), IsSquareZero π → ∀ (ζ : R ⟶ A) (b : Fin d → B),
-        (∀ i : Fin d, π (b i) = ζ (x i)) →
-          ∃! s : R ⟶ B, s ≫ π = ζ ∧ ∀ i : Fin d, s (x i) = b i :=
+        (∀ i : Fin d, π (b i) = ζ (x i)) → ∃! s : R ⟶ B, s ≫ π = ζ ∧ ∀ i : Fin d, s (x i) = b i :=
   ⟨fun h_et _ _ _ hπ ζ b hb ↦ existsUnique_lift_of_etale_polyEval h_et hπ ζ b hb,
     etale_polyEval_of_existsUnique_lift⟩
 
@@ -679,8 +676,7 @@ def EtaleChart.away (g : a.coordRing) : EtaleChart d X :=
         rintro A ⟨z, ⟨ψ : a.coordRing ⟶ A⟩, rfl⟩
         refine ⟨span {ψ g}, fun B φ ↦ ULift.exists.trans ?_⟩
         -- By injectivity of the chart, equal points come from equal maps out of `a.coordRing`.
-        simpa [← (injective ..).eq_iff, map_span]
-          using! CommAlg.exists_toAway_comp_iff g (ψ ≫ φ))
+        simpa [← (injective ..).eq_iff, map_span] using! CommAlg.exists_toAway_comp_iff g (ψ ≫ φ))
 
 /-- Over a Noetherian ring k, the point given by φ: a.coordRing → B lies in the part of the chart a
 where g is inverted iff φ(g) is a unit. -/
@@ -884,8 +880,7 @@ lemma EtaleChart.exists_eq_iff_coordinate_eq (a : EtaleChart d X) :
   -- Restate the claim for the restrictions `p`, `q` of `χ` to the two factors, using `a.injective`.
   let p : a.coordRing ⟶ C := tensorInl ≫ χ
   let q : a.coordRing ⟶ C := tensorInr ≫ χ
-  have h_point : X.map χ (X.map tensorInl a.point) = X.map χ (X.map tensorInr a.point) ↔
-      p = q := by
+  have h_point : X.map χ (X.map tensorInl a.point) = X.map χ (X.map tensorInr a.point) ↔ p = q := by
     simp only [← X.map_comp_apply]
     exact (a.injective C).eq_iff
   have h_tmul (r s : a.coordRing) : χ (r ⊗ₜ s) = p r * q s := by simp [p, q, ← map_mul]

@@ -156,8 +156,7 @@ lemma exists_sub_mem_deepElements_of_smul_sub_mem (hk : k.IsUnramified) {a : ℕ
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (hx : x ∈ S.deepElements i c) (hw : w ∈ locKisinPart (S.kerWithOrders i (raiseOrdersAt c 0)))
     (h_deep : (p : ℤ_[p]) • x - w ∈ S.deepElements i (raiseOrder c a u)) :
-    ∃ m ∈ locKisinPart (S.kerWithOrders i c),
-      x - m ∈ S.deepElements i (raiseOrder c a u) := by
+    ∃ m ∈ locKisinPart (S.kerWithOrders i c), x - m ∈ S.deepElements i (raiseOrder c a u) := by
   -- Write `E = k.frobE 0`. An operator `A` of cost `0` gives `A w = E ^ p ^ a • w'`, where `w'`
   -- lies over `0` and has exponents `c`. As `E ^ p ^ a = k.frobE a + p r`, this gives
   -- `A w = k.frobE a • w' + p r w'`, and `A x - r w'` has the depth `raiseOrder c a u`.
@@ -367,9 +366,7 @@ lemma relLength_deepConstants_le_sum_cost (hk : k.IsUnramified) {a : ℕ} {c' : 
       _ ≤ c a v := not_lt.1 fun hv_lt ↦ (h_min v hv hv_lt).not_gt hvu
   have h_free_raised : ∀ v : ℤ, ∀ n ∈ Ioo (raiseOrder c a u 0 v)
       (raiseOrder c a u 0 v + p ^ a), ¬(p : ℤ) ∣ n := by
-    obtain rfl | ha := eq_or_ne a 0
-    · grind
-    · grind
+    obtain rfl | ha := eq_or_ne a 0 <;> grind
   have h_le_raised (l : ℕ) (v : ℤ) : c l v ≤ raiseOrder c a u l v := by grind
   have h_mem : ⟨u, c a u⟩ ∈ (S.jumpSet (i.stepBack a)).sigma fun v ↦ Ico (c a v) (c' a v) :=
     mem_sigma.2 ⟨hu, left_mem_Ico.2 hu_lt⟩
@@ -561,8 +558,7 @@ lemma relLength_constantAt_range_deepConstants_le {k : KummerChart Γ} {O : k.Co
     rw [relLength_eq_zero]
     rintro _ ⟨d, rfl⟩
     rw [← one_smul ℕ (S.constantAt i d), ← pow_zero p]
-    refine pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window 0 d
-      fun l u hu ↦ ?_
+    refine pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window 0 d fun l u hu ↦ ?_
     -- No jump lies in `[-a, -η)`.
     grind
   have h_kill (t : ℤ) (ht : t ≤ 0) (d : S.paramLattice) :
@@ -641,8 +637,7 @@ lemma sum_cost_one_Ico_negativeWindowDepth_le {k : KummerChart Γ} (hk : k.IsUnr
     simp [negativeWindowDepth, abs_le]
   -- there are at most `W + 1 + 2 a` steps, each prime to `p` or `0`, hence of cost at most `3`
   have h_step : ∀ y ∈ Ico (-u) (negativeWindowDepth a η W β' 1 u), k.cost 1 y ≤ 3 * 1 := fun y hy ↦
-    cost_le_of_isUnramified hk
-      (h_gap.eq_zero_of_dvd (by grind))
+    cost_le_of_isUnramified hk (h_gap.eq_zero_of_dvd (by grind))
   grw [sum_le_card_nsmul _ _ _ h_step, h_depth, Int.card_Ico, smul_eq_mul]
   grind
 
@@ -722,8 +717,7 @@ lemma relLength_deepConstants_negativeWindowDepth_le {k : KummerChart Γ} {O : k
   let d (l : ℕ) (u : ℤ) : ℤ := if l = 0 then q * p else -u
   -- Level `0`: far lines are free, and a low line costs at most `a + 1`.
   have h_cost_zero : ∀ u ∈ S.jumpSet i, ∑ y ∈ Ico (raisedOrdersAtZero (2 * a + η) 0 u) (d 0 u),
-    k.cost 0 y ≤
-      0 + if u ∈ Icc (-η : ℤ) η then a + 1 else 0 := fun u hu ↦ by
+    k.cost 0 y ≤ 0 + if u ∈ Icc (-η : ℤ) η then a + 1 else 0 := fun u hu ↦ by
     simpa [d, raisedOrdersAtZero] using sum_cost_zero_Ico_multiple_le hk hp (hb_le i) (hb_gap i)
       (h_win u hu)
       (dvd_mul_left _ q) hq_lt
@@ -766,8 +760,7 @@ lemma relLength_constantAt_deepConstants_le {k : KummerChart Γ} {O : k.Coeffs}
     relLength (S.constantAt i).range (S.deepConstants i 0 (fewLowJumpsDepth a η W (b i) (ε i))) ≤
       ↑((2 * a + 1) * n i + (3 * (W + 1) * r (i.stepBack 1) + 6 * a * n (i.stepBack 1))) := by
   have h_pole : relLength (S.constantAt i).range
-    (S.deepConstants i 0 (raisedOrdersAtZero (2 * a + η))) ≤
-      ↑(a * n i) :=
+    (S.deepConstants i 0 (raisedOrdersAtZero (2 * a + η))) ≤ ↑(a * n i) :=
     relLength_constantAt_range_deepConstants_le hk hp hb_le hb_gt hb_gap h_window hn i
   rw [fewLowJumpsDepth]
   split_ifs with hε

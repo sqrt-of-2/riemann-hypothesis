@@ -117,8 +117,7 @@ theorem isUniformizer_iff_of_isEquiv (h_equiv : (A.valuation.comap (algebraMap K
   -- Both sides of `IsUniformizer` transfer to `w`, where `w x < 1` means `w x ≤ exp (-1)`.
   have h_lt (x : K) : A.valuation (algebraMap K Ω x) < 1 ↔ w x ≤ exp (-1) :=
     h_equiv.lt_one_iff_lt_one.trans TauCeti.lt_one_iff_le_exp_neg_one
-  have h_le (x : K) :
-      A.valuation (algebraMap K Ω x) ≤ A.valuation (algebraMap K Ω π) ↔ w x ≤ w π :=
+  have h_le (x : K) : A.valuation (algebraMap K Ω x) ≤ A.valuation (algebraMap K Ω π) ↔ w x ≤ w π :=
     h_equiv x π
   simp only [IsUniformizer, valuationVia, h_lt, h_le]
   grind
@@ -193,8 +192,7 @@ lemma unique (h' : IsPlaceOver A v') : v = v' :=
 
 /-- In a tower of fields `K ⊆ L ⊆ Ω`, if `A` lies over the finite place `v` of `K`, then
 it lies over a finite place of `L` above `v`. -/
-lemma exists_above :
-    ∃ u : FinPlace L, IsPlaceOver A u ∧ u.below K = v := by
+lemma exists_above : ∃ u : FinPlace L, IsPlaceOver A u ∧ u.below K = v := by
   have := h.centerPrime_liesOver
   -- The centre on the integers of `Ω` contracts to a nonzero prime on the integers of `L`,
   -- since its contraction to the integers of `K` is `v`.
@@ -523,8 +521,7 @@ lemma norm_adeleExtension_eq_iff {x : 𝔸f E} (y : 𝔸f E) :
 /-- The extension of `σ` sends every finite adele `x` that is integral at all primes to an element
 of norm at most one. -/
 lemma norm_adeleExtension_le_one {x : 𝔸f E} (hx : x ∈ Ô E) : ‖adeleExtension σ x‖ ≤ 1 :=
-  (valuation_comap_placeOfEmbExtension_isEquiv σ).le_one_iff_le_one.mpr
-    (mem_Ô.mp hx (placeOfEmb σ))
+  (valuation_comap_placeOfEmbExtension_isEquiv σ).le_one_iff_le_one.mpr (mem_Ô.mp hx (placeOfEmb σ))
 
 variable [IsCMField E]
 

@@ -290,8 +290,7 @@ instance : InnerProductSpace ℂ (V.Form e) := .ofCore (peterssonCore V e).toCor
 
 /-- The representation of G_f on forms of type e by right translation. -/
 def formRep : Representation ℂ (Gf E n) (V.Form e) :=
-  (finRightRep E s).subrepresentation (V.formSubmodule e)
-    fun a _ hF ↦ IsForm.comp_mul_right hF a
+  (finRightRep E s).subrepresentation (V.formSubmodule e) fun a _ hF ↦ IsForm.comp_mul_right hF a
 
 end Space
 

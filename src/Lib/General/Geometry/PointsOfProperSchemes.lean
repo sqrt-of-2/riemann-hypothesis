@@ -275,8 +275,7 @@ variable {k : Type} [CommRing k] {R : CommRingCat} [Algebra R k] {W : Over (Spec
 /-- Every open subset `V` of `Spec A` has an ideal `I` of `A` such that, for a ring map
 `φ : A → B`, the morphism `Spec φ` lands in `V` iff `φ(I)` generates the unit ideal of `B`. -/
 lemma exists_ideal_preimage_eq_top_iff {A : Type} [CommRing A] (V : (Spec (.of A)).Opens) :
-    ∃ I : Ideal A, ∀ (B : Type) [CommRing B] (φ : A →+* B),
-      specMap φ ⁻¹ᵁ V = ⊤ ↔ I.map φ = ⊤ := by
+    ∃ I : Ideal A, ∀ (B : Type) [CommRing B] (φ : A →+* B), specMap φ ⁻¹ᵁ V = ⊤ ↔ I.map φ = ⊤ := by
   -- The complement of `V` is the zero locus of an ideal `I`.
   let V' : Set (PrimeSpectrum A) := V.carrier
   obtain ⟨I, hI⟩ : ∃ I : Ideal A, V'ᶜ = zeroLocus I :=
@@ -389,8 +388,7 @@ lemma exists_etaleChart_of_smooth (d : ℕ)
       t x ≫ fst W.hom (specMap (algebraMap R k)) = x.down.left)
     (t_snd : ∀ {A : CommAlg k} (x : PointsIn W A),
       t x ≫ snd W.hom (specMap (algebraMap R k)) = specMap (algebraMap k A))
-    (t_map : ∀ (A B : CommAlg k) (φ : A ⟶ B) (x : PointsIn W A),
-      t (x.map φ) = specMap φ.hom ≫ t x)
+    (t_map : ∀ (A B : CommAlg k) (φ : A ⟶ B) (x : PointsIn W A), t (x.map φ) = specMap φ.hom ≫ t x)
     (z : (Limits.pullback W.hom (specMap (algebraMap R k)) : Scheme)) :
     ∃ V : (Limits.pullback W.hom (specMap (algebraMap R k))).Opens, z ∈ V ∧
       ∃ a : EtaleChart d (algPointsOf k R W),
@@ -551,8 +549,7 @@ lemma exists_hom_of_rel (P : Presieve A.left)
     (hP : P ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage A.left)
     (h_total : ∀ (Z : AlgebraicGeometry.Scheme) (g : Z ⟶ A.left),
       @P Z g → ∃ x : Over.mk (g ≫ A.hom) ⟶ W, R x ((Over.mk (g ≫ A.hom)).homMk g)) :
-    ∃ F : A ⟶ B, IsAdditive F ∧
-      ∀ (T : Over S) (x : T ⟶ W) (y : T ⟶ A), R x y → y ≫ F = x ≫ f := by
+    ∃ F : A ⟶ B, IsAdditive F ∧ ∀ (T : Over S) (x : T ⟶ W) (y : T ⟶ A), R x y → y ≫ F = x ≫ f := by
   -- The points of `A` related to some point of `W` form a sieve `D`. It contains the fpqc cover, so
   -- it covers for the canonical topology, for which `B` is a sheaf: the values of `f` glue to `F`.
   let D : Sieve A :=

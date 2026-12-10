@@ -126,8 +126,7 @@ namespace ThetaObject
 
 /-- The group scheme with O_E-action of an object x over S: the pull-back of the abelian scheme
 of the family along x : S → base. -/
-def groupScheme : Over S := pullback x X.total
-  deriving AddObj, ModuleObj (𝓞 E), IsAbelianScheme
+def groupScheme : Over S := pullback x X.total deriving AddObj, ModuleObj (𝓞 E), IsAbelianScheme
 
 /-- The projection from the abelian scheme of an object x to that of the family X, as a morphism
 over the base of X. -/

@@ -741,8 +741,7 @@ theorem petersson_poincare [HasEnoughRootsOfUnity E 5040] {S : Filling E 𝔰}
         (V.formRep (typeKernel l ε) (k : Gf E 𝔰.BesselIndex)
           (X.poincareMap (EuclideanSpace.single (c', i') 1) : V.Form (typeKernel l ε)))
         (X.poincareMap (EuclideanSpace.single (c, i) 1)) =
-      volume.real S.stdPrincipalLevel.carrier *
-        S.amplitudeSum .full Set.univ c s c' (i, i') := by
+      volume.real S.stdPrincipalLevel.carrier * S.amplitudeSum .full Set.univ c s c' (i, i') := by
   -- Fold the series of `(c, i)` against the translate `z` of that of `(c', i')`, which stays a sum.
   set z : V.Form (typeKernel l ε) := V.formRep (typeKernel l ε) (k : Gf E 𝔰.BesselIndex)
     (X.poincareMap (EuclideanSpace.single (c', i') 1) : V.Form (typeKernel l ε))

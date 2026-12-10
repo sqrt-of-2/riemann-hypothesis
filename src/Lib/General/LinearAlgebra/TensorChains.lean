@@ -95,8 +95,7 @@ variable {R : Type*} [CommRing R] {S M : ℕ → Type*}
 
 /-- Two steps at once: the linear map from `S (2 * i) ⊗ S (2 * i + 1)` to
 `Hom (M (2 * i), M (2 * i + 2))` sending `s ⊗ s'` to `b (2 * i + 1) s' ∘ b (2 * i) s`. -/
-def liftInPairs (i : ℕ) :
-    S (2 * i) ⊗[R] S (2 * i + 1) →ₗ[R] M (2 * i) →ₗ[R] M (2 * (i + 1)) :=
+def liftInPairs (i : ℕ) : S (2 * i) ⊗[R] S (2 * i + 1) →ₗ[R] M (2 * i) →ₗ[R] M (2 * (i + 1)) :=
   TensorProduct.lift ((llcomp R (M (2 * i)) (M (2 * i + 1)) (M (2 * i + 1 + 1))).compl₁₂
     (b (2 * i + 1)) (b (2 * i))).flip
 

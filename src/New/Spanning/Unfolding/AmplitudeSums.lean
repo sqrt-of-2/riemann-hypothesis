@@ -76,8 +76,7 @@ namespace New.Filling
 
 section GeneralBlocks
 
-variable {E : Type} [Field E] [CMType E]
-  {𝔰 : Shape} {S : Filling E 𝔰} {side : FullOrCut}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {side : FullOrCut}
 
 /-! ### Preliminaries on cutoffs, the kernel, sums by layers and majorants -/
 
@@ -569,8 +568,7 @@ theorem exists_tsum_classCutoff_mul_prod_enorm_le {E : Type} [Field E] [CMType E
     ∃ C : NNReal, ∀ y : InfinitePlace E → 𝔰.G₁,
       ∑' (d : S.Classes) (γ : ↥(T ∩ S.termsOver c s d)),
           S.classCutoff d ((S.ratToInf γ)⁻¹ * y) *
-            ∏ v : InfinitePlace E,
-              ‖(S.besselSystem v).besselFn side (((S.ratToInf γ)⁻¹ * y) v)‖ₑ ≤
+            ∏ v : InfinitePlace E, ‖(S.besselSystem v).besselFn side (((S.ratToInf γ)⁻¹ * y) v)‖ₑ ≤
         C := by
   -- The Bessel functions decay in the scaled lengths, and this decay makes the sum converge.
   have h_majorant (v : InfinitePlace E) : ∃ (w : 𝔰.G₁ → ℝ≥0∞) (a : ℝ≥0∞),
@@ -934,8 +932,7 @@ lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Sh
   let F (v : InfinitePlace E) (y : 𝔰.G₁) : ℂ :=
     (S.besselSystem v).besselFn .full y (i v) * starRingEnd ℂ
       ((S.besselSystem v).besselFn .full y (j v))
-  have ker_one (y : InfinitePlace E → 𝔰.G₁) :
-      S.besselKernel .full 1 y (i, j) = ∏ v, F v (y v) := by
+  have ker_one (y : InfinitePlace E → 𝔰.G₁) : S.besselKernel .full 1 y (i, j) = ∏ v, F v (y v) := by
     simp [besselKernel, besselFn, F, prod_mul_distrib]
   -- The character by which `besselU` acts has modulus `1`, so it cancels in `F`.
   have F_mul (v : InfinitePlace E) (u : 𝔰.G₁) (hu : u ∈ besselU) (y : 𝔰.G₁) :

@@ -330,14 +330,12 @@ end CuspKernelTrace
 integral over `[G]`. -/
 lemma lintegral_tsum_polyTerm_lt_top [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
     (φ : TestFunction (Gf E n))
-    (hk : ∃ C : ℝ, ∀ g : GInf E s,
-      ‖k g‖ * (∏ w : InfinitePlace E, ‖(g w : Matrix n n ℂ)‖) ^ B ≤ C)
+    (hk : ∃ C : ℝ, ∀ g : GInf E s, ‖k g‖ * (∏ w : InfinitePlace E, ‖(g w : Matrix n n ℂ)‖) ^ B ≤ C)
     {R : E[X]} (hR : Irreducible R) :
     ∫⁻ x : G E s, ∑' γ : U V.J, ‖V.polyTerm k φ {R} γ x‖ₑ ∂V.quotMeasure < ∞ := by
   -- The sum over the `γ` with irreducible polynomial is bounded, and `[G]` has finite volume.
   obtain ⟨C, hC⟩ := V.exists_tsum_enorm_irreducibleTerm_le hB φ hk
-  have h_le (γ : U V.J) (x : G E s) :
-      ‖V.polyTerm k φ {R} γ x‖ₑ ≤ ‖V.irreducibleTerm k φ γ x‖ₑ := by
+  have h_le (γ : U V.J) (x : G E s) : ‖V.polyTerm k φ {R} γ x‖ₑ ≤ ‖V.irreducibleTerm k φ γ x‖ₑ := by
     by_cases hγ : (γ : Matrix n n E).charpoly = R
     · simp [kernelTerm, hγ, hR]
     · simp [kernelTerm, hγ]
@@ -350,8 +348,7 @@ lemma lintegral_tsum_polyTerm_lt_top [Nonempty n] (hB : 13 * card n ^ 3 ≤ B)
 `[G]` of the sum of the terms `(k ⊗ φ)(x⁻¹ γ x)`, over the rational points `γ` with characteristic
 polynomial `R`, is the sum over all classes `c` of their contributions `V.classIntegral k φ R c`. -/
 theorem hasSum_classIntegral [Nonempty n] (hB : 13 * card n ^ 3 ≤ B) (φ : TestFunction (Gf E n))
-    (hk : ∃ C : ℝ, ∀ g : GInf E s,
-      ‖k g‖ * (∏ w : InfinitePlace E, ‖(g w : Matrix n n ℂ)‖) ^ B ≤ C)
+    (hk : ∃ C : ℝ, ∀ g : GInf E s, ‖k g‖ * (∏ w : InfinitePlace E, ‖(g w : Matrix n n ℂ)‖) ^ B ≤ C)
     (hk_meas : Measurable k) {R : E[X]} (hR : Irreducible R) :
     HasSum (V.classIntegral k φ R)
       (∫ x : G E s, ∑' γ : U V.J, V.polyTerm k φ {R} γ x ∂V.quotMeasure) := by
@@ -402,8 +399,7 @@ diagonal entry of `k t k⁻¹`. -/
 lemma row_mul_eq_smul_of_commute {A t : Matrix n n ℂ} {k : (Matrix n n ℂ)ˣ} {d : n ↪ ℂ}
     (hk : SemiconjBy (k : Matrix n n ℂ) A (diagonal d)) (ht : Commute t A) (i : n) :
     diagonal (Pi.single i 1) * (k : Matrix n n ℂ) * t =
-      (k * t * (k⁻¹ : (Matrix n n ℂ)ˣ)) i i •
-        (diagonal (Pi.single i 1) * (k : Matrix n n ℂ)) := by
+      (k * t * (k⁻¹ : (Matrix n n ℂ)ˣ)) i i • (diagonal (Pi.single i 1) * (k : Matrix n n ℂ)) := by
   -- `k t k⁻¹` commutes with `diagonal d`, so its `i`-th row vanishes off the diagonal.
   let M : Matrix n n ℂ := k * t * k⁻¹.val
   have h_comm : Commute M (diagonal d) := (hk.mul_left ht).mul_left hk.units_inv_symm_left

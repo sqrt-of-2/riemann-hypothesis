@@ -98,8 +98,7 @@ structure IsTameExponent : Prop where
   isPlaceOver : IsPlaceOver A w
   level_ne_zero : f ≠ 0
   mem_inertiaGroup : s ∈ inertiaGroup Gal(Ω/E) A
-  exists_witness : ∃ (φ : 𝓞 Ω →+* K) (π : E) (z : Ω) (t : 𝓞 Ω),
-    IsTameWitness w A T f s a φ π z t
+  exists_witness : ∃ (φ : 𝓞 Ω →+* K) (π : E) (z : Ω) (t : 𝓞 Ω), IsTameWitness w A T f s a φ π z t
 
 variable {w A f s a}
 
@@ -327,8 +326,7 @@ private lemma New.GaloisRep.Attached.isLabelledAt_one (hf : f ∈ (stdSpace E n)
         simp [prod_univ_add], prod_map_aroots_prod_X_sub_C_pow]
   simp_rw [h_tame.pow_apply_charName T hx_unit hxσ]
   rw [← prod_X_sub_C_eq_prod_pow_of_card_fiber h_lab.1 fun i ↦ congrArg ιℓ (h_lab.2 x hx_unit i)]
-  exact (hr.local_global_of_eigencharacter h_eig hez h_sorted hA
-    ⟨σ, hσ.1⟩ x 0 (inv_mem hσ) hxσ).2.2
+  exact (hr.local_global_of_eigencharacter h_eig hez h_sorted hA ⟨σ, hσ.1⟩ x 0 (inv_mem hσ) hxσ).2.2
 
 omit [ThePrime ℓ] [PadicIso ℓ] [Nonempty n] [CMType E] [Fintype n] [DecidableEq n] [WeilData E] in
 /-- Multiplying a Shintani lift `Lift ℕ F F'` by rank parts of determinant characters whose names
@@ -337,8 +335,7 @@ private lemma lift_mul_prod_rankPart {k' : Type} [Field k'] [Finite k'] [Algebra
     [Algebra k' K] [IsScalarTower (ResField w) k' K] {F : Hall (ResField w)} {F' : Hall k'}
     (h : Lift ℕ F F') {η : Fin s → MulChar k' ℂ}
     (hη : ∀ l, (charName T (η l) : k') = algebraMap (ResField w) k' (charName T (χ l))) :
-    Lift ℕ (F * ∏ l, (detChar (χ l)).rankPart (t l))
-      (F' * ∏ l, (detChar (η l)).rankPart (t l)) :=
+    Lift ℕ (F * ∏ l, (detChar (χ l)).rankPart (t l)) (F' * ∏ l, (detChar (η l)).rankPart (t l)) :=
   h.mul (prod_hom_rel .one fun l _ _ h_rest ↦
     .mul (.rankPart_of_hasCommonLift (lift_detChar T (hη l) (t l))) h_rest)
 
@@ -379,8 +376,7 @@ private lemma New.GaloisRep.exists_baseChange_productLabel_of_inertStep {p : ℕ
     (isChar_of_mem_virtualChars
       (lift_mul_prod_rankPart (K := K) (lift_labelChar_self T h_label)
         fun _ ↦ rfl).evalGL_mem_virtualChars)
-    (lift_mul_prod_rankPart (K := K)
-      (shintani_lift_labelChar (by simp_all) T h_label) hχ') h_has
+    (lift_mul_prod_rankPart (K := K) (shintani_lift_labelChar (by simp_all) T h_label) hχ') h_has
   obtain ⟨r', hr'⟩ := (sphericalCompat_std u hf' he').1
   have h_sep' : (c.map j * ∏ l, (X - C (charName T (χ' l)).val)).Separable := by
     simpa [hχ', Polynomial.map_prod] using h_sep.map (f := j)

@@ -345,8 +345,7 @@ lemma pointsOver_cutOrders_nonempty {s β : k.Letter → ℕ} {η V W X δ κ H 
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G) (hH : 6 * κ ≤ H) {i : k.Letter}
     (h_shift : s i + W ≤ p * n)
     (h_cut : i.IsKillingCut s β W J G s₀ κ) {l : ℕ} (hl : l ≤ 2 * J + 1) (c : S.paramLattice) :
-    (S.pointsOver c i H (cutOrders (s i) η l)
-      (standardDepth (s i) η (l + 1))).Nonempty := by
+    (S.pointsOver c i H (cutOrders (s i) η l) (standardDepth (s i) η (l + 1))).Nonempty := by
   obtain ⟨x, hx⟩ : (S.pointsOver c i κ (raisedOrdersAtZero (-s i))
     (raisedOrdersAtZero (-s i))).Nonempty :=
     pointsOver_nonempty_of_killsCokernel
@@ -544,8 +543,7 @@ lemma SidePairing.exists_stop_of_isLongGap {ε : k.Letter → ℤˣ} {s β : k.L
     (hx₀ : x₀ ∈ S.pointsOver c (i.stepBack l) e (cutOrders 0 η l₀) d₀)
     (hx₀' : x₀' ∈ S'.pointsOver c' (i.stepBack l) e (cutOrders 0 η l₀) d₀) :
     (∃ q ∈ S.stopPoints c i H η l, h.IsSafeMoveSnd κ q (FrobGroup.φ ^ l • x₀' - x')) ∨
-      ∃ q' ∈ S'.stopPoints c' i H η l,
-        h.IsSafeMoveFst κ (FrobGroup.φ ^ l • x₀ - x) q' := by
+      ∃ q' ∈ S'.stopPoints c' i H η l, h.IsSafeMoveFst κ (FrobGroup.φ ^ l • x₀ - x) q' := by
   -- The side with the negative far window at the pivot leads; by symmetry one lemma serves both.
   obtain hε | hε := Int.units_eq_one_or (ε (i.stepBack t))
   · have h_sign : ∀ a < l, a ≠ t →

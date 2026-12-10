@@ -61,7 +61,6 @@ For a `p`-adic test with ring `R`, `T = R[1/p]` is `New.Variety.genericOver`, wi
 
 section KummerSymbol
 
-
 namespace New.Variety
 
 open CategoryTheory AddCommGrpCat TotalH thickeningOver
@@ -293,7 +292,6 @@ product of classes.
 
 section LinePointClass
 
-
 namespace New.Variety
 
 open CategoryTheory MvPolynomial TotalH PadicTest Period PerfectLine thickeningOver CommAlgCat
@@ -346,8 +344,7 @@ lemma projSpace.cutsOutLocus_stdChart_zero_X :
   change _ ↔ projSpace.mk _ _ = projSpace.mk _ _
   refine Iff.trans ?_ mk_eq_mk_iff_cross_mul.symm
   simp +contextual
-  change Ideal.span (Set.range X) ≤ RingHom.ker α.hom ↔
-    0 = α.hom (X 0) ∧ α.hom (X 0) = 0
+  change Ideal.span (Set.range X) ≤ RingHom.ker α.hom ↔ 0 = α.hom (X 0) ∧ α.hom (X 0) = 0
   constructor
   · intro h
     have h₀ : α.hom (X 0) = 0 := Ideal.span_le.mp h ⟨0, rfl⟩
@@ -858,8 +855,7 @@ private lemma eq_zero_of_cup_eq_zero_of_isTodaCancellation {B K : AbFunctor Padi
     (genericAlg ⋙ forget₂ (CommAlg ℂ_[p]) (AlgCat ℂ_[p])).mulPairing
   let m : TotalH (Φ genericCoeff) genericCoeff :=
     TotalH.comp (TotalH.map (abTensor.flip genericCoeff) x.toTotalH) (.homClass mult)
-  have h_zero :
-      pullbackAlong (Φ.map j) (TotalH.comp (TotalH.map Φ unitsExtClass.toTotalH) m) = 0 :=
+  have h_zero : pullbackAlong (Φ.map j) (TotalH.comp (TotalH.map Φ unitsExtClass.toTotalH) m) = 0 :=
     calc
       _ = TotalH.comp (TotalH.map Φ (pullbackAlong j unitsExtClass.toTotalH)) m := by
         rw [TotalH.map_comp_assoc, map_homClass]
@@ -1176,7 +1172,6 @@ end LinePointClass
 section ProjectivePointClass
 
 open CategoryTheory Finset CartesianMonoidalCategory CommAlgCat Fin Polynomial
-
 
 /-- All `k`-points of projective space have the same class: a global function takes the same value
 at all of them. -/

@@ -435,8 +435,7 @@ lemma intValuation_piN (hπ_mem : D.piN ∈ w.asIdeal) : w.intValuation D.piN = 
 
 /-- The integer `D.piM`, whose prime divisors are the chosen places, is a uniformiser at each place
 that divides it. -/
-lemma intValuation_piM (hπ_mem : D.piM ∈ w.asIdeal) :
-    w.intValuation D.piM = WithZero.exp (-1) := by
+lemma intValuation_piM (hπ_mem : D.piM ∈ w.asIdeal) : w.intValuation D.piM = WithZero.exp (-1) := by
   -- `w` lies above one of the two primes `p = D.levelPrime k`, and `D.piM * star D.piM` is `p`
   -- times a number prime to `p`.
   obtain ⟨k, -, hp_mem⟩ := (D.isChosen_iff (w := w)).1 hπ_mem

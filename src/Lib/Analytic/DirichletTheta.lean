@@ -274,8 +274,7 @@ lemma gaussianTheta_poisson_summation (hχ_ne : χ ≠ 1) (hχ_parity : χ (-1) 
       (hasSum_mul_gaussianMonomial_of_classes χ h_class)
   have h_sum_dual : 2 * gaussianTheta j (fun n : ℕ ↦ 𝓕⁻ χ n) (q * t)⁻¹ =
       I ^ j.val * t * ∑ a : ZMod q, χ a * S a :=
-    two_mul_gaussianTheta _ h_parity_dual h_zero_dual
-      (hasSum_invDFT_mul_gaussianMonomial χ h_dual)
+    two_mul_gaussianTheta _ h_parity_dual h_zero_dual (hasSum_invDFT_mul_gaussianMonomial χ h_dual)
   have h_eq : gaussianTheta j (fun n : ℕ ↦ 𝓕⁻ χ n) (q * t)⁻¹ =
       I ^ j.val * t * gaussianTheta j (fun n : ℕ ↦ χ n) t := by grind
   rw [h_eq]

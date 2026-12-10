@@ -389,8 +389,7 @@ the point `x` of index `t` it is `j t / j (-t)`.
 Such quotients of Gauss sums are used to prove Stickelberger's theorem on annihilators of class
 groups of cyclotomic fields; no class group appears in the statement. -/
 lemma exists_isJacobiFamily (hB : B.valuation p < 1) (c : ℕ) :
-    ∃ J : QZ → DiscreteUnits Ω,
-      ∀ (M : ℕ) [NeZero M], p ≡ 1 [MOD M] → IsJacobiFamily p B c M J := by
+    ∃ J : QZ → DiscreteUnits Ω, ∀ (M : ℕ) [NeZero M], p ≡ 1 [MOD M] → IsJacobiFamily p B c M J := by
   -- Let `G t` be the Gauss sum of `χ t = χ₀ ^ t`, for a generator `χ₀` of the dual of `𝔽_pˣ`. By
   -- `stickelberger`, `S t = ord (G t)` identifies `ZMod (p - 1)` with the `(p - 1)`-torsion of
   -- `ℚ/ℤ`. Put `j t = G t ^ c / G (c t)` and `J (S t) = j t / j (-t)`.

@@ -91,9 +91,7 @@ theorem exists_besselU_of_extendedBesselChar_ne_zero {y : T.G}
 /-- The values of χ_g = `extendedBesselChar g` have absolute value at most 1. -/
 theorem norm_extendedBesselChar_le_one {y : T.G} :
     ‖extendedBesselChar g y‖ ≤ 1 := by
-  fun_cases extendedBesselChar
-  · simp
-  · simp
+  fun_cases extendedBesselChar <;> simp
 
 /-- If `y` lies in u K(g), with `u` in the Bessel unipotent group and K(g) the principal congruence
 subgroup, then χ_g = `extendedBesselChar g` has the value ψ(σ(u) / g) at `y`, where σ =
@@ -519,9 +517,7 @@ theorem enorm_sq_besselVector_mul_unipotentMass (y : T.G) :
   have h_indicator (u : T.G) : Set.indicator Z
     (fun z : T.G ↦ extendedBesselChar F.levelUnit (z * 1 * z⁻¹)) (u * y) =
       {u : T.G | u * y ∈ Z.val}.indicator (fun _ ↦ extendedBesselChar F.levelUnit (1 : T.G)) u := by
-    by_cases huy : u * y ∈ Z.val
-    · simp [huy]
-    · simp [huy]
+    by_cases huy : u * y ∈ Z.val <;> simp [huy]
   have h_unfold : F.unipotentMass.toReal * ⟪Z.besselVector y, Z.besselVector y⟫_ℂ =
       ν.real {u : T.G | u * y ∈ Z.val} • extendedBesselChar F.levelUnit (1 : T.G) := by
     rw [← integral_indicator_const _ h_meas]
@@ -630,8 +626,7 @@ theorem pairingNormSq_mul_le_massRatio :
     F.pairingNormSq Z.besselVector * F.unipotentMass ≤ Z.massRatio := by
   -- Bound the integral over `y`, then integrate over `x` by `lintegral_enorm_sq_besselVector`.
   let θ : Measure T.G := F.quotientMeasureFrom 0
-  rw [IntermediateGroup.massRatio,
-    ENNReal.le_div_iff_mul_le (.inl (by simp)) (.inl (by simp))]
+  rw [IntermediateGroup.massRatio, ENNReal.le_div_iff_mul_le (.inl (by simp)) (.inl (by simp))]
   calc F.pairingNormSq Z.besselVector * F.unipotentMass * F.unipotentMass ^ 2
     _ = F.unipotentMass *
         (F.pairingNormSq Z.besselVector * F.unipotentMass * F.unipotentMass) := by ring

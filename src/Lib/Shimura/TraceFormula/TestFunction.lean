@@ -191,8 +191,7 @@ lemma exists_local_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E))
   refine ⟨⟨b, h_hecke⟩, h_supp, h_eigen, fun {x} T y hT ↦ ?_⟩
   -- The central `z` cancels, and each term of the average contributes `y / #(J ⧸ U)`.
   have h_card : (Fintype.card (J ⧸ U) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  have h_term (j : J) :
-      f j • T (π z⁻¹ (π (r j) x)) = (Fintype.card (J ⧸ U) : ℂ)⁻¹ • y := by
+  have h_term (j : J) : f j • T (π z⁻¹ (π (r j) x)) = (Fintype.card (J ⧸ U) : ℂ)⁻¹ • y := by
     have h_cancel : z⁻¹ * r j = conjAtSplit w (j.val * t) := by simp [r, (hz _).left_comm]
     have h_act : π z⁻¹ (π (r j) x) = π (conjAtSplit w (j.val * t)) x := by grind
     have h_coeff : f j * χ j = (Fintype.card (J ⧸ U) : ℂ)⁻¹ := by simp [f, hχ_ne]
@@ -373,8 +372,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
     refine ⟨fun i ↦ .mk0 N (mod_cast hN) * t i,
       by simpa [StrictMono, pos_iff_ne_zero, hN], j, 1, ?_⟩
     rw [map_mul, map_mul, map_mul, dualComponent_conjAtSplit, dualComponent_conjAtSplit, hg_one]
-    simp [z, dualComponent, invTransposeGL, Equiv.symm, Units.ext_iff, Matrix.map_natCast,
-      map_zero]
+    simp [z, dualComponent, invTransposeGL, Equiv.symm, Units.ext_iff, Matrix.map_natCast, map_zero]
 
 /-- An element of the Hecke algebra of level `𝔑` sends vectors of level `𝔑` to vectors of level
 `𝔑`. -/

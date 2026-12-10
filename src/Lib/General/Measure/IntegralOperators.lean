@@ -269,8 +269,7 @@ lemma prod {X' Y' I' : Type*} [MeasurableSpace X'] [MeasurableSpace Y'] [Fintype
     simp only [ψ, ← mul_assoc, integral_mul_const]
   simp only [h_fubini, sum_prod_type]
   -- Apply `h'` to each `ψ i x`, exchange the integrals, and apply `h` to each `φ (·, y')`.
-  calc ∫⁻ x : X × X', ∑ i : I, ∑ i' : I',
-        ‖∫ y' : Y', ψ i x.1 y' * k' i' x.2 y' ∂μ'‖ₑ ^ 2 ∂m.prod m'
+  calc ∫⁻ x : X × X', ∑ i : I, ∑ i' : I', ‖∫ y' : Y', ψ i x.1 y' * k' i' x.2 y' ∂μ'‖ₑ ^ 2 ∂m.prod m'
     _ ≤ ∫⁻ x, ∫⁻ x', ∑ i, ∑ i', ‖∫ y', ψ i x y' * k' i' x' y' ∂μ'‖ₑ ^ 2 ∂m' ∂m :=
       lintegral_prod_le _
     _ = ∫⁻ x, ∑ i, ∫⁻ x', ∑ i', ‖∫ y', ψ i x y' * k' i' x' y' ∂μ'‖ₑ ^ 2 ∂m' ∂m :=

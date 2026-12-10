@@ -49,8 +49,7 @@ namespace New
 
 section CosetRoots
 
-open Finset Function Subgroup ComplexConjugate SemidirectProduct AddMonoidAlgebra
-  ZMod
+open Finset Function Subgroup ComplexConjugate SemidirectProduct AddMonoidAlgebra ZMod
 
 attribute [local instance low] Fintype.ofFinite
 
@@ -354,8 +353,7 @@ lemma IsIrreducibleChar.extend_semidirect [Finite Γ] (hY : IsIrreducibleChar Y)
       simp only [classInner]
       have h_fun :
           (fun x : G ⋊[α] Γ ↦
-              conj (if x.right = 1 then Y x.left else 0) *
-                if x.right = 1 then Y x.left else Φ x) =
+              conj (if x.right = 1 then Y x.left else 0) * if x.right = 1 then Y x.left else Φ x) =
             fun x : G ⋊[α] Γ ↦ if x.right = 1 then conj (Y x.left) * Y x.left else 0 := by grind
       simp_all
     simp_all
@@ -553,8 +551,7 @@ lemma DescendsOnCoset.induce
   -- function at s is the pairing on G' of the count `δ ↦ conjCount π s (r δ)`, pulled back by ρ₀,
   -- with f. By `hF` this is the conjugate of the pairing of F with that count on G, which is F γ.
   intro s γ hs hγ
-  have h_conj_snd (t x : E) (hx : π x = 1) :
-      conjCount π s (x * t * x⁻¹) = conjCount π s t := by
+  have h_conj_snd (t x : E) (hx : π x = 1) : conjCount π s (x * t * x⁻¹) = conjCount π s t := by
     simpa using conjCount_conj (hx.trans π.map_one.symm) s t
   have h_conj_fst (t t' x : E) (hx : π x = 1) :
       conjCount π (x * t' * x⁻¹) t = conjCount π t' t := by
@@ -596,16 +593,14 @@ lemma DescendsOnCoset.induce
   have h_mean_count : classInner (conjCount π s ∘ r) F = F γ := by
     -- For each `v`, the indicator selects one conjugate of `γ`.
     have h_term (v : G) :
-        finMean (fun δ : G ↦ if δ = v⁻¹ * γ * v then F δ else 0) =
-          F γ / Nat.card G := by
+        finMean (fun δ : G ↦ if δ = v⁻¹ * γ * v then F δ else 0) = F γ / Nat.card G := by
       have h_value : F (v⁻¹ * γ * v) = F γ := by simpa using hF_class γ v⁻¹
       simp [finMean_eq, h_value, Nat.card_eq_fintype_card]
     have h_card : (Nat.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
     -- Leave out `sum_boole` so the count stays a sum over the conjugators `v`.
     simp [classInner, h_count, apply_ite conj, -sum_boole, sum_mul, finMean_sum, h_term,
       ← Nat.card_eq_fintype_card, field]
-  calc induceClassFn π ρ h s
-      = classInner ((conjCount π s ∘ r) ∘ ρ₀) f := h_induce
+  calc induceClassFn π ρ h s = classInner ((conjCount π s ∘ r) ∘ ρ₀) f := h_induce
     _ = conj (classInner f ((conjCount π s ∘ r) ∘ ρ₀)) := (conj_classInner _ _).symm
     _ = conj (classInner F (conjCount π s ∘ r)) := by simp_all
     _ = classInner (conjCount π s ∘ r) F := conj_classInner _ _

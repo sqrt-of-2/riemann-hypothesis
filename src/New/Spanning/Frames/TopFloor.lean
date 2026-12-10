@@ -497,8 +497,7 @@ lemma floorForm_top_eq_integral_floorQuadric [h : P.IsLargeLatticeData F] (ξ : 
     P.ψ (ξ * T.frameGram l⁻¹.val 𝔰.top 𝔰.top) * ⟪scaledOrbitalIntegral Z p l,
       scaledOrbitalIntegral Z q l⟫_ℂ
   obtain ⟨f_int, h_form⟩ : Integrable f (F.measureH ∗ₘ F.floorMeasure 𝔰.ϱ) ∧
-      F.floorForm 𝔰.ϱ p q Z.besselVector
-          (fun x : T.G ↦ P.ψ (ξ * T.frameGram x.val 𝔰.top 𝔰.top)) =
+      F.floorForm 𝔰.ϱ p q Z.besselVector (fun x : T.G ↦ P.ψ (ξ * T.frameGram x.val 𝔰.top 𝔰.top)) =
         ∫ l, f l ∂(F.measureH ∗ₘ F.floorMeasure 𝔰.ϱ) := by
     rw [← partialGroupMeasure_top]
     exact floorForm_top_eq_integral Z p q ξ

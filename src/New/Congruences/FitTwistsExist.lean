@@ -437,8 +437,7 @@ lemma denominatorLe_range_goodLift {ϑ : D.Twist} (j : D.LiftIndex)
       D.goodForms (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ →
       ∃ R : GalRep ℓ D.E D.RowIndex,
         IsMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ q (w, i)) R ∧
-        ∃ γ : AbsGal D,
-          HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ (twistError ℓ D)) :
+        ∃ γ : AbsGal D, HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ (twistError ℓ D)) :
     DenominatorLe ι.ιℓ (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range
       (clearingBound D ℓ * log ℓ) := by
   have h_char : (D.descentPair ϑ j).u1Char = (D.descentPair TameChar.one j).u1Char *
@@ -463,8 +462,7 @@ lemma denominatorLe_span_trivialLift {ϑ : D.Twist} {p : D.CriticalPair} {j : �
     (hp : p.IsMainPair j)
     (h_aux : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D)) {R : GalRep ℓ D.E Unit}
     (hR : IsMainSummand (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair 1 R)
-    (h_selmer : ∃ γ : AbsGal D,
-      HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ (twistError ℓ D)) :
+    (h_selmer : ∃ γ : AbsGal D, HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ (twistError ℓ D)) :
     open scoped Classical in
     DenominatorLe ι.ιℓ (p.lValueData hp.hasLiftRank ϑ).descentPair
       (tupleIdem Unit fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦
@@ -522,8 +520,7 @@ lemma exists_mFoldTwist_hasDenominatorsLe (D : Data P) {ℓ : ℕ} [ThePrime ℓ
     denominatorLe_range_goodLift ι j (h_aux j) fun q hq ↦
       ⟨R (j, ⟨q, hq⟩), hR (j, ⟨q, hq⟩), h_selmer j (j, ⟨q, hq⟩)⟩
   have h_free : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel le_rfl
-      (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
+    D.classAut_eq_bot_of_le_chosenLevel le_rfl (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
   refine ⟨τ, h_coprime, h_ratio, fun j ↦ ⟨?_, fun p hp Ξ Ξ' hΞ hΞ' ↦ ?_⟩⟩
   · exact (h_projection_denominators j).clearsProjection (le_add_of_nonneg_right (by positivity))
   · -- main pairs: the denominator for the line of `trivialLift` bounds the inner product

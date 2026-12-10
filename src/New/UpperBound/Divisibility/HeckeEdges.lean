@@ -785,10 +785,8 @@ lemma range_sourceFormOfValues
       ∀ g : Gf D.E (D.X 0), weylGauge D.columnCount (D.lastEntry 0) g (φ.val.val g) ≤ 1 := by
     change φ.val ∈ D.SourceForm ∧ GaugeLe 1 1 φ.val ↔ _
     simp [GaugeLe]
-  have h_rep (φ : D.SourceForm) : φ ∈ D.integralSourceForms ↔
-      ∀ x i, ‖ιₚ (φ.val.val (ρ x) i)‖ ≤ 1 :=
-    (h_mem φ).trans
-      (weylGauge_le_one_iff_forall_rep (fun k ↦ by simp) hρ hρ_int φ)
+  have h_rep (φ : D.SourceForm) : φ ∈ D.integralSourceForms ↔ ∀ x i, ‖ιₚ (φ.val.val (ρ x) i)‖ ≤ 1 :=
+    (h_mem φ).trans (weylGauge_le_one_iff_forall_rep (fun k ↦ by simp) hρ hρ_int φ)
   refine le_antisymm ?_ fun φ hφ ↦ ?_
   · rintro _ ⟨F, rfl⟩
     exact (h_rep _).2 fun x i ↦ by
@@ -877,8 +875,7 @@ private lemma scaledHeckeOperator_comp_sourceFormOfValues {P : Parameters} {p : 
         (b : ParahoricCosets (valuationRingAt l) D.k (D.ceilLogLifts p))
         (i j : WeylIndex (D.X 0) D.columnCount),
       (p : ℂ) ^ heckeScalingExponent l *
-          schur D.columnCount (fun τ ↦ (C.rationalPart (x, b)).val.val.map ((Φ τ).comp conj))
-            i j =
+          schur D.columnCount (fun τ ↦ (C.rationalPart (x, b)).val.val.map ((Φ τ).comp conj)) i j =
         𝓔.transition (x, b) (J i).2 (J j).2 *
           (T.letterRep D.a (𝓔.originBasisChange (x, b)) *
             T.depthPower D.k D.a (D.ceilLogLifts p) *

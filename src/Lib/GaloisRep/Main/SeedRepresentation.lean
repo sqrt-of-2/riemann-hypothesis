@@ -80,8 +80,7 @@ private lemma New.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [F
   refine ⟨c, fun y g ↦ QuotientGroup.eq.mpr ?_⟩
   have h_elt : (toFinGL (y * y₀) * invTransposeGL (u₀ * ofSplitPlace w.prop (c * g)).val)⁻¹ *
       (toFinGL y * (x * conjAtSplit w g)) = (conjAtSplit w c)⁻¹ * κ := by
-    simpa [mul_assoc, κ] using!
-      (h_comm g).symm.inv_mul_cancel
+    simpa [mul_assoc, κ] using! (h_comm g).symm.inv_mul_cancel
   rw [h_elt]
   exact mul_mem (inv_mem h_loc) h_mem
 

@@ -98,8 +98,7 @@ lemma hodgeTateMaps_eq_tauceti (u : ℤ) :
 lies in `New.Period.hodgeTateMaps` for u. -/
 lemma mem_hodgeTateMaps_of_span [Algebra.IsAlgebraic ℤ_[p] R] {ι : Sort*} {s : ι → T}
     (hs : span R (Set.range s) = ⊤) {f : T →ₛₗ[toRingHom γ] ℂ_[p]} {u : ℤ}
-    (h_gen : ∀ i : ι,
-      ∀ᶠ g : Γ in nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).val • toGp g • f (s i)) :
+    (h_gen : ∀ i : ι, ∀ᶠ g : Γ in nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).val • toGp g • f (s i)) :
     f ∈ hodgeTateMaps ρ γ u := by
   rw [hodgeTateMaps_eq_tauceti]
   obtain ⟨δ, hδ⟩ := exists_algHom_lift γ

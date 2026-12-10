@@ -231,12 +231,10 @@ lemma integral_mul_liftY {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1))
       ∫ g : New.G D.E (D.signsY j), transposedLiftY ϑ j z g * f g ∂(D.spaceY j).quotMeasure := by
   obtain ⟨h_up, h_down⟩ := isArrow_datumY ϑ hj
   have h1 : ∀ h, z h * liftY ϑ j f h =
-      stdLevelIndex (levelY ϑ j) *
-        (z h * formLift (thetaKernelY ϑ j) _ _ (datumY ϑ j) f h) :=
+      stdLevelIndex (levelY ϑ j) * (z h * formLift (thetaKernelY ϑ j) _ _ (datumY ϑ j) f h) :=
     fun _ => mul_left_comm _ _ _
   have h2 : ∀ g, transposedLiftY ϑ j z g * f g =
-      stdLevelIndex (levelY ϑ j) *
-        (f g * formLift (thetaKernelY ϑ j).swap _ _ (datumY ϑ j) z g) :=
+      stdLevelIndex (levelY ϑ j) * (f g * formLift (thetaKernelY ϑ j).swap _ _ (datumY ϑ j) z g) :=
     fun _ => (mul_assoc _ _ _).trans (congrArg _ (mul_comm _ _))
   simp_rw [h1, h2, integral_const_mul]
   rw [h_up.integral_mul_formLift_swap h_down]
@@ -249,8 +247,7 @@ characters given by `rankTwist` of `D.chainChar ϑ (j + 1)`, the pair of the poi
 with archimedean part `1` and finite part `u`, and the identity of `G_(j+1)` fixes this datum. -/
 lemma twistedPairWeil_datumY_of_mem_levelY {j : ℕ} {u : Gf D.E (D.Y j)}
     (hu : u ∈ levelY ϑ j) :
-    twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1) (datumY ϑ j) =
-      datumY ϑ j := by
+    twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1) (datumY ϑ j) = datumY ϑ j := by
   -- The finite part `pointDatumY` of the datum is fixed by `(u, 1)`; the other part is archimedean.
   have h_fin : twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1)
       (pointDatumY ϑ j).val = (pointDatumY ϑ j).val := by
@@ -418,8 +415,7 @@ lemma integral_mul_liftY_poincareAt (t : (WeylIndex (D.X 0) D.columnCount → �
 adelic points. -/
 private lemma mk_update_levelY (y : ∀ i : ℕ, Gf D.E (D.Y i)) (j : ℕ)
     (x : Gf D.E (D.Y j)) :
-    (fun i ↦ (update y j x i : Gf D.E (D.Y i) ⧸ levelY ϑ i)) =
-      update (fun i ↦ ↑(y i)) j ↑x :=
+    (fun i ↦ (update y j x i : Gf D.E (D.Y i) ⧸ levelY ϑ i)) = update (fun i ↦ ↑(y i)) j ↑x :=
   funext (apply_update (fun i ↦ QuotientGroup.mk (s := levelY ϑ i)) y j x)
 
 /-- One step of the iterated unfolding: if `unfoldedPeriod` at step `k + 1` factors as `a ξ` times

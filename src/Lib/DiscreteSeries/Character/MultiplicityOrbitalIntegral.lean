@@ -84,8 +84,7 @@ lemma integral_mul_conj_kTypeChar {f : maxCompactU ε → ℂ} (hf : Continuous 
         conj (weightMinors ν k.val) * f (y * k * y⁻¹) ∂haarK ε) / ν.kTypeNormSq ∂haarK ε := by
   -- Fubini, after the substitution `k ↦ y⁻¹ * k * y` in the inner integral.
   let F (y k : maxCompactU ε) : ℂ := f (y * k * y⁻¹) * conj (weightMinors ν k)
-  have h_skew : ∫ k, ∫ y, F y (y⁻¹ * k * y) ∂haarK ε ∂haarK ε =
-      ∫ y, ∫ k, F y k ∂haarK ε ∂haarK ε :=
+  have h_skew : ∫ k, ∫ y, F y (y⁻¹ * k * y) ∂haarK ε ∂haarK ε = ∫ y, ∫ k, F y k ∂haarK ε ∂haarK ε :=
     (integral_skew_product (f := F.uncurry)
       (fun y ↦ ((measurePreserving_mul_left _ y⁻¹).mul_right _ y).map_eq)
       (integrable_of_compactSpace (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))).2
@@ -280,8 +279,7 @@ private lemma inner_toL2_rightRegularL2_dsGenerator_eq_sum
   -- Apply `ι` to the expansion of `v` in the basis `b`; by `v_b` the coefficient `⟪b i, v⟫` is the
   -- conjugate of `ν.kTypeNormSq * b i x`. (Direct terms: `simp` is slow on inner products of the
   -- module.)
-  have v_sum : hg.toL2 v =
-      ∑ i : I, conj (ν.kTypeNormSq * (b i).val.val.val x) • hg.toL2 (b i) := by
+  have v_sum : hg.toL2 v = ∑ i : I, conj (ν.kTypeNormSq * (b i).val.val.val x) • hg.toL2 (b i) := by
     have h := congrArg (hg.toL2 ∘ₗ V.subtype) (b.sum_repr' ⟨v, hv_mem⟩)
     rw [map_sum] at h
     refine h.symm.trans (sum_congr rfl fun i _ ↦ ?_)
@@ -810,8 +808,7 @@ lemma coeff_alternant {μ : n → ℤ}
 already straight: its weight is μ and its sign is `1`. Here δ = `l.lowerCount Eq`. -/
 lemma apply_add_lowerCount {μ : n → ℤ}
     (hμ : IsKDominant ε (-l) μ) : ν (μ + l.lowerCount Eq) = μ ∧ s (μ + l.lowerCount Eq) = 1 := by
-  simpa [hs.coeff_alternant hl hμ, ite_eq_iff] using
-    alternant_coeff_of_isKDominant hl hμ hμ
+  simpa [hs.coeff_alternant hl hμ, ite_eq_iff] using alternant_coeff_of_isKDominant hl hμ hμ
 
 /-- For a straightening `s`, `ν` of exponents and injective `l`, the virtual characters
 `s γ • kTypeChar (ν γ)` satisfy Weyl's formula for suitable Laurent polynomials `Y γ`. -/
@@ -992,8 +989,7 @@ private lemma New.Orbital.exists_eq_linearCombination_virtualChar (hl : l.Inject
       ⟪toLp (E := ℂ) 2 (haarK ε) ℂ (virtualChar ε s ν (i.val + l.lowerCount Eq)),
         toLp (E := ℂ) 2 (haarK ε) ℂ h⟫_ℂ = z) :
     ∃ a : {μ : n → ℤ // IsKDominant ε (-l) μ} →₀ ℂ,
-      h = Finsupp.linearCombination ℂ
-        (fun i ↦ virtualChar ε s ν (i.val + l.lowerCount Eq)) a := by
+      h = Finsupp.linearCombination ℂ (fun i ↦ virtualChar ε s ν (i.val + l.lowerCount Eq)) a := by
   -- `e i` is the character of the `K`-type `i`, and `L` maps continuous functions on `K` to
   -- `L²(K)`.
   let e (i : {μ : n → ℤ // IsKDominant ε (-l) μ}) : C(maxCompactU ε, ℂ) :=
@@ -1023,8 +1019,7 @@ private lemma New.Orbital.isOrbitalLaurent_linearCombination_alternant (hl : l.I
     (hs : IsStraightening l s ν) {Y : (n → ℤ) → ℂ[n → ℤ]}
     (hXY : IsWeylFamily l (virtualChar ε s ν) Y) {D : ℂ[n → ℤ]} {h : C(maxCompactU ε, ℂ)}
     {m : (n → ℤ) → ℕ} {a : {μ : n → ℤ // IsKDominant ε (-l) μ} →₀ ℂ}
-    (h_eq : h = Finsupp.linearCombination ℂ
-      (fun i ↦ virtualChar ε s ν (i.val + l.lowerCount Eq)) a)
+    (h_eq : h = Finsupp.linearCombination ℂ (fun i ↦ virtualChar ε s ν (i.val + l.lowerCount Eq)) a)
     (h_apply : ∀ x : n → Circle, h (diagTorusK x) = torusEval x D *
       (l.formalDegree * ∫ g : USign ε, l.dsCoeff (g⁻¹ * diagTorus ε x * g :)))
     (coeff_eq : ∀ γ : n → ℤ,

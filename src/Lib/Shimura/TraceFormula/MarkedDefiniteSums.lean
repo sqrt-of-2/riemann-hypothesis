@@ -392,8 +392,7 @@ lemma charpoly_localAut (y : GL n E) (x : GL n (𝔸f E)) :
     (localAut w₀ y x).val.charpoly =
       y.val.charpoly.map ((evalAt w₀.val).comp (algebraMap E (𝔸f E))) := by
   have h_inv : (invAutInFrame y x)⁻¹ = x⁻¹ * toFinGL y * x := by simp [invAutInFrame, mul_assoc]
-  have h_conj :
-      (x⁻¹ * toFinGL y * x).val.charpoly = y.val.charpoly.map (algebraMap E (𝔸f E)) := by
+  have h_conj : (x⁻¹ * toFinGL y * x).val.charpoly = y.val.charpoly.map (algebraMap E (𝔸f E)) := by
     rw [Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj', ← charpoly_map]
     simp
   rw [localAut, coe_dualComponent, charpoly_transpose, charpoly_map, h_inv, h_conj,

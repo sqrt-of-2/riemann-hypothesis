@@ -328,8 +328,7 @@ lemma hcParameter_eq_of_steps (w : Φ) (L : ℕ → ℤ)
     induction p with
     | zero => simp
     | succ p ih =>
-      linarith [ih (Nat.lt_of_succ_lt hp), h_step p hp,
-        hcParameter_sub_succ (κ := κ) (e := e) w hp]
+      linarith [ih (Nat.lt_of_succ_lt hp), h_step p hp, hcParameter_sub_succ (κ := κ) (e := e) w hp]
   grind
 
 variable [DecidableEq Φ]

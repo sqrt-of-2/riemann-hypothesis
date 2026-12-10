@@ -130,8 +130,7 @@ lemma finrank_crysCocycles_eq_add_neg_jumps {E : Type*} [Field E] [CMFieldWithRo
     (h_crys.exists_hasJumps φ).imp fun _ h_jumps ↦ h_jumps.2
   -- Over `ℤ_ℓ` the jumps are those at all the embeddings of `O` together.
   have jumps_sum : HasJumps (overZp L.ρ) (Algebra.ofId ℤ_[ℓ] ℂ_[ℓ]) (∑ φ, K φ) := fun u ↦ by
-    simpa [← h_crys.sum_jump_eq_jump_overZp.1 u, count_sum'] using
-      sum_congr rfl fun φ _ ↦ hK φ u
+    simpa [← h_crys.sum_jump_eq_jump_overZp.1 u, count_sum'] using sum_congr rfl fun φ _ ↦ hK φ u
   have K_eq (g : Gp ℓ) : K (coefficientEmbedding O g) = J (complexEmbeddingOf e g) :=
     ext' fun u ↦ (hK (coefficientEmbedding O g) u).symm.trans (hJ g u)
   have double_count :
@@ -283,8 +282,7 @@ structure New.Selmer.HasFewLowJumps {Γ : Type} [Group Γ] [OverGp Γ ℓ] {O : 
     (L : GalLattice O Γ) (h μ η : ℕ) (U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ) :
     Prop where
   /-- The negative members of `U g` and `U' g` are at most `-h / 2`. -/
-  two_mul_le (g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) (hu : u < 0) (h_mem : u ∈ U g ∨ u ∈ U' g) :
-    2 * u ≤ -h
+  two_mul_le (g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) (hu : u < 0) (h_mem : u ∈ U g ∨ u ∈ U' g) : 2 * u ≤ -h
   /-- At most `μ` jumps of `L` at `g`, counted with multiplicity, lie in `[-η, η]`. -/
   sum_jump_le (g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) : ∑ u ∈ Icc (-η : ℤ) η, jump L.ρ g u ≤ μ
 

@@ -207,8 +207,7 @@ private lemma secondMoment_non_coset_le [HasEnoughRootsOfUnity E 5040] [S.IsAdmi
     {Ω : Set S.ResidueGL}
     (h_avoid : S.AvoidsScalarCosets Ω)
     (h_off : ∀ s ∈ Ω, s ∉ S.reducedImage besselS)
-    (h_meet : ∀ s ∈ Ω,
-      (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ) ≤ S.meetNorm s) :
+    (h_meet : ∀ s ∈ Ω, (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ) ≤ S.meetNorm s) :
     secondMoment (S.amplitudeSum .full Set.univ) Ω ≤
       2 * ((S.b ^ (2 * Core.numInfPlaces E) /
         (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k * S.mainSecondMoment +

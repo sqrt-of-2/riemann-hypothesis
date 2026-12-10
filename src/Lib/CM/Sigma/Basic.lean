@@ -730,8 +730,7 @@ open UpperHalfPlane ModularForm PeriodPair Real Complex
 namespace New
 
 /-- The area of the period parallelogram is |ω₂|²·|Im(ω₁/ω₂)|. -/
-lemma area_eq_norm_sq_mul_abs_im (L : PeriodPair) :
-    L.area = ‖L.ω₂‖ ^ 2 * |(L.ω₁ * L.ω₂⁻¹).im| := by
+lemma area_eq_norm_sq_mul_abs_im (L : PeriodPair) : L.area = ‖L.ω₂‖ ^ 2 * |(L.ω₁ * L.ω₂⁻¹).im| := by
   have hω₂ : normSq L.ω₂ ≠ 0 := normSq_eq_zero.not.2 (L.indep.ne_zero 1)
   have h_im : -((starRingEnd ℂ) L.ω₁ * L.ω₂).im = normSq L.ω₂ * (L.ω₁ * L.ω₂⁻¹).im := by
     simp only [mul_im, conj_re, conj_im, inv_re, inv_im]

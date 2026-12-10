@@ -213,8 +213,7 @@ theorem isBlockRule_iff_of_offsets {e p p' : ℤ} (hle : card n ≤ card n')
       l.HasGap (500 * (card n + card n') ^ 3) ∧
       l'.HasGap (500 * (card n + card n') ^ 3) ∧
       univ.image (fun r : n' ↦ l' r + p) =
-        univ.image (fun c : n ↦ l c + p') ∪
-          centeredBlock e (card n' - card n) ∧
+        univ.image (fun c : n ↦ l c + p') ∪ centeredBlock e (card n' - card n) ∧
       ∀ (c : n) (r : n'), l c + p' = l' r + p → (s c ≠ t r ↔ l c + p' < 2 * e) := by
   rw [isBlockRule_iff_tauCeti, TauCeti.DiscreteSeries.isBlockRule_iff_of_offsets hle hp hp']
   exact ⟨fun ⟨⟨hg, hg'⟩, he, hs⟩ ↦ ⟨hasGap_iff_tauCeti.2 hg, hasGap_iff_tauCeti.2 hg', he, hs⟩,
@@ -233,8 +232,7 @@ theorem isBlockRule_iff_of_character {e : ℤ} (hle : card n ≤ card n')
       l.HasGap (500 * (card n + card n') ^ 3) ∧
       l'.HasGap (500 * (card n + card n') ^ 3) ∧
       univ.image (fun r : n' ↦ l' r + (card n : ℤ) % 2) =
-        univ.image (fun c : n ↦ l c + (card n' : ℤ) % 2) ∪
-          centeredBlock e (card n' - card n) ∧
+        univ.image (fun c : n ↦ l c + (card n' : ℤ) % 2) ∪ centeredBlock e (card n' - card n) ∧
       ∀ (c : n) (r : n'), l c + (card n' : ℤ) % 2 = l' r + (card n : ℤ) % 2 →
         (s c ≠ t r ↔ l c + (card n' : ℤ) % 2 < 2 * e) :=
   isBlockRule_iff_of_offsets hle (by lia) (by lia)
@@ -251,8 +249,7 @@ theorem isBlockRule_iff_of_character_conj {e : ℤ} (hle : card n ≤ card n')
       l.HasGap (500 * (card n + card n') ^ 3) ∧
       l'.HasGap (500 * (card n + card n') ^ 3) ∧
       univ.image (fun r : n' ↦ l' r - (card n : ℤ) % 2) =
-        univ.image (fun c : n ↦ l c - (card n' : ℤ) % 2) ∪
-          centeredBlock e (card n' - card n) ∧
+        univ.image (fun c : n ↦ l c - (card n' : ℤ) % 2) ∪ centeredBlock e (card n' - card n) ∧
       ∀ (c : n) (r : n'), l c - (card n' : ℤ) % 2 = l' r - (card n : ℤ) % 2 →
         (s c ≠ t r ↔ l c - (card n' : ℤ) % 2 < 2 * e) := by
   have hp : (card n : ℤ) - 2 * γ = -((card n : ℤ) % 2) - 2 * e := by lia

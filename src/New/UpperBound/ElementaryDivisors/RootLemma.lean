@@ -675,8 +675,7 @@ lemma shiftCoeff_aeval_swapTransvection_X [NeZero N]
         (aeval (D.mainSubst - D.crossSubst) (T.polyAction (D.swapTransvection r) (X z))) -
       D.moveSign z • (D.mainSubst - D.crossSubst) (D.swapVar z) =
     D.moveSign z •
-      (C (T.frobeniusError D.letter (|D.sign z| * r) (N + (z.2 - D.letter).val)) *
-          X (D.swapVar z) -
+      (C (T.frobeniusError D.letter (|D.sign z| * r) (N + (z.2 - D.letter).val)) * X (D.swapVar z) -
         D.sign z • (C (T.frobeniusError D.letter r (z.2 - D.letter).val) * X z)) := by
   rw [polyAction_swapTransvection_X, map_zsmul, map_zsmul, ← smul_sub]
   unfold shiftCoeff mainSubst crossSubst frobeniusError
@@ -714,8 +713,7 @@ lemma HasBoundedIncrements.subst_swapVar_mem_iteratedGaussFiltration [NeZero N]
     (D.mainSubst - D.crossSubst) (D.swapVar z) ∈
       T.iteratedGaussFiltration c (D.slope c) D.zeroOrder (c z) := by
   refine sub_mem (C_monomial_mul_X_mem_iteratedGaussFiltration fun _ ↦ ?_)
-    (C_monomial_mul_X_mem_iteratedGaussFiltration
-      (by simp))
+    (C_monomial_mul_X_mem_iteratedGaussFiltration (by simp))
   rcases D.var_cases z with rfl | rfl | ⟨s, hs, rfl | rfl⟩ | hz
   · simp [card_mul_slope]
   · simp
@@ -1014,8 +1012,7 @@ lemma HasBoundedIncrements.weight_zeroOrder_mul_card_le [NeZero N]
       hc.shiftCoeff_aeval_mem r (h_least _ (inv_mem (D.swapTransvection_mem_rootSL r)))
     rw [RingHom.comp_apply, ← Polynomial.map_taylor, ← mergedCoeff_shiftCoeff, Polynomial.coeff_map,
       eq_zero_iff_dvd]
-    exact pow_dvd_coeff_mergedCoeff j h_shift (by simp [card_mul_slope])
-      (by linarith)
+    exact pow_dvd_coeff_mergedCoeff j h_shift (by simp [card_mul_slope]) (by linarith)
   calc weight D.zeroOrder α * D.card
       = weight D.zeroOrder α * Nat.card (IsLocalRing.ResidueField W) := by
         rw [T.card_residueField, card]

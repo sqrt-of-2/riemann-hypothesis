@@ -1,6 +1,5 @@
 module
 
-
 import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Topology.Sheaves.Presheaf
@@ -488,8 +487,7 @@ lemma isModerate_lift : T.IsModerate (lift K φ y) := by
   -- `[S]` has finite volume.
   obtain ⟨C, A, h_bound⟩ := K.exists_norm_theta_mul_le hy
   refine ⟨S.quotMeasure.real Set.univ * |C| * ‖φ‖, A, fun h ↦ ?_⟩
-  calc ‖lift K φ y h‖
-      = ‖∫ g : G E s, K.θ (K.ω (g, h) φ) * y g ∂S.quotMeasure‖ := rfl
+  calc ‖lift K φ y h‖ = ‖∫ g : G E s, K.θ (K.ω (g, h) φ) * y g ∂S.quotMeasure‖ := rfl
     _ ≤ T.height h ^ A * |C| * ‖φ‖ * S.quotMeasure.real Set.univ :=
         norm_integral_le_of_norm_le_const (.of_forall fun g ↦ h_bound φ g h)
     _ = S.quotMeasure.real Set.univ * |C| * ‖φ‖ * T.height h ^ A := by ring

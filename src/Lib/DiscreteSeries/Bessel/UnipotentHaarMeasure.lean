@@ -904,8 +904,7 @@ structure IsTube (T : ℝ) (B : Set 𝔰.G₁) (Ω : Set (𝔰.middleGram (1 : �
   /-- For each `y`, the `u` in 𝖴⁰ with `u * y` in the tube have measure at most three times that
   of the base. -/
   measure_slice_le : ∀ y : 𝔰.G₁,
-    𝔰.besselHaar₀ {u : (𝔰.middleGram (1 : ℂ)).besselU0 | (u : 𝔰.G₁) * y ∈ B} ≤
-      3 * 𝔰.besselHaar₀ Ω
+    𝔰.besselHaar₀ {u : (𝔰.middleGram (1 : ℂ)).besselU0 | (u : 𝔰.G₁) * y ∈ B} ≤ 3 * 𝔰.besselHaar₀ Ω
 
 /-- Let `B` be a tube of size `T` along 𝖴⁰ with base `Ω` (`New.RealPlace.IsTube`). For every y in
 G₁, the `New.Shape.besselHaar₀`-measure of {u ∈ 𝖴⁰ : u·y ∈ B}, written as the integral of the

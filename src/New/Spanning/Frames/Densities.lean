@@ -492,8 +492,7 @@ lemma PlaceData.integrable_and_integral_succ_eq_mul_floorForm {W : T.G → Eucli
                 (weylElem b p * v c)
                 z.2 ∂F.groupMeasure.prod ((ζ ∗ₘ F.floorMeasure b) ∗ₘ F.partialGroupMeasure 0 b)))
     (hv : Measurable v := by fun_prop) (hρm : Measurable ρ := by fun_prop) :
-    Integrable Ψ ∧ ∫ c : A, Ψ c =
-      t * F.floorForm b p q W fun x : T.G ↦ φ (T.frameGram x b b) := by
+    Integrable Ψ ∧ ∫ c : A, Ψ c = t * F.floorForm b p q W fun x : T.G ↦ φ (T.frameGram x b b) := by
   -- The substitution `τ = (v c)⁻¹ n σ`, `g' = n σ g` (`n` under `ζ`) shows that the integrand
   -- `succTerm` on floor `b + 1` and the integrand `formTerm` of `formIntegrand` have the same image
   -- measure; Fubini does the rest.

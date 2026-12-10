@@ -233,8 +233,7 @@ lemma SidePairing.isSafeMoveSnd_of_orders {xDepth yOrders xOrders : ℕ → ℤ 
     ⟨smul_sub_mem_withOrders y_exp g, by simp [k.galMonoid.smul_def, y_zero]⟩
   have gy_mem : g • y ∈ S'.kerWithOrders i yOrders := (sub_mem_iff_left _ hy).1 cocycle_mem
   have safe : P.IsSafe κ (k.zTauUnit • k.zTauUnit⁻¹ • (g • x - x)) (g • y) :=
-    (P.isSafe_of_orders hν h_anti (zTauUnit_inv_smul_sub_mem_kerWithOrders hx g) gy_mem
-      h_pos).left
+    (P.isSafe_of_orders hν h_anti (zTauUnit_inv_smul_sub_mem_kerWithOrders hx g) gy_mem h_pos).left
   simpa using safe
 
 end SafeOrders
@@ -264,7 +263,6 @@ lemma eq_ite_add_one_of_isLeast_cut {cut : k.Letter → Prop} {l : k.Letter → 
   exact Nat.succ_le_succ (prev_min ⟨m_pos, by simp_all⟩)
 
 end Points
-
 
 /-- A point of the side `S` over `p ^ e c` at the letter `i` satisfies `LiesOver`: it is in the
 part at `i` and projects to `p ^ e` times the constant of `c`. -/
@@ -906,8 +904,7 @@ lemma tateDualSide_jump_near {η W : ℕ} {T : PairingSide O} (P : SidePairing T
     (hT_window : FitsWindows η (-σ) β W (T.jumpSet i))
     (hS_window : FitsWindows η σ β W (S.jumpSet i)) {u : ℤ}
     (hu : u ∈ P.tateDualSide.jumpSet i) :
-    u = 0 ∨ |u + 1| ≤ max (2 * (η : ℤ)) W ∨
-      (β : ℤ) - η ≤ |u + 1| ∧ |u + 1| ≤ β + W + η := by
+    u = 0 ∨ |u + 1| ≤ max (2 * (η : ℤ)) W ∨ (β : ℤ) - η ≤ |u + 1| ∧ |u + 1| ≤ β + W + η := by
   obtain rfl | ⟨v, hv, w, hw, rfl⟩ : u = 0 ∨ ∃ v ∈ T.jumpSet i, ∃ w ∈ S.jumpSet i,
     -(v + w) - 1 = u := by simp_all
   · simp

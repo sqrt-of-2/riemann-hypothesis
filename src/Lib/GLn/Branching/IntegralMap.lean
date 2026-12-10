@@ -90,8 +90,7 @@ private lemma eq_zero_of_forall_evalMatrix_eq_zero
     (u : ∀ τ : Φ, Matrix (N τ) (N τ) ℂ)
     (U : (∀ τ : Φ, Matrix (N τ) (N τ) ℂ) →L[ℂ] ∀ τ : Φ, Matrix (N τ) (N τ) ℂ)
     (P : MvPolynomial ((τ : Φ) × N τ × N τ) ℂ)
-    (h : ∀ M : ∀ τ : Φ, Matrix (N τ) (N τ) ℂ,
-        evalMatrix ((u + (1 - u • U) M) * (1 + U M)) P = 0) :
+    (h : ∀ M : ∀ τ : Φ, Matrix (N τ) (N τ) ℂ, evalMatrix ((u + (1 - u • U) M) * (1 + U M)) P = 0) :
     ∀ z : ∀ τ : Φ, Matrix (N τ) (N τ) ℂ, evalMatrix z P = 0 := by
   intro z
   refine eq_zero_of_submersion analyticOnNhd_evalMatrix
@@ -626,8 +625,7 @@ lemma spansBranchingMaps_of_equivariant {c : ℤ} (hc : c ≠ 0) {e e₀ : Φ �
     (he₀ : ∀ τ : Φ, e₀ τ = e τ + κ' τ (rankAt n τ))
     {B : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℤ}
     (B_top : nablaCombination (γ + κ') ((weylGramOver *ᵥ weylEval n κ₀
-        (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) ᵥ*
-          B.map (Int.cast : ℤ → ℂ)) =
+        (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) ᵥ* B.map (Int.cast : ℤ → ℂ)) =
       (c : ℂ) • branchVector ℂ ι γ κ')
     (B_block : ∀ g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ,
       B.map (Int.cast : ℤ → ℂ) * schur (γ + κ') (blockScalar ι g 1) =

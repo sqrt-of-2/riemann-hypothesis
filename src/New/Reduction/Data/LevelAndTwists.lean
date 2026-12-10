@@ -78,8 +78,7 @@ lemma posPart_div_sub_weight_eq_zero {y t : ℝ} (hy : y ≤ D.a) (ht : D.x₁ �
 
 /-- The size of the weight: `b / x₁ ≤ κ ≤ b` (upper bound for `u` true, lower for `u` false). -/
 instance {u : Bool} : D.HasLogBound u (D.weight σ) (D.logB + if u then 0 else -D.logX₁) :=
-  .of_mem_Icc (D.a / D.x₁) (D.a / D.x) (D.weight_mem_Icc σ)
-    (by cases u <;> scale_arith D)
+  .of_mem_Icc (D.a / D.x₁) (D.a / D.x) (D.weight_mem_Icc σ) (by cases u <;> scale_arith D)
 
 /-- The weight `κ = D.weight σ` of an infinite place is at most the scale `b`. -/
 lemma weight_le_b : (D.weight σ : ℝ) ≤ D.b :=
@@ -251,8 +250,7 @@ lemma log_N_mem_Icc : Real.log D.N ∈ Icc (D.m * D.logB) (30 * D.m * D.logB) :=
 false), from `m log b ≤ log N ≤ 30 m log b` and `√x ≤ m ≤ 2 √x`. -/
 instance {u : Bool} :
     D.HasLogBound u (Real.log D.N) (D.logX / 2 + Real.log D.logB + (if u then 32 else 0)) :=
-  .of_mem_Icc (D.m * D.logB) (30 * D.m * D.logB) D.log_N_mem_Icc
-    (by grind)
+  .of_mem_Icc (D.m * D.logB) (30 * D.m * D.logB) D.log_N_mem_Icc (by grind)
 
 /-- The level `N` is prime. -/
 instance : Fact D.N.Prime := ⟨D.N_prime⟩

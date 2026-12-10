@@ -405,8 +405,7 @@ private lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
       ((u.expMap (t • v)).w.trans (u.expMap 0).w.symm)
       (by simpa only [h_mult, atGeneric_eq] using h_theta.hasFieldCoords (t • v))
       ((h_theta.hasFieldCoords 0).smul (exp_ne_zero _).isUnit) (N.exists_landsIn _))
-  exact ContinuousLinearMap.toSpanSingleton_inj.1
-    (u.linear_ext fun t : ℂ ↦ by simp_all)
+  exact ContinuousLinearMap.toSpanSingleton_inj.1 (u.linear_ext fun t : ℂ ↦ by simp_all)
 
 /-- If `σ` has no zero, `σ * Φ z` is analytic at every `z`, `Φ z z = 1` with `Φ z` nonzero near
 `z`, and `C x y * Φ (a - b) (x - y) * Φ (a + b) (x + y) / (Φ a x * Φ b y) ^ 2` is analytic at
@@ -591,8 +590,7 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
   have h_coord (j : ι) (z : V) :
       AnalyticAt ℂ (fun w : V ↦ N.transition (J (e w)) j (.of ℂ) (e w).1 / Φ (e z) (e w)) z :=
     (h_hol z (hN.isLinearSystem.isRegularOn_transition ..) (hJ _)).2.congr
-      ((Φ_ne z).mono fun _ h ↦ ((h_lifts _).2 j h.isUnit).trans
-        (by grind))
+      ((Φ_ne z).mono fun _ h ↦ ((h_lifts _).2 j h.isUnit).trans (by grind))
   -- `C x y` is the value of the frame at `(x, y)`; in the fixed charts at `(a, b)` it is analytic.
   choose C hC using fun x y : ComplexPoint A ↦ hw.2 _ _ _ (h_in (x := x) (y := y))
   have h_inv {u v : ComplexPoint A} (hv : LandsIn v.1 (N.opens (J u))) :

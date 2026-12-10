@@ -171,8 +171,7 @@ def Z2 : Submodule R (G × G → M) :=
 continuous `c : G → M`. -/
 def B2 : Submodule R (G × G → M) :=
   ofLinearComb
-    {f : G × G → M | ∃ c : G → M,
-      Continuous c ∧ ∀ g h : G, f (g, h) = ρ g (c h) - c (g * h) + c g}
+    {f : G × G → M | ∃ c : G → M, Continuous c ∧ ∀ g h : G, f (g, h) = ρ g (c h) - c (g * h) + c g}
     ⟨0, 0, continuous_zero, by simp⟩
     fun f ⟨c, hc, hf⟩ f' ⟨c', hc', hf'⟩ a b ↦ ⟨a • c + b • c', by fun_prop, fun g h ↦ by
       simp only [Pi.add_apply, Pi.smul_apply, hf, hf', map_add, map_smul]
@@ -186,8 +185,7 @@ Mathlib's `continuousCohomology 2`, by `New.DiscreteModule.H2EquivH`. It stays a
 until the class field theory built on it (`cyclicClass`, `IsLocalArtin`, `localArtin`) moves onto Tau
 Ceti's, which waits on Tau Ceti. -/
 @[instance_reducible]
-def H2 : Type _ := Z2 ρ ⧸ (B2 ρ).comap (Z2 ρ).subtype
-  deriving AddCommGroup, Module R
+def H2 : Type _ := Z2 ρ ⧸ (B2 ρ).comap (Z2 ρ).subtype deriving AddCommGroup, Module R
 
 variable {ρ}
 
@@ -198,8 +196,7 @@ variable {ρ}
 given), the additive map `f ↦ u ∘ f ∘ φ` from continuous 1-cocycles of `ρ` to those of `ρ'`. -/
 abbrev pairMapZ1 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) :
     Z1 ρ →+ Z1 ρ' where
-  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by
-    simp_all)⟩
+  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by simp_all)⟩
   map_zero' := by bound
   map_add' := by bound
 
@@ -207,8 +204,7 @@ abbrev pairMapZ1 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by b
 `R`-linear `u : M → N` with `u (ρ (φ g) m) = ρ' g (u m)` (the hypothesis `h`, proved by
 `bound` when it is not given): the class of `f` goes to the class of
 `(g, g') ↦ u (f (φ g, φ g'))`. -/
-def pairMapH2 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) :
-    H2 ρ →ₗ[R] H2 ρ' :=
+def pairMapH2 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) : H2 ρ →ₗ[R] H2 ρ' :=
   mapQ (comap (Z2 ρ).subtype (B2 ρ)) (comap (Z2 ρ').subtype (B2 ρ'))
     { toFun f :=
         ⟨fun p ↦ u (f.1 (p.map φ φ)), by have := f.2.1; fun_prop, fun g g' g'' ↦ by simp [f.2.2, h]⟩
@@ -253,8 +249,7 @@ open Int QuotientAddGroup
 namespace New
 
 /-- The group ℚ/ℤ; it is given the discrete topology. -/
-def QZ : Type := AddCircle (1 : ℚ)
-  deriving AddCommGroup, DivisibleBy _ ℤ
+def QZ : Type := AddCircle (1 : ℚ) deriving AddCommGroup, DivisibleBy _ ℤ
 
 /-- `ℚ/ℤ` carries the discrete topology. -/
 instance : TopologicalSpace QZ := ⊥

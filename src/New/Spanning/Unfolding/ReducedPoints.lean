@@ -123,8 +123,7 @@ lemma isIntMatrix_ideleM_inv_smul_eichler (c : S.Classes) {m : Type} [Fintype m]
       Matrix.mul_sub, Matrix.add_mul, Matrix.sub_mul, finAdeleMatrix_conjTranspose,
       map_splitGram_ratMiddle, classCoord, Matrix.mul_add]
   rw [h_eq]
-  exact ((hx.mul hu.conjTranspose).sub
-    ((hu.add (hx.mul h_inner)).mul hx.conjTranspose)).mul hJ
+  exact ((hx.mul hu.conjTranspose).sub ((hu.add (hx.mul h_inner)).mul hx.conjTranspose)).mul hJ
 
 /-- A general element of `𝖴_c(M)`, given by Eichler's formula, when `E` contains a primitive 5040th
 root of unity. Let `J = S.ratGram`. Let `x` have the columns `e_{p b}`. Let the columns of `u` lie
@@ -192,8 +191,7 @@ lemma exists_mem_classUnipotent_eq_one_add_smul [HasEnoughRootsOfUnity E 5040] (
         (by simp [γ, A])
     exact ⟨mem_besselU.2 h_unitri, S.principalLevel_eq_unitaryLevel.ge
       (S.isUnimodular_latticeMiddle.splitGram.mem_unitaryLevel S.ideleM_mem h_level)⟩
-  refine ⟨γ, hγ, fun hu_frame ↦ ⟨hγ, hγ.left, fun i ↦ forall_mem_range.2 fun a ↦ ?_⟩,
-    S.M * τ₀, rfl⟩
+  refine ⟨γ, hγ, fun hu_frame ↦ ⟨hγ, hγ.left, fun i ↦ forall_mem_range.2 fun a ↦ ?_⟩, S.M * τ₀, rfl⟩
   -- the columns of `γ - 1` at the frame vanish, as `u` and `x` are orthogonal to the frame
   change γ.val.val i (𝔰.besselFrame a) =
     (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) i (𝔰.besselFrame a)
@@ -239,8 +237,7 @@ lemma exists_eichler_classUnipotent [HasEnoughRootsOfUnity E 5040] (c : S.Classe
         map_splitGram_ratMiddle, Matrix.mul_assoc]
     rw [h_coord]
     exact (h_form.mul h_inv).conjTranspose
-  have h_zero (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') :
-      (of ![u])ᴴ (eStar a') i = 0 := by
+  have h_zero (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') : (of ![u])ᴴ (eStar a') i = 0 := by
     simp_all
   have h_skew : !![(s.val : E)]ᴴ = -!![(s.val : E)] := ext (by simp [← coe_star_ringOfIntegers])
   have h_int : IsIntMatrix (Ô E) (finAdeleMatrix !![(s.val : E)]) := by

@@ -153,8 +153,7 @@ lemma IsMarked.neighborCharge_add_of_conjugate (hΛ : D.IsMarked Λ) {ι : Type}
     neighborCharge Λ J σ 1 b + neighborCharge Λ J τ h b = 1 := by
   classical
   have hs := hΛ.star_notMem _ hσ
-  by_cases hb : b ∈ J (inducedPlace σ) <;>
-    simp [neighborCharge, markedIndices, hτ, hσ, hs, hb]
+  by_cases hb : b ∈ J (inducedPlace σ) <;> simp [neighborCharge, markedIndices, hτ, hσ, hs, hb]
 
 /-- Let `J l` be a set of indices for each prime `l`, and let `τ' = -p ^ e τ` be the partner of the
 infinite place `τ` for an exponent `e` in `partnerExponents P.d p`. Suppose that the prime induced
@@ -174,8 +173,7 @@ lemma IsMarked.neighborCharge_ne_zero_or_partner (hΛ : D.IsMarked Λ) {ι : Typ
     obtain hτ | ⟨rfl, h_partner⟩ := h_inducing
     · exact hΛ.neighborCharge_add_of_conjugate J (by grind) h_conj h b
     · rw [add_comm]
-      exact hΛ.neighborCharge_add_of_conjugate J (by grind)
-        (by simp_all) 1 b
+      exact hΛ.neighborCharge_add_of_conjugate J (by grind) (by simp_all) 1 b
   lia
 
 /-- Suppose that each component `g l` lies in the double coset `basicDoubleCoset ι l i` of
@@ -203,8 +201,7 @@ lemma IsMarked.exists_eq_mul_neighborDiagonal_mul (hΛ : D.IsMarked Λ) {ι : Ty
       hJ l l.property]
     simp_all
   have h_decomp (l : Λ) :
-      ∃ a ∈ localIntGL ι l.val, ∃ b ∈ localIntGL ι l.val,
-        g l = a * neighborDiagonal p Λ J l * b :=
+      ∃ a ∈ localIntGL ι l.val, ∃ b ∈ localIntGL ι l.val, g l = a * neighborDiagonal p Λ J l * b :=
     DoubleCoset.mem_doubleCoset.1 (h_coset l)
   choose a ha b hb h_eq using h_decomp
   exact ⟨J, a, b, fun l hl ↦ (hJ l hl).trans_le (hi _), ha, hb, funext h_eq⟩
@@ -299,8 +296,7 @@ lemma IsMarked.sum_neighborExponent_add_neighborCharge_le (hΛ : D.IsMarked Λ) 
   calc ∑ τ, ∑ h, ∑ c, ∑ b, cost τ h.val ((T τ).val h c b)
       = ∑ τ ∈ placesInducing Λ, ∑ h, ∑ c, ∑ b, cost τ h.val ((T τ).val h c b) :=
         (sum_subset (subset_univ _) fun τ _ hτ ↦ by simp [h_other τ hτ]).symm
-    _ ≤ ∑ τ ∈ placesInducing Λ,
-          ((if τ ∈ D.aPlaces then D.a else 0) + r * D.lowColumns j τ : ℝ) :=
+    _ ≤ ∑ τ ∈ placesInducing Λ, ((if τ ∈ D.aPlaces then D.a else 0) + r * D.lowColumns j τ : ℝ) :=
         sum_le_sum h_inducing
     _ = _ := by simp [sum_heckeScalingExponent, sum_add_distrib, mul_sum, inter_comm, mul_comm]
 
@@ -1026,7 +1022,6 @@ theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum �
   refine GaugeLe.restrictToY D hp_N ?_
   refine H.gaugeLe_chain hQ t (fun j x hx a b hb ↦ (ht j x hx).1 a b (D.isLevel_levelX.le hb))
     1 (fun x hx j hj ↦ ?_) hv_gauge
-  simpa [← Nat.cast_sum, sum_attach, -List.map_subtype, Prod.mk_one_one] using
-    (ht j x hx).2.2 1 hj
+  simpa [← Nat.cast_sum, sum_attach, -List.map_subtype, Prod.mk_one_one] using (ht j x hx).2.2 1 hj
 
 end New.Data

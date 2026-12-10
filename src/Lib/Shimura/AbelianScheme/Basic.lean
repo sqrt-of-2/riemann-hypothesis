@@ -479,8 +479,7 @@ lemma exists_finite_kernel_ring (hf : IsFinite f.left) :
   refine ⟨.of R P, ι, h_finite, h_flat, h_closed, h_zero, fun T y hy ↦ ?_⟩
   -- a point `y` killed by `f` and the structure morphism of `T` map to the pull-back square
   have hy_left : y.left ≫ f.left = T.hom ≫ ζ[B].left := by
-    simpa only [Over.comp_left, Hom.zero_def, Over.toUnit_left] using
-      congrArg CommaMorphism.left hy
+    simpa only [Over.comp_left, Hom.zero_def, Over.toUnit_left] using congrArg CommaMorphism.left hy
   exact ⟨homMk (h_pb.lift y.left T.hom hy_left) (h_pb.lift_snd y.left T.hom hy_left),
     OverMorphism.ext (h_pb.lift_fst y.left T.hom hy_left)⟩
 

@@ -148,8 +148,7 @@ lemma measurable_volumeRatio : Measurable (volumeRatio γ) := by fun_prop [volum
 minus the Gram matrix for `J₁` of the columns of `γ f a` is positive semidefinite. -/
 lemma RealPlace.posSemidef_neg_gram_mul_frameCols (γ : 𝔰.G₁) {m : Type}
     (a : Matrix (Fin 𝔰.n) m ℂ) :
-    (-((γ.val.val * (𝔰.frameCols * a))ᴴ * 𝔰.J₁ *
-      (γ.val.val * (𝔰.frameCols * a)))).PosSemidef := by
+    (-((γ.val.val * (𝔰.frameCols * a))ᴴ * 𝔰.J₁ * (γ.val.val * (𝔰.frameCols * a)))).PosSemidef := by
   have h_gram : (𝔰.frameCols * a)ᴴ * 𝔰.J₁ * (𝔰.frameCols * a) =
       -((𝔰.zColᴴ * 𝔰.frameCols * a)ᴴ * (𝔰.zColᴴ * 𝔰.frameCols * a)) := by
     simp [J₁_eq, Matrix.mul_sub, Matrix.mul_add, Matrix.mul_assoc, forall_fin_succ',
@@ -164,8 +163,7 @@ the Euclidean Gram matrix of their coordinates in `X₀`. -/
 lemma RealPlace.gram_definiteCols_mul_eq {m : Type} {Y : Matrix 𝔰.BesselIndex m ℂ}
     (hY : 𝔰.frameColsᴴ * 𝔰.J₁ * Y = 0) :
     (𝔰.definiteColsᴴ * Y)ᴴ * (𝔰.definiteColsᴴ * Y) = Yᴴ * 𝔰.J₁ * Y := by
-  obtain ⟨h_eStar, h_z⟩ :
-      (∀ (a : Fin 𝔰.ϱ) (l : m), Y (eStar a) l = 0) ∧ ∀ l : m, Y 𝔰.z l = 0 := by
+  obtain ⟨h_eStar, h_z⟩ : (∀ (a : Fin 𝔰.ϱ) (l : m), Y (eStar a) l = 0) ∧ ∀ l : m, Y 𝔰.z l = 0 := by
     simpa [← ext_iff, inclMatrix, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply,
       forall_fin_succ'] using hY
   simp [← Matrix.ext_iff, inclMatrix, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply,
@@ -225,8 +223,7 @@ lemma RealPlace.J₁_mul_one_sub_J₁_mul :
   rw [← Matrix.mul_assoc, mul_sub, mul_one, mul_self, ← Matrix.neg_mul, neg_sub]
 
 /-- An element `y` preserves the form `J₁`, so `J₁ (y⁻¹)ᴴ = y J₁`. -/
-lemma RealPlace.J₁_mul_inv_conjTranspose (y : 𝔰.G₁) :
-    𝔰.J₁ * y⁻¹.val.valᴴ = y.val.val * 𝔰.J₁ := by
+lemma RealPlace.J₁_mul_inv_conjTranspose (y : 𝔰.G₁) : 𝔰.J₁ * y⁻¹.val.valᴴ = y.val.val * 𝔰.J₁ := by
   calc
     _ = 𝔰.J₁ * (y⁻¹.val.valᴴ * 𝔰.J₁) * 𝔰.J₁ := by
       rw [Matrix.mul_assoc, Matrix.mul_assoc, mul_self, Matrix.mul_one]
@@ -267,8 +264,7 @@ lemma RealPlace.eq_mul_of_J₁_mul_eq_neg {m : Type} {y : 𝔰.G₁} {ω : Matri
     (hω : 𝔰.J₁ * (y⁻¹.val.val * ω) = -(y⁻¹.val.val * ω)) :
     ω = 𝔰.J₁ * (frameLeftInverse y)ᴴ * (𝔰.frameColsᴴ * 𝔰.J₁ * ω) := by
   -- Write `y⁻¹ ω = (1 - J₁) f a`; both sides equal `y (1 - J₁) f a`.
-  obtain ⟨a, ha⟩ :
-      ∃ a : Matrix (Fin 𝔰.n) m ℂ, y⁻¹.val.val * ω = (1 - 𝔰.J₁) * 𝔰.frameCols * a :=
+  obtain ⟨a, ha⟩ : ∃ a : Matrix (Fin 𝔰.n) m ℂ, y⁻¹.val.val * ω = (1 - 𝔰.J₁) * 𝔰.frameCols * a :=
     exists_eq_one_sub_J₁_mul hω
   obtain rfl : ω = y.val.val * ((1 - 𝔰.J₁) * 𝔰.frameCols * a) := by
     rw [← ha, ← Matrix.mul_assoc]

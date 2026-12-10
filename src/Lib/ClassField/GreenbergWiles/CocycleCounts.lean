@@ -109,8 +109,7 @@ lemma New.IsLargeLevel.exists_act_torsion_eq_nsmul {G : Type} [Group G] [Topolog
   ext
   · -- The unit is a root of unity of order dividing `l * k`.
     refine smul_eq_pow_cyclotomicCharMod z ?_
-    simpa [pow_mul'] using
-      congr_arg (fun p : fixedSUnits N U × ℤ ↦ (p.1.val.toMul.val : Ω) ^ l) hky
+    simpa [pow_mul'] using congr_arg (fun p : fixedSUnits N U × ℤ ↦ (p.1.val.toMul.val : Ω) ^ l) hky
   · simp [hy₂]
 
 /-- Averaging with a Higman trace. Let `W` represent the finite group `Δ` on `V`, and let the
@@ -650,8 +649,7 @@ private lemma New.DiscreteModule.trivializedCocycles.map_range_eq_top_of_hasFewC
     {R G X : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [MulAction G X] {I : Set G} {l k : ℕ} [Fact l.Prime]
     {U : OpenNormalSubgroup G} {z : G} (hcentral : ∀ g : G, ⁅z, g⁆ ∈ U)
-    (h_upper : ∀ F : DiscreteModule R G,
-      F.FiniteKilledFixedInj l U z 1 → F.HasFewCocycles X I k)
+    (h_upper : ∀ F : DiscreteModule R G, F.FiniteKilledFixedInj l U z 1 → F.HasFewCocycles X I k)
     (h_proj : ∀ F : DiscreteModule R G, F.FiniteKilledFixedInj l U z 1 → F.IsHigmanProjective U →
       Nat.card F ^ k ≤ Nat.card (F.trivializedCocycles X I))
     {W₁ W W₂ : DiscreteModule R G} {j : W₁.Hom W} {π : W.Hom W₂} (hses : IsShortExact j π)

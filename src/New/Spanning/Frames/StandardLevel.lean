@@ -492,7 +492,6 @@ lemma IntegralPlace.exists_measure_floorGroup_top (hT : IsUnimodular P.integers 
       ← P.topFloorEichler_mapsTo_unitaryLevel hT hu hu_dual hu_last hB hB_last]
     simp [volume_eq_prod, isOpen_isCompact_volume_intVectors, data_normalised]
 
-
 /-- At the finite place `P`, let `N` be in `P.integers` with `star N = N`, let `g` be a unit of `A`
 in `P.integers` with `star g = g`, and let the rank `𝔰.k` of X₀ be `|ι| + 2 m + 1`. Then the matrix
 `latticeMiddleGram 𝔰 N` has a place datum `F : PlaceData ι (latticeMiddleGram 𝔰 N) m` with
@@ -609,8 +608,7 @@ lemma exists_kernel_isDisintegration_coordinateBox_le :
       ∀ (β : skewAdjoint A) (u : Aˣ),
         q β (coordinateBox (Fin F.blockRank) {x : A | u.val * x ∈ P.integers}) ≤
           idealZeta P.integers m * (P.modulus u)⁻¹ ^ (2 * m + 3) :=
-  exists_kernel_isDisintegration_le h.idealZeta_le_two
-    (Fintype.card_fin _) (by lia)
+  exists_kernel_isDisintegration_le h.idealZeta_le_two (Fintype.card_fin _) (by lia)
 
 /-- For a large lattice datum `F`, the elements of `F.productDifferences` are integral. These are
 the numbers (h(ω₁, ω'₁) - h(ω₂, ω'₂)) / g, where g = `F.levelUnit`, h is the form `T.splitGram`, and
@@ -787,8 +785,7 @@ def gauge (α : Aˣ := 1) (hα : α.val ∈ integers := by simp)
                  obtain ⟨l, h_sfinite, h_dis, h_mass⟩ :=
                    h.exists_kernel_isDisintegration_coordinateBox_le
                  exact ⟨l, h_sfinite, h_dis, fun β j ↦
-                   (h_mass β (α ^ j)).trans
-                     (h.idealZeta_mul_inv_modulus_pow_le hα (by grind))⟩
+                   (h_mass β (α ^ j)).trans (h.idealZeta_mul_inv_modulus_pow_le hα (by grind))⟩
   exists_commonBound _ hx _ hz := h.exists_isCommonBound hα (fun _ ↦ rfl) hx hz
 
 include h in

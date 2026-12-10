@@ -122,8 +122,7 @@ lemma IsAppellHumbert.summable_and_analyticAt_tsum {P : Type*} {b : P} [FinCompl
   -- `exp (-‖l‖)` decays faster than the power `‖l‖ ^ (-rank L - 1)`, which is summable over `L`.
   have norm_tendsto : Filter.Tendsto (fun l : L ↦ ‖(l : V)‖) Filter.cofinite Filter.atTop :=
     tendsto_norm_cocompact_atTop.comp
-      (L.toAddSubgroup.tendsto_coe_cofinite_of_isDiscrete
-        ⟨inferInstanceAs (DiscreteTopology L)⟩)
+      (L.toAddSubgroup.tendsto_coe_cofinite_of_isDiscrete ⟨inferInstanceAs (DiscreteTopology L)⟩)
   have h_isBigO : (fun l : L ↦ Real.exp (-1 * ‖(l : V)‖)) =O[Filter.cofinite]
       fun l : L ↦ ‖(l : V)‖ ^ (-(Module.finrank ℤ L : ℝ) - 1) :=
     (isLittleO_exp_neg_mul_rpow_atTop one_pos _).isBigO.comp_tendsto norm_tendsto
@@ -151,8 +150,7 @@ lemma IsAppellHumbert.summable_and_analyticAt_tsum {P : Type*} {b : P} [FinCompl
       DifferentiableAt ℂ (fun q ↦ term q l) q ∧ ‖term q l‖ ≤ g l := by
     filter_upwards [bound, hT.prod_inl_nhds p] with q hq T_an l
     exact ⟨by fun_prop, hq l⟩
-  have h_analytic_integral :
-      AnalyticAt ℂ (fun q ↦ ∫ l, term q l ∂Measure.count) (b, p) :=
+  have h_analytic_integral : AnalyticAt ℂ (fun q ↦ ∫ l, term q l ∂Measure.count) (b, p) :=
     analyticAt_integral (integrable_count_iff.2 g_summable.abs) (by fun_prop) dominated
   simpa [integral_count_eq_tsum] using h_analytic_integral
 
@@ -180,8 +178,7 @@ lemma IsAppellHumbert.poincareSeries_mem_thetaSpace_and_quotMean
     fun (ξ, u, z) (l : L) ↦ (ξ (u + l) - B l z - B l l / 2).exp / χ l
   have h_T_an : ∀ᶠ c : ℂ in nhds I, ∀ x : V,
       AnalyticAt ℂ (fun c' : ℂ ↦ (1 : ℂ → V →L[ℝ] V) c' x) c := by simp [analyticAt_const]
-  have series (p : StrongDual ℂ V × V × V) :
-      Summable (t p) ∧ AnalyticAt ℂ (fun q ↦ tsum (t q)) p :=
+  have series (p : StrongDual ℂ V × V × V) : Summable (t p) ∧ AnalyticAt ℂ (fun q ↦ tsum (t q)) p :=
     (hB.summable_and_analyticAt_tsum (b := I) (T := 1) h_T_an h_pos p).imp_right
       fun h ↦ h.comp (f := fun q ↦ (I, q)) (by fun_prop)
   have mean : (quotMean L.toAddSubgroup fun x ↦ B.poincareSeries χ x x) = (χ 0)⁻¹ := by
@@ -534,8 +531,7 @@ lemma IsAppellHumbert.linearIndependent_thetaShiftEnd_out :
 /-- For Appell–Humbert data with positive Riemann form, the index of `L` in its dual lattice is the
 dimension of the endomorphism algebra of the space of theta functions. -/
 lemma IsAppellHumbert.relIndex_dualLattice_eq_finrank_end :
-    L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup =
-      finrank ℂ (End ℂ (B.thetaSpace χ)) := by
+    L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup = finrank ℂ (End ℂ (B.thetaSpace χ)) := by
   -- With `n` the dimension of the space of theta functions, independence of the translations gives
   -- index `≤ n ^ 2`, and the embedding of `n`-tuples gives `n ^ 2 ≤` index.
   have := hB.finite_dualLattice_quotient

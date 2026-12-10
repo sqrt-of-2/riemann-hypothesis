@@ -383,8 +383,7 @@ lemma toPoly_weylEval : toPoly n κ (weylEval n κ y) = weylKernel n κ y := by
   -- Put `y` in for the variables `Y` of the coefficients.
   have hK_at_y : ∑ i, aeval y (c i) • nablaBasis R n κ i = weylKernel n κ y := by
     simpa [A, K, map_weylKernel, ← C_mul', comp_def] using congrArg (mapAlgHom (aeval y)) hK
-  have hc_at_y (i : WeylIndexFamily n κ) :
-      aeval y (c i) = (weylGramOver *ᵥ weylEval n κ y) i := by
+  have hc_at_y (i : WeylIndexFamily n κ) : aeval y (c i) = (weylGramOver *ᵥ weylEval n κ y) i := by
     simp [← h_gram, ← eval_map, aeval_def, mulVec, dotProduct, weylEval]
   simp [← hK_at_y, hc_at_y, toPoly, linearCombination_apply]
 
@@ -413,8 +412,7 @@ lemma GL.weylGram_eq_submatrix {Ψ : Type} [Fintype Ψ] [DecidableEq Ψ] (κ : �
         eval y (nablaBasis ℤ n κ
           ((p.piCongrLeft' fun τ ↦ BasisTableau (n τ) (rankAt n τ) (κ τ)).symm i)) := by
     rw [← eval_rename, h_basis]
-  have h := congrArg (rename (R := ℤ) e)
-    (toPoly_weylEval (κ := fun σ ↦ κ (p.symm σ)) (y ∘ e)).symm
+  have h := congrArg (rename (R := ℤ) e) (toPoly_weylEval (κ := fun σ ↦ κ (p.symm σ)) (y ∘ e)).symm
   simp [toPoly, rowSubst, e, weylKernel, highestPoly, reindex_equiv p.symm,
     reindex_equiv (p.piCongrLeft' _).symm, tableauPoly, minor, AlgHom.map_det, Matrix.map,
     linearCombination_apply, mulVec, dotProduct, weylEval, h_basis, h_eval] at h ⊢
@@ -763,8 +761,7 @@ lemma mem_range_scalar_of_commute_schur {T : Matrix (WeylIndexFamily n κ) (Weyl
   -- The translates of `v` are then eigenvectors for the same `c`, and they span the whole space.
   let v : WeylIndexFamily n κ → ℂ := weylEval n κ (permArray fun τ i ↦ (rowEquivFin n τ i : ℕ))
   -- The entries of the commutator are polynomials in `g`, and unitary tuples are Zariski dense.
-  have h_comm (g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ) :
-      schur κ g *ᵥ T *ᵥ v = T *ᵥ schur κ g *ᵥ v := by
+  have h_comm (g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ) : schur κ g *ᵥ T *ᵥ v = T *ᵥ schur κ g *ᵥ v := by
     ext i
     simpa +contextual [Ring.lie_def, ↓map_mulVec, Matrix.map_sub, (hT ..).eq, comp_def,
       ← mulVec_mulVec, sub_eq_zero, sub_mulVec] using!

@@ -412,8 +412,7 @@ bounded by `‖F y‖ * L * ‖y⁻¹‖ * ‖g - g₀‖` on `K⁻¹` and vanis
 theorem norm_bump_smul_sub_le_indicator (α : Bumps ε)
     {A : smoothMatrixFunctions n ℂ}
     (hA : smoothMatrixFunctions.restrictU ε ℂ A = α.val.val) {N : Set (USign ε)} {L : ℝ≥0}
-    (hL : LipschitzOnWith L A.val
-      ((fun x : USign ε ↦ x.val.val) '' (tsupport α.val.val * N⁻¹ * N)))
+    (hL : LipschitzOnWith L A.val ((fun x : USign ε ↦ x.val.val) '' (tsupport α.val.val * N⁻¹ * N)))
     (y : USign ε) {g g₀ : USign ε} (hg : g ∈ N) (hg₀ : g₀ ∈ N) :
     ‖α.val.val (y⁻¹ * g) • F y - α.val.val (y⁻¹ * g₀) • F y‖ ≤
       (tsupport α.val.val * N⁻¹)⁻¹.indicator (fun z : USign ε ↦ ‖F z‖ * L * ‖z⁻¹.val.val‖) y *
@@ -478,8 +477,7 @@ private lemma exists_locally_lipschitz_bound_smear (α : Bumps ε) (hF : Continu
   let K : Set (USign ε) := tsupport α.val.val * N⁻¹
   have hK : IsCompact K := α.property.mul hN.inv
   -- The smooth extension `A` of `α` to all matrices is Lipschitz on the compact set `K * N`.
-  obtain ⟨L, hL⟩ : ∃ L : ℝ≥0,
-      LipschitzOnWith L A.val ((fun x : USign ε ↦ x.val.val) '' (K * N)) :=
+  obtain ⟨L, hL⟩ : ∃ L : ℝ≥0, LipschitzOnWith L A.val ((fun x : USign ε ↦ x.val.val) '' (K * N)) :=
     (contDiff_infty.1 A.property 1).locallyLipschitz.locallyLipschitzOn
       |>.exists_lipschitzOnWith_of_compact ((hK.mul hN).image_of_continuous _)
   let bound : USign ε → ℝ := K⁻¹.indicator fun y : USign ε ↦ ‖F y‖ * L * ‖y⁻¹.val.val‖

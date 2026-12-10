@@ -101,8 +101,7 @@ lemma exists_isTameGeneratorFor (h : IsPlaceOver B v) : ∃ γ : G, IsTameGenera
 
 /-- The places of Ω above N and infinity: valuation subrings in which N has valuation below 1,
 together with the infinite places. -/
-def PlaceAboveLevel : Type := {B : ClosurePlace // B N < 1} ⊕ InfinitePlace Ω
-  deriving Nonempty
+def PlaceAboveLevel : Type := {B : ClosurePlace // B N < 1} ⊕ InfinitePlace Ω deriving Nonempty
 
 instance : MulAction G (PlaceAboveLevel N) :=
   @Sum.instMulAction G {B : ClosurePlace // B N < 1} (InfinitePlace Ω) _
@@ -492,8 +491,7 @@ lemma finrank_prod_int_le_of_surjective {A B : Type} [AddCommGroup A] [AddCommGr
   refine finrank_le_of_rank_le ?_
   calc Module.rank ℤ (B × ℤ)
     _ ≤ Module.rank ℤ A + Module.rank ℤ ℤ := by
-      grw [rank_eq_of_surjective fst_surjective, ker_fst, rank_range_le,
-        rank_le_of_surjective _ hf]
+      grw [rank_eq_of_surjective fst_surjective, ker_fst, rank_range_le, rank_le_of_surjective _ hf]
     _ = (finrank ℤ A + 1 : ℕ) := by simp
 
 /-- Let `M` give, for each place in `S` or at infinity, a function on pairs of an `S`-unit `u` and
@@ -560,8 +558,7 @@ lemma PlaceAboveLevel.bijective_orbits {A : FinPlace K → ClosurePlace}
         {B : ClosurePlace // B.valuation N < 1} :=
       ⟨A v, (hA v).valuation_natCast_lt_one_iff.mpr v.property⟩
     let liftInfinite : InfinitePlace K → InfinitePlace Ω := surjInv comap_surjective
-    Bijective
-      (Quotient.mk (orbitRel G (PlaceAboveLevel N)) ∘ Sum.map liftFinite liftInfinite) := by
+    Bijective (Quotient.mk (orbitRel G (PlaceAboveLevel N)) ∘ Sum.map liftFinite liftInfinite) := by
   intro liftFinite liftInfinite
   have comap_lift (w : InfinitePlace K) : (liftInfinite w).comap (algebraMap K Ω) = w :=
     surjInv_eq comap_surjective w

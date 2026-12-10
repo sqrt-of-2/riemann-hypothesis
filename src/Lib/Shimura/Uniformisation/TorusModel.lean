@@ -383,8 +383,7 @@ lemma exists_unit_on_roots_of_unity (φ : O →+* ℂ) :
   -- many `t` at a time.
   let ι : 𝔸f ℚ →+* 𝔸f E := finAdeleIncl ℚ E
   let C (t : 𝔸f E) : Set (𝔸f ℚ × 𝔸f ℚ) :=
-    {p : 𝔸f ℚ × 𝔸f ℚ |
-      φ (ζ (ψf E t)) = ψf E (t * ι p.fst) ∧ ψf E (t * ι (p.fst * p.snd)) = ψf E t}
+    {p : 𝔸f ℚ × 𝔸f ℚ | φ (ζ (ψf E t)) = ψf E (t * ι p.fst) ∧ ψf E (t * ι (p.fst * p.snd)) = ψf E t}
   have hC_closed (t : 𝔸f E) : IsClosed (C t) := by
     apply (isClosed_eq _ (.subtypeVal _)).and (isClosed_eq ..) <;> fun_prop
   have h_fin (U : Finset (𝔸f E)) : ((Ô ℚ : Set _) ×ˢ (Ô ℚ : Set _) ∩ ⋂ t ∈ U, C t).Nonempty := by
@@ -763,8 +762,7 @@ lemma exists_matrix_of_hom (m : x.TorusModel Y) (m' : x'.TorusModel Y')
 
 /-- Objects with models have the same map from `𝓞 E`: after the injective map `O → ℂ`, both are
 the embedding `Φ v₀`. -/
-lemma baseHom_eq_baseHom (m : x.TorusModel Y) (m' : x'.TorusModel Y') :
-    x'.baseHom = x.baseHom :=
+lemma baseHom_eq_baseHom (m : x.TorusModel Y) (m' : x'.TorusModel Y') : x'.baseHom = x.baseHom :=
   RingHom.ext fun c ↦ IsFractionRing.injective O ℂ (by rw [m'.baseHom_eq, m.baseHom_eq])
 
 /-- `ψ` is an `𝓞 E`-linear isogeny from `x` to `x'` of multiplier `μ` that acts on torsion by

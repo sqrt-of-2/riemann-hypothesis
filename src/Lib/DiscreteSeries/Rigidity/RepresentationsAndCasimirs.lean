@@ -167,8 +167,7 @@ operator Ω = `ρ.casimirK 1` is bounded below by κ_λ = `l.casimirValue`, whic
 |λ|² − |ρ|². -/
 structure IsUnitaryCasimirGe (ρ : GlModule n H) : Prop where
   /-- Invariance: ⟨E_ab v, w⟩ = ε_a ε_b ⟨v, E_ba w⟩, so E_ab has the adjoint ε_a ε_b E_ba. -/
-  inner_E_left (a b : n) (v w : H) :
-    inner ℂ (ρ.E a b v) w = (ε a * ε b).val * inner ℂ v (ρ.E b a w)
+  inner_E_left (a b : n) (v w : H) : inner ℂ (ρ.E a b v) w = (ε a * ε b).val * inner ℂ v (ρ.E b a w)
   /-- The Casimir bound: κ_λ‖y‖² ≤ Re⟨y, Ωy⟩. -/
   casimirValue_mul_le (y : H) : l.casimirValue * ‖y‖ ^ 2 ≤ (inner ℂ y (ρ.casimirK 1 y)).re
 

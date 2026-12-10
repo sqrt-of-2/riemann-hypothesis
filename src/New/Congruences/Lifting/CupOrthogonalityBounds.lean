@@ -255,8 +255,7 @@ lemma KummerChart.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump [Topologica
       simp only [abs_eq_max_neg] at h_near
       have h_bound := h_height i
       -- The gap around zero excludes the nonzero multiple p itself.
-      have h_radius : ¬ p ≤ n := fun hpn ↦ h_gap i p (by lia)
-        (.inl (by simp_all)) dvd_rfl
+      have h_radius : ¬ p ≤ n := fun hpn ↦ h_gap i p (by lia) (.inl (by simp_all)) dvd_rfl
       cases a <;> simp only [Nat.mul_zero, Nat.mul_succ] at * <;> lia
   -- The two cases of `h_small` pass from the embeddings to the letters.
   have h_small_letters :
@@ -269,9 +268,7 @@ lemma KummerChart.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump [Topologica
       exacts [by simp, h_low g hg]
   have differentBound_eq : k.differentBound = 0 := hk.right.right
   refine P.isScaledCupCoboundary_of_killsCokernel (κ := 0) (kills tateDual_le) (kills ?_) (kills ?_)
-    h_gap hn hU hU' h_small_letters (by simp [differentBound_eq]) c ⟨x, hx⟩
-  · grind
-  · grind
+    h_gap hn hU hU' h_small_letters (by simp [differentBound_eq]) c ⟨x, hx⟩ <;> grind
 
 /-- Passing to lengths over `ℤ_[p]`: if `V ≤ crysCocycles L.ρ` is a `ℤ_[p]`-submodule lying in
 `cupOrthogonal Q L` with colength at most `n * finrank ℤ_[p] O`, then `dualDefect Q L` is at most
@@ -522,8 +519,7 @@ lemma exists_tameChart_e_eq_lcm (h_surj : Surjective Γ.overGp.toGp) (hr : r < p
 /-- The number `differentBound` of a tame chart is at most `1`, since `p` does not divide the
 ramification index. -/
 lemma TameChart.differentBound_le_one (d : TameChart Γ) : d.differentBound ≤ 1 := by
-  grind [KummerChart.differentBound, Nat.padicValNat_def,
-    multiplicity_eq_zero_of_not_dvd d.tame]
+  grind [KummerChart.differentBound, Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd d.tame]
 
 /-- If `b + n < q`, then `q` divides no nonzero integer within distance `n` of `0`, `b` or `-b`. -/
 lemma noMultipleNear_of_add_lt {q n b : ℕ} (h_lt : b + n < q) : NoMultipleNear q n b :=
@@ -570,8 +566,7 @@ private lemma TameChart.isScaledCupCoboundary_of_isKilledBy (d : TameChart Γ)
       ∀ u ∈ V, u ≤ (b + η + max η W : ℕ) := fun u hu ↦
         (hV.le_add (W := W + η) le_rfl hu).trans (by lia)
   -- The jumps of the Tate dual side are `0` and the `-(v + v') - 1`.
-  have tateDual_le (i : d.Letter) :
-      ∀ u ∈ P.tateDualSide.jumpSet i, u ≤ (b + η + max η W : ℕ) := by
+  have tateDual_le (i : d.Letter) : ∀ u ∈ P.tateDualSide.jumpSet i, u ≤ (b + η + max η W : ℕ) := by
     intro u hu
     have h_near := PairingSide.tateDualSide_jump_near P (h_window i) (h_window' i) hu
     grind

@@ -92,7 +92,6 @@ open NumberField Ideal Subgroup stdLevel algebraMap
 place w ≠ `star w`, with component 1 away from w and `star w`.
 -/
 
-
 namespace Filling
 
 open Matrix Valued

@@ -70,8 +70,7 @@ noncomputable def powerDegree (p : ℕ) (Φ₀ : Finset Φ) (e j : Φ → ℕ) :
   ∑ τ ∈ Φ₀, .single (τ, ()) (p ^ e τ * j τ)
 
 /-- The degree `ν''` of the monomial `∏ z_(τ⁺) ^ j τ` over `τ ∈ Φ₀`, where `τ⁺ = pr (e τ) τ`. -/
-noncomputable def partnerDegree (pr : ℕ → Φ → Φ) (Φ₀ : Finset Φ) (e j : Φ → ℕ) :
-    Φ × Unit →₀ ℕ :=
+noncomputable def partnerDegree (pr : ℕ → Φ → Φ) (Φ₀ : Finset Φ) (e j : Φ → ℕ) : Φ × Unit →₀ ℕ :=
   ∑ τ ∈ Φ₀, .single (pr (e τ) τ, ()) (j τ)
 
 /-- For `τ ∈ Φ₀`, the degree `powerDegree p Φ₀ e j` has the exponent `p ^ e τ * j τ` at `τ`. -/
@@ -220,8 +219,7 @@ family (`e τ₁` is odd on `Φ₀`, and no other pair of an odd `a ≤ e τ` an
 lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} {Φ₀ : Finset Φ}
     {e : Φ → ℕ} {l : ℕ → ℕ → valRingCp p} (he : IsCouplingFamily pr Φ₀ e) {τ : Φ} (hτ : τ ∈ Φ₀) :
     IsLowestTerm 1 (rescale (fun x : Φ × Unit ↦ if x.1 ∈ Φ₀ then 1 else 0)
-        ((pderiv (pr (e τ) τ, ()) (couplingSum {a : ℕ | Odd a} pr l)).map
-          (residue (valRingCp p))))
+        ((pderiv (pr (e τ) τ, ()) (couplingSum {a : ℕ | Odd a} pr l)).map (residue (valRingCp p))))
       (.single (τ, ()) (p ^ e τ)) (residue (valRingCp p) (l (e τ) 0)) := by
   have hp : 1 < p := Fact.out (p := p.Prime).one_lt
   have h_zero : 0 ∉ {a : ℕ | Odd a} := by simp
@@ -264,8 +262,7 @@ lemma IsCouplingFamily.norm_coeff_powerDegree {pr : ℕ → Φ → Φ} {Φ₀ : 
   let lead : ResidueField (valRingCp p) := ∏ τ ∈ Φ₀, residue (valRingCp p) (l (e τ) 0) ^ j τ
   have h_lead : lead ≠ 0 := prod_ne_zero_iff.2 fun τ hτ ↦
     pow_ne_zero _ ((residue_ne_zero_iff_isUnit _).2 (hl (e τ) (he.odd τ hτ)))
-  have hg_low :
-      IsLowestTerm 1 (Z (g.map (residue (valRingCp p)))) (powerDegree p Φ₀ e j) lead := by
+  have hg_low : IsLowestTerm 1 (Z (g.map (residue (valRingCp p)))) (powerDegree p Φ₀ e j) lead := by
     rw [hg, map_prod]
     refine IsLowestTerm.prod fun τ hτ ↦ ?_
     simpa [Z, mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)

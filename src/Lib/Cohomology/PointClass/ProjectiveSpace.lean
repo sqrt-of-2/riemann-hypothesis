@@ -270,8 +270,7 @@ def lineProductMap [CharZero k] : projSpace k d ⊗ projSpace k 1 ⟶ projSpace 
   naturality A B f := by
     ext ⟨⟨v⟩, ⟨w⟩⟩
     refine mk_eq_mk_iff_exists_unit.mpr ⟨1, funext fun j ↦ ?_⟩
-    cases j using Fin.cases <;>
-      simp
+    cases j using Fin.cases <;> simp
 
 end New.Variety.projSpace
 

@@ -103,8 +103,7 @@ lemma exists_out_inv_mul_mem {y : T.G}
     (hy : ∃ u ∈ T.besselU, u⁻¹ * y ∈ F.congruenceSubgroup) :
     ∃ w : F.UnipotentCosets, (w.out : T.G)⁻¹ * y ∈ F.congruenceSubgroup := by
   obtain ⟨u, hu, huy⟩ := hy
-  exact ⟨(⟨u, hu⟩ : T.besselU),
-    by simpa using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
+  exact ⟨(⟨u, hu⟩ : T.besselU), by simpa using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
 
 /-- If `s` normalises `K(M) = F.congruenceSubgroup`, then `s⁻¹ z ∈ K(M)` iff `z s⁻¹ ∈ K(M)`. -/
 lemma inv_mul_mem_congruenceSubgroup_iff {s z : T.G}

@@ -256,8 +256,7 @@ lemma mul_mul_mem_basicDoubleCoset (hg : g ∈ basicDoubleCoset n w j) {k k' : G
     k * g * k' ∈ basicDoubleCoset n w j := by
   obtain ⟨hg_int, hg_inv, hg_det⟩ := hg
   refine ⟨v_matrix_mul_le (v_matrix_mul_le (Γ₀ := ℤᵐ⁰) hk.isIntMatrix hg_int) hk'.isIntMatrix,
-    v_matrix_mul_le (Γ₀ := ℤᵐ⁰) hk'.isIntMatrix_inv
-      (v_matrix_mul_le hg_inv hk.isIntMatrix_inv), ?_⟩
+    v_matrix_mul_le (Γ₀ := ℤᵐ⁰) hk'.isIntMatrix_inv (v_matrix_mul_le hg_inv hk.isIntMatrix_inv), ?_⟩
   -- The determinants of `k` and `k'` have valuation `1`.
   simp [(mem_intGL_iff_det.mp hk).right, (mem_intGL_iff_det.mp hk').right, hg_det]
 
@@ -300,8 +299,7 @@ lemma mul_inv_mem_localIntGL_iff (hg : g ∈ basicDoubleCoset n w j)
   -- Apply `v_mul_inv_le_one_iff` to `g * g'⁻¹` and to its inverse `g' * g⁻¹`.
   have h_integral {k k' : GL n (LocField w)} {a b : ℕ}
       (hk : k ∈ basicDoubleCoset n w a) (hk' : k' ∈ basicDoubleCoset n w b) :
-      (∀ s t : n, v ((k.val * k'⁻¹.val) s t) ≤ 1) ↔
-        residueKer k'.val ≤ residueKer k.val := by
+      (∀ s t : n, v ((k.val * k'⁻¹.val) s t) ≤ 1) ↔ residueKer k'.val ≤ residueKer k.val := by
     simpa [show ∀ s t : n, v (k.val s t) ≤ 1 from hk.left] using
       v_mul_inv_le_one_iff hk' (z := k.val)
   -- Entries in the local integers are those of valuation at most `1`. `coe_units_inv` is left out
@@ -398,8 +396,7 @@ lemma basicDoubleCoset_eq (hg : g ∈ basicDoubleCoset n w j) :
   · rintro ⟨k, hk, k', hk', rfl⟩
     exact mul_mul_mem_basicDoubleCoset hg hk hk'
 
-lemma le_card_of_mem_basicDoubleCoset (hg : g ∈ basicDoubleCoset n w j) :
-    j ≤ Fintype.card n := by
+lemma le_card_of_mem_basicDoubleCoset (hg : g ∈ basicDoubleCoset n w j) : j ≤ Fintype.card n := by
   simp [← finrank_residueKer hg, finrank_ker_mulVecLin]
 
 /-- The space k_w^n over the finite residue field has finitely many subspaces. -/
@@ -515,8 +512,7 @@ exactly when x⁻¹ lies in `New.basicDoubleCoset` n w i: the two integrality co
 exchanged, and det (ϖ x) has order n = i + j plus that of det x. -/
 lemma scalar_mul_mem_basicDoubleCoset_iff (hϖ : Valued.v ϖ.val = exp (-1))
     (hn : Fintype.card n = i + j) (x : GL n (LocField w)) :
-    GeneralLinearGroup.scalar n ϖ * x ∈ basicDoubleCoset n w j ↔
-      x⁻¹ ∈ basicDoubleCoset n w i := by
+    GeneralLinearGroup.scalar n ϖ * x ∈ basicDoubleCoset n w j ↔ x⁻¹ ∈ basicDoubleCoset n w i := by
   -- The two integrality conditions trade places: `v (ϖ y) = exp (-1) * v y`. And
   -- `det (ϖ x) = ϖ ^ n * det x`.
   refine Iff.trans ?_ and_left_comm

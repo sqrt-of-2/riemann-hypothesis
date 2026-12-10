@@ -187,8 +187,7 @@ lemma mul_padicValNat_add_le_add_denominatorError {t' h k nTest nDetect : ℕ} (
   -- the multiples of `sep`, counted in `ℕ`
   have h_sep : t' * (2 * nDetect * (D.halfGap * h)) + (k + 1) * (D.halfGap * h) ≤
       ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * v := calc
-    _ ≤ D.t * (2 * (2 * (k + nTest)) * (D.halfGap * h)) +
-        (k + nTest + 1) * (D.halfGap * h) := by
+    _ ≤ D.t * (2 * (2 * (k + nTest)) * (D.halfGap * h)) + (k + nTest + 1) * (D.halfGap * h) := by
       gcongr
       simp
     _ = (4 * D.t + 1) * ((k + nTest) * (D.halfGap * h)) + D.halfGap * h := by ring
@@ -525,8 +524,7 @@ lemma exists_blockDiagonal_lattices {u : Y → GalRep ℓ D.E n} {𝓧 : Set Y}
   choose v hv hv_block using fun x : 𝓧 ↦
     exists_blockDiagonal_lattice (hu x) (h_trace x) (hR₀ x) (hψ' x) (h_span x) ϵ
   choose v' hv' using h_lat
-  refine ⟨fun x ↦ if hx : x ∈ 𝓧 then v ⟨x, hx⟩ else v' ⟨x, hx⟩, fun x ↦ ?_,
-    by grind⟩
+  refine ⟨fun x ↦ if hx : x ∈ 𝓧 then v ⟨x, hx⟩ else v' ⟨x, hx⟩, fun x ↦ ?_, by grind⟩
   grind
 
 section Model
@@ -557,8 +555,7 @@ lemma IsTwistedLattice.twistRep_eq_one_of_mem_inertiaAbove [PadicIso ℓ]
     twistRep (.id O) ψ' R₀ g = 1 := by
   obtain ⟨v, hv, hg⟩ := hg
   rw [h_model.twistRep_apply_eq_of_eq_one (hψ.eq_one_of_mem_inertiaAbove g ⟨v, mt .inr hv, hg⟩)]
-  exact h_model.isLatticeIn.eq_one
-    (h_summand.eq_one_of_mem_inertiaAbove g ⟨v, by grind, hg⟩)
+  exact h_model.isLatticeIn.eq_one (h_summand.eq_one_of_mem_inertiaAbove g ⟨v, by grind, hg⟩)
 
 end Model
 
@@ -714,8 +711,7 @@ lemma isTameType_of_mem_placesAboveM {V : DescentPair D.E r n}
         ∀ R : GalRep ℓ D.E n,
           IsRepOfType V t J (fun i : V.ChosenIndex ↦ scaledTypePoly V c i * (X - 1) ^ t) S R →
           IsKilledBy (decompRep R (placeOver v.val)) s 0 (Q.map O.val.val) := by
-  let ⟨k, hk⟩ :
-      ∃ k : Fin 2, (D.levelPrime k : NumberField.RingOfIntegers D.E) ∈ v.val.asIdeal := hv
+  let ⟨k, hk⟩ : ∃ k : Fin 2, (D.levelPrime k : NumberField.RingOfIntegers D.E) ∈ v.val.asIdeal := hv
   have hℓ : D.levelPrime k = ℓ := (v.val.natCast_prime_mem_iff_eq hk).mp v.property
   refine ⟨k, hℓ.symm, fun s hs ↦ ?_⟩
   obtain ⟨γ, -, hγ⟩ := exists_inertiaGroup_isInertiaSpectrum n hc hk v.val.isPlaceOver_placeOver t
@@ -991,8 +987,7 @@ lemma exists_tame_relations {ψ : AbsGal D →* PadicAlgCl ℓ}
       simpa [o, ← hg, hF, h_scalar, -AlgHom.commutes] using h_prod
     · -- above `p₀ p₁` the order divides `N`
       have h_pow : (u x (withConjInv δ (.inr j, b))).val ^ D.chosenGroupOrder = 1 :=
-        pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove hc (h_type x)
-          (h_inertia _ (by grind))
+        pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove hc (h_type x) (h_inertia _ (by grind))
       simpa [o, hF, geom_sum_mul, sub_eq_zero] using h_pow
   · have h_card : (#M : ℝ≥0∞) ≤ 4 * D.f :=
       mod_cast card_le_of_subset_placesAboveM D (T := M) (by simp [M])

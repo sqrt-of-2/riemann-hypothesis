@@ -166,8 +166,7 @@ theorem isHolOfWeight_holMinorsPi : IsHolOfWeight ε o u (holMinorsPi ε u) := b
   -- where `c` is constant on the indices of sign `1` and zero elsewhere;
   -- `isHolOfWeight_weightMinors` gives analytic extensions `G₁` and `G₂` of the two.
   let c (τ : Φ) (i : n) : ℤ := if ε i = 1 then 2 * ∑ j : n, |u τ j| else 0
-  obtain ⟨G₁, hG₁⟩ :
-      IsHolOfWeight ε o (u + c) fun g ↦ ∏ τ : Φ, weightMinors (u τ + c τ) (g τ) := by
+  obtain ⟨G₁, hG₁⟩ : IsHolOfWeight ε o (u + c) fun g ↦ ∏ τ : Φ, weightMinors (u τ + c τ) (g τ) := by
     simpa only [one_mul, c, Pi.add_def] using
       isHolOfWeight_weightMinors ho.1 1 (fun τ ↦ (ho.isKDominant_shift hu τ).1) (by simp)
   obtain ⟨G₂, hG₂⟩ : IsHolOfWeight ε o c fun g ↦ ∏ τ : Φ, weightMinors (c τ) (g τ) := by
@@ -349,8 +348,7 @@ theorem IsInCornerBlock.isBorelMatrix_and_diagChar_eq_one {s : ℤˣ} {x : Matri
   have h_tri : x.BlockTriangular o := fun i j hij ↦ by
     have h_ne : i ≠ j := fun h_eq ↦ hij.ne (congrArg o h_eq.symm)
     simpa [h_ne] using hx i j fun ⟨hi, hj⟩ ↦ (h_first i j hi hj).not_gt hij
-  exact ⟨⟨h_tri, by simp [h_tri.det_eq_prod_diag ho, h_diag]⟩,
-    fun w ↦ by simp [diagChar, h_diag]⟩
+  exact ⟨⟨h_tri, by simp [h_tri.det_eq_prod_diag ho, h_diag]⟩, fun w ↦ by simp [diagChar, h_diag]⟩
 
 /-- A block diagonal matrix that is invertible and upper triangular for the order `o`
 (`New.IsBorelMatrix`) is so for every order `o'` whose strict inequalities inside the blocks hold
@@ -398,8 +396,7 @@ theorem eventually_exists_eq_corner_mul_mul_corner (ε : n → ℤˣ) {P : Set (
       g = x' * a * x := by
   -- Factor `g = (1 + z) * b` for the two-level order `-ε` (for the constant signs `1` every matrix
   -- is block diagonal). Take `a` the block diagonal part of `b`, `x' = 1 + z` and `x = a⁻¹ * b`.
-  have h_part : ∀ᶠ b : Matrix n n ℂ in 𝓝 1,
-      blockDiagPart ε b ∈ P ∧ (blockDiagPart ε b).det ≠ 0 :=
+  have h_part : ∀ᶠ b : Matrix n n ℂ in 𝓝 1, blockDiagPart ε b ∈ P ∧ (blockDiagPart ε b).det ≠ 0 :=
     (blockDiagPart ε).continuous.tendsto' 1 1 (blockDiagPart_of_mem (one_mem _))
       (Eventually.and hP (ContinuousAt.eventually_ne (by fun_prop) (by simp)))
   filter_upwards [eventually_exists_eq_lower_mul_borel 1 (fun i ↦ -(ε i : ℤ)) h_part] with g hg

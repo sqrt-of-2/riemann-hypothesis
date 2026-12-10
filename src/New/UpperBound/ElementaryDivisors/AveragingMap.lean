@@ -360,8 +360,7 @@ lemma abs_weight_div_sub_defect_le [IsDomain O] [CharZero O] {a r : Fin k} {ℓ 
       (T.embedding i) T.prime.pos hp (rootVector a r) (hl i) h_ne)
   have h_weight : T.copyWeight ℓ a r j ν =
       ((ν.curry j).weight (fun v : Fin k × Fin k ↦ rootVector a r v.1) : ℤ) / T.P ^ ℓ := by
-    rw [copyWeight,
-      Finset.sum_eq_zero fun i hi ↦ by simp_all, add_zero]
+    rw [copyWeight, Finset.sum_eq_zero fun i hi ↦ by simp_all, add_zero]
   rw [← h_weight, abs_sub_comm]
   exact T.abs_defect_sub_copyWeight_le ha j h_size hℓ g hν
 

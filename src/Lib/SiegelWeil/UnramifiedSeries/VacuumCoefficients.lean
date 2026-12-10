@@ -282,8 +282,7 @@ def localLevelUnionEquiv :
   left_inv p := by
     have h_pair := (mk_mul_eq_mk_iff h_disj (cosetRep p.1).property (cosetRep p.2).property
       ((cosetRep p.1).val * (cosetRep p.2).val)).1 rfl
-    exact Prod.ext (h_pair.1.symm.trans (mk_cosetRep p.1))
-      (h_pair.2.symm.trans (mk_cosetRep p.2))
+    exact Prod.ext (h_pair.1.symm.trans (mk_cosetRep p.1)) (h_pair.2.symm.trans (mk_cosetRep p.2))
   right_inv q := by
     induction q using QuotientGroup.induction_on with
     | H g =>
@@ -301,8 +300,7 @@ means having component `1` at every other place. -/
 lemma vacuumCoeff_mul_of_disjoint (M : ℕ) (b : AutChar E) {u₁ u₂ : Gf E n}
     (hu₁ : u₁ ∈ supportedOn n A₁) (hu₂ : u₂ ∈ supportedOn n A₂) :
     vacuumCoeff M b (u₁ * u₂) = vacuumCoeff M b u₁ * vacuumCoeff M b u₂ :=
-  vacuumCoeff_mul_of_atPlace M b
-    (atPlace_eq_one_or hu₁ (supportedOn_le_trivialOn_left h_disj hu₂))
+  vacuumCoeff_mul_of_atPlace M b (atPlace_eq_one_or hu₁ (supportedOn_le_trivialOn_left h_disj hu₂))
 
 end Union
 

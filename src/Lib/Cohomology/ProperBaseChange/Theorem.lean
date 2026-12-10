@@ -304,8 +304,7 @@ private lemma New.Variety.ResiduePlace.antitoneFamily_map_locConstClass_eq_of_ba
     (hv : ∀ (B : Subrings s ξ q)
       {C : CommRingCat} {x : (placesFiniteOn z J B.val).toFunctor.obj C} {t : P} {c : C}
       (ht : algebraMap P q.ResidueField t ∈ B.val), (t, c) ∈ placeGraph x.val.val →
-        baseRingMap (B := C) (v B) x
-          (Ideal.Quotient.mk _ ⟨algebraMap P q.ResidueField t, ht⟩) = c)
+        baseRingMap (B := C) (v B) x (Ideal.Quotient.mk _ ⟨algebraMap P q.ResidueField t, ht⟩) = c)
     (h_anti : Antitone fun B : Subrings s ξ q ↦ placesFiniteOn z J B.val)
     (n : ℕ) {B B' : Subrings s ξ q}
     (l : B ⟶ B') (f : (quotientFunctor J _ ⋙ locConstSpec Λ).obj B) :
@@ -402,8 +401,7 @@ private lemma New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting
     (hv : ∀ (B : Subrings s ξ q)
       {C : CommRingCat} {x : (placesFiniteOn z J B.val).toFunctor.obj C} {t : P} {c : C}
       (ht : algebraMap P q.ResidueField t ∈ B.val), (t, c) ∈ placeGraph x.val.val →
-        baseRingMap (B := C) (v B) x
-          (Ideal.Quotient.mk _ ⟨algebraMap P q.ResidueField t, ht⟩) = c)
+        baseRingMap (B := C) (v B) x (Ideal.Quotient.mk _ ⟨algebraMap P q.ResidueField t, ht⟩) = c)
     (h_anti : Antitone fun B : Subrings s ξ q ↦ placesFiniteOn z J B.val)
     {B B₁ B₂ B₃ : Subrings s ξ q}
     (h_split : IsSplitting B B₁ B₂ B₃)

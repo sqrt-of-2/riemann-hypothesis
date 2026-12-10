@@ -206,8 +206,7 @@ variable {G M ι : Type*} [Group G] [AddCommGroup M] [Module ℂ M] (ρ : Repres
 
 /-- The `L`-fixed vectors that are generalised eigenvectors of the Hecke operator of `F i` for
 the eigenvalue `θ i`, for every `i`. -/
-noncomputable def heckeGenEigenspace (L : Subgroup G) (F : ι → G → ℂ) (θ : ι → ℂ) :
-    Submodule ℂ M :=
+noncomputable def heckeGenEigenspace (L : Subgroup G) (F : ι → G → ℂ) (θ : ι → ℂ) : Submodule ℂ M :=
   levelSpace ρ L ⊓ ⨅ i : ι, (heckeFun ρ L (F i)).maxGenEigenspace (θ i)
 
 @[simp]

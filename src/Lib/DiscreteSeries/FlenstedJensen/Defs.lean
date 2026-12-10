@@ -411,8 +411,7 @@ theorem diagChar_add (u v : n → ℤ) {b : Matrix n n ℂ} (hb : ∀ i, b i i �
 
 omit [DecidableEq n] in
 /-- A diagonal character is nonzero when all diagonal entries are nonzero. -/
-theorem diagChar_ne_zero (w : n → ℤ) {b : Matrix n n ℂ} (hb : ∀ i, b i i ≠ 0) :
-    diagChar w b ≠ 0 :=
+theorem diagChar_ne_zero (w : n → ℤ) {b : Matrix n n ℂ} (hb : ∀ i, b i i ≠ 0) : diagChar w b ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ ↦ zpow_ne_zero _ (hb i)
 
 /-- The matrix b is invertible and block upper triangular for o: b_ij = 0 whenever o_j < o_i. For

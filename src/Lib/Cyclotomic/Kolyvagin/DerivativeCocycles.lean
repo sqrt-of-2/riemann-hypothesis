@@ -755,8 +755,7 @@ private lemma derivativeSum_commutatorLog_mul_eq_of_isJacobiFamily
       (fun q hq ↦ ⟨v q, by simp [f], invFun_eq (a_unit hq)⟩) h_exponent
   have h_shift (h : Gal(Ω/ℚ)) : derivativeSum e ψ L I f (F h) = derivativeSum e ψ L I 0 (F h) :=
     derivativeSum_commutatorLog_eq_of_isJacobiFamily hJ hM hI_dvd hI_one h le_rfl f 0
-  rw [cyclotomicPowDirichlet_succ_smul ha_N killed, ← map_nsmul, h_equiv, map_sub, h_shift,
-    h_shift]
+  rw [cyclotomicPowDirichlet_succ_smul ha_N killed, ← map_nsmul, h_equiv, map_sub, h_shift, h_shift]
   simp
 
 /-- Away from `l`, `p`, and `I`, an inertia element `g` over `ℚ(ζ_N)` fixes `μ_M` and the values
@@ -842,8 +841,7 @@ private lemma sum_mul_commutatorLog_eq_of_isJacobiFamily {q : Nat.Primes}
   have hx_q : M • ((q : ℕ) • x) = 0 := by simp [smul_comm M, hx]
   have h_unit (A' : ClosurePlace) (hqA' : A'.valuation (q : Ω) < 1) (b : ZMod q) :
       A'.valuation (l ^ n • Y b).toMul.val = 1 :=
-    hJ_q.valuation_eq_one (h_level b) A'
-      (hpq.coprime_of_modEq_one.symm.valuation_eq_one hqA')
+    hJ_q.valuation_eq_one (h_level b) A' (hpq.coprime_of_modEq_one.symm.valuation_eq_one hqA')
   have h_cong (A' : ClosurePlace) (hqA' : A'.valuation (q : Ω) < 1) (b : ZMod q) :
       l ^ n • (Y b - Y 0) ∈ principalUnits A' := by
     simpa [Y, smul_sub] using hJ.sub_mem_principalUnits hx q A' (ofZMod q b)

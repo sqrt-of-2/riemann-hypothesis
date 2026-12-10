@@ -52,8 +52,7 @@ open Matrix
 private lemma map_evalAt_cutGL_val {E' n : Type _} [Field E'] [CMType E'] [Fintype n]
     [DecidableEq n] (S : Set (FinPlace E')) (M : GL n (𝔸f E')) (u : FinPlace E')
     [Decidable (u ∈ S)] :
-    (cutGL (idem_mul_self S) M).val.map (evalAt u) =
-      if u ∈ S then M.val.map (evalAt u) else 1 := by
+    (cutGL (idem_mul_self S) M).val.map (evalAt u) = if u ∈ S then M.val.map (evalAt u) else 1 := by
   simpa [apply_ite] using congrArg Units.val (map_evalAt_cutGL u S M)
 
 private lemma map_evalAt_idem_smul {E' n : Type _} [Field E'] [CMType E']
@@ -169,8 +168,7 @@ lemma IsStep.isNormRoot_of_one_side {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep 
     · simp [huB]
     · have hz_u : z.map (evalAt u) = 1 := hz u fun hu ↦ huB ((mem_B u).2 (.inl hu))
       have h_coeff : (z.coeff i) u = ((1 : (𝔸f E')[X]).coeff i) u := by
-        rw [← evalAt_apply, ← evalAt_apply, ← coeff_map, ← coeff_map, hz_u,
-          Polynomial.map_one]
+        rw [← evalAt_apply, ← evalAt_apply, ← coeff_map, ← coeff_map, hz_u, Polynomial.map_one]
       simp [huB, h_coeff]
   · rintro g rfl
     have h_norm : (twistedNorm (Polynomial.map (adeleMap σ)) p z).aeval g.val.val =
@@ -315,11 +313,9 @@ lemma exists_places_above_one_side {S : Set (FinPlace E)} (h_split : ∀ w ∈ S
   -- pairs `{w, star w}` with `w ∈ S`.
   obtain ⟨V, hV, h_bij⟩ := exists_subset_bijOn (FinPlace.below (L := E') E ⁻¹' S) (belowPair E)
   have hV_inj_pair : InjOn (belowPair E) V := h_bij.injOn
-  have hV_surj_pair :
-      SurjOn (belowPair E) V (belowPair E '' (FinPlace.below (L := E') E ⁻¹' S)) :=
+  have hV_surj_pair : SurjOn (belowPair E) V (belowPair E '' (FinPlace.below (L := E') E ⁻¹' S)) :=
     h_bij.surjOn
-  have h_cover (w : FinPlace E) (hw : w ∈ S) :
-      ∃ v ∈ V, v.below E = w ∨ v.below E = star w := by
+  have h_cover (w : FinPlace E) (hw : w ∈ S) : ∃ v ∈ V, v.below E = w ∨ v.below E = star w := by
     obtain ⟨u, rfl⟩ := FinPlace.comap_surjective (algebraMap E E') w
     obtain ⟨v, hv, h_pair⟩ : ∃ v ∈ V, belowPair E v = belowPair E u :=
       hV_surj_pair (mem_image_of_mem _ hw)
@@ -369,8 +365,7 @@ lemma locMap_surjective_of_comap_ne [IsGalois E E']
   have h_norm : finAdeleIncl E E' (adeleNorm E E' (1 + singleAdele u (y - 1))) =
       ∏ g : Gal(E'/E), adeleMap g (1 + singleAdele u (y - 1)) :=
     finAdeleIncl_adeleNorm E E' (1 + singleAdele u (y - 1))
-  have h_prod :
-      evalAt u (∏ g : Gal(E'/E), adeleMap g (1 + singleAdele u (y - 1))) = y := by
+  have h_prod : evalAt u (∏ g : Gal(E'/E), adeleMap g (1 + singleAdele u (y - 1))) = y := by
     have h_coe_one : ((1 : Gal(E'/E)) : E' →+* E') = RingHom.id E' := rfl
     rw [map_prod, Fintype.prod_eq_single 1, h_coe_one, adeleMap_id]
     · simp
@@ -390,8 +385,7 @@ def IsBiInvariantAt (V : Set (FinPlace E')) (F : Gf E' n → ℂ) : Prop :=
 variable (E n) in
 /-- The pairs `(F ∘ baseChangeGf, 1_K * F)`, where `F` is bi-invariant at `V` and `K` is the
 group of elements integral at `otherConjugates E V`. -/
-noncomputable def biInvariantPairs (V : Set (FinPlace E')) :
-    Set ((Gf E n → ℂ) × (Gf E' n → ℂ)) :=
+noncomputable def biInvariantPairs (V : Set (FinPlace E')) : Set ((Gf E n → ℂ) × (Gf E' n → ℂ)) :=
   {(F ∘ baseChangeGf, indicator (localLevel n (otherConjugates E V)) 1 * F) |
     (F : Gf E' n → ℂ) (_ : IsBiInvariantAt V F)}
 

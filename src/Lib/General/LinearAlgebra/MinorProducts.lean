@@ -240,8 +240,7 @@ theorem inv (hb : IsBorelMatrix o b) : IsBorelMatrix o b⁻¹ := by
 
 theorem diag_ne_zero (ho : o.Injective) (hb : IsBorelMatrix o b) (i : n) :
     b i i ≠ 0 :=
-  prod_ne_zero_iff.1 ((hb.1.det_eq_prod_diag ho).symm.trans_ne hb.2) i
-    (mem_univ i)
+  prod_ne_zero_iff.1 ((hb.1.det_eq_prod_diag ho).symm.trans_ne hb.2) i (mem_univ i)
 
 /-- For injective `o`, diagonal entries of matrices with `New.IsBorelMatrix o` multiply. -/
 theorem mul_apply_diag (ho : o.Injective) (hb : IsBorelMatrix o b)

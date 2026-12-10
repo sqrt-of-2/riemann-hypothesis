@@ -618,8 +618,7 @@ columns. -/
 structure IsStdMinorFamily {Φ J m ι : Type} [Fintype m] [Fintype J] [Fintype ι]
     {c : m → Φ} {τ : J → Φ} {h : J → ℕ} (I : ι → ColoredTableau c τ h) : Prop where
   /-- Over every commutative ring the products of minors are linearly independent. -/
-  linearIndependent (R : Type) [CommRing R] :
-    LinearIndependent R fun i : ι ↦ minorProduct R (I i)
+  linearIndependent (R : Type) [CommRing R] : LinearIndependent R fun i : ι ↦ minorProduct R (I i)
   /-- Over every commutative ring the span of the products of minors contains the
   semi-invariants of weight `columnWeight τ h`. -/
   nabla_le_span (R : Type) [CommRing R] :
@@ -831,8 +830,7 @@ lemma exists_isStdMinorFamily {Φ J m : Type} [Fintype m] [Fintype J] (c : m →
     have h_only : interlacing 0 = {0} := by simp [interlacing]
     obtain rfl : t = c y := Subsingleton.elim t (c y)
     -- Write both weights as finitely supported functions, the form that `alternant_succ` takes.
-    change _ * alternant (x ∘ e) ⇑(0 : ℕ →₀ ℕ) =
-      alternant (x ∘ e) ⇑((columnWeight τ h).curry (c y))
+    change _ * alternant (x ∘ e) ⇑(0 : ℕ →₀ ℕ) = alternant (x ∘ e) ⇑((columnWeight τ h).curry (c y))
     -- Expand both alternants at the index of `y`; the common factor `± ∏ (x a - x y)` cancels and
     -- the two sums over `γ` are compared term by term.
     rw [alternant_succ _ (antitone_columnWeight_curry τ h (c y)) (e.symm y),
@@ -844,8 +842,7 @@ lemma exists_isStdMinorFamily {Φ J m : Type} [Fintype m] [Fintype J] (c : m →
       .optionSubtype _ ⟨(finSuccEquiv' (e.symm y)).symm.trans e, e.apply_symm_apply y⟩
     have h_rest := (hI γ).character (c y) N e' fun a ↦ x a
     -- `e'` is `e` composed with the embedding that skips the index of `y`.
-    have h_e' : (fun a : {a : m // a ≠ y} ↦ x a) ∘ e' =
-        (x ∘ e) ∘ (e.symm y).succAbove := by
+    have h_e' : (fun a : {a : m // a ≠ y} ↦ x a) ∘ e' = (x ∘ e) ∘ (e.symm y).succAbove := by
       simp [funext_iff, e', finSuccEquiv'_symm_some]
     rw [h_e'] at h_rest
     -- The weight lowered by `γ` is that of `k γ` (`h_weight γ`), and a lift adds `x y ^ |γ|` to the

@@ -110,8 +110,7 @@ lemma DescentsVanish.comp_mul_right {V : Space E m t} {S : Set (FinPlace E)} {Y 
     simpa using ((pairThetaKer W V a 1).swap.lift_omega_left hY h₀⁻¹ (φ := f)).symm
   -- The datum `ω(1, h₀⁻¹) f` is again vacuum above `S`, as `h₀` is integral there.
   rw [h_move]
-  exact h_vanish _ (projOn_pairWeil hf (1, h₀⁻¹)
-    (G.onHom_mem_localLevel (one_mem _) (inv_mem hh₀)))
+  exact h_vanish _ (projOn_pairWeil hf (1, h₀⁻¹) (G.onHom_mem_localLevel (one_mem _) (inv_mem hh₀)))
 
 /-- To show that all descents of `Y` by data that are vacua off a set `Σ` of places vanish, it is
 enough to test special data. Here `V` is definite, `A` is a set of finite places disjoint from its
@@ -476,8 +475,7 @@ lemma mem_range_secondBlock {g : G E (1 : n → ℤˣ)} :
       ext i j : 1
       change g.adeleMatrix (o i) (o (.inl j)) = _
       cases i <;> simp [h_entry, Matrix.one_apply]
-    obtain ⟨a, ha⟩ : ∃ a : U (stdForm E (1 : n₂ → ℤˣ)),
-        U.sum stdForm_sum (1, a) = g'.toUnitary :=
+    obtain ⟨a, ha⟩ : ∃ a : U (stdForm E (1 : n₂ → ℤˣ)), U.sum stdForm_sum (1, a) = g'.toUnitary :=
       (U.mem_range_sum_right stdForm_sum (by simp)).mpr h_cols
     have ha_mat : g'.adeleMatrix = fromBlocks 1 0 0 (a : Matrix n₂ n₂ (𝔸 E)) :=
       (congrArg (fun k : U (stdForm E _) ↦ k.val.val) ha).symm

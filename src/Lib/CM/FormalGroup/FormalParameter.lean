@@ -98,8 +98,7 @@ lemma expSubst_rescale_sub_mem_of_pow_eq_one :
   have h_inv : expSubst f ∈ C.integralSeriesRing :=
     C.expSubst_sub_rescale_mem (mem_normPairClosure_of_pow_eq_one (by simp_all))
   have h_rescale : rescale ζ (expSubst f) ∈ C.integralSeriesRing :=
-    C.isSeriesGenerator_translatedY.rescale_mem
-      (C.rescale_translatedY_mem_of_pow_eq_one hζ) h_inv
+    C.isSeriesGenerator_translatedY.rescale_mem (C.rescale_translatedY_mem_of_pow_eq_one hζ) h_inv
   have h_eq : rescale ζ f = ζ⁻¹ ^ (p + 1) • rescale ζ C.negLogTheta - C.negLogTheta := by
     simp [hf, rescale_smul, rescale_rescale, inv_mul_cancel₀ hζ₀, rescale_one]
   rwa [rescale_subst (by simp [hf, constantCoeff_rescale, constantCoeff_negLogTheta]), h_eq]

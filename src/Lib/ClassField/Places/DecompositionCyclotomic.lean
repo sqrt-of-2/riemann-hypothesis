@@ -415,8 +415,7 @@ instance : IsCyclotomicExtension {N} ℚ (cycloField N) := by
 
 /-- For a natural number `N ≠ 0` and the Galois group of `New.Ω` (ℚ̄, an algebraically closed field
 of characteristic `0`) over `ℚ`, the character modulo `N` is surjective. -/
-lemma cyclotomicCharMod_surjective :
-    Surjective (cyclotomicCharMod (Γ := Gal(New.Ω/ℚ)) New.Ω N) :=
+lemma cyclotomicCharMod_surjective : Surjective (cyclotomicCharMod (Γ := Gal(New.Ω/ℚ)) New.Ω N) :=
   TauCeti.modularCyclotomicCharacter_surjective_of_irreducible
     (HasEnoughRootsOfUnity.natCard_rootsOfUnity New.Ω N)
     (Polynomial.cyclotomic.irreducible_rat (NeZero.pos N))

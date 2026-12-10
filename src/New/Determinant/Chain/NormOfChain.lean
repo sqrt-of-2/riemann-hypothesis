@@ -288,8 +288,7 @@ lemma card_sigma_Ioc_le (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) �
 
 /-- At the trivial twist the product of the ratios `quotientRatio i j` over `1 ≤ i < j ≤ m` is
 `1`. -/
-lemma prod_quotientRatio_one :
-    ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j 1 = 1 := by
+lemma prod_quotientRatio_one : ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j 1 = 1 := by
   rw [prod_sigma']
   exact prod_eq_one fun x hx ↦ (D.isRamifiedRatio_of_mem_sigma hx).apply_one
 
@@ -309,8 +308,7 @@ lemma HasAbsUpToNormPower.exists_norm_div_eq_mul_prod_quotientRatio {D : Data P}
     (h_modulus : D.HasAbsUpToNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j))
     (hc : c 1 ≠ 0) :
     ∃ e : ℤ, ∀ ϑ : D.MFoldTwist, ‖c ϑ / c 1‖ =
-      (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
-        ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ := by
+      (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ := by
   simpa only [Finset.prod_apply] using h_modulus.exists_norm_div_eq
     (by simp [prod_quotientRatio_one]) (by simp [prod_quotientRatio_nonneg]) hc
 
@@ -374,8 +372,7 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct :
         ‖c ϑ / c 1‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ :=
       h_modulus.exists_norm_div_eq_mul_prod_quotientRatio hc_one
     have h_pos : 0 < ‖c 1‖ := norm_pos_iff.2 hc_one
-    have h_norm (ϑ : D.MFoldTwist) :
-        ‖c ϑ‖ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) :=
+    have h_norm (ϑ : D.MFoldTwist) : ‖c ϑ‖ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) :=
       calc ‖c ϑ‖ = ‖c 1‖ * (‖c ϑ‖ / ‖c 1‖) := (mul_div_cancel₀ ‖c ϑ‖ h_pos.ne').symm
         _ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) := by rw [← norm_div, h_div]
     exact ⟨‖c 1‖, e, c, h_pos, h_norm,

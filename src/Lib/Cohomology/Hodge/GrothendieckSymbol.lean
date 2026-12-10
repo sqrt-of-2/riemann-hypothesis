@@ -456,8 +456,7 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg}
     {α β : relFreeAb (someUnitLocus v) ⟶ relFreeAb ((unimodular (d := d)).whisker sqZeroExt)}
     (hα : IsInducedByCoords v f α) (hβ : IsInducedByCoords v g β) (hf : fst ∘ f = v)
     (M N : Matrix (Fin d) (Fin d) c.baseAlg) (a : k) (hM : v = M *ᵥ fst ∘ g)
-    (hN : ∀ (i : Fin d) (j : c.Index),
-      (f i).snd j - ∑ l, N i l * (g l).snd j ∈ span (Set.range v))
+    (hN : ∀ (i : Fin d) (j : c.Index), (f i).snd j - ∑ l, N i l * (g l).snd j ∈ span (Set.range v))
     (ha : N.det - algebraMap k c.baseAlg a * M.det ∈ span (Set.range v)) :
     H.map hodgeCoeff α d symbolClass = a • H.map hodgeCoeff β d symbolClass := by
   subst hf

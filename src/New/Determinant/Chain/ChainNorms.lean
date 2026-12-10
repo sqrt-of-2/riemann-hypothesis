@@ -475,8 +475,7 @@ lemma exists_inner_triangleReversedLift_eq {i n : ℕ}
     exists_flipPoly_map_conj_eq (D.gridSigns false (i + 1) 0 n) (D.gridSigns false i 0 (n + 1)) Φ'
   obtain ⟨turn, h_turn_modulus, h_turn_ne, h_turn⟩ := D.exists_conj_modKernel_leftPair_eq i n
   obtain ⟨κ, hκ⟩ := hΦ.petersson_lift_eq_mul_inner_modTransposedLift Q
-  refine ⟨turn⁻¹ * fun _ ↦ κ, by simpa using h_turn_modulus.inv.mul (.const κ),
-    fun ϑ Ψ x y ↦ ?_⟩
+  refine ⟨turn⁻¹ * fun _ ↦ κ, by simpa using h_turn_modulus.inv.mul (.const κ), fun ϑ Ψ x y ↦ ?_⟩
   let A : D.TriangleForm false i (n + 1) :=
     D.triangleReversedLift false ϑ i n Φ' (D.fourierDatum false ϑ Ψ)
     (D.triangleRep false (i + 1) n (D.reversalScalar false ϑ n)⁻¹ y)
@@ -486,8 +485,7 @@ lemma exists_inner_triangleReversedLift_eq {i n : ℕ}
       (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
       (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1))))
     (modDatum _ _ (triangleModulus false ϑ) Ψ (Fock.polyVector _ Q)) (star y.val)
-  have h_conj (h : New.G D.E (D.gridSigns false i 0 (n + 1))) :
-      conj (L h) = turn ϑ * A.val h := by
+  have h_conj (h : New.G D.E (D.gridSigns false i 0 (n + 1))) : conj (L h) = turn ϑ * A.val h := by
     -- write both sides as integrals, conjugate under the integral and reverse the kernel
     refine .trans ?_ (congrArg _ (hΦ'.modTransposedLift_formRep_inv_apply _ _ ϑ _ _ y h).symm)
     simp [L, lift_modDatum_apply, conj_integral_mul (fun g ↦ h_turn ϑ Ψ Q g h), hQ]
@@ -561,8 +559,7 @@ theorem exists_triangleTransposedLift_adjoint_comm {i n : ℕ}
     D.exists_triangleLift_reversalScalar_eq (i := i + 1) (n := n) false ϑ
       (lt_of_eq_of_lt (Nat.add_right_comm i 1 n) h_lt)
   have hη' : D.HasAbsUpToNormPower η 1 := ⟨1, 0, by simp [hη]⟩
-  refine ⟨c₀ * γ * η * c₁, by simpa using ((hc₀.mul hγ).mul hη').mul hc₁,
-    fun ϑ Ψ x x' h_adj y ↦ ?_⟩
+  refine ⟨c₀ * γ * η * c₁, by simpa using ((hc₀.mul hγ).mul hη').mul hc₁, fun ϑ Ψ x x' h_adj y ↦ ?_⟩
   let A₀ : D.TriangleForm false (i + 1) n →ₗ[ℂ] D.TriangleForm false i (n + 1) :=
     D.triangleReversedLift false ϑ i n Φ₀' (D.fourierDatum false ϑ Ψ)
   let A₁ : D.TriangleForm false (i + 1) (n + 1) →ₗ[ℂ] D.TriangleForm false i (n + 1 + 1) :=
@@ -765,8 +762,7 @@ lemma exists_stdLevelIndex_lastLevel_eq :
     ∃ (C : ℂ) (k : ℤ), ∀ ϑ : D.MFoldTwist,
       (stdLevelIndex (D.lastLevel ϑ) : ℂ) =
         C * Fintype.card (D.twistModulus ϑ 0).ResidueRing ^ k * (D.descentPair ϑ 1).gramFactor ^ D.m
-          *
-            D.triangleGLCard false ϑ D.m /
+          * D.triangleGLCard false ϑ D.m /
           (D.triangleGLCard false ϑ 0 * D.triangleGLCard false ϑ 1 ^ D.m) := by
   -- Every quantity is a product over the chosen places times a product over `TwistIndex`. The
   -- former factors do not depend on `ϑ`; the constant (values at the trivial twist) absorbs

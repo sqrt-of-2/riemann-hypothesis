@@ -543,8 +543,7 @@ element of the infinite place `v`. Then `φ (σ v x) = φ (c x) ^ pⁿ` for all 
 `(p/d) p` in `(ℤ/q₁)ˣ` and the Legendre symbol `(p/d)`. -/
 lemma map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow [IsDomain R] (φ : 𝓞 (P.E s) →+* R) (n : ℕ)
     (h_sign : IsIdOrConjWithSign c e) (hp_not_dvd : ¬p ∣ P.q₁ s * P.d) :
-    (∀ x : 𝓞 (P.E s), φ (galOfPlaceInt v x) = φ (c x) ^ p ^ n) ↔
-      (v, e) = P.frobElem s p ^ n := by
+    (∀ x : 𝓞 (P.E s), φ (galOfPlaceInt v x) = φ (c x) ^ p ^ n) ↔ (v, e) = P.frobElem s p ^ n := by
   -- The first condition of `forall_map_galOfPlaceInt_eq_pow_iff` determines `v`; as
   -- `φ sqrtNegDInE ≠ 0`, the second one determines `e`.
   obtain ⟨hq₁, hd⟩ : ¬p ∣ P.q₁ s ∧ ¬p ∣ P.d := by grind

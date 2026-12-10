@@ -86,8 +86,7 @@ lemma inv_mul_mem_parabolic_ne :
   rw [Units.val_mul, col_mul_eq_mulVec_col]
   refine exists_congr fun c ↦ ?_
   rw [← mulVec_single_one (g : Matrix n n F), ← mulVec_smul]
-  exact ⟨fun h_eq ↦ by simp [← h_eq, mulVec_mulVec],
-    fun h_eq ↦ by simp [h_eq, mulVec_mulVec]⟩
+  exact ⟨fun h_eq ↦ by simp [← h_eq, mulVec_mulVec], fun h_eq ↦ by simp [h_eq, mulVec_mulVec]⟩
 
 /-- The elements `g` and `h` have the same right coset of `parabolic (· = i)`, the stabiliser of
 the hyperplane `z i = 0`, exactly when the `i`-th row of `h` is a multiple of that of `g`. -/
@@ -217,8 +216,7 @@ structure KeepsLine (i : n) (M : Matrix n n F) : Prop where
 
 /-- When `N` preserves the line of `e_i`, the `i`-th column of `M * N` is the `i`-th
 column of `M` multiplied by `N i i`. -/
-lemma KeepsLine.mul_apply_col (hN : KeepsLine i N) (j : n) :
-    (M * N) j i = M j i * N i i := by
+lemma KeepsLine.mul_apply_col (hN : KeepsLine i N) (j : n) : (M * N) j i = M j i * N i i := by
   rw [Matrix.mul_apply]
   exact Fintype.sum_eq_single i fun l hl ↦ mul_eq_zero_of_right _ (hN.col_eq_zero l hl)
 

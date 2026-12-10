@@ -213,8 +213,7 @@ abbrev BesselCoord : Type := ∀ v : InfinitePlace E, (S.besselSystem v).Index
 
 /-- The set of double cosets U(X₀)(E⁺) \ U(X₀)(𝔸_f) / `sourceLevel`, for the unitary group of the
 standard form on κ. -/
-def Classes : Type := DoubleCosets (stdSpace E 𝔰.κ).Γf S.sourceLevel
-  deriving Nonempty
+def Classes : Type := DoubleCosets (stdSpace E 𝔰.κ).Γf S.sourceLevel deriving Nonempty
 
 variable (side : FullOrCut)
 
@@ -274,8 +273,7 @@ def selfDualChar : AddChar (𝔸f E) ℂ := (Circle.coeHom.compAddChar (ψf E)).
 lemma deltaE_ne_zero : S.deltaE.val ≠ 0 := mod_cast ne_zero_of_differentIdeal_eq_span S.span_deltaE
 
 /-- The counts of the free entries of the unipotent rows, in reverse order, sum to `r (r + k)`. -/
-lemma sum_unipotent_row_exponents (r k : ℕ) :
-    ∑ a ∈ range r, (a + (k + 1) + a) = r * (r + k) := by
+lemma sum_unipotent_row_exponents (r k : ℕ) : ∑ a ∈ range r, (a + (k + 1) + a) = r * (r + k) := by
   induction r with
   | zero => simp
   | succ r ih => grind [sum_range_succ]
@@ -803,8 +801,7 @@ export IsAdmissible (one_le_abs_realM abs_realM_le N_le)
 `S.basisScale v` of the normalised basis at two vectors of the frame differ in norm by a factor at
 most `b ^ (23 ϱ)`. -/
 lemma norm_basisScale_besselFrame_le [S.IsAdmissible] (v : InfinitePlace E) (a k : Fin (𝔰.ϱ + 1)) :
-    ‖S.basisScale v (𝔰.besselFrame a)‖ ≤
-      S.b ^ (23 * 𝔰.ϱ) * ‖S.basisScale v (𝔰.besselFrame k)‖ := by
+    ‖S.basisScale v (𝔰.besselFrame a)‖ ≤ S.b ^ (23 * 𝔰.ϱ) * ‖S.basisScale v (𝔰.besselFrame k)‖ := by
   have hκ : 1 ≤ |S.realM v| := one_le_abs_realM v
   have h_pow : |S.realM v| ^ (𝔰.ϱ - a) ≤ S.b ^ (23 * 𝔰.ϱ) * |S.realM v| ^ (𝔰.ϱ - k) :=
     calc |S.realM v| ^ (𝔰.ϱ - a) ≤ |S.realM v| ^ 𝔰.ϱ := pow_le_pow_right₀ hκ (𝔰.ϱ.sub_le a)

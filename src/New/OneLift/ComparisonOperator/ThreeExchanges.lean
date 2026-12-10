@@ -374,8 +374,7 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
     have h1 : (((1 : AutChar E).val (G.det (s := 1) (1, h)) : Circle) : ℂ) = 1 := rfl
     grind
   have h_mod3 (y : G E (-1)) :
-      modKernel J.neg H (c * upsilonU1 ^ m) 1 𝔪 1
-          (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x =
+      modKernel J.neg H (c * upsilonU1 ^ m) 1 𝔪 1 (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x =
         cx * modKernel J.neg H (upsilonU1 ^ m) 1 (unitModulus E) 1
           (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x := by
     have ht := modKernel_twist J.neg H (upsilonU1 ^ m) 1 𝔪 c 1 1
@@ -751,8 +750,7 @@ lemma isTameFor_twistedChiMPow_mul_carrierChar :
   have h_weight : (fun τ : InfinitePlace D.E ↦ (card (Fin D.m) : ℤ) - card (DetIndex j τ)) =
       0 + fun τ : InfinitePlace D.E ↦ ↑(D.m + firstFactorCharExp j) - (D.liftWeight j τ : ℤ) := by
     simp [← card_detIndex_add_firstFactorCharExp j]
-  simpa only [h_weight] using
-    (isTameFor_twistedChiMPow (c := 2) j ϑ).mul (carrierChar_hasWeight j)
+  simpa only [h_weight] using (isTameFor_twistedChiMPow (c := 2) j ϑ).mul (carrierChar_hasWeight j)
 
 /-- Let `D` be admissible data, `j` a lift index (`1 ≤ j ≤ m`) and `W = E^{3m} ⊕ W'`, where
 `W' = W_j ⊕ (E^j)⁻ ⊕ E^{3m-j} ⊕ W♭`: the space `W_j = D.spaceW j`, its padding, and the definite
@@ -1161,8 +1159,7 @@ lemma polyVector_letterPoly_mem_holomorphicData (ξ : WeylIndexFamily
       (h_fit.numbering_eq 1) _ h_fit.colsPlus_eq_zero).2
   simp only [letterPoly, LinearMap.comp_apply, AlgHom.toLinearMap_apply]
   rw [realPairWeil_fockLetters]
-  simp [conjWeylRep, weylRep, star_mulVec, ← mulVec_transpose, comp_def,
-    conjTranspose_transpose]
+  simp [conjWeylRep, weylRep, star_mulVec, ← mulVec_transpose, comp_def, conjTranspose_transpose]
 
 /-- The function `𝖥_i = choiceFn j i` on `U(W_j)` is a multiple of the theta series
 `kernelClassSum` for the trivial twist, at the level cut out by the rows of `Λ = i.matrix`. -/

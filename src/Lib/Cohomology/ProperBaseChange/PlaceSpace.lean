@@ -63,8 +63,7 @@ structure IsProperOver (s : Z ⟶ reprBy D) where
   that maps `D` into a valuation ring `O` of `K` is the image of `a` under some `T → O ⊆ K`. -/
   valuative_cover : ∃ (T : CommRingCat) (a : Z.obj T),
     ∀ {K : Type} [Field K] [IsAlgClosed K] (O : ValuationSubring K) (z : Z.obj (of K)),
-    (∀ d : D, baseRingMap (B := of K) s z d ∈ O) →
-      ∃ u : T ⟶ of O, Z.map (u ≫ ofHom O.subtype) a = z
+    (∀ d : D, baseRingMap (B := of K) s z d ∈ O) → ∃ u : T ⟶ of O, Z.map (u ≫ ofHom O.subtype) a = z
 
 namespace IsProperOver
 

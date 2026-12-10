@@ -273,8 +273,7 @@ theorem _root_.New.single_mul_single_sub_single_mul_single (a b c d : R) (x y : 
     Matrix.single a b x * Matrix.single c d y - Matrix.single c d y * Matrix.single a b x =
       (if b = c then Matrix.single a d (x * y) else 0) -
         if a = d then Matrix.single c b (x * y) else 0 := by
-  by_cases hbc : b = c <;> by_cases had : a = d <;>
-    simp [hbc, had, Ne.symm, mul_comm y x]
+  by_cases hbc : b = c <;> by_cases had : a = d <;> simp [hbc, had, Ne.symm, mul_comm y x]
 
 end FockDualPair
 

@@ -224,8 +224,7 @@ to f x with the proof that it is unitary. The type `M →* Gf E n` is given expl
 @[simp]
 lemma Gf.codRestrict_eq_mk {M : Type*} [Monoid M] (f : M →* GL n (𝔸f E))
     (h : ∀ x : M, f x ∈ U (1 : Matrix n n (𝔸f E))) (x : M) :
-    DFunLike.coe (F := M →* Gf E n) (f.codRestrict (U (1 : Matrix n n (𝔸f E))) h) x =
-      ⟨f x, h x⟩ :=
+    DFunLike.coe (F := M →* Gf E n) (f.codRestrict (U (1 : Matrix n n (𝔸f E))) h) x = ⟨f x, h x⟩ :=
   rfl
 
 /-- Two elements of `Gf E n` are equal if their images in `GL n (𝔸f E)` are equal. -/

@@ -152,8 +152,7 @@ lemma conjTranspose_signMatrix {ε : n → ℤˣ} : (signMatrix ε)ᴴ = signMat
 is the pairing of the corresponding vectors. -/
 lemma gram_replicateCol {ι A : Type*} [Fintype ι] [Semiring A] [Star A]
     (J : Matrix ι ι A) (x y : ι → A) :
-    (replicateCol Unit x)ᴴ * J * replicateCol Unit y =
-      Matrix.scalar Unit (star x ⬝ᵥ J *ᵥ y) := by
+    (replicateCol Unit x)ᴴ * J * replicateCol Unit y = Matrix.scalar Unit (star x ⬝ᵥ J *ᵥ y) := by
   ext ⟨⟩ ⟨⟩
   exact (dotProduct_mulVec (star x) J y).symm
 
@@ -225,8 +224,7 @@ def intGL (n : Type*) [Fintype n] [DecidableEq n] (O : Subring R) : Subgroup (GL
   (GeneralLinearGroup.map (n := n) O.subtype).range
 
 /-- A matrix lies in GL_n(O) if and only if its entries and those of its inverse lie in O. -/
-lemma mem_intGL {g : GL n R} :
-    g ∈ intGL n O ↔ (∀ i j : n, g i j ∈ O) ∧ ∀ i j : n, g⁻¹ i j ∈ O := by
+lemma mem_intGL {g : GL n R} : g ∈ intGL n O ↔ (∀ i j : n, g i j ∈ O) ∧ ∀ i j : n, g⁻¹ i j ∈ O := by
   refine ⟨fun ⟨k, hk⟩ ↦ by simp [← hk, ← map_inv], fun ⟨h_val, h_inv⟩ ↦ ?_⟩
   exact exists_units_map_eq (u := g) O.subtype.mapMatrix.toMonoidHom
     (Matrix.map_injective O.subtype_injective)

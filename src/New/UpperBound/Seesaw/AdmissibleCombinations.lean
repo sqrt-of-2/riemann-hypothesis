@@ -760,8 +760,7 @@ lemma smul_single {c : ℂ} {x : α} (hx : x ∈ A) (hc_int : (d : ℂ) * c ∈ 
 denominator `d`. -/
 lemma single (x : α) (hx : x ∈ A) : IsAdmissibleCombination v A n d p 1 (v x) := by
   have hc_int : (d : ℂ) * 1 ∈ integralAway n := by simp
-  simpa only [one_smul] using smul_single (v := v) (c := 1) hx hc_int
-    (by simp)
+  simpa only [one_smul] using smul_single (v := v) (c := 1) hx hc_int (by simp)
 
 /-- Substitution. Fix a natural number `n` and a proposition `p`. A vector is an admissible
 combination of the `v x`, `x ∈ A`, with denominator `d` and size `B` if it is a finite sum
@@ -799,9 +798,7 @@ lemma bind {v' : α' → Z} {e : ℕ} {C : ℝ} (hz : IsAdmissibleCombination v 
         Finset.mem_filter, mem_support_iff, and_imp, imp_self, implies_true]
     calc ∑ y ∈ T, ‖σ (t y)‖
       _ ≤ ∑ y ∈ T, ∑ x ∈ c.support, ‖σ (c x)‖ * ‖σ (r x y)‖ :=
-        T.sum_le_sum fun y _ ↦ by
-          simpa [t] using
-            norm_sum_le c.support fun x ↦ σ (c x * r x y)
+        T.sum_le_sum fun y _ ↦ by simpa [t] using norm_sum_le c.support fun x ↦ σ (c x * r x y)
       _ = ∑ x ∈ c.support, ‖σ (c x)‖ * ∑ y ∈ T, ‖σ (r x y)‖ := by
         simp only [T.sum_comm, Finset.mul_sum]
       _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by simp_all
@@ -817,8 +814,7 @@ the `v' y`, with the same denominator and size. -/
 lemma bind_one {v' : α' → Z} (hz : IsAdmissibleCombination v A n d p B z)
     (hv : ∀ x ∈ A, IsAdmissibleCombination v' A' n 1 p 1 (v x)) :
     IsAdmissibleCombination v' A' n d p B z :=
-  hz.bind 1 1 hv (by simp)
-    (fun _ ↦ by simp)
+  hz.bind 1 1 hv (by simp) (fun _ ↦ by simp)
 
 /-- A linear map `L` sends an admissible combination of the `v x` to one of the `L (v x)`, with the
 same coefficients. -/
@@ -1134,10 +1130,8 @@ lemma isAdmissibleCombination_schrodingerOp_of_reduction {d : Ô E}
     simp only [map_sum, map_smul, sum_apply, smul_apply, δ]
   have h_comb : IsAdmissibleCombination δ (Finset.univ : Finset (n → 𝔪.ResidueRing)) q 1 p B
       (V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) u) := by
-    simpa only [h_sum] using .of_sum
-      (fun a _ ↦ by simp_all) hΨ_size
-  exact h_comb.bind _ 1 (fun a _ ↦ h_point a) (by simp)
-    (fun _ ↦ by simp)
+    simpa only [h_sum] using .of_sum (fun a _ ↦ by simp_all) hΨ_size
+  exact h_comb.bind _ 1 (fun a _ ↦ h_point a) (by simp) (fun _ ↦ by simp)
 
 /-- The case `d = g` of `isAdmissibleCombination_schrodingerOp_of_reduction`. Let `V` be a hermitian
 space over the CM field `E`, `u` a vector of its Weil representation `𝒮 V`, and `𝔪` a modulus that

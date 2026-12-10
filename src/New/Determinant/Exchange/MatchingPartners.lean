@@ -65,8 +65,7 @@ open Matrix MulChar Function
 function at `x` is `χ⁻¹(det x₂) f(x₂⁻¹ x₁)`; it is zero unless `x₂` is invertible. -/
 def New.Rows.blockRowDatum {n a b R : Type} [Fintype a] [DecidableEq a] [CommRing R]
     (e : b ⊕ a ≃ n) (χ : MulChar R ℂ) (f : Matrix a b R → ℂ) (x : Matrix a n R) : ℂ :=
-  χ⁻¹ (x.submatrix id e).toCols₂.det *
-    f ((x.submatrix id e).toCols₂⁻¹ * (x.submatrix id e).toCols₁)
+  χ⁻¹ (x.submatrix id e).toCols₂.det * f ((x.submatrix id e).toCols₂⁻¹ * (x.submatrix id e).toCols₁)
 
 /-- Cut the `n × b` matrix `y = (y₁; y₂)` by rows along `e`, with `y₁` square. The value of this
 function at `y` is `χ⁻¹(det y₁) f(-(y₂ y₁⁻¹))`; it is zero unless `y₁` is invertible. -/

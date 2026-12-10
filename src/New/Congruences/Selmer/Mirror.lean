@@ -537,8 +537,7 @@ lemma mirrorForm_self_eq_zero (t : O) {h : Gal(Ω/E)} (hh : h ∈ T.sahGroup) :
   calc mirrorForm z y t h h = mirrorForm z y t g g :=
         mirrorForm_self_eq_tameGenerator_mul hy hz t hh
     _ = mirrorForm z y t l.frob l.frob := h_same.symm
-    _ = 0 := mirrorForm_frob_self_eq_zero hy hz hl hPR hPR' hφ hφ_conj
-      (hz_frobInTameImage P l hl) t
+    _ = 0 := mirrorForm_frob_self_eq_zero hy hz hl hPR hPR' hφ hφ_conj (hz_frobInTameImage P l hl) t
 
 /-! ### Second step: `Ψ = 0` -/
 
@@ -629,8 +628,7 @@ lemma mirrorForm_eq_zero (t : O) {h h' : Gal(Ω/E)} (hh : h ∈ T.sahGroup) (hh'
   have h_swap_conj : mirrorForm z y (T.ζ * (T.ζ * s)) h h' + mirrorForm z y s h' h = 0 := by
     simpa [mirrorForm_conj_γ_left hy hz_coc _ hU hU_conj,
       mirrorForm_conj_γ_right hy hz_coc s hU hU_conj] using
-      mirrorForm_add_swap_eq_zero hy hz hz_frobInTameImage (T.ζ * s)
-        (Normal.conj_mem h hh T.γ) hh'
+      mirrorForm_add_swap_eq_zero hy hz hz_frobInTameImage (T.ζ * s) (Normal.conj_mem h hh T.γ) hh'
   calc mirrorForm z y ((T.ζ ^ 2 - 1) * s) h h'
       = mirrorForm z y (T.ζ * (T.ζ * s)) h h' - mirrorForm z y s h h' := by
         simp only [mirrorForm, sub_mul, one_mul, sub_smul, map_sub, sq, mul_assoc]

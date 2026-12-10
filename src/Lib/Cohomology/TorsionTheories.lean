@@ -244,7 +244,6 @@ open CategoryTheory Function QuotientAddGroup AddCommGrpCat ObjectProperty Abeli
 
 export CartesianMonoidalCategory (toUnit)
 
-
 variable {C C' : Type 1} [Category C] [Category C']
   {F G M N : AbFunctor C} {α : M ⟶ N} {X E : C ⥤ Type 1} (φ : C' ⥤ C) {F' N' : AbFunctor C'}
   {c : Comparison F F'}

@@ -69,8 +69,7 @@ variable {ι : Type _} [Fintype ι] [DecidableEq ι]
 
 /-- The moment `fockMoment N v` = ∫ (1 + ‖y‖)^N |v(y)| dy in [0, ∞], with ‖y‖ the sup norm and dy
 Lebesgue measure divided by π^|ι|. -/
-noncomputable def fockMoment : ENNReal := ∫⁻ y : ι → ℂ,
-  (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂normalizedVolume ι
+noncomputable def fockMoment : ENNReal := ∫⁻ y : ι → ℂ, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂normalizedVolume ι
 
 /-- The moment of order 0 is the L¹ norm of the Fock vector `v`. -/
 lemma fockMoment_zero : fockMoment 0 v = ‖v‖ₑ := by
@@ -82,8 +81,7 @@ lemma fockMoment_smul : fockMoment N (c • v) = ‖c‖ₑ * fockMoment N v := 
   simp [fockMoment, mul_comm, ← lintegral_const_mul', ← mul_assoc]
 
 lemma fockMoment_eq :
-    fockMoment N v =
-      ∫⁻ y : ι → ℂ, ENNReal.ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂normalizedVolume ι := by
+    fockMoment N v = ∫⁻ y : ι → ℂ, ENNReal.ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂normalizedVolume ι := by
   simp (disch := bound) [fockMoment, ENNReal.ofReal_add]
 
 /-- The Heisenberg translation by `y` multiplies the moment of order `N` by at most
@@ -162,8 +160,7 @@ lemma isSchwartzVector_vacVector : Exchange.IsSchwartzVector (vacVector : fockSp
 /-- Minkowski's inequality for moments: for a family `F t` of Fock vectors over an s-finite measure
 `ν`, the moment of the Bochner integral `∫ F t dν(t)` is at most the lower integral of the moments
 `fockMoment N (F t)`. -/
-lemma fockMoment_integral_le :
-    fockMoment N (integral ν F) ≤ ∫⁻ t : Y, fockMoment N (F t) ∂ν := by
+lemma fockMoment_integral_le : fockMoment N (integral ν F) ≤ ∫⁻ t : Y, fockMoment N (F t) ∂ν := by
   by_cases hF : Integrable F ν
   · -- `F t y` is the value at `0` of `realHeisenbergOp (-y) (F t)`, which is jointly continuous in
     -- `y` and `F t`; hence it is jointly measurable in `t` and `y`.
@@ -244,8 +241,7 @@ lemma pow_mul_realVac_mul_realVac_mul_exp_le (y w : ι → ℂ) :
     grw [dotProduct, norm_sum_le]
     simp
   have h_norm_u (i : ι) : ‖u i‖ ^ 2 = (‖y i‖ - ‖w i‖) ^ 2 := by simp [u, ← ofReal_sub, sq_abs]
-  have h_sum_u : ∑ i, ‖u i‖ ^ 2 =
-      ∑ i, ‖w i‖ ^ 2 + ∑ i, ‖y i‖ ^ 2 - 2 * ∑ i, ‖y i‖ * ‖w i‖ := by
+  have h_sum_u : ∑ i, ‖u i‖ ^ 2 = ∑ i, ‖w i‖ ^ 2 + ∑ i, ‖y i‖ ^ 2 - 2 * ∑ i, ‖y i‖ * ‖w i‖ := by
     simp only [h_norm_u, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
     grind
   have h_sq :
@@ -295,8 +291,7 @@ private lemma smul_one_sub_partialKernelOp_apply (v : fockSpace ε) (n : ℕ) (y
   -- Pairing the vectors of the monomial of a word `p` gives two Gaussians times a product.
   have h_word {k : ℕ} (p : Fin k → ι) :
       starRingEnd ℂ (polyVector ε (prodX p) y) * polyVector ε (prodX p) w = realVac w *
-        (realVac y *
-          ∏ j, Star.star (holomorphicCoord ε y (p j)) * holomorphicCoord ε w (p j)) := by
+        (realVac y * ∏ j, Star.star (holomorphicCoord ε y (p j)) * holomorphicCoord ε w (p j)) := by
     simp [prodX, (isVacuum_realVac (ε := ε)).conj_apply, prod_mul_distrib]
     ring
   -- Their sum over all words of length `k` is the multinomial expansion of `s ^ k`.
@@ -320,8 +315,7 @@ private lemma norm_smul_mul_sum_le (N m n : ℕ) (v : fockSpace ε) (y w : ι �
     ‖(1 + ‖w‖) ^ N • (v y * realVac w * realVac y *
         ∑ k ∈ range n, (Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w) ^ k /
           k.factorial)‖ ≤
-      rexp ((m + N : ℕ) ^ 2) * ((1 + ‖y‖ₑ) ^ (m + N) * ‖v y‖ₑ).toReal *
-        (1 + ‖w‖) ^ (-(m : ℝ)) := by
+      rexp ((m + N : ℕ) ^ 2) * ((1 + ‖y‖ₑ) ^ (m + N) * ‖v y‖ₑ).toReal * (1 + ‖w‖) ^ (-(m : ℝ)) := by
   set s : ℂ := Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w with hs_def
   have h_series : ‖∑ k ∈ range n, s ^ k / k.factorial‖ ≤ rexp ‖s‖ := by
     grw [norm_sum_le, ← sum_le_exp_of_nonneg (norm_nonneg _) n]

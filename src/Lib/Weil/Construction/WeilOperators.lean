@@ -685,8 +685,7 @@ variable (H H') in
 `φ : W' ≃ W` that matches the vacua. -/
 lemma map_integral_and_map_vacuum
     (hφ : ∀ x : W', e (φ x) = e' x) :
-    (∀ f : W → ℂ, σ (integral μ f) = ∫ x : W', σ (f (φ x)) ∂μ') ∧
-      ∀ x : W', σ (e (φ x)) = e' x :=
+    (∀ f : W → ℂ, σ (integral μ f) = ∫ x : W', σ (f (φ x)) ∂μ') ∧ ∀ x : W', σ (e (φ x)) = e' x :=
   ⟨map_integral_eq_integral_comp_equiv H H' hφ, map_vacuum_comp_equiv H' μ' hφ⟩
 
 variable [SecondCountableTopology W']

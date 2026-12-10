@@ -43,8 +43,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
 /-- The cutoff of the class `c` at the infinite places, restricted to the boxed points: the reduced
 points with every component in the cut. -/
-def boxCutoff (S : Filling E 𝔰) (c : S.Classes) :
-    (NumberField.InfinitePlace E → 𝔰.G₁) → ENNReal :=
+def boxCutoff (S : Filling E 𝔰) (c : S.Classes) : (NumberField.InfinitePlace E → 𝔰.G₁) → ENNReal :=
   S.boxedPoints.indicator (S.classCutoff c)
 
 /-- The squared norm of the cut Bessel function at a point `y` at the infinite places: the product
@@ -105,8 +104,7 @@ lemma amplitudeMajorant_sq_le [HasEnoughRootsOfUnity E 5040] {c c' : S.Classes} 
   obtain ⟨hy, hγy⟩ := mem_boxedPoints_of_cut_integrand_ne_zero h_zero
   -- On the support of the integrand, the boxed cutoff equals the class cutoff.
   have h_box_y : S.boxCutoff c y = S.classCutoff c y := Set.indicator_of_mem hy _
-  have h_box_γy :
-      S.boxCutoff c' ((S.ratToInf γ)⁻¹ * y) = S.classCutoff c' ((S.ratToInf γ)⁻¹ * y) :=
+  have h_box_γy : S.boxCutoff c' ((S.ratToInf γ)⁻¹ * y) = S.classCutoff c' ((S.ratToInf γ)⁻¹ * y) :=
     Set.indicator_of_mem hγy _
   -- The volume ratios in the two weights `schurWeight` are inverse to each other, so the product of
   -- the two integrands is exactly the square of the integrand of `amplitudeMajorant`.

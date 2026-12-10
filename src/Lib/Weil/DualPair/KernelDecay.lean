@@ -61,8 +61,7 @@ namespace New
 
 section KernelDecay
 
-open MeasureTheory Matrix Kronecker
-  Fock WeilData Space Prod G IsDualFamily Heisenberg ENNReal
+open MeasureTheory Matrix Kronecker Fock WeilData Space Prod G IsDualFamily Heisenberg ENNReal
 
 variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [DecidableEq n] [Fintype n']
   [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s')
@@ -204,8 +203,7 @@ lemma col_rankOneMaps_mem_latticeBall {i : p} {j : q} {x y : ℝ}
 span an isotropic subspace of Hom(S, T). -/
 lemma isotropic_span_rankOneMaps (h_iso : dᴴ * T.J * d = 0 ∨ cᴴ * S.J * c = 0) :
     ∀ γ ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col),
-    ∀ η ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col),
-      star γ ⬝ᵥ (S.hom T).J *ᵥ η = 0 := by
+    ∀ η ∈ Submodule.span E (Set.range (S.rankOneMaps d c).col), star γ ⬝ᵥ (S.hom T).J *ᵥ η = 0 := by
   simp only [← range_mulVecLin, LinearMap.mem_range, forall_exists_index,
     forall_apply_eq_imp_iff, mulVecLin_apply, star_mulVec_dotProduct, mulVec_mulVec,
     ← Matrix.mul_assoc, hom_J, conjTranspose_kronecker, ← mul_kronecker_mul, ← transpose_mul,
@@ -291,8 +289,7 @@ lemma exists_norm_schrodingerOp_le_of_isShortPair {S : Space E n s} {T : Space E
       refine map_schrodingerOp_eq_zero_of_invariant hP _ _ (ℓ := Λ₀ ∘L (S.hom T).ω k) (fun w f ↦ ?_)
         h_ne _
       rw [ContinuousLinearMap.comp_apply, omega_rho, ← coordMatrix_rankOneMaps]
-      exact subspaceMean_rho h_iso h_inv h_mean
-        ((mem_adelicPoints_span_col_iff k _).2 ⟨w, rfl⟩) _
+      exact subspaceMean_rho h_iso h_inv h_mean ((mem_adelicPoints_span_col_iff k _).2 ⟨w, rfl⟩) _
     · have := (S.hom T).compactSpace_adelicPoints_quotient Z
       rw [h_mean]
       exact (quotMean_const_mul _ _).trans (mul_eq_zero_of_right _ (h_mean_zero _))
@@ -404,8 +401,7 @@ lemma exists_norm_pairWeil_schrodingerVacuum_le {S : Space E n s} {T : Space E n
   obtain ⟨C, h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (p := p) (q := q)
     (S := S) (T := T) (Ψ := Ψ) a b hP vacElem_mem_finitePart 0 A Y Z
   refine ⟨C * (fockMoment A v).toReal, fun g h ℓ H hH h_growth h_short ↦ ?_⟩
-  simpa using h_decay v g h ℓ 1 H (by grind) le_rfl hH
-    (by grind) (by grind)
+  simpa using h_decay v g h ℓ 1 H (by grind) le_rfl hH (by grind) (by grind)
 
 /-- The adelic coordinate matrix of a rational basis at `g`, as an invertible matrix. -/
 private noncomputable def basisCoordMatrix (S : Space E n s) (g : G E s) (c : GL n E) :

@@ -131,8 +131,7 @@ lemma stringMap_mulVec_stringPower (i : Fin s) :
   obtain ⟨a | b, rfl⟩ := Y'.indexEquiv.surjective k
   · simp [stringPower]
   · -- At the string index `b` both sides are `Y'.powerCoeff i` if `b = i`, else `0`.
-    by_cases hb : b.val = i <;>
-      simp [stringPower, hb, ← Y.stringMap_factor_mul_powerCoeff Y' hc i]
+    by_cases hb : b.val = i <;> simp [stringPower, hb, ← Y.stringMap_factor_mul_powerCoeff Y' hc i]
 
 end StringMap
 

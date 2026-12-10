@@ -96,8 +96,7 @@ highest weights interlace: entry `q` of the highest weight of `(κ₀, e₀)` li
 lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [Fintype n]
     [Fintype n'] {l : Φ → n → ℤ} {l' : Φ → n' → ℤ}
     (hn : card n' = card n + 1) (hl' : IsHCParam κ e l') (hl : IsHCParam κ₀ e₀ l)
-    (h_interlace : ∀ (w : Φ) (x : ℤ),
-      (#{j : n' | x < l' w j} - #{i : n | x < l w i} : ℤ) ∈ Icc 0 1)
+    (h_interlace : ∀ (w : Φ) (x : ℤ), (#{j : n' | x < l' w j} - #{i : n | x < l w i} : ℤ) ∈ Icc 0 1)
     (w : Φ) {q : ℕ} (hq : q < card n) :
     (e₀ w + diagramWeight (fun _ : Φ ↦ card n) κ₀ (w, q) : ℤ) ∈
       Icc (e w + diagramWeight (fun _ : Φ ↦ card n') κ (w, q + 1) : ℤ)
@@ -380,14 +379,12 @@ theorem exists_isLiftWeight_isHCParam :
   let κ₁ : ℕ → ℕ := (Set.range fun j ↦ card (ι j)).indicator fun _ ↦ D.gap - D.t - z.toNat
   obtain ⟨κ, h_param, h_above⟩ :
       ∃ κ : D.Φ → ℕ → ℕ,
-        IsHCParam κ (fun w ↦ D.gridWeight z 0 (ι 1) w + κ w (card (ι 0)))
-          (-D.gridParam z 0 0 D.m) ∧
+        IsHCParam κ (fun w ↦ D.gridWeight z 0 (ι 1) w + κ w (card (ι 0))) (-D.gridParam z 0 0 D.m) ∧
         ∀ w : D.Φ, ∀ k > card (ι 0), κ w k = κ₁ k :=
     exists_isHCParam_of_le (fun _ ↦ κ₁) (fun w ↦ (D.hasGap_gridParam w z 0 0 D.m).neg)
       (le_div_two_add_of_paramsCorrespond (h_edge 0 hm) (h_mono one_pos))
   let e (j : ℕ) (τ : D.Φ) : ℤ := D.gridWeight z j (ι (j + 1)) τ + κ τ (card (ι j))
-  have h_up (j : ℕ) :
-      IsLiftWeight (ι j) (ι (j + 1)) κ (D.gridWeight z j (ι (j + 1))) (e j) := by
+  have h_up (j : ℕ) : IsLiftWeight (ι j) (ι (j + 1)) κ (D.gridWeight z j (ι (j + 1))) (e j) := by
     refine ⟨fun τ ↦ ⟨(h_mono j.lt_add_one).le, fun k hk ↦ ?_⟩, h_mono j.lt_add_one, rfl⟩
     obtain ⟨h_lower, h_upper⟩ := Finset.mem_Ioo.1 hk
     have h_not_rank (i : ℕ) : card (ι i) ≠ k :=
@@ -536,8 +533,7 @@ lemma exists_integral_eq_lastPathPairing (g : GInf D.E (D.gridSigns true 0 D.m D
   D.isBranchingPairing_lastPathBranching.exists_integral_eq g
 
 /-- The spaces of the last path are standard positive definite spaces. -/
-instance isStd_gridSpace_last {D : Data P} {z : Bool} {i : ℕ} :
-    (D.gridSpace 0 z i D.m).IsStd := by
+instance isStd_gridSpace_last {D : Data P} {z : Bool} {i : ℕ} : (D.gridSpace 0 z i D.m).IsStd := by
   -- The space is `Y_m` at `z = false`, `i = 0`, and diagonal with all signs `1` at the other nodes.
   -- Writing `D.m` as a successor decides the case distinction in `gridSpace`.
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
@@ -607,8 +603,7 @@ theorem lastPathLevel_le_principalLevel (ϑ : D.MFoldTwist) (z : Bool) (j : ℕ)
   have h_factor : GeneralLinearGroup.map (reduceToTriangle ϑ true)
       ((gridModulus ϑ).reductionGL k) = (gridModulus 1).reductionGL k :=
     Units.ext Modulus.factor_reductionGL
-  exact (Modulus.mem_principalLevel_iff gridModulus_one_ideal k).2
-    (h_factor.symm.trans (h_le hk))
+  exact (Modulus.mem_principalLevel_iff gridModulus_one_ideal k).2 (h_factor.symm.trans (h_le hk))
 
 /-- The character at the lower end of the edge from `(z, j, m)` to `(z, j + 1, m)` has as its weight
 the exponent of the determinant at `(z, j + 1, m)`. Its tame part, the family of characters of the

@@ -174,8 +174,7 @@ lemma taylorVia_theta_eq_expSubst : taylorVia ιₚ C.θ = expSubst (-C.negLogTh
 `taylorVia ιₚ C.θ` via `-log θ`. -/
 lemma derivative_taylorVia_theta :
     d⁄dX (taylorVia ιₚ C.θ) = -(taylorVia ιₚ C.θ * d⁄dX C.negLogTheta) := by
-  rw [negLogTheta, map_neg, mul_neg, neg_neg,
-    mul_derivative_logOf C.constantCoeff_taylorVia_theta]
+  rw [negLogTheta, map_neg, mul_neg, neg_neg, mul_derivative_logOf C.constantCoeff_taylorVia_theta]
 
 /-- The linear coefficient of `g = -log θ` vanishes, since `θ'(0) = 0`. -/
 lemma coeff_one_negLogTheta : coeff 1 C.negLogTheta = 0 := by
@@ -207,8 +206,7 @@ lemma derivative_derivative_negLogTheta : d⁄dX (d⁄dX C.negLogTheta) =
     .C (2 * coeff 2 C.negLogTheta) + taylorVia ιₚ C.translatedX := by
   set θ : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.θ
   set c : ℂ_[p] := ιₚ (-deriv (deriv C.θ) 0)
-  have h_ser : d⁄dX θ ^ 2 =
-      θ * d⁄dX (d⁄dX θ) + (.C c + taylorVia ιₚ C.translatedX) * θ ^ 2 :=
+  have h_ser : d⁄dX θ ^ 2 = θ * d⁄dX (d⁄dX θ) + (.C c + taylorVia ιₚ C.translatedX) * θ ^ 2 :=
     C.derivative_taylorVia_theta_sq
   have h_first : d⁄dX θ = -(θ * d⁄dX C.negLogTheta) := C.derivative_taylorVia_theta
   have h_second : d⁄dX (d⁄dX θ) = -(θ * d⁄dX (d⁄dX C.negLogTheta) +
@@ -367,8 +365,7 @@ lemma sqrt_mul_coeff_two_negLogTheta_mem_valRingCp :
   -- The difference of the numbers `a (ā - a) g''(0) / 2` at `a = β̄` and `a = β`, with `β` the
   -- generator of the integers of `K`, is `√-d g''(0) / 2`.
   set β : ℂ := quadGen d with hβ
-  have h_diff : ιₚ (.I * √d) =
-      ιₚ (conj β * (conj (conj β) - conj β)) - ιₚ (β * (conj β - β)) := by
+  have h_diff : ιₚ (.I * √d) = ιₚ (conj β * (conj (conj β) - conj β)) - ιₚ (β * (conj β - β)) := by
     rw [← map_sub, Complex.conj_conj, hβ, conj_quadGen, quadGen]
     congr 1
     ring
@@ -470,8 +467,7 @@ variable {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 `y(z)` is the Taylor series of `translatedY` at the origin, read in `ℂ_[p]` through `ιₚ`. -/
 lemma constantCoeff_translatedY_subst_linearSeries (c : X → ℂ_[p]) :
     constantCoeff ((taylorVia ιₚ C.translatedY).subst (linearSeries c)) = 0 :=
-  PowerSeries.constantCoeff_subst_eq_zero (constantCoeff_linearSeries c) _
-    (by simp)
+  PowerSeries.constantCoeff_subst_eq_zero (constantCoeff_linearSeries c) _ (by simp)
 
 /-- The family of series `y(μ_i z)` can be substituted into a power series in the variables indexed
 by `I`; here `y` is the Taylor series of `translatedY` at the origin, read in `ℂ_[p]` through

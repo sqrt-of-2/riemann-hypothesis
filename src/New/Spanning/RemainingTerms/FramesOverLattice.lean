@@ -150,8 +150,7 @@ lemma IsFrameSet.encard_range_frameProducts_le [S.IsAdmissible] (hB : S.IsFrameS
       ((1 + 2 * S.b ^ (134 * 𝔰.n)) ^ (card (Fin 𝔰.n × Fin 𝔰.n) * numInfPlaces E * 2)) := by
     refine encard_le_of_isIntegral_norm_le Function.uncurry ?_ Function.uncurry_injective.injOn
     rintro _ ⟨⟨p, hp⟩, rfl⟩ ⟨a, b⟩
-    exact ⟨hB.isIntegral_frameProducts hp a b,
-      fun v ↦ (hB.near p hp).norm_frameProducts_le v a b⟩
+    exact ⟨hB.isIntegral_frameProducts hp a b, fun v ↦ (hB.near p hp).norm_frameProducts_le v a b⟩
   have h_radius : 1 + 2 * S.b ^ (134 * 𝔰.n) ≤ S.b ^ (135 * 𝔰.n) :=
     one_add_two_mul_pow_le_pow (by linarith) (by lia)
   grw [h_packing, h_radius, ← pow_mul, card_prod, Fintype.card_fin]
@@ -487,7 +486,6 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
   exact (hB.mono hD).encard_le_of_conjTranspose_mul_eq (fun p hp ↦ h_cellRank p (hD hp))
     (fun p hp ↦ hZ p (hD hp)) hp₁ hy h_rank hu
     (fun p hp ↦ (h_eq p hp).trans (h_eq p₁ hp₁).symm) hd hd'
-
 
 /-- The terms of a frame set with one cell rank `j` and one matrix of products `Z`, whose lattices
 `L_γ^M` contain a lattice `L` of corank `l` and discriminant at most `b ^ (n³ f)`, number at most

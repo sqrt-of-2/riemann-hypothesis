@@ -278,8 +278,7 @@ lemma LValueData.formAction_trivialLift (s : X.descentPair.ChosenGL Unit) :
     X.descentPair.formAction s X.trivialLift = X.trivialLift := by
   -- The group fixes the constant `1` and commutes with the theta lift.
   have h_fix : X.descentPair.W.formRep (typeKernel 0 X.descentPair.signs)
-    (liftResidue s : stdLevel E Unit)
-      X.constForm = X.constForm := rfl
+    (liftResidue s : stdLevel E Unit) X.constForm = X.constForm := rfl
   rw [X.trivialLift_eq_smul_thetaLift, map_smul,
     ← X.descentPair.thetaLift_formRep X.fitsParams_descentPair _ (reduceFamily_liftResidue s),
       h_fix]
@@ -331,8 +330,7 @@ def CriticalPair.lowerPoint (p : D.CriticalPair) (z : ℕ) : CriticalPair D :=
   { p with
     z := 1 ⊔ z ⊓ p.z
     z_mem :=
-      ⟨le_sup_left,
-        sup_le (p.z_mem.left.trans p.z_mem.right) (inf_le_right.trans p.z_mem.right)⟩
+      ⟨le_sup_left, sup_le (p.z_mem.left.trans p.z_mem.right) (inf_le_right.trans p.z_mem.right)⟩
     le_negWeight := fun v ↦ sup_le (p.z_mem.left.trans (p.le_negWeight v))
       (inf_le_right.trans (p.le_negWeight v)) }
 

@@ -440,8 +440,7 @@ lemma hilbert90_unitsRep : ∃ m : DiscreteUnits Ω, ∀ g : Γ, f.val g = units
       (proGaloisEquiv_apply (Γ := Γ) (K := K) (e.symm σ) x).symm.trans
         (congrArg (fun g : Gal(Ω/K) ↦ g x) (e.apply_symm_apply σ))
     simpa [u, AlgEquiv.smul_units_def, val_unitsRep, h_action, mul_comm] using
-      congrArg (fun a : DiscreteUnits Ω ↦ (a.toMul : Ω))
-        (f.property.2 (e.symm σ) (e.symm τ))
+      congrArg (fun a : DiscreteUnits Ω ↦ (a.toMul : Ω)) (f.property.2 (e.symm σ) (e.symm τ))
   -- Continuous Hilbert 90 gives a coboundary on the automorphism group.
   obtain ⟨x, hx⟩ := TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant h_cocycle h_loc
   -- Pull the coboundary back to `Γ` and return to additive notation.
@@ -478,8 +477,7 @@ lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
   -- root of unity `c h`.
   have h_log (g : Γ) : μ (invFun μ (c.val g)) = c.val g :=
     invFun_eq ((hμ_range _).mpr (hc_torsion g))
-  have h_log_mul (g h : Γ) :
-      invFun μ (c.val (g * h)) = invFun μ (c.val g) + invFun μ (c.val h) :=
+  have h_log_mul (g h : Γ) : invFun μ (c.val (g * h)) = invFun μ (c.val g) + invFun μ (c.val h) :=
     hμ_inj (by grind)
   refine ⟨a, ⟨invFun μ ∘ c.val, continuous_bot.comp hc_cont, fun g h ↦ ?_⟩, ha, fun b hb g ↦ ?_⟩
   · -- The cocycle condition for the trivial action on `ℤ/n` says that `f` is a homomorphism.
@@ -679,8 +677,7 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
   let D : (Γ ⧸ U.toSubgroup → M) →ₗ[ℤ] Γ ⧸ U.toSubgroup → M := funLeft ℤ M (fun q ↦ q * γ) - 1
   have sum_shift (F : Γ ⧸ U.toSubgroup → M) : ∑ q, F (q * γ) = ∑ q, F q :=
     (mulRight_bijective γ).sum_comp F
-  have carry_cocycle (p q r : Γ ⧸ U.toSubgroup) :
-      c p (q * r) = c p q - (c q r - c (p * q) r) :=
+  have carry_cocycle (p q r : Γ ⧸ U.toSubgroup) : c p (q * r) = c p q - (c q r - c (p * q) r) :=
     carry_mul_right (kerLift (toHom χ)) p q r
   obtain ⟨a, a_cont : Continuous a,
       ha : ∀ g l : Γ, c g l • w.val = M.ρ g (a l) - a (g * l) + a g⟩ :=

@@ -71,8 +71,7 @@ lemma primePowerSeries_even_pow [Fact p.Prime] [CharP R p] :
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   have h_frob : (expand p hp (primePowerSeries R p {i : ℕ | Even i})).map (frobenius R p) =
       primePowerSeries R p {i : ℕ | Even i} ^ p := MvPowerSeries.map_frobenius_expand p hp
-  have h_exp (n : ℕ) :
-      (p ∣ n ∧ ∃ i : ℕ, Even i ∧ n / p = p ^ i) ↔ ∃ i : ℕ, Odd i ∧ n = p ^ i := by
+  have h_exp (n : ℕ) : (p ∣ n ∧ ∃ i : ℕ, Even i ∧ n / p = p ^ i) ↔ ∃ i : ℕ, Odd i ∧ n = p ^ i := by
     constructor
     · rintro ⟨⟨k, rfl⟩, i, hi, hk⟩
       exact ⟨i + 1, hi.add_one, by rw [pow_succ', ← hk, Nat.mul_div_cancel_left k hp.bot_lt]⟩

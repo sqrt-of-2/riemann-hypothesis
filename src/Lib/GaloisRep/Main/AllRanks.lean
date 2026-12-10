@@ -121,8 +121,7 @@ local datum at `A`). `New.mostFrobenii` is the filter of most Frobenii of degree
 
 section SphericalAllRanks
 
-open New NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric
-  Units
+open New NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric Units
 
 /-- Let `E` be a CM field with Weil data, including a splitting character `υ`, and let `e` assign an
 integer to each infinite place. Then there are two characters `μ 0`, `μ 1` of `U(1)(𝔸)` (norm-one
@@ -592,8 +591,7 @@ section
 variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
 
 /-- The valuation ring of `ℚ̄_ℓ`, as a new type. -/
-def EllAdicIntegers : Type := intQpBar ℓ
-  deriving CommRing, Algebra _ (PadicAlgCl ℓ)
+def EllAdicIntegers : Type := intQpBar ℓ deriving CommRing, Algebra _ (PadicAlgCl ℓ)
 
 /-- `EllAdicIntegers` maps to `ℂ` by the inverse of the fixed isomorphism `ιℓ : ℂ ≃ ℚ̄_ℓ`. -/
 instance : Algebra EllAdicIntegers ℂ := (ιℓ.symm.toRingHom.domRestrict _).toAlgebra

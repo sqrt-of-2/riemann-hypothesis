@@ -247,8 +247,7 @@ lemma exists_eval_smul_paddedMinorProd : ∃ d : ℕ, d ≤ D.b * √D.b ∧
     simpa using D.le_of_hasLogBound
   · have h_minor {p : Type} [Fintype p] [DecidableEq p] (τ : D.Φ)
         (row : p → D.RowIndex ⊕ PadIndex j) (col : p → D.CarrierIndex) :
-        (variableMinor τ row col).eval (r • y) =
-          r ^ card p * (variableMinor τ row col).eval y := by
+        (variableMinor τ row col).eval (r • y) = r ^ card p * (variableMinor τ row col).eval y := by
       simp [variableMinor, det_apply', mul_sum, prod_mul_distrib, mul_left_comm]
     simp only [paddedMinorProd, map_prod, ← prod_pow_eq_pow_sum, ← prod_mul_distrib]
     refine prod_congr rfl fun w _ ↦ ?_
@@ -577,8 +576,7 @@ lemma integral_mul_polyMatrixCoeff_paddedMinorProd {o : D.CarrierIndex → ℤ}
   have h_dom₂ (w : D.Φ) : IsKDominant (1 ⊕ᵥ -1) o (holomorphicWeight j w) := by
     simp [holomorphicWeight, IsKDominant]
   have h_weight : antiholomorphicWeight j =
-      (fun _ ↦ (0 ⊕ᵥ 3 * D.m : D.CarrierIndex → ℤ)) + flatKernelWeight D +
-        holomorphicWeight j := by
+      (fun _ ↦ (0 ⊕ᵥ 3 * D.m : D.CarrierIndex → ℤ)) + flatKernelWeight D + holomorphicWeight j := by
     ext w (_ | _) <;> simp [antiholomorphicWeight, flatKernelWeight, holomorphicWeight, -card_sum]
     grind [card_firstFactorIndex j]
   have h_const : IsHolOfWeight (1 ⊕ᵥ -1) o (holomorphicWeight j) fun h ↦ cP 1 1 * m₂ h := by
@@ -997,8 +995,7 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spac
   -- `conj F` has level `M √(-d)`, so its peaks are not deep in a cusp.
   have F_level : star (F : New.G D.E (D.signsW j) → ℂ) ∈
       rapidOfLevel (D.spaceW j) (D.M * sqrtNegDInE P D.towerExp) :=
-    star_mem_rapidOfLevel
-      (goodForms_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
+    star_mem_rapidOfLevel (goodForms_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
   have gap_one (τ : D.Φ) : HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) 1 := fun a b ha hb ↦
     by
     have h_one : 1 ≤ 300 * nStar D := by linarith [D.nStar_pos]
@@ -1010,8 +1007,7 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spac
       (by simpa [NeZero.pos] using D.le_of_hasLogBound) F_level.1.1.rat_mul
       (apply_mul_of_mem_rapidOfLevel F_level) (isAdelicHol_star_goodForms F)
   obtain ⟨g, g_peak⟩ := exists_isPeak_of_mem_rapidOfLevel F_level F_ne
-  have F₀_small : ‖F₀ 1‖ ≤
-      (4 * D.b ^ nStar D + 1) * (2 * (D.b ^ (19 * nStar D))⁻¹ * ‖F₀ 1‖) := by
+  have F₀_small : ‖F₀ 1‖ ≤ (4 * D.b ^ nStar D + 1) * (2 * (D.b ^ (19 * nStar D))⁻¹ * ‖F₀ 1‖) := by
     refine norm_apply_one_le_of_forall_isPeak h_rank isPosFirstOrder_orderW
       (isKDominant_conjHolomorphicWeight j)
       (isKDominant_kernelWeight j) (hasHolGap_conjHolomorphicWeight j) (hasHolGap_kernelWeight j)

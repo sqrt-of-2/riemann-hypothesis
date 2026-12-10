@@ -185,8 +185,7 @@ theorem sq_le_norm_det_blockDiagPart (g : USign ε) [Nonempty n] :
   -- `‖z⁻¹‖ = ‖z‖` lies in the spectrum of `z⁻¹`
   obtain ⟨j, _⟩ : ‖z.val.val‖⁻¹ ∈ Set.range ev := by
     rw [← h_spec, ← norm_inv z]
-    exact spectrum.inv₀_mem
-      (norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _ hz_nonneg))
+    exact spectrum.inv₀_mem (norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _ hz_nonneg))
   have h_factor (x : n) : 1 ≤ 2⁻¹ * |ev x + (ev x)⁻¹| := by
     -- `(x + x⁻¹) / 2 = cosh (log x) ≥ 1` for the positive eigenvalue `x`
     have h_cosh := one_le_cosh (log (ev x))

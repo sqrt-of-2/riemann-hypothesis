@@ -544,8 +544,7 @@ lemma submatrix_inl_map_J :
 private lemma ratCoordMatrix_inr_inl_eq_zero {g : G E ε} (hg : g ∈ Y.besselGroup)
     (a : Fin s) (x : X) (ha : Y.gradeOf (Y.indexEquiv (Sum.inr a)) ≤ 0) :
     V.ratCoordMatrix g (Y.indexEquiv (Sum.inr a)) (Y.indexEquiv (Sum.inl x)) = 0 := by
-  rw [Y.mem_besselGroup_iff.1 hg _ _ (by simp_all) (by simp),
-    Matrix.one_apply_ne (by simp)]
+  rw [Y.mem_besselGroup_iff.1 hg _ _ (by simp_all) (by simp), Matrix.one_apply_ne (by simp)]
 
 /-- For g in `New.Grading.besselGroup`, the X-block B of its matrix in rational coordinates
 satisfies Bᴴ S B = S, where S is the standard form of the definite space on X. -/
@@ -1001,8 +1000,7 @@ lemma stringMap_mul_formAdjoint_stringMap_eq_shift (hc : Y'.genericConst = Y.gen
   simp only [Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
   congr 3
   ext a b
-  rw [Matrix.mul_apply,
-    Fintype.sum_eq_single ⟨b + 1, by lia⟩ (by simp +contextual [Fin.ext_iff])]
+  rw [Matrix.mul_apply, Fintype.sum_eq_single ⟨b + 1, by lia⟩ (by simp +contextual [Fin.ext_iff])]
   by_cases hab : a.val = b + 1 <;> simp [hab]
   grind [a.isLt, b.isLt]
 

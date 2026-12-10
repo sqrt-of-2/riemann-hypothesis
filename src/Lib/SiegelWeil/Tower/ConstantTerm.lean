@@ -151,8 +151,7 @@ lemma hasSum_constTermAt {f : 𝒮 (W'.hom V)} :
     (.of_forall fun _ ↦ h_summable) (by simp) (.of_forall h_expand)
 
 /-- The term of the zero vector is the theta functional of `Hom(W, V)` at the term of `f` at `0`. -/
-lemma constTermAt_zero (f : 𝒮 (W'.hom V)) :
-    constTermAt A 0 f = θ (W.hom V) (A.homSlice V 0 f) := by
+lemma constTermAt_zero (f : 𝒮 (W'.hom V)) : constTermAt A 0 f = θ (W.hom V) (A.homSlice V 0 f) := by
   simp [constTermAt, Splitting.thetaTerm, homSlice_radicalElement, matrixToVec_zero,
     Heisenberg.Rep.rho_zero_apply, theta_apply]
 
@@ -423,8 +422,7 @@ def lineStabilizer : Subgroup (G E t') := (stabilizer (U V'.J) (splittingLine X)
 /-- The rational stabiliser of the isotropic line of `X` consists of the rational points (`V'.Γ`)
 that multiply the vector `X.kAdelic` spanning the line by a unit of `E`. -/
 lemma mem_lineStabilizer_iff (g : G E t') :
-    g ∈ lineStabilizer X ↔
-      g ∈ V'.Γ ∧ ∃ ξ : Eˣ, X.ActsOnFrame g (scalar Unit (toAdele ξ.val)) := by
+    g ∈ lineStabilizer X ↔ g ∈ V'.Γ ∧ ∃ ξ : Eˣ, X.ActsOnFrame g (scalar Unit (toAdele ξ.val)) := by
   -- A rational point `γ` fixes the span of `X.k` iff it multiplies `X.k` by a unit `ξ`; pass to
   -- the adeles by the injective map `vecAtPoint`.
   have h_rat (γ : U V'.J) : γ ∈ stabilizer (U V'.J) (splittingLine X) ↔

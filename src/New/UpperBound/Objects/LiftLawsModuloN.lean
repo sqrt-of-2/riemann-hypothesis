@@ -856,8 +856,7 @@ variable {E : Type} [Field E] [CMType E] {P : Finset (FinPlace E)} {N : ℕ} [Fa
 -- A chain: `L j` is a lift from `π j` to `π (j + 1)`, with factor `γ j` in its lift law.
 variable {X : ℕ → Type} [∀ j : ℕ, Fintype (X j)] [∀ j : ℕ, DecidableEq (X j)]
   (π : ∀ j : ℕ, Rep ℂ (GL (X j ⊕ Unit) (LocProd P)))
-  {L : ∀ j : ℕ,
-    (Matrix (X (j + 1) ⊕ Unit) (X j ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π j →ₗ[ℂ] π (j + 1)}
+  {L : ∀ j : ℕ, (Matrix (X (j + 1) ⊕ Unit) (X j ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π j →ₗ[ℂ] π (j + 1)}
   {γ : ℕ → ℂ}
 
 /-- If each `L j`, a lift from `π j` to `π (j + 1)` for places `P` above the split prime `N`, obeys
@@ -877,8 +876,7 @@ variable [WeilData E]
 lemma upOperator_compUpTo_direct (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1)) (L j) (γ j))
     {φ : π 0} (hφ : φ ∈ ramified (π 0)) (j : ℕ) :
     upOperator (π j) (compUpTo (fun l : ℕ ↦ L l directDatum) j φ) =
-      (∏ l ∈ range j, γ l) •
-        compUpTo (fun l : ℕ ↦ L l directDatum) j (upOperator (π 0) φ) := by
+      (∏ l ∈ range j, γ l) • compUpTo (fun l : ℕ ↦ L l directDatum) j (upOperator (π 0) φ) := by
   induction j with
   | zero => simp [compUpTo]
   | succ j ih =>

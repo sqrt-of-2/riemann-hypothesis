@@ -480,8 +480,7 @@ private lemma big_cell_column_entry {τ y y' : T.G} (hσ : σ ∈ floorGroup �
     have below (k : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) : y'.val (inr k) (inl b) = 0 := by
       rw [mem_besselU.1 hy' (inr k) (inl b) (b.is_lt.le.trans (le_level_inr k)),
         Matrix.one_apply_ne Sum.inr_ne_inl]
-    obtain a | m | a := i <;>
-      simp [Fintype.sum_sum_type, diagonal_apply, below, ite_mul]
+    obtain a | m | a := i <;> simp [Fintype.sum_sum_type, diagonal_apply, below, ite_mul]
 
 /-- Let `y`, `y'` be in the unipotent group `𝖴`, let `σ`, `τ` fix all hyperbolic pairs, and let
 `w_p σ y' = y w_q τ`, where `w_p` sends `e_a` to `p a • e*_a`. Comparing the columns at `e_b` of
@@ -544,8 +543,7 @@ theorem big_cell_factors_unique {τ : T.G} (hσ : σ ∈ floorGroup 𝔰.ϱ) (h�
       Finset.mem_univ, ↓reduceIte]
     change y.val i (eStar b) = _
     rw [(h_col b).1 i]
-    rcases i with a | m | a <;>
-      simp [Matrix.one_apply, eStar]
+    rcases i with a | m | a <;> simp [Matrix.one_apply, eStar]
   obtain rfl : y = 1 := eq_one_of_mem_besselU_of_fix hu h_fix rfl
   -- then `w_p = w_q`, and `y' = σ⁻¹ τ` is unipotent and fixes the hyperbolic planes, so `y' = 1`
   have h_weyl : (weylElem 𝔰.ϱ p : T.G) = weylElem 𝔰.ϱ q :=

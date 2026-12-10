@@ -186,8 +186,7 @@ lemma ofGalPlus_mul_eq_or (g h : Gal(Ω/maximalRealSubfield E)) :
     ofGalPlus (g * h) = ofGalPlus g * ofGalPlus h ∨
       ofGalPlus (g * h) = ofGalPlus g * conjGal (ofGalPlus h) := by
   classical
-  have h_mem : g * h ∈ (toGalPlus E).range ↔
-      (g ∈ (toGalPlus E).range ↔ h ∈ (toGalPlus E).range) :=
+  have h_mem : g * h ∈ (toGalPlus E).range ↔ (g ∈ (toGalPlus E).range ↔ h ∈ (toGalPlus E).range) :=
     mul_mem_iff_of_index_two index_range_toGalPlus
   have h_cancel (σ : Gal(Ω/maximalRealSubfield E)) : conjPlus E * (conjPlus E * σ) = σ := by
     simp [← mul_assoc, conjPlus_mul_self]

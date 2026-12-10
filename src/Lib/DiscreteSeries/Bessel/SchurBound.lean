@@ -58,7 +58,6 @@ namespace New.Filling
 
 open Matrix Finset
 
-
 /-- The matrix C, indexed by the Bessel index set, for which tr(C u) is the sum of the entries
 u_{j,j+1} on the frame (e_0, …, e_{ϱ-1}, z) plus the entries of J u in row `besselFrame a.succ` and
 column `eStar a`, for a : Fin ϱ. Here J = `New.Shape.Form.splitGram` T. -/
@@ -147,8 +146,7 @@ theorem convolve_star (hψ : IsIdempotentKernel ψ) (hx_conv : convolve ψ x = x
 variable [(volume : Measure G).IsMulRightInvariant] [LocallyCompactSpace G] [PolishSpace G]
 
 /-- The convolution of two integrable functions is integrable. -/
-theorem integrable_convolve (hx : Integrable x) (hz : Integrable z) :
-    Integrable (convolve x z) :=
+theorem integrable_convolve (hx : Integrable x) (hz : Integrable z) : Integrable (convolve x z) :=
   (integral_skew_product (map_mul_right_eq_self _) (hz.comp_inv.mul_prod hx)).1
 
 namespace IsBoundedMeasurable

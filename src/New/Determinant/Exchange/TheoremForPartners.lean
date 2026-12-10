@@ -256,8 +256,7 @@ lemma exists_mul_thetaSmall_adjointDatum_eq_mul_integral (U : Space E b u) (σ :
   obtain ⟨k, hk⟩ := h_even
   -- `G.neg` carries the integral over `[U(U⁻)]` to the one over `[U(U)]`; compare the characters.
   have h_neg (F : G E (-u) → ℂ) :
-      ∫ h : G E (-u), F h ∂(flipSpace U).quotMeasure =
-        ∫ h : G E u, F (G.neg h) ∂U.quotMeasure :=
+      ∫ h : G E (-u), F h ∂(flipSpace U).quotMeasure = ∫ h : G E u, F (G.neg h) ∂U.quotMeasure :=
     (isForm_neg_iff_and_integral_neg U (flipSpace U) (neg_mem_flipSpace_Gamma_iff U)).2 F
   rw [thetaSmall, thetaIntegral, h_datum Φ Ψ hΨ hΦΨ, h_neg, ← integral_const_mul,
     ← integral_const_mul]
@@ -632,8 +631,7 @@ lemma exists_equalRankThetaRatio_ne_zero (μ : InfinitePlace E → ℤ) {k : ℕ
   have h_top : ThetaLargeVanishes 𝔠 (hyperbolicSum m (hyperbolicSum Unit X))
       ((stdSpace E m).neg.sum (hyperbolicSum Unit X))
       (sumAssoc m m ((Unit ⊕ Unit) ⊕ n)).symm :=
-    thetaLargeVanishes_of_equalRankThetaRatio_eq_zero X ⟨k + negCount s, by lia⟩ (by lia)
-      h_zero
+    thetaLargeVanishes_of_equalRankThetaRatio_eq_zero X ⟨k + negCount s, by lia⟩ (by lia) h_zero
   have h_bottom : ThetaLargeVanishesOnDetVectors 𝔠 k (stdSpace E m) (stdSpace E Empty)
       (sumEmpty m Empty) := by
     refine (h_top.onDetVectors k).of_add_planes hμ (j := 2 * k + 1 + negCount s) (by lia) _ _ _
@@ -822,8 +820,7 @@ lemma exists_equalRankThetaRatio_const_ne_zero (μ : InfinitePlace E → ℤ) {k
   obtain ⟨v, hv, h_ne⟩ := exists_equalRankThetaRatio_ne_zero μ hm hμ X h_rank 𝔠₀
   -- The ratio of `v` is nonnegative and has constant square, so it is a nonzero constant.
   obtain ⟨D, h_sq⟩ := exists_equalRankThetaRatio_sq_eq μ hm _ X A h_planes hv
-  have h_nonneg (𝔠 : SplitTameChar E μ) :
-      0 ≤ equalRankThetaRatio (hyperbolicSum Unit X) 𝔠 v :=
+  have h_nonneg (𝔠 : SplitTameChar E μ) : 0 ≤ equalRankThetaRatio (hyperbolicSum Unit X) 𝔠 v :=
     div_nonneg (sq_nonneg _) (lValueProdInt_pos 𝔠 _).le
   refine ⟨v, hv, _, h_ne, fun 𝔠 ↦ (sq_eq_sq₀ (h_nonneg 𝔠) (h_nonneg 𝔠₀)).1 ?_⟩
   simp_all

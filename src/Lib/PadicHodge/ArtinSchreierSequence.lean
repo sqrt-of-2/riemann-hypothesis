@@ -145,8 +145,7 @@ private lemma continuous_smul_cFlat (y : CFlat) :
   have cont_int (x : OFlat) : Continuous fun g : Gp p ↦ g • (x : CFlat) :=
     continuous_smul_cFlat_of_oFlat x
   obtain ⟨⟨c, e⟩, rfl⟩ := mk'_surjective OFlat⁰ y
-  have h_div :
-      Continuous ((fun g : Gp p ↦ g • (c : CFlat)) / fun g ↦ g • ((e : OFlat) : CFlat)) :=
+  have h_div : Continuous ((fun g : Gp p ↦ g • (c : CFlat)) / fun g ↦ g • ((e : OFlat) : CFlat)) :=
     (cont_int c).div (cont_int e) fun g ↦ by simp [smul_eq_zero_iff_eq]
   simpa [smul_div₀', Pi.div_def] using h_div
 
@@ -234,8 +233,7 @@ variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
   [IsScalarTower R R' WittCFlat]
 
 /-- The tensor product `W(C^♭) ⊗ T` over `ℤ_p`, for a representation `T` of `Γ`. -/
-def New.Lift.DiagTensor (T : Rep ℤ_[p] Γ) : Type _ := WittCFlat ⊗[ℤ_[p]] T
-  deriving AddCommGroup
+def New.Lift.DiagTensor (T : Rep ℤ_[p] Γ) : Type _ := WittCFlat ⊗[ℤ_[p]] T deriving AddCommGroup
 
 namespace New.Lift.DiagTensor
 

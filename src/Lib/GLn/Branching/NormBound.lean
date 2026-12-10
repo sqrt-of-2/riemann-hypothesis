@@ -224,8 +224,7 @@ lemma eq_smul_weylEval_of_diagramWeight_le (e : ∀ τ : Φ, n τ ≃ Fin (rankA
   -- `map_nablaBasis_eq_map_weylKernel_mul_weylEval` to it and cancel the hook number.
   funext i
   have h_form := map_nablaBasis_eq_map_weylKernel_mul_weylEval e i (fockPairing ℤ (toPoly n κ v))
-    fun h_ne τ a ↦ h_wt i (by
-      simp_all) τ a
+    fun h_ne τ a ↦ h_wt i (by simp_all) τ a
   rw [fockPairing_toPoly_nablaBasis, ← toPoly_weylEval, fockPairing_toPoly_toPoly, mul_assoc]
     at h_form
   simp_all
@@ -443,8 +442,7 @@ lemma exists_smul_weylKernel_mul_weylKernel_eq_toPoly [DecidableEq Φ] {q : ℕ}
       ← vec_smul, ← smul_vecMulVec, ← smul_vecMulVec, h_coeff]
   refine ⟨hookNumber α (rankAt n), hookNumber_pos, fun L hL ↦ ?_, η, ?_⟩
   · -- A column of `α` of positive height below `q` does not occur.
-    exact hookNumber_le
-      ((sum_le_sum fun τ _ ↦ sum_range_mul_le_sum_Ico_mul_add hα τ).trans hL)
+    exact hookNumber_le ((sum_le_sum fun τ _ ↦ sum_range_mul_le_sum_Ico_mul_add hα τ).trans hL)
   · refine smul_right_injective _ (hookNumber_pos (κ := β + α) (N := rankAt n)).ne' ?_
     change hookNumber (β + α) (rankAt n) • hookNumber α (rankAt n) • (K_γ * K_κ') =
       hookNumber (β + α) (rankAt n) • toPoly n (β + α) η
@@ -631,8 +629,7 @@ row vector `v ᵥ* B` has the polynomial `c • branchVector ℂ ι γ κ'` unde
 lemma weylNormSq_mulVec_le_of_equivariant {c : ℤ}
     {B : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℤ}
     (B_top : nablaCombination (γ + κ') ((weylGramOver *ᵥ weylEval n κ₀
-        (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) ᵥ*
-          B.map (Int.cast : ℤ → ℂ)) =
+        (permArray fun (τ : Φ) (i : n τ) ↦ (rowEquivFin n τ i : ℕ))) ᵥ* B.map (Int.cast : ℤ → ℂ)) =
       (c : ℂ) • branchVector ℂ ι γ κ')
     (B_block : ∀ g : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ,
       B.map (Int.cast : ℤ → ℂ) * schur (γ + κ') (blockScalar ι g 1) =

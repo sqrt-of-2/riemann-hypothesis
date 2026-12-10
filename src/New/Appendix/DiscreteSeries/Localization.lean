@@ -521,8 +521,7 @@ lemma one_add_norm_sq_le_norm_det_one_add (A : Matrix n n ℂ) :
 /-- The part of `gᴴ ε g = ε` that commutes with `ε` reads `aᴴ a = 1 + yᴴ y`, for the compact part
 `a = blockDiagPart ε g` and the noncompact part `y = noncompactPart ε g`. -/
 lemma conjTranspose_blockDiagPart_mul_blockDiagPart (g : USign ε) :
-    (blockDiagPart ε g)ᴴ * blockDiagPart ε g =
-      1 + (noncompactPart ε g)ᴴ * noncompactPart ε g := by
+    (blockDiagPart ε g)ᴴ * blockDiagPart ε g = 1 + (noncompactPart ε g)ᴴ * noncompactPart ε g := by
   -- With `g' = ε g ε` one has `a = (g + g') / 2`, `y = (g - g') / 2` and `gᴴ g' = g'ᴴ g = 1`.
   set g' : Matrix n n ℂ := signMatrix ε * g * signMatrix ε with hg'
   have h_right : (g : Matrix n n ℂ)ᴴ * g' = 1 := by
@@ -609,8 +608,7 @@ lemma norm_subOnePair_mul_intDiagonal_sq_le :
     _ ≤ 6 * (‖noncompactPart ε (j s⁻¹).1‖ ^ 2 + ‖noncompactPart η (j s⁻¹).2‖ ^ 2) :=
         hj.norm_intDiagonal_mul_subOnePair_sq_le hB s⁻¹
     _ = 6 * (‖noncompactPart ε (j s).1‖ ^ 2 + ‖noncompactPart η (j s).2‖ ^ 2) := by
-        rw [map_inv, Prod.fst_inv, Prod.snd_inv, norm_noncompactPart_inv,
-          norm_noncompactPart_inv]
+        rw [map_inv, Prod.fst_inv, Prod.snd_inv, norm_noncompactPart_inv, norm_noncompactPart_inv]
 
 end IsLaplaceDatum
 
@@ -679,8 +677,7 @@ lemma IsLaplaceDatum.norm_snd_sq (hj : IsLaplaceDatum l k j τ B e φ) (s : S) :
     ‖(subOnePair j s).2‖ ^ 2 =
       ‖(subOnePair j s).1‖ ^ 2 - 2 * ‖noncompactPart ε (j s).1‖ ^ 2 +
         2 * ‖noncompactPart η (j s).2‖ ^ 2 := by
-  linarith [norm_sub_one_sq (j s).1, norm_sub_one_sq (j s).2,
-    congrArg Complex.re (hj.trace_eq s)]
+  linarith [norm_sub_one_sq (j s).1, norm_sub_one_sq (j s).2, congrArg Complex.re (hj.trace_eq s)]
 
 /-- If at `t : S` the noncompact parts of `j t` satisfy `‖y‖² + ‖y'‖² ≤ r²` and the `X`-block of
 `(subOnePair j t).1` has norm at most `r`, then both components of `subOnePair j t` have Frobenius

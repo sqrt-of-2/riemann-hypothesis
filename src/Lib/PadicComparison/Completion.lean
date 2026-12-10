@@ -94,8 +94,7 @@ lemma IsDerivedComplete.exists_apply_eq_of_approx (hX : IsDerivedComplete π X)
     h_approx x
 
 /-- Products of derived complete modules over an index type are derived complete. -/
-lemma IsDerivedComplete.pi {ι : Type*} (h : IsDerivedComplete π X) :
-    IsDerivedComplete π (ι → X) :=
+lemma IsDerivedComplete.pi {ι : Type*} (h : IsDerivedComplete π X) : IsDerivedComplete π (ι → X) :=
   -- `shiftDiff` acts on sequences in `ι → X` coordinate by coordinate
   (swap_bijective.comp h.comp_left).comp swap_bijective
 
@@ -214,8 +213,7 @@ lemma modShortExact_of_isSMulRegular_of_isReductionMod {F : C ⥤ Ab}
 
 /-- `modShortExact_of_isSMulRegular_of_isReductionMod` with both conditions in one hypothesis. -/
 lemma modShortExact_of_isReductionMod {F : C ⥤ Ab} {q : Φ ⋙ forget₂ (ModuleCat S) Ab ⟶ F} {m : ℕ}
-    (h : ∀ A : C,
-      IsSMulRegular (Φ.obj A) m ∧ IsReductionMod m (q.app A : Φ.obj A → F.obj A)) :
+    (h : ∀ A : C, IsSMulRegular (Φ.obj A) m ∧ IsReductionMod m (q.app A : Φ.obj A → F.obj A)) :
     ModShortExact (m : S) (whiskerRight q AddCommGrpCat.uliftFunctor) :=
   modShortExact_of_isSMulRegular_of_isReductionMod (fun A ↦ (h A).left) fun A ↦ (h A).right
 

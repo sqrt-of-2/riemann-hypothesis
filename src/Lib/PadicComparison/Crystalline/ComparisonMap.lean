@@ -1067,8 +1067,7 @@ variable {C C' C'' : Type 1} [Category.{0} C] [Category.{0} C'] [Category.{0} C'
 
 /-- For an adjunction L ⊣ U, a functor φ into the source of U and a functor Θ to A-algebras, the
 map of A-modules Θ(L(U(φ c))) → Θ(φ c) induced by the counit, natural in c. -/
-private def counitCoeff :
-    (φ ⋙ U) ⋙ (L ⋙ Θ) ⋙ asModules (𝟭 (CommAlg A)) ⟶ asModules (φ ⋙ Θ) :=
+private def counitCoeff : (φ ⋙ U) ⋙ (L ⋙ Θ) ⋙ asModules (𝟭 (CommAlg A)) ⟶ asModules (φ ⋙ Θ) :=
   φ.whiskerLeft (whiskerRight adj.counit (asModules Θ))
 
 /-- Let L ⊣ U. If restriction along φ, via v : Y'' ⟶ Y ∘ U ∘ φ, is bijective on the cohomology of Y
@@ -1272,8 +1271,7 @@ lemma span_range_crysComparison_pull_eq_top (hi_iso : IsIso i) [IsDomain S]
         (H (freeAb.obj (PadicTest.algFunctor ⋙ restrictAlg R OC ⋙ V.toFunctor))
           (moduleCoeff (asModules (crysThickening ⋙ ι _) ⋙ tensorWith Bmax Bmax)) n))
     (n : ℕ) :
-    Submodule.span Bmax
-      (Set.range (crysComparison.pull (freeAbMap (toCrysPoints V i)) n)) = ⊤ := by
+    Submodule.span Bmax (Set.range (crysComparison.pull (freeAbMap (toCrysPoints V i)) n)) = ⊤ := by
   -- Work on `p`-torsion-free complete `S`-algebras `D`, with `N` the free abelian group on the
   -- points of `V` in `D / 𝔡`. We identify the period cohomology with `Bmax ⊗ Amax ⊗ H^n(N, D)`, so
   -- that the elements `1 ⊗ 1 ⊗ z` go to crystalline classes. Flat base change applies because

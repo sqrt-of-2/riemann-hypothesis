@@ -211,8 +211,7 @@ lemma levelRepresentation_goodIdempotentAbove_eq :
     simp [goodIdempotentAbove, tupleIdem, Finset.prod_univ_sum]
   have h_proj (t : D.chosenGL) : D.e₀.coeff t =
       ∑ c ∈ piFinset fun _ : Fin 2 ↦ goodTuples (P.q₂ D.towerExp) (card D.RowIndex),
-        ∏ i : Fin 2, ∏ w : D.ChosenPlace i,
-          (labelIdem D.RowIndex (c i w)).coeff (t ⟨i, w⟩) := by
+        ∏ i : Fin 2, ∏ w : D.ChosenPlace i, (labelIdem D.RowIndex (c i w)).coeff (t ⟨i, w⟩) := by
     simp [e₀, goodTupleFamilies, tupleIdem, prod_sigma, Sigma.uncurry]
   simp_rw [Representation.asAlgebraHom_eq_sum]
   refine Fintype.sum_equiv (κ := D.chosenGL) (Equiv.piCurry _).symm _ _ fun s ↦ ?_

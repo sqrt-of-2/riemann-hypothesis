@@ -513,8 +513,7 @@ lemma exists_radius_tent_integral_ne_zero {χ : (mixedEmbedding.mixedSpace K)ˣ 
   have hA_cont (ρ s : ℝ) : Continuous (A ρ s) := by fun_prop (disch := simp [ne_of_gt])
   -- On a closed ball of radius `r` at `1` all points are units and `χ` has positive real part.
   have h_nhds : val '' (χ ⁻¹' {z : ℂ | 0 < z.re}) ∈ nhds (1 : mixedEmbedding.mixedSpace K) :=
-    isOpenMap_val.image_mem_nhds
-      (hχ_cont.tendsto 1 ((isOpen_re_gt 0).mem_nhds (by simp [hχ_one])))
+    isOpenMap_val.image_mem_nhds (hχ_cont.tendsto 1 ((isOpen_re_gt 0).mem_nhds (by simp [hχ_one])))
   obtain ⟨r, hr, h_ball⟩ := Metric.nhds_basis_closedBall.mem_iff.mp h_nhds
   -- As `0` is not a unit, it is not in the ball, so `r < 1`.
   have hr_one : r < 1 := by
@@ -594,8 +593,7 @@ lemma exists_level_tate_integral (h : IsHeckeOfType ψ n) :
     refine ⟨fun w _ ↦ mem_Ô.mp (h_level x hx_mem).1 w, fun w hw ↦ ?_⟩
     -- At `w ∈ T`, `1 < v (d w)` and `v (d w) * v (x w - 1) ≤ 1` give `v (x w) = 1`.
     have hd : 1 < v (d.val w) := not_le.mp ((hT w).mp hw)
-    exact Valuation.map_eq_one_of_one_lt_of_mul_map_sub_one_le Valued.v hd
-      ((h_mem x).mp hx_mem w)
+    exact Valuation.map_eq_one_of_one_lt_of_mul_map_sub_one_le Valued.v hd ((h_mem x).mp hx_mem w)
   -- On a unit `u` with `d (u - 1) ∈ Ô` the tent is `1` and `ψ u = 1` (`h_level`); else it is `0`.
   have h_units : ∀ u : (𝔸f K)ˣ, u ∈ idelesUnitOff ∅ →
       f u * ψ u = if u ∈ {y : (𝔸f K)ˣ | d * (y.val - 1) ∈ Ô K} then 1 else 0 := by
@@ -862,8 +860,7 @@ lemma exists_analyticAt_one_eulerProd (h : IsHeckeOfType ψ n) (hS : S.Finite) (
     eulerProd_erase fun w ↦ (h.norm_eq_one (locIdele w (uniformizer w))).le
   have h_den_an : AnalyticAt ℝ (fun s : ℝ ↦ G s * P T s) 1 := hG.fun_mul (hP_an T)
   have h_den_ne : G 1 * P T (1 : ℝ) ≠ 0 := mul_ne_zero hG_ne (hP_ne T)
-  refine ⟨fun s ↦ F s * P S s / (G s * P T s),
-    (hF.fun_mul (hP_an S)).fun_div h_den_an h_den_ne, ?_⟩
+  refine ⟨fun s ↦ F s * P S s / (G s * P T s), (hF.fun_mul (hP_an S)).fun_div h_den_an h_den_ne, ?_⟩
   filter_upwards [h_den_an.continuousAt.eventually_ne h_den_ne] with s h_den hs
   refine div_eq_of_eq_mul h_den ?_
   rw [h_eq s hs, heckeCoeff, heckeCoeff, hP T s hs, hP S s hs]

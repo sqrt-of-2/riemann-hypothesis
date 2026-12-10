@@ -268,8 +268,7 @@ lemma exists_isBaseAdapted (t : r → ℤˣ) (h_rank : card r = card n + 2 * car
     ∃ (W' : Space E r t) (A : W'.Splitting W p), IsBaseAdapted A := by
   -- Relabel `hyperbolicSum p W` along a bijection of index sets that matches the signs.
   obtain ⟨ε, hε⟩ : ∃ ε : r ≃ (p ⊕ p) ⊕ n, (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t :=
-    exists_equiv_comp_eq_of_negCount_eq (by simpa +arith)
-      (by simp_all)
+    exists_equiv_comp_eq_of_negCount_eq (by simpa +arith) (by simp_all)
   let W' : Space E r t := (hyperbolicSum p W).reindex ε.symm hε
   let A : W'.Splitting W p := splittingOfGram (submatrix 1 ε id) (by simp [W']) h_rank
   -- The frame of `A` is that of `removePlanes` with the rows permuted.

@@ -217,8 +217,7 @@ lemma ψf_coe (a : E) : ψf E a = 𝐞 (trace ℚ E a) := by
   -- `ψf` is defined by descending `𝐞 ∘ tr` along the surjection `π`
   let π : E →+ 𝔸f E ⧸ (Ô E).toAddSubgroup := (mk' _).comp (algebraMap E (𝔸f E) : E →+ 𝔸f E)
   simp only [ψf, AddChar.toAddMonoidHomEquiv_symm_apply, AddMonoidHom.coe_comp, Function.comp_apply]
-  exact congrArg Additive.toMul
-    (AddMonoidHom.liftOfRightInverse_comp_apply π _ _ _ a)
+  exact congrArg Additive.toMul (AddMonoidHom.liftOfRightInverse_comp_apply π _ _ _ a)
 
 /-- The finite character `ψf` is trivial on the ring `Ô E` of integral finite adeles. -/
 lemma ψf_eq_one_of_mem {x : 𝔸f E} (h : x ∈ Ô E) : ψf E x = 1 := by

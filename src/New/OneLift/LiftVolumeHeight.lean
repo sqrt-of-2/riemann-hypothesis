@@ -117,8 +117,7 @@ lemma _root_.New.DescentPair.exists_smul_mem_integralForms_maximal {φ : O.FormV
   have hx : 0 < ‖ι.ιₚ (φ (s x.1) x.2)‖ := lt_of_lt_of_le (by simpa using hx₁) (h_max x₁)
   have hx_ne : φ (s x.1) x.2 ≠ 0 := by simpa using hx
   have h_smul (c : ℂ) (ψ : O.FormV) (g : Gf E n) : (c • ψ) g = c • ψ g := rfl
-  have h_rep (ψ : O.FormV) : ψ ∈ integralForms ι ↔
-      ∀ q i, ‖ι.ιₚ (ψ (s q) i)‖ ≤ 1 :=
+  have h_rep (ψ : O.FormV) : ψ ∈ integralForms ι ↔ ∀ q i, ‖ι.ιₚ (ψ (s q) i)‖ ≤ 1 :=
     weylGauge_le_one_iff_forall_rep LevelPlaces.isOfFinOrder_level_char hs_mk hs_int
       ⟨ψ.val, ψ.property⟩
   refine ⟨(φ (s x.1) x.2)⁻¹, inv_ne_zero hx_ne, (h_rep _).2 ?_, fun α hα ↦ ?_⟩
@@ -163,8 +162,7 @@ is the linear map that builds a form on `V_j` from a tuple of forms on `V°`,
 `hk = hookNumberMinus j` is the hook number of the diagram `μ⁻` (the weight of the forms on `V°`),
 and `n_Aut = D.chosenGroupOrder` is a multiple of the orders of all stabilisers. -/
 noncomputable def comparisonOp (j : D.LiftIndex) (ϑ : D.Twist) : End ℂ (D.descentPair ϑ j).FormV :=
-  (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ) •
-    glue j ϑ ∘ₗ (glue j ϑ).adjoint
+  (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ) • glue j ϑ ∘ₗ (glue j ϑ).adjoint
 
 /-- The ratio of the twisted to the untwisted product of Hecke values (`heckeValueProd`) is
 `|c′_1|² / |c′_ϑ|²`, where `c′_ϑ = twistFactor j ϑ` is the nonzero scalar that normalises the
@@ -405,8 +403,7 @@ lemma comparisonOp_mem_integralForms {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} 
     (exists_mul_mem_integralAbove l c.out 1).imp fun _ ↦ And.left
   choose δ hδ using h_exists
   obtain ⟨f, h_frame, h_coord, -⟩ := exists_tight_frame_formTuples j δ
-  have h_int (ι' : PadicPlace l) (a : TightFrameIndex j) :
-      glue j ϑ (f a) ∈ integralForms ι' := by
+  have h_int (ι' : PadicPlace l) (a : TightFrameIndex j) : glue j ϑ (f a) ∈ integralForms ι' := by
     refine glue_mem_integralForms j ϑ ι' hl fun b ↦ ?_
     obtain ⟨z, hz⟩ : ∃ z : WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ,
         (stdSpace D.E D.SecondFactorIndex).weightRep (untwistedDescentPair j).colsMinus 0 (δ b.2)

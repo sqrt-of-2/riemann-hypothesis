@@ -69,16 +69,13 @@ abbrev firstCols : Matrix n b R := k.val.submatrix id (e ∘ Sum.inl)
 
 /-- Right multiplication of the last rows of the inverse corresponds to left translation
 of the original matrix by the inverse of the multiplier. -/
-lemma invLastRows_mul (g k : GL n R) :
-    invLastRows e k * g.val = invLastRows e (g⁻¹ * k) := by
-  change k⁻¹.val.submatrix (e ∘ Sum.inr) id * g.val =
-    (g⁻¹ * k)⁻¹.val.submatrix (e ∘ Sum.inr) id
+lemma invLastRows_mul (g k : GL n R) : invLastRows e k * g.val = invLastRows e (g⁻¹ * k) := by
+  change k⁻¹.val.submatrix (e ∘ Sum.inr) id * g.val = (g⁻¹ * k)⁻¹.val.submatrix (e ∘ Sum.inr) id
   rw [_root_.mul_inv_rev, inv_inv, Units.val_mul,
     submatrix_mul _ _ _ id _ bijective_id, submatrix_id_id]
 
 /-- Left multiplication of the selected columns agrees with selection after multiplication. -/
-lemma mul_firstCols (g k : GL n R) :
-    g.val * firstCols e k = firstCols e (g * k) := rfl
+lemma mul_firstCols (g k : GL n R) : g.val * firstCols e k = firstCols e (g * k) := rfl
 
 /-- The functions `Φ` on `a × n` matrices and `Ψ` on `n × b` matrices are partners for the
 multiplicative character `χ` over `O` if `Φ` vanishes off the matrices `invLastRows e k` and `Ψ` off
@@ -207,8 +204,7 @@ lemma det_fromRows_invLastRows [DecidableEq b] (s : Matrix b n R) :
       fromBlocks (s * firstCols e k) (s * lastCols e k) 0 1 := by
     have h_cols : k.val.submatrix id e = fromCols (firstCols e k) (lastCols e k) := by
       ext i (j | j) <;> rfl
-    simp [submatrix_mul _ _ e id e bijective_id, h_cols,
-      invLastRows_mul_firstCols, h_one]
+    simp [submatrix_mul _ _ e id e bijective_id, h_cols, invLastRows_mul_firstCols, h_one]
   rw [← det_mul, ← det_submatrix_equiv_self e, h_blocks, det_fromBlocks_zero₂₁, det_one, mul_one]
 
 omit [Fintype a] in

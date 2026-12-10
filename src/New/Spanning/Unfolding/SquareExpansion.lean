@@ -254,8 +254,7 @@ every chosen place `w`: its column there is that of the identity matrix. -/
 lemma apply_besselFrame_zero_of_mem_reducedImage {t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS)
     (i : Fin 2) (w : S.chosenPlaces i) (j : 𝔰.BesselIndex) :
     (t i w).val j (𝔰.besselFrame 0) =
-      (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (ResField (w : FinPlace E))) j
-        (𝔰.besselFrame 0) := by
+      (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (ResField (w : FinPlace E))) j (𝔰.besselFrame 0) := by
   obtain ⟨k, hk, rfl⟩ := ht
   simpa using reduction_apply_congr 1 i w (apply_besselFrame_zero_of_mem_besselS hk j)
 
@@ -309,8 +308,7 @@ lemma amplitudeSum_besselS_eq_zero {side : FullOrCut} {s : S.ResidueGL}
 
 /-- The complement of the Bessel subgroup is stable under multiplication by the unipotent group
 `besselU` on both sides. -/
-lemma isStable_compl_besselS :
-    S.IsStable ((S.ratMiddle E).besselS : Set (S.G E))ᶜ :=
+lemma isStable_compl_besselS : S.IsStable ((S.ratMiddle E).besselS : Set (S.G E))ᶜ :=
   fun u hu u' hu' γ ↦ (S.isStable_besselS u hu u' hu' γ).not
 
 /-- An integral `ζ ∈ E`
@@ -369,8 +367,7 @@ lemma normOnePairOccursFrom_zero_of_mem_besselS {γ : S.G E} (hγ : γ ∈ besse
     simpa [x, Matrix.one_apply, besselFrame_injective.eq_iff] using
       h_col (𝔰.besselFrame b) (by grind)
   -- It has no part in `X₀` or along the dual vectors.
-  have h_off (i : 𝔰.BesselIndex) (hi : 𝔰.ϱ ≤ BesselIndex.level i) (h_ne : i ≠ 𝔰.z) :
-      F i a = 0 := by
+  have h_off (i : 𝔰.BesselIndex) (hi : 𝔰.ϱ ≤ BesselIndex.level i) (h_ne : i ≠ 𝔰.z) : F i a = 0 := by
     refine (h_col i (a.is_le.trans hi)).trans (one_apply_ne fun h : i = 𝔰.besselFrame a ↦ ?_)
     rw [h, level_besselFrame] at hi
     exact h_ne (by rw [h, Fin.last_le_iff.1 hi, besselFrame_top])

@@ -103,8 +103,7 @@ lemma inclX_mk_one_snd (a : G E (1 : X → ℤˣ)) : Y.inclX (1, a.2) = (1, (Y.i
     obtain ⟨y | l, rfl⟩ := Y.indexEquiv.surjective j <;> simp [Matrix.one_apply, apply_ite]
 
 /-- The factor in `H` of a real point of `R` (a point with finite part `1`) is a real point. -/
-lemma leviPart_snd_eq_one {r : Y.besselGroup} (hr : (r : G E ε).2 = 1) :
-    (Y.leviPart r).2 = 1 := by
+lemma leviPart_snd_eq_one {r : Y.besselGroup} (hr : (r : G E ε).2 = 1) : (Y.leviPart r).2 = 1 := by
   -- With `a` the factor in `H`, `(1, (a r⁻¹)_fin)` lies in `U`; since `r_fin = 1` it is
   -- `(1, (inclX a)_fin)`, the inclusion of `(1, a_fin)` (`inclX_mk_one_snd`).
   have h_inv_mem : ((r : G E ε) * (Y.inclX (Y.leviPart r))⁻¹)⁻¹ ∈ Y.unipotent :=
@@ -161,8 +160,7 @@ lemma hasDegreeGe_conj {d : ℤ} {r u : G E ε} (hr : r ∈ Y.besselGroup)
   have h_conj : V.ratCoordMatrix (r * u * r⁻¹) - 1 =
       V.ratCoordMatrix r * (V.ratCoordMatrix u - 1) * V.ratCoordMatrix r⁻¹ := by
     rw [mul_sub, sub_mul, mul_one, ← map_mul, ← map_mul, ← map_mul, mul_inv_cancel, map_one]
-  have h_left :
-      HasDegreeGe Y.gradeOf Y.gradeOf d (V.ratCoordMatrix r * (V.ratCoordMatrix u - 1)) :=
+  have h_left : HasDegreeGe Y.gradeOf Y.gradeOf d (V.ratCoordMatrix r * (V.ratCoordMatrix u - 1)) :=
     (Y.hasDegreeGe_zero_of_mem_besselGroup hr).mul hu (zero_add d).ge
   rw [h_conj]
   exact h_left.mul (Y.hasDegreeGe_zero_of_mem_besselGroup (inv_mem hr)) (add_zero d).ge

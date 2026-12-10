@@ -101,8 +101,7 @@ lemma eq_d_of_span_eq_sq {p : ℕ} (hp : Fact p.Prime) (C : Ideal (𝓞 (QuadFie
   -- `C` divides the different `(sqrtNegDInt d)`, whose square is `(d)`; norms give `p ^ 2 ∣ d ^ 2`.
   have h_dvd : C ∣ differentIdeal ℤ (𝓞 (QuadField d)) :=
     dvd_differentIdeal_of_mem_sq (hC.le (subset_span rfl))
-  have h_pow : p ^ Module.finrank ℤ (𝓞 (QuadField d)) ∣
-      d ^ Module.finrank ℤ (𝓞 (QuadField d)) := by
+  have h_pow : p ^ Module.finrank ℤ (𝓞 (QuadField d)) ∣ d ^ Module.finrank ℤ (𝓞 (QuadField d)) := by
     simpa [← hC, different_eq_span_and_adjoin_betaK, Algebra.norm_natCast, span_singleton_pow,
       sqrtNegDInt_sq] using map_dvd absNorm (pow_dvd_pow_of_dvd h_dvd 2)
   exact (prime_dvd_prime_iff_eq hp.out Fact.out).1 <|
@@ -270,8 +269,7 @@ complex multiplication (Shimura, Introduction to the arithmetic theory of automo
 1971, Theorem 5.4), without the reciprocity law. -/
 lemma complex_multiplication_theta (C : CMLattice d) (σ : Gal(ℂ/QuadField d)) {Ω₀ : ℂˣ}
     (h₀ : C.latticeModule = scaledIdeal d (Ω₀, 1)) :
-    ∃ (Ω : ℂˣ) (β : 𝔸f (QuadField d)),
-      C.IsComplexMultiplicationData σ Ω₀ Ω β := by
+    ∃ (Ω : ℂˣ) (β : 𝔸f (QuadField d)), C.IsComplexMultiplicationData σ Ω₀ Ω β := by
   -- The lattice of the conjugate curve `D` is `w 𝔠²`; with `n = N(𝔠)` take `Ω = w n` and `e = n`.
   let D : CMLattice d := C.galConjugate σ
   obtain ⟨w, ⟨𝔠, h𝔠⟩, hw : D.latticeModule =

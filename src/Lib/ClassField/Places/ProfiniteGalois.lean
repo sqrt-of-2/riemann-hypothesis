@@ -140,8 +140,7 @@ noncomputable def proGaloisEquiv : Γ ≃ₜ* Gal(Ω/K) := by
   exact ⟨e, he, he_symm⟩
 
 /-- Under `proGaloisEquiv`, evaluating an automorphism is the original group action. -/
-lemma proGaloisEquiv_apply (g : Γ) (x : Ω) :
-    proGaloisEquiv (K := K) Γ g x = g • x := rfl
+lemma proGaloisEquiv_apply (g : Γ) (x : Ω) : proGaloisEquiv (K := K) Γ g x = g • x := rfl
 
 /-- The units of `K` are exactly the `Γ`-invariant units of `Ω`. -/
 lemma DiscreteUnits.ofBase_bijective : Bijective (ofBase Γ Ω (K := K)) := by

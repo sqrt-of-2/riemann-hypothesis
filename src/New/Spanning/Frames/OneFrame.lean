@@ -62,8 +62,7 @@ lemma exists_ne_zero_of_pivotL1Norm_ne_zero (h : F.pivotL1Norm l k g y ≠ 0) :
   by_contra! h_zero
   -- Otherwise the integrand of `F.partialCorrelation (l + 1) k (σ * g) (σ * y)` vanishes almost
   -- everywhere, as `x * σ` lies in `floorGroup l`.
-  have h_integrand (x : T.G) (hx : x ∈ floorGroup (l + 1)) :
-      k (x * (σ * g)) (x * (σ * y)) = 0 := by
+  have h_integrand (x : T.G) (hx : x ∈ floorGroup (l + 1)) : k (x * (σ * g)) (x * (σ * y)) = 0 := by
     simpa only [mul_assoc] using h_zero (x * σ) (mul_mem (floorGroup_anti l.le_succ hx) hσ)
   exact eNorm_ne_zero.1 h_ne
     (integral_eq_zero_of_ae ((ae_descConv_mem ae_floorMeasure_mem).mono h_integrand))

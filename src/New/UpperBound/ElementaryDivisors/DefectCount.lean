@@ -103,8 +103,7 @@ private lemma natCard_blockTriangularGroup_toDual [Finite K] :
       ∏ i : Fin k, ((Nat.card K : ℝ) - 1) * Nat.card K ^ i.val := by
   let b : Fin k → (Fin k)ᵒᵈ := OrderDual.toDual
   -- The diagonal blocks are singletons. Below the diagonal, row `i` has `i` free entries.
-  have h_diag (i : (Fin k)ᵒᵈ) :
-      (Nat.card (GL {j : Fin k // b j = i} K) : ℝ) = Nat.card K - 1 := by
+  have h_diag (i : (Fin k)ᵒᵈ) : (Nat.card (GL {j : Fin k // b j = i} K) : ℝ) = Nat.card K - 1 := by
     have h_size : Fintype.card {j : Fin k // b j = i} = 1 := by
       rw [← Nat.card_eq_fintype_card]
       change Nat.card {j : Fin k // j = OrderDual.ofDual i} = 1

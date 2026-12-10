@@ -157,8 +157,7 @@ determinant of the normalised index is from a unit.
 
 section SingularForms
 
-open AddSubgroup Matrix Circle RingHom NumberField WeilData G Gf Space Splitting Prod
-  stdLattice
+open AddSubgroup Matrix Circle RingHom NumberField WeilData G Gf Space Splitting Prod stdLattice
 
 variable {E n n₁ n₂ p : Type} [Field E] [CMType E]
   [Fintype n] [DecidableEq n] [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
@@ -229,8 +228,7 @@ lemma adeleMatrix_closurePart (g : G E s) :
     (closurePart (s := s) S g).adeleMatrix =
       idemAdele S.conjClosure • g.adeleMatrix + (1 - idemAdele S.conjClosure) • 1 := by
   -- compare entries at the infinite and at the finite places
-  ext i k <;> by_cases h : i = k <;>
-    simp [closurePart, componentOn, U.cutAt, cutGL, h]
+  ext i k <;> by_cases h : i = k <;> simp [closurePart, componentOn, U.cutAt, cutGL, h]
 
 variable [WeilData E]
 
@@ -839,8 +837,7 @@ lemma isIntMatrix_inv_siegelBracket (hf : IsAutFunction W f)
     (P.shiftedMean_add_of_isIntMatrix hf hD hT h_minus hx y).trans_ne hy
   have h_diff : P.γ⁻¹ * ((y + a)ᴴ * P.lineScalar) - P.γ⁻¹ * (yᴴ * P.lineScalar) = idemAdele
     S.conjClosure • x := by
-    simp [a, Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, P.conjTranspose_mul,
-      P.isUnit_det hD]
+    simp [a, Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, P.conjTranspose_mul, P.isUnit_det hD]
   have h_part := (h_plus _ hy_add).sub (h_plus y hy)
   rw [h_diff] at h_part
   simpa [x, mem_closureIntegers_iff, ← mul_assoc] using h_part i ()

@@ -219,8 +219,7 @@ lemma exists_z_smul_eq_sum_tameGen {O : d.Coeffs} {L : d.JumpLattice O}
   have hw_mem : w ∈ L.kisinAinf := sum_mem fun k _ ↦ smul_of_tower_mem _ (q.coeff k) <|
     smul_mem_kisinAinf (fun h hh ↦ d.normal.conj_mem h hh _) hx_ainf
   rw [← mem_smul_pointwise_iff_exists]
-  refine mem_smul_kisinAinf_of_crysForms d.z_dvd_of_dvd_E_pow_mul hw_mem (n := 2 * n)
-    fun μ hμ ↦ ?_
+  refine mem_smul_kisinAinf_of_crysForms d.z_dvd_of_dvd_E_pow_mul hw_mem (n := 2 * n) fun μ hμ ↦ ?_
   have h_term (k : ℕ) :
       d.E.val ^ (2 * n) •
           (toGp (d.tameGen ^ k) • conjForm μ (d.tameGen ^ k) x - conjForm μ (d.tameGen ^ k) x) ∈
@@ -230,8 +229,7 @@ lemma exists_z_smul_eq_sum_tameGen {O : d.Coeffs} {L : d.JumpLattice O}
   have h_value :
       μ w = ∑ k ∈ range (q.natDegree + 1), q.coeff k •
         (toGp (d.tameGen ^ k) • conjForm μ (d.tameGen ^ k) x - conjForm μ (d.tameGen ^ k) x) := by
-    simp only [smul_sub, sum_sub_distrib,
-      sum_coeff_smul_conjForm_apply_eq_zero hq_kills hμ hx_ainf]
+    simp only [smul_sub, sum_sub_distrib, sum_coeff_smul_conjForm_apply_eq_zero hq_kills hμ hx_ainf]
     simp [hw]
   simpa only [h_value, smul_sum, smul_comm (d.E.val ^ (2 * n))] using
     sum_mem fun k _ ↦ smul_of_tower_mem _ (q.coeff k) (h_term k)
@@ -271,8 +269,7 @@ lemma aeval_linearFrob_extensionLattice_eq_zero {O : d.Coeffs} {q : ℤ_[p][X]}
     baseChange_linearFrob hY_crys d.isWeilPair_tameGen h_crys ι (by simp [ι, extensionRep])
   have hqY : aeval (linearFrob S.ρ d.tameGen 0) q = 0 := by
     simpa [eval₂_map, coeffEnd, aeval_def] using hq_zero
-  calc aeval β (q * (X - 1)) y
-      = aeval β q (ι.baseChange Bmax x) := by simp [hx]
+  calc aeval β (q * (X - 1)) y = aeval β q (ι.baseChange Bmax x) := by simp [hx]
     _ = ι.baseChange Bmax (aeval (linearFrob S.ρ d.tameGen 0) q x) := by
       simp [aeval_eq_sum_range, pow_apply_eq_iterate, h_comm.iterate_right _ x]
     _ = 0 := by simp [hqY]
@@ -560,8 +557,7 @@ lemma exists_normal_fixer_index_coprime {e : ℕ} {f : ℕ+} (hf : ¬p ∣ f)
   -- An element `n` of `U` fixes `ϖ` and the root of unity `g⁻¹ ϖ / ϖ`, so it fixes `g⁻¹ ϖ`.
   have U_normal : U.Normal := ⟨fun n hn g ↦ mem_U.mpr
     ⟨(MonoidHom.normal_ker _).conj_mem n hn.1 g, by
-      simpa [← g.eq_symm_apply, (mem_U.mp hn).2, ϖ_ne] using
-        mem_V.mp hn.1 _ (quot_pow g.symm)⟩⟩
+      simpa [← g.eq_symm_apply, (mem_U.mp hn).2, ϖ_ne] using mem_V.mp hn.1 _ (quot_pow g.symm)⟩⟩
   -- An element of `V` multiplies `ϖ` by the root of unity `g ϖ / ϖ`, which it fixes.
   have pow_mem_U {g : Gp p} (hg : g ∈ V) : g ^ N ∈ U :=
     mem_U.mpr ⟨pow_mem hg N, pow_apply_eq_self_of_fixes_roots (quot_pow g) (mem_V.mp hg)⟩
@@ -614,8 +610,7 @@ lemma exists_inertia_smul_z_eq_teichmuller_mul (c : Chart)
       s • c.z.val = algebraMap (WittFq c.f) Ainf (teichmuller p a) * c.z.val := by
   have h_root : (a * c.varpiFlat : OFlat).untilt ^ c.e = p := by
     simp [← hc_untilt_pow, ← map_pow, mul_pow, ← Subring.coe_pow, ha]
-  have h_teich :
-      algebraMap (WittFq c.f) Ainf (teichmuller p a) = teichmuller p (a : OFlat) := by
+  have h_teich : algebraMap (WittFq c.f) Ainf (teichmuller p a) = teichmuller p (a : OFlat) := by
     change _ = teichmuller p (algebraMap (flatFq c.f) OFlat a)
     simp [RingHom.algebraMap_toAlgebra]
   simpa [h_teich, map_mul, c.z_eq_teichmuller] using

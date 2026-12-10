@@ -686,8 +686,7 @@ lemma DescendsTo.card_mul_classInner {F G : Hall k} {Φ Ψ : GalSemidirect k k' 
   set coset : Gal(k'/k) → ℂ := fun σ ↦
     π.ker.index * finMean fun s ↦ if π s = σ then starRingEnd ℂ (Φ s) * Ψ s else 0 with h_coset
   have h_one : coset 1 = New.classInner (Φ ∘ inl) (Ψ ∘ inl) := by
-    simp [h_coset, hπ, New.classInner, index_ker, ↓rightHom_surjective,
-      rightHom_eq_right, field]
+    simp [h_coset, hπ, New.classInner, index_ker, ↓rightHom_surjective, rightHom_eq_right, field]
   have h_other (σ : Gal(k'/k)) (hσ : σ ∈ univ.erase 1) :
       coset σ = rankInner (Fintype.card n) F G := by
     have h_fixed : HasFixedField k σ := (hasFixedField_iff_ne_one hp).2 (ne_of_mem_erase hσ)

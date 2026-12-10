@@ -88,8 +88,7 @@ lemma IsNear.termDiscNorm_le [S.IsAdmissible] (h_near : S.IsNear γ) :
 
 /-- The second moment `D_j` against which the size of a term of cell rank `j` is measured is
 nonnegative. -/
-lemma cellRankSecondMoment_nonneg (j : Fin (𝔰.ϱ + 2)) :
-    0 ≤ S.cellRankSecondMoment j := by
+lemma cellRankSecondMoment_nonneg (j : Fin (𝔰.ϱ + 2)) : 0 ≤ S.cellRankSecondMoment j := by
   rw [cellRankSecondMoment]
   split_ifs <;> positivity [mainSecondMoment_nonneg (S := S), identitySecondMoment_nonneg (S := S),
     two_le_tailScale (S := S)]
@@ -186,8 +185,7 @@ lemma prod_frameScaleSq_bounds [S.IsAdmissible] (v : NumberField.InfinitePlace E
   · simp only [pow_add, prod_mul_distrib, prod_pow]
     gcongr
     · exact pow_nonneg (prod_nonneg fun a _ ↦ h_pos a) _
-    have h_factor (a : Fin 𝔰.n) :
-        S.frameScaleSq v a ^ (2 * (𝔰.ϱ - a)) ≤ S.b ^ (92 * 𝔰.n ^ 2) := by
+    have h_factor (a : Fin 𝔰.n) : S.frameScaleSq v a ^ (2 * (𝔰.ϱ - a)) ≤ S.b ^ (92 * 𝔰.n ^ 2) := by
       grw [h_upper a, ← pow_mul]
       exacts [pow_le_pow_right₀ hb (by nlinarith [Nat.sub_le 𝔰.ϱ a]), h_pos a]
     grw [prod_le_prod₀ (fun a _ ↦ pow_nonneg (h_pos a) _) fun a _ ↦ h_factor a]

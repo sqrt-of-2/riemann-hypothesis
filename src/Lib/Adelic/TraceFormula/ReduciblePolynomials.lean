@@ -131,8 +131,7 @@ def geometricSide (S : Set E[X]) : TestFunction (Gf E n) →ₗ[ℂ] ℂ :=
       {γ : U V.J | ((γ : GL n E) : Matrix n n E).charpoly ∈ S} x x
   { toFun φ := ∫ x : G E s, kernel x φ ∂V.quotMeasure
     map_add' φ ψ := by
-      have h_int (f : TestFunction (Gf E n)) :
-          Integrable (fun x ↦ kernel x f) V.quotMeasure :=
+      have h_int (f : TestFunction (Gf E n)) : Integrable (fun x ↦ kernel x f) V.quotMeasure :=
         V.integrable_tsum_polyTerm hB he f S
       rw [← integral_add (h_int φ) (h_int ψ)]
       simp

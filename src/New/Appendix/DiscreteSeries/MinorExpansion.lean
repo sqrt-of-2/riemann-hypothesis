@@ -227,8 +227,7 @@ lemma flenstedJensen_shift_eq_conj (hl : l.HasGap h) {u : Matrix n n ℂ}
   have hu_mem : 1 - u ∈ blockDiagAlg ε := mem_blockDiagAlg.2 fun i j hij ↦ by
     simp [one_apply_ne (show i ≠ j by grind), hu i j (by simp_all)]
   have hu_borel : IsBorelMatrix l (1 - u) := ⟨fun i j hij ↦ by
-    simp [one_apply_ne (show i ≠ j by grind),
-      hu i j fun h' ↦ lt_asymm hij h'.1], h_det.1⟩
+    simp [one_apply_ne (show i ≠ j by grind), hu i j fun h' ↦ lt_asymm hij h'.1], h_det.1⟩
   rw [← conj_flenstedJensen_one]
   congr 1
   -- The triangular factor has diagonal entries 1, so its character is trivial.
@@ -349,8 +348,7 @@ an error of norm at most `2 * ‖g - 1‖ * ‖A‖ ^ 2`, where the difference b
 private lemma exists_trace_lie_sq_sub_two_mul_offDiag (g : USign ε)
     (hg : ‖(g : Matrix n n ℂ) - 1‖ ≤ 2⁻¹) (p : n → Prop) [DecidablePred p] :
     let A : Matrix n n ℂ := ⁅coordProj p, (g : Matrix n n ℂ) - 1⁆
-    ∃ e : ℂ, 4⁻¹ * ((A * A).trace -
-        2 * ((A - blockDiagPart ε A) * (A - blockDiagPart ε A)).trace) =
+    ∃ e : ℂ, 4⁻¹ * ((A * A).trace - 2 * ((A - blockDiagPart ε A) * (A - blockDiagPart ε A)).trace) =
       (‖A‖ ^ 2 : ℂ) / 4 + e ∧ ‖e‖ ≤ 2 * ‖(g : Matrix n n ℂ) - 1‖ * ‖A‖ ^ 2 := by
   set X : Matrix n n ℂ := (g : Matrix n n ℂ) - 1
   set P : Matrix n n ℂ := coordProj p

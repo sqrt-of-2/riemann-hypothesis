@@ -222,8 +222,7 @@ private lemma frameProducts_mulVec :
 
 /-- If `f · x = γ f · y`, then the `z`-coefficients of `x` and `y` have the same norm. -/
 lemma star_mul_last_eq_of_frameImage_eq
-    (hxy : frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x =
-      frameImage γ.val.val *ᵥ y) :
+    (hxy : frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x = frameImage γ.val.val *ᵥ y) :
     star (x 𝔰.top) * x 𝔰.top = star (y 𝔰.top) * y 𝔰.top := by
   have h_norm := form_frameImage_mulVec γ y
   rw [← hxy, form_frameImage_one, form_frameImage_one] at h_norm
@@ -232,8 +231,7 @@ lemma star_mul_last_eq_of_frameImage_eq
 /-- If `γ f · y = f · x`, then its products with the frame vanish except the one with `z`, which
 is `-N` times the `z`-coefficient of `x`. -/
 lemma frameProducts_mulVec_of_frameImage_eq
-    (hxy : frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x =
-      frameImage γ.val.val *ᵥ y) :
+    (hxy : frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x = frameImage γ.val.val *ᵥ y) :
     S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (-S.N * x 𝔰.top) := by
   rw [frameProducts_mulVec, ← hxy, frameImage_one_mulVec]
   funext i
@@ -382,8 +380,7 @@ lemma gramDiscReal_realFrameGram_ratToInf (v : InfinitePlace E) :
 
 /-- The image of an element of `New.Shape.Form.besselU0` at an infinite place lies in the
 corresponding subgroup of the complex unitary group `𝔰.G₁`. -/
-lemma ratToInf_mem_besselU0 (hu : u ∈ besselU0) (v : InfinitePlace E) :
-    S.ratToInf u v ∈ besselU0 :=
+lemma ratToInf_mem_besselU0 (hu : u ∈ besselU0) (v : InfinitePlace E) : S.ratToInf u v ∈ besselU0 :=
   ⟨hu.left.ratToInf_mem_agreeWithOneOn v, hu.right.ratToInf_mem_agreeWithOneOn v⟩
 
 /-- Dividing each coordinate by its basis scale intertwines the rational and infinite frame maps. -/
@@ -482,8 +479,7 @@ lemma IsNear.mul_of_mem_besselU0 {u' : (S.ratMiddle E).G} (h_near : S.IsNear γ)
     S.IsNear (u * γ * u') := by
   -- if y witnesses that γ is near, then the image of u times y does so for u γ u'
   obtain ⟨y, hy, hy'⟩ := h_near
-  refine ⟨S.ratToInf u * y,
-    (mul_mem_boxedPoints_iff fun v ↦ ratToInf_mem_besselU0 hu v).2 hy, ?_⟩
+  refine ⟨S.ratToInf u * y, (mul_mem_boxedPoints_iff fun v ↦ ratToInf_mem_besselU0 hu v).2 hy, ?_⟩
   change (S.ratToInf (u * γ * u'))⁻¹ * (S.ratToInf u * y) ∈ S.boxedPoints
   simpa [mul_assoc, mul_mem_boxedPoints_iff, ratToInf_mem_besselU0, hu'] using hy'
 
@@ -511,8 +507,7 @@ lemma pow_le_tailScale {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.n ^ 9 * numInfPlaces 
 
 /-- The fourth power of `tailScale` `τ = b ^ (k f / 4)` is `b ^ (k f)`, where `k = 𝔰.k` and
 `f = numInfPlaces E` is the number of infinite places of `E`. -/
-lemma tailScale_pow_four :
-    S.tailScale ^ 4 = S.b ^ (𝔰.k * numInfPlaces E) := by
+lemma tailScale_pow_four : S.tailScale ^ 4 = S.b ^ (𝔰.k * numInfPlaces E) := by
   rw [tailScale, ← rpow_mul_natCast (by linarith [S.thousand_le_b]), ← rpow_natCast]
   simp
 

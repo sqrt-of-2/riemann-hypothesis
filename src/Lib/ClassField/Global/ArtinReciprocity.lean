@@ -355,8 +355,7 @@ lemma exists_prime_dvd_orderOf {l a : ℕ} (hl : l ≠ 0) (ha : 1 < a) :
   -- By Zsigmondy's theorem, whose exceptional orders are `2` and `6`, `a` has order exactly
   -- `4 * l` modulo some prime `p`. Then `4 * l < p`.
   obtain ⟨p, hp, h_order⟩ : ∃ p : ℕ, p.Prime ∧ orderOf (a : ZMod p) = 4 * l :=
-    (TauCeti.exists_prime_orderOf_eq_iff ha (by lia)).mpr
-      ⟨fun ⟨h, _⟩ ↦ by lia, fun ⟨_, h⟩ ↦ by lia⟩
+    (TauCeti.exists_prime_orderOf_eq_iff ha (by lia)).mpr ⟨fun ⟨h, _⟩ ↦ by lia, fun ⟨_, h⟩ ↦ by lia⟩
   have h_lt : orderOf (a : ZMod p) < p := orderOf_lt hp.one_lt _
   have h_pos : 0 < orderOf (a : ZMod p) := by lia
   exact ⟨p, hp, by lia, (orderOf_pos_iff.mp h_pos).isUnit, Dvd.intro_left 4 h_order.symm⟩
@@ -381,8 +380,7 @@ lemma exists_reciprocity_character {A : ClosurePlace} {v : FinPlace K} (hA : IsP
   -- `σ` raises these roots to the power `v.q`, so the order of `v.q ^ (2 * m)` modulo `p`, and
   -- with it `l`, would divide `a`.
   have h_unit : A.valuation p = 1 :=
-    ((isUnit_iff_coprime _ p).mp (by simp_all)).valuation_eq_one
-      hA.valuation_q_lt_one
+    ((isUnit_iff_coprime _ p).mp (by simp_all)).valuation_eq_one hA.valuation_q_lt_one
   have h_mem : (σ ^ (2 * m)) ^ a ∈ ker χ := by
     rw [QZChar.mem_ker_iff_val_eq_zero]
     simpa [QZChar.apply_pow, mul_nsmul', two_nsmul] using h0

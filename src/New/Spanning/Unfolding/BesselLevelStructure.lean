@@ -366,8 +366,7 @@ noncomputable def finHeadWeight {A : Type*} [SemilocalField A] (K i : ℕ) (p : 
 open Fin Sum Finset
 
 -- `Type _`: the universe is `0` in the statements about `simpleRootSum`, arbitrary in the others.
-variable {A : Type _} [CommRing A]
-  {R : Subring A} {𝔰 : Shape} {T : Shape.Form 𝔰 A}
+variable {A : Type _} [CommRing A] {R : Subring A} {𝔰 : Shape} {T : Shape.Form 𝔰 A}
 
 /-- Let `R` be a subring of `A` and let `N ∈ R` be fixed by the involution. Then
 `latticeMiddleGram 𝔰 N`, the Gram matrix of the middle space `X₀ ⊕ A z` in the lattice basis, is
@@ -523,7 +522,6 @@ def invAdjoint : MulAut (Matrix 𝔰.BesselIndex 𝔰.BesselIndex F)ˣ :=
 identity; J is the Gram matrix in the lattice basis. -/
 def idOrInvAdjoint (b : Bool) : MulAut (Matrix 𝔰.BesselIndex 𝔰.BesselIndex F)ˣ :=
   if b then S.invAdjoint else 1
-
 
 lemma idOrInvAdjoint_true : S.idOrInvAdjoint (F := F) true = S.invAdjoint := rfl
 

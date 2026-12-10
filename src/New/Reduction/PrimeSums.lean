@@ -110,8 +110,7 @@ lemma card_filter_mem_bPlaces (n : ℕ) :
 
 private lemma sum_apply_weight (s : Finset D.Φ) (place : D.Φ → D.Φ) (g : ℝ → ℝ) :
     ∑ τ ∈ s, g (D.weight (place τ)) =
-      #s * g (D.a / D.x₁) +
-        #{τ ∈ s | place τ ∈ D.bPlaces} * (g (D.a / D.x) - g (D.a / D.x₁)) := by
+      #s * g (D.a / D.x₁) + #{τ ∈ s | place τ ∈ D.bPlaces} * (g (D.a / D.x) - g (D.a / D.x₁)) := by
   have h (σ : D.Φ) : g (D.weight σ) = g (D.a / D.x₁) +
       if σ ∈ D.bPlaces then g (D.a / D.x) - g (D.a / D.x₁) else 0 := by
     rw [cast_weight]

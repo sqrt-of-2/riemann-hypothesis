@@ -132,8 +132,7 @@ private lemma reduceAt_mul_inclMatrix_ofSplitPlace {i : O.ChosenIndex}
   obtain rfl | hj := eq_or_ne j i
   · rw [h_red_same, Pi.mulSingle_eq_same, ← h_block, mul_inclMatrix]
     -- The columns of `reduceGL k` in `O.incl` vanish outside the block `g`, by `h_parab`.
-    exact (eq_inclMatrix_mul_iff _).2 fun a ha b ↦ h_parab (by
-      simp_all)
+    exact (eq_inclMatrix_mul_iff _).2 fun a ha b ↦ h_parab (by simp_all)
   · have hne : (Sum.inl j : O.ChosenIndex ⊕ O.TwistIndex) ≠ .inl i := by
       simp only [ne_eq, Sum.inl.injEq, hj, not_false_eq_true]
     have h_red : stdLevel.reduceAt (O.chosenPlace j) c = 1 := h_red_ne (.inl j) hne
@@ -373,8 +372,7 @@ lemma apply_ofSplitPlace_eq_formTranslation
     π (ofSplitPlace (O.apart.star_ne j j) k) =
       (stdSpace D.E n).formTranslation (O.columnCount, O.detExp)
         (ofSplitPlace (O.apart.star_ne j j) k) :=
-  hπ _ (supportedOn_mono (by
-    grind) (ofSplitPlace_mem_supportedOn _ k))
+  hπ _ (supportedOn_mono (by grind) (ofSplitPlace_mem_supportedOn _ k))
 
 open scoped Classical
 
@@ -432,9 +430,7 @@ lemma hasTwistParahoricType_levelSpace
   change HasParahoricType u.val.val hw (ρ := Empty) .ofIsEmpty β 1
     ![1, (O.tamePart (O.placeAt (.inr i)))⁻¹] fun _ : GL Empty (ResField (O.placeAt (.inr i))) ↦
       u.val.val
-  refine ⟨by
-      grind,
-    fun k _ hk _ ↦ ?_⟩
+  refine ⟨by grind, fun k _ hk _ ↦ ?_⟩
   -- The reduction of `k` lies in `descentResidueLevel`, so `k` acts by the value of
   -- `O.residueLevelChar`.
   have hk_mem : Pi.mulSingle (.inr i) (reduceGL k) ∈ descentResidueLevel O.toLevelPlaces O.incl :=

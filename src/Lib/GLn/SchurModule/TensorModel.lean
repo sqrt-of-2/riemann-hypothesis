@@ -95,8 +95,7 @@ lemma det_sum_smul_X (τ : Φ) {h : ℕ} (c : Matrix (Fin h) (n τ) R) :
   rw [of_sum_smul_X_eq_mul, det_mul_eq_sum_increasing]
   -- Both sides are products of the same minors, by the definition of the matrix of variables.
   exact Finset.sum_congr rfl fun I _ ↦ by
-    simp [smul_eq_C_mul, RingHom.map_det, minor, Matrix.submatrix, Matrix.map,
-      Function.comp_def]
+    simp [smul_eq_C_mul, RingHom.map_det, minor, Matrix.submatrix, Matrix.map, Function.comp_def]
 
 variable (n κ) in
 /-- The index set of the basis tensors for the diagram with `κ τ h` columns of height `h` at `τ`,
@@ -244,8 +243,7 @@ lemma fillingMatrixOver_mul_schur (z : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
   apply nablaCombination_injective
   calc nablaCombination κ ((fillingMatrixOver R n κ * schur κ z) T)
       = rowSubst z (nablaCombination κ (fillingMatrixOver R n κ T)) := by
-        simp [mul_apply_eq_vecMul, vecMul_eq_sum,
-          Fintype.linearCombination_apply]
+        simp [mul_apply_eq_vecMul, vecMul_eq_sum, Fintype.linearCombination_apply]
     _ = nablaCombination κ ((minorsMatrix κ z * fillingMatrixOver R n κ) T) := by
         simp [nablaCombination_fillingMatrixOver, rowSubst_fillingPoly, mul_apply_eq_vecMul,
           vecMul_eq_sum]

@@ -387,8 +387,7 @@ lemma crysCocycles.eventually_eq_pow_smul [Module.Finite ℤ_[p] T] (h : IsPoten
   -- in the rows of `T` vanish at `g = 1`.
   let entry (i : Fin (finrank ℤ_[p] T)) (g : Gp p) : ℂ_[p] :=
     ∑ l, P (.inl i) l * (cyclotomicGp g ^ (-k l)).val • g • P⁻¹ l (.inr ())
-  have h_small (i : Fin (finrank ℤ_[p] T)) :
-      ∀ᶠ g in nhds 1, ‖entry i g‖ ≤ (p : ℝ) ^ (-m : ℤ) := by
+  have h_small (i : Fin (finrank ℤ_[p] T)) : ∀ᶠ g in nhds 1, ‖entry i g‖ ≤ (p : ℝ) ^ (-m : ℤ) := by
     -- At `g = 1` the entry is the entry `(inl i, inr ())` of `P * P⁻¹ = 1`.
     have h_entry_one : entry i 1 = 0 := by
       unfold entry
@@ -419,8 +418,7 @@ crystalline.
 
 section CocycleReduction
 
-open Module Nat crysCocycles PadicInt LinearMap LE DiscreteModule Function AddSubgroup
-  Topology
+open Module Nat crysCocycles PadicInt LinearMap LE DiscreteModule Function AddSubgroup Topology
 variable {p : ℕ} [ThePrime p]
   {Γ R T μ : Type} [Group Γ] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup T] [Module R T]
   [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup μ] [𝒥 : OverGp Γ p]
@@ -449,8 +447,7 @@ lemma index_pPowMultiples (m : ℕ) : (pPowMultiples T m).index = (p ^ m) ^ finr
 that sends the class of a to ζ^a, where ζ is the primitive p^m-th root of unity chosen in
 `New.rootPowHom`. -/
 def zmodPowToUnits (m : ℕ) : QuotSpan (p ^ m : ℤ_[p]) →+ DiscreteUnits (PadicAlgCl p) :=
-  (rootPowHom (PadicAlgCl p) (p ^ m)).val.comp
-    (quotientSpanPowEquivZMod (p := p) m).toAddMonoidHom
+  (rootPowHom (PadicAlgCl p) (p ^ m)).val.comp (quotientSpanPowEquivZMod (p := p) m).toAddMonoidHom
 
 /-- Distinct classes modulo `p ^ m` give distinct powers of the chosen primitive root. -/
 lemma zmodPowToUnits_injective (m : ℕ) : Function.Injective (zmodPowToUnits (p := p) m) :=
@@ -492,8 +489,7 @@ lemma crysCocycles.continuous_comp [TopologicalSpace μ] (q : T →+ μ) (hq : �
   filter_upwards [eventually_eq_pow_smul h hx m] with u ⟨y, hy⟩ g
   simp [apply_mul hx, hy, hq]
 
-variable (e : ∀ (g : Γ) (x : T), q (ρ g x) = V.ρ g (q x))
-  (k : q.ker = pPowMultiples T m)
+variable (e : ∀ (g : Γ) (x : T), q (ρ g x) = V.ρ g (q x)) (k : q.ker = pPowMultiples T m)
 
 include e k in
 /-- For an additive map `q : T → V` that is equivariant (`e`) and has kernel `p ^ m T` (`k`), the

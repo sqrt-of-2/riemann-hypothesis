@@ -69,8 +69,7 @@ lemma fderiv_apply_eq_neg_of_eventually_eq_zero {F G : Type*} [NormedAddCommGrou
   -- Otherwise `δ` has no zero in a punctured neighbourhood of `0`.
   by_contra
   have h_ne_seq : ∀ᶠ k : ℕ in atTop, δ (↑k)⁻¹ ≠ 0 :=
-    tendsto_natCast_atTop_cobounded
-      (tendsto_inv₀_cobounded' (hδ.eventually_ne (by grind)))
+    tendsto_natCast_atTop_cobounded (tendsto_inv₀_cobounded' (hδ.eventually_ne (by grind)))
   exact h_zero.frequently h_ne_seq
 
 open Filter Submodule in
@@ -177,8 +176,7 @@ lemma AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt {f : AnalyticFami
   -- The torsion sections `b' ↦ ψ (b', k⁻¹ • T l b')`, `l` in the lattice, are still: their `k`-th
   -- multiple is the zero section over the base point, and multiplication by `k` is an immersion.
   have h_torsion (l : BallFibre E D.Index) (hl : l ∈ (m b).uniformisation.lattice) (k : ℕ)
-    (hk : k ≠ 0) :
-      IsFirstOrderConst ψ (b, (k : ℂ)⁻¹ • T l b) (v, (k : ℂ)⁻¹ • T' l) := by
+    (hk : k ≠ 0) : IsFirstOrderConst ψ (b, (k : ℂ)⁻¹ • T l b) (v, (k : ℂ)⁻¹ • T' l) := by
     have h_curve : HasFDerivAt (fun b' : BallBase D.Index ↦ (b', (k : ℂ)⁻¹ • T l b'))
         ((ContinuousLinearMap.id ℂ (BallBase D.Index)).prod ((k : ℂ)⁻¹ • fderiv ℂ (T l) b)) b :=
       (hasFDerivAt_id b).prodMk
@@ -387,8 +385,7 @@ lemma exists_arc (C : U.GraphClosure γ ν) (z : C.scheme.left) :
     Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField _ _ (specMap _ ≫ α), ?_⟩
   intro 𝔪 u a h_u
   -- The generic point of `α ≫ u` is the point of `a`.
-  refine .of_generic (?_ : U.family.IsPointOf 𝔪 a
-    (specMap V.valuationSubring.subtype ≫ α ≫ u.left))
+  refine .of_generic (?_ : U.family.IsPointOf 𝔪 a (specMap V.valuationSubring.subtype ≫ α ≫ u.left))
   rw [reassoc_of% h_start, ← comp_left, h_u]
   exact isPointOf_datumPoint
 

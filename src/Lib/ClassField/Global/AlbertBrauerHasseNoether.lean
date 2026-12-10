@@ -99,8 +99,7 @@ variable (Γ) in
 /-- If the field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`New.Ω`,
 the algebraic closure of `ℚ`) as complex conjugation (`New.IsComplexConj`: under some embedding
 `j : Ω →+* ℂ`, `j (c • x)` is the complex conjugate of `j x`). -/
-lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) :
-    ∃ c : Γ, IsComplexConj c := by
+lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) : ∃ c : Γ, IsComplexConj c := by
   -- An extension `j` of the real embedding to `Ω` and its conjugate agree on `K`, so they differ
   -- by an element `c` of `Γ`.
   let j : Ω →+* ℂ := lift Ω w.embedding
@@ -317,8 +316,7 @@ private lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
   -- The means are `1 - m g` or `-m g` with `m g : ℕ`, and the positive index is at most their sum
   -- times `[L : K]`, so every `m g` vanishes.
   choose m hm using exists_hasPrimeDensity_addChar_uniformizer (K := K) hW_open hW_pos
-  have h_le : (W.index : ℂ).re ≤
-      (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
+  have h_le : (W.index : ℂ).re ≤ (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
     index_re_le_sum_of_hasPrimeDensity L hW_open h_norm _ hm
   have h_pos : (0 : ℝ) < (∑ g, (finrank K L : ℂ) * ((if g = 0 then 1 else 0) - m g)).re :=
     (Nat.cast_pos.mpr Nat.card_pos).trans_le h_le
@@ -536,8 +534,7 @@ private lemma albert_brauer_hasse_noether_of_normal_prime (α : (unitsModule Γ)
     exists_ker_eq_of_isCyclic ⟨U, hU_open⟩ (isCyclic_of_prime_card (hp := ⟨h_prime⟩) rfl)
   obtain ⟨x, rfl⟩ : ∃ x : Kˣ, α = cyclicClass unitsRep χ (DiscreteUnits.ofBase Γ Ω (.ofMul x)) :=
     ((cyclicClass_spec χ).left α).mp h_res
-  have h_symbol (v : FinPlace K) :
-      abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 :=
+  have h_symbol (v : FinPlace K) : abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 :=
     v.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.mpr (h_dec v.isPlaceOver_placeOver)
   exact (cyclicClass_eq_zero_iff_norm (L := fixedFieldOf (ker χ)) x).mpr
     (exists_map_norm_eq_of_abelianLift_artinAt_eq_one (by rwa [finrank_fixedFieldOf]) h_conj

@@ -493,8 +493,7 @@ private lemma finIdeleAbs_eq_ideleNorm {F : Type*} [Field F] [NumberField F] (x 
 
 /-- For `a` a finite adele of `K`, the norm to `K` of its image in the adeles of `L` is
 `a ^ [L : K]`. -/
-lemma adeleNorm_finAdeleIncl (a : 𝔸f K) :
-    adeleNorm K L (finAdeleIncl K L a) = a ^ finrank K L := by
+lemma adeleNorm_finAdeleIncl (a : 𝔸f K) : adeleNorm K L (finAdeleIncl K L a) = a ^ finrank K L := by
   simpa only [adeleNorm, algebraMap_eq_finAdeleIncl, Fintype.card_fin] using
     norm_algebraMap_of_basis (adeleBasis (finBasis K L)) a
 

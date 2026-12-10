@@ -194,8 +194,7 @@ lemma exists_isCompact_enorm_integral_piKernel_le
     (h_cell v).measureReal_univ_le
   obtain ⟨s, hs, hx_good, hs_le⟩ := exists_fixer_shift_sum_enorm_sq_le X h_cell hφ_meas hφ_le
   have h_compact : IsCompact (Set.univ.pi A) := isCompact_univ_pi fun v ↦ (h_cell v).isCompact
-  refine ⟨Set.univ.pi A, s, h_compact, hs,
-    fun z hz hγz v _ ↦ hx_good v (z v) (hz v) (hγz v), ?_⟩
+  refine ⟨Set.univ.pi A, s, h_compact, hs, fun z hz hγz v _ ↦ hx_good v (z v) (hz v) (hγz v), ?_⟩
   rw [← ENNReal.pow_le_pow_left_iff two_ne_zero]
   calc
     _ = piKernelCoordNormSq X γ A φ s :=

@@ -250,8 +250,7 @@ lemma exists_normal_pow_mem_not_dvd_card (l : ℕ) [hl : Fact l.Prime] (U : Open
       S.Normal ∧ (z : G ⧸ (U : Subgroup G)) ^ l ^ j ∈ S ∧ ¬l ∣ Nat.card S := by
   -- The image of `z` in `G ⧸ U` has order `l ^ j * n` with `n` prime to `l`. Its power `z ^ l ^ j`
   -- generates a central subgroup `S` of order `n`.
-  obtain ⟨j, n, hn, h_order⟩ :
-      ∃ j n : ℕ, ¬l ∣ n ∧ orderOf (z : G ⧸ (U : Subgroup G)) = l ^ j * n :=
+  obtain ⟨j, n, hn, h_order⟩ : ∃ j n : ℕ, ¬l ∣ n ∧ orderOf (z : G ⧸ (U : Subgroup G)) = l ^ j * n :=
     WfDvdMonoid.max_power_factor (orderOf_pos _).ne' hl.out
   let S : Subgroup (G ⧸ (U : Subgroup G)) := zpowers (z ^ l ^ j)
   have hS_card : Nat.card S = n := by
@@ -517,8 +516,7 @@ lemma apply_restrictAlong_eq_of_inv_mul_mem [Fact l.Prime] (h_mul : IsMultiplica
   have hB : B.FiniteKilledFixedInj l ⊥ 1 0 :=
     ⟨hs.finite, hs.nsmul_eq_zero, by simp [TrivialOn], fun x y ↦ by simp⟩
   revert hs ht
-  refine devissage_induction (pow_one l) P ⊥ (fun g hg ↦ ⟨1, by simpa using hP_pow g hg⟩)
-    ?_ ?_ B hB
+  refine devissage_induction (pow_one l) P ⊥ (fun g hg ↦ ⟨1, by simpa using hP_pow g hg⟩) ?_ ?_ B hB
   · intro B _ hB_fixed hs ht
     have h_action (g : G) : B.ρ (s g) = B.ρ (t g) :=
       B.ρ.eq_iff.2 (LinearMap.ext (hB_fixed.trivialOn _ (h_st g)))

@@ -325,8 +325,7 @@ lemma exists_intVacuum_eq_sum_of_isThetaFunction [V.IsStd] {b : ℕ} (hb : p.Cop
   set M : ℂ := (b * b : ℕ) ^ card (InfinitePlace (P.E s) × n) with hM
   -- Apply the theta functional `V.θ` to `h_inversion`, then insert `h_average` in the vacuum.
   have h_values : ∑ i : Y, coeff i * V.vacElem (finVec (finiteImage (pt i))) = M := by
-    simpa [theta_rho, hF_value]
-      using congrArg V.θ h_inversion
+    simpa [theta_rho, hF_value] using congrArg V.θ h_inversion
   -- The values of the integral vacuum are integral and `M` is a power of `b`, prime to `p`.
   have h_coeff (i : Y) : ‖ιₚ (M⁻¹ * intVacuum V (finVec (finiteImage (pt i))))‖ ≤ 1 := by
     simpa [hM, hb.norm_natCast_eq_one] using norm_intVacuum_le_one

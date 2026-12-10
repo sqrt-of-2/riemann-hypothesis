@@ -127,8 +127,7 @@ finite Galois extension of `ℚ_ℓ`, there is a coefficient ring containing it 
 more than `c · e + 1` elements, where `e`, the valuation of `ℓ`, is the ramification index of the
 containing ring. -/
 lemma frequently_lt_card_residueField (c : ℕ) :
-    ∃ᶠ O : CoeffRing ℓ in Filter.atTop,
-      c * addVal O (ℓ : ↑O) + 1 < Nat.card (ResidueField O) := by
+    ∃ᶠ O : CoeffRing ℓ in Filter.atTop, c * addVal O (ℓ : ↑O) + 1 < Nat.card (ResidueField O) := by
   -- Adjoin to the field `K₀`, of degree `d`, a primitive root of unity of order `ℓ ^ k - 1`, where
   -- `c d k + 2 < ℓ ^ k`.
   refine Filter.frequently_atTop.2 ?_

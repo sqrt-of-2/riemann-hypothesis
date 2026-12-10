@@ -106,8 +106,7 @@ lemma det_twoPowDiagConj (hu : uᴴ = u.val⁻¹) :
     conjTranspose_one, one_mul, mul_one]
 
 /-- For unitary `u`, the inverse of `u* diag(2^f) u` is `u* diag(2^(-f)) u`. -/
-lemma inv_twoPowDiagConj (hu : uᴴ = u.val⁻¹) :
-    (twoPowDiagConj u f)⁻¹ = twoPowDiagConj u (-f) :=
+lemma inv_twoPowDiagConj (hu : uᴴ = u.val⁻¹) : (twoPowDiagConj u f)⁻¹ = twoPowDiagConj u (-f) :=
   inv_eq_left_inv (by simp only [twoPowDiagConj, hu, Pi.neg_apply, _root_.zpow_neg,
     mul_assoc, mul_inv_cancel_left_of_invertible, ← mul_assoc (diagonal _),
     diagonal_mul_diagonal, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zpow_ne_zero,
@@ -229,8 +228,7 @@ lemma norm_principalMinor_mul_gain_le (h : ℕ) (u : GL n ℂ) (l f : n → ℤ)
         if t ∈ Ioc (l i - h) (l i) then ‖u i j‖ ^ 2 * 2 ^ m else 1) ≤
       ‖principalMinor (twoPowDiagConj u f) (t ≤ l ·)‖ := by
   -- truncate `f` at its least value `f c` outside the minor; inside it `f ≤ f c - |m|`
-  obtain ⟨c, hc⟩ := exists_min_image ({k | l k < t} : Finset n) f
-    (ht.imp (by simp))
+  obtain ⟨c, hc⟩ := exists_min_image ({k | l k < t} : Finset n) f (ht.imp (by simp))
   have inside (k : n) : l c < l k → f k + |m| ≤ f c := hf k c
   let g : n → ℤ := f ⊓ fun _ : n ↦ f c
   -- `q` is `{j}` if `l i - h < t ≤ l i` and empty otherwise; `p` is the rest outside the minor
@@ -417,8 +415,7 @@ lemma integral_weightMinors_inv_mul_mul_weightMinors (hg : l.HasGap h) (a : Matr
   -- the function `g ↦ m_{-Λ}(a⁻¹ g)` is holomorphic of weight `-Λ`
   have h_hol : IsHolOfWeight 1 l (fun _ : Unit ↦ -l.compactForm.lowestKType)
       (fun g : Unit → USign 1 ↦ ∏ τ, weightMinors (-l.compactForm.lowestKType) (a⁻¹ * g τ)) 1 :=
-    isHolOfWeight_weightMinors hg.injective a⁻¹ (fun _ ↦ dom)
-      (by simp_all)
+    isHolOfWeight_weightMinors hg.injective a⁻¹ (fun _ ↦ dom) (by simp_all)
   simpa only [kTypeNormSq, univ_unique, PUnit.default_eq_unit, det_mul, det_nonsing_inv,
     Ring.inverse_eq_inv', ne_eq, mul_eq_zero, inv_eq_zero, ha,
     GeneralLinearGroup.det_ne_zero, or_self, not_false_eq_true, weightMinors_neg,
@@ -595,8 +592,7 @@ lemma orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) :
       [GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero])
   obtain ⟨F_int, F_orbit⟩ : Integrable (fun g : USign ε ↦ F g) ∧ ∫ g : USign ε, F g =
       (∫ k : USign (1 : n → ℤˣ), F k) - offOrbitIntegral l (signMatrix ε * diagTorus ε x) :=
-    integral_eq_sub_setIntegral_compl_openOrbit hg.injective ε
-      (fun y b hb ↦ by simp_all) F_cont
+    integral_eq_sub_setIntegral_compl_openOrbit hg.injective ε (fun y b hb ↦ by simp_all) F_cont
   -- For the signs `1` the group `K` is all of `U(n)`, with the same measure.
   have h_meas : MeasurePreserving (maxCompactU (1 : n → ℤˣ)).subtype (haarK 1) volume :=
     MonoidHom.measurePreserving (by fun_prop)
@@ -737,8 +733,7 @@ lemma exists_norm_offOrbitIntegral_le (hg : l.HasGap h) {o : n → ℤ}
       ho c a (by simpa only [hμ, Pi.neg_apply, neg_lt_neg_iff, hg.paramAddRho_lt_iff] using hac)
     have o_step : s * (o c + 1) ≤ s * o a := by gcongr
     have hsC : (0 : ℤ) ≤ ↑s - C := sub_nonneg.2 (Int.lt_of_toNat_lt hs).le
-    simp only [Pi.neg_apply, Pi.add_apply, Pi.smul_apply, Int.nsmul_eq_mul,
-      abs_of_nonneg hsC]
+    simp only [Pi.neg_apply, Pi.add_apply, Pi.smul_apply, Int.nsmul_eq_mul, abs_of_nonneg hsC]
     grind
   have apart : (h : ℤ) ≤ |(-μ) i - (-μ) j| := by grind [paramAddRho, hg.gap i j hij, Pi.neg_apply]
   have diag_eq : ‖weightMinors (-μ) (twoPowDiagConj 1 (-(s • o + e)))‖ =

@@ -134,8 +134,7 @@ namespace KummerChart
 /-- The letters of a Kummer chart: the multiplicative group of the field with p^f elements in
 O^♭. A letter i singles out the embeddings g of a ring of coefficients into ℂ_p with g(ζ) = θ([i]),
 [i] the Teichmüller lift; these are the embeddings above i, and φ^a sends [i] to [i^(p^a)]. -/
-def Letter : Type := (flatFq k.f)ˣ
-  deriving CommGroup, Finite, IsCyclic
+def Letter : Type := (flatFq k.f)ˣ deriving CommGroup, Finite, IsCyclic
 
 /-- The letters form a finite type. -/
 instance : Fintype Letter := .ofFinite _
@@ -375,8 +374,7 @@ lemma wittMap_mem_ainfLattice (F : L.Carrier →ₗ[O.O] L'.Carrier) :
 
 /-- Composing an invariant functional on `L'` with the map induced by `F` gives an invariant
 functional on `L`. -/
-lemma Hom.comp_wittMap_mem_forms {μ : L'.Functional} :
-    μ ∈ L'.forms → μ ∘ₗ F.wittMap ∈ L.forms := by
+lemma Hom.comp_wittMap_mem_forms {μ : L'.Functional} : μ ∈ L'.forms → μ ∘ₗ F.wittMap ∈ L.forms := by
   intro hμ t g
   -- `F.wittMap (1 ⊗ t) = 1 ⊗ F t`, and `F` commutes with `ρ g`.
   simpa [F.isIntertwining] using hμ (F t) g
@@ -419,8 +417,7 @@ lemma letterOp_pow_mk (n : ℕ) (a : WittCFlat) (t : Rep.of (overZp L.ρ)) :
     simp [letterOp, pow_succ', mulZeta, smul_smul, mul_comm]
 
 /-- x lies in the part at the letter i exactly when ζ acts on it as the Teichmüller lift ω(i). -/
-lemma mem_letterPart_iff_mulZeta :
-    x ∈ letterPart i ↔ L.mulZeta.wittMap x = k.letterTeich i • x :=
+lemma mem_letterPart_iff_mulZeta : x ∈ letterPart i ↔ L.mulZeta.wittMap x = k.letterTeich i • x :=
   sub_eq_zero.trans (inv_smul_eq_iff (g := k.letterTeich.toHomUnits i))
 
 /-- The ring S of the chart acts on W(C^♭) ⊗ L through its inclusion in A_inf. -/
@@ -461,8 +458,7 @@ lemma phi_pow_smul_letterTeich :
   change _ = (k.letterTeich ((i ^ p ^ l)⁻¹)).val
   rw [← inv_pow, map_pow, k.S.coe_pow]
   let a : flatFq k.f := (↑(i⁻¹ : (flatFq k.f)ˣ) : flatFq k.f)
-  have h_teich : (k.letterTeich i⁻¹).val =
-      teichmuller p (algebraMap (flatFq k.f) OFlat a) := by
+  have h_teich : (k.letterTeich i⁻¹).val = teichmuller p (algebraMap (flatFq k.f) OFlat a) := by
     exact map_teichmuller _ _ _
   simp_all
 
@@ -617,8 +613,7 @@ lemma comp_letterProj_mem_forms (h : μ ∈ L.forms) : μ ∘ₗ L.letterProj i 
   -- `μ` commutes with `g` on `fracSpan`, and `g` commutes with `letterProj i`
   let γ : k.galMonoid := ⟨inr g.val, g, rfl⟩
   have h_mk : γ.val • (DiagTensor.mk 1 t : L.Ambient) = DiagTensor.mk 1 (L.ρ g t) := by simp [γ]
-  change μ (L.letterProj i (DiagTensor.mk 1 (L.ρ g t))) =
-    γ • μ (L.letterProj i (DiagTensor.mk 1 t))
+  change μ (L.letterProj i (DiagTensor.mk 1 (L.ρ g t))) = γ • μ (L.letterProj i (DiagTensor.mk 1 t))
   rw [← h_mk, ← gal_smul_letterProj γ]
   exact form_gal_smul γ h (mem_saturateBy_of_mem (letterProj_mk_mem_ainfLattice t))
 

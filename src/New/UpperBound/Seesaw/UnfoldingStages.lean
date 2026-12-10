@@ -336,8 +336,7 @@ lemma formAdjoint_fromRows (A : Matrix ι ι' (𝔸 E)) (B : Matrix ι'' ι' (�
   have hJ : (flipSum V V'').J.map toAdele =
       (-(V.J.map toAdele)).fromBlocks 0 0 (V''.J.map toAdele) := by
     refine Matrix.ext fun a b ↦ ?_
-    rcases a with a | a <;> rcases b with b | b <;>
-      simp [flipSum, flipSpace, Space.sum]
+    rcases a with a | a <;> rcases b with b | b <;> simp [flipSum, flipSpace, Space.sum]
   rw [formAdjoint, formAdjoint, formAdjoint, hJ,
     Matrix.conjTranspose_fromRows_eq_fromCols_conjTranspose, Matrix.mul_fromCols,
     Matrix.fromCols_mul_fromBlocks]
@@ -731,7 +730,6 @@ noncomputable def unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s 
     [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) : New.G D.E (D.signsY (k + 1)) → ℂ :=
   (D.gradingY k hk).unfoldStep Y' (rankTwist (D.chainChar ϑ (k + 1))) (movedDatum ϑ ξ y k)
     (unfoldStageOn ϑ t φ ξ y k hk)
-
 
 /-- On `R_{k+1}`, the Bessel group of `D.gradingY (k + 1) hk`, the function `unfoldStageOn` of the
 unfolding is `γ ↦ 𝒲_{k+1} (γ g_{k+1})`, where `𝒲_{k+1}` is `unfoldStage` at `k` and

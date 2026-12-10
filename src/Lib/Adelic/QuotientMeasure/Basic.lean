@@ -835,8 +835,7 @@ lemma average_quotMeasure_eq_quotMean {F : B → ℂ} (hF : IsContPeriodic B₀ 
   -- `identDistrib_cutoffMeasure_comp` transports the distribution of an invariant function, here
   -- `mk`, along an equivariant measure preserving map, here the translation by `a`.
   set m : Measure (B ⧸ B₀) := (B₀.quotMeasure μ).map mk with hm
-  have h_translate (a : B) :
-      (B₀.quotMeasure μ).map (fun x : B ↦ (mk (a + x) : B ⧸ B₀)) = m := by
+  have h_translate (a : B) : (B₀.quotMeasure μ).map (fun x : B ↦ (mk (a + x) : B ⧸ B₀)) = m := by
     have h_equiv (γ : Multiplicative B₀) (x : B) : a + γ • x = γ • (a + x) :=
       add_left_comm a (γ.toAdd : B) x
     have h_mk_inv (γ : Multiplicative B₀) (x : B) : (mk (γ • x) : B ⧸ B₀) = mk x :=

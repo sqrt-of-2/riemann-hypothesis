@@ -79,8 +79,7 @@ lemma mem_spanStabilizer {γ : U J} :
 
 /-- If `(ν, 1)` lies in the dilation group of `X`, whose members `(g, c)` satisfy `g * X = c • X`,
 then `ν` fixes the columns of `X`. -/
-lemma mul_eq_self_of_mem_dilationGroup {ν : U J} (hν : (ν, 1) ∈ dilationGroup X) :
-    ν * X = X := by
+lemma mul_eq_self_of_mem_dilationGroup {ν : U J} (hν : (ν, 1) ∈ dilationGroup X) : ν * X = X := by
   obtain ⟨h_dilates, -⟩ := hν
   simpa using h_dilates
 

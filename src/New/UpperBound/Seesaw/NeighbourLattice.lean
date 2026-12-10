@@ -850,8 +850,7 @@ lemma card_awayLatticeQuotient_dvd (hπ : IsSplitSquarefree P (N : E) π)
       Nat.card (PairIndex X X'' × X' → Ô E ⧸ Ideal.span {β}) := by
   -- Reduce the conjugate of `κ̄ x` modulo `β`. If it is `0`, then `x` is `β̄ κ` times an integral
   -- matrix, hence integral.
-  have h_int (x : awayLattice X' hπ hκ) (i : PairIndex X X'' × X') :
-      star (κ i.1) * x.val i ∈ Ô E :=
+  have h_int (x : awayLattice X' hπ hκ) (i : PairIndex X X'' × X') : star (κ i.1) * x.val i ∈ Ô E :=
     star_mul_mem_of_mem_neighbourLattice hπ hκ x.property.2 x.property.1 i
   let reduction : awayLattice X' hπ hκ →+ PairIndex X X'' × X' → Ô E ⧸ Ideal.span {β} :=
     AddMonoidHom.mk' (fun x i ↦ Ideal.Quotient.mk _ (star ⟨_, h_int x i⟩)) fun x y ↦ by

@@ -374,8 +374,7 @@ lemma eventually_approx_sum_extendedCoord (y : BPlus) (m : ℕ) :
   exact c.exists_approx_sum_extendedCoord_of_dvd hw hy (p_pow_dvd_of_mem_pow (hN hF))
 
 /-- The Frobenius of B^+ maps S_B = `c.bicommutant` into itself. -/
-lemma frobEnd_mem_bicommutant {y : BPlus} (hy : y ∈ c.bicommutant) :
-    frobEnd y ∈ c.bicommutant := by
+lemma frobEnd_mem_bicommutant {y : BPlus} (hy : y ∈ c.bicommutant) : frobEnd y ∈ c.bicommutant := by
   -- `y = extendedCoord oneIndex y`, and `φ` maps the values of the coordinate, which lie in `S`,
   -- into `S`.
   rw [← c.extendedCoord_oneIndex_eq_self hy]

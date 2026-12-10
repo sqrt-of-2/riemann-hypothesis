@@ -253,8 +253,7 @@ lemma gram_add_border :
       u.toCols₂ᴴ * S.ratGram * u.toCols₂ := by
     simpa [h_link, sub_neg_eq_add, ← add_smul, show (2⁻¹ + 2⁻¹ : E) = 1 by norm_num] using
       gram_linkMatrix_mul h_orth h_orth 2⁻¹ (-2⁻¹)
-  have h_last :
-      (lastPair γ)ᴴ * S.ratGram * u.toCols₂ = zRowBlockDiagonal (S.ratMiddle E) * v := by
+  have h_last : (lastPair γ)ᴴ * S.ratGram * u.toCols₂ = zRowBlockDiagonal (S.ratMiddle E) * v := by
     rw [framePair_last_eq_zRowBlockDiagonal_mul, Matrix.mul_assoc, h_link]
   rw [← h_half, h_last, linkMetric]
   simp [fromBlocks_smul, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul]
@@ -345,8 +344,7 @@ lemma submoduleIndex_colLattice_dvd_preimageLattice {μ : Type}
     {α β : Type} [Fintype α] [Fintype β]
     {M : Matrix μ α (𝔸f E)} {P : Matrix μ β (𝔸f E)}
     (h_span : ∀ x : β, P.col x ∈ colSpan M) :
-    submoduleIndex (colLattice (Ô E) M)
-        (intVectors (Ô E) μ ⊓ (colSpan P).restrictScalars (Ô E)) ∣
+    submoduleIndex (colLattice (Ô E) M) (intVectors (Ô E) μ ⊓ (colSpan P).restrictScalars (Ô E)) ∣
       submoduleIndex (intVectors (Ô E) α) (preimageLattice (Ô E) M) := by
   refine submoduleIndex_dvd_of_le (M.mulVecLin.restrictScalars (Ô E))
     (fun x hx ↦ ⟨x, hx, rfl⟩) fun x ⟨hx_int, hx_span⟩ ↦ mem_sup_left ?_
@@ -419,8 +417,7 @@ lemma torsionIndex_dvd_submoduleIndex
     exact sub_mem ⟨y, hy, rfl⟩ (h_correction (hk.mulVec hy))
   · rintro _ ⟨hx, y, rfl⟩
     rw [mulVecLin_apply, h_class y]
-    refine add_mem (mem_sup_right (h_correction hx))
-      (mem_sup_left ⟨P *ᵥ y, ⟨?_, y, rfl⟩, rfl⟩)
+    refine add_mem (mem_sup_right (h_correction hx)) (mem_sup_left ⟨P *ᵥ y, ⟨?_, y, rfl⟩, rfl⟩)
     rw [← mulVec_mulVec]
     exact hq.isIntMatrix_coord.mulVec hx
 

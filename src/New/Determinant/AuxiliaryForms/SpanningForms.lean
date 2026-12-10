@@ -371,8 +371,7 @@ lemma sqrt_weylNormSq_lastPathKernel_le (σ : ℂ ≃+* ℂ) (S : EdgeTuple (1 :
         (q.1, q.2.val) ≤
         D.natB * D.r ^ 4 :=
     (single_le_sum (by simp) (mem_univ q)).trans
-      (h_liftWeight.1.sum_diagramWeight_eq_boxes.trans_le
-        (boxes_lastPathColumns_le_natB_mul z hj))
+      (h_liftWeight.1.sum_diagramWeight_eq_boxes.trans_le (boxes_lastPathColumns_le_natB_mul z hj))
   grw [le_abs_self (log (‖σ 1‖ ^ 2 / P.bigOmega D.towerExp)), one_mul, h_row]
   gcongr
   -- 'le_of_hasLogBound' uses these two bounds for the ranks as local instances.
@@ -429,8 +428,7 @@ private lemma lastPathPeriod_const_le :
   let G : ℝ := exp (D.x ^ 99 * D.b ^ 2)
   let C : ℕ := ((D.natB * D.r ^ 4) ^ (D.natB * D.r ^ 4)) ^ 3
   have h_prod (z : Bool) (k : ℕ) (hk : k ≤ D.m + 1) :
-      ∏ j ∈ range k, (Nat.card (StdClasses (lastPathLevel (1 : D.MFoldTwist) z j)) : ℝ) ≤
-        G ^ k :=
+      ∏ j ∈ range k, (Nat.card (StdClasses (lastPathLevel (1 : D.MFoldTwist) z j)) : ℝ) ≤ G ^ k :=
     calc _ ≤ ∏ _j ∈ range k, G := by
           gcongr with j hj
           exact D.card_stdClasses_lastPathLevel_le z
@@ -608,14 +606,12 @@ lemma mem_embValRing_of_dualPairing_eq_dualHook_mul {p : ℕ} [Fact p.Prime] [Pa
   have h_coord : (D.dualHook : ℂ) * ζ i = D.dualHook * a := (congrFun (hC ζ) i).symm.trans h_pair
   simp_all
 
-
 /-- Let `σ` be an automorphism of `ℂ`, `ζ` a vector of the weight on `Y_m` and `K ≥ 0`. Suppose that
 for each `v : D.DualVector`, the `σ`-conjugate of the pairing `v ⬝ᵥ dualPairing *ᵥ ζ` has absolute
 value at most `K * √(weylNormSq (σ ∘ v))`. Then `weylNormSq (σ ∘ ζ) ≤ K ^ 2`. -/
 lemma weylNormSq_le_of_dualPairing (σ : ℂ ≃+* ℂ) {ζ : WeylIndex (D.Y D.m) D.columnsY → ℂ} {K : ℝ}
     (hK : 0 ≤ K)
-    (hζ : ∀ v : D.DualVector,
-      ‖σ (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ζ)‖ ≤ K * √(weylNormSq (σ ∘ v))) :
+    (hζ : ∀ v : D.DualVector, ‖σ (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ζ)‖ ≤ K * √(weylNormSq (σ ∘ v))) :
     weylNormSq (σ ∘ ζ) ≤ K ^ 2 := by
   -- The squared norm of `σ ∘ ζ` is its pairing with a vector `w` of the same norm.
   obtain ⟨w, hw_norm, hw_pair⟩ : ∃ w : D.DualVector, weylNormSq w = weylNormSq (σ ∘ ζ) ∧
@@ -719,8 +715,7 @@ lemma integral_lastPathConjDelta_mul (y : D.principalForms (D.spaceY 0)) :
         ofAlgForm (-D.paramY D.m) (D.signsY D.m) (lastPathDelta ϑ x v).val := rfl
     let B (g : Gf D.E (D.Y D.m)) : (WeylIndex (D.Y D.m) D.columnsY → ℂ) →ₗ[ℂ] ℂ :=
       (dotProductBilin ℂ ℂ).compl₂ (D.dualPairing.map (↑)).mulVecLin ((lastPathDelta ϑ x v).1.1 g)
-    have h_f : (fun g ↦ B g ((D.lowerChain ϑ y).val g)) = f :=
-      funext fun g ↦ by simp [B, f, L]
+    have h_f : (fun g ↦ B g ((D.lowerChain ϑ y).val g)) = f := funext fun g ↦ by simp [B, f, L]
     refine (MeasureTheory.integral_congr_ae (.of_forall fun (g : New.G D.E (D.signsY D.m)) ↦
       congrArg₂ (· * ·) (congrFun h_delta g) (congrFun h_chain g))).trans ?_
     rw [← h_f]

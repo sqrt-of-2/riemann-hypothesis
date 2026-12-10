@@ -328,8 +328,7 @@ abbrev cmEmbedding {E : Type} [Field E] [CMType E] : E →+* InfinitePlace E →
 
 variable {E : Type} [Field E] [CMType E] (β : Matrix n n E) in
 /-- The action of a matrix `β` over `E` on `(E ⊗ ℝ)ⁿ`: `Φ_v(β)` at the infinite place `v`. -/
-abbrev realVecAction :
-    (n → InfinitePlace E → ℂ) →ₗ[InfinitePlace E → ℂ] n → InfinitePlace E → ℂ :=
+abbrev realVecAction : (n → InfinitePlace E → ℂ) →ₗ[InfinitePlace E → ℂ] n → InfinitePlace E → ℂ :=
   (β.map cmEmbedding).mulVecLin
 
 /-- The additive map `Eⁿ → (∏_v ℂ)ⁿ` applying the CM embedding `x ↦ (Φ_v(x))_v` to each

@@ -116,9 +116,7 @@ lemma isCompact_setOf_le_ideleAbs {C : Set (𝔸 E)} (hC : IsCompact C) {c : ℝ
   rintro a ⟨ha, h_abs⟩
   obtain ⟨ξ, hξ, b, hb, h_eq⟩ :=
     exists_mul_twoAtInfinity_pow_mul_eq_toAdele (by grw [← h_abs, ← div_lt_iff₀' hc, hN])
-  have h_inv : a⁻¹.val = t * (b * toAdele ξ⁻¹) :=
-    Units.inv_eq_of_mul_eq_one_right
-      (by grind)
+  have h_inv : a⁻¹.val = t * (b * toAdele ξ⁻¹) := Units.inv_eq_of_mul_eq_one_right (by grind)
   exact ⟨ha, ⟨b * toAdele ξ⁻¹,
     mul_mem_mul hb (mem_image_of_mem _ ⟨_, mem_image_of_mem _ ha, b, hb, h_eq⟩),
     congrArg MulOpposite.op h_inv.symm⟩⟩
@@ -627,8 +625,7 @@ lemma Space.encard_profileBases_mul_le_lintegral {N : Set (GL n (𝔸 E))} {x : 
     (h_basis : ∀ g : G E s, ∀ Z ∈ profileBases N x (V.move g).x,
       r (Z.valᴴ * V.J * Z.val) ∈ profileBases N x (V.move (A (Z.valᴴ * V.J * Z.val))).x)
     (h_gram_basis : ∀ g : G E s, ∀ Z ∈ profileBases N x (V.move g).x,
-      (r (Z.valᴴ * V.J * Z.val)).valᴴ * V.J * (r (Z.valᴴ * V.J * Z.val)).val =
-        Z.valᴴ * V.J * Z.val)
+      (r (Z.valᴴ * V.J * Z.val)).valᴴ * V.J * (r (Z.valᴴ * V.J * Z.val)).val = Z.valᴴ * V.J * Z.val)
     (w : ℝ≥0∞) (g : G E s) :
     (profileBases N x (V.move g).x).encard * w ≤
       ∫⁻ γ : V.Γ, ∑' T : 𝒯,

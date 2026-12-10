@@ -737,8 +737,7 @@ structure FrameProperties (L : JumpLattice O) : Prop where
   mem_smul_kisinAinf_of_forall_crysForms :
     ∀ d : Ainf, (∀ {m : ℕ} {r : Ainf}, ainfToBPlus d ∣ ainfToBPlus (k.E.val ^ m * r) → d ∣ r) →
       ∀ x ∈ L.kisinAinf, ∀ n : ℕ,
-        (∀ μ ∈ L.crysForms, k.E.val ^ n • μ x ∈ BPlus ∙ algebraMap Ainf BdR d) →
-          x ∈ d • L.kisinAinf
+        (∀ μ ∈ L.crysForms, k.E.val ^ n • μ x ∈ BPlus ∙ algebraMap Ainf BdR d) → x ∈ d • L.kisinAinf
   /-- (f) `τ ^ a` carries `L.kisinAinf` into `L.ainfLattice`. -/
   tau_pow_smul_mem_ainfLattice : ∀ x ∈ L.kisinAinf, tau ^ L.jumpBound • x ∈ L.ainfLattice
   /-- (g) `τ ^ a` carries `L.ainfLattice` into `L.kisinAinf`. -/
@@ -884,8 +883,7 @@ S-linear endomorphism of B^+ preserving the image of A_max. Then `μ` vanishes o
 the chosen topological basis of `Ainf` over S, i.e. the coordinate that is the identity on S. -/
 lemma apply_sum_sub_coord₀_smul_eq_zero_of_mem_crysForms {μ : L.Functional} {ι : Type} [Fintype ι]
     {v : ι → L.Ambient} (hv_mem : ∀ i : ι, v i ∈ L.kisinModule) {u : ι → Ainf} {n : ℕ}
-    (h_val : ∃ s ∈ k.bicommutant,
-      k.E.val ^ n • μ (∑ i : ι, u i • v i) = algebraMap BPlus BdR s)
+    (h_val : ∃ s ∈ k.bicommutant, k.E.val ^ n • μ (∑ i : ι, u i • v i) = algebraMap BPlus BdR s)
     (hμ : μ ∈ L.crysForms) :
     μ (∑ i : ι, (u i - algebraMap k.S Ainf (k.coord₀ (u i))) • v i) = 0 := by
   -- Both the given scaled value and the power of `E` lie in `valueField 0`.

@@ -56,8 +56,7 @@ lemma TestFunction.conjugate_apply (j : Γ →ₜ* G) (g : Γ) (f : TestFunction
 
 /-- The action of `Γ` on the test functions on `G` by conjugation through `j` is smooth: every test
 function is fixed by the elements of a neighbourhood of `1`. -/
-instance TestFunction.isSmoothRep_conjugate (j : Γ →ₜ* G) :
-    IsSmoothRep (conjugate j) where
+instance TestFunction.isSmoothRep_conjugate (j : Γ →ₜ* G) : IsSmoothRep (conjugate j) where
   eventually_fixed f :=
     ((j.continuous.prodMk j.continuous).tendsto' 1 1 (Prod.ext (map_one j) (map_one j))).eventually
       (IsSmoothRep.eventually_fixed (ρ := TestFunction.translate) f)

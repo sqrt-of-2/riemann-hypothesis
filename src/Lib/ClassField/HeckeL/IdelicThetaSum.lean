@@ -73,8 +73,7 @@ namespace New.ZetaIntegral
 def principalIdeles (K : Type*) [Field K] [NumberField K] : Subgroup ((mixedSpace K)ˣ × (𝔸f K)ˣ) :=
   ((Units.map (mixedEmbedding K).toMonoidHom).prod principalIdele).range
 
-variable {K : Type*} [Field K] [NumberField K]
-  (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
+variable {K : Type*} [Field K] [NumberField K] (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
 
 /-- The module of an idele, a homomorphism to ℝ: the absolute value of the norm to ℝ of its
 infinite part times the module `New.finIdeleAbs` of its finite part. -/
@@ -426,8 +425,7 @@ private lemma abs_integral_sub_thetaSum_le {R t l : ℝ} (hr_pos : 0 < r) (hr : 
     rw [← h_module]
     exact ((measurePreserving_idele_mul (b * γ.val)).hasLaw.integral_comp (by fun_prop)).symm
   rw [h_change]
-  calc |(∫ x, f ρ x) - thetaSum d (r / 3) b|
-      ≤ R * t * thetaSum d r b := h_bound
+  calc |(∫ x, f ρ x) - thetaSum d (r / 3) b| ≤ R * t * thetaSum d r b := h_bound
     _ ≤ R * t * |thetaSum d r b| := mul_le_mul_of_nonneg_left (le_abs_self _) (mul_pos hR ht).le
 
 /-- The principal ideles are discrete. Let `0 < r < 1` and let `thetaSum d ρ b` be the sum of the

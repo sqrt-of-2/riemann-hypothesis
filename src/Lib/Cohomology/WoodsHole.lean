@@ -135,8 +135,7 @@ from `hodgeTateMap_cup`. -/
 private lemma hodgeTateMap_scaledGraph_baseChange_cross {p : ℕ} [EmbeddedInQpBar p k] :
     hodgeTateMap (N := freeAb W) d
         (H.map hodgeCoeff (freeAb.map (scaledGraph t f g)) d
-          (HodgeH.baseChange (HodgeH.map (freeAb.prod X X)
-            (cup exteriorAlg.mulPairing x y e :)))) =
+          (HodgeH.baseChange (HodgeH.map (freeAb.prod X X) (cup exteriorAlg.mulPairing x y e :)))) =
       ∑ j ∈ range (d + 1), t ^ j •
         PairH.map (freeAb.map (lift (𝟙 W) (𝟙 W)) ≫ freeAb.prod W W)
           ((d.choose j • (-1 : k) ^ ((q + j) * (d - j)) •

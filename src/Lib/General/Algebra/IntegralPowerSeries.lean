@@ -94,8 +94,7 @@ variable {σ : Type*} {R S : Type*} [CommRing R] [CommRing S] {p : ℕ} [Fact p.
 
 /-- A power series `f` in one variable over `ℂ_[p]` comes from a series over the ring of integers
 `valRingCp p` if and only if all its coefficients have norm at most one. -/
-lemma mem_range_seriesToCp {f : ℂ_[p]⟦X⟧} :
-    f ∈ seriesToCp.range ↔ ∀ n : ℕ, ‖f.coeff n‖ ≤ 1 := by
+lemma mem_range_seriesToCp {f : ℂ_[p]⟦X⟧} : f ∈ seriesToCp.range ↔ ∀ n : ℕ, ‖f.coeff n‖ ≤ 1 := by
   constructor
   · rintro ⟨g, rfl⟩ n
     exact (g.coeff (Finsupp.single () n)).property

@@ -183,8 +183,7 @@ lemma exists_mem_of_orbit_reps {κ : Sort*} {x : κ → X}
       V.ρ a (m j) - z a = V.ρ b (m j) - z b := by
     have h_fixes : (b⁻¹ * a) • x j = x j := by rw [mul_smul, hab, inv_smul_smul]
     have h_cocycle : z a = z b + V.ρ b (z (b⁻¹ * a)) := by rw [← hz_cocycle, mul_inv_cancel_left]
-    rw [h_cocycle, h_stab j _ h_fixes, map_sub, ← mul_apply_eq_comp, ← map_mul,
-      mul_inv_cancel_left]
+    rw [h_cocycle, h_stab j _ h_fixes, map_sub, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
     grind
   obtain ⟨i, s, hs⟩ : ∃ (i : X → κ) (s : X → G), ∀ y : X, s y • x (i y) = y := by
     simpa only [Classical.skolem] using exists_rep
@@ -895,8 +894,7 @@ theorem IsLargeLevel.SplitPlaces.exists_powerResidueSymbols (γ : ι → G)
     (Submodule.mem_inf.mp y.prop).right
   let b : IsLargeLevel.fixedSUnits N U →+ ι → ZMod m :=
     .mk' (fun y i ↦ (κ ⟨y, h_fix y⟩).val ⟨s.φ i, (s.isFrob i).right⟩) fun y y' ↦ funext fun i ↦
-      congrArg (fun c ↦ c.val ⟨s.φ i, (s.isFrob i).right⟩)
-        (κ.map_add ⟨y, h_fix y⟩ ⟨y', h_fix y'⟩)
+      congrArg (fun c ↦ c.val ⟨s.φ i, (s.isFrob i).right⟩) (κ.map_add ⟨y, h_fix y⟩ ⟨y', h_fix y'⟩)
   have hb : ∀ (y : ↥(fixedSUnits N U)) (r : DiscreteUnits Ω), m • r = ↑y → ∀ i : ι,
       (rootPowHom Ω m).val (b y i) = unitsRep (s.φ i) r - r :=
     fun y r hr i ↦ hκ _ r hr _

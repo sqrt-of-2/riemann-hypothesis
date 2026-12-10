@@ -654,9 +654,7 @@ lemma specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow {n r m τ : ℕ} (hm
       T.specializeShallow r x (T.polyAction g⁻¹ (X v)) = X v - C (T.entryFormValue hm x y v) :=
     T.exists_specializeShallow_polyAction_X_eq_sub hm y
   refine T.map_polyOfCoeffs_mem_pow_of_mem_deepForms hF _ _ g fun v ↦ ?_
-  obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v
-  · simp_all
-  · simp_all
+  obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v <;> simp_all
 
 /-- Let `K` have characteristic `p` and `2 r ≤ k`. A non-zero `F` in `T.deepForms k n r τ` has
 `F β ≠ 0` for a monomial `β` of weight at least `τ`. The weight is the sum over the variables of the
@@ -693,8 +691,7 @@ theorem exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
     simpa [κ] using T.prod_deepOrder_le hm
   let f : MvPolynomial (Fin k × ZMod N) L := T.specializeShallow r x (polyOfCoeffs F)
   have h_ne : f ≠ 0 := T.specializeShallow_polyOfCoeffs_ne_zero r hx hF_ne
-  have h_order (y : Fin r × Fin (m + 1) → ResidueField W) :
-      f ∈ vanishingIdeal L {point y} ^ τ :=
+  have h_order (y : Fin r × Fin (m + 1) → ResidueField W) : f ∈ vanishingIdeal L {point y} ^ τ :=
     T.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow hm x hF y
   obtain ⟨α, hα, h_cost⟩ : ∃ α ∈ f.support, τ ≤ cost α :=
     exists_le_weight_of_mem_vanishingIdeal_pow κ hκ point (T.entryFormValue_injective hm hx) h_card

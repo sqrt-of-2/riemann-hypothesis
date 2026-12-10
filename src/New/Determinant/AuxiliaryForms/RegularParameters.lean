@@ -50,8 +50,7 @@ and `i`, then `κ` has at most `card Φ * card n * β` boxes in columns of heigh
 lemma boxes_le_card_mul_of_isHCParam {κ : Φ → ℕ → ℕ} {e : Φ → ℤ}
     (hl : IsHCParam κ e l) {β : ℕ} (hβ : ∀ (w : Φ) (i : n), |l w i| ≤ β) :
     boxes κ (Fintype.card n) ≤ Fintype.card Φ * Fintype.card n * β := by
-  simpa only [TauCeti.boxesBelow_def] using
-    TauCeti.sum_boxesBelow_le (isHCParam_iff.mp hl) hβ
+  simpa only [TauCeti.boxesBelow_def] using TauCeti.sum_boxesBelow_le (isHCParam_iff.mp hl) hβ
 
 /-- Let `n` be nonempty. If `l` is twice the Harish-Chandra parameter of the weight `(κ, e)` and
 `|l w i| ≤ β` for all `i`, then the power of the determinant at `w` satisfies `|e w| ≤ β`. -/

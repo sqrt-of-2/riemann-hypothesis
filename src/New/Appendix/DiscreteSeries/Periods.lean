@@ -94,8 +94,7 @@ lemma norm_le_two_mul_re_add {p t : ℝ} {z : ℂ} (hp : 0 ≤ p) (hz : ‖z - p
 
 private lemma laplace_radius_bounds {T ρ : ℝ} (hT : 1 ≤ T) (hρ : T * ρ = 1e-13) :
     0 < ρ ∧ ρ ≤ 1e-13 := by
-  have hpos : 0 < ρ := (mul_pos_iff_of_pos_left (zero_lt_one.trans_le hT)).1
-    (by rw [hρ]; norm_num)
+  have hpos : 0 < ρ := (mul_pos_iff_of_pos_left (zero_lt_one.trans_le hT)).1 (by rw [hρ]; norm_num)
   exact ⟨hpos, (le_mul_of_one_le_left hpos.le hT).trans_eq hρ⟩
 
 /-- If `T ≥ 1`, `T ρ = 10⁻¹³` and `h ≥ 10³⁰ T³`, then `(1 + ρ²) ^ (-h) ≤ exp (-100 T) ^ 4`. -/
@@ -389,8 +388,7 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add (h_datum : IsLaplaceDat
   · -- Away from the maximal compact subgroups the gap makes the value itself small.
     have h_small : ‖l.laplaceIntegrand k j φ s‖ ≤ rexp (-100 * T) :=
       h_datum.norm_laplaceIntegrand_le_of_far hl hk hT_one hρ hh h_far
-    linarith [exp_nonneg (-100 * T),
-      neg_le_of_abs_le (abs_re_le_norm (l.laplaceIntegrand k j φ s))]
+    linarith [exp_nonneg (-100 * T), neg_le_of_abs_le (abs_re_le_norm (l.laplaceIntegrand k j φ s))]
 
 end Cone
 

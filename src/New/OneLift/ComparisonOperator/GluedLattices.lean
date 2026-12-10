@@ -124,8 +124,7 @@ lemma atPlace_twistPlace_eq_one [DecidableEq n]
   -- Neither `S.twistPlace i` nor its conjugate is one of the places `S.chosenPlace j`.
   have h_ne (j : S.ChosenIndex) :
       S.chosenPlace j ≠ S.twistPlace i ∧ S.chosenPlace j ≠ star (S.twistPlace i) :=
-    ⟨fun h ↦ Sum.inl_ne_inr (h_inj (a₁ := inl j) (a₂ := inr i) h),
-      (h_conj (inr i) (inl j)).symm⟩
+    ⟨fun h ↦ Sum.inl_ne_inr (h_inj (a₁ := inl j) (a₂ := inr i) h), (h_conj (inr i) (inl j)).symm⟩
   simp_all
 
 /-! ### The splitting and the generator `ϖ` -/
@@ -841,8 +840,7 @@ lemma exists_isGlued [Fintype a] (s : Matrix a N O.chosenModulusSq.ResidueRing) 
       simpa [G, glueMatrix, apply_ite, Matrix.mul_apply, inclMatrix, diagonal_apply, mul_sub,
         Matrix.one_apply, sub_eq_zero] using
         congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
-    obtain ⟨Y, hY⟩ : ∃ Y : V.congruenceGroup,
-        Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
+    obtain ⟨Y, hY⟩ : ∃ Y : V.congruenceGroup, Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
       simpa only [sub_sub_cancel] using V.exists_congruenceGroup_inv_eq_one_sub h_one
     refine ⟨Y, (h_blockNormalised_iff x Y).2 ⟨hY.symm, hx⟩,
       fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩

@@ -298,8 +298,7 @@ embedding `Φ v`, the entries of the adjugate of `Y` have norm at most
 `S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. -/
 lemma IsNear.norm_adjugate_paddedLeading_le [S.IsAdmissible] {γ : S.G E} (h_near : S.IsNear γ)
     (j : Fin (𝔰.ϱ + 2)) (v : InfinitePlace E) (k l : Fin (𝔰.ϱ + 1)) :
-    ‖Φ v ((paddedLeading j (S.frameProducts γ)).adjugate k l)‖ ≤
-      S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) := by
+    ‖Φ v ((paddedLeading j (S.frameProducts γ)).adjugate k l)‖ ≤ S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) := by
   have h_entry (i m : Fin (𝔰.ϱ + 1)) :
       ‖(Φ v).mapMatrix (paddedLeading j (S.frameProducts γ)) i m‖ ≤ S.b ^ (134 * 𝔰.n) := by
     rw [RingHom.mapMatrix_apply, map_apply, paddedLeading, of_apply]
@@ -329,15 +328,13 @@ lemma HasCellRank.exists_frameImage_one_mulVec_eq
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     ∃ w : Fin (𝔰.ϱ + 1) → E,
-      frameImage 1 *ᵥ w =
-        frameImage γ *ᵥ (paddedLeading j (S.frameProducts γ)).adjugate.col k := by
+      frameImage 1 *ᵥ w = frameImage γ *ᵥ (paddedLeading j (S.frameProducts γ)).adjugate.col k := by
   set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
   obtain ⟨w, hw⟩ : ∃ w : Fin (𝔰.ϱ + 1) → E, frameImage 1 *ᵥ w = frameImage γ *ᵥ Y⁻¹.col k :=
     h.exists_shared_frame_vector hk
   obtain ⟨-, h_minor, -⟩ := h
   have h_det : Y.det ≠ 0 := by rwa [det_paddedLeading]
-  have h_adj : Y.det • Y⁻¹.col k = Y.adjugate.col k := by
-    simp [Matrix.inv_def, h_det]
+  have h_adj : Y.det • Y⁻¹.col k = Y.adjugate.col k := by simp [Matrix.inv_def, h_det]
   exact ⟨Y.det • w, by rw [← h_adj, mulVec_smul, mulVec_smul, hw]⟩
 
 /-- Left multiplication by an element `u` of `besselU0`, the unipotent elements that fix each vector
@@ -511,8 +508,7 @@ variable {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {Z : Matrix (Fin (𝔰.ϱ 
 
 /-- The elements of `E` that are integral at every finite place, the preimage of the ring `Ô E` of
 integral finite adeles, form a subring stable under conjugation. -/
-lemma isStarStable_comap_Ô :
-    IsStarStable ((Ô E).comap (algebraMap E (𝔸f E))) :=
+lemma isStarStable_comap_Ô : IsStarStable ((Ô E).comap (algebraMap E (𝔸f E))) :=
   ⟨fun hx ↦ by simpa using star_mem_Ô hx⟩
 
 /-- The modulus `S.frameModulus j Z`, which is `M * det (Y * Yᴴ)` with `M = S.M` and `Y` the first

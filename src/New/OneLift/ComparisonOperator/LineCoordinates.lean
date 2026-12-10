@@ -512,8 +512,7 @@ lemma prod_sum_norm_sq_le_M_pow (j : D.LiftIndex) {h : ℕ} (h_rest : D.posRank 
   have h_cols : card (Fin (D.posRank j - h) ⊕ AddedIndex j) ≤ 12 * D.m + 1 := by
     grind [card_sum, Fintype.card_fin]
   -- Each column has squared length at most `(r + 11 m + 1) M ^ 8 ≤ M ^ 9`.
-  have h_col (b : Fin (D.posRank j - h) ⊕ AddedIndex j) :
-      ∑ a, ‖Z a b‖ ^ 2 ≤ (D.M ^ 9 : ℝ) := calc
+  have h_col (b : Fin (D.posRank j - h) ⊕ AddedIndex j) : ∑ a, ‖Z a b‖ ^ 2 ≤ (D.M ^ 9 : ℝ) := calc
     _ ≤ ∑ _a : Fin (2 * D.m) ⊕ FirstFactorIndex j, (D.M ^ 4 : ℝ) ^ 2 :=
         sum_le_sum fun a _ ↦ pow_le_pow_left₀ (norm_nonneg _) (hZ a b) 2
     _ = (D.r + 11 * D.m + 1 : ℕ) * (D.M ^ 4 : ℝ) ^ 2 := by simp_all

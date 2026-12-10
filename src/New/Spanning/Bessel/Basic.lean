@@ -275,8 +275,7 @@ theorem norm_add_one_le_of_mem_frameBox (h_box : y ∈ frameBox M) (hM_one : 1 �
     _ ≤ 1 + ‖A * (1 - 𝔰.J₁)‖ * ‖A‖ := by grw [norm_add_le, norm_J₁, norm_mul_le, norm_star]
     _ ≤ (1 + (4 * 𝔰.ϱ + 2) * M) * ‖A‖ := by nlinarith
   -- Cancel `‖A‖`; then `1 + (4 ϱ + 2) M + 1 ≤ 8 (ϱ + 1) M` as `M ≥ 1`.
-  grw [← U.norm_inv, ← hA,
-    le_of_mul_le_mul_right h_sq (by linarith)]
+  grw [← U.norm_inv, ← hA, le_of_mul_le_mul_right h_sq (by linarith)]
   nlinarith
 
 /-- Cauchy–Schwarz for the form `h` with matrix `J₁`: `|h(v, w)| ≤ ‖v‖ * ‖w‖`. -/
@@ -709,8 +708,7 @@ lemma middleGram_submatrix_besselFrame (N : R) :
     (𝔰.middleGram N).splitGram.submatrix 𝔰.besselFrame 𝔰.besselFrame = single 𝔰.top 𝔰.top (-N) := by
   ext a b
   cases a using lastCases <;> cases b using lastCases <;>
-    simp [Shape.besselFrame, Shape.Form.splitGram, Shape.middleGram,
-      (castSucc_ne_last _).symm]
+    simp [Shape.besselFrame, Shape.Form.splitGram, Shape.middleGram, (castSucc_ne_last _).symm]
 
 /-- Let `N` be self-adjoint in the commutative star ring `R`, let h be the form of ϱ hyperbolic
 planes and the middle block diag(1, …, 1, −N), and let `γ` be an isometry of h. The Gram matrix of
@@ -945,8 +943,7 @@ structure IsCutPair (b : ℝ) (f : ℕ) (rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ
   lintegral_sq_sub_le : ∫⁻ y : 𝔰.G₁, ‖W .cut y - W .full y‖ₑ ^ 2 ∂besselQuotMeasure ≤
     .ofReal (b⁻¹ ^ (𝔰.r ^ 3 * f)) ^ 2 * card I
   /-- The cut changes W only where the length exceeds half the radius of `InCut`. -/
-  lt_besselLength_of_ne (y : 𝔰.G₁) :
-    W .cut y ≠ W .full y → b ^ (6 * 𝔰.n + 2) / 2 < besselLength y
+  lt_besselLength_of_ne (y : 𝔰.G₁) : W .cut y ≠ W .full y → b ^ (6 * 𝔰.n + 2) / 2 < besselLength y
   /-- W and W♭ decay in the length, below a common integrable majorant. -/
   exists_majorant : ∃ (A : 𝔰.G₁ → ENNReal) (a : ENNReal), IsDecayMajorant b f W A a
 

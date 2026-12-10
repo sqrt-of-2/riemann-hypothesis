@@ -160,8 +160,7 @@ private lemma hasPeakCharts_of_hasGoodReduction
       congrArg (fun f ↦ v (f 0)) (x.thetaShift_thetaCoord (frameTorsionClass_ratLift l.val) j)
   -- Hence the coordinate `k` is at least as large as the coordinate `i ω`, so that their quotient
   -- `p ω k` is a unit of the valuation ring.
-  have h_le :
-      v (x.thetaCoord (i ω) (x.torsionLift ω)) ≤ v (x.thetaCoord k (x.torsionLift ω)) := by
+  have h_le : v (x.thetaCoord (i ω) (x.torsionLift ω)) ≤ v (x.thetaCoord k (x.torsionLift ω)) := by
     rw [← mul_le_mul_iff_right₀ (a := v e) (by simp [e, pos_iff_ne_zero]), h_law, h_law]
     grind
   refine (h_red ω k).left.mpr ?_

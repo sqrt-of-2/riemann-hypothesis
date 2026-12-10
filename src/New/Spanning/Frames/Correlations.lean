@@ -58,8 +58,7 @@ variable (j : ℕ) (k : T.G → T.G → ℂ) (w x g y : T.G) (K : ℝ≥0∞)
 /-- For every g, the integral of c(σ g) for the measure of floor j, over the σ with σ g near at
 j + 1 (`IsNear`), is at most the bound `K` (a number, not the compact set `F.boxSet`). -/
 def FloorMassLe (c : T.G → ℝ≥0∞) : Prop :=
-  ∀ g : T.G,
-    ∫⁻ σ : T.G in {σ : T.G | F.IsNear (j + 1) (σ * g)}, c (σ * g) ∂F.floorMeasure j ≤ K
+  ∀ g : T.G, ∫⁻ σ : T.G in {σ : T.G | F.IsNear (j + 1) (σ * g)}, c (σ * g) ∂F.floorMeasure j ≤ K
 
 /-- The correlation from floor j on: the integral of k(x g, x y) in x for `F.quotientMeasureFrom j`,
 the measure on G that represents the quotient (U ∩ G^(j)) ∖ G^(j), where U = `besselU`. -/

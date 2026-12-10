@@ -112,8 +112,7 @@ def realVac : ℂ := Complex.exp (-(star x ⬝ᵥ x) / 2)
 
 omit [DecidableEq ι] in
 /-- The real vacuum has modulus `exp (-|x|² / 2)`. -/
-lemma _root_.New.norm_realVac (y : ι → ℂ) :
-    ‖realVac y‖ = Real.exp (-(∑ i : ι, ‖y i‖ ^ 2) / 2) := by
+lemma _root_.New.norm_realVac (y : ι → ℂ) : ‖realVac y‖ = Real.exp (-(∑ i : ι, ‖y i‖ ^ 2) / 2) := by
   rw [realVac, star_dotProduct_self_eq_sum, Complex.norm_exp]
   norm_cast
 

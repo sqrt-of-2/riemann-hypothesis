@@ -200,8 +200,7 @@ namespace Variety
 The pull-back of `A` along `b : S' → S`, with the counit as projection, is a base change in the
 sense of `New.IsGroupBaseChange`: the square is a pullback, and composing with the counit is
 `O`-linear on points. -/
-lemma isGroupBaseChange_counit :
-    IsGroupBaseChange b (A := A) ((mapPullbackAdj b).counit A) where
+lemma isGroupBaseChange_counit : IsGroupBaseChange b (A := A) ((mapPullbackAdj b).counit A) where
   isPullback := IsPullback.of_hasPullback A.hom b
   linear {U} := by
     -- The module structure on the `U`-points of the pullback is transported along the adjunction

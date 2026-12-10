@@ -851,8 +851,7 @@ private def rootSystemOfHom {c D : PadicTest} {r : Multiplicative ℚ≥0 →* c
       simp [hx]
     simpa using untilt_map_eq_mul_of_forall ϕ 1 (x 1) 1 h_x_one
   map_mul' a b := by
-    have h_x_mul (k : ℕ) :
-        ((x (a * b)).val k).untilt = 1 * ((x a * x b).val k).untilt := by
+    have h_x_mul (k : ℕ) : ((x (a * b)).val k).untilt = 1 * ((x a * x b).val k).untilt := by
       rw [one_mul, Subalgebra.coe_mul, Pi.mul_apply, map_mul, hx, hx, hx, map_mul, map_mul,
         mul_pow, mul_mul_mul_comm]
     simpa using untilt_map_eq_mul_of_forall ϕ 1 (x (a * b)) (x a * x b) h_x_mul

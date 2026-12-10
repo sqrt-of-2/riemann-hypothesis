@@ -166,8 +166,7 @@ lemma hasIntegrableTerms_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) (β γ :
       ε * invOnUnits χ (y * N).det)
     (hv : IsSchwartzVector v) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
     (g : G E s) :
-    D.HasIntegrableTerms V β γ (localDatum X V v Φ hπ)
-      (D.radicalElement c z * D.levi (q, g)) := by
+    D.HasIntegrableTerms V β γ (localDatum X V v Φ hπ) (D.radicalElement c z * D.levi (q, g)) := by
   -- `hasIntegrableTerms_integrated_schrodingerOp` asks that `y` times the frame `(k | i)` moved by
   -- the inverse of the point be right invertible (after `π`) where `Φ` is non-zero; there
   -- `det (y (K | I) N)` is a unit
@@ -643,8 +642,7 @@ lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel (σ : b ⊕ a ≃ m) {v : PairFo
     {z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz₀ : IsIntMatrix O z₀) {u : Gf E a}
     (hu : u ∈ stdLevel E a) (P : G E r) (x : Matrix a b E) (k : G E t) :
     D.thetaTerm V (rankTwist 𝔠.character⁻¹ m) γ
-      (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) P x
-        (k * (1, u)) =
+      (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) P x (k * (1, u)) =
       D.thetaTerm V (rankTwist 𝔠.character⁻¹ m) γ
         (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) P x
         k := by
@@ -700,8 +698,7 @@ lemma thetaTerm_stdRowDatum_eq {σ' : b ⊕ b ⊕ n ≃ m} (v : PairFock E r (t'
       scaleIdele E • fromRows Y.val (0 : Matrix n b (𝔸 E)) := by simp [q]
   simpa only [gram_sum_fromRows_one_zero, mul_one] using
     thetaTerm_localDatum_of_eq_stdDatum W₁ D (V'.sum W₁) 𝔠.readsAt γ (v := v) (N := 1) (β' := γ)
-      (stdRowDatum_mem σ' 𝔠.semilocalChar) (by grind) (rankTwist_eq_mul_of_splitting D)
-        c z g
+      (stdRowDatum_mem σ' 𝔠.semilocalChar) (by grind) (rankTwist_eq_mul_of_splitting D) c z g
       h_coord h_scale k
 
 open scoped Classical in

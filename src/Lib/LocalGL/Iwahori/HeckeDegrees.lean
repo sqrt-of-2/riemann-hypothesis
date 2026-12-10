@@ -205,8 +205,7 @@ over `i < j`, the number of cosets in `K t K / K`. -/
     simp [↓genIndex_eq_inv_norm, ↓← genIndex_eq_card (isOpen_integer _) (isCompact_LocInt _),
       prod_subtype _ mem_filter_univ]
   have h_card_ne : Nat.card C ≠ 0 := by
-    have h_degree_ne : iwahoriDegree t ≠ 0 :=
-      Finset.prod_ne_zero_iff.mpr fun p _ ↦ by simp
+    have h_degree_ne : iwahoriDegree t ≠ 0 := Finset.prod_ne_zero_iff.mpr fun p _ ↦ by simp
     simp_all
   have : Finite C := Nat.finite_of_card_ne_zero h_card_ne
   let : Fintype C := Fintype.ofFinite C
@@ -439,8 +438,7 @@ lemma mem_partialCosets_iff_residueKer (hg : g ∈ basicDoubleCoset (Fin N) w j)
       rw [diagonal_apply_eq]
       split_ifs <;> simp
     · simp_all
-  have h_lhs :
-      g ∈ partialCosets m j ↔ ∀ a b : Fin N, v ((z * (transposeGL g)⁻¹.val) a b) ≤ 1 := by
+  have h_lhs : g ∈ partialCosets m j ↔ ∀ a b : Fin N, v ((z * (transposeGL g)⁻¹.val) a b) ≤ 1 := by
     refine ⟨fun h a b ↦ ?_, fun h ↦ ⟨hg, fun b a hb ↦ ?_⟩⟩
     · dsimp only [z]
       rw [diagonal_mul]
@@ -811,14 +809,12 @@ private lemma inv_mul_invTransposeGL_mem_partialCosets (hϖ : v ϖ.val = exp (-1
   have h_inv_val : v ϖ⁻¹.val = exp 1 := by simp_all
   have h_mul (a b : Fin N) :
       (c⁻¹ * invTransposeGL g).val a b = (if a.val < m then 1 else ϖ.val) * g⁻¹.val b a := by
-    rw [Units.val_mul, hc, ← map_inv, coe_diagGL, diagonal_mul, Pi.inv_apply,
-      invTransposeGL_apply]
+    rw [Units.val_mul, hc, ← map_inv, coe_diagGL, diagonal_mul, Pi.inv_apply, invTransposeGL_apply]
     dsimp only [transposeGL]
     rw [transpose_apply]
     split_ifs <;> simp
   have h_im (a b : Fin N) :
-      ((c⁻¹ * invTransposeGL g)⁻¹).val a b =
-        g.val b a * (if b.val < m then 1 else ϖ⁻¹.val) := by
+      ((c⁻¹ * invTransposeGL g)⁻¹).val a b = g.val b a * (if b.val < m then 1 else ϖ⁻¹.val) := by
     rw [_root_.mul_inv_rev, inv_inv, ← map_inv, Units.val_mul, hc, coe_diagGL, mul_diagonal,
       invTransposeGL_apply, inv_inv]
     dsimp only [transposeGL]

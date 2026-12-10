@@ -194,8 +194,7 @@ private lemma twelveTaylor_eq_prod_of_isResolutionProduct {P : Parameters} (D : 
       div_mul_cancel₀ _ P.cmPeriod.ne_zero, mul_div_cancel_right₀ _ P.areaScale.ne_zero]
   have h_shift (x : J × Fin 12 × Unit) :
       resolutionShift (P.cmPeriod / conj ↑D.piMBar) w (0 : Fin 12 × Unit → D.E) x = 0 := by
-    rw [resolutionShift, Pi.zero_apply,
-      Finset.sum_eq_zero fun τ _ ↦ by simp, neg_zero, mul_zero]
+    rw [resolutionShift, Pi.zero_apply, Finset.sum_eq_zero fun τ _ ↦ by simp, neg_zero, mul_zero]
   have h := hF.jetSeries_translate 0 (conj ↑D.piMBar * P.jetScale D.towerExp)
   simp_all
 
@@ -219,8 +218,7 @@ private lemma map_prod_subst_monomialSection_eq {P : Parameters} {p : ℕ} [Fact
   have h_copy (f : ℂ → ℂ) (i : J) (b : Fin 12) :
       ((taylorAtZero f).subst (linearSeries (copyForm (i, b, ())))).map ιₚ =
         rename (copyEmbedding b)
-          ((taylorVia ιₚ f).subst
-            (linearSeries (P.resolutionForms (p := p) D.towerExp w i))) :=
+          ((taylorVia ιₚ f).subst (linearSeries (P.resolutionForms (p := p) D.towerExp w i))) :=
     map_subst_linearSeries_copy f (fun τ ↦ P.periodFactor D.towerExp * conj (New.Φ τ (w i))) b
   have h_subst (x : J × Fin 12 × Unit) : PowerSeries.HasSubst (linearSeries (copyForm x)) :=
     .of_constantCoeff_zero (constantCoeff_linearSeries _)
@@ -463,8 +461,7 @@ lemma norm_map_mul_intVacuum_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
     rw [h_lossBase, lossFactorCount]
     exact D.le_of_hasLogBound (by scale_grind D)
   rw [map_mul, norm_mul, map_natCast, Complex.norm_natCast]
-  exact (mul_le_mul h_int h_vac (norm_nonneg _) (exp_nonneg _)).trans
-    (by rw [← exp_add]; simp_all)
+  exact (mul_le_mul h_int h_vac (norm_nonneg _) (exp_nonneg _)).trans (by rw [← exp_add]; simp_all)
 
 /-- For real numbers `p > 0`, `v ≠ 0`, and `S`, `a`, `b`, we have
 `p ^ (-S) = (v * (p ^ (-a)) ^ 2)⁻¹ * p ^ (-b) * (p ^ (-(S + 2 * a - b)) * v)`. -/

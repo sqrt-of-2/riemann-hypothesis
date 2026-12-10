@@ -60,7 +60,6 @@ See `New.Spanning.MainTerm.EnergyEstimate` for related work.
 
 namespace New.Filling
 
-
 open NumberField MeasureTheory Matrix ENNReal NNReal Fintype Filter Topology Floors FloorGroups Set
   OpenAddSubgroup Finset Complex IntegralPlace CoordChange IsLargeLatticeData ComplexOrder
 
@@ -576,8 +575,7 @@ lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [S.IsAdmissi
     {ι J : Type} [Fintype ι] [Fintype J] {c c' : S.Classes} {γ : S.G E} (hγ : γ ∈ floorGroup 𝔰.ϱ)
     {n : ι → S.latticeStabilizer} (h_inj : (fun i : ι ↦ S.reduction (n i)).Injective)
     (hn : ∀ i : ι, S.toPlaces T (n i) ∈ Z.val) {a : J → ℕ → Eˣ} {ρ : J → ℝ} {w : ℝ}
-    (h_weight : ∀ p : J,
-      ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal = w)
+    (h_weight : ∀ p : J, ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal = w)
     (h_off : S.IsIntegralOff T (S.translateByClassReps c c' γ))
     (h_head : ∀ p : J, ∀ l < 𝔰.ϱ,
       (a p l : E) ∈ ratIntegralOff T ∧ ((a p l)⁻¹ : Eˣ).val ∈ ratIntegralOff T) :
@@ -686,8 +684,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [S.IsAdmi
   let pair (i : ι) : S.Classes × S.G E := (c' i, γ i)
   let pos (x : Set.range pair) : (S.latticeMiddle (LocProd T)).G :=
     (S.toPlaces T (S.translateByClassReps c₀ x.val.1 x.val.2))⁻¹
-  have h_point (x : Set.range pair) :
-      pos x ∈ floorGroup 𝔰.ϱ ∧ orbitPoint 𝔰.top (pos x) = e := by
+  have h_point (x : Set.range pair) : pos x ∈ floorGroup 𝔰.ϱ ∧ orbitPoint 𝔰.top (pos x) = e := by
     obtain ⟨_, i, rfl⟩ := x
     exact ⟨inv_mem (.map_mem_agreeWithOneOn _
       (translateByClassReps_mem_floorGroup (hγ i) c₀ (c' i))),

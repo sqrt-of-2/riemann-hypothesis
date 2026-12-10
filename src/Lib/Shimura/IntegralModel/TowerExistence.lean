@@ -502,8 +502,7 @@ private lemma UniversalFamily.GraphClosure.isGaloisCovering_towerCover [NeZero �
     (C : U.GraphClosure (towerPairs D M i) ν)
     {deck : TowerQuot D M →* End C.scheme}
     (pt_deck : ∀ (κ : levelGU D.Index D.level) (a : ModuliPoint E D.Index ν),
-      C.point a ≫ (deck ⟦κ⟧).asHom =
-        C.point (a.act ⟨↑κ⁻¹, mem_GUPlus_of_mem_levelGU κ⁻¹.property⟩))
+      C.point a ≫ (deck ⟦κ⟧).asHom = C.point (a.act ⟨↑κ⁻¹, mem_GUPlus_of_mem_levelGU κ⁻¹.property⟩))
     (dense : IsDenseFamily fun a : ModuliPoint E D.Index ν ↦ (U.datumPoint 1 a).left)
     {leg : C.scheme ⟶ (Over.map U.base.hom).obj
       (ThetaFamily.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν))}

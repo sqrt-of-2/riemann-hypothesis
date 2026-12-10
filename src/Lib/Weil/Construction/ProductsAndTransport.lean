@@ -364,8 +364,7 @@ variable [RingHomIsometric σ]
 𝒮(V) sending the coefficient function c to σ∘c∘φ. -/
 def map : 𝒮 V₁ →SL[σ] 𝒮 V := IsVacuum.transport D.beta_phi D.vacuumFn_apply
 
-private lemma map_val (f : 𝒮 V₁) (z : n → 𝔸 E) :
-    (D.map (V := V) f).val z = σ (f.val (D.φ z)) :=
+private lemma map_val (f : 𝒮 V₁) (z : n → 𝔸 E) : (D.map (V := V) f).val z = σ (f.val (D.φ z)) :=
   transport_apply D.beta_phi D.vacuumFn_apply f z
 
 private lemma rho_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ} {W : Space E m r}

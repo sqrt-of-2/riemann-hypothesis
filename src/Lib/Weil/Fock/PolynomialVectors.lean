@@ -280,8 +280,7 @@ private lemma fockInner_raiseOp_eq_of_hasDerivAt {γ : ℝ → USign ε}
   -- `fockMatrixCoeff_raiseOp` at each `γ t` says that the two curves agree, so their derivatives
   -- do; at `γ 0 = 1` only the term `i = j` of the second sum remains.
   simpa [Matrix.one_apply, hγ_zero, sum_add_distrib] using (hD Q (raiseOp ε j P)).unique
-    (sum_deriv.congr_of_eventuallyEq
-      (.of_forall fun t : ℝ ↦ fockMatrixCoeff_raiseOp (γ t) P Q j))
+    (sum_deriv.congr_of_eventuallyEq (.of_forall fun t : ℝ ↦ fockMatrixCoeff_raiseOp (γ t) P Q j))
 
 /-- The relation `New.Fock.fockMatrixCoeff_lowerOp`, differentiated along a
 curve γ in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, with `hD` as in

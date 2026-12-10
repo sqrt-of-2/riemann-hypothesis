@@ -200,8 +200,7 @@ variable [TopologicalSpace G]
 then so has `(Γ, K')` for every open subgroup `K'` of `K`. -/
 lemma HasFiniteType.of_le [H : HasFiniteType Γ K] [IsTopologicalGroup G] (h_le : K' ≤ K)
     (h_open : IsOpen (K' : Set G)) : HasFiniteType Γ K' := by
-  refine ⟨?_, fun g ↦ ?_, h_open,
-    H.isCompact.of_isClosed_subset (isClosed_of_isOpen _ h_open) h_le⟩
+  refine ⟨?_, fun g ↦ ?_, h_open, H.isCompact.of_isClosed_subset (isClosed_of_isOpen _ h_open) h_le⟩
   · -- The open subgroup `K'` has finite index in the compact group `K`, and every class for `K'`
     -- comes from a class for `K` and a coset of `K'` in `K`.
     have h_index : Finite (K ⧸ K'.subgroupOf K) :=

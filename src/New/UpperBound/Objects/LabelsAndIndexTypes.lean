@@ -263,8 +263,7 @@ abbrev shape : Shape where
 /-- The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, the middle vector z, and e*₁, …,
 e*_ϱ. -/
 @[reducible]
-def RowIndex : Type := D.shape.BesselIndex
-  deriving DecidableEq, Fintype
+def RowIndex : Type := D.shape.BesselIndex deriving DecidableEq, Fintype
 
 /-- The basis index set of Y_j: `New.Data.RowIndex` followed by j blocks of t indices each. -/
 abbrev Y : Type := BlockIndex D.RowIndex (Fin D.t) j

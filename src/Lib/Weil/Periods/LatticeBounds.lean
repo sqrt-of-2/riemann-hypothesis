@@ -205,8 +205,7 @@ lemma exists_finite_representatives [Fintype X] [HasEnoughRootsOfUnity E 5040] (
       V.lattice (Y.inclXFin a * (r * x)) = V.lattice (Gf.componentOn ι Q t) :=
     exists_lattice_inclXFin_mul_eq
       (h_eq.symm.trans ((hT_bounds ht).latticeMinus_componentOn hq).symm)
-  refine ⟨Y.inclXFin a * r,
-    mul_mem (Y.snd_mem_besselFin (Y.inclX_mem_besselGroup (1, a))) hr, ?_⟩
+  refine ⟨Y.inclXFin a * r, mul_mem (Y.snd_mem_besselFin (Y.inclX_mem_besselGroup (1, a))) hr, ?_⟩
   rw [mul_assoc, ← mul_inv_cancel_left (Gf.componentOn ι Q t) (Y.inclXFin a * (r * x))]
   exact Set.mul_mem_mul ⟨t, ht, rfl⟩ (Space.lattice_eq_iff.1 ha.symm)
 

@@ -102,9 +102,7 @@ these two elements only. -/
 lemma gal_maximalReal_induction {P : Gal(L/maximalRealSubfield L) → Prop} (h_one : P 1)
     (h_conj : P (complexConj L)) (σ : Gal(L/maximalRealSubfield L)) : P σ := by
   rcases Algebra.IsQuadraticExtension.algEquiv_eq_one_or_eq _ L
-    (complexConj_ne_one L) σ with rfl | rfl
-  · grind
-  · grind
+    (complexConj_ne_one L) σ with rfl | rfl <;> grind
 
 /-- Base change of finite ideles from `L⁺` to `L` sends `x` times the norm of `z` to `x z z̄`. -/
 lemma map_finAdeleIncl_principalIdele_mul_adeleNorm (x : (maximalRealSubfield L)ˣ) (z : (𝔸f L)ˣ) :
@@ -503,8 +501,7 @@ lemma isRealTimesNorm_of_finPart_eq_one [SplittingChar E] {r : (𝔸 E)ˣ} (hr :
     ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (h_ratio_pos w))
   let v : 𝔸 E := (fun w ↦ (q w : ℂ), (u : 𝔸f E))
   have hv : IsUnit v := Prod.isUnit_iff.mpr ⟨Pi.isUnit_iff.mpr fun w ↦ (hq_ne w).isUnit, u.isUnit⟩
-  have h_inf (w : InfinitePlace E) :
-      (r : 𝔸 E).1 w = Φ w b * ((q w : ℂ) * conj (q w : ℂ)) := by
+  have h_inf (w : InfinitePlace E) : (r : 𝔸 E).1 w = Φ w b * ((q w : ℂ) * conj (q w : ℂ)) := by
     have h_ne_b : (Φ w b).re ≠ 0 := right_ne_zero_of_mul (h_b_sign w).ne'
     rw [conj_ofReal, ← ofReal_mul, Real.mul_self_sqrt (h_ratio_pos w).le]
     nth_rw 1 [← h_real w, ← h_b_real w]
@@ -795,8 +792,7 @@ lemma IsPlaceOver.conjPlace_star (h : IsPlaceOver A v) : IsPlaceOver (conjPlace 
 
 /-- Conjugation maps a Frobenius element of exponent `q` at the place `A` to one at the conjugate
 place. -/
-lemma IsFrob.conjPlace_conjGal {q : ℕ} (hg : IsFrob A q g) :
-    IsFrob (conjPlace A) q (conjGal g) :=
+lemma IsFrob.conjPlace_conjGal {q : ℕ} (hg : IsFrob A q g) : IsFrob (conjPlace A) q (conjGal g) :=
   map cmConj_conjGal_smul hg
 
 /-- Let E be a CM field, g in Gal(Ω/E) and c the chosen complex conjugation. Then g^c = cgc lies

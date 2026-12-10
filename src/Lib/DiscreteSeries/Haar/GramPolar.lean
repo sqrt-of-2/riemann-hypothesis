@@ -187,8 +187,7 @@ theorem abs_det_skewAddHerm_symm_comp (hσ : IsGramSection J V σ) {t y : Matrix
   have h_skew (v : Matrix ι ι ℝ) : (W v)ᴴ = -W v := by
     simp [W, conjTranspose_logDerivU h_diff, Matrix.mul_assoc]
   have h_herm (p : Matrix ι ι ℝ × Matrix ι ι ℝ) : (skewAddHerm.symm (T p)).1 = p.1 := by
-    have h_sum : T p + (T p)ᴴ =
-        (σ t)ᴴ * J * fderiv ℝ σ t p.1 + (fderiv ℝ σ t p.1)ᴴ * J * σ t := by
+    have h_sum : T p + (T p)ᴴ = (σ t)ᴴ * J * fderiv ℝ σ t p.1 + (fderiv ℝ σ t p.1)ᴴ * J * σ t := by
       rw [hT, conjTranspose_add, h_skew]
       simp only [W, conjTranspose_mul, conjTranspose_conjTranspose,
         IsHermitianInvolution.isHermitian.eq, Matrix.mul_assoc]
@@ -391,8 +390,7 @@ theorem lintegral_eq {K : Matrix ι ι ℂ → ℝ≥0∞} (hK : Measurable K) :
   have h_inner (t : Matrix ι ι ℝ) :
       (2 ^ card ι)⁻¹ * ∫⁻ y : Matrix ι ι ℝ in {y | (cayleyDenom J y).det ≠ 0},
           ENNReal.ofReal (cayleyDensity J y) * K ((cayleyChart J y : Matrix ι ι ℂ) * σ t) =
-        ENNReal.ofReal (volU (card ι) / 2 ^ card ι) *
-          ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
+        ENNReal.ofReal (volU (card ι) / 2 ^ card ι) * ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
     simp (disch := finiteness) only [lintegral_eq_cayleyChart, ← lintegral_const_mul',
       ← mul_assoc, h_const]
   rw [hσ.lintegral_eq_cayleyChart_mul K, volume_eq_prod, ← prod_restrict,

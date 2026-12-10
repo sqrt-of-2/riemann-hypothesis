@@ -85,13 +85,11 @@ lemma map_inclMatrix (f : R →+* S) (u : r → n) [DecidableEq n] :
     (inclMatrix R u).map f = inclMatrix S u := by
   rw [inclMatrix, ← submatrix_map, Matrix.map_one f f.map_zero f.map_one, inclMatrix]
 
-variable {E : Type*} [Field E] [NumberField E]
-  {T : Matrix n n' R} [Fintype n] [DecidableEq n]
+variable {E : Type*} [Field E] [NumberField E] {T : Matrix n n' R} [Fintype n] [DecidableEq n]
 
 /-- For an embedding u of index sets, multiplying T on the left by the transpose of
 `inclMatrix R u` selects the rows of T indexed by u. -/
-lemma inclMatrix_transpose_mul (u : r ↪ n) :
-    (inclMatrix R u)ᵀ * T = T.submatrix u id := by
+lemma inclMatrix_transpose_mul (u : r ↪ n) : (inclMatrix R u)ᵀ * T = T.submatrix u id := by
   ext i j
   simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
 

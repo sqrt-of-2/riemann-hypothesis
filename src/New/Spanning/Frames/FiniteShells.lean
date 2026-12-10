@@ -307,8 +307,7 @@ theorem lintegral_shells_le {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGrou
     exact Set.mem_iUnion.2 ⟨Nat.clog 2 J.cardQuot, Set.mem_iUnion₂.2 ⟨J, ⟨hJ_finite, rfl⟩, hxJ⟩⟩
   -- The mass of floor `j`, bounded in the gauge of scale `1`, where the loss is `2`.
   have h_mass : F.FloorMassLe j (2 ^ (99 * (𝔰.n * 13))) 1 := by
-    simpa [SemilocalField.volume_O, mul_assoc] using
-      h.gauge.floorMassLe_one ⟨j, by lia⟩
+    simpa [SemilocalField.volume_O, mul_assoc] using h.gauge.floorMassLe_one ⟨j, by lia⟩
   have one_le_mass : (1 : ℝ≥0∞) ≤ 2 ^ (99 * (𝔰.n * 13)) := one_le_pow₀ one_le_two
   have h_gain (he_lt : e < 1) (x : T.G) (hx : x ∈ F.positions) : f x ^ 2 ≤
       (2 ^ (99 * (𝔰.n * 13)) * e ^ F.volumeExponent) ^ 2 *
@@ -375,9 +374,7 @@ theorem exists_unit_common_divisor (ξ β : Aˣ) :
     linear_combination ξ.mul_inv - ξ⁻¹.val * hξ
   let η : Aˣ := .mkOfMulEqOne (ξ + (e - x * e) * β) (ξ⁻¹.val * x) (by grind)
   have hη_inv : η⁻¹.val = ξ⁻¹.val * x := rfl
-  refine ⟨η, ?_, ?_, e - x * e, sub_mem he (mul_mem hx he), rfl⟩
-  · grind
-  · grind
+  refine ⟨η, ?_, ?_, e - x * e, sub_mem he (mul_mem hx he), rfl⟩ <;> grind
 
 /-- The unit that gives the gain for the weights of `enorm_floorForm_le`. Let `F` be a large lattice
 datum with level unit `g = F.levelUnit`, let `α` be a unit of `A` that is integral and fixed by the

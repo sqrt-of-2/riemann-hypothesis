@@ -171,8 +171,7 @@ def map : TotalH N F →+ TotalH (Φ.obj N) (Φ.obj F) :=
 /-- `map Φ` is the direct sum of the maps induced by `Φ` on `Ext` in each degree. -/
 @[local simp]
 lemma map_def :
-    map Φ =
-      (DirectSum.map (Φ.mapExtAddHom N F) : TotalH N F →+ TotalH (Φ.obj N) (Φ.obj F)) := by
+    map Φ = (DirectSum.map (Φ.mapExtAddHom N F) : TotalH N F →+ TotalH (Φ.obj N) (Φ.obj F)) := by
   unfold map
   simp
 
@@ -481,8 +480,7 @@ the product of `α^* x` and `β^* y`. -/
 lemma cup_map {M' : AbFunctor C} [HasFlatValues M'] (hn : b + a = n) (α : M' ⟶ M) (β : N' ⟶ N)
     {L : AbFunctor C} {γ : L ⟶ (abTensor.obj M).obj N} {γ' : L ⟶ (abTensor.obj M').obj N'}
     (h : γ' ≫ (abTensor.map α).app N' ≫ (abTensor.obj M).map β = γ) :
-    H.map K γ n (cup μ x y hn) =
-      H.map K γ' n (cup μ (H.map F α a x) (H.map G β b y) hn) := by
+    H.map K γ n (cup μ x y hn) = H.map K γ' n (cup μ (H.map F α a x) (H.map G β b y) hn) := by
   -- On the right `α` sits between the classes of `y` and `x`; naturality moves it past the class
   -- of `y` to the space, where `γ'`, `α` and `β` compose to `γ` by `h`.
   let z : H ((abTensor.obj M).obj G) K a :=
@@ -520,8 +518,7 @@ lemma TotalH.pull_twist {N : C ⥤ AddCommGrpCat} {N' : AbFunctor C'} {φ : C' �
   subst h
   have key : Comparison.pull ⟨φ, 𝟙 (φ ⋙ F')⟩ α n (c.pull A n x) = push N' s n (c.pull A n x) :=
     calc Comparison.pull ⟨φ, 𝟙 (φ ⋙ F')⟩ α n (c.pull A n x)
-        = Comparison.pull ⟨φ ⋙ c.functor, φ.whiskerLeft c.coeffHom⟩ (α ≫ φ.whiskerLeft A) n
-            x := by
+        = Comparison.pull ⟨φ ⋙ c.functor, φ.whiskerLeft c.coeffHom⟩ (α ≫ φ.whiskerLeft A) n x := by
           rw [Comparison.pull_trans]
           grind
       _ = Comparison.pull ⟨c.functor, c.coeffHom ≫ s⟩ A n x := by

@@ -399,8 +399,7 @@ lemma exists_q_eq_pow :
     ∃ f : ℕ,
       w.q = p ^ f ∧
       ∀ n : ℕ,
-        f ∣ n ↔
-          ∀ x : 𝓞 F, Ideal.Quotient.mk w.asIdeal x ^ p ^ n = Ideal.Quotient.mk w.asIdeal x :=
+        f ∣ n ↔ ∀ x : 𝓞 F, Ideal.Quotient.mk w.asIdeal x ^ p ^ n = Ideal.Quotient.mk w.asIdeal x :=
   ⟨w.asIdeal.inertiaDeg ℤ, w.q_eq_pow_inertiaDeg hw, w.inertiaDeg_dvd_iff_forall_pow_eq hw⟩
 
 end OverPrime

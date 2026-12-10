@@ -96,8 +96,7 @@ lemma charpoly_eq_mul_of_trace_pow_add [CharZero k] {r ι : Type*} [Fintype r] [
   rw [hD]
   change (fromBlocks B 0 0 (diagonal fun e : S ↦ α e)).charpoly =
     B.charpoly * ∏ e ∈ S, (X - C (α e))
-  rw [charpoly_fromBlocks_zero₂₁, charpoly_diagonal,
-    Finset.prod_coe_sort S (fun e ↦ X - C (α e))]
+  rw [charpoly_fromBlocks_zero₂₁, charpoly_diagonal, Finset.prod_coe_sort S (fun e ↦ X - C (α e))]
 
 end New
 
@@ -361,8 +360,7 @@ equivalent to `h_stable`. -/
 lemma trace_restrict_iInf_maxGenEigenspace_ne_zero (θ : I → K)
     (h_stable : ∀ v ∈ p ⊓ ⨅ a : I, maxGenEigenspace (f a) (θ a),
       g v ∈ p ⊓ ⨅ a : I, maxGenEigenspace (f a) (θ a))
-    (h_trace_ne :
-      trace K ↥(p ⊓ ⨅ a : I, maxGenEigenspace (f a) (θ a)) (g.restrict h_stable) ≠ 0)
+    (h_trace_ne : trace K ↥(p ⊓ ⨅ a : I, maxGenEigenspace (f a) (θ a)) (g.restrict h_stable) ≠ 0)
     (h_stable_restrict : ∀ v ∈ ⨅ a : I, maxGenEigenspace ((f a).restrict (hf_maps a)) (θ a),
       g.restrict hg_maps v ∈ ⨅ a : I, maxGenEigenspace ((f a).restrict (hf_maps a)) (θ a)) :
     trace K ↥(⨅ a : I, maxGenEigenspace ((f a).restrict (hf_maps a)) (θ a))
@@ -424,8 +422,7 @@ lemma zero_sub_mul_mem_traceIdentityMultipliers (hA' : ∀ a b : J', Commute (A'
     (hz : z ∈ traceIdentityMultipliers A A' s c Q) :
     ((0 : End K W), A' a - A' a') * z ∈ traceIdentityMultipliers A A' s c Q := by
   obtain ⟨-, hy, -⟩ := hz
-  refine ⟨by simp, fun b ↦ ((hA' a b).sub_left (hA' a' b)).mul_left (hy b),
-    fun t _ ht_comm ↦ ?_⟩
+  refine ⟨by simp, fun b ↦ ((hA' a b).sub_left (hA' a' b)).mul_left (hy b), fun t _ ht_comm ↦ ?_⟩
   have h_cycle : trace K W' (A' a * (z.2 * t.2 * s)) = trace K W' (A' a' * (z.2 * t.2 * s)) :=
     trace_mul_mul_eq_of_mul_eq_mul h_twist ((hy a').mul_left (ht_comm a'))
   change trace K W' ((A' a - A' a') * z.2 * t.2 * s) = c * trace K W (0 * z.1 * t.1)
@@ -789,8 +786,7 @@ lemma amitsur_charpoly_mem_of_span
 characteristic polynomial by `a ^ (card n - k)`. -/
 lemma charpoly_smul_coeff (a : A) (M : Matrix n n A) (k : ℕ) :
     (a • M).charpoly.coeff k = a ^ (Fintype.card n - k) * M.charpoly.coeff k := by
-  simpa using
-    (TauCeti.Determinant.algHomDet (AlgHom.id A (Matrix n n A))).coeff_charpoly_smul a M k
+  simpa using (TauCeti.Determinant.algHomDet (AlgHom.id A (Matrix n n A))).coeff_charpoly_smul a M k
 
 end New
 

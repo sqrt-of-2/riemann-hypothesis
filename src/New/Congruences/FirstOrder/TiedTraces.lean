@@ -171,8 +171,7 @@ omit [Nonempty n] [DecidableEq J] in
 /-- If the auxiliary places `w j = Q.place j` are off the base level, the Hecke algebra commutes
 with `D.residueRep Q`, the action of `∏ GL_n(𝔽_{w j})` on the forms of principal level. -/
 lemma commute_heckeAction_residueRep (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
-    (s : D.heckeAlgebra Q.place)
-      (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) :
+    (s : D.heckeAlgebra Q.place) (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) :
     Commute (heckeAction s) (D.residueRep Q g) := by
   let : DecidableEq J := Classical.decEq J
   -- The elements that commute with `s` form a submonoid that contains each factor.
@@ -230,8 +229,7 @@ lemma mem_parahoricEigenspace_line (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![
     y.val ∈ parahoricEigenspace (localFormRep V κ (Q.apart.star_ne j j)) (min 1)
       ((fun s : LocField (Q.place j) ↦ ψ (P.ind (residueUnit s)).toAdd) ∘
         fun k : GL (Fin (card n)) (LocField (Q.place j)) ↦ k 0 0) := by
-  refine ⟨mem_levelSpace_proIwahori hQ fun k entry_one _ ↦ by simp [hy, entry_one],
-    fun k hk ↦ ?_⟩
+  refine ⟨mem_levelSpace_proIwahori hQ fun k entry_one _ ↦ by simp [hy, entry_one], fun k hk ↦ ?_⟩
   have entry : firstEntry ⟨reduceGL ⟨k, hk.1⟩, reduceGL_mem_residueLineStabilizer_iff.2 hk⟩ =
       residueUnit (k 0 0) :=
     firstEntry_reduceGL (g := ⟨k, hk.1⟩) _

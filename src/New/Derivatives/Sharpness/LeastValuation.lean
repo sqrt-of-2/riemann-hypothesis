@@ -180,8 +180,7 @@ end copySubst
 
 namespace CMLattice
 
-variable {d : ℕ} {p : ℕ} [Fact p.Prime] [PadicPlace p]
-  {J X : Type} [Fintype J] [Fintype X]
+variable {d : ℕ} {p : ℕ} [Fact p.Prime] [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
 
 /-- The relation `val_n(ν) ≤ r`: some coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)`
 over `n` copies `z_c` of the variables has valuation at most `r`. Here `C : CMLattice d` is a
@@ -437,8 +436,7 @@ with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_c ∈ C.multiSeriesRi
 `ℚ(√-d)`. -/
 lemma leastValLE_of_unit_coefficients {μ : J → X → ℂ_[p]} (m : J → ℕ) {i₀ : J}
     (h_unit : ∀ x : X, ‖μ i₀ x‖ = 1) (ν : X →₀ ℕ) :
-    C.LeastValLE μ m 6 ν
-      (gammaPrime d p * ν.degree - ∑ x : X, (padicValNat p (ν x)! : ℝ)) := by
+    C.LeastValLE μ m 6 ν (gammaPrime d p * ν.degree - ∑ x : X, (padicValNat p (ν x)! : ℝ)) := by
   have hp : (0 : ℝ) < p := mod_cast (Fact.out : p.Prime).pos
   obtain ⟨g, hg, hg_deriv⟩ := C.katz_divisibility_limit (p := p) ν.degree
   -- `δ 0 = 1`, and `V` is an inverse of `∏ Θ(δ_c z)` in `C.multiSeriesRing μ`
@@ -452,8 +450,7 @@ lemma leastValLE_of_unit_coefficients {μ : J → X → ℂ_[p]} (m : J → ℕ)
       ∏ c, (H c * C.thetaProd μ m).rescale (fun _ ↦ algebraMap ℚ_[p] ℂ_[p] (δ c)) = G := by
     simp only [map_mul, prod_mul_distrib]
     rw [← scaledThetaProd, Fin.prod_univ_succ]
-    simp only [H, Fin.cons_zero, Fin.cons_succ, Pi.one_apply, map_one, prod_const_one, mul_one,
-      hδ₀]
+    simp only [H, Fin.cons_zero, Fin.cons_succ, Pi.one_apply, map_one, prod_const_one, mul_one, hδ₀]
     rw [PadicInt.coe_one, map_one, ← Pi.one_def, rescale_one, RingHom.id_apply, mul_assoc,
       mul_comm V, hV_inv, mul_one]
   refine leastValLE_of_rescale (δ := fun c ↦ algebraMap ℚ_[p] ℂ_[p] (δ c))
@@ -560,8 +557,7 @@ lemma rescale_mem_range_seriesToCp_of_mem_multiSeriesRing {μ : J → X → ℂ_
     (hμ : ∀ (i : J) (x : X), ‖μ i x‖ ≤ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p))
     {H : MvPowerSeries X ℂ_[p]} (hH : H ∈ C.multiSeriesRing μ) :
     H.rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range := by
-  exact C.rescale_mem_range_of_mem_multiSeriesRing
-    (μ := fun i x ↦ ⟨μ i x, hμ i x⟩) hϖ hH
+  exact C.rescale_mem_range_of_mem_multiSeriesRing (μ := fun i x ↦ ⟨μ i x, hμ i x⟩) hϖ hH
 
 end CMLattice
 

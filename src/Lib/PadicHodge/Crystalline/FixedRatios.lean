@@ -275,8 +275,7 @@ lemma Period.exists_pow_mul_eq_wittFq_mul_of_mul_eq {f : ℕ+} {b b' : Bmax} {α
     ∃ r : ℕ, ∃ w : WittFq f, p ^ r * b = (w : Ainf) * b' := by
   -- with `w₁ = p ^ r * u` for a unit `u`, `h_mul` gives `p ^ r * α = u⁻¹ * w₀`
   obtain ⟨r, u, rfl⟩ : ∃ (r : ℕ) (u : (WittFq f)ˣ), w₁ = p ^ r * u := w₁.exists_eq_pow_p_mul' hw₁
-  have hα : (p : BdR) ^ r * α =
-      algebraMap Ainf BdR (algebraMap (WittFq f) Ainf (↑u⁻¹ * w₀)) := by
+  have hα : (p : BdR) ^ r * α = algebraMap Ainf BdR (algebraMap (WittFq f) Ainf (↑u⁻¹ * w₀)) := by
     rw [map_mul, map_mul, ← h_mul, mul_left_comm, ← map_mul, ← map_mul,
       mul_left_comm (↑u⁻¹ : WittFq f), u.inv_mul]
     simp [mul_comm]
@@ -414,8 +413,7 @@ lemma Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf (hc : c.IsChartOf 𝒥.to
       b * algebraMap BPlus Bmax d = algebraMap BPlus Bmax B ∧
         b' * algebraMap BPlus Bmax d = algebraMap BPlus Bmax C :=
     surj₂ (.powers (mu : BPlus)) _ b b'
-  have hBC : algebraMap BPlus BdR B =
-      algebraMap (PadicAlgCl p) BdR a * algebraMap BPlus BdR C := by
+  have hBC : algebraMap BPlus BdR B = algebraMap (PadicAlgCl p) BdR a * algebraMap BPlus BdR C := by
     rw [IsScalarTower.algebraMap_apply BPlus Bmax BdR B,
       IsScalarTower.algebraMap_apply BPlus Bmax BdR C, ← hB, ← hC, map_mul, map_mul, hab, mul_assoc]
   have hC_ne : C ≠ 0 := fun hC_zero ↦ by

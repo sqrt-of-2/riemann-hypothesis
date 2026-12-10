@@ -450,8 +450,7 @@ noncomputable def shiftedMean (g : G E s) (a : Matrix Unit p (𝔸 E)) : ℂ :=
   A.partialMean B D T f (A.lineShift B a * g)
 
 /-- At `a = 0`, the function φ⁺_g is the partial mean f⁺ at `g`. -/
-lemma shiftedMean_apply_zero (g : G E s) :
-    A.shiftedMean B D T f g 0 = A.partialMean B D T f g := by
+lemma shiftedMean_apply_zero (g : G E s) : A.shiftedMean B D T f g 0 = A.partialMean B D T f g := by
   rw [shiftedMean, lineShift_zero, one_mul]
 
 variable {A B D T f}
