@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.UpperBound.Objects.AuxiliaryPair
 public import New.UpperBound.Objects.Columns
 public import New.UpperBound.Objects.Parameters

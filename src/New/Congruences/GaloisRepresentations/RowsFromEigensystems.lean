@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.Topology.Connected.Separation

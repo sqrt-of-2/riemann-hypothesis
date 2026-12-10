@@ -1,7 +1,6 @@
 module
 
 import Mathlib.RingTheory.PiTensorProduct
-import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.TensorProduct.Nontrivial
 public import Lib.PadicHodge.Kisin.Modules
 import Lib.PadicComparison.Descent.TestCategory

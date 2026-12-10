@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.CategoryTheory.Shift.Basic
 import TauCeti.Topology.Algebra.Group.Units

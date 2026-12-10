@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.RingTheory.Coalgebra.CoassocSimps

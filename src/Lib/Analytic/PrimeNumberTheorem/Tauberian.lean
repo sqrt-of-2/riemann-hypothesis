@@ -7,7 +7,6 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Probability.Distributions.Gamma
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.HalfPlane
-import Mathlib.Order.CompletePartialOrder
 public import Lib.Speed
 import Lib.Analytic.EntireLFunction
 

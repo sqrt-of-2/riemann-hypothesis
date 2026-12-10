@@ -10,7 +10,6 @@ public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import Lib.Adelic.Reduction.MinkowskiTheorems
 import Lib.Adelic.Adeles.LocalFactors
 import Lib.Adelic.Adeles.StrongApproximation
-import Lib.Adelic.Witt.WittTheorem
 import Lib.General.Analysis.PackingAndSobolev
 import Lib.General.LinearAlgebra.HermiteForm
 import Lib.General.LinearAlgebra.PolarDecomposition

@@ -7,7 +7,6 @@ import Lib.Adelic.Adeles.LocalFactors
 import Lib.Adelic.Adeles.StrongApproximation
 import Lib.Adelic.Unitary.RationalPoints
 import Lib.Adelic.Unitary.WeakApproximation
-import Lib.Cohomology.Etale.Basic
 import Lib.Weil.MixedModel.RealTheta
 
 /-!

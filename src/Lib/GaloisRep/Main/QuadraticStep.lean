@@ -7,7 +7,6 @@ import TauCeti.Data.ZMod.IntUnitsPower
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting
 public import Lib.ClassField.Grunwald
 import Lib.Adelic.Reduction.FirstMinimumShortBases
-import Lib.ClassField.Global.CMSplittingCharacters
 import Lib.ClassField.Places.TameInertia
 import Lib.General.NumberTheory.FrobeniusOrbits
 

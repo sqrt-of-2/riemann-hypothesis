@@ -2,7 +2,6 @@ module
 
 import TauCeti.LinearAlgebra.Charpoly.Trace
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.LinearAlgebra.PID
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated

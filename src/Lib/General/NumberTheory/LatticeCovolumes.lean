@@ -4,7 +4,6 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 import TauCeti.Algebra.Module.ZLattice.Determinant
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.RingTheory.PiTensorProduct
 public import Lib.Shimura.Uniformisation.AdelicFrames

@@ -14,7 +14,6 @@ import Lib.ClassField.Global.AlbertBrauerHasseNoether
 import Lib.ClassField.Global.ArtinMap
 import Lib.ClassField.Global.ArtinReciprocity
 import Lib.ClassField.Global.NormTheorems
-import Lib.ClassField.Places.LocalFields
 import Lib.ClassField.Places.TameInertia
 import Lib.General.NumberTheory.SUnitsAndClassNumber
 import TauCeti.RingTheory.DedekindDomain.SInteger.Power

@@ -1,9 +1,6 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
-import TauCeti.Topology.Algebra.Group.Units
-import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Frames.BesselVector
 
 /-!

@@ -1,7 +1,6 @@
 module
 
 public import TauCeti.MeasureTheory.Integral.SieveSystem
-import TauCeti.LinearAlgebra.Matrix.PosSemidef
 public import Lib.General.Groups.BesselGroups
 public import Lib.General.Measure.IntegralOperators
 

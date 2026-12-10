@@ -10,6 +10,7 @@ public import Lib.General.Topology
 public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
 public import Lib.ClassField.Places.ProfiniteGalois -- shake: keep (needed public by an exposed definition)
 import TauCeti.NumberTheory.Cyclotomic.FixingSubgroup
+import Aesop.BuiltinRules
 
 /-!
 # Decomposition and inertia groups, and cyclotomic characters at Frobenii and inertia

@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Polynomial.Norm
 import Mathlib.FieldTheory.Galois.Profinite
 import TauCeti.Analysis.Normed.Ring.CompactMonoid

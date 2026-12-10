@@ -6,7 +6,6 @@ import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 import Lib.GaloisRep.BaseChange.GlobalRoot
 import Lib.GaloisRep.BaseChange.StepMatchingPairs
 import Lib.General.LinearAlgebra.Eigenvalues
-import Lib.General.LinearAlgebra.MatrixPolynomials
 import Lib.General.NumberTheory.FrobeniusOrbits
 
 /-!

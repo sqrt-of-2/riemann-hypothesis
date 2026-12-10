@@ -3,8 +3,6 @@ module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.SetTheory.Cardinal.Basic
-import Mathlib.Analysis.Complex.Cardinality
-import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Classification
 import Mathlib.RingTheory.Localization.Cardinality
 import TauCeti.FieldTheory.IsAlgClosed.Embedding

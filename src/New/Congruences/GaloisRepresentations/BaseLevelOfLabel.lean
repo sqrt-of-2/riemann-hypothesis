@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 public import Lib.GaloisRep.TaylorWiles
 public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
 import New.Congruences.GaloisRepresentations.AttachedRepresentations

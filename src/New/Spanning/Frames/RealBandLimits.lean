@@ -8,6 +8,7 @@ public import New.Spanning.Frames.RealShells
 import Lib.DiscreteSeries.Bessel.SchurBound
 import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
 import New.Spanning.Frames.Gains
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions

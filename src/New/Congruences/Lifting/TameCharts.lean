@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.NumberTheory.Padics.Complex.Basic
 public import New.Congruences.Lifting.CupProductBound
 public import Lib.PadicComparison.Descent.TestCategory

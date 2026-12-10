@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.OneLift.ComparisonOperator.LineCoordinates
 public import New.UpperBound.Kernels.DefiniteKernelSize
 import Lib.GLn.SchurModule.SchurNorm

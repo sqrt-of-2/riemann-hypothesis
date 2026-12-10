@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.FieldTheory.Galois.Basic
 import TauCeti.NumberTheory.NumberField.Units.Signature.Integer

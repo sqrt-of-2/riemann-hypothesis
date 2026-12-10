@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Category.Grp.Ulift
-import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.Etale.Weakly
@@ -15,8 +14,6 @@ public import Lib.Cohomology.TorsionTheories
 public import Lib.PadicComparison.Descent.AlmostDescent
 public import Lib.PadicComparison.HodgeTate.GenericFibre
 public import Lib.PadicHodge.ArtinSchreierSequence
-import Lib.PadicComparison.Completion
-import Lib.PadicComparison.Descent.TestCovers
 public import Lib.PadicComparison.Primitive.TiltProducts
 
 /-!

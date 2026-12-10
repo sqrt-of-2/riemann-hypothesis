@@ -2,7 +2,6 @@ module
 
 public import Mathlib.RingTheory.PicardGroup
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Order.Interval.Finset.Box
 import Mathlib.Topology.Sheaves.Presheaf
 public import New.Congruences.Lifting.CupProductBound
 public import New.Congruences.Lifting.HodgeExpansion

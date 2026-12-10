@@ -5,7 +5,6 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.NumberTheory.NumberField.InfinitePlace.NormPreservingLift
 public import New.Derivatives.Vacuum.TightFrames
 import Lib.Adelic.Adeles.StrongApproximation
-import Lib.CM.ChowlaSelberg
 import Lib.CM.FiniteLattices
 import Lib.Weil.Construction.CanonicalTheta
 import Lib.Weil.Construction.FourierInversion

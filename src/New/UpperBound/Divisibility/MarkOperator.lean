@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 import Std.Tactic.BVDecide.Normalize.BitVec
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.CycleBounds
 import TauCeti.NumberTheory.Padics.Complex.Basic

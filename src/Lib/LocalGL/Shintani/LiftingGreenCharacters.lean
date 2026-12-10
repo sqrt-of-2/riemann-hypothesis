@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.FieldTheory.Finite.Extension
-import Mathlib.RingTheory.PicardGroup
 public import Lib.LocalGL.Green.TauFunctions
 public import Lib.LocalGL.Shintani.CosetDescent
 import Lib.General.NumberTheory.FrobeniusOrbits

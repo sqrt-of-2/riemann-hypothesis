@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.Topology.MetricSpace.Ultra.Pi
 public import New.UpperBound.Size.Estimates
 public import New.Reduction.Lattices.Colength

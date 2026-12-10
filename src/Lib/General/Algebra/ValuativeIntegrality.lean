@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The valuative criterion for integrality in a field

@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import TauCeti.NumberTheory.NumberField.Countable
 public import Lib.Shimura.ThetaModuli.FamilyFromPoints
 public import Lib.Shimura.IntegralModel.UniversalFamily

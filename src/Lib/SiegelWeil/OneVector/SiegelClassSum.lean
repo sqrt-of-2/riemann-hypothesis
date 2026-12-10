@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Integral.Pi

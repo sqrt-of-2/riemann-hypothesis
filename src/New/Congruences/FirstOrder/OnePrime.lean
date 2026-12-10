@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.GroupTheory.Transfer
-import Mathlib.Algebra.GroupWithZero.Action.Regular
-import Mathlib.RingTheory.PiTensorProduct
 import Lib.General.Groups.ProfiniteCharacters
 public import Lib.Weil.Unramified.HeckeGL
 public import Lib.LocalGL.Iwahori.ParahoricStructure

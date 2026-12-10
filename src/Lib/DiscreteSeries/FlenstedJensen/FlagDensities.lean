@@ -1,7 +1,6 @@
 module
 
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension

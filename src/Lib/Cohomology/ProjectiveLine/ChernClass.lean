@@ -6,7 +6,6 @@ import all TauCeti.Algebra.Category.Ring.ProjectiveLine
 public import Lib.Cohomology.TorsionTheories
 public import Lib.Cohomology.LerayHirsch
 public import Lib.PadicComparison.HodgeTate.ExtCocycles
-import Lib.Cohomology.Etale.DenseSubfunctors
 
 /-!
 # Tate module, Kummer sequence and the first Chern class of O(1) on the projective line

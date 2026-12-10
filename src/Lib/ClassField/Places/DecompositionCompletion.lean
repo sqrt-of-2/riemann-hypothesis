@@ -1,10 +1,8 @@
 module
 
 import Mathlib.Algebra.Order.Star.Rat
-import Mathlib.Analysis.Normed.Algebra.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.Tactic.Linter.Style
 import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated

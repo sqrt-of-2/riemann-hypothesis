@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.RingTheory.PicardGroup
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix

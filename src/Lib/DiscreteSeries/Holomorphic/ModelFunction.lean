@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix

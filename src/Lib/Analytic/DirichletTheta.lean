@@ -5,7 +5,6 @@ import TauCeti.Analysis.MellinTransform.StripBounds
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.Complex.HalfPlaneIdentity
 import TauCeti.NumberTheory.LSeries.GaussianTheta

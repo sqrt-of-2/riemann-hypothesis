@@ -3,9 +3,9 @@ module
 import Mathlib.Algebra.Order.Star.Rat
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 import Lib.Adelic.Reduction.DefiniteClassSums
-import Lib.Cohomology.Etale.Basic
 import Lib.GLn.SchurModule.SchurNorm
 import Lib.GLn.SchurModule.WeylKernel
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms

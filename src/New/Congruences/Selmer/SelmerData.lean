@@ -3,7 +3,6 @@ module
 public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
 public import Lib.ClassField.GreenbergWiles.SelmerLevels
 public import New.Congruences.Selmer.AuxiliaryPrimes
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
 import Lib.General.NumberTheory.CoefficientRings
 import TauCeti.Algebra.Module.CharacterModule.MulOpposite
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Sah

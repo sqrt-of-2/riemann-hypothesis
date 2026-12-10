@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib.AlgebraicGeometry.Sites.Fpqc
 import Mathlib.RingTheory.Henselian

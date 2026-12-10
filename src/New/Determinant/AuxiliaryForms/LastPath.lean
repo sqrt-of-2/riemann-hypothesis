@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Data.Rat.Cast.OfScientific
 import Std.Tactic.BVDecide.Normalize.BitVec
 public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import New.Determinant.AuxiliaryForms.PathData

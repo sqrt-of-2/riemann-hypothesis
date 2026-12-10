@@ -3,7 +3,6 @@ module
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.LSeries.Linearity
-import Mathlib.NumberTheory.LSeries.SumCoeff
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Laplace
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder

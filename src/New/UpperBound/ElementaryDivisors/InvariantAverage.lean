@@ -1,13 +1,11 @@
 module
 
 public import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.Algebra.MvPolynomial.Coeff
 import Mathlib.RingTheory.Coalgebra.IsFrobenius
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.Lattice
 import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.TotallySplit
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.RingTheory.LocalRing.Multinomial

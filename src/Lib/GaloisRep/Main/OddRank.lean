@@ -13,7 +13,8 @@ import Lib.GaloisRep.Main.QuadraticStep
 import Lib.GaloisRep.Main.SplitCase
 import Lib.General.LinearAlgebra.Eigenvalues
 import Lib.General.NumberTheory.FrobeniusOrbits
-import Lib.PadicComparison.ToricTower
+import Lib.PadicComparison.Descent.TestCategory
+import TauCeti.Data.Nat.Factorial.Basic
 
 /-!
 # Attached Galois representations in odd rank and their descent along weak base change

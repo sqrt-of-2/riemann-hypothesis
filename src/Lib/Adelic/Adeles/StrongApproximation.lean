@@ -3,15 +3,12 @@ module
 public import Mathlib.Algebra.AffineMonoid.Basic
 public import Mathlib.RingTheory.DedekindDomain.Different
 import Mathlib.Analysis.CStarAlgebra.CStarMatrix
-import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.Topology.Algebra.ProperConstSMul
 import Mathlib.Topology.Compactness.Paracompact
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 public import Lib.Adelic.Unitary.Defs
 public import Lib.General.Analysis.FourierTransforms
 public import Lib.Adelic.Adeles.AdditiveCharacter

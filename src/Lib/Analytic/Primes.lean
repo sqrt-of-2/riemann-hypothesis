@@ -5,7 +5,6 @@ import TauCeti.NumberTheory.LSeries.GaussianCutoff.Basic
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.PowerLevel
 import TauCeti.NumberTheory.LSeries.Term
-import Mathlib.Algebra.Order.Star.Rat
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.NumberTheory.LSeries.Linearity

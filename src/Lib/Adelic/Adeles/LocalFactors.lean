@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt -- shake: keep (needed public by an exposed definition)
-import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.LocallyConstant.Compact
 public import Lib.General.Analysis.FiniteFourier

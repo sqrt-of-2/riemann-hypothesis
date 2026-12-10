@@ -3,7 +3,6 @@ module
 public import Aesop.BuiltinRules
 public import Mathlib.Algebra.Category.AlgCat.Basic
 import Mathlib.Algebra.Module.StablyFree.Basic
-import Mathlib.RingTheory.Coalgebra.IsFrobenius
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib.Topology.Connected.Separation

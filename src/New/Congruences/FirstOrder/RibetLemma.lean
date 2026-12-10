@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.TotallySplit
 public import New.Congruences.FirstOrder.RibetMatrices

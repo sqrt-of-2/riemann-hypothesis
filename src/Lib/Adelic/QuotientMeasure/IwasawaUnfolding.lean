@@ -1,8 +1,5 @@
 module
 
-import Mathlib.Dynamics.Ergodic.Action.Regular
-import Mathlib.Topology.Algebra.ProperAction.Torsor
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.MeasureTheory.Group.OrbitCutoff.Iwasawa
 import TauCeti.MeasureTheory.Group.OrbitCutoff.OrbitSum
 public import Lib.Adelic.QuotientMeasure.Basic

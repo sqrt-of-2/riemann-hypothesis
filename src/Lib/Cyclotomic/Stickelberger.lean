@@ -10,7 +10,6 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.Data.ZMod.FinEquiv
 public import Lib.GaloisRep.Main.SelmerModules
 import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
 import Lib.General.Algebra.ValuativeIntegrality
 import Lib.General.NumberTheory.FrobeniusOrbits
 

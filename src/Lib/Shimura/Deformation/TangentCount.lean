@@ -2,7 +2,6 @@ module
 
 public import Mathlib.RingTheory.DualNumber
 import Mathlib.Algebra.AffineMonoid.UniqueSums
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.LinearAlgebra.FixedSubmodule
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation

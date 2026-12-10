@@ -3,8 +3,6 @@ module
 public import TauCeti.Analysis.Normed.Ring.Ultra
 public import TauCeti.LinearAlgebra.Matrix.Echelon.Rows
 import Mathlib.Algebra.FiniteSupport.Basic
-import Mathlib.RingTheory.Coalgebra.IsFrobenius
-import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.Tactic.Monotonicity.Lemmas
 public import Lib.Weil.Unramified.HeckeGL
 public import Lib.LocalGL.Iwahori.ParahoricStructure

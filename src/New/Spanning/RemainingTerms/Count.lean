@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Int
 public import New.Spanning.RemainingTerms.Data
 import New.Spanning.RemainingTerms.FramesOverLattice
 import New.Spanning.RemainingTerms.Gain

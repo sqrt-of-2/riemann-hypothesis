@@ -6,8 +6,8 @@ import Mathlib.Data.Finset.Functor
 import Mathlib.Topology.Algebra.Group.Units
 public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
 public import Lib.Adelic.AutomorphicForms.Basic
-import Lib.Adelic.Adeles.StrongApproximation
 import Lib.SiegelWeil.RallisInner.VacuumSummability
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 
 /-!
 # The series of translates weighted by the coefficients of the vacuum

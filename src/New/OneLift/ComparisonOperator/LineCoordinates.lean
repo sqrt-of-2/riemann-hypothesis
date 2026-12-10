@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard

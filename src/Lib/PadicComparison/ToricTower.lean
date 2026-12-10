@@ -8,7 +8,6 @@ import Mathlib.Algebra.Category.Grp.Ulift
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.Algebra.Order.Star.Rat
 public import Lib.PadicComparison.Descent.AlmostDescent
-import Lib.PadicComparison.Descent.TestCovers
 public import TauCeti.Data.Nat.Factorial.Basic
 
 /-!

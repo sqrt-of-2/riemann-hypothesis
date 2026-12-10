@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.Order.Sub.Prod
 import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Data.Finsupp.Pointwise
-import Mathlib.Order.Grade
 public import Lib.GLn.SchurModule.Basic
 public import TauCeti.RingTheory.MvPolynomial.HasLeadingTerm
 

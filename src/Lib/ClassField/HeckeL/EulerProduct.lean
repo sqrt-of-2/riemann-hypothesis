@@ -1,8 +1,6 @@
 module
 
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Data.Finset.Functor

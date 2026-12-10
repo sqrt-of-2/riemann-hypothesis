@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Kernels.ThetaLiftGauge
 import Lib.General.LinearAlgebra.MatrixNormBounds

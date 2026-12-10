@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.Analysis.Convex.Measure

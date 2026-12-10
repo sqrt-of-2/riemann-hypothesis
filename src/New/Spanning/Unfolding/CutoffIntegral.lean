@@ -11,6 +11,7 @@ import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
 import Lib.Weil.Construction.FiniteMultiplier
 import New.Spanning.Unfolding.Packing
 import New.Spanning.Unfolding.ReducedPoints
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # The Bessel kernel and the integral of a class cutoff over the real unipotent group

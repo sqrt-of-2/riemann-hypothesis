@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Algebra.Group.Units
-import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 public import Lib.Adelic.Adeles.LocalFactors
 public import New.Spanning.Unfolding.Setup
 public import Lib.DiscreteSeries.Bruhat.FloorMeasures

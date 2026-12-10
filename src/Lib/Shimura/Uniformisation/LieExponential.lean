@@ -6,15 +6,16 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Calculus.TangentCone.Seq
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 import TauCeti.Analysis.Analytic.ZeroSet.Chart
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.General.Geometry.GeometricPoints
 import Lib.PadicComparison.Descent.TestCategory
+import Lib.General.Geometry.DenseComplexPoints
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import TauCeti.AlgebraicGeometry.RationalPoint.Image
 
 /-!
 # Exponential of compact commutative Lie groups and uniformisation of abelian varieties

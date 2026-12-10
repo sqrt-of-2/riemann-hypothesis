@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Data.Rat.Cast.OfScientific
 import TauCeti.NumberTheory.Padics.Complex.Basic
 public import New.Reduction.Lattices.Colength
 public import New.UpperBound.Divisibility.SetupAtLevel

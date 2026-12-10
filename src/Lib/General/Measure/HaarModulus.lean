@@ -9,7 +9,6 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
-import TauCeti.Topology.Instances.Matrix
 public import Lib.General.LinearAlgebra.IntegralLattices
 
 /-!

@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Topology.Algebra.Group.Units
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.NumberTheory.NumberField.Countable
 public import Lib.Adelic.TraceFormula.TestFunction
 public import Lib.Adelic.Reduction.FirstMinimumShortBases

@@ -8,9 +8,9 @@ import Lib.Adelic.Landherr
 import Lib.Adelic.Unitary.WeakApproximation
 import Lib.Adelic.Witt.WittTheorem
 import Lib.ClassField.HeckeCharacter.TameModulus
-import Lib.Cohomology.Etale.Basic
 import Lib.Weil.DualPair.ThetaIntegrals
 import New.Determinant.Exchange.MatchingPartners
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Criteria for a function with a matched function to lie in a stable space; vanishing of lifts

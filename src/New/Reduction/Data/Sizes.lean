@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 import TauCeti.NumberTheory.EffectiveBounds.ClassNumber.Basic
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.SearchModulus
 public import New.Reduction.Data.AdmissibleData

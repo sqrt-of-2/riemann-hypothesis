@@ -4,7 +4,6 @@ import Mathlib.MeasureTheory.Function.Floor
 public import New.Reduction.Zeros.PrimeError
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail
 import Lib.Analytic.PrimeNumberTheorem.Tauberian
-import Lib.Analytic.EntireLFunction
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFreeRegion
 
 /-!

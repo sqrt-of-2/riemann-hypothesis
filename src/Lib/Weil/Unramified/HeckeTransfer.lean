@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.Analysis.Real.FiniteMaximumPrinciple

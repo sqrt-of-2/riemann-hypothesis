@@ -3,7 +3,6 @@ module
 public import Aesop.BuiltinRules
 public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 public import Mathlib.Order.CompletePartialOrder
-import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.RingTheory.Coalgebra.CoassocSimps

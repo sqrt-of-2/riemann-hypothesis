@@ -5,7 +5,7 @@ public import Lib.Weil.DualPair.Defs
 public import Lib.Weil.Fock.WeightedNorms
 import Lib.Adelic.Adeles.StrongApproximation
 import Lib.Adelic.Unitary.RationalPoints
-import Lib.Cohomology.Etale.Basic
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Short isotropic vectors and means of theta functionals over isotropic subspaces

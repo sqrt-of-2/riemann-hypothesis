@@ -12,6 +12,7 @@ public import Lib.Weil.Periods.BesselIntegral
 import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 
 /-!
 # Integrals over a quotient as finite sums over cosets with controlled multiplicity

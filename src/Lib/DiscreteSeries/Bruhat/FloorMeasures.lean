@@ -8,7 +8,6 @@ import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import TauCeti.MeasureTheory.Integral.Pi
-import TauCeti.Topology.Algebra.Group.Units
 public import Lib.DiscreteSeries.Bruhat.FloorGroups
 public import Lib.General.Measure.QuadricDisintegration
 public import Lib.Adelic.QuotientMeasure.Basic

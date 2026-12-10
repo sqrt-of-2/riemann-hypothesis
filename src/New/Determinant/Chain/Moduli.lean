@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.OneLift.HeckeValues.TwistedRatio
 import New.OneLift.ComparisonOperator.ExchangeData
 import TauCeti.Analysis.Normed.Field.PowerModulus

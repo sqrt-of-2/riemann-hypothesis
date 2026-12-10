@@ -4,7 +4,6 @@ public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.RingTheory.SimpleRing.Principal
 public import Lib.ClassField.Places.GaloisDefs
 
 /-!

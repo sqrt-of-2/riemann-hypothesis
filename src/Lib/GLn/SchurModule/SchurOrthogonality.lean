@@ -9,13 +9,13 @@ import TauCeti.Topology.Instances.Matrix
 public import Lib.Adelic.Unitary.Defs
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
 public import Lib.GLn.SchurModule.SchurMatrix
-import Lib.Adelic.Witt.WittTheorem
 import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
 import Lib.DiscreteSeries.Haar.TotalMass
 import Lib.GLn.SchurModule.GramMatrix
 import Lib.GLn.SchurModule.WeylKernel
 import Lib.General.LinearAlgebra.MinorProducts
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # Algebraic representations of GL(n) on unitary groups: Schur orthogonality

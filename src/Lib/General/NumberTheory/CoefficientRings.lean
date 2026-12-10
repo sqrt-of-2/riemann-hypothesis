@@ -5,6 +5,7 @@ import TauCeti.NumberTheory.Padics.PadicIntegers
 import TauCeti.RingTheory.Length
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.Algebra.FittingIdealsAndLengths
+import Mathlib.Topology.Algebra.Valued.LocallyCompact
 
 /-!
 # Coefficient rings of ℓ-adic lattices, and length versus cardinality of modules

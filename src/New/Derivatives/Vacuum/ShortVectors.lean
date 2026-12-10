@@ -1,8 +1,6 @@
 module
 
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Data.Rat.Cast.OfScientific
 import TauCeti.Algebra.Ring.GeomSum
 public import New.Reduction.Data.AdmissibleData
 import Lib.General.NumberTheory.SUnitsAndClassNumber

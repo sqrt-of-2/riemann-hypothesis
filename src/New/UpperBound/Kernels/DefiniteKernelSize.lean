@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.OneLift.ComparisonOperator.DeterminantProducts
 public import Lib.Weil.DualPair.KernelLaws
 import New.Reduction.Data.LevelAndTwists

@@ -3,8 +3,6 @@ module
 import TauCeti.Topology.Instances.Matrix
 public import Lib.SiegelWeil.SingularForms.CentreCoefficients
 public import Lib.Weil.MixedModel.AdaptedSplitting
-import Lib.Adelic.Unitary.WeakApproximation
-import Lib.Cohomology.Etale.Basic
 import Lib.General.Measure.QuadricDisintegration
 
 /-!

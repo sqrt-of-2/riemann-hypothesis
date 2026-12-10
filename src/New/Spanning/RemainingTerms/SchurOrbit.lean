@@ -9,13 +9,12 @@ import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.RemainingTerms.ColumnLattice
 public import New.Spanning.RemainingTerms.SchurTest
 public import New.Spanning.RemainingTerms.OrbitSize
-import Lib.Cohomology.Etale.Basic
-import Lib.General.Analysis.HolomorphicIntegrals
 import New.Spanning.RemainingTerms.FrameParts
 import New.Spanning.RemainingTerms.LinkLattice
 import New.Spanning.Unfolding.AmplitudeSums
 import New.Spanning.Unfolding.Packing
 import New.Spanning.Unfolding.ReducedPoints
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Schur's test for one orbit

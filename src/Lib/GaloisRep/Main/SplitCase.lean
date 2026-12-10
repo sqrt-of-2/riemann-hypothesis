@@ -12,6 +12,7 @@ import Lib.GaloisRep.Main.CuspidalTypes
 import Lib.GaloisRep.Main.SeedRepresentation
 import Lib.PadicComparison.ToricTower
 import Lib.PadicHodge.Limit.TraceLimit
+import TauCeti.Data.Nat.Factorial.Basic
 
 /-!
 # Attached Galois representations in odd rank: the split case

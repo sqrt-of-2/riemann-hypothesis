@@ -10,7 +10,6 @@ public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.Weil.Construction.WeilData
 import Lib.Adelic.Adeles.LocalFactors
 import Lib.Adelic.Adeles.StrongApproximation
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
 import Lib.ClassField.Global.ArtinMap
 import Lib.ClassField.Global.ArtinReciprocity
 public import Lib.ClassField.Global.CMSplittingCharacters -- shake: keep (needed public by an exposed definition)

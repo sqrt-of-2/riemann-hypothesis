@@ -4,7 +4,6 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.CStarAlgebra.Spectrum
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.RingTheory.Etale.Weakly
 import TauCeti.Topology.Algebra.Group.Units

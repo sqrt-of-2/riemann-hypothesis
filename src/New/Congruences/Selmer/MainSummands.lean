@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Connected.Separation

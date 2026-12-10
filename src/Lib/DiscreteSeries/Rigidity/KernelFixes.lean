@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability

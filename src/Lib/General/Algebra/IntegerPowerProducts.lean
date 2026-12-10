@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.GroupWithZero.Defs
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import TauCeti.Algebra.BigOperators.ZPow
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Products of integer powers

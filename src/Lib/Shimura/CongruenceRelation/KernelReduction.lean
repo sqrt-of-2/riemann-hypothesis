@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib.CategoryTheory.EffectiveEpi.Comp

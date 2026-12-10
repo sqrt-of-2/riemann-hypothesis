@@ -8,7 +8,6 @@ public import New.UpperBound.Objects.PoincareMap
 public import Lib.DiscreteSeries.Bessel.SchurBound
 import Lib.Adelic.QuotientMeasure.MovingTheQuotient
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
-import Lib.DiscreteSeries.Haar.TotalMass
 import New.Spanning.Unfolding.Packing
 
 /-!

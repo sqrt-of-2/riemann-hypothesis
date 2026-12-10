@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Spreading
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.GainFactor

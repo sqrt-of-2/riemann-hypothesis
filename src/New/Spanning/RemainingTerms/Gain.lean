@@ -1,13 +1,10 @@
 module
 
 import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.RingTheory.PicardGroup
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 public import New.Spanning.RemainingTerms.Cut
 import Lib.Base
-import Lib.General.LinearAlgebra.HermitianMatrices
 
 /-!
 # The gain: a discriminant bound for the common lattice of two terms over one block

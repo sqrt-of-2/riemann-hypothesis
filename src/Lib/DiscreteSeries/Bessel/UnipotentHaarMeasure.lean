@@ -10,7 +10,6 @@ import Mathlib.CategoryTheory.Countable
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
 import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Topology.Algebra.ProperAction.Torsor
 import Mathlib.Topology.Separation.CompletelyRegular

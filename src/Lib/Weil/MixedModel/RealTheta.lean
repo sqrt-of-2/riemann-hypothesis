@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.RingTheory.PicardGroup
 public import Lib.Weil.Construction.ProductsAndTransport
 public import Lib.Weil.MixedModel.IsotropicSplitting
 import Lib.Base

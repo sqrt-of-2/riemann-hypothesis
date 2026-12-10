@@ -1,6 +1,5 @@
 module
 
-import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import Mathlib.RingTheory.Etale.Weakly
 import TauCeti.NumberTheory.NumberField.Countable

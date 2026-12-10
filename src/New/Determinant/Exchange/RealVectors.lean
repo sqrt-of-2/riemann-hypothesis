@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib.Topology.UniformSpace.Uniformizable
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.Matrix.Exponential.ContDiff

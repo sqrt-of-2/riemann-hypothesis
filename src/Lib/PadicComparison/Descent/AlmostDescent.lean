@@ -18,7 +18,6 @@ public import Lib.Cohomology.Hodge.CupProduct
 public import Lib.General.Algebra.CohomologyBaseChange
 import Lib.Cohomology.Etale.DenseSubfunctors
 import Lib.Cohomology.Etale.RelativeChains
-import Lib.PadicComparison.Descent.TestCovers
 
 /-!
 # Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points

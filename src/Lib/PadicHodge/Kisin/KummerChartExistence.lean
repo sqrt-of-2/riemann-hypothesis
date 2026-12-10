@@ -7,7 +7,6 @@ import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
-import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.Sheaves.Presheaf
 public import Lib.PadicHodge.Kisin.Charts
 public import Lib.ClassField.Places.DecompositionCompletion

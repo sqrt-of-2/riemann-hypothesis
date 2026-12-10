@@ -2,7 +2,6 @@ module
 
 import TauCeti.Analysis.Matrix.L2OpNorm
 public import Mathlib.Analysis.RCLike.Sqrt
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.Analysis.Complex.SqrtDeriv
 public import New.Spanning.Bessel.Basic

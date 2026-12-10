@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.UpperBound.Objects.Columns
 import New.UpperBound.Divisibility.ChainValuation
 import New.UpperBound.Size.ShortColumns

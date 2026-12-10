@@ -1,7 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.RingTheory.PicardGroup
 public import New.Spanning.RemainingTerms.LinkLattice
 public import New.Spanning.RemainingTerms.LinkVectors
 public import New.Spanning.RemainingTerms.Data

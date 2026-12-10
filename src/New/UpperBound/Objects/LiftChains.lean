@@ -7,9 +7,9 @@ public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import New.UpperBound.Objects.LabelsAndIndexTypes
 public import Lib.General.LinearAlgebra.TensorChains
-import Lib.General.LinearAlgebra.BlockEmbeddings
 import Lib.Shimura.HeckeTower.HeckeData
 import New.Reduction.Data.Sizes
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 
 /-!
 # Chains of theta lifts, jointly invariant combinations, and free levels

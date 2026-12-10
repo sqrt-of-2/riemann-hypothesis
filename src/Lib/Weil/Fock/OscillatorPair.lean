@@ -11,12 +11,11 @@ import TauCeti.RingTheory.MvPolynomial.PoincareLemma
 public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.DiscreteSeries.Theta.FockDualPair
 public import Lib.Weil.DualPair.Kronecker
-import Lib.Cohomology.Etale.Basic
 import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
 import Lib.DiscreteSeries.Haar.TotalMass
 import Lib.General.Analysis.HolomorphicIntegrals
 import Lib.General.LinearAlgebra.MatricesNearIdentity
-import Lib.General.Measure.HaarModulus
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # Harmonic matrix coefficients of the Weil representation and oscillator pairs on matrices

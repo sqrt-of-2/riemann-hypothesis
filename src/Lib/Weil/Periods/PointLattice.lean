@@ -4,7 +4,6 @@ public import Lib.Weil.Periods.Grading
 import Lib.Adelic.Adeles.IdeleModulus
 import Lib.Adelic.Unitary.RationalPoints
 import Lib.Adelic.Unitary.GramMatrix
-import Lib.Adelic.Witt.WittTheorem
 import Lib.General.LinearAlgebra.HermiteForm
 
 /-!

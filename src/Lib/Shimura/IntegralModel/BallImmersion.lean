@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Rat
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import TauCeti.NumberTheory.NumberField.Countable
 public import Lib.Shimura.IntegralModel.UniversalFamily
 import Lib.Adelic.Adeles.StrongApproximation

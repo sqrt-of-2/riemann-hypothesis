@@ -1,6 +1,5 @@
 module
 
-import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.NumberTheory.Padics.Complex.Basic
 public import Lib.CM.FormalGroup.PrimeNotation
 public import Lib.CM.Integrality.LogTheta

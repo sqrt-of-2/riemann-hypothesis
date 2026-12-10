@@ -7,7 +7,6 @@ import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.CategoryTheory.EffectiveEpi.Comp
 import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.TotallySplit
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Basic
 public import Lib.General.Geometry.LineBundles
 

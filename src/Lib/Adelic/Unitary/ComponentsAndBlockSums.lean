@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.CompletePartialOrder
-import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Lib.Adelic.Unitary.Defs

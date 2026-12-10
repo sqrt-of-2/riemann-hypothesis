@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Rat.Cast.OfScientific
 public import New.Congruences.FirstOrder.TraceRelations
 public import New.Determinant.Twist.FitTwists
 import New.Congruences.FirstOrder.DenominatorBound

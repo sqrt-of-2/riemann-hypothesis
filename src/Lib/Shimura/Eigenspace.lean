@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.Data.Finset.Functor
 import Mathlib.Topology.Algebra.Group.Units

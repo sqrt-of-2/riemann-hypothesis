@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Topology.Algebra.Group.Matrix
 public import New.Appendix.DiscreteSeries.Localization
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes

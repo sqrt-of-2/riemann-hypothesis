@@ -9,7 +9,6 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
 import Lib.Shimura.AbelianScheme.IsogenyFlatness
-import Lib.Shimura.AbelianScheme.Pairings
 import Lib.Shimura.Uniformisation.LieExponential
 import Lib.Weil.Unramified.SplitHecke
 

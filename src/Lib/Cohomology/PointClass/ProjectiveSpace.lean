@@ -1,11 +1,13 @@
 module
 
-import Mathlib.RingTheory.PicardGroup
 import TauCeti.LinearAlgebra.Unimodular
 public import Lib.Cohomology.PointClass.NoetherNormalization
 public import Lib.PadicComparison.HodgeTate.GenericFibre
 import Lib.PadicComparison.Descent.TestCovers
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+import Lib.Cohomology.Etale.RelativeChains
+import Lib.PadicComparison.Primitive.TiltProducts
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
 
 /-!
 # Projective space as a functor, and injective pull-back along Noether normalisation

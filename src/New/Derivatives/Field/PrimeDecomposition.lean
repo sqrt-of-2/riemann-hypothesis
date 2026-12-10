@@ -8,7 +8,6 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 import TauCeti.RingTheory.DedekindDomain.Different.Monogenic
 public import New.Reduction.Data.FieldsAndPlaces
-import Lib.ClassField.Places.ProfiniteGalois
 import Lib.ClassField.Places.ValuationSubrings
 
 /-!

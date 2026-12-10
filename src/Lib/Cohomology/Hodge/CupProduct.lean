@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import TauCeti.Algebra.Category.Grp.FunctorTensor
 public import Lib.Cohomology.Etale.BijectiveComparisons -- shake: keep (instance attribute)
 

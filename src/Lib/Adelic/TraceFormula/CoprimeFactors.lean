@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.AffineMonoid.UniqueSums
 import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 import Mathlib.Topology.Connected.Separation
-import Mathlib.Topology.LocallyConstant.Algebra
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Algebra.Polynomial.AlgebraMap

@@ -1,8 +1,5 @@
 module
 
-import Mathlib.MeasureTheory.Group.IntegralConvolution
-import TauCeti.Topology.Algebra.Group.Units
-import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Frames.Levels
 
 /-!

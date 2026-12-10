@@ -11,7 +11,6 @@ import TauCeti.RingTheory.RootsOfUnity.Ultrametric
 public import Lib.PadicHodge.Crystalline.Basic
 public import Lib.General.Topology
 import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-import Lib.ClassField.Places.DecompositionCompletion
 import Lib.ClassField.Places.LocalFields
 
 /-!

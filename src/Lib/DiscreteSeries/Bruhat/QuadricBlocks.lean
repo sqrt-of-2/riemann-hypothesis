@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import Mathlib.Probability.Kernel.Deterministic
 import TauCeti.Probability.Kernel.Randomization
 public import Lib.General.Measure.QuadricDisintegration
 public import Lib.DiscreteSeries.Bruhat.FloorGroups -- shake: keep (`open FloorGroups`)

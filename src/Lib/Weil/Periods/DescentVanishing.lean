@@ -20,7 +20,6 @@ import Lib.Adelic.AutomorphicForms.RealConvolution
 import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
 import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.Adelic.Unitary.RationalPoints
-import Lib.Adelic.Unitary.WeakApproximation
 import Lib.Adelic.Witt.WittTheorem
 import Lib.DiscreteSeries.Haar.TotalMass
 import Lib.General.LinearAlgebra.BlockEmbeddings

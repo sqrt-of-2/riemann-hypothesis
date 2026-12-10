@@ -4,7 +4,6 @@ import Std.Tactic.BVDecide.Normalize.Bool
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import New.Determinant.AuxiliaryForms.PathData
 import Lib.Adelic.AutomorphicForms.Cuspidality
-import Lib.Adelic.Unitary.RationalPoints
 import New.Determinant.Chain.Moduli
 import New.OneLift.ComparisonOperator.ExchangeData
 import New.OneLift.ComparisonOperator.GluedLattices

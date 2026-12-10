@@ -2,11 +2,10 @@ module
 
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Matrix.OstrowskiTaussky
-import Mathlib.Algebra.Order.Star.Real
 public import New.Spanning.RemainingTerms.BorderedDeterminant
-import Lib.Cohomology.Etale.Basic
 import Lib.General.Analysis.HolomorphicIntegrals
 import Lib.General.LinearAlgebra.PolarDecomposition
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # The weight of Schur's test at one real place

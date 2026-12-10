@@ -9,8 +9,8 @@ import TauCeti.NumberTheory.NumberField.Discriminant.Archimedean
 public import TauCeti.NumberTheory.NumberField.FrequencySum
 public import New.Spanning.Unfolding.BesselLevelStructure
 public import Lib.Adelic.Adeles.SemilocalProducts
-import Lib.Cohomology.Etale.Basic
 import New.Spanning.RemainingTerms.Box
+import Mathlib.Topology.Sheaves.Presheaf
 
 /-!
 # One-sided Poisson summation, sums over frequencies, and the sieve over all places

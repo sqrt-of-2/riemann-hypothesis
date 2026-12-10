@@ -1,11 +1,8 @@
 module
 
-import Mathlib.Algebra.Order.Star.Int
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import Lib.Weil.Periods.PointLattice
 import Lib.Adelic.Adeles.IdeleModulus
-import Lib.Adelic.Unitary.GramMatrix
-import Lib.Adelic.Witt.WittTheorem
 import Lib.General.LinearAlgebra.HermiteForm
 
 /-!

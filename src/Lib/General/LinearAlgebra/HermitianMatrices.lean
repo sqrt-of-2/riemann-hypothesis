@@ -1,7 +1,6 @@
 module
 
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
-import TauCeti.Analysis.Matrix.LDL
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.LinearAlgebra.Matrix.Block
@@ -11,7 +10,6 @@ public import Aesop.BuiltinRules
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Analysis.CStarAlgebra.Hom
-import Mathlib.RingTheory.SimpleRing.Principal
 public import Lib.General.Groups.CongruenceSubgroups
 
 /-!

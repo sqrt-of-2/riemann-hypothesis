@@ -5,7 +5,6 @@ import TauCeti.Topology.Instances.Matrix
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.Lift
 import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
 import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 import Lib.DiscreteSeries.Theta.FockJointHarmonics

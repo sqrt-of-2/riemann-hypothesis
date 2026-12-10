@@ -2,8 +2,6 @@ module
 
 import TauCeti.LinearAlgebra.Matrix.Determinant.GaussSum
 
-import Mathlib.NumberTheory.MulChar.Lemmas
-import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.InformationTheory.Coding.CharacterSum
 public import Lib.Speed
 

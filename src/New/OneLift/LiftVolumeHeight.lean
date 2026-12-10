@@ -1,7 +1,6 @@
 module
 
 import Mathlib.Algebra.Order.Star.Rat
-import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import New.Determinant.Chain.NormOfChain
 public import New.OneLift.ComparisonOperator.GluingMaps

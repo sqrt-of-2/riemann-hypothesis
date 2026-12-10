@@ -2,7 +2,6 @@ module
 
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.RingTheory.PicardGroup
-import Mathlib.Topology.Separation.CompletelyRegular
 public import Lib.PadicHodge.Kisin.Bicommutant
 public import Lib.General.NumberTheory.CoefficientRings
 public import Lib.PadicHodge.TateSen

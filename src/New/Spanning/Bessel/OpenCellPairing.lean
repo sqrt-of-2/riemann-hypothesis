@@ -1,13 +1,11 @@
 module
 
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Topology.UniformSpace.Uniformizable
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Bessel.Basic
 import Lib.Adelic.Adeles.AdditiveCharacter
-import Lib.Cohomology.Etale.Basic
 import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
 import Lib.DiscreteSeries.Bruhat.ComplexPlace
 import Lib.DiscreteSeries.Haar.TotalMass

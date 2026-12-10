@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.RingTheory.TotallySplit
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.Algebra.FittingIdealsAndLengths

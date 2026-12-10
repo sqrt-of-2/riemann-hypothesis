@@ -1,10 +1,6 @@
 module
 
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Sheaves.Presheaf
 public import Lib.Weil.Construction.HeisenbergModel
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.General.Measure.HaarNormalisation
 public import TauCeti.Analysis.HeisenbergModel.OrthogonalSum
 public import TauCeti.Analysis.HeisenbergModel.WeilOperators
 import TauCeti.Analysis.HeisenbergModel.Wiener

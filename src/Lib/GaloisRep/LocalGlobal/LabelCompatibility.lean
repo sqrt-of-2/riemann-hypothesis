@@ -2,7 +2,6 @@ module
 
 import Mathlib.Algebra.AffineMonoid.UniqueSums
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
-import Mathlib.Tactic.Linter.Style
 public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
 public import Lib.GaloisRep.Main.AttachedRepresentations
 import Lib.ClassField.Global.ArtinMap

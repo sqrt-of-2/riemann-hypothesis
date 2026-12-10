@@ -9,8 +9,6 @@ import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 public import Lib.Weil.Periods.DescentVanishing
-import Lib.Adelic.Witt.WittTheorem
-import Lib.Cohomology.Etale.Basic
 import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 import Lib.General.Analysis.MeanValueAndTaylor
 

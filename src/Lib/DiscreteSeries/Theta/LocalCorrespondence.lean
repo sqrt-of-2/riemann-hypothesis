@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Topology.Sheaves.Presheaf
 public import Lib.DiscreteSeries.Rigidity.KernelFixes
 public import Lib.Weil.Fock.OscillatorPair

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient -- shake: keep (needed public by an exposed definition)
-import Mathlib.Topology.Algebra.Group.Units
 import Lib.General.Measure.HaarNormalisation
 public import Mathlib.Topology.Algebra.Star.Unitary -- shake: keep (needed public by an exposed definition)
 public import Lib.Weil.MixedModel.NamedData

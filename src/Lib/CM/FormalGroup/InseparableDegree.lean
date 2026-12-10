@@ -11,7 +11,6 @@ import Lib.CM.Integrality.LogTheta
 import Lib.CM.Integrality.Doubling
 import Lib.CM.Integrality.IntegralSections
 import Lib.CM.Integrality.IsogenyIntegrality
-import Lib.Cohomology.Etale.Basic
 import Lib.General.NumberTheory.SUnitsAndClassNumber
 
 /-!

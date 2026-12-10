@@ -1,19 +1,12 @@
 module
 
 import Mathlib.Algebra.Order.Star.Real
-import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 import TauCeti.LinearAlgebra.Matrix.Range
-import TauCeti.NumberTheory.NumberField.Global.Adeles.Lattice
-import TauCeti.LinearAlgebra.Submodule.Prod.Index
 public import TauCeti.LinearAlgebra.Submodule.Zeta
 public import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
-import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
-import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 public import Lib.SiegelWeil.Mass
 public import New.Spanning.RemainingTerms.SiegelLemma
 import Lib.Adelic.Adeles.LocalFactors
-import Lib.Adelic.Unitary.CongruenceLevels
-import Lib.Adelic.Witt.WittTheorem
 import Lib.General.NumberTheory.LatticeCovolumes
 
 /-!

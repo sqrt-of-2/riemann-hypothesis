@@ -1,12 +1,8 @@
 module
 
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.RingTheory.PiTensorProduct
-import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.NumberTheory.NumberField.Countable
-import TauCeti.Topology.Algebra.Group.Units
-import TauCeti.Topology.Instances.Matrix
 public import New.Spanning.Bessel.Basic
 public import Lib.Adelic.Hecke.ClassSums
 public import Lib.General.NumberTheory.EmbeddingsAndDifferent
