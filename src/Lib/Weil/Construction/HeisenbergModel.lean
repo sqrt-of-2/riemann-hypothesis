@@ -180,12 +180,14 @@ lemma beta_mul_beta : H.β x y * H.β y x = 1 := H.toDatum.apply_mul_apply_swap 
 @[simp]
 lemma beta_zero_right : H.β y 0 = 1 := H.toDatum.apply_zero y
 
+/-- Negating the first argument flips the multiplier: `H.β (-x) y = H.β y x`. -/
 @[simp]
 lemma beta_neg_left : H.β (-x) y = H.β y x := H.toDatum.neg_apply x y
 
 @[simp]
 lemma beta_neg_right : H.β x (-y) = H.β y x := H.toDatum.apply_neg x y
 
+/-- Complex conjugation of `H.β x y` yields the transposed multiplier `H.β y x`. -/
 @[simp]
 lemma conj_beta : starRingEnd ℂ (H.β x y) = H.β y x := H.toDatum.conj_apply x y
 
@@ -376,6 +378,8 @@ lemma modelInner_heisenbergOp_vacElem : modelInner (heisenbergOp x vacElem) v = 
   exact innerSL_heisenbergRep_vacuum v x
 
 omit [μ.IsAddHaarMeasure] in
+/-- Expresses `modelInner v v` as the real `L²` integral `∫ x, ‖v x‖ ^ 2 ∂μ`, used in
+`eq_zero_of_modelInner_self` to prove definiteness. -/
 lemma modelInner_self : modelInner v v = ∫ x : W, ‖v x‖ ^ 2 ∂μ := by
   simp only [modelInner_apply, RCLike.conj_mul]
   -- The integrand is the real function `‖v x‖ ^ 2`, cast to `ℂ`.
