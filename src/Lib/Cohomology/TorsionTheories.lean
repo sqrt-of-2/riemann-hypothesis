@@ -659,8 +659,7 @@ lemma IdealFamily.exists_notMem_eq_top {c : C} {m : Ideal (ι.obj c)} (h_not_le 
     ∃ a ∉ m, ∀ (d : C) (f : c ⟶ d), IsUnit (ι.map (X := c) (Y := d) f a) → I.ideal d = ⊤ := by
   -- any `a ∈ I.ideal c` outside `m` will do: a map that inverts `a` puts a unit into `I.ideal d`
   obtain ⟨a, haI, ham⟩ := IsConcreteLE.not_le_iff_exists.1 h_not_le
-  exact ⟨a, ham, fun d f hf ↦
-    eq_top_of_isUnit_mem _ ((I.map_eq f).le (mem_map_of_mem _ haI)) hf⟩
+  exact ⟨a, ham, fun d f hf ↦ eq_top_of_isUnit_mem _ ((I.map_eq f).le (mem_map_of_mem _ haI)) hf⟩
 
 /-- The quotient of G whose value at c is G(c) modulo the sections killed by every map c → d with
 I_d = 0. -/

@@ -85,8 +85,7 @@ lemma theta_z_dvd_p : theta c.z ∣ p := by
   simp [theta_E]
 
 /-- θ(z) is not zero, as it divides `p`. -/
-lemma theta_z_ne_zero : theta c.z ≠ 0 :=
-  ne_zero_of_dvd_ne_zero (out : (p : OC) ≠ 0) c.theta_z_dvd_p
+lemma theta_z_ne_zero : theta c.z ≠ 0 := ne_zero_of_dvd_ne_zero (out : (p : OC) ≠ 0) c.theta_z_dvd_p
 
 /-- The ring S_B of the chart: the elements of `BPlus` whose multiplication commutes with every
 `c.S`-linear map of `BPlus` that keeps `amaxImage`, the image of A_max. -/
@@ -380,8 +379,7 @@ lemma frobEnd_mem_bicommutant {y : BPlus} (hy : y ∈ c.bicommutant) :
   -- `y = extendedCoord oneIndex y`, and `φ` maps the values of the coordinate, which lie in `S`,
   -- into `S`.
   rw [← c.extendedCoord_oneIndex_eq_self hy]
-  exact c.smul_extendToBPlus_mem_bicommutant fun a ↦
-    (c.φ (c.adicBasis.coord c.oneIndex a)).property
+  exact c.smul_extendToBPlus_mem_bicommutant fun a ↦ (c.φ (c.adicBasis.coord c.oneIndex a)).property
 
 /-- The image of `φ E` in B^+ has an inverse in S_B = `c.bicommutant`. -/
 lemma exists_bicommutant_mul_phi_E_eq_one : ∃ u ∈ c.bicommutant, u * ainfToBPlus (c.φ c.E) = 1 := by

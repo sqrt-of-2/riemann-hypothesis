@@ -105,8 +105,7 @@ lemma mem_offPoints_iff [IsSeparatedFunctor X] (hK : IsField K) :
     -- `x` and the image of `z` differ over the field `K`; as `X` is separated, they stay
     -- different in the field `C`
     have hx_ne : x ≠ X.map structureMap z := fun h_eq_z ↦ hx ⟨z, hz, h_eq_z⟩
-    have h_ne : X.map φ x ≠ X.map φ (X.map structureMap z) :=
-      mem_offDiagonal_of_ne hK hx_ne C φ hC
+    have h_ne : X.map φ x ≠ X.map φ (X.map structureMap z) := mem_offDiagonal_of_ne hK hx_ne C φ hC
     simp_all
 
 end OffPoints

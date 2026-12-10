@@ -174,11 +174,7 @@ lemma exists_crysPeriodAlgebra {N : ℕ} {y : OC} (hy : ↑p ∣ y ^ N) :
   refine ⟨h, .of_algebraMap_eq fun x ↦ ?_, ?_, ?_⟩
   · -- `σ` fixes `ℤ_[p]`
     rw [compHom_algebraMap_eq]
-    simp_all only [RingHom.coe_comp, Function.comp_apply, MulSemiringAction.toRingHom_apply, smul_algebraMap, σ]
-    obtain ⟨val, property⟩ := y
-    obtain ⟨fst, snd⟩ := σ
-    simp_all only [SubmonoidClass.mk_pow]
-    rfl
+    aesop
   · -- `σ` is central in `FrobGal`
     simp [σ, compHom_algebraMap_eq, smul_smul, mul_comm]
   · -- Write `y = t♯`; its image is the class of `σ [t]`, which is in `(p, ξ)` since the constant
@@ -464,8 +460,7 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
   let wittCoeff : WittVector p OFlat →+* WittVector p b := map (algebraMap OFlat b)
   let wittTeich : Multiplicative G →* WittVector p b :=
     (teichmuller p).comp (includeLeftRingHom.toMonoidHom.comp (of OFlat G))
-  let wittMap : W →+* WittVector p b :=
-    liftNCRingHom wittCoeff wittTeich fun _ _ ↦ .all ..
+  let wittMap : W →+* WittVector p b := liftNCRingHom wittCoeff wittTeich fun _ _ ↦ .all ..
   let wittAlgebra : Algebra W (WittVector p b) := wittMap.toAlgebra
   have h_constantCoeff_comp :
       constantCoeff.comp (algebraMap W (WittVector p b)) = algebraMap W b := by
@@ -477,8 +472,7 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
   obtain ⟨h_constantCoeff_surj, -⟩ := h_mod
   let e : (WittVector p b ⧸ ker coeff₀) ≃ₐ[W] b :=
     quotientKerAlgEquivOfSurjective h_constantCoeff_surj
-  have h_complete : IsAdicComplete (ker coeff₀) (WittVector p b) :=
-    h_ker.symm ▸ h_ct.complete
+  have h_complete : IsAdicComplete (ker coeff₀) (WittVector p b) := h_ker.symm ▸ h_ct.complete
   obtain ⟨κ, hκ⟩ : ∃ κ : T →ₐ[W] WittVector p b,
       (Ideal.Quotient.mkₐ W (ker coeff₀)).comp κ = e.symm.toAlgHom.comp includeRight :=
     FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete (e.symm.toAlgHom.comp includeRight)
@@ -489,8 +483,7 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
       κ (algebraMap Ainf T a) = WittVector.map (algebraMap OFlat b) a := by
     rw [IsScalarTower.algebraMap_apply Ainf W T, κ.commutes]
     have h_single : algebraMap Ainf W a = single (0 : G) a := rfl
-    have h_eval : wittMap (single (0 : G) a) = wittCoeff a * wittTeich 1 :=
-      liftNCRingHom_single ..
+    have h_eval : wittMap (single (0 : G) a) = wittCoeff a * wittTeich 1 := liftNCRingHom_single ..
     exact (congrArg wittMap h_single).trans (h_eval.trans
       ((congrArg (wittCoeff a * ·) (map_one wittTeich)).trans (mul_one _)))
   let k : .of Ainf T ⟶ wittFunctor.obj b := CommAlg.homOfRingHom κ.toRingHom hκ_algebraMap

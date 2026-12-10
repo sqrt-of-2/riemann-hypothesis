@@ -677,8 +677,7 @@ lemma heisenbergMeasure_mconv_dirac [H : IsHermitianUnit T.splitGram] (h : s ∈
     heisenbergMeasure l ∗ₘ dirac s = heisenbergMeasure l ∧
     dirac s ∗ₘ heisenbergMeasure l = heisenbergMeasure l := by
   fun_cases heisenbergMeasure
-  case case2 hl =>
-    simp [eq_one_of_mem_floorGroup_inf h (by grind)]
+  case case2 hl => simp [eq_one_of_mem_floorGroup_inf h (by grind)]
   case case1 hl =>
     obtain ⟨⟨v, t⟩, rfl⟩ := exists_eq_heisenbergElem_of_mem (a := ⟨l, hl⟩) h
     -- By `heisenbergElem_mul`, multiplication by `heisenbergElem a (v, t)` on either side

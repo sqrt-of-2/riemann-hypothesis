@@ -275,8 +275,7 @@ lemma exists_columnSpace_eq_smul_coordProjector {O : Subring F} (hO : IsValuatio
       Fintype.card_subtype]
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_map_finset_eq _ _ h_rank
   refine ⟨a * permGL σ, mul_mem ha (permGL_mem_intGL σ), ?_⟩
-  calc columnSpace e = a • columnSpace (diagonal d) :=
-        columnSpace_eq_smul a b⁻¹ (by simp [h_smith])
+  calc columnSpace e = a • columnSpace (diagonal d) := columnSpace_eq_smul a b⁻¹ (by simp [h_smith])
     _ = a • columnSpace (coordProjector (T.map σ.toEmbedding)) := by
         rw [hσ, columnSpace_diagonal Finset.mem_filter_univ]
     _ = (a * permGL σ) • columnSpace (coordProjector T) := by
@@ -682,8 +681,7 @@ lemma sum_indicator_iwasawaSet_mul_eq_zero {ε : Matrix n n (LocField w)} (hε :
       _ = φ (ofSplitPlace hw u * (y * ofSplitPlace hw (radicalHom hε (κ i))) *
         (ofSplitPlace hw u)⁻¹) := by simp_all
       _ = φ (ofSplitPlace hw u * y * (ofSplitPlace hw u)⁻¹ * ofSplitPlace hw
-        (radicalHom hε (κ i))) := by
-          simp only [mul_assoc, h_comm.eq]
+        (radicalHom hε (κ i))) := by simp only [mul_assoc, h_comm.eq]
   · simp [mul_radical_mem_iwasawaSet_iff hε (hm _), hg]
 
 /-- Let `φ` be invariant under conjugation by `GL_n(O_w)`, let its right translates by a non-empty

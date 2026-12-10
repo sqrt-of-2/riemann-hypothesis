@@ -96,8 +96,7 @@ theorem trace_eq_of_isCuspidalAt (hE : Even (Core.numInfPlaces E)) (hn : 2 ≤ c
   -- Cut the level at an auxiliary split place `v` down to the stabiliser of a line. There the
   -- positive powers of `T⁺ = lineHecke v i` make `0` a simple root modulo `v` of the
   -- characteristic polynomial on the support, so `trace_comparison` applies.
-  obtain ⟨v, hv, hv_ne, h_max, h_int⟩ :=
-    exists_auxiliary_place hK.isOpen a (Set.finite_singleton w)
+  obtain ⟨v, hv, hv_ne, h_max, h_int⟩ := exists_auxiliary_place hK.isOpen a (Set.finite_singleton w)
   obtain ⟨i⟩ : Nonempty n := inferInstance
   let K' : OpenSubgroup (Gf E n) := ⟨cutLevel K v (lineStabilizer v i), IsLevel.isOpen⟩
   have : Module.Finite ℂ (levelSpace (V.formRep (typeKernel l s)) K'.toSubgroup) :=

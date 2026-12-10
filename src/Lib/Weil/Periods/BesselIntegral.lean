@@ -471,7 +471,7 @@ private lemma integral_besselMeasure_eq_integral_comp {q : Type*} [Fintype q]
     have pr_u : pr ⟨u b, Y.unipotent_le_besselGroup (u_mem b)⟩ = 1 := (mem_unip _).mp (u_mem b)
     have pr_unip : pr ⟨_, Y.unipotent_le_besselGroup (unip_part r)⟩ = 1 :=
       (mem_unip _).mp (unip_part r)
-    simp only [j₀, map_mul, map_inv, pr_u, pr_unip, inv_one, mul_one]
+    simp [j₀, pr_u, pr_unip]
   have j_mem (r : Y.besselGroup) (b : q × X → 𝔸 E) : j₀ r b ∈ S :=
     pr.ker_le_comap _ (MonoidHom.mem_ker.2 (pr_j₀ r b))
   let j (r : Y.besselGroup) (b : q × X → 𝔸 E) : S := ⟨j₀ r b, j_mem r b⟩
@@ -774,11 +774,9 @@ private lemma formAdjoint_mul_self_entry_eq_of_survives {w : Matrix ι' ι (𝔸
     (hdual : ∀ p, D p + Y.gradeOf i ≤ 0 → w p (Y.stringReversal k) = 0) :
     (V.formAdjoint V' (Y.stringMap Y') * Y.stringMap Y') k i = (V.formAdjoint V' w * w) k i := by
   have h := Y.formAdjoint_mul_self_mulVec_apply_eq_of_survives Y' survives (Pi.single i 1) k
-    (fun p hp ↦ by
-      grind)
+    (fun p hp ↦ by grind)
     (fun p hp ↦ by simp_all)
-    (fun p q hp ↦ by
-      grind)
+    (fun p q hp ↦ by grind)
   simp_all
 
 omit [WeilData E] in
@@ -821,8 +819,7 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
   · simp_all
   -- By `hw` a bad entry has `gradeOf b < gradeOf a ≤ 0`, so the index dual to `b` has positive
   -- weight.
-  have ha : Y.gradeOf a ≤ 0 :=
-    le_of_not_gt fun h ↦ h_eq (hw b a h (by lia))
+  have ha : Y.gradeOf a ≤ 0 := le_of_not_gt fun h ↦ h_eq (hw b a h (by lia))
   have h_rev_pos : (if (Y'.indexEquiv.symm (Y'.stringReversal b)).isRight then 0 else 1) ≤
       Y'.gradeOf (Y'.stringReversal b) := by
     rw [gradeOf_stringReversal]

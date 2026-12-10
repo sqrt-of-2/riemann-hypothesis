@@ -441,8 +441,7 @@ lemma dataInner_vacElem_omega_vacElem :
   exact h_eval.trans (eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem adelicAction g))
 
 /-- The operator norm of `ω g` is at most the norm of the vacuum times `|Δ g|`. -/
-lemma norm_omega_le : ‖V.ω g‖ ≤ ‖V.vacElem‖ * ‖weilMultiplier g‖ :=
-  norm_weilRep_le adelicAction g
+lemma norm_omega_le : ‖V.ω g‖ ≤ ‖V.vacElem‖ * ‖weilMultiplier g‖ := norm_weilRep_le adelicAction g
 
 /-- For `g` in the adelic unitary group, the inner product `dataInner` of ω(g) vac with its
 translate ϱ(y) ω(g) vac is `vacuumFn` evaluated at the adelic vector g⁻¹y. `vacuumFn` is the adelic
@@ -473,8 +472,7 @@ lemma ext_of_vacElem {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [Com
   -- After composing with ω(g), equality on the vacuum translates determines the two maps.
   have h_comp : T ∘L V.ω g = T' ∘L V.ω g := hom_ext h_eq
   ext f
-  have h_inverse : V.ω g (V.ω g⁻¹ f) = f := by
-    simp [← mul_apply_eq_comp, ← map_mul]
+  have h_inverse : V.ω g (V.ω g⁻¹ f) = f := by simp [← mul_apply_eq_comp, ← map_mul]
   have h_apply : T (V.ω g (V.ω g⁻¹ f)) = T' (V.ω g (V.ω g⁻¹ f)) :=
     DFunLike.congr_fun h_comp (V.ω g⁻¹ f)
   simp_all

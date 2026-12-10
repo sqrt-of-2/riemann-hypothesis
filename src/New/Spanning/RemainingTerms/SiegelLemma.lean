@@ -71,26 +71,21 @@ abbrev finAdeleMatrix (M : Matrix m n E) : Matrix m n (𝔸f E) := M.map ((↑) 
 
 lemma finAdeleMatrix_conjTranspose (M : Matrix m n E) :
     finAdeleMatrix Mᴴ = (finAdeleMatrix M)ᴴ := by
-      ext i j v : 3
-      simp_all only [map_apply, conjTranspose_apply, IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
-        IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion_ofCompletion, star_algebraMap_finAdele]
+  ext i j v : 3
+  simp [star_algebraMap_finAdele]
 
 /-- A complex embedding of a CM field commutes with conjugation, hence with the conjugate
 transpose of matrices. -/
 lemma map_conjTranspose (M : Matrix m n E) (φ : E →+* ℂ) : Mᴴ.map φ = (M.map φ)ᴴ := by
   ext i j : 1
-  simp_all only [map_apply, conjTranspose_apply, map_star_complex, Complex.star_def]
+  simp [map_star_complex]
 
 omit [IsCMField E] in
 @[simp]
 lemma finAdeleMatrix_smul (M : Matrix m n E) (a : E) :
     finAdeleMatrix (a • M) = (a : 𝔸f E) • finAdeleMatrix M := by
-      simp_all only [algebraMap_smul]
-      ext i j v : 3
-      simp_all only [map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, IsDedekindDomain.FiniteAdeleRing.mul_apply,
-        IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
-        IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion_mul]
-      rfl
+  ext i j v : 3
+  simp
 
 /-- The Gram matrix of an adelic combination of rational columns. -/
 lemma gram_finAdeleMatrix_mul_self [Fintype m] [Fintype n] (x : Matrix m n E)
@@ -148,8 +143,7 @@ lemma exists_isKernelExtension {A : Matrix σ P k} {x : Matrix P σ k} (h_det : 
     rw [mulVecLin_apply, fromCols_mulVec]
     exact add_mem (hL ⟨c ∘ Sum.inl, rfl⟩) (hyL ⟨c ∘ Sum.inr, rfl⟩)
   · have h_ker : A *ᵥ (v - x *ᵥ C *ᵥ v) = 0 := by simp [C, mulVec_sub, ← A.mul_assoc, h_det]
-    obtain ⟨d, hd⟩ : v - x *ᵥ C *ᵥ v ∈ colSpan y :=
-      hy.ge ⟨sub_mem hv (hL ⟨C *ᵥ v, rfl⟩), h_ker⟩
+    obtain ⟨d, hd⟩ : v - x *ᵥ C *ᵥ v ∈ colSpan y := hy.ge ⟨sub_mem hv (hL ⟨C *ᵥ v, rfl⟩), h_ker⟩
     have h_sum : x *ᵥ C *ᵥ v + y *ᵥ d = v := add_eq_of_eq_sub' hd
     exact ⟨C *ᵥ v ⊕ᵥ d, by simp_all⟩
   · rintro t ⟨r, hr : x *ᵥ r = y *ᵥ t⟩
@@ -749,8 +743,7 @@ lemma tsum_sublatticeDiscriminant_inv_le (u : Gf E κ) (s : ℕ) :
       grw [← ofReal_prod_of_nonneg fun i _ ↦ h_wt _, h_le]
     _ ≤ ∑' X : Fin s → L, ∏ i, ENNReal.ofReal (wt (X i)) :=
       tsum_comp_le_tsum_of_injective h_inj fun X : Fin s → L ↦ ∏ i, ENNReal.ofReal (wt (X i))
-    _ = ∏ _ : Fin s, ∑' x, ENNReal.ofReal (wt x) := by
-      rw [ENNReal.prod_tsum]
+    _ = ∏ _ : Fin s, ∑' x, ENNReal.ofReal (wt x) := by rw [ENNReal.prod_tsum]
     _ ≤ _ := by grw [h_sum, Fin.prod_const, ← ofReal_pow (by positivity), ← pow_mul]
 
 end SiegelLemma

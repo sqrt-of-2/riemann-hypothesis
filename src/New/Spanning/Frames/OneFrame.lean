@@ -491,8 +491,7 @@ lemma Gauge.lintegral_cutSquare_le {k : T.G → T.G → ℂ} {d : T.G} {l : ℕ}
     -- frequency `F.levelUnit⁻¹`; on `floorUnipotent l` the function `Γ.cutSquare k l g (· * y)`
     -- vanishes off the set `S`.
     let a : Fin 𝔰.ϱ := ⟨l, hlϱ⟩
-    let S : Set T.G :=
-      {n ∈ floorUnipotent l | n * y ∈ Γ.closeBelow l g ∧ F.IsNear (l + 1) g}
+    let S : Set T.G := {n ∈ floorUnipotent l | n * y ∈ Γ.closeBelow l g ∧ F.IsNear (l + 1) g}
     have h_twist (s : T.G) (hs : s ∈ floorUnipotent l) :
         F.levelUnit⁻¹.val * (simpleRootSum (d * s * d⁻¹) - simpleRootSum (s ^ 0)) =
           F.levelUnit⁻¹.val * simpleRootSum s := by

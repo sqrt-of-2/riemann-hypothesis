@@ -87,8 +87,7 @@ theorem det_mulLeft_mulRight_real {m : Type _} [Fintype m] [DecidableEq m] (P : 
       ‖det P‖ ^ (2 * card n) * ‖(det Q : ℂ)‖ ^ (2 * card m) := by
   -- Over `ℂ` the map has matrix `P ⊗ Qᵀ` in the standard basis; its real determinant is the
   -- norm `|·|²` of the complex one.
-  set T : Matrix m n ℂ →ₗ[ℂ] Matrix m n ℂ :=
-    mulRightLinearMap m ℂ Q ∘ₗ mulLeftLinearMap n ℂ P
+  set T : Matrix m n ℂ →ₗ[ℂ] Matrix m n ℂ := mulRightLinearMap m ℂ Q ∘ₗ mulLeftLinearMap n ℂ P
   have h_matrix : toMatrix (stdBasis ℂ m n) (stdBasis ℂ m n) T = kronecker P Qᵀ := by
     simp [T, ← ext_iff, toMatrix_apply, stdBasis, Matrix.mul_apply, Pi.single_apply, ite_apply]
   have h_det : T.det = P.det ^ card n * Q.det ^ card m := by
@@ -97,8 +96,7 @@ theorem det_mulLeft_mulRight_real {m : Type _} [Fintype m] [DecidableEq m] (P : 
 
 /-- Let J be a hermitian involution. Every matrix x with xᴴ J x = J is the matrix of an element
 of U(J). -/
-theorem exists_U_coe_eq (h_form : xᴴ * J * x = J) : ∃ g : U J, g = x :=
-  ⟨U.of isUnit x h_form, rfl⟩
+theorem exists_U_coe_eq (h_form : xᴴ * J * x = J) : ∃ g : U J, g = x := ⟨U.of isUnit x h_form, rfl⟩
 
 /-- For a hermitian involution J, sending an element of U(J) to its matrix is a closed embedding. -/
 lemma isClosedEmbedding_U : IsClosedEmbedding fun g : U J ↦ (g : Matrix n n ℂ) :=

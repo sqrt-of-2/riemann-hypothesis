@@ -57,8 +57,7 @@ lemma IsOrthogonalLift.exists_basis_orthogonal {v : Matrix (𝔰.MiddleIndex ⊕
       card 𝔰.BesselIndex = card (IndexNotBelow j ⊕ Fin r) + card (IndexNotBelow j) := by
   -- The pairing with `u₁` is onto, as the vectors `e*_b`, `b ≥ j`, are dual to `u₁`, so its kernel
   -- `I^⊥` has the codimension `card (IndexNotBelow j)`. It contains the columns of `u₁`.
-  let φ : (𝔰.BesselIndex → E) →ₗ[E] IndexNotBelow j → E :=
-    (u.toCols₁ᴴ * S.ratGram).mulVecLin
+  let φ : (𝔰.BesselIndex → E) →ₗ[E] IndexNotBelow j → E := (u.toCols₁ᴴ * S.ratGram).mulVecLin
   have h_dual : (eStarCols E j)ᴴ * S.ratGram * u.toCols₁ = 1 := congrArg toCols₁ hu.dual
   have h_self : u.toCols₁ᴴ * S.ratGram * u.toCols₁ = 0 := congrArg toCols₁ hu.toCols₁_mul_self
   have h_le : colSpan u.toCols₁ ≤ φ.ker := by
@@ -818,8 +817,7 @@ lemma exists_basis_mulVec_mem_ideleM_smul {s : S.ResidueGL} (hγ : γ ∈ S.term
       genIndex B.val.det ≤ S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) := by
   intro P
   let F : (τ → 𝔸f E) →ₗ[Ô E] Fin (𝔰.ϱ + 1) → 𝔸f E := (P * m).mulVecLin.restrictScalars (Ô E)
-  let K : Submodule (Ô E) (τ → 𝔸f E) :=
-    intVectors (Ô E) τ ⊓ (S.ideleM • colLattice (Ô E) P).comap F
+  let K : Submodule (Ô E) (τ → 𝔸f E) := intVectors (Ô E) τ ⊓ (S.ideleM • colLattice (Ô E) P).comap F
   have h_image : (intVectors (Ô E) τ).map F ≤ colLattice (Ô E) P := by
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨m *ᵥ x, hm.mulVec hx, mulVec_mulVec x P m⟩

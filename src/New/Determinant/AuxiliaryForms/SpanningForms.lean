@@ -624,16 +624,13 @@ lemma weylNormSq_le_of_dualPairing (σ : ℂ ≃+* ℂ) {ζ : WeylIndex (D.Y D.m
   have h_eq : (weylNormSq w : ℂ) = σ ((σ.symm ∘ w) ⬝ᵥ D.dualPairing.map (↑) *ᵥ ζ) :=
     calc _ = w ⬝ᵥ D.dualPairing.map (↑) *ᵥ (σ ∘ ζ) :=
           (GL.coe_weylNormSq w).trans ((gramForm_apply w w).symm.trans (hw_pair w).symm)
-      _ = _ := by
-          simp only [dotProduct, mulVec, map_sum, map_mul, map_intCast, Matrix.map_apply,
-            Function.comp_apply, RingEquiv.apply_symm_apply]
+      _ = _ := by simp [dotProduct, mulVec]
   have h_le : weylNormSq w ≤ K * √(weylNormSq w) :=
     calc weylNormSq w = ‖(weylNormSq w : ℂ)‖ := by simp [abs_of_nonneg]
       _ ≤ K * √(weylNormSq w) := by
         rw [h_eq]
         simpa [Function.comp_def] using hζ (σ.symm ∘ w)
-  have h_root : √(weylNormSq w) ≤ K :=
-    div_sqrt.ge.trans (div_le_of_le_mul₀ (sqrt_nonneg _) hK h_le)
+  have h_root : √(weylNormSq w) ≤ K := div_sqrt.ge.trans (div_le_of_le_mul₀ (sqrt_nonneg _) hK h_le)
   rw [← hw_norm]
   exact (sqrt_le_iff.1 h_root).2
 
@@ -723,9 +720,7 @@ lemma integral_lastPathConjDelta_mul (y : D.principalForms (D.spaceY 0)) :
     let B (g : Gf D.E (D.Y D.m)) : (WeylIndex (D.Y D.m) D.columnsY → ℂ) →ₗ[ℂ] ℂ :=
       (dotProductBilin ℂ ℂ).compl₂ (D.dualPairing.map (↑)).mulVecLin ((lastPathDelta ϑ x v).1.1 g)
     have h_f : (fun g ↦ B g ((D.lowerChain ϑ y).val g)) = f :=
-      funext fun g ↦ by
-        simp only [B, f, L, AddMonoidHom.mk'_apply, LinearMap.compl₂_apply, Matrix.mulVecLin_apply,
-          dotProductBilin_apply_apply]
+      funext fun g ↦ by simp [B, f, L]
     refine (MeasureTheory.integral_congr_ae (.of_forall fun (g : New.G D.E (D.signsY D.m)) ↦
       congrArg₂ (· * ·) (congrFun h_delta g) (congrFun h_chain g))).trans ?_
     rw [← h_f]
@@ -889,8 +884,7 @@ lemma exists_lowerChain_integral_and_weylNormSq_le : ∃ c : D.MFoldTwist → �
         ∀ g : Gf D.E (D.Y D.m),
           weylNormSq (σ ∘ (D.lowerChain .one (s • r φ)).val g) ≤
             exp (2 * D.x ^ 201 * D.b ^ 2) * B := by
-  obtain ⟨c, hc, Ψ, hΨ, β, r, hr_onto, h_period⟩ :=
-    D.exists_dualPairing_eq_mul_lastPathPeriod
+  obtain ⟨c, hc, Ψ, hΨ, β, r, hr_onto, h_period⟩ := D.exists_dualPairing_eq_mul_lastPathPeriod
   obtain ⟨N, hN_ne, hN_le, h_integral⟩ := D.exists_mul_lastPathPeriod_mem_embValRing
   -- If `β = 0` all pairings vanish and `s = 1`, `ε = 0` will do; otherwise `s` turns `β` into the
   -- hook number times `N`.
@@ -977,8 +971,7 @@ lemma exists_span_short_lifts_eq_top : ∃ c : D.MFoldTwist → ℂˣ,
   intro φ hφ
   refine (smul_mem_iff _ hs_ne).1 (subset_span
     ⟨fun ϑ p _ place hp ↦ h_integral ϑ p place φ hp (hφ.1 p), fun σ g ↦ ?_⟩)
-  calc _ ≤ exp (2 * D.x ^ 201 * D.b ^ 2) * exp (D.x ^ 99 * D.b ^ 2) :=
-        h_norm σ φ _ (hφ.2 σ) g
+  calc _ ≤ exp (2 * D.x ^ 201 * D.b ^ 2) * exp (D.x ^ 99 * D.b ^ 2) := h_norm σ φ _ (hφ.2 σ) g
     _ = exp (2 * D.x ^ 201 * D.b ^ 2 + D.x ^ 99 * D.b ^ 2) := by rw [exp_add]
     _ ≤ _ := exp_le_exp.2 D.le_of_hasLogBound
 

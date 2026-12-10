@@ -91,8 +91,7 @@ lemma scale_inequalities :
     D.log_logX₁_le_log_logB⟩
 
 /-- As a real number, `D.a` is the product of the scales `D.x` and `D.b`. -/
-lemma cast_a : (D.a : ℝ) = D.x * D.b := by
-  rw [a, cast_mul, ← D.exp_logX, ← D.exp_logB]
+lemma cast_a : (D.a : ℝ) = D.x * D.b := by rw [a, cast_mul, ← D.exp_logX, ← D.exp_logB]
 
 /-- `q₁ x₁` divides `a = x b`. Here `x₁ = D.natX₁` is the second scale of the data and
 `q₁ = D.q₁` is the order of the root of unity that generates the field `E` of the data over `K`. -/
@@ -236,12 +235,10 @@ abbrev HasLogUpper : ℝ → outParam ℝ → Prop := D.HasLogBound true
 abbrev HasLogLower : ℝ → outParam ℝ → Prop := D.HasLogBound false
 
 /-- `l` is an upper exponent of `F` if and only if `|F| ≤ exp l`. -/
-lemma hasLogUpper_iff : D.HasLogUpper F l ↔ |F| ≤ exp l :=
-  ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
+lemma hasLogUpper_iff : D.HasLogUpper F l ↔ |F| ≤ exp l := ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
 
 /-- `l` is a lower exponent of `F` if and only if `exp l ≤ F`. -/
-lemma hasLogLower_iff : D.HasLogLower F l ↔ exp l ≤ F :=
-  ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
+lemma hasLogLower_iff : D.HasLogLower F l ↔ exp l ≤ F := ⟨fun h ↦ h.out, fun h ↦ ⟨h⟩⟩
 
 /-- A number with a lower bound `exp l` is positive. -/
 lemma HasLogBound.pos [D.HasLogLower F l] : 0 < F :=
@@ -260,8 +257,7 @@ lemma HasLogBound.of_mem_Icc {F l l' c : ℝ} {u : Bool} (G H : ℝ)
     HasLogBound D u F c := by
   obtain ⟨hG, hH⟩ : G ≤ F ∧ F ≤ H := h_mem
   have h_lower : exp l ≤ F := (D.hasLogLower_iff.1 inferInstance).trans hG
-  have h_upper : F ≤ exp l' :=
-    hH.trans ((le_abs_self H).trans (D.hasLogUpper_iff.1 inferInstance))
+  have h_upper : F ≤ exp l' := hH.trans ((le_abs_self H).trans (D.hasLogUpper_iff.1 inferInstance))
   cases u
   · exact D.hasLogLower_iff.2 ((exp_le_exp.2 h_exp).trans h_lower)
   · have h_abs : |F| = F := abs_of_pos ((exp_pos l).trans_le h_lower)
@@ -432,8 +428,7 @@ instance [D.HasLogUpper F l] [D.HasLogUpper G l'] : D.HasLogUpper (F - G) (max l
 instance (priority := low) [D.HasLogUpper F l] [D.HasLogLower F l'] :
     D.HasLogUpper (Real.log F) (max (99 + Real.log D.logB) (max l (-l') - 99 * D.logB) + 1) := by
   have h_pos : 0 < F := HasLogBound.pos D
-  have h_lower : l' ≤ Real.log F :=
-    (le_log_iff_exp_le h_pos).2 (D.hasLogLower_iff.1 inferInstance)
+  have h_lower : l' ≤ Real.log F := (le_log_iff_exp_le h_pos).2 (D.hasLogLower_iff.1 inferInstance)
   have h_upper : Real.log F ≤ l :=
     (log_le_iff_le_exp h_pos).2 ((le_abs_self F).trans (D.hasLogUpper_iff.1 inferInstance))
   have h_abs : |Real.log F| ≤ max l (-l') :=

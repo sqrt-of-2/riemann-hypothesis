@@ -94,8 +94,7 @@ lemma integrable_integral_kernel {E : Type*} [NormedAddCommGroup E] [NormedSpace
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {f : W × Z → E}
     (hf_meas : Measurable f)
     (hf_int : Integrable f (ν ⊗ₘ ζ)) : Integrable (fun w : W ↦ ∫ z : Z, f (w, z) ∂ζ w) ν := by
-  obtain ⟨-, h_norm⟩ :=
-    (Measure.integrable_compProd_iff hf_int.aestronglyMeasurable).1 hf_int
+  obtain ⟨-, h_norm⟩ := (Measure.integrable_compProd_iff hf_int.aestronglyMeasurable).1 hf_int
   exact h_norm.mono' hf_meas.stronglyMeasurable.integral_kernel_prod_right'.aestronglyMeasurable
     (.of_forall fun _ ↦ norm_integral_le_integral_norm _)
 
@@ -394,8 +393,7 @@ lemma star_blockChart_dotProduct_mulVec [DecidableEq κ] {η η' : Type} [Fintyp
     rw [h_index, h_eq]
     simp [blockChart]
   have h_block_entry (i : B') : (J *ᵥ blockChart e p) (e' (inr i)) = p.1.1 (out i) := by
-    have h_eq : (J *ᵥ blockChart e p) (e' (inr i)) = blockChart e p (e' (inr i)) :=
-      h_row (inr i) _
+    have h_eq : (J *ᵥ blockChart e p) (e' (inr i)) = blockChart e p (e' (inr i)) := h_row (inr i) _
     rw [h_eq, ← h_out]
     simp [blockChart]
   rw [dotProduct, ← e'.sum_comp]

@@ -483,8 +483,7 @@ lemma length_torsionBy_ribetCocyclesVanishingOn [DVR O]
       length O (ribetCocyclesVanishingOn u ρ (QuotSpan a) T γ) := by
   let V := ribetCocyclesVanishingOn u ρ (DivisibleQuot O) T γ
   let W := ribetCocyclesVanishingOn u ρ (QuotSpan a) T γ
-  let E : (G → r → QuotSpan a) →ₗ[O] G → r → DivisibleQuot O :=
-    ((divQuot a).compLeft r).compLeft G
+  let E : (G → r → QuotSpan a) →ₗ[O] G → r → DivisibleQuot O := ((divQuot a).compLeft r).compLeft G
   have hE : Function.Injective E := (divQuot_injective ha).comp_left.comp_left
   have h_mem (c : G → r → QuotSpan a) : E c ∈ V ↔ c ∈ W := by
     have h_zero (g : G) : (fun i ↦ divQuot a (c g i)) = 0 ↔ c g = 0 := by
@@ -662,7 +661,7 @@ lemma exists_isCommonRibetElement_addVal_le [DVR O] [Fintype Y] [Fintype J] [Lin
     calc addVal O (constantCoeff (F π * ∏ e, R.multiplier e))
         = addVal O (constantCoeff (D π)) + (addVal O C + t * addVal O c₀) +
             addVal O (constantCoeff (∏ e, R.multiplier e)) := by
-          simp only [F, map_mul, MvPolynomial.constantCoeff_C, addVal_mul, addVal_pow, nsmul_eq_mul]
+          simp [F]
       _ ≤ b₀ + (addVal O C + t * addVal O c₀) +
             (∑ e, b e + (Fintype.card J + t * #s) * addVal O C) :=
           add_le_add (add_le_add hD le_rfl) R.addVal_constantCoeff_prod_le

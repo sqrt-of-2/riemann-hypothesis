@@ -205,10 +205,8 @@ private lemma New.Period.sum_thetaBdR_mul_apply_eq_ite_of_mem_span {p : ℕ} [Th
     simpa [-toRingHom_ofId, hβW, hl, jumpProjector, mulVec, dotProduct, smul_def, diagonal,
       apply_ite, ite_apply, mul_comm] using h_coord_l
   | zero => simp only [LinearMap.zero_apply, mul_zero, Finset.sum_const_zero]
-  | add ψ₁ ψ₂ _ _ h₁ h₂ =>
-    simp only [LinearMap.add_apply, mul_add, Finset.sum_add_distrib, h₁, h₂]
-  | smul a ψ' _ h =>
-    simp only [LinearMap.smul_apply, mul_smul_comm, ← Finset.smul_sum, h]
+  | add ψ₁ ψ₂ _ _ h₁ h₂ => simp only [LinearMap.add_apply, mul_add, Finset.sum_add_distrib, h₁, h₂]
+  | smul a ψ' _ h => simp only [LinearMap.smul_apply, mul_smul_comm, ← Finset.smul_sum, h]
 
 /-- Trace formula for the multiplicity of a jump. Let `W · diag (t ^ k)` be a Hodge frame of `T`,
 basis `ε` (`IsHodgeFrame` for `⊤`: fixed by the twisted action of `Γ`, `W` a unit over `BdRPlus`),
@@ -354,8 +352,7 @@ lemma New.Period.exists_uniform_trace_sum_eq_jump {p : ℕ} [ThePrime p] (Γ : T
   obtain ⟨e, he_unit, h_unif⟩ := Lift.uniform_period_bound Γ n
   have he_ne_zero : algebraMap Amax BdR e ≠ 0 :=
     (algebraMap_apply _ Bmax BdR e).trans_ne (he_unit.map _).ne_zero
-  obtain ⟨R, κ, hκ, hR, h_bound⟩ :=
-    New.Period.exists_coeffRing_norm_bound_of_overGp Γ he_ne_zero
+  obtain ⟨R, κ, hκ, hR, h_bound⟩ := New.Period.exists_coeffRing_norm_bound_of_overGp Γ he_ne_zero
   -- `O` is the map `Amax ⊗ R → BdRPlus`.
   set O : TensorProduct ℤ_[p] Amax R →ₐ[Amax] BdRPlus :=
     (toAlgHom ℤ_[p] R BdRPlus).liftEquiv ℤ_[p] Amax R BdRPlus
@@ -712,8 +709,7 @@ theorem tendsto_jump [PadicPlaceEmbedding E A ℓ] (γ : PadicAlgCl ℓ →ₐ[�
   have h_read (o : Option (ι θ)) :=
     h_proj θ γ ⟨.toHomUnits _⟩ (u θ o) (by simp [(hL θ).factors]) (by simp)
       (h_in θ o).left.isPotentiallyCrystalline
-  let err s :=
-    (groupRingHom ⟨r⟩ (y θ s)).trace - ∑ x, a θ x * (groupRingHom (ρ θ x) (y θ s)).trace
+  let err s := (groupRingHom ⟨r⟩ (y θ s)).trace - ∑ x, a θ x * (groupRingHom (ρ θ x) (y θ s)).trace
   have h_dist : dist (∑ x, a θ x * jump (decompRep (ρ θ x).rep A) γ w)
       (jump (decompRep r A) γ w) = ‖t * ∑ s, z θ s * γ (err s)‖ := by
     -- `using!`: `h_read` is stated for `X θ o`, which is `r` or `ρ θ x` only up to unfolding of

@@ -352,8 +352,7 @@ lemma exists_mem_basicDoubleCoset_residueKer_eq :
 `New.basicDoubleCoset` n w j of diag(ϖ 1_j, 1), j = dim U, whose reduction modulo w has kernel U.
 As U runs over the subspaces of dimension j, these elements represent the cosets K g in that
 double coset, K = GL_n(O_w). -/
-def basicCosetRep : GL n (LocField w) :=
-  (exists_mem_basicDoubleCoset_residueKer_eq U).choose
+def basicCosetRep : GL n (LocField w) := (exists_mem_basicDoubleCoset_residueKer_eq U).choose
 
 /-- First defining property of the chosen representative `basicCosetRep U` used to
 enumerate `basicDoubleCoset n w j` by subspaces `U` of `k_w^n`. -/
@@ -521,8 +520,7 @@ lemma scalar_mul_mem_basicDoubleCoset_iff (hϖ : Valued.v ϖ.val = exp (-1))
   -- The two integrality conditions trade places: `v (ϖ y) = exp (-1) * v y`. And
   -- `det (ϖ x) = ϖ ^ n * det x`.
   refine Iff.trans ?_ and_left_comm
-  have h_entry (y : LocField w) : (exp 1)⁻¹ * Valued.v y ≤ 1 ↔ Valued.v y ≤ exp 1 := by
-    simp [field]
+  have h_entry (y : LocField w) : (exp 1)⁻¹ * Valued.v y ≤ 1 ↔ Valued.v y ≤ exp 1 := by simp [field]
   have h_det : (exp (j : ℤ))⁻¹ * (exp (i : ℤ))⁻¹ * Valued.v x.val.det = (exp (j : ℤ))⁻¹ ↔
       Valued.v x⁻¹.val.det = (exp (i : ℤ))⁻¹ := by
     simp [field]

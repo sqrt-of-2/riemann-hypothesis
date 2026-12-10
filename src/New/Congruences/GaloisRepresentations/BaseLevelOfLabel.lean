@@ -220,10 +220,7 @@ theorem hasParahoricType_chosenGLRep {S : Submodule ℂ (Gf D.E n → WeylIndex 
   refine ⟨by simp, fun k g h_parab h_block ↦ ?_⟩
   have h_act := smul_chosenGLRep_mulSingle_eq_apply_ofSplitPlace (hw := hw) u h_parab h_block
   refine (h_loc k).symm.trans ((congrArg Subtype.val h_act).symm.trans ?_)
-  simp only [SetLike.val_smul, Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Pi.one_apply,
-    Nat.reduceAdd, GeneralLinearGroup.val_det_apply, isUnit_iff_ne_zero, ne_eq,
-    GeneralLinearGroup.det_ne_zero, not_false_eq_true, MulChar.one_apply, Finset.prod_const_one,
-    one_smul]
+  simp [GeneralLinearGroup.det_ne_zero, MulChar.one_apply]
 
 /-- Let `v` have the level and character of the pair `O` under `π`, and let
 `ψ_i = O.tamePart (O.chosenPlace i)`, a character of the residue field of the `i`-th chosen place.
@@ -237,9 +234,7 @@ lemma coe_asAlgebraHom_chosenGLRep_apply {W : Type*} [AddCommGroup W] [Module �
     ((O.chosenGLRep π).asAlgebraHom a v).val = ∑ g ∈ a.coeff.support, a.coeff g •
         (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (g i).val.det) •
           π (liftResidue (firstBlockHom O.toLevelPlaces O.incl g)) v := by
-  simp only [DescentPair.chosenGLRep, levelRep, MonoidHom.coe_mk, OneHom.coe_mk, asAlgebraHom_def,
-    lift_apply, Finsupp.sum, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply,
-    AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, LinearMap.coe_restrict_apply]
+  simp [DescentPair.chosenGLRep, levelRep, asAlgebraHom_def, lift_apply, Finsupp.sum]
 
 open scoped Classical in
 /-- Let `π` be right translation (`formTranslation`) of forms of weight `(O.columnCount, O.detExp)`
@@ -285,8 +280,7 @@ lemma toSmoothForm_typeProjection (c : (i : O.ChosenIndex) → (ResField (O.chos
           (liftResidue (firstBlockHom O.toLevelPlaces O.incl g)) y.toSmoothForm := rfl
   -- The chosen lift is supported at the places of `O`, so it equals its components there.
   simp only [Set.coe_toFinset, Gf.componentOn_eq_self, liftResidue_mem_supportedOn, ← h_action]
-  simp only [typeProjection, DescentPair.groupAlgAction, asAlgebraHom_def, lift_apply, Finsupp.sum,
-    LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply, map_sum, map_smul]
+  simp [typeProjection, DescentPair.groupAlgAction, asAlgebraHom_def, lift_apply, Finsupp.sum]
 
 /-- Let the labels `c` at the chosen places of `O` form a lift setting with the twist `ϑ`. Let the
 form `y` of `O` be integral above `ℓ`: `ιℓ` sends its values at the points integral above `ℓ` to
@@ -416,8 +410,7 @@ lemma hasProductLabel_of_tupleIdem_apply_ne_zero
     (Function.injective_of_subsingleton _) fun _ ↦ ?_
   -- `charName` sends the trivial character to `1`, which is not a root of the scaled type
   -- polynomial.
-  simpa only [map_inv, Units.val_inv_eq_inv_val, Pi.one_apply, map_one, Units.val_one, IsRoot.def,
-    scaledTypePoly] using h_lift.not_isRoot_scaledTypePoly i
+  simpa [scaledTypePoly] using h_lift.not_isRoot_scaledTypePoly i
 
 /-- Let `π` be a representation on forms of weight `(O.columnCount, O.detExp)` that agrees with
 right translation on the elements supported at the places of `O`, and let `u` have the level and

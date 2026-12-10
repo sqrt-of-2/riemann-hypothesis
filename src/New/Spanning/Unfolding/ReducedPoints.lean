@@ -115,8 +115,7 @@ lemma isIntMatrix_ideleM_inv_smul_eichler (c : S.Classes) {m : Type} [Fintype m]
   let X : Matrix 𝔰.BesselIndex m (𝔸f E) := S.classCoord c * finAdeleMatrix x
   let V : Matrix 𝔰.BesselIndex m (𝔸f E) := S.classCoord c * finAdeleMatrix u
   let W : Matrix m m (𝔸f E) := algebraMap E (𝔸f E) τ • (Vᴴ * (J' * V)) - finAdeleMatrix s
-  have h_inner : IsIntMatrix (Ô E) W :=
-    ((hu.conjTranspose.mul (hJ.mul hu)).smul hτ).sub hs
+  have h_inner : IsIntMatrix (Ô E) W := ((hu.conjTranspose.mul (hJ.mul hu)).smul hτ).sub hs
   have h_eq : S.ideleM⁻¹ • ((S.translateByClassReps c c γ).val.val - 1) =
       (X * Vᴴ - (V + X * W) * Xᴴ) * J' := by
     simp [h_val, X, V, W, J', ↓inv_smul_eq_iff, coe_translateByClassReps, Matrix.map_add,
@@ -243,8 +242,7 @@ lemma exists_eichler_classUnipotent [HasEnoughRootsOfUnity E 5040] (c : S.Classe
   have h_zero (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') :
       (of ![u])ᴴ (eStar a') i = 0 := by
     simp_all
-  have h_skew : !![(s.val : E)]ᴴ = -!![(s.val : E)] :=
-    ext (by simp [← coe_star_ringOfIntegers])
+  have h_skew : !![(s.val : E)]ᴴ = -!![(s.val : E)] := ext (by simp [← coe_star_ringOfIntegers])
   have h_int : IsIntMatrix (Ô E) (finAdeleMatrix !![(s.val : E)]) := by
     intro i j
     fin_cases i

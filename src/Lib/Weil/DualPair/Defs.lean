@@ -344,8 +344,7 @@ noncomputable def generator : (𝔸f E)ˣ := 𝔪.exists_generator.choose
 lemma isGenerator_generator : 𝔪.IsGenerator 𝔪.generator := 𝔪.exists_generator.choose_spec
 
 /-- The set of primes dividing a modulus is disjoint from its complex conjugate. -/
-lemma isConjDisjoint_places : 𝔪.places.IsConjDisjoint :=
-  Set.disjoint_left.2 𝔪.not_le_star
+lemma isConjDisjoint_places : 𝔪.places.IsConjDisjoint := Set.disjoint_left.2 𝔪.not_le_star
 
 /-- On global integers, `𝔪.reduction` is the usual reduction `𝓞 E → 𝓞 E ⧸ 𝔪`. -/
 @[simp]

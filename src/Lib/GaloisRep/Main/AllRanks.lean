@@ -176,8 +176,7 @@ lemma New.AutChar.exists_pair_heckeCoeff_ne {E : Type} [Field E] [CMType E] [Wei
     rw [h_triv] at h_pow
     exact (Φ Classical.ofNonempty).injective (by simpa [c, mul_add] using h_pow.symm)
   -- So `γ` is a unit at `w`, whereas `u` has the valuation of a uniformiser there, `w` being split.
-  have hγ_val : w.valuation E (γ : E) = 1 := by
-    simpa [NeZero.ne] using congrArg (w.valuation E) hγ
+  have hγ_val : w.valuation E (γ : E) = 1 := by simpa [NeZero.ne] using congrArg (w.valuation E) hγ
   simpa [u, coe_divStar, locFullIdele, hw, ← map_inv, hγ_val, hn_pos.ne'] using h_unit w
 
 /-- Let `r` be continuous with non-degenerate trace form, and let its trace be that of `ρ` minus the
@@ -611,21 +610,9 @@ def endPreserving {W : Type*} [AddCommGroup W] [Module ℂ W] [Module EllAdicInt
     [IsScalarTower EllAdicIntegers ℂ W] (M : Submodule EllAdicIntegers W) :
     Subalgebra EllAdicIntegers (Module.End ℂ W) where
   carrier := {T : Module.End ℂ W | ∀ f ∈ M, T f ∈ M}
-  mul_mem' := by
-    simp_all
-  add_mem' := by
-    intro a b a_1 a_2
-    simp_all only [mem_ofPred_eq, LinearMap.add_apply]
-    intro f a_3
-    apply AddMemClass.add_mem
-    · simp_all only
-    · simp_all only
-  algebraMap_mem' := by
-    intro r
-    simp_all only [mem_ofPred_eq, Module.algebraMap_end_apply]
-    intro f a
-    apply SMulMemClass.smul_mem
-    simp_all only
+  mul_mem' := by simp_all
+  add_mem' ha hb f hf := add_mem (ha f hf) (hb f hf)
+  algebraMap_mem' r f hf := M.smul_mem r hf
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n]
   [DecidableEq n] {V : Space E n 1} {κ : Weight E}
@@ -720,8 +707,7 @@ lemma heckeFun_mem_localGroupAlgebra {G : Type*} [Group G] (hw : w.IsSplit)
 private lemma mem_eigenformsAt_iff : f ∈ eigenformsAt V κ w t ↔ ∀ hw : w.IsSplit,
     f ∈ sphericalAt (V.formTranslation κ) w ∧
       ∀ j : ℕ, heckeSplit (V.formTranslation κ) hw j f = t j • f := by
-  simp only [eigenformsAt, Submodule.mem_iInf, Submodule.mem_inf, LinearMap.mem_eqLocus,
-    LinearMap.smul_apply, LinearMap.id_apply]
+  simp [eigenformsAt]
 
 /-- A form in `eigenformsAt V κ w t`, for a split place `w`, has the Hecke polynomial
 `heckePoly w.q (card n) t` at `w`. -/
@@ -811,14 +797,12 @@ lemma iSupIndep_val {s : Set (Isotypic V κ)} : iSupIndep fun x : s ↦ x.val.va
   -- with the eigenvalues chosen for `x`. The joint eigenspaces of the Hecke operators at these
   -- places are independent, and the eigenvalues at these places determine `x`.
   refine (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero _).mpr fun s' φ hφ_mem ↦ ?_
-  let Good (w : FinPlace E) : Prop :=
-    ∀ x ∈ s', φ x ∈ eigenformsAt V κ w (x.val.heckeEigenvalues w)
+  let Good (w : FinPlace E) : Prop := ∀ x ∈ s', φ x ∈ eigenformsAt V κ w (x.val.heckeEigenvalues w)
   have good_ev : ∀ᶠ w in cofinite, Good w :=
     s'.eventually_all.mpr fun x hx ↦ mem_iff_eventually.mp (hφ_mem x hx)
   -- `W`: the split places where every `φ x` lies in the chosen eigenspaces of `x`
   let W : Type := {w : FinPlace E // star w ≠ w ∧ Good w}
-  let T (w : W) (j : ℕ) : Module.End ℂ (V.forms κ) :=
-    heckeSplit (V.formTranslation κ) w.prop.left j
+  let T (w : W) (j : ℕ) : Module.End ℂ (V.forms κ) := heckeSplit (V.formTranslation κ) w.prop.left j
   have joint_indep : iSupIndep fun t : W → ℕ → ℂ ↦ ⨅ w, ⨅ j, (T w j).eigenspace (t w j) :=
     .iInf (fun (w : W) (t : ℕ → ℂ) ↦ ⨅ j, (T w j).eigenspace (t j)) fun w ↦
       .iInf (fun j ↦ (T w j).eigenspace) fun j ↦ (T w j).eigenspaces_iSupIndep

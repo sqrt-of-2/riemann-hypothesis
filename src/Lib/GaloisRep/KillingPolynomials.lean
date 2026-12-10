@@ -333,8 +333,7 @@ would be a nonzero polynomial of degree less than `n` that kills `M`. -/
 private lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →ₐ[K] Matrix N N k)
     (hN : card N = n) {M : Matrix N N K} {P : K[X]} (h_root : P.aeval M = 0)
     (h_monic : P.IsMonicOfDegree n) (h_minor : powMinor (φ M) n ≠ 0) : M.charpoly = P := by
-  have h_char : M.charpoly.IsMonicOfDegree n :=
-    ⟨by simp_all, charpoly_monic M⟩
+  have h_char : M.charpoly.IsMonicOfDegree n := ⟨by simp_all, charpoly_monic M⟩
   by_contra hne
   have h_sub_root : (M.charpoly - P).aeval M = 0 := by simp [h_root, aeval_self_charpoly]
   exact h_minor (powMinor_eq_zero_of_aeval_eq_zero φ (sub_ne_zero.mpr hne) h_sub_root

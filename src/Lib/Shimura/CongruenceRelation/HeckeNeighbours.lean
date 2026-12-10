@@ -88,8 +88,7 @@ lemma exists_residue_torsion_emb (w : HeightOneSpectrum (𝓞 E)) :
     torsionClass ∘ₗ (singleAdele w (uniformizer w)⁻¹ • (Algebra.linearMap (𝓞 E) (𝔸f E)).compLeft n)
   have h_ker : f.ker = p.ker := ext fun c ↦ h_class_eq_zero_iff (algebraMap _ _ ∘ c)
   have hp : (⇑p).Surjective := (algebraMap_ResField_surjective w).comp_left
-  let ρ : (n → ResField w) →ₗ[𝓞 E] AdelicTorsion E n :=
-    p.liftOfSurjective hp ⟨f, h_ker.ge⟩
+  let ρ : (n → ResField w) →ₗ[𝓞 E] AdelicTorsion E n := p.liftOfSurjective hp ⟨f, h_ker.ge⟩
   have h_inj : (⇑ρ).Injective :=
     ρ.ker_eq_bot.mp (by simp [ρ, LinearMap.liftOfSurjective, LinearMap.ker_comp, ker_liftQ, h_ker])
   have hρ (c : n → 𝓞 E) : ρ (p c) = f c := by simp [ρ]
@@ -837,8 +836,7 @@ lemma exists_apply_eq_conj_pow_smul_of_comp_eq_zero {d₀ : ℕ} [HasQuadSubfiel
     (s : AdelicTorsion E D.Index) (hs : e.torsionPoint s ≫ ψ = 0) :
     ∃ v : C, σ v = (star D.β - b) ^ M • s := by
   have h_zero : e.torsionPoint ((star D.β - b) ^ M • s) ≫ ψ = 0 := by simp [hs]
-  obtain ⟨v, hv⟩ :=
-    h_range _ M (pow_smul_conj_pow_smul_eq_zero hβ hb (h_tor_killed s hs)) h_zero
+  obtain ⟨v, hv⟩ := h_range _ M (pow_smul_conj_pow_smul_eq_zero hβ hb (h_tor_killed s hs)) h_zero
   grind
 
 /-- A place `w` good for `D` contains `D.β - b` for an integer `b` with `D.β - b` coprime to its

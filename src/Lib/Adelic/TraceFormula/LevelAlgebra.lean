@@ -41,12 +41,9 @@ lemma asAlgebraHom_mapDomain {H : Type*} [Monoid H] (f : H →* G) (a : R[H]) :
 /-- The elements of the group algebra that map `K`-fixed vectors of `ρ` to `K`-fixed vectors. -/
 def levelAlgebra : Subalgebra R R[G] where
   carrier := {a : R[G] | ∀ y ∈ levelSpace ρ K, ρ.asAlgebraHom a y ∈ levelSpace ρ K}
-  mul_mem' {a b} ha hb y hy := by
-    grind
-  add_mem' {a b} ha hb y hy := by
-    simpa using add_mem (ha y hy) (hb y hy)
-  algebraMap_mem' c y hy := by
-    simpa using Submodule.smul_mem (levelSpace ρ K) c hy
+  mul_mem' {a b} ha hb y hy := by grind
+  add_mem' {a b} ha hb y hy := by simpa using add_mem (ha y hy) (hb y hy)
+  algebraMap_mem' c y hy := by simpa using Submodule.smul_mem (levelSpace ρ K) c hy
 
 variable {ρ K} in
 /-- An element `a` of `R[G]` lies in `levelAlgebra ρ K` if and only if

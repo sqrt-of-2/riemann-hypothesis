@@ -210,8 +210,8 @@ theorem exists_isIntegralOff_toPlaces_eq (y : U (S.latticeMiddle (LocProd T)).sp
     have h_right (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (LocProd T)) :
         φ (M * J.map (evalPlaces T)) = φ M * J := by
       ext i j : 1
-      simp only [hφ, Matrix.mul_apply, _root_.map_sum, Matrix.map_apply, mul_comm (M _ _),
-        mul_comm (adeleOfLocal T _), adeleOfLocal_evalPlaces_mul]
+      simp [hφ, Matrix.mul_apply, mul_comm (M _ _), mul_comm (adeleOfLocal T _),
+        adeleOfLocal_evalPlaces_mul]
     have h_star (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (LocProd T)) : φ Mᴴ = (φ M)ᴴ := by
       ext i j : 1
       simp only [hφ, conjTranspose_apply, adeleOfLocal_star]

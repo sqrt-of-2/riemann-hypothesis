@@ -263,8 +263,7 @@ lemma IsAdmissible.of_retraction (hF : nearOne Γ ≤ F) (hA : ∀ i : κ, IsAdm
   -- free module; its range is saturated because `pi Φ` has a retraction, so
   -- `le_of_fixed_mem_of_saturated` applies.
   choose s v hv using fun i ↦ (hA i).exists_basis hF
-  let Θ : Bmax ⊗[ℤ_[p]] T' →ₗ[Bmax] (Σ i : κ, s i) →₀ Bmax :=
-    (Pi.basis v).repr.toLinearMap ∘ₗ pi Φ
+  let Θ : Bmax ⊗[ℤ_[p]] T' →ₗ[Bmax] (Σ i : κ, s i) →₀ Bmax := (Pi.basis v).repr.toLinearMap ∘ₗ pi Φ
   have Θ_inj : Injective Θ := by simp [Θ, hΨ.injective]
   have Θ_smul (x : Bmax ⊗[ℤ_[p]] T') :
       ∀ᶠ g : Γ in F, Θ (tensorAction Bmax (toGp g) (ρ' g) x) = toGp g • Θ x := by

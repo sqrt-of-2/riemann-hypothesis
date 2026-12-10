@@ -104,11 +104,7 @@ lemma cmConj_algebraMap (x : E) : cmConj (algebraMap E Ω x) = algebraMap E Ω (
 `New.cmConj`. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
   MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
-    (by
-      intro a b
-      simp_all only [AlgEquiv.toEquiv_eq_coe]
-      ext a_1 : 1
-      simp_all only [AlgEquiv.coe_mk, EquivLike.coe_coe, AlgEquiv.mul_apply, AlgEquiv.coe_restrictScalars, cmConj_cmConj])
+    fun _ _ ↦ by ext; simp
 
 /-! ### Characters that come from the norm-one torus -/
 

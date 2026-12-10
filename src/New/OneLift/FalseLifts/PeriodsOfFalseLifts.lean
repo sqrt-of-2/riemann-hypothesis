@@ -684,8 +684,7 @@ lemma stdClassSum_period_eq_zero (hO_fits : O.FitsParams l₀)
   have h_value (h : Gf E l) : f h =
       gramForm (C (kernelVector O b 𝔪 Ψ κ g h)) (Ξ (U.block ε (h₁, h) * (x * A.val))) := by
     rw [hf, inner_pointForm, mul_assoc]
-  have h_supp : x * A.val ∈ supportedOn n O.places :=
-    mul_mem (supportedOn_mono (by simp) hx) hA_on
+  have h_supp : x * A.val ∈ supportedOn n O.places := mul_mem (supportedOn_mono (by simp) hx) hA_on
   have hΨ (k : stdLevel E l) (hk : (k : Gf E l) ∈ K) (T : Matrix l r 𝔪.ResidueRing) :
       Ψ ((𝔪.reductionGL k⁻¹).val * T) = Ψ T :=
     (hK_fix k hk).1 T

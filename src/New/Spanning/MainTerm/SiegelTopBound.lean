@@ -433,8 +433,7 @@ lemma IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure
         ∫⁻ y : 𝔰.κ → LocProd T, Ψ y ∂P.normFiberMeasure 𝔰.κ δβ := by
   have h_rank : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
   -- the exponent of the ideal zeta sum is `μ = 3ϱ + 4`, and `2 (μ + 1) ≤ k`
-  have h_degree : 1 * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ) :=
-    S.mul_finrank_le_pow.trans' (by grind)
+  have h_degree : 1 * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ) := S.mul_finrank_le_pow.trans' (by grind)
   have h_zeta : idealZeta (Ô E) (𝔰.ϱ + 2 * 𝔰.ϱ + 4) ≤ .ofReal (1 + S.b⁻¹ ^ 6) := by
     grw [← S.half_pow_le_inv_pow_six]
     simpa using idealZeta_intAdeles_pow_le 𝔰.ϱ h_degree

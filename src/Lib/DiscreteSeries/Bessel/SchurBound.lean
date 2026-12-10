@@ -387,8 +387,7 @@ strongly measurable and bounded: it is continuous and `‖w a‖ ^ 2 = q`. -/
 theorem IsIdempotentKernel.isBoundedMeasurable_of_inner_eq (hψ : IsIdempotentKernel ψ)
     (hψ_one : ψ 1 = d) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) : IsBoundedMeasurable w := by
-  have w_cont : Continuous w :=
-    continuous_of_inner_eq ((hψ.continuous.div_const _).mul_const _) hw
+  have w_cont : Continuous w := continuous_of_inner_eq ((hψ.continuous.div_const _).mul_const _) hw
   have h_norm (a : G) : ‖w a‖ ^ 2 = q := by
     rw [← inner_self_eq_norm_sq (𝕜 := ℂ), hw]
     simp [← hψ_one, hψ.apply_one_ne_zero]

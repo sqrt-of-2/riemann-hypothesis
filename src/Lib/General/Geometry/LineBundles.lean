@@ -108,20 +108,9 @@ open scoped Classical in
 `s` along `t` if `t` lands in `U`, and `0` otherwise. -/
 def PointFn.ofSection : Γ(X, U) →ₙ+* PointFn X where
   toFun s _ t := if h : LandsIn t U then evalSection t h s else 0
-  map_mul' := by
-    intro x y
-    simp_all only [map_mul]
-    ext x_1 x_2 : 2
-    simp_all
-  map_zero' := by
-    simp_all only [map_zero, dite_eq_ite, ite_self]
-    rfl
-  map_add' := by
-    intro x y
-    simp_all only [map_add]
-    ext x_1 x_2 : 2
-    simp_all only [Pi.add_apply]
-    grind
+  map_mul' x y := by ext A t; by_cases h : LandsIn t U <;> simp [h]
+  map_zero' := by ext; simp
+  map_add' x y := by ext A t; by_cases h : LandsIn t U <;> simp [h]
 
 variable (X ι) in
 /-- A line bundle on X as an open cover U_i with transition functions g_ij regular on U_i ∩ U_j,
@@ -155,8 +144,7 @@ variable (L : LineBundle X ι) (M : LineBundle X κ) (R : Type) [CommRing R] [X.
 /-- For `p : Y ⟶ X` and a function `f` on ring-valued points of `X`, the function
 `t ↦ f (t ≫ p)` on ring-valued points of `Y`. -/
 @[simp]
-def PointFn.pull (f : PointFn X) : PointFn Y :=
-  fun (A : CommRingCat) (t : Spec A ⟶ Y) ↦ f A (t ≫ p)
+def PointFn.pull (f : PointFn X) : PointFn Y := fun (A : CommRingCat) (t : Spec A ⟶ Y) ↦ f A (t ≫ p)
 
 /-- For a scheme `X` over `R`, a point `t : Spec A ⟶ X` makes `A` an `R`-algebra, and a scalar
 `r : R` gives the function sending each such `t` to the image of `r` in `A`. -/
@@ -230,8 +218,7 @@ def H0 : Submodule R (ι → PointFn X) where
 
 variable {L R} in
 /-- A global section in `H0` has regular components satisfying the transition equations. -/
-lemma H0.isSection_val (s : L.H0 R) : L.IsSection s.val :=
-  s.property.1
+lemma H0.isSection_val (s : L.H0 R) : L.IsSection s.val := s.property.1
 
 end LineBundle
 
@@ -365,8 +352,7 @@ lemma exists_hom_of_cover {V : κ → Y.Opens} (hV : IsOpenCover V)
     rw [← assoc, ← assoc, h_eval, h_eval]
     exact h_same i j _ _ (by simp only [assoc, condition])
   let 𝒰 : Y.OpenCover := Y.openCoverOfIsOpenCover V hV
-  have h_glue (i : κ) : (V i).ι ≫ 𝒰.glueMorphisms G hG = G i :=
-    𝒰.ι_glueMorphisms G hG i
+  have h_glue (i : κ) : (V i).ι ≫ 𝒰.glueMorphisms G hG = G i := 𝒰.ι_glueMorphisms G hG i
   refine ⟨𝒰.glueMorphisms G hG, fun i A t hi ↦ ?_⟩
   -- A point landing in `V i` factors through this member of the cover.
   obtain ⟨t', h_fac⟩ := hi.exists_lift
@@ -419,8 +405,7 @@ lemma ofSection_appLE {x : Spec A ⟶ Y} (p : Y ⟶ X) {W : Y.Opens} (h_le : W �
 point given by a ring map `φ : B ⟶ A`. -/
 lemma ofSection_ΓSpecIso_inv (φ : B ⟶ A) (r : B) :
     ofSection ((ΓSpecIso B).inv r) A (Spec.map φ) = φ r := by
-  have h_eval : evalSection (Spec.map φ) landsIn_top = (ΓSpecIso B).hom ≫ φ :=
-    ΓSpecIso_naturality φ
+  have h_eval : evalSection (Spec.map φ) landsIn_top = (ΓSpecIso B).hom ≫ φ := ΓSpecIso_naturality φ
   rw [ofSection_eq landsIn_top, h_eval, CommRingCat.comp_apply, Iso.inv_hom_id_apply]
 
 /-- The function of a section `s` over `U` is regular on `U`. -/

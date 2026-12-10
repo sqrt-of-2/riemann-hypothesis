@@ -135,8 +135,7 @@ noncomputable def diamond : GL (Fin N) (ResField (Q.place j)) :=
   diagGL (Pi.mulSingle 0 (residueUnit P.tameUnit))
 
 /-- The transfer of `ind₁` from the stabiliser of the line to `GL_N(𝔽_w)` is `ind ∘ det`. -/
-lemma transfer_indLine : (P.indLine (N := N)).transfer = P.indDet :=
-  transfer_comp_firstEntry P.ind
+lemma transfer_indLine : (P.indLine (N := N)).transfer = P.indDet := transfer_comp_firstEntry P.ind
 
 lemma indDet_diamond : P.indDet (P.diamond (N := N)) = .ofAdd 1 := by
   rw [MonoidHom.comp_apply, show Matrix.GeneralLinearGroup.det (P.diamond (N := N)) =
@@ -572,8 +571,7 @@ lemma tameTrace_smul_eq_diamond_sub_one (hQ : ∀ j : J, D.IsOffLevel (ℓ := �
   obtain ⟨-, -, hℓ, -⟩ := hQ j
   -- The matrix of `γ` is semisimple with the only eigenvalue `ιℓ (ψ 1)`, so it is scalar.
   have eigen : y.val ∈ parahoricEigenspace (localFormRep V κ (Q.apart.star_ne j j)) 0
-      fun k : GL (Fin (card n)) (LocField (Q.place j)) ↦
-        ψ (P.ind (residueUnit k.val.det)).toAdd :=
+      fun k : GL (Fin (card n)) (LocField (Q.place j)) ↦ ψ (P.ind (residueUnit k.val.det)).toAdd :=
     mem_parahoricEigenspace_det hQ P ψ hy
   have compat : IsParahoricCompatible (localFormRep V κ (Q.apart.star_ne j j)) y.val P.ϖ
       (fun i : Fin (card n) ↦
@@ -770,8 +768,7 @@ lemma map_aevalHecke_valMinAbs_mul_tameTrace (hQ : ∀ j : J, D.IsOffLevel (ℓ 
   have lineRep_mem (k : residueLineStabilizer (ResField (Q.place j)) (card n)) :
       D.lineRep Q j k ∈ D.localOperators Q j :=
     residueRep_mem_localOperators hQ _
-  let U : D.formsOfLevel Q.place →ₗ[ℂ] V.forms κ :=
-    LinearMap.domRestrict (aevalHecke V κ P a p) _
+  let U : D.formsOfLevel Q.place →ₗ[ℂ] V.forms κ := LinearMap.domRestrict (aevalHecke V κ P a p) _
   have dict (x : D.Eigensystem Q.place) (ψ : AddChar (ZMod (ℓ ^ ν)) ℂ)
       (z : D.formsOfLevel Q.place) (hz : (z : V.forms κ) ∈ (x : Isotypic V κ).val)
       (hz_eigen : ∀ k : residueLineStabilizer (ResField (Q.place j)) (card n),

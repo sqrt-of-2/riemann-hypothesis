@@ -198,8 +198,7 @@ lemma exists_map_of_coords {Z ι : Type} {S : Scheme} {η : Z → (Spec (CommRin
   -- So `f` sends a dense set into the image of `j`, and factors through `j`.
   have h_mem (z : Z) (x : (Over.mk (η z)).left) : f ((e z).left x) ∈ range j :=
     ⟨(p z).left x, by rw [← Scheme.Hom.comp_apply, h_pt z, Scheme.Hom.comp_apply]⟩
-  have h_dense_pre : Dense (f ⁻¹' range j) :=
-    h_dense.mono (range_subset_iff.2 fun z ↦ h_mem z _)
+  have h_dense_pre : Dense (f ⁻¹' range j) := h_dense.mono (range_subset_iff.2 fun z ↦ h_mem z _)
   obtain ⟨d, rfl⟩ := exists_lift_of_dense_preimage j f h_dense_pre
   exact ⟨homMk d (by simp_all),
     fun z ↦ OverMorphism.ext (by simp [← cancel_mono j, h_pt z]), by simp [pull_comp]⟩

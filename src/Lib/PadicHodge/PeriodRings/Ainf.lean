@@ -776,11 +776,8 @@ lemma dvd_of_forall_exists_sub_mem_span_pow (ha : ¬IsUnit a) (hc : ¬IsUnit c) 
     (h_approx : ∀ m : ℕ, ∃ x : Ainf, y - δ * x ∈ span {a, c} ^ m) :
     δ ∣ y := by
   -- Apply `dvd_of_mem_of_constantCoeff_dvd` to the ideal `I = ⋂ m, (p ^ m, δ)`, which contains `δ`.
-  refine dvd_of_mem_of_constantCoeff_dvd (I := ⨅ m : ℕ, span {↑(p ^ m), δ}) (by
-    simp_all only [Nat.cast_pow, Submodule.mem_iInf]
-    intro i
-    apply Submodule.mem_span_of_mem
-    simp) ?_ ?_ y
+  refine dvd_of_mem_of_constantCoeff_dvd (I := ⨅ m : ℕ, span {↑(p ^ m), δ})
+    (mem_iInf.mpr fun _ ↦ subset_span (by simp)) ?_ ?_ y
     (mem_iInf.mpr fun m ↦ ?_)
   · -- The intersection `I` is `p`-saturated by cancelling `p` against each higher power.
     simp only [mem_iInf, Nat.cast_pow]

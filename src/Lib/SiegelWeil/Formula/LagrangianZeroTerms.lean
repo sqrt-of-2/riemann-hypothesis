@@ -419,8 +419,7 @@ lemma theta_normalisedTorus_le (hm : 2 * card p < card m) :
     Ω ×ˢ (Metric.closedBall 0 1 ×ˢ Ô E : Set (𝔸 E)).matrix
   have hB : IsCompact B :=
     (hΩ.prod isCompact_closedBall_prod_integral.matrix).image (by fun_prop [vecToMatrix])
-  let near (h : G E t) : Set (Matrix m p E) :=
-    {ξ | (T.toRatCoords h).val⁻¹.val * ξ.map toAdele ∈ B}
+  let near (h : G E t) : Set (Matrix m p E) := {ξ | (T.toRatCoords h).val⁻¹.val * ξ.map toAdele ∈ B}
   have meas_mem (ξ : Matrix m p E) : MeasurableSet {h : G E t | ξ ∈ near h} :=
     (hB.isClosed.preimage_of_continuous
       (f := fun h : G E t ↦ T.x.val * (h⁻¹.adeleMatrix * T.x⁻¹.val) * ξ.map toAdele)).measurableSet

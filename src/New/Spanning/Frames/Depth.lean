@@ -128,8 +128,7 @@ lemma volume_stableProducts_ne_zero_ne_top :
     isOpen_setOf_mem_stableProducts.preimage (.prodMk_right (x, y))
   have h_zero : F.IsShortFrom x (x * y) 0 := by
     simpa [IsShortFrom, Prod.mk_zero_zero] using h_zero_mem
-  have h_nonempty : (F.stableProducts a x y).Nonempty :=
-    ⟨0, 0, h_zero.isStable fun _ _ ↦ rfl, rfl⟩
+  have h_nonempty : (F.stableProducts a x y).Nonempty := ⟨0, 0, h_zero.isStable fun _ _ ↦ rfl, rfl⟩
   let f : (𝔰.BesselIndex → A) × (𝔰.BesselIndex → A) → A :=
     fun w ↦ (x *ᵥ w.1 : 𝔰.BesselIndex → A) (eStar a)
   have h_compact : IsCompact (f '' closure F.closePairs) := h_compact_pairs.image (by fun_prop)
@@ -601,8 +600,7 @@ lemma exists_lift_of_mem_closeBelow {g y n : T.G} (hg : g ∈ F.boxSet)
     ∃ v : 𝔰.BesselIndex → A, CongrBelow a ((n⁻¹.val.val - 1) *ᵥ Pi.single (eStar a) 1) v ∧
       F.levelUnit⁻¹.val • v ∈ Γ.vecsOfSize 17 := by
   -- Up to a factor in U_(<a), `n⁻¹` is the quotient `y (ν n y)⁻¹` of two points close to `g`.
-  obtain ⟨ν, hν, h_pos⟩ : ∃ ν ∈ unipotentBelow a, g⁻¹ * (ν * (n * y)) ∈ Γ.positionsOfSize :=
-    h_close
+  obtain ⟨ν, hν, h_pos⟩ : ∃ ν ∈ unipotentBelow a, g⁻¹ * (ν * (n * y)) ∈ Γ.positionsOfSize := h_close
   obtain ⟨hn_floor, -⟩ := Subgroup.mem_inf.1 hn
   set μ : T.G := n⁻¹ * ν⁻¹ * n⁻¹⁻¹ with hμ
   have h_mem : μ ∈ unipotentBelow a := conj_mem_unipotentBelow (inv_mem hn_floor) (inv_mem hν)

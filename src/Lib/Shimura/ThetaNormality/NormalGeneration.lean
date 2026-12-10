@@ -821,8 +821,7 @@ private lemma val_thetaShift_div_lt_one_of_scaled_lt_one
     v (B.thetaShift u (ballMap w₀) (pt b) / s b) < 1 := by
   -- `pt b + u` is congruent to some `pt d`, and by quasi-periodicity the values there differ by a
   -- factor common to all `ballMap i`.
-  obtain ⟨d, hd : pt d - (pt b + u) ∈ L⟩ :=
-    hpt_cover ⟨pt b + u, add_mem (G.le_dualLattice hb) hu⟩
+  obtain ⟨d, hd : pt d - (pt b + u) ∈ L⟩ := hpt_cover ⟨pt b + u, add_mem (G.le_dualLattice hb) hu⟩
   set l : V := pt d - (pt b + u) with hl
   have h_quasi (i : W) :
       ballMap i (pt d) =

@@ -151,8 +151,7 @@ lemma exists_norm_uniformiser (E : Type*) [Field E] [NumberField E] [IsCMField E
   obtain ⟨q, hq_large, hq, hq_mod⟩ : ∃ q > C * n * absNorm (differentIdeal ℤ (𝓞 E)),
       q.Prime ∧ (q : ZMod R) = (-unitOfCoprime C hC)⁻¹ :=
     forall_exists_prime_gt_and_eq_mod (-unitOfCoprime C hC)⁻¹.isUnit _
-  have hD : R ∣ C * q + 1 :=
-    (natCast_eq_zero_iff ..).mp (by simp [hq_mod, neg_add_eq_zero])
+  have hD : R ∣ C * q + 1 := (natCast_eq_zero_iff ..).mp (by simp [hq_mod, neg_add_eq_zero])
   have : Fact q.Prime := ⟨hq⟩
   have hq_mod_four : q % 4 ≠ 3 := by grind [h4.trans hD, Nat.mul_mod C q 4]
   obtain ⟨s, t, hst⟩ : ∃ s t : ℕ, s ^ 2 + t ^ 2 = q := Prime.sq_add_sq hq_mod_four
@@ -373,8 +372,7 @@ lemma exists_real_twist {E : Type*} [Field E] [NumberField E] [IsCMField E]
   · refine .inr ⟨heq.symm, fun h ↦ one_notMem w.asIdeal ?_,
       fun h_two ↦ HasEnoughRootsOfUnity.isSplit_of_two_mem h_two heq.symm⟩
     have h_add : α * (s * star s) * star α + 1 ∈ w.asIdeal ^ k :=
-      Ideal.Quotient.eq_zero_iff_mem.mp <| show π _ = 0 from by
-        grind
+      Ideal.Quotient.eq_zero_iff_mem.mp <| show π _ = 0 from by grind
     simpa using sub_mem (pow_le_self hk h_add) (w.asIdeal.mul_mem_right (star α) h)
   · refine .inl ⟨star α, Ideal.Quotient.eq_zero_iff_mem.mp <| show π _ = 0 from ?_⟩
     grind
@@ -461,8 +459,7 @@ lemma exists_isQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMF
     (h_unif (π := .mk0 ((-D : 𝓞 E) : E) (by simp [NeZero.ne]))
       (P.isPlaceOver_placeOver.isUniformizer_iff.mpr hP))
     two_pos hy (neg_sq y)
-  have hσ_sym : (symmetrize χ).val σ ≠ 0 :=
-    mt (h_sym σ).mp (hσ.trans_ne (by grind))
+  have hσ_sym : (symmetrize χ).val σ ≠ 0 := mt (h_sym σ).mp (hσ.trans_ne (by grind))
   have h_sym_ne : symmetrize χ ≠ 0 := fun h_zero ↦ hσ_sym (by simp [h_zero])
   obtain ⟨h_step, -⟩ := isStep_stepField χ prime_two (two_nsmul_sqrtChar hb hb_ne) h_sym_ne
     fun hA hw g hg ↦ h_dec hA (.inl hw) hg.1

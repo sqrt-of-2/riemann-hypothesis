@@ -388,8 +388,7 @@ lemma witt_Ô [HasEnoughRootsOfUnity E 5040] {X Y : Matrix n k (𝔸f E)}
     exists_orthonormal_frame_Ô (b := aᴴ * a) (by simp [isUnit_conjTranspose, ha_unit]) (by simp)
   have hT_X : T * X = X := by
     simp [hT, ha_X, ha_Y, Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul]
-  let g : U (1 : Matrix n n (Ô E)) :=
-    U.of isUnit_one (a * T) (by simpa [mul_assoc] using hT_frame)
+  let g : U (1 : Matrix n n (Ô E)) := U.of isUnit_one (a * T) (by simpa [mul_assoc] using hT_frame)
   refine ⟨U.map (Ô E).subtype (by simp) (by simp) g, ⟨g.val, rfl⟩, ?_⟩
   change (a * T).map (Ô E).subtype * X.map (Ô E).subtype = Y.map (Ô E).subtype
   rw [← Matrix.map_mul, Matrix.mul_assoc, hT_X, ha_X]
@@ -514,8 +513,7 @@ matrix. -/
 lemma apply_inr_of_mem_besselU (hx' : x' ∈ T.besselU) (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ)
     (j : 𝔰.BesselIndex) (hj : ∀ a : Fin 𝔰.ϱ, j ≠ eStar a) :
     (x' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) (inr i) j = if inr i = j then 1 else 0 := by
-  have h_level : level j ≤ 𝔰.ϱ := by
-    rcases j with a | c | a <;> simp_all [level]
+  have h_level : level j ≤ 𝔰.ϱ := by rcases j with a | c | a <;> simp_all [level]
   simpa [Matrix.one_apply] using mem_besselU.1 hx' (inr i) j (h_level.trans (le_level_inr i))
 
 /-- Let `besselU` be the group of isometries of the split form `splitGram T` that are block upper

@@ -320,8 +320,7 @@ lemma of_affine (hU : IsAffineOpen U) (h_near : ∀ᶠ w : T in 𝓝 w₀, Lands
     simpa [p, h_near.self_of_nhds, landsIn_basicOpen] using landsIn_iff_mem.mpr mem_basic
   have quotient : ∀ᶠ w : T in 𝓝 w₀, LandsIn (φ w) W ∧ p w 0 / p w 1 ^ n = f _ (φ w) := by
     filter_upwards [h_near, (p_cont.apply_nhds 1).eventually_ne H_ne] with w hw H_ne_w
-    have in_basic : LandsIn (φ w) (X.basicOpen H) :=
-      (landsIn_basicOpen hw H).mpr H_ne_w.isUnit
+    have in_basic : LandsIn (φ w) (X.basicOpen H) := (landsIn_basicOpen hw H).mpr H_ne_w.isUnit
     -- Evaluate `G = H ^ n * a`, an equation on the basic open set of `H`, at the point `φ w`.
     have h_eval := congrArg (evalSection (φ w) in_basic) hG
     rw [map_mul, map_pow] at h_eval
@@ -372,8 +371,7 @@ lemma of_jointly_mono {W : Over (Spec R)} [h_proper : IsProper W.hom] {Z : ι �
   -- The Segre product of the embeddings of the `Z l` embeds `W`; its coordinates are products of
   -- coordinates of the points `φ w ≫ π l`.
   choose ν N ν_finite hN using fun l : ι ↦ (hasProjEmbedding_iff _).mp (h_emb l)
-  choose p hp lifts using fun l : ι ↦
-    (h_germ l).exists_isHomogeneousCoords (hN l).isLinearSystem
+  choose p hp lifts using fun l : ι ↦ (h_germ l).exists_isHomogeneousCoords (hN l).isLinearSystem
   refine of_isHomogeneousCoords (isProjEmbedding_pi π hN h_sep) (p := fun w i ↦ ∏ l, p l w (i l))
     (fun i ↦ ?_) ?_ h_over
   · -- A product is an analytic function of its factors.
@@ -596,8 +594,7 @@ lemma HolomorphicAt.isFirstOrderConst_of_nsmul {v : P} {𝒜 : Over X} [AddObj �
     rw [smul_sub, sub_eq_zero]
     simp_all
   obtain ⟨h_inj, -⟩ := tiny.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero hd (𝟙 _) n
-  have h_unit : IsUnit (n : TrivSqZeroExt ℂ ℂ) :=
-    isUnit_iff_isUnit_fst.mpr (by simp_all)
+  have h_unit : IsUnit (n : TrivSqZeroExt ℂ ℂ) := isUnit_iff_isUnit_fst.mpr (by simp_all)
   have y_eq : y = y₀ := sub_eq_zero.mp (h_inj h_unit h_nsmul_sub)
   rwa [show τ = τ₀ from congrArg CommaMorphism.left y_eq] at hτ
 
@@ -841,8 +838,7 @@ lemma Uniformisation.card_torsion (u : Uniformisation A V) {m : ℕ} (hm : m ≠
   have hF (z : V) : F z = m • z := Nat.cast_smul_eq_nsmul ℂ m z
   have h_ker : u.expMap.ker = u.lattice.toAddSubgroup := (AddSubgroup.ext u.eq_zero_iff).symm
   have h_comap : (nsmulAddMonoidHom m).ker.comap u.expMap = u.lattice.toAddSubgroup.comap F :=
-    AddSubgroup.ext fun z ↦ by
-      simp_all
+    AddSubgroup.ext fun z ↦ by simp_all
   have h_card : Nat.card {y : 𝟙_ _ ⟶ A // m • y = 0} =
       relIndex u.lattice.toAddSubgroup (u.lattice.toAddSubgroup.comap F) := by
     rw [← h_comap, ← h_ker, relIndex_ker, map_comap_eq_self_of_surjective u.surjective]
@@ -1060,8 +1056,7 @@ lemma riemannForm_eq_of_isFrame (h : HasThetaCoords L e N B χ θ)
   -- `G` has no zero, so by `IsAppellHumbert.eq_exp_of_ne_zero` its Riemann form vanishes,
   -- `χ / χ' = 1` on `L`, and `G z = G 0 * exp ((B - B') z z / 2)`.
   obtain ⟨hw_section, hw_unit⟩ := hw
-  obtain ⟨G, hG, hwG⟩ :=
-    h.exists_theta_of_isSection h' hw_section he fun l hl z q ↦ by simp_all
+  obtain ⟨G, hG, hwG⟩ := h.exists_theta_of_isSection h' hw_section he fun l hl z q ↦ by simp_all
   have hG_ne (z : V) : G z ≠ 0 := by
     -- In a chart containing `e z` both coordinates are nonzero, so the unit `w` would vanish.
     intro hz

@@ -353,8 +353,7 @@ variable (E) in
 ideles of `F`. Its values at ideles of `E` that conjugation moves are not used. At a finite place
 `w = w̄`, `η` is `-1` at some finite idele `t` fixed by conjugation that is `1` at the other finite
 places and at infinity (`exists_quadraticIdeleChar_eq_neg_one`). -/
-noncomputable def quadraticIdeleChar (x : (𝔸 E)ˣ) : ℂ :=
-  if IsRealTimesNorm E x then 1 else -1
+noncomputable def quadraticIdeleChar (x : (𝔸 E)ˣ) : ℂ := if IsRealTimesNorm E x then 1 else -1
 
 /-- If `χ` cuts out `E` over its maximal real subfield `K = maximalRealSubfield E` and the base
 change of a finite idele `t₀` of `K` (with components `1` at infinity) lies in `IsRealTimesNorm E`,
@@ -491,8 +490,7 @@ lemma isRealTimesNorm_of_finPart_eq_one [SplittingChar E] {r : (𝔸 E)ˣ} (hr :
   obtain ⟨s, h_prod, h_r_sign⟩ := exists_signs_of_upsilon_eq_one h_real hr_fin h_one
   -- some `b ∈ E^×` has the signs `s`, and `b u ū = 1` for a finite idele `u`
   obtain ⟨b, u, h_signs, h_u⟩ := exists_sign_principalIdele_mul_norm_eq_one h_prod
-  have hb : star (b : E) = b :=
-    star_eq_of_star_principalIdele_mul_norm (z := u) (by simp_all)
+  have hb : star (b : E) = b := star_eq_of_star_principalIdele_mul_norm (z := u) (by simp_all)
   have h_b_real (w : InfinitePlace E) : ((Φ w b).re : ℂ) = Φ w b :=
     conj_eq_iff_re.mp (by rw [starRingEnd_apply, ← map_star_complex, hb])
   have h_b_sign (w : InfinitePlace E) : 0 < ((s w : ℤ) : ℝ) * (Φ w b).re := by
@@ -504,8 +502,7 @@ lemma isRealTimesNorm_of_finPart_eq_one [SplittingChar E] {r : (𝔸 E)ˣ} (hr :
   have hq_ne (w : InfinitePlace E) : (q w : ℂ) ≠ 0 :=
     ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (h_ratio_pos w))
   let v : 𝔸 E := (fun w ↦ (q w : ℂ), (u : 𝔸f E))
-  have hv : IsUnit v :=
-    Prod.isUnit_iff.mpr ⟨Pi.isUnit_iff.mpr fun w ↦ (hq_ne w).isUnit, u.isUnit⟩
+  have hv : IsUnit v := Prod.isUnit_iff.mpr ⟨Pi.isUnit_iff.mpr fun w ↦ (hq_ne w).isUnit, u.isUnit⟩
   have h_inf (w : InfinitePlace E) :
       (r : 𝔸 E).1 w = Φ w b * ((q w : ℂ) * conj (q w : ℂ)) := by
     have h_ne_b : (Φ w b).re ≠ 0 := right_ne_zero_of_mul (h_b_sign w).ne'

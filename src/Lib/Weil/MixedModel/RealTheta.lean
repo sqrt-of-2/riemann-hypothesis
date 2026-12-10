@@ -393,12 +393,11 @@ lemma isMixedLaw_comp_rho
   set w : n₀ → 𝔸 E := D.iCoord *ᵥ y
   set a : p → 𝔸 E := D.lCoord *ᵥ y
   have h_split : y = D.kAdelic *ᵥ b + D.iAdelic *ᵥ w + D.lAdelic *ᵥ a := by
-    simp only [b, w, a, mulVec_mulVec, ← add_mulVec, D.sum_frame_mul_coord_eq_one, one_mulVec]
+    simp [b, w, a, ← add_mulVec, D.sum_frame_mul_coord_eq_one]
   have h_beta_l (u : p → 𝔸 E) :
       (adelicHeisenberg E s).β (D.lAdelic *ᵥ u) y = (adelicHeisenberg E 1).β u b := by
     rw [D.beta_eq_coords]
-    simp only [mulVec_mulVec, D.coord_mul_frame, one_mulVec, zero_mulVec,
-      beta_zero_left, one_mul, mul_one, b]
+    simp [D.coord_mul_frame, beta_zero_left, b]
   have h_beta_k (u : p → 𝔸 E) (v : n → 𝔸 E) :
       (adelicHeisenberg E s).β (D.kAdelic *ᵥ u) v =
         (adelicHeisenberg E 1).β u (D.lCoord *ᵥ v) := by
@@ -435,8 +434,7 @@ lemma integral_beta_mul_realVac {ι : Type*} [Fintype ι] [DecidableEq ι] (x c 
       (realHeisenberg 1).β y b * (realVac c * realVac b) = realVac c * realVac y *
         exp (-(2⁻¹ * (star b ⬝ᵥ b + star y ⬝ᵥ b - (star b ⬝ᵥ y + star y ⬝ᵥ y)))) := by
     have h_β : (realHeisenberg 1).β y b = exp ((star b ⬝ᵥ y - star y ⬝ᵥ b) / 2) := by
-      simp only [realHeisenberg, signMatrix, Pi.one_apply, Units.val_one, Int.cast_one,
-        diagonal_one, one_mulVec]
+      simp [realHeisenberg, signMatrix]
     simp only [h_β, realVac, ← exp_add]
     grind
   -- The parallelogram identity |c|² + |2x + c|² = 2|x|² + 2|x + c|².

@@ -204,8 +204,7 @@ def hermOfReal (t : Matrix n n ℝ) : Matrix n n ℂ := -I • skewOfReal t
 
 /-- The Gram map: the real coordinates, in the sense of `hermOfReal`, of the Gram matrix
 `Yᴴ J Y` of the columns of `Y`, for a hermitian `J` (`hermOfReal_gramCoords`). -/
-def gramCoords (J : Matrix ι ι ℂ) (Y : Matrix ι n ℂ) : Matrix n n ℝ :=
-  skewCoords (I • (Yᴴ * J * Y))
+def gramCoords (J : Matrix ι ι ℂ) (Y : Matrix ι n ℂ) : Matrix n n ℝ := skewCoords (I • (Yᴴ * J * Y))
 
 /-- The matrix `hermOfReal t` is hermitian: it equals its conjugate transpose. -/
 @[simp]

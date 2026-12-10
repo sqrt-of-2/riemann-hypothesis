@@ -270,8 +270,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (hφ : ∀ k ∈ blockParahoric (min N), ∀ z : ρ, φ (ρ k z) = φ z) :
     let q : ℂ := Nat.card 𝓀[F]
-    let a (j : Fin N) : ℂ :=
-      q ^ N * ((1 - q⁻¹) / q ^ j.rev.val) * φ (ρ (permGL (Equiv.swap m j)) x)
+    let a (j : Fin N) : ℂ := q ^ N * ((1 - q⁻¹) / q ^ j.rev.val) * φ (ρ (permGL (Equiv.swap m j)) x)
     ∃ y : ρ, ∃ z ∈ levelSpace ρ.ρ (blockParahoric (update (min m) m N)),
       -- (a) the value of the mean of `y`
       φ (compactMean ρ.ρ (blockParahoric (min m)) y) = ∑ j ≥ m, a j ∧

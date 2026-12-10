@@ -146,7 +146,7 @@ lemma gluedDoubleLiftDatum_translateDatum {t : D.Translations}
         (D.homX (2 * i + 1)).heisenbergFinPart
           (poleRow (D.InitIndex (2 * i + 1 + 1)) y + t (2 * i + 1))
           (D.translateDatum 0 (2 * i + 1)) := by
-  simp only [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply, map_tmul,
+  simp [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply,
     D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
       fun k w hw _ ↦ poleColumn_apply_eq_zero _ k w hw,
     D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
@@ -154,8 +154,7 @@ lemma gluedDoubleLiftDatum_translateDatum {t : D.Translations}
 
 /-- The index set of the gluing: for each of the `ϱ + 1 = m / 2` double lifts, a vector on the
 middle space `X_{2 i + 1}` modulo `N` at each place `w ∣ π`. -/
-abbrev GluingClasses : Type :=
-  ∀ i : Fin (D.ϱ + 1), D.X (2 * (i : ℕ) + 1) → D.piNPlaces → ZMod D.N
+abbrev GluingClasses : Type := ∀ i : Fin (D.ϱ + 1), D.X (2 * (i : ℕ) + 1) → D.piNPlaces → ZMod D.N
 
 variable {D} in
 /-- The tuple of translations `z` attached to the classes `y`: in the `i`-th double lift, `z (2 i)`
@@ -426,8 +425,8 @@ lemma isInvariant_plainTensor : (plainTensor Ψ).IsInvariant ϑ := by
   calc TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1) (plainTensor Ψ)
     _ = pr (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
           (gluedTensor Ψ)) := by
-      simp only [← h_pr, pr, gluedTensor, gluedVacuum, Finsupp.sum, map_sum, map_smul,
-        TensorChain.map_pure, twoKernelAction, TensorProduct.map_map, h_comm]
+      simp [← h_pr, pr, gluedTensor, gluedVacuum, Finsupp.sum, twoKernelAction,
+        TensorProduct.map_map, h_comm]
     _ = plainTensor Ψ := by rw [hΨ.isInvariant b hb, h_pr]
 
 /-- Here `D` is admissible data with scale `x = D.x` and prime level `N`. `ϑ` is a twist: a

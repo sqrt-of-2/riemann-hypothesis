@@ -176,8 +176,7 @@ private lemma exists_hasLeftInv_projectionOff_mul_isotropic {Y : GL n E} {I : Fi
     exact fun hi ↦ (congrFun₂ hγ ⟨i, hi⟩ j).symm
   -- So `R = W⁻¹ γ k` serves.
   have left_inv : HasLeftInv (D * (⅟W.val * γk)) :=
-    ⟨(γ.val.val * P.l)ᴴ * S.J * W.val, by
-      rw [Matrix.mul_assoc, fix, U.gram_invariant, P.gram_lk]⟩
+    ⟨(γ.val.val * P.l)ᴴ * S.J * W.val, by rw [Matrix.mul_assoc, fix, U.gram_invariant, P.gram_lk]⟩
   have isotropic : γkᴴ * S.J * γk = 0 := by rw [U.gram_invariant, P.gram_kk]
   rw [← fix, ← W.val.mul_assoc, gram_mul] at isotropic
   grind
@@ -275,8 +274,7 @@ lemma tsum_div_two_pow_lt_top {ι : Type*} {exps : ι → p → ℕ} {d k N : �
     _ = ∑' x : p → ℕ, ((exps ⁻¹' {x}).encard : ℝ≥0∞) * (A / ((2 ^ d) ^ ∑ i : p, x i) ^ k) := by
       rw [← tsum_fiberwise _ exps]
       exact tsum_congr fun x ↦ by rw [tsum_congr fun L ↦ by rw [L.prop], tsum_set_const]
-    _ ≤ ∑' x : p → ℕ, C * N * A * ∏ i : p, ratio ^ x i := by
-      grw [fibre_le, tsum_congr summand_eq]
+    _ ≤ ∑' x : p → ℕ, C * N * A * ∏ i : p, ratio ^ x i := by grw [fibre_le, tsum_congr summand_eq]
     _ = C * N * A * ∏ _i : p, ∑' a : ℕ, ratio ^ a := by
       rw [ENNReal.tsum_mul_left, ENNReal.prod_tsum]
     _ < ∞ := by
@@ -413,8 +411,7 @@ lemma exists_summable_zeroTerm_bound (hm : 2 * Fintype.card p < Fintype.card m) 
     simp [kAdelic, ← Matrix.mul_assoc, mul_comm, ↓ ← Matrix.map_mul]
   choose t ht using fun (L : Lagrangian S) (j : p) ↦ le.dest (d_le L j)
   obtain rfl : (fun L j ↦ d j + t L j : Lagrangian S → p → ℤ) = x := funext₂ ht
-  let K : Set (G E s) :=
-    P.radicalElement 0 '' N * (fun q ↦ (P.levi (dyadicDiag d, 1))⁻¹ * q.2) '' Ω
+  let K : Set (G E s) := P.radicalElement 0 '' N * (fun q ↦ (P.levi (dyadicDiag d, 1))⁻¹ * q.2) '' Ω
   have hK : IsCompact K := (hN.image_of_continuous _).mul (hΩ.image_of_continuous _)
   -- A uniform bound on the operators attached to points of `K`.
   obtain ⟨R, hR⟩ := exists_zeroTerm_normalisedTorus_le T P P P.kCoord (by simp) hK
@@ -549,15 +546,13 @@ lemma New.SiegelWeil.tendsto_integral_theta_zeroTerm_sub
     have h_bound (a : 𝔸f E × (NumberField.InfinitePlace E → ℂ)) (h : G E t) :
         Φ a h ≤ B h * .ofReal (R + R) := mul_right_mono (modulus_le _)
     have h_pointwise : ∀ᵐ h ∂T.quotMeasure, Tendsto (Φ · h) (nhds 0) (nhds (Φ 0 h)) :=
-      (ae_lt_top hB_meas hB_fin).mono fun _ _ ↦
-        Continuous.tendsto (by fun_prop (disch := grind)) 0
+      (ae_lt_top hB_meas hB_fin).mono fun _ _ ↦ Continuous.tendsto (by fun_prop (disch := grind)) 0
     simpa [Φ, modulus_zero] using tendsto_lintegral_filter_of_dominated_convergence _
       (.of_forall h_meas) (.of_forall fun a ↦ .of_forall (h_bound a)) h_integrable h_pointwise
   refine tendsto_zero_iff_eNorm_tendsto_zero.mpr (ENNReal.tendsto_nhds_zero.mpr fun ε hε ↦ ?_)
   -- The scalar that is `M` at the finite places and `M / 2 ^ j` at infinity is small for a
   -- suitable integer `M` and large `j`.
-  obtain ⟨M, hM, h_small⟩ :=
-    mem_nhds_zero_finAdele_iff.mp (h_lim.eventually_le_const hε).curry_nhds
+  obtain ⟨M, hM, h_small⟩ := mem_nhds_zero_finAdele_iff.mp (h_lim.eventually_le_const hε).curry_nhds
   let z (j : ℕ) : NumberField.InfinitePlace E → ℂ := (1 / 2 : ℝ) ^ j • ↑M
   have hz : Tendsto z atTop (nhds 0) := (summable_geometric_two.smul_const _).tendsto_atTop_zero
   filter_upwards [(hz.comp tendsto_comap).eventually (h_small 1 (one_mem _))] with ⟨x, f⟩ hx
@@ -773,8 +768,7 @@ lemma New.SiegelWeil.tendsto_tsum_zeroTerm_sub_integral_theta (hm : 2 * card p <
   obtain ⟨b, hb, h_term⟩ := exists_summable_zeroTerm_bound T P hm
   obtain ⟨R, hR⟩ := hC.isBounded.exists_norm_le
   have h_off : Tendsto
-      (fun z : (p → ℕ) × C ↦
-        ∑' L : ↑Aᶜ, Lagrangian.zeroTerm T L.val (normalisedTorus T P z.1 z.2))
+      (fun z : (p → ℕ) × C ↦ ∑' L : ↑Aᶜ, Lagrangian.zeroTerm T L.val (normalisedTorus T P z.1 z.2))
       (atTop.comap fun z : (p → ℕ) × C ↦ z.1 ι) (nhds (∑' _ : ↑Aᶜ, 0)) :=
     tendsto_tsum_of_dominated_convergence ((hb.mul_right R).subtype _)
       (fun L ↦ tendsto_zeroTerm_of_notMem T P hm.ne_bot L.prop hR) (.of_forall fun z L ↦

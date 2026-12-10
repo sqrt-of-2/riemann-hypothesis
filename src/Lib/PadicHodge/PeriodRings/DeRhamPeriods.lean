@@ -252,8 +252,7 @@ lemma exists_tPeriod : ∃ t : Amax,
     rw [map_mul, map_add, map_mul, map_natCast, phi_μ, ← t_eq]
     ring
   -- `p ∣ ξ ∣ μ` in `Amax`, so the last factor in `t_eq` is the unit `u` modulo `p`
-  have h_p_dvd : (p : Amax) ∣ u + μ * u ^ 2 * frobEnd c - u := by
-    simp [μ, ← xi_mul_tau, mul_assoc]
+  have h_p_dvd : (p : Amax) ∣ u + μ * u ^ 2 * frobEnd c - u := by simp [μ, ← xi_mul_tau, mul_assoc]
   have h_unit : IsUnit (u + μ * u ^ 2 * frobEnd c) := isUnit_of_dvd_sub u.isUnit h_p_dvd
   exact ⟨t, ⟨h_unit.unit, t_eq⟩, phi_t, smul_eq_cyclotomicGp_of_frobEnd_eq phi_μ phi_t⟩
 

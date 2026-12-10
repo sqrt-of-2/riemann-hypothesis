@@ -102,8 +102,7 @@ def IsNearPairOverAgreeingBlock (q : S.G E × S.G E) : Prop :=
     ∃ s : S.ResidueGL, S.Agrees s ∧ q.1 ∈ S.termsOver c s c' ∧ q.2 ∈ S.termsOver c s c'
 
 /-- The size of a term: `S.orbitBound` at the cell rank and the gauge `S.maxGauge` of the term. -/
-def termSize : ℝ :=
-  S.orbitBound (S.cellRank γ) (S.maxGauge (S.cellRank γ) c c' γ)
+def termSize : ℝ := S.orbitBound (S.cellRank γ) (S.maxGauge (S.cellRank γ) c c' γ)
 
 /-- The near representatives of `T` over the block `(c, s, c')`, that is, with `h_c⁻¹ γ h_c'`
 integral and of reduction `s`; there are none unless `s` agrees. -/

@@ -108,13 +108,11 @@ def letterConj (h : GL (Fin k) W) (s : ZMod N) :
 /-- The integer vector `ρ = e_{a'} - e_a`: its entry at `a'` is `1`, at `a` it is `-1`, and the
 other entries are `0` (for `a ≠ a'`). For `a' = a + 1` it is minus the simple root
 `e_a - e_{a + 1}` of `GL_k`. -/
-def _root_.New.rootVector (a a' b : Fin k) : ℤ :=
-  (if b = a' then 1 else 0) - if b = a then 1 else 0
+def _root_.New.rootVector (a a' b : Fin k) : ℤ := (if b = a' then 1 else 0) - if b = a then 1 else 0
 
 /-- The weight of the index `b`: the entry at `b` of `ρ = New.rootVector a a'`, divided by
 `P ^ ℓ`. -/
-def indexWeight (ℓ : ℕ) (a a' b : Fin k) : ℝ :=
-  rootVector a a' b / (T.P ^ ℓ : ℝ)
+def indexWeight (ℓ : ℕ) (a a' b : Fin k) : ℝ := rootVector a a' b / (T.P ^ ℓ : ℝ)
 
 /-- The weight at the copy `i` of a monomial `ν` in the entries of all the generic matrices. For a
 monomial in one matrix let `row` and `col` be the sums of the entries of
@@ -481,7 +479,7 @@ lemma p_dvd_letterConj_pow_sub {Y : Matrix (Fin k) (Fin k) O} {b c : Fin k} :
   let π : O →+* Q := Ideal.Quotient.mk _
   have hp : π T.p = 0 := (eq_zero_iff_dvd _ _).2 dvd_rfl
   have h_add (x y : O) : π ((x + y) ^ T.P ^ d) = π (x ^ T.P ^ d) + π (y ^ T.P ^ d) := by
-    simp only [← pow_mul, add_pow_prime_pow_eq T.prime, map_add, map_mul, hp, zero_mul, add_zero]
+    simp [← pow_mul, add_pow_prime_pow_eq T.prime, hp]
   let f : O →+* Q := RingHom.mk' (π.toMonoidHom.comp (powMonoidHom (T.P ^ d))) h_add
   have hf (x : O) : f x = π (x ^ T.P ^ d) := rfl
   have h_frob (x : W) : f (T.embedding (s - d) x) = π (T.embedding s x) := by

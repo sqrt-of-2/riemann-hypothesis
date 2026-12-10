@@ -775,8 +775,7 @@ inverse Euler factor of ζ_F(2k). -/
 noncomputable def placeSign (w : FinPlace E) : ℂ := if WellOrderingRel w (star w) then -1 else 1
 
 omit [WeilData E] in
-lemma norm_placeSign_le (w : FinPlace E) : ‖placeSign w‖ ≤ 1 := by
-  simp [placeSign, apply_ite]
+lemma norm_placeSign_le (w : FinPlace E) : ‖placeSign w‖ ≤ 1 := by simp [placeSign, apply_ite]
 
 omit [WeilData E] in
 /-- At a place `w` that differs from its conjugate `w̄`, the signs `placeSign` of `w` and `w̄`

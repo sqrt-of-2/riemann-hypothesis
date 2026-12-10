@@ -116,8 +116,7 @@ lemma New.Variety.exists_factor_forall_dvd {T V J : Type*} [CommSemiring T] [Com
   choose r hr_mem hr_ndvd using h_none
   have h_prod_dvd : φ (∏ l, r l) ∣ x ^ Fintype.card J := by
     rw [map_prod, ← Finset.card_univ, ← Finset.prod_const]
-    exact prod_dvd_prod_of_dvd _ _ fun l _ ↦
-      (ValuationRing.dvd_total ..).resolve_left (hr_ndvd l)
+    exact prod_dvd_prod_of_dvd _ _ fun l _ ↦ (ValuationRing.dvd_total ..).resolve_left (hr_ndvd l)
   have pow_succ_dvd : x ^ (Fintype.card J + 1) ∣ x ^ Fintype.card J :=
     (hα _ (h𝔮 (prod_mem_prod fun l _ ↦ hr_mem l))).trans h_prod_dvd
   exact Nat.not_succ_le_self _ ((pow_dvd_pow_iff hx_ne hx_nonunit).mp pow_succ_dvd)
@@ -437,8 +436,7 @@ private lemma exists_dvd_pow_and_pow_dvd {p : ℕ} [ThePrime p] {R : Type} [Comm
   -- generating the image of `𝔭`. It is not a unit, so `p` divides a power of `x`.
   obtain ⟨y, hy⟩ := IsBezout.isPrincipal_of_FG _ (𝔭.fg_of_isNoetherianRing.map σ)
   obtain ⟨x, rfl⟩ := IsAbsIntegrallyClosed.exists_pow_eq (M + 1) y
-  have hx_nonunit : ¬IsUnit x := fun hx ↦
-    map_le_of_le_comap h𝔭 (hy.ge (subset_span rfl)) (hx.pow _)
+  have hx_nonunit : ¬IsUnit x := fun hx ↦ map_le_of_le_comap h𝔭 (hy.ge (subset_span rfl)) (hx.pow _)
   obtain ⟨N, hN⟩ := OC.exists_dvd_pow hx_nonunit (NeZero.ne (p : OC))
   exact ⟨x, N, hN, fun r hr ↦ mem_span_singleton.mp (hy.le (mem_map_of_mem σ hr))⟩
 

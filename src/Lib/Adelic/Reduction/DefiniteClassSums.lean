@@ -416,8 +416,7 @@ theorem classIntegral_eq_integral {V : Space E n 1} {y : Gf E n → W}
     classIntegral V.Γf K y =
       (stdLevelIndex K : W) * ∫ g : G E (1 : n → ℤˣ), y g.2 ∂V.quotMeasure := by
   obtain ⟨hy_left, hy_open⟩ := hy
-  have h_left : V.Γ.FixesLeft fun g ↦ y g.2 :=
-    forall_mem_range.2 fun γ g ↦ hy_left _ ⟨γ, rfl⟩ g.2
+  have h_left : V.Γ.FixesLeft fun g ↦ y g.2 := forall_mem_range.2 fun γ g ↦ hy_left _ ⟨γ, rfl⟩ g.2
   rw [integral_quotMeasure_eq_classIntegral h_left (f := y) (fun g ↦ by simp) K hy_open
     (isLocallyConstant_of_eventually_mul <| hy_open.mem_nhds (one_mem _)).continuous.snd',
     mul_inv_cancel_left₀ (Nat.cast_ne_zero.2 (isCompact_stdLevel.relIndex_ne_zero hK.isOpen))]

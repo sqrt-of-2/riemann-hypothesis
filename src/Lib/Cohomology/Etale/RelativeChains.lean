@@ -437,8 +437,7 @@ private lemma relFreeAb.gluing_chase {S S' : ShortComplex (AbFunctor C)} {F : Ab
       H.map F τ₁ d xA = H.map F S'.f d xB →
       ∃ z : H S.X₂ F d, H.map F τ₂ d z = xB ∧ H.map F S.f d z = xA) :=
   have ladder := pull_hom_contravariant_id hS hS' F τ₁ τ₂ τ₃ comm₁₂ comm₂₃
-  ⟨fun n hn _ hzB hzA ↦
-      longExactSeq_eq_zero_of_maps ladder hn (h_exc n).injective h_vanish hzB hzA,
+  ⟨fun n hn _ hzB hzA ↦ longExactSeq_eq_zero_of_maps ladder hn (h_exc n).injective h_vanish hzB hzA,
     fun xB xA h_compat ↦
       ladder.exists_preimage (h_exc d).surjective (h_exc _).injective xB xA h_compat⟩
 

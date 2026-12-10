@@ -359,8 +359,7 @@ lemma IsMatchingPair.mul {A : Type*} {j : A → U (1 : Matrix n n R)}
     intro m A hA
     obtain ⟨a, ha, ha_eq⟩ := (hz_root γ hγ).1 m A hA
     obtain ⟨b, hb, hb_eq⟩ := (hw_root γ hγ).1 m A hA
-    exact ⟨a * b, D.mul_mem ha hb, by
-      simp_all⟩
+    exact ⟨a * b, D.mul_mem ha hb, by simp_all⟩
   · -- `(1 + u (γ - 1)) (1 + v (γ - 1)) = 1 + (u + v) (γ - 1)`.
     obtain ⟨-, hz_norm⟩ := hz_root γ hγ
     obtain ⟨-, hw_norm⟩ := hw_root γ hγ
@@ -676,7 +675,7 @@ lemma New.smul_mem_primeFactors_of_smul_eq {E E' : Type} [Field E] [Field E'] [A
 /-- A Bézout identity for `P` and `X` gives an inverse of `X` in every image killing `P`. -/
 private lemma New.map_mul_X_of_bezout {R A : Type*} [Semiring R] [Ring A] (φ : R[X] →+* A)
     {P v v' : R[X]} (hv : v' * P + v * X = 1) (hP : φ P = 0) : φ v * φ X = 1 := by
-  simpa only [map_add, map_mul, hP, mul_zero, zero_add, map_one] using congrArg φ hv
+  simpa [hP] using congrArg φ hv
 
 /-- Let `z` be a norm root for `P` over `R` with `u = 1` (`New.IsNormRoot`), let `γ` be a unitary
 matrix with characteristic polynomial `P`, and let `v' * P + v * X = 1`. Then `P` divides a power

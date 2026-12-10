@@ -288,8 +288,7 @@ lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω
       ((eventually_dvd_prod_coprime (NeZero.ne m) hm).and
         ((eventually_mem_asIdeal_prod_coprime h_bad h_bad_p).and class_large))).exists
   have hQ_ne : Q k ≠ 0 := by grind [Finset.prod_ne_zero_iff]
-  have hQ_coprime : (Q k).Coprime p :=
-    Nat.Coprime.prod_left fun n hn ↦ (Finset.mem_filter.1 hn).2
+  have hQ_coprime : (Q k).Coprime p := Nat.Coprime.prod_left fun n hn ↦ (Finset.mem_filter.1 hn).2
   refine ⟨Q k, ⟨hQ_ne⟩, hQ_m, hQ_coprime, hQ_S, ?_, ?_⟩
   · grind
   · exact fun F hF h_le ↦ h_class F ⟨IntermediateField.restrict h_le, F.lift_restrict h_le⟩ hF
@@ -309,8 +308,7 @@ lemma exists_fix_roots_of_units {m : ℕ} [NeZero m] (U : OpenNormalSubgroup Gal
   have h_ker : (roots ⊓ LinearMap.ker mul).FG :=
     .of_le (fg_range (rootPowHom Ω m).val.toIntLinearMap) fun y hy ↦
       ((rootPowHom Ω m).prop.2 y).mpr hy.2
-  have h_units : (fixedSUnits q U).FG :=
-    Module.Finite.iff_fg.mp (dirichlet_fixedSUnits _ q U).1
+  have h_units : (fixedSUnits q U).FG := Module.Finite.iff_fg.mp (dirichlet_fixedSUnits _ q U).1
   have h_image : (roots.map mul).FG := .of_le h_units (map_comap_le mul _)
   obtain ⟨t, ht⟩ : roots.FG := fg_of_fg_map_of_fg_inf_ker mul h_image h_ker
   -- An open normal subgroup `O` fixes the finitely many generators.

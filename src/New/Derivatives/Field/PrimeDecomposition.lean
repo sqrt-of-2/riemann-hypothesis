@@ -122,8 +122,7 @@ lemma coe_sqrtNegDInE :
   simp [two_mul]
 
 /-- The complex conjugate of `√-d` in `𝓞 E` is `-√-d`. -/
-lemma star_sqrtNegDInE : star (P.sqrtNegDInE s) = -P.sqrtNegDInE s :=
-  ext (by simp [← map_star_CM])
+lemma star_sqrtNegDInE : star (P.sqrtNegDInE s) = -P.sqrtNegDInE s := ext (by simp [← map_star_CM])
 
 /-- The conjugate of `ζ ^ c` is its inverse in `𝓞 E`, for the root of unity `ζ = zetaInt`. -/
 lemma star_zetaInt_pow_mul_zetaInt_pow_eq_one (c : ℕ) :
@@ -550,8 +549,7 @@ lemma map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow [IsDomain R] (φ : 𝓞 (P.E 
   -- `φ sqrtNegDInE ≠ 0`, the second one determines `e`.
   obtain ⟨hq₁, hd⟩ : ¬p ∣ P.q₁ s ∧ ¬p ∣ P.d := by grind
   have hsq : φ (P.sqrtNegDInE s) ^ 2 = -P.d := map_sqrtNegDInt_sq (φ.comp (algebraMap _ _))
-  have hsqrt : φ (P.sqrtNegDInE s) ≠ 0 := fun h ↦ by
-    simp [h, CharP.cast_eq_zero_iff R p, hd] at hsq
+  have hsqrt : φ (P.sqrtNegDInE s) ≠ 0 := fun h ↦ by simp [h, CharP.cast_eq_zero_iff R p, hd] at hsq
   have h2 : (-1 : R) ≠ 1 := by
     simpa [_root_.neg_one_eq_one_iff, ringChar.eq R p] using ne_two_of_not_dvd_q₁ hq₁
   rw [forall_map_galOfPlaceInt_eq_pow_iff hq₁ φ n h_sign,

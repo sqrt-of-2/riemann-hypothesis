@@ -131,7 +131,7 @@ def HodgeTest.sqZeroExt : HodgeTest k ⥤ CommAlg k where
       { toFun x := (f.1 x.fst, f.2 x.snd)
         map_one' := by
           apply TrivSqZeroExt.ext <;>
-            simp only [fst_one, snd_one, map_one, map_zero, fst_mk, snd_mk]
+            simp
         map_mul' := by
           intro x y
           apply TrivSqZeroExt.ext
@@ -152,8 +152,7 @@ def HodgeTest.sqZeroExt : HodgeTest k ⥤ CommAlg k where
         commutes' := by
           intro r
           apply TrivSqZeroExt.ext <;>
-            simp only [Algebra.algebraMap_eq_smul_one, fst_smul, snd_smul, fst_one, snd_one,
-              _root_.map_smul, map_one, smul_zero, map_zero, fst_mk, snd_mk] }
+            simp [Algebra.algebraMap_eq_smul_one, _root_.map_smul] }
 
 /-- The functor sending a pair (A, M) to the exterior algebra ⋀_A M, as a k-algebra. -/
 def exteriorAlg : HodgeTest k ⥤ AlgCat k where

@@ -478,8 +478,7 @@ by `I`; here `y` is the Taylor series of `translatedY` at the origin, read in `�
 `ιₚ`, and `linearSeries (μ i)` is the linear form `μ_i z`. -/
 lemma hasSubst_translatedY_subst (μ : I → X → ℂ_[p]) :
     HasSubst fun i : I ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)) :=
-  hasSubst_of_constantCoeff_zero fun i : I ↦
-    C.constantCoeff_translatedY_subst_linearSeries (μ i)
+  hasSubst_of_constantCoeff_zero fun i : I ↦ C.constantCoeff_translatedY_subst_linearSeries (μ i)
 
 /-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
 linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
@@ -494,13 +493,11 @@ these series into those over `ℂ_[p]`. -/
 lemma mem_multiSeriesRing_iff : H ∈ C.multiSeriesRing μ ↔ ∃ G : MvPowerSeries I (valRingCp p),
     (seriesToCp G).subst
       (fun i : I ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) = H := by
-  simp only [multiSeriesRing, RingHom.mem_range, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
-    RingHom.coe_coe, coe_substAlgHom, Function.comp_def]
+  simp [multiSeriesRing, Function.comp_def]
 
 /-- Constant series `C c` with `‖c‖ ≤ 1` belong to `C.multiSeriesRing μ`. -/
 lemma C_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) : MvPowerSeries.C c ∈ C.multiSeriesRing μ :=
-  C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by
-    simp⟩
+  C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by simp⟩
 
 lemma smul_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) :
     c • H ∈ C.multiSeriesRing μ := by

@@ -838,8 +838,7 @@ lemma Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal
     exists_dual_reduction b hq_surj hq_ker
   have hrL : ∀ (g : Γ) (x : L'), r (L'.ρ g x) = V.cartierDual.ρ g (r x) :=
     dual_reduction_equivariant b hb hq_equivariant hq_surj hr
-  set A : AddSubgroup (Γ → V) :=
-    (crysCocycles L.ρ).toAddSubgroup.map (q.toAddMonoidHom.compLeft Γ)
+  set A : AddSubgroup (Γ → V) := (crysCocycles L.ρ).toAddSubgroup.map (q.toAddMonoidHom.compLeft Γ)
   let H' := H.addSubgroupOf (crysCocycles L'.ρ).toAddSubgroup
   let Y : AddSubgroup (Z1 V.cartierDual.ρ) := H'.map (hL'.reducedCocycle hj hrL hr_ker)
   -- The elements of `A ⊔ S` are cocycles that annihilate `Y`.

@@ -607,10 +607,7 @@ def polyVector (ε : ι → ℤˣ) : MvPolynomial ι ℂ →ₗ[ℂ] fockSpace �
         ext x
         change _ = (c • vacVector : fockSpace ε) x
         simp
-      | add => simp_all only [map_add]
-               apply AddMemClass.add_mem
-               · simp_all only
-               · simp_all only
+      | add _ _ hp hq => simpa only [map_add] using add_mem hp hq
       | mul_X P i hP =>
         -- The derivative along `holomorphicCoord ε (Pi.single i c)` is the vector of the polynomial
         -- `conj c • X i * P - c • pderiv i P`, for either sign of `i`. Multiply by `c / 2` and add

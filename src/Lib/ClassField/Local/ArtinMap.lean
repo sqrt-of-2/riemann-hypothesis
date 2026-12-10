@@ -338,8 +338,7 @@ lemma isLocalArtin_localArtin {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (Pa
     IsLocalArtin D (fixedFieldOf D) A (f.comp ι)
   have hf_fix : P f := h.isLocalArtin_comp_unitsMap emb hf
   -- `localArtin` is chosen with this property on `Kˣ`, and `f` shows that a choice exists.
-  have spec : P (localArtin Γ A w) :=
-    isLocalArtin_localArtin_comp_of_exists Γ A w ⟨f, hf_fix⟩
+  have spec : P (localArtin Γ A w) := isLocalArtin_localArtin_comp_of_exists Γ A w ⟨f, hf_fix⟩
   -- So `localArtin` and `f` agree on the dense `Kˣ`, and both are continuous.
   have agree : localArtin Γ A w = f := by
     refine ext' <| (continuous_hom_locField_units _).ext_on ((w.denseRange_algebraMap K).preimage
@@ -438,8 +437,7 @@ lemma localArtin_localNorm_eq_of_isCompletionEmb {p : ℕ} [Fact p.Prime]
   have gal_W : IsProGalois D W (PadicAlgCl p) := emb_w.toIsProGalois
   have gal_V : IsProGalois D' V (PadicAlgCl p) := emb_u.toIsProGalois
   -- The image `U` of `φ` is open, and it is the Galois group of `ℚ̄_p` over `K_w`.
-  let U : OpenSubgroup D' :=
-    ⟨φ.range, (isOpenEmbedding_galois_restrict (L := W) φ hφ).isOpen_range⟩
+  let U : OpenSubgroup D' := ⟨φ.range, (isOpenEmbedding_galois_restrict (L := W) φ hφ).isOpen_range⟩
   have U_open : Fact (IsOpen U.toSubgroup.carrier) := ⟨U.isOpen'⟩
   have gal_U : IsProGalois φ.range W (PadicAlgCl p) :=
     of_fixingSubgroup_eq (K := V) (range_eq_fixingSubgroup_of_smul_eq_smul (L := W) φ hφ).symm
@@ -589,8 +587,7 @@ lemma exists_localArtin_eq_of_isLocallyConstant {C : Type*} {f : Γ → C}
       localArtin Γ A w x = s ∧ f s = f g := by
   have hd : Dense ((↑) ⁻¹' Set.range (localArtin Γ A w) : Set (decompGroup Γ A)) :=
     QuotientGroup.dense_preimage_mk.2 h.denseRange_localArtin
-  obtain ⟨s, ⟨x, hx⟩, hs⟩ :=
-    hd.exists_mem_open (hf.isOpen_fiber (f g)).preimage_val ⟨⟨g, hg⟩, rfl⟩
+  obtain ⟨s, ⟨x, hx⟩, hs⟩ := hd.exists_mem_open (hf.isOpen_fiber (f g)).preimage_val ⟨⟨g, hg⟩, rfl⟩
   exact ⟨x, s, hx, hs⟩
 
 /-- The local Artin symbol of a uniformiser of `K_w` is the class of the inverse of a Frobenius
@@ -655,8 +652,7 @@ lemma exists_localArtin_eq_of_isFrob_pow {g : Γ} {n : ℕ} (hg : IsFrob A (w.q 
   have unif_mem : uniformizer w ∈ E := by simpa [E, φ_art]
   have unit_mem (u : (LocField w)ˣ) (hu : v u.val = 1) : u ∈ E := by
     obtain ⟨t, ht, t_art⟩ := h.exists_mem_inertiaGroup_localArtin_eq (Γ := Γ) hu
-    have hψu : abelianLift ψ (localArtin Γ A w u) = 1 := by
-      simpa only [t_art] using! ψ_unr t ht
+    have hψu : abelianLift ψ (localArtin Γ A w u) = 1 := by simpa only [t_art] using! ψ_unr t ht
     have hχu : abelianLift χ (localArtin Γ A w u) = 1 :=
       hχ _ ⟨u, ⟨locIdele w u, locIdele_mem_idelesUnitOff hu, ideleAt_locIdele ..⟩, rfl⟩
     exact hψu.trans hχu.symm
@@ -937,8 +933,7 @@ lemma valuation_smul_div_sub_lt_one {G k E : Type} [Group G] [TopologicalSpace G
   obtain ⟨rUnit, hr⟩ := DiscreteUnits.exists_nsmul
     (DiscreteUnits.ofBase G E (Additive.ofMul u)).val hn.out
   let r := (rUnit.toMul : E)
-  have hr_pow : r ^ n = algebraMap k E u := by
-    simpa [r, DiscreteUnits.ext_iff] using hr
+  have hr_pow : r ^ n = algebraMap k E u := by simpa [r, DiscreteUnits.ext_iff] using hr
   have hr_unit : B.valuation r = 1 := by simpa [← hr_pow, hn.out] using hu
   have h_kummer : g • y / y = φ • r / r :=
     hF.kummer_ratio_eq_of_localArtin_inv h_cyc hg hFπ
@@ -1154,8 +1149,7 @@ lemma exists_isTameUnit : ∃ u : (LocField w)ˣ, h.IsTameUnit u := by
   -- Take a unit `u` with symbol `γ = h.tameGenerator` and a root `y ^ (q - 1) = π`. By
   -- `valuation_sub_lt_one_iff_of_localArtin_eq`, `u ^ d ≡ 1` forces `(γ y / y) ^ d = 1`, so the
   -- residue of `u` has order at least `q - 1`.
-  have hq : A.valuation (w.q - 1 : ℕ) = 1 := by
-    simp [map_sub_eq_of_lt_right, h.valuation_q_lt_one]
+  have hq : A.valuation (w.q - 1 : ℕ) = 1 := by simp [map_sub_eq_of_lt_right, h.valuation_q_lt_one]
   let γ : decompGroup Gal(Ω/K) A := ⟨h.tameGenerator, h.tameGenerator.property.left⟩
   obtain ⟨u, hu : v u.val = 1, hu_art : localArtin Gal(Ω/K) A w u = γ⟩ :=
     h.exists_localArtin_eq_of_mem_inertiaGroup h.tameGenerator.property

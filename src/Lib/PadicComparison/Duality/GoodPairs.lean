@@ -323,8 +323,7 @@ def mulClassOp {N N' K P : AbFunctor (TestOver A)} [HasFlatValues N]
     refine (mapThenComp_pullbackAlong ..).trans ?_
     refine congrArg (pullbackAlong ((φ ⋙ t.toTestOver).whiskerLeft p)) ?_
     refine (t.theory.mulClass_naturality φ Θ.toTorsionCoeff b ξt y).trans ?_
-    have hξ : (TotalH.map (restrictAlong φ)) ξt = ξφ :=
-      map_restrictAlong_restrictAlong _ _ ξ
+    have hξ : (TotalH.map (restrictAlong φ)) ξt = ξφ := map_restrictAlong_restrictAlong _ _ ξ
     rw [hξ]
     exact congrArg (Θ.mulClass ξφ) (mapThenComp_pullbackAlong ..)
 

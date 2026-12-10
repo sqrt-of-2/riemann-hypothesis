@@ -533,8 +533,7 @@ lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype 
   | succ N ih =>
     choose C hC h_bound using ih
     let D : ℝ := ∑ i : ι, (2 * C P + C (raiseOp ε i P) + C (lowerOp ε i P))
-    have hD : 0 ≤ D := Finset.sum_nonneg fun i _ ↦ by
-      grind
+    have hD : 0 ≤ D := Finset.sum_nonneg fun i _ ↦ by grind
     refine ⟨D * 2 ^ N, by positivity, fun t ℓ ht ht_le hℓ z ↦ hℓ _ _ fun y hy ↦ ?_⟩
     -- On the segment, `ρ(s y) ρ(z)` is a phase times a translation of size at most `1 + ‖z‖`.
     let m : ℝ := ‖ℓ‖ * t ^ N * (2 * (1 + ‖z‖)) ^ N
@@ -571,8 +570,7 @@ lemma New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le {ι : Type*} [Finty
     enorm_le_mul_fockMoment N fun z ↦ (div_le_iff₀ (by positivity)).2 ?_⟩
   rcases lt_or_ge t 1 with ht_lt | ht_ge
   · calc ‖ℓ (realHeisenbergOp z vacVector)‖
-      _ ≤ C * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
-        simpa using h_bound t ℓ ht ht_lt.le (h_diff ht_lt) z
+      _ ≤ C * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by simpa using h_bound t ℓ ht ht_lt.le (h_diff ht_lt) z
       _ ≤ (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
         gcongr
         simp

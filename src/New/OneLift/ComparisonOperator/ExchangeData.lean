@@ -288,8 +288,8 @@ lemma carrierChar_hasWeight :
     D.chiZero_hasWeight.mul (hasWeight_upsilonU1_zpow upsilonExp)
   -- the weights agree because `κ_j = κ_0 + j Δ`
   have liftWeight_eq (σ : D.Φ) : (D.liftWeight j σ : ℤ) = D.liftWeight 0 σ + j * D.gap := by grind
-  simpa only [liftWeight_eq, upsilonExp, Pi.add_def, one_mul, ← sub_sub, neg_add_eq_sub,
-    sub_right_comm] using h_mul
+  simpa [liftWeight_eq, upsilonExp, Pi.add_def, ← sub_sub, neg_add_eq_sub, sub_right_comm] using
+    h_mul
 
 /-- The character ν″ = μ_j⁰ϑ·υ^{j + ⌊(t+k−1)/2⌋} of [U(1)], with μ_j⁰ϑ = `New.Data.liftChar` the
 character of the j-th lift. -/
@@ -554,8 +554,7 @@ lemma abs_conjHolomorphicWeight_le (c : D.RowIndex) :
   -- The weight exceeds a bound for the parameter by at most the rank `r`.
   have param_le (a : D.RowIndex) : |(-D.paramW τ) a| ≤ (2 * D.liftWeight (D.m + 1) τ : ℕ) := by
     grind [Pi.neg_apply, paramW, targetParameter_eq]
-  have liftWeight_le : D.liftWeight (D.m + 1) τ ≤ 2 * D.b :=
-    D.liftWeight_le_two_mul_b (by grind) τ
+  have liftWeight_le : D.liftWeight (D.m + 1) τ ≤ 2 * D.b := D.liftWeight_le_two_mul_b (by grind) τ
   grw [← cast_abs, abs_lowestKType_le (D.hasGap_paramW _ τ).neg param_le, card_rowIndex]
   push_cast
   linarith [D.two_mul_r_le_b]

@@ -166,13 +166,10 @@ def besselPeriod : D.SourceForm →ₗ[ℂ] D.principalForms (D.spaceY 0) →ₗ
     (fun (φ : D.SourceForm) (y : D.principalForms (D.spaceY 0)) ↦
       ∫ r : (D.gradingY 0).besselGroup, (D.gradingY 0).sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1)))
         ∂(D.gradingY 0).besselMeasure)
-    (fun φ ψ y ↦ by
-      simp [Grading.sourceFn_add, add_mul, integral_add (h_int φ y) (h_int ψ y)])
+    (fun φ ψ y ↦ by simp [Grading.sourceFn_add, add_mul, integral_add (h_int φ y) (h_int ψ y)])
     (fun c φ y ↦ by simp [Grading.sourceFn_smul, mul_assoc, integral_const_mul])
-    (fun φ y y' ↦ by
-      simp [Space.Form.add_apply, mul_add, integral_add (h_int φ y) (h_int φ y')])
-    (fun c φ y ↦ by
-      simp [Space.Form.smul_apply, mul_left_comm _ (conj c), integral_const_mul])
+    (fun φ y y' ↦ by simp [Space.Form.add_apply, mul_add, integral_add (h_int φ y) (h_int φ y')])
+    (fun c φ y ↦ by simp [Space.Form.smul_apply, mul_left_comm _ (conj c), integral_const_mul])
 
 /-- Let `g` be an archimedean point of the unitary group `G₀` of `Y₀`, let `φ` be a source form and
 `t` a linear form on the Weyl module of its values. Let `y` be a form on `G₀` of discrete series

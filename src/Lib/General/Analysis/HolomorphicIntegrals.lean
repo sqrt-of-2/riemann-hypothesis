@@ -243,11 +243,9 @@ lemma New.eq_fderiv_of_smul {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
     intro h
     simp [h] at ha
   have h_zero : P 0 = 0 := by
-    have h : (a - 1) • P 0 = 0 := by
-      rw [sub_smul, one_smul, ← h_scale, smul_zero, sub_self]
+    have h : (a - 1) • P 0 = 0 := by rw [sub_smul, one_smul, ← h_scale, smul_zero, sub_self]
     exact (smul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr ha₁)
-  have h_inverse (x : V) : a • P (a⁻¹ • x) = P x := by
-    rw [← h_scale, smul_inv_smul₀ ha₀]
+  have h_inverse (x : V) : a • P (a⁻¹ • x) = P x := by rw [← h_scale, smul_inv_smul₀ ha₀]
   -- The difference quotients along the shrinking vectors `(a ^ n)⁻¹ • w` all equal `P w`.
   have quotient_eq (n : ℕ) : a ^ n • (P (0 + (a ^ n)⁻¹ • w) - P 0) = P w := by
     rw [zero_add, h_zero, sub_zero]

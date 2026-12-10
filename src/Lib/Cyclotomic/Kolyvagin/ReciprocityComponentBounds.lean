@@ -959,8 +959,7 @@ lemma exists_isFrob_forall_isTrivialAbove {r : Primes} {A : ClosurePlace} (hr : 
     exact apply_eq_zero_of_mem_vanishingCocycles hx (.inr ⟨h_fix, .inl h_off_l⟩)
   -- `σ` fixes the `N l`-th roots of unity, so it fixes the values of `x`, which `l` kills.
   have h_conj : x (ρ * σ * ρ⁻¹) = 0 := by
-    have h_fix : σ ∈ cycloGalGroup (N * l) :=
-      decompGroup_le_cycloGalGroup hA hr hσ.mem_decompGroup
+    have h_fix : σ ∈ cycloGalGroup (N * l) := decompGroup_le_cycloGalGroup hA hr hσ.mem_decompGroup
     have h_inv_fix : (cyclotomicPowDirichlet l e ψ σ)⁻¹.val • x ρ⁻¹ = x ρ⁻¹ :=
       (cyclotomicPowDirichlet_smul_eq_self h_fix (congrFun h_tors ρ⁻¹)).right
     rw [cocycle_conj_eq_smul (apply_mul_of_mem_vanishingCocycles hx) h_inv_fix, hxσ, smul_zero]
@@ -1208,8 +1207,7 @@ private lemma nsmul_mem_vanishingCocycles_of_isTight {a m : ℕ} [NeZero a] (ha 
     obtain ⟨r, hrQ, A, σ, hA, hσ, hyσ, hwσ⟩ := hQ_frob y ⟨w, hw⟩ hy (Subtype.coe_ne_coe.1 hw_ne)
     have h_level : N * l ∣ N * l ^ m := mul_dvd_mul_left N (dvd_pow_self l (Nat.ne_zero_of_lt hi))
     have hr : r ≡ 1 [MOD N * l] := (hQ_mod r hrQ).of_dvd (h_level.mul_left a)
-    have hwr : ¬IsTrivialAbove w r := fun h_triv ↦
-      hwσ (h_triv A hA σ hσ.mem_decompGroup)
+    have hwr : ¬IsTrivialAbove w r := fun h_triv ↦ hwσ (h_triv A hA σ hσ.mem_decompGroup)
     have hrS : r ∉ S := fun hrS ↦ hwr (hw_triv r (mem_insert_of_mem hrS))
     have h_tight_next : IsTight l e ψ m (insert p (insert r S)) := by
       simpa only [insert_comm p r] using

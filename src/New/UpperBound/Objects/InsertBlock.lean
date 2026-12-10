@@ -75,8 +75,7 @@ def rank (B : Finset ι) : ℕ := #X.stem + ∑ c ∈ B, X.length c
 def lowering (B : Finset ι) : ℤ := if Odd #X.stem ∧ Odd #B then 1 else 0
 
 /-- The centre c counts for the doubled entry y: it is down and above y/2, or up and below y/2. -/
-def CountsFor (c : ι) (y : ℤ) : Prop :=
-  if X.isUp c then 2 * X.center c < y else y < 2 * X.center c
+def CountsFor (c : ι) (y : ℤ) : Prop := if X.isUp c then 2 * X.center c < y else y < 2 * X.center c
 
 instance (c : ι) (y : ℤ) : Decidable (X.CountsFor c y) := by
   unfold CountsFor

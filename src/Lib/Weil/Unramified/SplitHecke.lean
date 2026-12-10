@@ -108,21 +108,8 @@ lemma FinPlace.IsSplit.star (hw : w.IsSplit) : (Star.star w).IsSplit := star_inj
 /-- The elements supported at `w, w̄` do not depend on which of the two places is named. -/
 lemma Gf.supportedOn_star : supportedOn n {star w} = supportedOn n {w} := by
   ext x : 1
-  simp_all only [mem_supportedOn, mem_singleton_iff, star_inj]
-  apply Iff.intro
-  · intro a w_1 a_1 a_2
-    apply a
-    · apply Aesop.BuiltinRules.not_intro
-      intro a_3
-      simp_all
-    · assumption
-  · intro a w_1 a_1 a_2
-    apply a
-    · assumption
-    · apply Aesop.BuiltinRules.not_intro
-      intro a_3
-      subst a_3
-      simp_all only [star_inj, star_star, not_true_eq_false]
+  simp only [mem_supportedOn, mem_singleton_iff, star_inj]
+  aesop
 
 /-- For a finite set S of places containing neither w nor w̄, every vector of π fixed by the
 elements of K₀ with component 1 at all places of S is spherical at w. -/

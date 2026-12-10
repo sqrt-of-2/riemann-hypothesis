@@ -826,8 +826,7 @@ theorem lineHecke_pow_mem_spanOn {m : ℕ} (hm : 0 < m) : lineHecke w i ^ m ∈
     spanOn_mono (fun _ ↦ keepsLineMod_of_mem_doubleCoset)
       (doubleCosetSum_mem_spanOn (isHeckeFunction_indicator_doubleCoset w i _).1)
   have h_mul : ∀ g ∈ D, ∀ h : GL n (LocField w), KeepsLineMod i h → g * h ∈ D :=
-    fun g ⟨hg, hg_zero⟩ h hh ↦
-      hg.mul_residue_eq_zero hh (.inl hg_zero)
+    fun g ⟨hg, hg_zero⟩ h hh ↦ hg.mul_residue_eq_zero hh (.inl hg_zero)
   have h_pow : lineHecke w i ^ m ∈ spanOn ℂ D := by
     induction hm with
     | refl => simp_all

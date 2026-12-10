@@ -196,8 +196,7 @@ lemma card_dual_cocycles_le_of_trivial [Finite M] {d : ℕ}
   have h_module : Module (ZMod l) M.V := AddCommGroup.zmodModule h_kill
   let e := Module.finBasis (ZMod l) M
   -- `K`: the cocycles in `Ωˣ` killed by `l`; Kummer theory counts them.
-  let K : Submodule ℤ ↥(Z1 (unitsModule Γ).ρ) :=
-    (l : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker
+  let K : Submodule ℤ ↥(Z1 (unitsModule Γ).ρ) := (l : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker
   have K_card :
       Nat.card K = l ^ 2 * Nat.card (valRingBelow k A ⧸ span {(l : valRingBelow k A)}) :=
     IsLocalGalois.card_ker_natCast_Z1_unitsModule l
@@ -437,8 +436,7 @@ lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
   -- cup product changes sign when flipped; over `Γ` the same holds for `w` and `X`.
   have ann_X : pairingAnnihilator M.evalCup X ≤ W := fun w hw ↦
     hW.pairingAnnihilator_le hX index_inv (by simp)
-      (fun w' hw' ↦ W'_eq.ge fun x hx ↦
-        neg_eq_zero.mp ((cupProduct_flip ..).symm.trans (hw' x hx)))
+      (fun w' hw' ↦ W'_eq.ge fun x hx ↦ neg_eq_zero.mp ((cupProduct_flip ..).symm.trans (hw' x hx)))
       (fun x hx ↦ (cupProduct_flip ..).trans (by simpa using hw x hx))
   have ker_le : M.evalCup.ker ≤ X := fun x hx ↦ ann_W fun w _ ↦ ext_iff.mp hx w
   exact card_mul_dvd_of_pairingAnnihilator_le M.evalCup e (Y := L) le_rfl

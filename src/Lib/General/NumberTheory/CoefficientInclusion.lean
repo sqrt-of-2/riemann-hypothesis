@@ -76,8 +76,7 @@ in the image of the inclusion `O.toIntQpBar`. -/
 lemma CoeffRing.eventually_exists_toIntQpBar_eq {σ : Type} [Finite σ] (x : σ → intQpBar ℓ) :
     ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
       ∃ x' : σ → O.val, ∀ j : σ, O.toIntQpBar (x' j) = x j := by
-  have h_norm (j : σ) : ‖(x j).val‖ ≤ 1 :=
-    (Valuation.mem_valuationSubring_iff _ _).1 (x j).property
+  have h_norm (j : σ) : ‖(x j).val‖ ≤ 1 := (Valuation.mem_valuationSubring_iff _ _).1 (x j).property
   have h_mem : ∀ᶠ O : CoeffRing ℓ in Filter.atTop, ∀ j : σ, (x j).val ∈ O.val :=
     Filter.eventually_all.2 fun j : σ ↦ eventually_mem (h_norm j)
   filter_upwards [h_mem] with O hO

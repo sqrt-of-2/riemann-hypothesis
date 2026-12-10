@@ -488,8 +488,7 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
       θ₁ g x * θ₂ r x = ∑ Λ, f Λ * θ (Λ, r) g x := by
     simp only [θ₁, θ₂, θ]
     rw [← modKernel_sum_right, ← h_fourier, mul_one]
-    simp only [← modKernelBilin_apply, map_sum, map_smul, LinearMap.sum_apply,
-      LinearMap.smul_apply, smul_eq_mul]
+    simp [← modKernelBilin_apply, map_sum]
   -- The products of `φ` with the kernels are rapidly decreasing of level `ϖ²`.
   have θ₁_level (g : New.G D.E (D.signsW j)) : φ * θ₁ g ∈ rapidOfLevel S (D.piM ^ 2) :=
     mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (hb := carrierChar_hasWeight j)

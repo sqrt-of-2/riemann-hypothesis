@@ -312,8 +312,7 @@ def oscRows [Fintype C] [DecidableEq C] [DecidableEq R] [Fintype R] (T : FockDua
 variable [Fintype C] [DecidableEq C] [DecidableEq R] [Fintype R] (T : FockDualPair ε ε' ι)
   (l : HCParam ε) (l' : HCParam ε') (Φ : MvPolynomial ι ℂ)
 
-theorem oscRows_E (a b : R) : T.oscRows.E a b = T.oscRowsUnit a b := by
-  simp [oscRows, E]
+theorem oscRows_E (a b : R) : T.oscRows.E a b = T.oscRowsUnit a b := by simp [oscRows, E]
 
 /-- The operator `∑ c, glOp (a, c) (b, c)` over the columns `c` where `(a, c)` has sign `-1`. For
 `ε a ≠ ε b` it is the Laplacian `-∑ c, ∂_{a c} ∂_{b c}`: up to the factor `σ`, the part of the

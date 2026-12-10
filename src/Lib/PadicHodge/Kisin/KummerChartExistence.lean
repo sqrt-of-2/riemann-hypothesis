@@ -277,8 +277,7 @@ lemma exists_smul_teichmuller_eq (C : Subgroup (Gp p)) [hC : IsClosed (C : Set (
   refine ⟨g, hg_C, (map_teichmuller ..).trans (congrArg _ (Perfection.ext fun n ↦ ?_))⟩
   -- the `n`-th coefficient is the class of the `n`-th component modulo `p`
   have hg_n : ((g • b u n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := (hg n).right
-  have h_root_eq : g • untiltRoot n u = untiltRoot n v :=
-    Subtype.ext (by simpa [← hb] using hg_n)
+  have h_root_eq : g • untiltRoot n u = untiltRoot n v := Subtype.ext (by simpa [← hb] using hg_n)
   refine (OFlat.coeff_smul_eq n g u).trans ?_
   exact (congrArg (Ideal.Quotient.mk (span {(p : OC)})) h_root_eq).trans (v.mk_untiltRoot n)
 

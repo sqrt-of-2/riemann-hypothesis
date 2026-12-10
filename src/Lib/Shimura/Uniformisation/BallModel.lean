@@ -278,14 +278,8 @@ lemma AnalyticFamily.exists_analytic_thetaCoord (f : AnalyticFamily D) {b₀ : B
         (f.torus p.1).automorphyForm.poincareTerm
           (L := (f.torus p.1).latticeOver D.lagrangian) (f.torus p.1).multiplier (Q p.1 w) p.2
           ((Q p.1).toEquiv.subtypeEquiv (h_latt p.1) l) := by
-      simp only [ne_eq, ContinuousLinearEquiv.trans_apply, map_add, map_sub, canonicalMultiplier,
-        intAction, RingHom.coe_comp, Function.comp_apply, IsPeriodMap.complexMul_apply_apply,
-        ThetaTori.LatticeForm.poincareTerm, f.form_const b₀, ContinuousLinearEquiv.apply_symm_apply,
-        ContinuousLinearEquiv.trans_toLinearEquiv, ContinuousLinearEquiv.toLinearEquiv_symm,
-        Equiv.subtypeEquiv_apply, LinearEquiv.coe_toEquiv, LinearEquiv.trans_apply,
-        ContinuousLinearEquiv.coe_symm_toLinearEquiv, ContinuousLinearEquiv.coe_toLinearEquiv,
-        ContinuousLinearEquiv.symm_apply_apply, riemannForm_eq, Subtype.forall, mem_classLattice,
-        forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, implies_true, term, Q]
+      simp [canonicalMultiplier, intAction, ThetaTori.LatticeForm.poincareTerm, f.form_const b₀,
+        riemannForm_eq, mem_classLattice, term, Q]
     calc
       _ = (f.torus p.1).automorphyForm.poincareSeries
           (L := (f.torus p.1).latticeOver D.lagrangian) (f.torus p.1).multiplier (Q p.1 w) p.2 := by
@@ -830,8 +824,7 @@ def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index)
       frame := f.frame * γ
       reflection := f.reflection
       torus b :=
-        let x : ThetaTori.ThetaTorus D f.frame (f.reflection b) (BallFibre E D.Index) :=
-          f.torus b
+        let x : ThetaTori.ThetaTorus D f.frame (f.reflection b) (BallFibre E D.Index) := f.torus b
         { formMatrix := (c : E) • x.formMatrix
           realEquiv := x.realEquiv
           automorphyForm := c • x.automorphyForm
@@ -839,11 +832,8 @@ def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index)
           isPeriodMap := x.isPeriodMap
           re_symm := h_symm b _ rfl
           riemannForm_eq := by
-            simp only [map_rat_smul, LinearMap.smul_apply, x.riemannForm_eq, polarisationForm,
-              mul_re, PEL.xi_im_pos_and_re_eq_zero, zero_mul, zero_sub, mul_neg, sum_neg_distrib,
-              mk₂_apply, smul_neg, Rat.smul_def, mul_sum, mul_left_comm, map_mul, implies_true,
-              map_smul', map_ratCast, smul_mulVec, dotProduct_smul, smul_eq_mul, ratCast_re,
-              ratCast_im, mul_im, zero_add, sub_zero]
+            simp [map_rat_smul, x.riemannForm_eq, polarisationForm, PEL.xi_im_pos_and_re_eq_zero,
+              Rat.smul_def, mul_sum, mul_left_comm, map_smul', smul_mulVec]
           isPosRiemann := isPosRiemann_of_re_pos (h_pos b _ rfl)
           reflection := x.reflection
           adjoint a u v := by

@@ -175,8 +175,7 @@ lemma q₁_mul_d_dvd_q₂ : q₁ P s * P.d ∣ P.q₂ s := by
   rwa [P.toTauCeti_q₁, TauCeti.OneSidedBound.Parameters.q₂_def] at h
 
 /-- The order `P.q₁ s` and the prime `P.d` are coprime. -/
-lemma coprime_q₁_d : (P.q₁ s).Coprime P.d :=
-  P.toTauCeti_q₁ s ▸ P.toTauCeti.coprime_q₁_d s
+lemma coprime_q₁_d : (P.q₁ s).Coprime P.d := P.toTauCeti_q₁ s ▸ P.toTauCeti.coprime_q₁_d s
 
 /-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
 2^s q₀. -/
@@ -377,8 +376,7 @@ lemma galOfPlace_zeta (v : P.Φ s) :
     P.galOfPlace s v (P.ζ s) = P.ζ s ^ (P.placeMulEquiv s v : ZMod (P.q₁ s)).val := by
   exact autEquivPow_spec _ (P.irreducible_cyclotomic s) _
 
-lemma two_pow_dvd_q₁ : 2 ^ (s + 1) ∣ P.q₁ s :=
-  P.toTauCeti_q₁ s ▸ P.toTauCeti.two_pow_succ_dvd_q₁ s
+lemma two_pow_dvd_q₁ : 2 ^ (s + 1) ∣ P.q₁ s := P.toTauCeti_q₁ s ▸ P.toTauCeti.two_pow_succ_dvd_q₁ s
 
 /-- The `i`-th power of the place named by `ν` is the place named by `ν ^ i`. This holds also for
 `ν` not prime to `q₁`, when both sides are the identity place. -/
@@ -411,8 +409,7 @@ lemma galOfPlace_placeOfInt_zeta {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :
 /-- For parameters `P`, no power of the prime `d` is congruent to `-1` modulo `q₀`. As `d` is odd
 and `q₀` divides `2 (d + 1)` but not `d + 1`, we have `d ^ 2 = 1` in `ZMod q₀`, and the powers `1`
 and `d` of `d` both differ from `-1`. -/
-lemma d_pow_ne_neg_one (n : ℕ) : (P.d : ZMod P.q₀) ^ n ≠ -1 :=
-  P.toTauCeti.d_pow_ne_neg_one n
+lemma d_pow_ne_neg_one (n : ℕ) : (P.d : ZMod P.q₀) ^ n ≠ -1 := P.toTauCeti.d_pow_ne_neg_one n
 
 /-- Let `ν` be an integer and suppose `q₀ ∣ q₁`. The place `P.placeOfInt s ν` of `E` is the one that
 corresponds to `ν mod q₁` under the isomorphism of the group of places with `(ℤ/q₁)ˣ` if `ν` is a

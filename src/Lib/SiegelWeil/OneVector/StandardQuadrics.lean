@@ -63,8 +63,7 @@ lemma Place.isDisintegration_map_quadricMeasure {T : Matrix ι ι A}
     simp [fromBlocks_multiply, hS_sq, ← one_fin_two]
   have h_vol : MeasurePreserving (B *ᵥ ·) :=
     P.measurePreserving_mulVec_of_gram_sq h_card hT (by rw [h_gram, sq, h_plane])
-  have h_left : planeSumGram S * (Bᴴ * T) * B = 1 := by
-    rw [Matrix.mul_assoc, h_gram, h_plane]
+  have h_left : planeSumGram S * (Bᴴ * T) * B = 1 := by rw [Matrix.mul_assoc, h_gram, h_plane]
   rw [← h_vol.map_eq]
   exact (isDisintegration_quadricMeasure hS).map h_gram h_left
 
@@ -301,8 +300,7 @@ theorem quadricMeasure_coordinateBox_le {μ : ℕ} (hμ : idealZeta P.integers �
   have hS : MeasurableSet S := measurableSet_coordinateBox _ u
   let ind : (Fin 2 ⊕ σ ⊕ ν ⊕ σ → A) → ℝ≥0∞ := S.indicator 1
   have h_ind : Measurable ind := measurable_one.indicator hS
-  let F (p : A × (σ ⊕ ν ⊕ σ → A)) : ℝ≥0∞ :=
-    ∫⁻ a, ind (flatChart H b (p, a)) ∂P.skewMeasure
+  let F (p : A × (σ ⊕ ν ⊕ σ → A)) : ℝ≥0∞ := ∫⁻ a, ind (flatChart H b (p, a)) ∂P.skewMeasure
   let W (w' : ν ⊕ σ → A) : ℝ≥0∞ := contentIndex i₀ fun j : σ ↦ w' (inr j)
   have hW : Measurable W := by fun_prop
   let Φ (x : Fin 2 ⊕ σ ⊕ ν ⊕ σ → A) : ℝ≥0∞ := ind x * W fun k ↦ x (inr (inr k))

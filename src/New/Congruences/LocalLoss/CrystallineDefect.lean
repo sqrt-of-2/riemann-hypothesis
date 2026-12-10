@@ -420,8 +420,7 @@ lemma New.Selmer.crystalline_bound_le_defectBound (ℓ ρ : ℕ) {x : ℕ}
          push_cast
          gcongr
          norm_num
-    _ = 3 * 10 ^ 5 * ρ * D.m * v / (D.k * x) := by
-      field
+    _ = 3 * 10 ^ 5 * ρ * D.m * v / (D.k * x) := by field
     _ ≤ 10 ^ 6 * ρ * D.m * (D.natB * padicValNat ℓ D.M + v) / (D.k * x) := by
       grw [← le_add_self]
       gcongr
@@ -616,8 +615,7 @@ private lemma New.Selmer.normLength_dualDefect_le_defectBound_of_crystalline
     ((U γ).image fun u : ℤ ↦ -u - 1).filter (jump (L c).tateDual.ρ γ · ≠ 0)
   have hU' (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) : ∀ u ∈ U' γ, jump (L c).tateDual.ρ γ u ≠ 0 :=
     fun _ hu ↦ (mem_filter.1 hu).2
-  have h_dual' : InClass ⊤ ⊥ U' (L c).tateDual :=
-    h_in.dual.imp_right (by simp +contextual [U'])
+  have h_dual' : InClass ⊤ ⊥ U' (L c).tateDual := h_in.dual.imp_right (by simp +contextual [U'])
   have h_reads' : LettersReadThick k (fun γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ] ↦ γ ζ)
       (fun γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ] ↦ InfinitePlace.mk (σ γ) ∈ D.bPlaces)
       (fun γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ] ↦ cmSign (σ γ)) (D.k * D.t) D.halfGap T s :=

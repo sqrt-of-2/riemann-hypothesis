@@ -88,8 +88,7 @@ lemma point_snd_eq_zero_of_section {K R : Type*} [Field K] [CharZero K] [CommRin
   -- Over an Artinian algebra the kernel of a field point is a minimal prime.
   have : IsArtinianRing R := IsArtinianRing.of_finite K R
   have : (RingHom.ker c).IsPrime := RingHom.ker_isPrime c
-  have hm : RingHom.ker c ∈ (⊥ : Ideal R).minimalPrimes :=
-    IsArtinianRing.mem_minimalPrimes bot_le
+  have hm : RingHom.ker c ∈ (⊥ : Ideal R).minimalPrimes := IsArtinianRing.mem_minimalPrimes bot_le
   -- The derivation preserves this prime, so the derivative of f vanishes at c.
   have h := D.apply_mem_of_mem_minimalPrimes (I := ⊥) (by simp) hm
     (fun n hn ↦ by simp_all)
@@ -564,8 +563,7 @@ lemma pow_card_dvd_of_sections {O S B J : Type*} [CommRing O] [IsDomain O] [Comm
       intro hϖ_zero
       suffices h_eq : θ j = θ i from hj (by grind)
       ext c
-      have h_dvd : θ i ϖ ∣ θ i (ρ * (algebraMap O S (θ j c) - c)) :=
-        map_dvd (θ i) (hρ _ (by simp))
+      have h_dvd : θ i ϖ ∣ θ i (ρ * (algebraMap O S (θ j c) - c)) := map_dvd (θ i) (hρ _ (by simp))
       simpa [hϖ_zero, hρ_ne, sub_eq_zero] using h_dvd
     have hb_zero (i : J) (hi : i ∈ s) : θ i b = 0 := by
       simpa [ha i (mem_insert_of_mem hi), hϖ_ne i hi] using congrArg (θ i) hb

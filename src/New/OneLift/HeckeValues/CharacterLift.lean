@@ -246,8 +246,7 @@ def kernelForm (g : Gf E Unit) : X.descentPair.FormV :=
   ⟨⟨X.kernelValue 1 X.descentPair.blockDatum g,
     mem_smoothFunctions_of_eigen _ isOpen_levelOf h_level,
       fun γ h ↦ by
-        have h_eq :=
-          X.liftKernel.equivariant 1 γ (X.liftKernel.ω (g, h) X.descentPair.blockDatum) 1
+        have h_eq := X.liftKernel.equivariant 1 γ (X.liftKernel.ω (g, h) X.descentPair.blockDatum) 1
         simp only [Kernel.omega_omega, Prod.mk_mul_mk, map_one, one_mul, one_apply_eq_self]
           at h_eq
         exact h_eq⟩,

@@ -428,8 +428,7 @@ def HasMatrixSize (i : ℕ) (X : Matrix l n A) : Prop := ∀ (a : l) (b : n), X 
 
 /-- The vector y has length at most L^i at the point g: the vector g⁻¹ y has size i. Here and below
 L is the scale of the sizes `S`. -/
-def LengthLeAt (g : T.G) (i : ℕ) (y : 𝔰.BesselIndex → A) : Prop :=
-  g⁻¹.val.val *ᵥ y ∈ S.vecsOfSize i
+def LengthLeAt (g : T.G) (i : ℕ) (y : 𝔰.BesselIndex → A) : Prop := g⁻¹.val.val *ᵥ y ∈ S.vecsOfSize i
 
 /-- Some vector congruent to y modulo the e_b, b < l, has length at most L^i at g. For l ≤ ϱ and y
 orthogonal to these e_b, this bounds the induced length of the class of y in Y^(l). -/

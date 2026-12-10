@@ -92,8 +92,7 @@ lemma besselChar_mul {r r' : New.G E ε}
     (hr : r ∈ Y.besselGroup) (hr' : r' ∈ Y.besselGroup) :
     h.besselChar (r * r') = h.besselChar r * h.besselChar r' := by
   rw [h.mem_besselGroup_iff_mem_besselS] at hr hr'
-  simp only [besselChar, map_mul h.adelicEquiv, simpleRootSum_mul hr hr', mul_add, map_add_eq_mul,
-    Circle.coe_mul]
+  simp [besselChar, map_mul h.adelicEquiv, simpleRootSum_mul hr hr', mul_add, map_add_eq_mul]
 
 /-- The identification `h.adelicEquiv` of the adelic groups of `V` and `S` carries the inclusion
 `Y.inclX` of `H(𝔸)` to the standard inclusion `toBesselH`. -/
@@ -607,8 +606,7 @@ theorem exists_integral_besselMeasure_eq_sum [S.IsAdmissible] :
         refine integral_congr_ae (h_fin.mono fun r hr ↦ ?_)
         simp only [ENNReal.toReal_sum fun c hc ↦ (ENNReal.sum_lt_top.mp hr c hc).ne,
           Finset.sum_smul]
-    _ = ∑ c, ∫ r, (h.classWeight c r).toReal • F r ∂haar :=
-        integral_finsetSum _ fun c _ ↦ h_int c
+    _ = ∑ c, ∫ r, (h.classWeight c r).toReal • F r ∂haar := integral_finsetSum _ fun c _ ↦ h_int c
     _ = _ := by simp only [fun c ↦ (h_class c).2, Finset.mul_sum, Φ]
 
 /-! ### The series represents the period -/

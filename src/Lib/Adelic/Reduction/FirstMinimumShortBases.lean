@@ -299,8 +299,7 @@ def height (g : G E s) : ℝ := (V.move g).firstMinimum⁻¹
 
 /-- A function `F` on the adelic unitary group has moderate growth: `|F g| ≤ C * ht(g) ^ B` for all
 `g`, for some real `C` and natural number `B`, where `ht` is the height `V.height`. -/
-def IsModerate (F : G E s → ℂ) : Prop :=
-  ∃ (C : ℝ) (B : ℕ), ∀ g : G E s, ‖F g‖ ≤ C * V.height g ^ B
+def IsModerate (F : G E s → ℂ) : Prop := ∃ (C : ℝ) (B : ℕ), ∀ g : G E s, ‖F g‖ ≤ C * V.height g ^ B
 
 /-- A function `F` on the adelic unitary group has rapid decay: `|F g| * ht(g) ^ B` is bounded for
 every natural number `B`, where `ht` is the height `V.height`. -/
@@ -509,8 +508,7 @@ lemma exists_smul_mulVec_mem_latticeBall {Ω : Set (Gf E n)} (hΩ : IsCompact Ω
   have h_crd : (V.move g).vecAtPoint ((c : E) • γ *ᵥ y) =
       c • k *ᵥ (V.move g').vecAtPoint y := by
     simp [k, vecAtPoint_move, ← ratEmbed_mulVec_vecAtPoint, ← G.adeleMatrix_mul, funext_iff]
-  have h_entries : ∀ i j : n, (c : 𝔸f E) * (k i j).2 ∈ Ô E :=
-    h_integral _ ⟨_, h_mem, rfl⟩
+  have h_entries : ∀ i j : n, (c : 𝔸f E) * (k i j).2 ∈ Ô E := h_integral _ ⟨_, h_mem, rfl⟩
   obtain ⟨h_lattice, h_length⟩ := mem_and_norm_le_of_vecAtPoint _ _ _ k c h_norm h_crd
   simp_all
 

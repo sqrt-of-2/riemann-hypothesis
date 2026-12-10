@@ -280,8 +280,7 @@ def plainDepth (t η l h₀ a : ℕ) (u : ℤ) : ℤ :=
 /-- The orders of a stop. In the walk one side moves first, to a point called the stop, and rests
 there while the other side moves. The orders of a stop are at least those of the pullback by
 `φ ^ l`, and at least `-u` lowered by `η` at the levels below `l`. -/
-def stopOrders (η l a : ℕ) (u : ℤ) : ℤ :=
-  max (stdOrders l a u) (-u - if a < l then (η : ℤ) else 0)
+def stopOrders (η l a : ℕ) (u : ℤ) : ℤ := max (stdOrders l a u) (-u - if a < l then (η : ℤ) else 0)
 
 /-- The least sum of the orders of a move and the depth of the point at rest that the rule for `l`
 allows, on lines whose jumps add up to `s`: it is `1` at the levels below `l`, `t - s` at the level

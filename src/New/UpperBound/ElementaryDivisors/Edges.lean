@@ -333,8 +333,7 @@ each letter is less than `q = T.q`, the number of elements of the residue field 
 lemma exists_isEdgePairing [IsDomain O] [ValuationRing O] [CharZero O] (hp : ¬IsUnit (T.p : O))
     (hn : n < T.q) : ∃ b b' : Exponents N k n → O, T.IsEdgePairing b b' := by
   -- In one letter, `b₀ γ` is `p ^ (k log_p q)` divided by a multinomial coefficient.
-  obtain ⟨b₀, hb₀_mul, hb₀_adj⟩ :=
-    Average.exists_isAdjointWeight (Fin k) T.prime hp (T.frobExp * N)
+  obtain ⟨b₀, hb₀_mul, hb₀_adj⟩ := Average.exists_isAdjointWeight (Fin k) T.prime hp (T.frobExp * N)
   -- The factor `u` raises the exponent `k log_p q` to `c₀ = k² log_p q`.
   let u : O := (T.p : O) ^ ((k - 1) * k * (T.frobExp * N))
   refine ⟨fun β ↦ ∏ s, u * b₀ (β s).val, fun β ↦ ∏ s, ((β s).val.multinomial : O),
@@ -351,7 +350,7 @@ lemma exists_isEdgePairing [IsDomain O] [ValuationRing O] [CharZero O] (hp : ¬I
       rw [mul_assoc, mul_comm (b₀ _), ← hb₀_mul _ (by rwa [Monomials.degree_eq, pow_mul]),
         Fintype.card_fin, ← pow_add, multinomialExponent, ← add_mul, Nat.sub_one_mul,
         Nat.sub_add_cancel k.le_mul_self, sq]
-    simp only [← prod_mul_distrib, h, prod_const, card_univ, ZMod.card, ← pow_mul, mul_comm N]
+    simp [← prod_mul_distrib, h, ZMod.card, ← pow_mul, mul_comm N]
 
 /-! ### Functions on edges -/
 

@@ -225,8 +225,7 @@ lemma exists_equiv_simClassOf_out (g : End k V) :
 
 /-- The dimension of `simClassOf g` equals the finite rank of `V` over `k`. -/
 @[simp]
-lemma dim_simClassOf : (simClassOf g).dim = finrank k V :=
-  SimClass.dim_mk (k := k) _
+lemma dim_simClassOf : (simClassOf g).dim = finrank k V := SimClass.dim_mk (k := k) _
 
 @[simp]
 lemma charpoly_simClassOf : (simClassOf g).charpoly = g.charpoly :=
@@ -453,8 +452,7 @@ lemma Hall.one_sub_constOne_pow_apply_eq_zero (m : ℕ) :
     have h_dim : c.dim = 0 := by lia
     simp [sub_eq_add_neg, h_dim]
   induction m with
-  | zero =>
-    simp
+  | zero => simp
   | succ m ih =>
     intro c hc
     simpa only [pow_succ] using mul_apply_eq_zero_of_dim_lt ih h_zero c hc

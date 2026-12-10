@@ -203,8 +203,7 @@ lemma exists_detecting_points_cocycles :
   · -- There are at most `φ(M)` cosets, and few points of `exists_detecting_points_hom`.
     have h_card : Fintype.card ι ≤ M ^ 3 + 5 * M ^ 2 + M := by
       apply (Nat.pow_le_pow_iff_right one_lt_two).mp
-      calc 2 ^ Fintype.card ι ≤ ∏ i, m i :=
-            Finset.pow_card_le_prod Finset.univ m 2 fun i _ ↦ hm i
+      calc 2 ^ Fintype.card ι ≤ ∏ i, m i := Finset.pow_card_le_prod Finset.univ m 2 fun i _ ↦ hm i
         _ ≤ classNumber K * (idelesPowAt (placesDividing K l) M).index :=
           Nat.le_of_dvd (Nat.mul_pos (classNumber_pos _)
             (index_idelesPowAt_ne_zero_and_le M (placesDividing K l)).left.bot_lt) h_dvd
@@ -342,8 +341,7 @@ lemma New.length_shaOdd_zero_le_addVal_classNumber (E : Type) [Field E] [NumberF
   calc length O (shaOdd l E O 0 n) ≤ addVal O (∏ i, m i : ℕ) :=
       length_le_of_detecting_points (LinearEquiv.funUnique Unit O _)
         (fun z hz ↦ (h_pts z hz).left) fun z hz ↦ (h_pts z hz).right
-    _ ≤ addVal O (classNumber E) :=
-      addVal_le_iff_dvd.mpr (Nat.cast_dvd_cast (by simp_all))
+    _ ≤ addVal O (classNumber E) := addVal_le_iff_dvd.mpr (Nat.cast_dvd_cast (by simp_all))
 
 /-- The last step of splitting by characters. Let `x` be odd: `x (conjGal g) = -x g`, where
 `conjGal g = c g c` for the complex conjugation `c`. Let finitely many maps `z ψ` satisfy

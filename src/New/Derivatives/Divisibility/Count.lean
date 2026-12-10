@@ -304,8 +304,7 @@ lemma dvd_subst_coupling_directionSubst (hπ : π ∣ p) {N : ℕ} {c : Φ → �
     simp only [directionSubst, of_apply, ite_pow, zero_pow (NeZero.ne (p ^ e)), ite_mul, zero_mul,
       Prod.mk.injEq, sum_prod_type, ite_and (τ = _), sum_ite_irrel, sum_const_zero,
       Fintype.sum_ite_eq]
-    simp only [mul_ite, mul_zero, sum_ite_irrel, sum_const_zero, mul_pow, mul_sum,
-      mul_mul_mul_comm _ (β τ h k _ ^ p ^ e)]
+    simp [mul_pow, mul_sum, mul_mul_mul_comm _ (β τ h k _ ^ p ^ e)]
   rw [h_coeff]
   split_ifs
   exacts [h_pair τ b h k h' k', dvd_zero π]
@@ -415,8 +414,7 @@ def lowBoxCount (τ : Φ) : ℕ := ∑ h ∈ range N, h * if h = 1 then 0 else �
 
 /-- The diagrams `κ` without their columns of height one at the places of the set `ev`, the marked
 places. -/
-def eraseHeightOne (ev : Finset Φ) (τ : Φ) (h : ℕ) : ℕ :=
-  if h = 1 ∧ τ ∈ ev then 0 else κ τ h
+def eraseHeightOne (ev : Finset Φ) (τ : Φ) (h : ℕ) : ℕ := if h = 1 ∧ τ ∈ ev then 0 else κ τ h
 
 /-- The predicted divisibility at a prime `p`. Let `a_τ` be the number of columns of
 height one, `a'_τ` the number of the other columns and `l_τ` the number of boxes in these, all
@@ -455,8 +453,7 @@ lemma deductionTerm_empty (τ τ' : Φ) (e : ℕ) :
       min (heightOneColumns κ N τ / p ^ e : ℝ) (heightOneColumns κ N τ' + lowColumnCount κ N τ') +
         lowColumnCount κ N τ / p ^ e +
         min (lowBoxCount κ N τ / p ^ e : ℝ) (lowBoxCount κ N τ') := by
-  simp only [deductionTerm, heightOneColumns, lowColumnCount, lowBoxCount, notMem_empty,
-    not_false_eq_true, and_true, add_comm]
+  simp [deductionTerm, heightOneColumns, lowColumnCount, lowBoxCount, add_comm]
 
 omit [Fintype Φ] in
 /-- Marking the places of `marked` has the same effect on the deduction terms as removing their

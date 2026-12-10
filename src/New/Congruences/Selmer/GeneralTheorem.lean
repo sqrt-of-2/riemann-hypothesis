@@ -244,8 +244,7 @@ lemma ellVal_twist_tameGenerator_sub_one_le (v : X.auxPrimes) {w : FinPlace E}
   · simp [h_one, ellVal_zero]
   obtain ⟨g, hg, h_value⟩ : ∃ g ∈ inertiaAbove {w}, X.twist hζ g = ζ v :=
     X.exists_mem_inertiaAbove_twist_eq hζ v hw
-  have hwℓ : w ∉ placesDividing E ℓ :=
-    (X.isFromU1_twist hζ).notMem_of_ramified ⟨g, hg, by simp_all⟩
+  have hwℓ : w ∉ placesDividing E ℓ := (X.isFromU1_twist hζ).notMem_of_ramified ⟨g, hg, by simp_all⟩
   obtain ⟨a, ha⟩ : ∃ a : ℕ, X.twist hζ g = X.twist hζ γ ^ a :=
     exists_map_eq_map_pow_of_isTameGenerator (X.isFromU1_twist hζ).isLocallyConstant
       (X.twist_pow_eq_one hζ) hA (by simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]) hγ hg
@@ -254,8 +253,7 @@ lemma ellVal_twist_tameGenerator_sub_one_le (v : X.auxPrimes) {w : FinPlace E}
   refine ellVal_le_ellVal ?_
   calc
     ‖(ζ v - 1).val‖ = ‖X.twist hζ γ ^ a - 1‖ := by simp_all
-    _ ≤ ‖X.twist hζ γ - 1‖ :=
-      TauCeti.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
+    _ ≤ ‖X.twist hζ γ - 1‖ := TauCeti.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
 
 open scoped Classical in
 /-- Let `X` be twist polynomials, with a set `X.auxPrimes` of at most `s₀ / 2` auxiliary primes and

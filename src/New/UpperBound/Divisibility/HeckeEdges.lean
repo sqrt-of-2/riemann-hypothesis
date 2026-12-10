@@ -942,8 +942,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
     nonempty_heckeEdges r (D.levelX 0) hl q (hΛ.natCast_mem_asIdeal hlΛ)
   obtain ⟨J, 𝓔, h_origin, h_edge⟩ := exists_edgeCoordinates T hTp t hQ hι h_exponent C
     (hΛ.valuation_natCast_eq_exp_neg_one hlΛ) (hΛ.maxCompactAt_le_levelX hlΛ)
-  have h_lift :=
-    scaledHeckeOperator_comp_sourceFormOfValues hΛ hlΛ T hr C J 𝓔 h_origin h_edge
+  have h_lift := scaledHeckeOperator_comp_sourceFormOfValues hΛ hlΛ T hr C J 𝓔 h_origin h_edge
   have h_dim : (Module.finrank ℂ D.SourceForm : ℝ) =
       Nat.card (StdClasses (D.levelX 0)) * Nat.card (WeylIndex (D.X 0) D.columnCount) := by
     simp [finrank_levelSpace_smoothFormRep D.classAut_levelX_zero_eq_bot]

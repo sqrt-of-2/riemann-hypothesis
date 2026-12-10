@@ -828,8 +828,7 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
     exact ⟨rfl⟩
   -- `id` keeps `V` folded, so that instance search finds the Galois structure over its fixed field.
   let V : OpenSubgroup (decompGroup Γ A) := id ⟨U.subgroupOf _, hU_open.out.preimage_val⟩
-  obtain ⟨-, ⟨e, f, ⟨h_ef, hq, h_ord⟩, h_unram⟩, -⟩ :=
-    (h.isLocalGalois_decompGroup Γ).of_finite V
+  obtain ⟨-, ⟨e, f, ⟨h_ef, hq, h_ord⟩, h_unram⟩, -⟩ := (h.isLocalGalois_decompGroup Γ).of_finite V
   -- The fixed field of `V` is the decomposition field of `A` over `L`.
   have h_field : (fixedFieldOf (decompGroup U A)).toSubfield =
       (fixedFieldOf (V : Subgroup (decompGroup Γ A))).toSubfield := by
@@ -848,8 +847,7 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
   have h_ord_L : ordRat L A = e • ordRat K A := by
     rw [← hw.ordRat_fixedFieldOf_decompGroup U, h_ord_eq, h_ord,
       h.ordRat_fixedFieldOf_decompGroup Γ]
-  have h_norm : v.q ^ w.asIdeal.inertiaDeg (𝓞 K) = w.q :=
-    absNorm_pow_inertiaDeg v.asIdeal w.asIdeal
+  have h_norm : v.q ^ w.asIdeal.inertiaDeg (𝓞 K) = w.q := absNorm_pow_inertiaDeg v.asIdeal w.asIdeal
   obtain rfl : w.asIdeal.inertiaDeg (𝓞 K) = f :=
     Nat.pow_right_injective v.one_lt_q (h_norm.trans h_q)
   obtain rfl : e = w.asIdeal.ramificationIdx (𝓞 K) :=

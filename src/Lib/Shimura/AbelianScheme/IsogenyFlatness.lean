@@ -144,8 +144,7 @@ lemma fst_comp_add_snd_comp_left_mem {T Y : Over S}
   -- The map is `x ▷ Y`, then a shear of `B ⊗ Y` (an isomorphism), then the projection to `B`.
   let shear (s : Y ⟶ B) : B ⊗ Y ⟶ B ⊗ Y := lift (fst B Y + snd B Y ≫ s) (snd B Y)
   -- the shear by `y` has the shear by `-y` as inverse
-  have h_iso : IsIso (shear y) :=
-    ⟨shear (-y), by aesop (add simp [AddGrpObj.comp_neg, comp_add])⟩
+  have h_iso : IsIso (shear y) := ⟨shear (-y), by aesop (add simp [AddGrpObj.comp_neg, comp_add])⟩
   have h_comp : Q (x ▷ Y ≫ shear y ≫ SemiCartesianMonoidalCategory.fst B Y).left := by
     apply_rules [pullback_fst, overPullbackMap, RespectsIso.precomp, comp_mem]
   simpa [shear, comp_add] using h_comp
@@ -169,8 +168,7 @@ lemma isPullback_fst_comp_add {A Z : Over S} [AddObj A] (f : A ⟶ B)
     simp_all [pullback.hom_ext_iff, ← assoc, comp_add]
   refine .mk' h_w h_ext fun T c b h_eq ↦ ?_
   -- the lift of `(c, b)` is the point `(b - c ≫ fst, c)` of the pull-back along `v`
-  have h_sq : (b - c ≫ fst A Z) ≫ f = c ≫ v := by
-    simp [← h_eq, AddGrpObj.sub_comp, comp_add]
+  have h_sq : (b - c ≫ fst A Z) ≫ f = c ≫ v := by simp [← h_eq, AddGrpObj.sub_comp, comp_add]
   exact ⟨square.lift (b - c ≫ fst A Z) c h_sq, by simp [comp_add]⟩
 
 end GroupTranslation
@@ -320,8 +318,7 @@ lemma isIsogeny_of_locallyQuasiFinite {A B : Over (Spec ⟨R⟩)} [IsAbelianSche
   obtain ⟨D, _, _, _, u, u_flat, max_eq, D_surj⟩ := exists_flat_specOver_map_maximalIdeal_eq B
   -- `Spec.map φ : Spec P ⟶ Spec D` is the pull-back of `f` along `u`.
   obtain ⟨P, φ, j, h_pb⟩ := exists_isPullback_SpecMap f.left u.left
-  have φ_flat : φ.hom.Flat :=
-    flat_of_isPullback_of_map_maximalIdeal_eq f f_fin u u_flat max_eq h_pb
+  have φ_flat : φ.hom.Flat := flat_of_isPullback_of_map_maximalIdeal_eq f f_fin u u_flat max_eq h_pb
   -- Descend along the cover of `B` by the translates of `u`.
   have f_flat : Flat f.left :=
     flat_left_of_isPullback_flat f hf_surj u u_flat D_surj h_pb (Spec_iff.2 φ_flat)

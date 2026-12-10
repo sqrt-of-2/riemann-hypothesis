@@ -216,8 +216,7 @@ lemma exists_apply_eq_prod_mul {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
         = (c⁻¹).val * (c.val ^ (d + 1) * ψ b) + -c.val ^ a.val * ψ b := by
           rw [hψ.map_mul (by simp [hb]) (by simp [hb]), hψ.map_pow (by simp [hb]), hψ.map_pow hb,
             hψ.map_conj γ hb, ← hc, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
-      _ = (c.val ^ d - c.val ^ a.val) * ψ b := by
-          linear_combination (c.val ^ d * ψ b) * c.inv_mul
+      _ = (c.val ^ d - c.val ^ a.val) * ψ b := by linear_combination (c.val ^ d * ψ b) * c.inv_mul
       _ = (∏ a' ∈ insert a s, (c.val ^ d - c.val ^ a'.val)) * ψ g := by grind
 
 /-- The separating element for the auxiliary places. Let `ν > 0`, let `ψ i` be maps of exponent
@@ -763,8 +762,7 @@ lemma exists_isPrimeTriangle (t : ℕ) {N y h : ℕ} {γ : Gal(Ω/E)} [NeZero N]
   -- `J` has one place for each exponent `0 < e < t` and each test point `i ∈ testPoints`. In the
   -- order of `J` choose a Kummer map and then a place, with `i` as test element. The test points
   -- have trivial cyclotomic character, and with `γ⁻¹` they detect the cocycles unramified off `ℓ`.
-  obtain ⟨testPoints, h_ker, h_card, h_detect⟩ :=
-    exists_detecting_points_mem_ker hE ℓ hγ_gen.inv
+  obtain ⟨testPoints, h_ker, h_card, h_detect⟩ := exists_detecting_points_mem_ker hE ℓ hγ_gen.inv
   have hty : t + 2 ≤ y := by grind [NeZero.pos N]
   have h_card_bound : testPoints.card ≤ y ^ 20 ∨ h = 0 := hy.imp_left (h_card y (by omega))
   -- `4` divides `cyc γ ^ e - 1`, which divides `ℓ ^ h`; so `4 (cyc γ ^ e - 1) ^ 2` divides

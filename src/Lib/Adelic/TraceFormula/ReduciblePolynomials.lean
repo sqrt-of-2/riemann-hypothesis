@@ -136,8 +136,7 @@ def geometricSide (S : Set E[X]) : TestFunction (Gf E n) →ₗ[ℂ] ℂ :=
         V.integrable_tsum_polyTerm hB he f S
       rw [← integral_add (h_int φ) (h_int ψ)]
       simp
-    map_smul' c φ := by
-      simp only [map_smul, smul_eq_mul, integral_const_mul, RingHom.id_apply] }
+    map_smul' c φ := by simp only [map_smul, smul_eq_mul, integral_const_mul, RingHom.id_apply] }
 
 /-- The value of the linear form `geometricSide` at `φ`, as an integral over `[G]`. -/
 lemma geometricSide_apply (S : Set E[X]) (φ : TestFunction (Gf E n)) :

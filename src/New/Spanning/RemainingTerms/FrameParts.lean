@@ -297,8 +297,7 @@ lemma exists_framePartX₀_mul_eq_sub_smul [HasEnoughRootsOfUnity E 5040] (c : S
     rw [← Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage]
   have hx (Y : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E) : (x * Y) (𝔰.indexX₀ i) b = 0 := by
     simp [x, inclMatrix, Matrix.mul_apply]
-  have hv (Y : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E) : (v * Y) (𝔰.indexX₀ i) b = (η * Y) i b :=
-    rfl
+  have hv (Y : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E) : (v * Y) (𝔰.indexX₀ i) b = (η * Y) i b := rfl
   simp only [hu_eq, Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc,
     Matrix.one_mul, h_products]
   rw [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, hx, Matrix.add_apply, hx, hv,
@@ -551,8 +550,7 @@ lemma HasCellRank.sum_norm_sq_sub_mul_inv_lt_one (hγ : S.HasCellRank j γ)
   calc ∑ i : 𝔰.κ, ‖Φ w (((framePartX₀ γ' - framePartX₀ γ) *
           (paddedLeading j (S.frameProducts γ))⁻¹) i k)‖ ^ 2
       = ∑ i : 𝔰.κ, ‖Φ w (y γ' i) - Φ w (y γ i)‖ ^ 2 := by simp only [h_col, map_sub]
-    _ ≤ ∑ i : 𝔰.κ, 2 * (‖Φ w (y γ' i)‖ ^ 2 + ‖Φ w (y γ i)‖ ^ 2) := by
-      grw [norm_sub_le, add_sq_le]
+    _ ≤ ∑ i : 𝔰.κ, 2 * (‖Φ w (y γ' i)‖ ^ 2 + ‖Φ w (y γ i)‖ ^ 2) := by grw [norm_sub_le, add_sq_le]
     _ < 1 := by
       rw [← Finset.mul_sum, Finset.sum_add_distrib]
       linarith

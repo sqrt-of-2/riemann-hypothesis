@@ -314,9 +314,8 @@ def tensorPush :
     AddMonoidHom.mk'
       (fun f ↦ coeffMap (Φ.whiskerLeft ((curriedTensor (ModuleCat S)).map (↟f)) :
         Φ ⋙ tensorWith S M ⟶ Φ ⋙ tensorWith S M'))
-      (by
-        intro a_1 b_1
-        simp_all only [ofHom_add, Functor.map_add]
+      (fun _ _ ↦ by
+        simp only [ofHom_add, Functor.map_add]
         rfl)
 
 /-- The coefficient map of a composite of natural maps is the composite of the coefficient maps. -/
@@ -324,8 +323,7 @@ private lemma coeffMap_comp {Ψ Θ : C ⥤ ModuleCat S} (β : Φ ⟶ Ψ) (β' : 
     coeffMap (β ≫ β') = coeffMap β ≫ coeffMap β' :=
   rfl
 
-private lemma coeffMap_id : coeffMap (𝟙 Φ) = 𝟙 (moduleCoeff Φ) :=
-  rfl
+private lemma coeffMap_id : coeffMap (𝟙 Φ) = 𝟙 (moduleCoeff Φ) := rfl
 
 /-- For a functor Φ to S-modules, the natural map M ⊗ Φ → M' ⊗ Φ induced by an S-linear map
 f: M → M'. -/
@@ -632,8 +630,7 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : d.ob
   -- `d ⧸ ker k` is a perfect domain. Inside it, `V` is the saturation of the image of `a`: the
   -- `y` with `v * y` in the image for some `v ≠ 0` in the image.
   have : IsReduced b.obj := isReduced_of_perfectRing b.property
-  have h_prime : (RingHom.ker k).IsPrime :=
-    isPrime_ker_of_dvd_total k hk hk_total
+  have h_prime : (RingHom.ker k).IsPrime := isPrime_ker_of_dvd_total k hk hk_total
   have h_perf : PerfectRing (d.obj ⧸ RingHom.ker k) p := by
     refine perfectRing_of_pow_surjective natCast_eq_zero_of_algebra_oFlat fun y ↦ ?_
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -643,8 +640,7 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : d.ob
   let V : Subalgebra S (d.obj ⧸ RingHom.ker k) :=
     f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors _) inf_le_left
   have : PerfectRing a.obj p := a.property
-  have hV_perf : PerfectRing V p :=
-    perfectRing_saturation_range natCast_eq_zero_of_algebra_oFlat f
+  have hV_perf : PerfectRing V p := perfectRing_saturation_range natCast_eq_zero_of_algebra_oFlat f
   have hV_val : ValuationRing V := valuationRing_saturation_range f fun x y ↦
     (hψ_total x y).imp (map_dvd (mkₐ S (RingHom.ker k))) (map_dvd (mkₐ S (RingHom.ker k)))
   -- `α` is `f` with values in `V`, and `β` is `k` on `V`; `k ∘ ψ = β ∘ α` by definition.

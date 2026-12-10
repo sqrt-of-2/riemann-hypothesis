@@ -348,12 +348,10 @@ lemma prod_rescale_theta_mem [PrimeSevenModEight d] (C : CMLattice d) {n : ℕ} 
     _ = ∏ c, expSubst (-g.rescale (η (δ c))) := by
       refine prod_congr rfl fun c _ ↦ ?_
       rw [taylorVia_theta_eq_expSubst, rescale_subst hneg, RingHom.map_neg]
-    _ = expSubst (∑ c, -g.rescale (η (δ c))) :=
-      (expSubst_sum fun c ↦ by simp_all).symm
+    _ = expSubst (∑ c, -g.rescale (η (δ c))) := (expSubst_sum fun c ↦ by simp_all).symm
     _ = expSubst (∑ c, (η (δ c) ^ 2 • g - g.rescale (η (δ c)))) := by
       rw [sum_sub_distrib, ← sum_smul, h_sum, zero_smul, zero_sub, sum_neg_distrib]
-    _ = ∏ c, expSubst (η (δ c) ^ 2 • g - g.rescale (η (δ c))) :=
-      expSubst_sum fun c ↦ by simp_all
+    _ = ∏ c, expSubst (η (δ c) ^ 2 • g - g.rescale (η (δ c))) := expSubst_sum fun c ↦ by simp_all
   change ∏ c, (taylorVia ιₚ C.θ).rescale (η (δ c)) ∈ C.integralSeriesRing
   rw [h_prod]
   exact prod_mem fun c _ ↦ C.expSubst_sub_rescale_mem (h_pair (δ c))

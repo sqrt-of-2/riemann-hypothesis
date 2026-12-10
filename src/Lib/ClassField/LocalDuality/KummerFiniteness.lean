@@ -216,8 +216,7 @@ private lemma New.exists_exact_localUnitSubgroup_quotient
   let oneAdd (x : L) (hx : w x ≤ w (l * π)) : V :=
     have h_val1 : w (1 + x) = 1 := w.map_one_add_of_lt ((hx.trans_lt lπ_lt).trans_le (by simp))
     have h_ne : 1 + x ≠ 0 := fun h_zero ↦ by simp [h_zero] at h_val1
-    have h_f : f (y.symm (.ofMul (.mk0 (1 + x) h_ne))) = 0 :=
-      (h_ker _).mp (by simp_all)
+    have h_f : f (y.symm (.ofMul (.mk0 (1 + x) h_ne))) = 0 := (h_ker _).mp (by simp_all)
     ⟨⟨y.symm (.ofMul (.mk0 (1 + x) h_ne)), h_f⟩, div_mem.mpr (by simp_all)⟩
   -- An `l`-th root of unity closer to `1` than `|l|` is `1`.
   have ker_pow : LinearMap.ker (l : End ℤ V) = ⊥ := by
@@ -251,8 +250,7 @@ private lemma New.exists_exact_localUnitSubgroup_quotient
           A.valuation (algebraMap L Ω (y a).toMul.val - 1) ≤ A.valuation l * w (l * π) := by
         simpa [w, div_le_iff₀, NeZero.ne, valuationVia, pos_iff] using
           dvd_iff_valuationVia_le.mp ((eq_zero_iff_dvd (l : valRingBelow L A) _).mp ha)
-      obtain ⟨x, hx_pow, hx⟩ :=
-        exists_local_root_near_one Γ A (by simp [NeZero.ne]) lπ_lt h_near
+      obtain ⟨x, hx_pow, hx⟩ := exists_local_root_near_one Γ A (by simp [NeZero.ne]) lπ_lt h_near
       refine ⟨oneAdd (x - 1) (by simpa [w] using hx), Subtype.ext (Subtype.ext (y.injective ?_))⟩
       ext
       simp [oneAdd, hx_pow]
@@ -346,14 +344,9 @@ lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] 
   -- multiplication by `n` is multiplicative in it. On `kˣ`, the group `K` of invariants of `Ωˣ`,
   -- it is `n · #(O / n)`.
   have h_surj : Surjective (unitsModule Γ).coboundary :=
-    fun f ↦ (hilbert90_unitsRep f).imp (by
-      intro a a_1
-      simp_all only
-      obtain ⟨val, property⟩ := f
-      simp_all only
+    fun f ↦ (hilbert90_unitsRep f).imp fun a h ↦ by
       ext x : 3
-      simp_all only [codRestrict_apply, pi_apply, LinearMap.sub_apply, id_coe, id_eq, toMul_sub, Units.val_div_eq_div_val,
-        DiscreteUnits.val_unitsRep])
+      simp_all [codRestrict_apply, toMul_sub, Units.val_div_eq_div_val, DiscreteUnits.val_unitsRep]
   let K : Submodule ℤ (DiscreteUnits Ω) := (unitsRep (Γ := Γ) (Ω := Ω)).invariants
   obtain ⟨h_ne, h_units⟩ : cokerKerIndex (n : Module.End ℤ K) ≠ 0 ∧
       cokerKerIndex (n : Module.End ℤ K) =

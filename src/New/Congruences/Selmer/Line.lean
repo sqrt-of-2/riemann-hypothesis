@@ -379,8 +379,8 @@ lemma exists_boundsSelmer_and_eval_dvd {d : FinPlace E → AuxPrimeData E (ℓ ^
     exact length_le_of_relLength_le h_untie (hG_bound O' e x)
   -- The claim is the image of `h_dvd` under `f`.
   refine ⟨P, hP_bound, ?_⟩
-  simpa only [map_mul, Polynomial.hom_eval₂, MvPolynomial.eval₂_comp_left, Polynomial.eval_map,
-    MvPolynomial.eval_map, Function.comp_def, RingHom.comp_apply, x, a] using map_dvd f h_dvd
+  simpa [Polynomial.hom_eval₂, MvPolynomial.eval₂_comp_left, Polynomial.eval_map, Function.comp_def,
+    RingHom.comp_apply, x, a] using map_dvd f h_dvd
 
 /-- Let `P` bound, at all points `x`, the length of the Selmer module `Sel(x)` modulo `ℓ ^ M` of the
 twist of `T` at `x`, unramified outside `S ∪ J ∪ J̄` and with the relations `T.classRelations`

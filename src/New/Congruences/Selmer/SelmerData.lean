@@ -127,13 +127,11 @@ def localTerm (v : FinPlace E) : ℕ∞ :=
 
 open scoped Classical in
 /-- The sum of the local terms `localTerm ρ v` over the places `v` of `S` prime to `ℓ`. -/
-def placeTerms (S : Finset (FinPlace E)) : ℕ∞ :=
-  ∑ v ∈ S with v ∉ placesDividing E ℓ, localTerm ρ v
+def placeTerms (S : Finset (FinPlace E)) : ℕ∞ := ∑ v ∈ S with v ∉ placesDividing E ℓ, localTerm ρ v
 
 /-- The sum of `v(det(ρ g - 1))` over `g = g₀` and `g = g₀^{-c} = (conjGal g₀)⁻¹`, where `v` is the
 valuation of `O`. -/
-def firstPrimeTerms (g₀ : Gal(Ω/E)) : ℕ∞ :=
-  ∑ b : Bool, addVal O (ρ (idOrConjInv b g₀) - 1).det
+def firstPrimeTerms (g₀ : Gal(Ω/E)) : ℕ∞ := ∑ b : Bool, addVal O (ρ (idOrConjInv b g₀) - 1).det
 
 end Terms
 

@@ -369,8 +369,7 @@ lemma det_eq_prod_principalMinor {u : USign s}
 private lemma principalMinor_mul_blockDiag {ι : Type} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
     {B : Matrix ι ι ℂ} (hB : B ∈ blockDiagAlg ε) (M : Matrix ι ι ℂ) (σ : ℤˣ) :
     principalMinor (M * B) (ε · = σ) = principalMinor M (ε · = σ) * principalMinor B (ε · = σ) :=
-  principalMinor_mul fun _ j k _ hj hk ↦
-    .inr (mem_blockDiagAlg.1 hB j k fun h ↦ hj (h.trans hk))
+  principalMinor_mul fun _ j k _ hj hk ↦ .inr (mem_blockDiagAlg.1 hB j k fun h ↦ hj (h.trans hk))
 
 namespace Fock
 
@@ -413,8 +412,7 @@ lemma realWeil_polyVector_of_mem_blockDiagAlg (P : MvPolynomial ι ℂ) :
   let A (i j : ι) : ℂ := if ε i = 1 then (u : Matrix ι ι ℂ) j i else (↑u⁻¹ : Matrix ι ι ℂ) i j
   have h_inv : (↑u⁻¹ : Matrix ι ι ℂ) = (u : Matrix ι ι ℂ)ᴴ :=
     (Matrix.coe_units_inv u.val).trans (maxCompactU.coe_inv ⟨u, mem_maxCompactU.2 hu⟩)
-  have h_gauss (y : ι → ℂ) : realVac (u • y) = realVac y :=
-    realVac_mulVec_of_mem_blockDiagAlg hu y
+  have h_gauss (y : ι → ℂ) : realVac (u • y) = realVac y := realVac_mulVec_of_mem_blockDiagAlg hu y
   -- The coordinate of `u⁻¹ y` is conjugated at a positive index, where `conj uᴴ = uᵀ`.
   have h_coord (y : ι → ℂ) (i : ι) :
       holomorphicCoord ε (u⁻¹ • y) i = ∑ j : ι, A i j * holomorphicCoord ε y j := by
@@ -636,8 +634,7 @@ lemma exists_level_pairWeil {E : Type*} {n n' : Type} {s : n → ℤˣ} {s' : n'
       circleChar_inv_apply, χ]
     fun_prop
   have h_char : ∀ᶠ k in nhds 1, pairChar a b (embed k) = 1 :=
-    (char_eventually_eq_one χ h_χ_cont).mono fun k hk ↦
-      show ((χ k : Circle) : ℂ) = 1 by simp_all
+    (char_eventually_eq_one χ h_χ_cont).mono fun k hk ↦ show ((χ k : Circle) : ℂ) = 1 by simp_all
   have h_fix : ∀ᶠ k in nhds 1, (S.hom T).ω (1, (G.onHom (embed k)).2) f = f :=
     ((G.continuous_onHom.comp embed.continuous).snd.tendsto' 1 1 (by simp)).eventually
       (Space.eventually_omega_eq_self hf)

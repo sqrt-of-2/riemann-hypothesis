@@ -100,10 +100,8 @@ lemma sum_evalGL_prod_eq_zero_iff [Finite k]
     Finsupp.linearCombination ℂ (fun g ↦ A g v) ∘ₗ (coeffLinearEquiv ℂ).toLinearMap
   have h_ker (g : GL n k) : L.ker ≤ L.ker.comap (leftRegular ℂ (GL n k) g) := by
     have h_comm : A g ∘ₗ L = L ∘ₗ leftRegular ℂ (GL n k) g := by
-      simp_all only [L]
-      ext x : 2
-      simp_all only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, lsingle_apply, coeffLinearEquiv_apply,
-        coeff_single, Finsupp.linearCombination_single, one_smul, ofMulAction_single, smul_eq_mul]
+      ext
+      simp [L, hA_mul]
     grw [← LinearMap.ker_comp, ← h_comm, ← L.ker_le_ker_comp (A g)]
   let ρ : Representation ℂ (GL n k) (MonoidAlgebra ℂ (GL n k) ⧸ L.ker) :=
     (leftRegular ℂ (GL n k)).quotient L.ker h_ker
@@ -558,8 +556,7 @@ private lemma evalGL_map_eq_of_lift [Algebra k' k'] {F F' : Hall k'} (h_lift : L
     (h_surj : Function.Surjective (algebraMap k' k')) (g : GL n k') :
     F'.evalGL (g.map (algebraMap k' k')) = F.evalGL g := by
   obtain ⟨Φ, -, hΦ_twist, hΦ⟩ := h_lift.hasCommonLift n
-  have h_fixed : HasFixedField k' (1 : Gal(k'/k')) :=
-    Set.ext fun y ↦ iff_of_true (h_surj y) rfl
+  have h_fixed : HasFixedField k' (1 : Gal(k'/k')) := Set.ext fun y ↦ iff_of_true (h_surj y) rfl
   calc F'.evalGL (g.map (algebraMap k' k'))
     _ = Φ (inl (g.map (algebraMap k' k'))) := by rw [← DescendsTo.iff_comp_inl_eq_evalGL.mp hΦ]
     _ = F.evalGL g := hΦ_twist 1 h_fixed (inl (g.map (algebraMap k' k'))) g rfl (by simp)
@@ -752,9 +749,9 @@ private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} (hL : IsLabe
       have hJ_res : J ∘ inl = ((-1 : ℂ) ^ m • Y'.mulMoebius).evalGL :=
         DescendsTo.iff_comp_inl_eq_evalGL.mp hJ_up
       have hβ_res : β ∘ inl = B.evalGL := DescendsTo.iff_comp_inl_eq_evalGL.mp hβ_up
-      simpa only [hJ_res, hβ_res, classInner_evalGL, Fintype.card_fin, Nat.card_fin, hN, h_down,
-        h_up, mul_one] using hJ_down.card_mul_classInner hp hJ.isClassFunction
-          (isClassFunction_of_mem_virtualChars hβ) hβ_down
+      simpa [hJ_res, hβ_res, classInner_evalGL, hN, h_down, h_up] using
+        hJ_down.card_mul_classInner hp hJ.isClassFunction (isClassFunction_of_mem_virtualChars hβ)
+          hβ_down
     rw [hΦ_res, classInner_evalGL, Fintype.card_fin]
     grind
   have h_self : Nat.card Gal(k'/k) * classInner Φ Φ =

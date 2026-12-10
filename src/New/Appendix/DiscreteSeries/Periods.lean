@@ -239,8 +239,7 @@ lemma isProperMap_sum {n m S : Type*} [Fintype n] [DecidableEq n] [Fintype m] [D
       Prod.map_fst, Prod.map_snd]
     fun_prop
   -- Composing with the upper left block gives back the proper map `s ↦ g`.
-  let block (x : USign (Sum.elim ε η)) : Matrix n n ℂ :=
-    (x : Matrix (n ⊕ m) (n ⊕ m) ℂ).toBlocks₁₁
+  let block (x : USign (Sum.elim ε η)) : Matrix n n ℂ := (x : Matrix (n ⊕ m) (n ⊕ m) ℂ).toBlocks₁₁
   have h_comp : IsProperMap (block ∘ (U.sum (signMatrix_sum ε η)).comp j) := by
     change IsProperMap ((fun g : USign ε ↦ (g : Matrix n n ℂ)) ∘ fun s : S ↦ (j s).1)
     exact isClosedEmbedding_U.isProperMap.comp hj
@@ -337,8 +336,7 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add_of_near
   have hδ_half : δ ≤ 2⁻¹ := by nlinarith only [hT_one, hδ]
   have h_dim (d : ℝ) (hd : 1 ≤ d) (hd' : d + 1 ≤ card n + card m) :
       d ^ 2 ≤ T ∧ d ^ 2 * (d + L + 1).log ≤ T := by
-    have h_sq : d ^ 2 ≤ (card n + card m : ℝ) ^ 2 :=
-      pow_le_pow_left₀ (by linarith) (by linarith) 2
+    have h_sq : d ^ 2 ≤ (card n + card m : ℝ) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
     have h_log : (d + L + 1).log ≤ β.log := log_le_log (by positivity) (by linarith)
     rw [hT]
     exact ⟨h_sq.trans (le_mul_of_one_le_right (sq_nonneg _) h_log_β),

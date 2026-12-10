@@ -91,8 +91,7 @@ theorem b_pow_ten_le_q (hT : T ⊆ S.chosenPlacesAndConj) {w : FinPlace E} (hw :
   obtain ⟨i, s, hs, hws⟩ : ∃ (i : Fin 2) (s : FinPlace E),
       s ∈ S.chosenPlaces i ∧ (w = s ∨ w = star s) :=
     mem_chosenPlacesAndConj.1 (hT hw)
-  have h_conj : w.q = s.q := by
-    obtain rfl | rfl := hws <;> simp
+  have h_conj : w.q = s.q := by obtain rfl | rfl := hws <;> simp
   rw [h_conj, S.chosenPlaces_q i s hs]
   exact S.le_levelPrime i
 
@@ -164,8 +163,7 @@ theorem volume_integers_diff_intUnits_le (hT : T ⊆ S.chosenPlacesAndConj) :
   -- such set of multiples has volume `1 / q ≤ b⁻¹⁰`, and `T` has at most `4 * numInfPlaces E ≤ b`
   -- places.
   classical
-  let c (w : T) : (LocProd T)ˣ :=
-    MulEquiv.piUnits.symm (mulSingle w (uniformizer (w : FinPlace E)))
+  let c (w : T) : (LocProd T)ˣ := MulEquiv.piUnits.symm (mulSingle w (uniformizer (w : FinPlace E)))
   have hb : 1000 ≤ S.b := S.thousand_le_b
   constructor
   · grw [← hb]
@@ -809,8 +807,7 @@ lemma IsFillingData.exists_massIntegral_pi_eq (h : S.IsFillingData T F)
         t * ∏ i : ι, (F' i).groupMeasure (Y i) := by
   have h_emb : MeasurableEmbedding (S.toFibers T blk) := measurableEmbedding_toFibers blk
   -- The image of `F.groupMeasure` is right invariant, so a multiple of the product Haar measure.
-  have _ (i : ι) : SigmaFinite (F' i).groupMeasure :=
-    (h' i).isHaarMeasure_groupMeasure.sigmaFinite
+  have _ (i : ι) : SigmaFinite (F' i).groupMeasure := (h' i).isHaarMeasure_groupMeasure.sigmaFinite
   have _ : LocallyCompactSpace (∀ i : ι, (S.latticeMiddle (LocProd (placeFiber T blk i))).G) :=
     Pi.locallyCompactSpace_of_finite
   have h_inv : (F.groupMeasure.map (S.toFibers T blk)).IsMulRightInvariant :=
@@ -883,8 +880,7 @@ theorem exists_option_eq_some_iff (Sg : Finset (S.chosenPlaces 0)) (w : FinPlace
     obtain ⟨(s : Sg), hs⟩ := hw
     have h_not_conj (a b : S.chosenPlaces 0) : (b : FinPlace E) ≠ star (a : FinPlace E) :=
       ne_of_mem_of_not_mem b.prop (S.star_notMem_chosenPlaces a.prop)
-    have h_unique (s' : Sg) (hs' : w = s' ∨ star w = s') : s = s' := by
-      grind
+    have h_unique (s' : Sg) (hs' : w = s' ∨ star w = s') : s = s' := by grind
     refine ⟨some s, fun s' ↦ ⟨fun h_eq ↦ ?_, fun hs' ↦ congrArg some (h_unique s' hs')⟩⟩
     simp_all
   · exact ⟨none, by grind⟩
@@ -922,10 +918,8 @@ theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissib
   obtain ⟨blk, hblk⟩ : ∃ blk : FinPlace E → Option Sg,
       ∀ (w : FinPlace E) (s : Sg), blk w = some s ↔ w = s ∨ star w = s :=
     Classical.skolem.1 (exists_option_eq_some_iff Sg)
-  have h_star (w : FinPlace E) : blk (star w) = blk w :=
-    Option.ext fun s ↦ by simp [hblk, or_comm]
-  have _ (i : Option Sg) : (placeFiber T blk i).StarStable :=
-    ⟨by simp +contextual [fT.out, h_star]⟩
+  have h_star (w : FinPlace E) : blk (star w) = blk w := Option.ext fun s ↦ by simp [hblk, or_comm]
+  have _ (i : Option Sg) : (placeFiber T blk i).StarStable := ⟨by simp +contextual [fT.out, h_star]⟩
   have h_places (i : Option Sg) :
       ∀ w ∈ i, ∀ j : FinPlace E, j ∈ placeFiber T blk i ↔ j ∈ T ∧ (j = w ∨ star j = w) := by
     simp_all

@@ -111,8 +111,7 @@ lemma exact_map (hι_inj : Injective ι) (hι_exact : Exact ι π) : Exact (map 
   constructor
   · -- Choose preimages pointwise; the injective map `ι` reflects the three conditions.
     intro h_ker
-    obtain ⟨hf_zero, hz_zero⟩ : π ∘ f = 0 ∧ π ∘ z = 0 :=
-      Prod.ext_iff.mp (Subtype.ext_iff.mp h_ker)
+    obtain ⟨hf_zero, hz_zero⟩ : π ∘ f = 0 ∧ π ∘ z = 0 := Prod.ext_iff.mp (Subtype.ext_iff.mp h_ker)
     choose f' hf' using fun y : X ↦ (hι_exact (f y)).mp (congrFun hf_zero y)
     choose z' hz' using fun g : G ↦ (hι_exact (z g)).mp (congrFun hz_zero g)
     obtain rfl : ι ∘ f' = f := funext hf'

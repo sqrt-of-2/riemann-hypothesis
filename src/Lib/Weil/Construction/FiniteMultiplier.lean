@@ -77,8 +77,7 @@ lemma New.isIntegral_sum_erase_div_four {X : Type*} [AddCommGroup X] [Fintype X]
   have orbit_neg (x : X) : orbit (-x) = orbit x := by grind
   have : f 0 = 0 := h_tors _ (by grind)
   have : f y ≠ 0 := fun h ↦ hy_ne (by grind)
-  have fibre : {x ∈ univ.erase (0 : X) | orbit x = orbit y} = orbit y := by
-    grind
+  have fibre : {x ∈ univ.erase (0 : X) | orbit x = orbit y} = orbit y := by grind
   -- A coincidence among the four points would give `-y = y` or `-f y = f y`.
   have h_card : (orbit y).card = 4 := by grind
   have h_neg (x : X) : F (-x) = F x := by grind
@@ -1020,8 +1019,7 @@ lemma finMultiplier_eq_of_supportedOn {S : Set (FinPlace E)} (hS : Set.IsConjDis
       (star a⁻¹).map (evalAt w) = if star w ∈ S then g.atPlace w else 1 := by
     by_cases hw : star w ∈ S <;> simp [h_a, hw, Units.ext_iff, evalAt_star_GL (star_star _),
       g.atPlace_star (star_star w), -star_inv, -coe_units_inv]
-  have h_supp (w : FinPlace E) : (star a⁻¹).map (evalAt w) = 1 ∨ a.map (evalAt w) = 1 := by
-    grind
+  have h_supp (w : FinPlace E) : (star a⁻¹).map (evalAt w) = 1 ∨ a.map (evalAt w) = 1 := by grind
   have h_eq : g.val = star a⁻¹ * a := by
     refine GL_ext_evalAt fun w ↦ ?_
     change g.atPlace w = (star a⁻¹ * a).map (evalAt w)

@@ -80,8 +80,7 @@ lemma _root_.New.CoordChange.exists_theta_omega_map [RingHomInvPair σ σ] (V : 
   obtain ⟨c, hc⟩ := IsThetaFunctional.eq_smul ⟨h_inv, h_mean⟩ h_inv₁
   have h_sq : c * starRingEnd ℂ c = 1 := by
     -- each term of the mean of `θ_{V₁}` is `c c̄` times the term of the mean of `F`
-    simpa only [hc, _root_.smul_apply, smul_eq_mul, map_mul, mul_mul_mul_comm c,
-      quotMean_const_mul, h_mean, mul_one] using h_mean₁
+    simpa [hc, mul_mul_mul_comm c, h_mean] using h_mean₁
   simp only [theta_eq_rawTheta]
   exact ⟨c, CStarRing.norm_of_mem_unitary (Unitary.mem_iff_self_mul_star.mpr h_sq),
     fun f ↦ DFunLike.congr_fun hc f⟩

@@ -102,8 +102,7 @@ def signPoint (s : ℤˣ) : ℕ := if s = 1 then D.m else D.m / 2
 def mainPairPoint : ℕ := 7 * (D.m / 2) + D.k / 2
 
 /-- The rank `k` of the source satisfies `k + 6 ≤ t`, for `t = 5 r`. -/
-lemma k_add_six_le_t : D.k + 6 ≤ D.t :=
-  (Nat.add_le_add_right D.k_le_r 6).trans D.r_add_six_le_t
+lemma k_add_six_le_t : D.k + 6 ≤ D.t := (Nat.add_le_add_right D.k_le_r 6).trans D.r_add_six_le_t
 
 /-- For any sign `s : ℤˣ`, `D.signPoint s` lies in the closed interval from `1`
 to `D.t`. -/

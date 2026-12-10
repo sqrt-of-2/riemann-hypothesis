@@ -415,8 +415,7 @@ lemma heisenbergOp_apply (y : W) : heisenbergOp y v x = H.β y x * v (x - y) :=
 omit [μ.IsAddHaarMeasure] in
 /-- The function ‖v(·)‖² is integrable for v in the model: v is integrable and bounded by its
 norm. -/
-lemma integrable_norm_sq : Integrable (‖v ·‖ ^ 2) μ :=
-  TauCeti.ReproducingModel.integrable_norm_sq v
+lemma integrable_norm_sq : Integrable (‖v ·‖ ^ 2) μ := TauCeti.ReproducingModel.integrable_norm_sq v
 
 omit [μ.IsAddHaarMeasure] in
 @[local simp]

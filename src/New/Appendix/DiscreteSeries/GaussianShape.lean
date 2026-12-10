@@ -282,8 +282,7 @@ lemma exists_weightMinors_neg_paramAddRho_eq_cexp (hl : l.HasGap h) (g : USign �
   have h_det (k : maxCompactU ε) :
       ((k : Matrix n n ℂ)ᴴ * y * (k : Matrix n n ℂ)).det = cexp Z.trace := by
     simpa [principalMinor_of_forall, coordProj, lie_def, -det_mul] using (h_minor ⊤ · k)
-  have hy : y.det ≠ 0 := fun h_zero ↦
-    (h_det 1).trans_ne (exp_ne_zero _) (by simp [h_zero])
+  have hy : y.det ≠ 0 := fun h_zero ↦ (h_det 1).trans_ne (exp_ne_zero _) (by simp [h_zero])
   let M : ℤ := ∑ j : n, |w j|
   have h_range : ∀ i : n, -M ≤ w i ∧ w i ≤ M := neg_sum_abs_le_and_le_sum_abs w
   refine ⟨y, h_coeff, hy, fun k ↦ ?_⟩

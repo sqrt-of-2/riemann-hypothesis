@@ -191,8 +191,7 @@ lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) (i : k.Letter)
     (hx_points : x ∈ L.valueFieldPoints (frobKisinAinf l))
     (hx_forms : ∀ μ ∈ L.forms, ∀ g : k.subgroup, toGp g • μ x - μ x ∈ hodgeFil A) :
     L.letterProj i x ∈ L.constantsModE l A i := by
-  have h_part : L.letterProj i x ∈ stdOrdersPart l i :=
-    letterProj_mem_stdOrdersPart hx_points
+  have h_part : L.letterProj i x ∈ stdOrdersPart l i := letterProj_mem_stdOrdersPart hx_points
   -- `g • y - y` keeps the standard exponents, so only the exponent `A` at `E` (`a = 0`) is new.
   refine ⟨h_part, fun g ↦ ?_⟩
   obtain ⟨⟨h_value, -⟩, h_std⟩ := h_part

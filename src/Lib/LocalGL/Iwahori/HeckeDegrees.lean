@@ -206,8 +206,7 @@ over `i < j`, the number of cosets in `K t K / K`. -/
       prod_subtype _ mem_filter_univ]
   have h_card_ne : Nat.card C ≠ 0 := by
     have h_degree_ne : iwahoriDegree t ≠ 0 :=
-      Finset.prod_ne_zero_iff.mpr fun p _ ↦ by
-        simp
+      Finset.prod_ne_zero_iff.mpr fun p _ ↦ by simp
     simp_all
   have : Finite C := Nat.finite_of_card_ne_zero h_card_ne
   let : Fintype C := Fintype.ofFinite C

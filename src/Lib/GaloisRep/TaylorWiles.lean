@@ -133,8 +133,7 @@ lemma localGroupAlgebra_le_endPreserving [ThePrime ℓ] [PadicIso ℓ] {w : FinP
   have h_ne (v : FinPlace E) (hv : ↑ℓ ∈ v.asIdeal) : v ≠ w := by grind
   -- The support of `a` misses the places above `ℓ`, so it is trivial there.
   have h_away : a ∈ trivialOn n {v : FinPlace E | ↑ℓ ∈ v.asIdeal} :=
-    supportedOn_le_trivialOn (fun v hv ↦
-      ⟨h_ne v hv, h_ne (star v) (by simp_all)⟩) ha
+    supportedOn_le_trivialOn (fun v hv ↦ ⟨h_ne v hv, h_ne (star v) (by simp_all)⟩) ha
   exact hf (g * a) ((integralAbove n ℓ).mul_mem hg (trivialOn_le_localLevel h_away)) i
 
 /-- The action of G_f on forms of weight κ on V by right translation through the components at the
@@ -144,13 +143,11 @@ abbrev repOff : Gf E n →* V.forms κ →ₗ[ℂ] V.forms κ :=
 
 /-- The forms in `D.forms` that are fixed by the components off `D.places` and its conjugates of the
 principal level subgroup of K₀ at the places L. -/
-abbrev formsOfLevel : Submodule ℂ ↥(V.forms κ) :=
-  D.forms ⊓ levelSpace D.repOff (levelOf L ⊥)
+abbrev formsOfLevel : Submodule ℂ ↥(V.forms κ) := D.forms ⊓ levelSpace D.repOff (levelOf L ⊥)
 
 /-- Systems of eigenvalues of level L: the isotypic spaces that contain a nonzero form of
 `New.Patching.BaseLevel.formsOfLevel`. -/
-def Eigensystem : Set (Isotypic V κ) :=
-  {x : Isotypic V κ | ∃ f ∈ x.val ⊓ D.formsOfLevel L, f ≠ 0}
+def Eigensystem : Set (Isotypic V κ) := {x : Isotypic V κ | ∃ f ∈ x.val ⊓ D.formsOfLevel L, f ≠ 0}
 
 /-- The places off the level `L`: (a) neither `w` nor its conjugate is in `D.places`, and `w` is not
 above `ℓ`; (b) for each system `x` of level `L`, the forms of `x` in `D.formsOfLevel L` lie in
@@ -198,8 +195,7 @@ def ofEnd (T : End ℂ (D.formsOfLevel L)) : D.FormEnd L := T
 
 /-- Two endomorphisms in `D.FormEnd L` are equal if they agree on every form. -/
 @[ext]
-lemma ext {a b : D.FormEnd L} (h : ∀ y, a y = b y) : a = b :=
-  DFunLike.ext a b h
+lemma ext {a b : D.FormEnd L} (h : ∀ y, a y = b y) : a = b := DFunLike.ext a b h
 
 /-- Evaluation of an endomorphism constructed via `ofEnd`. -/
 @[simp]
@@ -466,8 +462,7 @@ lemma formsOfLevel_le_of_eigensystem {N : Submodule ℂ (V.forms κ)}
         D.repOff k (heckeSplit (V.formTranslation κ) hw j f) =
             heckeSplit (V.formTranslation κ) hw j (D.repOff k f) :=
           (heckeSplit_comm_of_atPlace_mem hw j hf_sph h_comp_int).symm
-        _ = (1 : ↥(levelOf L ⊥) →* ℂ) k • heckeSplit (V.formTranslation κ) hw j f := by
-          simp_all
+        _ = (1 : ↥(levelOf L ⊥) →* ℂ) k • heckeSplit (V.formTranslation κ) hw j f := by simp_all
   · refine span_le.mpr ?_
     rintro f ⟨hf, P, hP⟩
     obtain ⟨x, hfx, hf_ne⟩ : ∃ x : Isotypic V κ, f ∈ x.val ∧ f ≠ 0 :=
@@ -601,26 +596,7 @@ def residueRep : (∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) →* D.in
   { toFun g :=
       ⟨(D.repOff (liftResidue ((reindexResidueGL Q).toMonoidHom g))).restrict fun y hy ↦
           -- the type `D.forms` is kept, as `D.repOff` commutes with the components at `D.places`
-          ⟨D.map_mem_forms _ (fun _ ↦ Commute.map (Gf.ext (by
-            rename_i x
-            intro w
-            simp_all only [Submodule.mem_inf, mem_levelSpace, coe_comp, compl_sup, Set.star_preimage, Function.comp_apply,
-              MonoidHom.one_apply, one_smul, Subtype.forall, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, map_mul,
-              atPlace_componentOn, Set.mem_union, SetLike.mem_coe, Set.mem_star, Set.mem_inter_iff, Set.mem_compl_iff,
-              Set.preimage_inter, Set.preimage_compl, star_star, mul_ite, ite_mul, one_mul, mul_one]
-            obtain ⟨fst, snd⟩ := κ
-            obtain ⟨val, property⟩ := x
-            obtain ⟨val_1, property_1⟩ := y
-            obtain ⟨left, right⟩ := hy
-            simp_all only [Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_star, Set.preimage_inter,
-              Set.preimage_compl, Set.star_preimage, star_star]
-            split
-            next
-              h =>
-              simp_all only [Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_star,
-                Set.preimage_inter, Set.preimage_compl, Set.star_preimage, star_star]
-              grind
-            simp)) (V.formTranslation κ)) hy.1,
+          ⟨D.map_mem_forms _ (fun _ ↦ Commute.map (Gf.ext (by aesop)) (V.formTranslation κ)) hy.1,
             (R g ⟨y, hy.2⟩).property⟩,
         -- integral forms are kept, as the lift is integral above `ℓ`
         fun y hy x hx ↦ hy _ (mul_mem hx (stdLevel_le_localLevel
@@ -688,25 +664,12 @@ lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel (ℓ :=
   let k' : localIntGL n (Q.place j) := ⟨(reindexGL (equivFin n)).symm k, hk'_int⟩
   let x : stdLevel E n := ⟨ofSplitPlace (Q.apart.star_ne j j) k', by simp⟩
   have x_red : reduceFamily Q.place x = reindexResidueGL Q (mulSingle j (reduceGL k)) :=
-    (reduceFamily_ofSplitPlace j k').trans (Function.update_eq_iff.2 (by
-      simp_all only [MulEquiv.piCongrRight_apply, mulSingle_eq_same, ne_eq, Pi.one_apply, not_false_eq_true,
-        mulSingle_eq_of_ne, map_one, implies_true, and_true, k']
-      obtain ⟨fst, snd⟩ := κ
-      obtain ⟨val, property⟩ := k
-      obtain ⟨val_1, property_1⟩ := y
-      obtain ⟨val_2, property_2⟩ := k'
-      obtain ⟨val_1, property_1⟩ := val_1
-      obtain ⟨val_3, property_3⟩ := x
-      simp_all only [Submodule.mem_inf, mem_levelSpace, coe_comp, compl_sup, Set.star_preimage, Function.comp_apply,
-        MonoidHom.one_apply, one_smul, Subtype.forall]
-      obtain ⟨left, right⟩ := property_1
-      rfl))
+    (reduceFamily_ofSplitPlace j k').trans (Function.update_eq_iff.2 (by aesop))
   obtain ⟨h_w_notMem, h_star_w_notMem, -, -⟩ := hQ j
   have x_off : (x : Gf E n) ∈ trivialOn n D.places :=
     supportedOn_compl.le (supportedOn_mono (by simp [h_w_notMem, h_star_w_notMem])
       (ofSplitPlace_mem_supportedOn _ _))
-  calc _ = D.repOff x y :=
-        apply_liftResidue_eq (χ := 1) ⟨_, (Submodule.mem_inf.1 y.prop).2⟩ x x_red
+  calc _ = D.repOff x y := apply_liftResidue_eq (χ := 1) ⟨_, (Submodule.mem_inf.1 y.prop).2⟩ x x_red
     _ = V.formTranslation κ x y := by rw [repOff_eq_of_mem_trivialOn _ x_off]
 
 /-- Let the places `w j` be off the base level. An element `g` of GL_N(k_{w j}), placed at the

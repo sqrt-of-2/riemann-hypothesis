@@ -451,8 +451,7 @@ lemma exists_amplitudeSum_eq_sum_cosetAmplitude [HasEnoughRootsOfUnity E 5040] [
     exact h_sum_ne (by simp [amplitudeSum, h_zero])
   obtain ⟨u₀, hu₀, u₀', hu₀', p₀, σ, hσ, rfl⟩ := exists_big_cell_decomp (h_minors _ hγ₀)
   obtain ⟨h_disc₀, hΛ⟩ := (isStable_termsOfLink Λ u₀ hu₀ u₀' hu₀' _).mp h_terms
-  have h_link : Λ = link (weylElem 𝔰.ϱ 1 * σ) := by
-    rw [← hΛ, link_weylElem_mul_eq_iff hσ hσ]
+  have h_link : Λ = link (weylElem 𝔰.ϱ 1 * σ) := by rw [← hΛ, link_weylElem_mul_eq_iff hσ hσ]
   -- With θ the last diagonal entry of `S.frameProducts σ`, the number θ θ̄ - N² is a factor of
   -- the nonzero discriminant of `weylElem 𝔰.ϱ p₀ * σ`.
   let θ : E := S.frameProducts σ 𝔰.top 𝔰.top

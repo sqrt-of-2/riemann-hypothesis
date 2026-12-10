@@ -472,8 +472,7 @@ lemma withOrders_le_kisinLocAinf : L.withOrders i c ≤ L.kisinLocAinf :=
   inf_le_left.trans inf_le_left
 
 /-- The elements with orders `c` at the letter `i` lie in the part `L.letterPart i` at `i`. -/
-lemma withOrders_le_letterPart : L.withOrders i c ≤ L.letterPart i :=
-  inf_le_left.trans inf_le_right
+lemma withOrders_le_letterPart : L.withOrders i c ≤ L.letterPart i := inf_le_left.trans inf_le_right
 
 section WithOrders
 

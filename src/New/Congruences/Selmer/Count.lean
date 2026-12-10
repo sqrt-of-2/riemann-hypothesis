@@ -313,8 +313,7 @@ lemma exists_length_localCocycles_tied_le (hp : IsTiedPrimes ℓ S₀ V W N P₀
   have h_unr : ∀ g ∈ inertiaAbove {v}, T.ρ g = 1 :=
     fun g ⟨u, hu, h_inertia⟩ ↦ T.unramified g ⟨u, by simp_all, h_inertia⟩
   have h_aux : IsAuxPrimeDataAt (placesDividing E ℓ) w (x w).1 := hp.isAuxPrimeDataAt w hw
-  obtain ⟨-, -, h_tame : h_aux.isPlaceOver.tameGenerator = (x w).1.tameGenerator⟩ :=
-    h_aux.tame_gen
+  obtain ⟨-, -, h_tame : h_aux.isPlaceOver.tameGenerator = (x w).1.tameGenerator⟩ := h_aux.tame_gen
   obtain ⟨side, B, hB, h_side⟩ := exists_conj_side_detects (nsmul_quot_eq_zero ha)
     h_aux.isPlaceOver h_aux.notMem h_unr hvw
   rw [h_tame] at h_side
@@ -500,8 +499,7 @@ lemma exists_sum_length_localCocycles_tied_le (hp : IsTiedPrimes ℓ S₀ V W N 
     by_cases hv : v ∈ S' \ T.places
     · obtain ⟨B, hB, h_le⟩ := T.exists_length_localCocycles_tied_le (x := x) (i := i) hp ha
         (v := v) (by grind) (mem_sdiff.1 hv).2
-      exact ⟨⟨B, hB⟩, by
-        simp_all, fun _ ↦ h_le⟩
+      exact ⟨⟨B, hB⟩, by simp_all, fun _ ↦ h_le⟩
     · exact ⟨⟨placeOver v, v.isPlaceOver_placeOver⟩, by grind⟩
   choose A hA h_tied using h_places
   refine ⟨A, ?_⟩

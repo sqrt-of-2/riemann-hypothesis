@@ -70,8 +70,7 @@ lemma tsum_mul_measure_le_lintegral {G I : Type*} [Group G] [MeasurableSpace G] 
     exact setLIntegral_mono' (hS i) fun x hx ↦ by simpa using h_le (y i) _ hx
   calc (∑' i : I, f (y i)) * μ B ≤ ∑' i : I, ∫⁻ x in S i, c * f x ∂μ :=
         ENNReal.tsum_mul_right.ge.trans (tsum_le_tsum h_term)
-    _ = ∫⁻ x, c * f x ∂Measure.sum (fun i ↦ μ.restrict (S i)) :=
-      (lintegral_sum_measure _ _).symm
+    _ = ∫⁻ x, c * f x ∂Measure.sum (fun i ↦ μ.restrict (S i)) := (lintegral_sum_measure _ _).symm
     _ ≤ ∫⁻ x, c * f x ∂μ := by
       grw [Measure.sum_restrict_le hS h_overlap, one_nsmul, Measure.restrict_le_self]
     _ = c * ∫⁻ x, f x ∂μ := lintegral_const_mul' _ _ hc

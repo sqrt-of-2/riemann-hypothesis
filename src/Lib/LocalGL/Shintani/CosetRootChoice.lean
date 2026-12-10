@@ -127,8 +127,7 @@ lemma classInner_induceClassFn_of_surjective (h_surj : Surjective (π.comp ρ)) 
     simp only [conjCount, mul_sum, mul_ite, mul_one, mul_zero]
     rw [sum_comm]
     simp [ite_and, hχ, ← sum_filter, Fintype.card_subtype]
-  have h_conj_count (s t : E) : conj (conjCount π s t) = conjCount π s t := by
-    simp [conjCount]
+  have h_conj_count (s t : E) : conj (conjCount π s t) = conjCount π s t := by simp [conjCount]
   have h_kernel (t : E) :
       (π.ker.index : ℂ) * finMean (fun s : E ↦ conj (χ s) * conjCount π s t) = conj (χ t) := by
     rw [finMean, finsum_eq_sum_of_fintype, h_count_sum, ← mul_div_assoc, ← mul_assoc,
@@ -382,7 +381,7 @@ lemma IsIrreducibleChar.extend_semidirect [Finite Γ] (hY : IsIrreducibleChar Y)
   -- on `G`, `χ` is `χ 1 / Y 1` times `Y`, so pairings with `χ|G` are `conj (χ 1 / Y 1)` times those
   -- with `Y`
   have h_scale (ψ : G → ℂ) : classInner (χ ∘ inl) ψ = conj (χ 1 / Y 1) * classInner Y ψ := by
-    simp only [classInner, comp_apply, h_res, map_mul, mul_assoc, finMean_const_mul]
+    simp [classInner, h_res, mul_assoc]
   have hN_eq : conj (χ 1 / Y 1) = N := by simp_all
   rw [h_split, hM, h_scale, h_scale, hY_norm, h_pair, hN_eq, eq_intCast]
   grind

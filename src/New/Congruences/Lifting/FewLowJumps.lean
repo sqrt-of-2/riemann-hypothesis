@@ -304,8 +304,7 @@ lemma relLength_deepConstants_raiseOrder_le (hk : k.IsUnramified) {a : ℕ} {u :
     locKisinPart (S.extensionLattice.withOrders i (raisedOrdersAtZero 0)) ⊓ S.deepElements i o
   let M : Submodule ℤ_[p] S.extensionLattice.kisinLoc := locKisinPart (S.kerWithOrders i c)
   have hM_no_pole : M ≤ locKisinPart (S.extensionLattice.withOrders i (raisedOrdersAtZero 0)) :=
-    fun m ⟨hm, _⟩ ↦ mem_withOrders_of_le hm fun l v hv ↦ by
-      grind
+    fun m ⟨hm, _⟩ ↦ mem_withOrders_of_le hm fun l v hv ↦ by grind
   -- `M` lies over the constant `0`, so it is enough to compare `X c` with `X c_raised ⊔ M`.
   have h_const : relLength (S.deepConstants i 0 c) (S.deepConstants i 0 c_raised) ≤
       relLength (X c) (X c_raised ⊔ M) := by
@@ -568,8 +567,7 @@ lemma relLength_constantAt_range_deepConstants_le {k : KummerChart Γ} {O : k.Co
     grind
   have h_kill (t : ℤ) (ht : t ≤ 0) (d : S.paramLattice) :
       p ^ a • S.constantAt i d ∈ S.deepConstants i t (raisedOrdersAtZero (2 * a + η)) :=
-    pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window a d fun l u _ ↦ by
-      grind
+    pow_smul_constantAt_mem_deepConstants hk hp hb_le hb_gap h_window a d fun l u _ ↦ by grind
   have h_pole : ∀ t : ℤ, -η ≤ t → t ≤ 0 →
       relLength (S.constantAt i).range (S.deepConstants i t (raisedOrdersAtZero (2 * a + η))) ≤
         (a * ∑ u ∈ Ico (-η : ℤ) t, k.f * S.jumpMultiplicity i u : ℕ) := by

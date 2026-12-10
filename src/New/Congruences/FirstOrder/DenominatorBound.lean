@@ -1059,8 +1059,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
   let G (s' : B.Eigensystem L → PadicAlgCl ℓ) :
       O.FormV →ₗ[ℂ] (stdSpace D.E n).forms (O.columnCount, O.detExp) :=
     B.diagOp s' ∘ₗ toSmoothForm ∘ₗ typeProjection O c
-  obtain ⟨hT, hZc⟩ :=
-    span_isLiftGenerator_mem_invtSubmodule (ϑ := ϑ) (E := E) (Z := Z) (sel := ⊤) c
+  obtain ⟨hT, hZc⟩ := span_isLiftGenerator_mem_invtSubmodule (ϑ := ϑ) (E := E) (Z := Z) (sel := ⊤) c
   rw [← hA, hZ] at hT hZc
   refine ⟨(D.chosenGroupOrder : ℂ) ^ 2 • G s, fun v hv ↦ ?_, fun μ hμ ↦ ?_,
     fun y hy_int hy w hw_eq ↦ ?_⟩

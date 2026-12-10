@@ -119,8 +119,7 @@ theorem exists_generator_of_mem_idealShell {J : Ideal P.integers} {x : T.G}
   obtain ⟨-, h_den⟩ := hx
   have h_image : integers.subtype '' (J' : Set P.integers) =
       integers.subtype '' (J : Set P.integers) := h_den'.symm.trans h_den
-  obtain rfl : J' = J :=
-    SetLike.coe_injective (integers.subtype_injective.image_injective h_image)
+  obtain rfl : J' = J := SetLike.coe_injective (integers.subtype_injective.image_injective h_image)
   grind
 
 /-- An ideal of denominators of large index forces a deep vector. Let `F` be a large lattice datum
@@ -421,8 +420,7 @@ theorem exists_unit_formIntegrandL1Norm_sq_le {F : PlaceData ι T (m + 1)} (Z : 
           ∃ c ∈ P.integers, η = ξ + c * β :=
       exists_unit_common_divisor ξ β
     have hψ (z : A) (hz : z ∈ Γ.ofSize (200 * 𝔰.n ^ 2)) : P.ψ (ξ * z) = P.ψ (η * z) := by
-      have hβz : P.ψ (c * (β * z)) = 1 := by
-        simpa [mul_comm] using (self_dual (β * z)).2 hz c hc
+      have hβz : P.ψ (c * (β * z)) = 1 := by simpa [mul_comm] using (self_dual (β * z)).2 hz c hc
       rw [hη, add_mul, P.ψ.map_add_eq_mul, mul_assoc, hβz, mul_one]
     have hwξ : ξ * (η⁻¹ * β).val ∈ integers := by simpa [mul_assoc] using mul_mem hξη hβ
     refine ⟨η, η⁻¹ * β, hηβ, hwξ, hξη,

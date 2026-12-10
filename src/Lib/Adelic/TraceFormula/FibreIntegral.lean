@@ -75,8 +75,7 @@ def TestFunction.eval (x : Y) : TestFunction Y →ₗ[ℂ] ℂ :=
 /-- `TestFunction.eval x f` is the value `f.val x`. -/
 lemma TestFunction.eval_apply (x : Y) (f : TestFunction Y) : eval x f = f.val x := rfl
 /-- A test function is locally constant. -/
-lemma TestFunction.isLocallyConstant (f : TestFunction Y) : IsLocallyConstant f.val :=
-  f.property.1
+lemma TestFunction.isLocallyConstant (f : TestFunction Y) : IsLocallyConstant f.val := f.property.1
 
 /-- A test function has compact support. -/
 lemma TestFunction.hasCompactSupport (f : TestFunction Y) : HasCompactSupport f.val :=
@@ -215,8 +214,7 @@ lemma TestFunction.exists_eq_sum_tensor {K : Subgroup Γ} (hK_open : IsOpen (K :
   obtain ⟨S, hS_open, hS_fixes⟩ := exists_isOpen_subgroup_forall_mul_right_eq Ψ
   let O : Subgroup Γ := K ⊓ S
   have hO_open : IsOpen (O : Set Γ) := hK_open.inter hS_open
-  have hO_compact : IsCompact (O : Set Γ) :=
-    hK_compact.inter_right (S.isClosed_of_isOpen hS_open)
+  have hO_compact : IsCompact (O : Set Γ) := hK_compact.inter_right (S.isClosed_of_isOpen hS_open)
   have : DiscreteTopology (Γ ⧸ O) := QuotientGroup.discreteTopology hO_open
   have h_finite : ((fun p : Γ × Y ↦ (p.1 : Γ ⧸ O)) '' tsupport Ψ.val).Finite :=
     ((hasCompactSupport Ψ).isCompact.image (by fun_prop)).finite_of_discrete

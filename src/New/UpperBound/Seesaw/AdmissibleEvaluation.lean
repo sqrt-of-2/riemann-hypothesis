@@ -304,8 +304,7 @@ lemma latticeLift_eq_latticeUnitary_add_isotropic (hP : IsSplitLevel P N)
     rfl
   -- The image of `κ γ ⊗ 1` and that of `planeCoeff ⊗ 1` are Kronecker products with the same
   -- second factor, and their first factors add up to that of `latticeLift`.
-  let R : Matrix ι' (X' ⊕ Unit) (𝔸f E) :=
-    V'.xFin.valᵀ * inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl)
+  let R : Matrix ι' (X' ⊕ Unit) (𝔸f E) := V'.xFin.valᵀ * inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl)
   obtain ⟨h_iFin, h_isotropic⟩ : D.splitting.iFin = (A * (S.i.map f * Z.xFin.val)) ⊗ₖ R ∧
       D.splitting.isotropicBasisFin * isotropicCoeff (X'' := X'') q Y Y' Y'' P π u =
         (A * (S.k.map f * planeCoeff q P π u)) ⊗ₖ R := by
@@ -452,8 +451,7 @@ lemma latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec (hP : IsSplitLevel 
       D.splitting.iFinᴴ *ᵥ y := by
   -- The isotropic part `c` of the lift is supported above `N`, where `y` vanishes.
   set e : 𝔸f E := idem (P : Set (FinPlace E)).conjClosure with he
-  set c : Matrix _ (PairIndex X X'' × (X' ⊕ Unit)) (𝔸f E) :=
-    isotropicCoeff q Y Y' Y'' P π u with hc
+  set c : Matrix _ (PairIndex X X'' × (X' ⊕ Unit)) (𝔸f E) := isotropicCoeff q Y Y' Y'' P π u with hc
   have h_support : e • c = c := by
     ext1 (r | r) j
     · exact mul_zero e

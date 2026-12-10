@@ -113,12 +113,7 @@ abbrev Variety.sqZeroReduction :
 /-- The projection R ⊕ M → R of the trivial square-zero extension is a square-zero extension. -/
 instance isSqZeroExt_fstHom : IsSqZeroExt (ofHom (fstHom R R M).toRingHom) where
   coe_surjective := fst_surjective
-  mul_eq_zero := by
-    intro a b a_1 a_2
-    simp_all only [AlgHom.toRingHom_eq_coe, ConcreteCategory.hom_ofHom, RingHom.coe_coe, fstHom_apply]
-    ext : 1
-    · simp_all only [fst_mul, mul_zero, fst_zero]
-    · simp_all only [snd_mul, zero_smul, MulOpposite.op_zero, add_zero, snd_zero]
+  mul_eq_zero ha hb := by ext <;> simp_all
 
 variable (A) in
 /-- The functions z are coordinates at 0 over s : Spec B → S in which O acts by the matrices m:
@@ -344,8 +339,7 @@ lemma map_tangentCoords_eq_zero (h_zero_in : LandsIn (0 : mk t ⟶ A).left V)
     ψ (tangentCoords z y k) = 0 := by
   -- `ψ ∘ tangentCoords z y` is `tangentCoords z` of the reduction of `y`, which is `0`.
   have hy_zero : (homMk (map ψ) : mk (map ψ ≫ t) ⟶ mk t) ≫ y = 0 := hy
-  have h_nat :=
-    tangentCoords_comp (z := z) h_zero_in hy (homMk (map ψ) : mk (map ψ ≫ t) ⟶ mk t) rfl
+  have h_nat := tangentCoords_comp (z := z) h_zero_in hy (homMk (map ψ) : mk (map ψ ≫ t) ⟶ mk t) rfl
   rw [hy_zero, tangentCoords_zero] at h_nat
   exact (congrFun h_nat k).symm
 
@@ -391,8 +385,7 @@ lemma IsLieChart.of_isEtaleChart {m : O → Matrix ι ι B} (h_chart : IsEtaleCh
       ∀ ⦃D : CommRingCat⦄ ⦃ψ : C ⟶ D⦄ [IsSqZeroExt ψ] ⦃y x : mk t ⟶ A⦄, IsInfinitesimal ψ y →
       IsInfinitesimal ψ x → tangentCoords z (y + x) = tangentCoords z y + tangentCoords z x) :
     IsLieChart A s V z m :=
-  ⟨h_chart, fun _ _ _ ht ↦ ⟨h_zero ht, fun _ _ _ _ hy ↦
-    ⟨h_smul ht hy, fun _ hx ↦ h_add ht hy hx⟩⟩⟩
+  ⟨h_chart, fun _ _ _ ht ↦ ⟨h_zero ht, fun _ _ _ _ hy ↦ ⟨h_smul ht hy, fun _ hx ↦ h_add ht hy hx⟩⟩⟩
 
 /-- Given a `B`-algebra `C` and a vector `L : Fin g ⊕ Fin g → C` in the square-zero kernel of
 `ψ : C ⟶ C'`, the `B`-algebra map `B ⊕ B^{2g} → C` sending the basis vectors to `L`. -/

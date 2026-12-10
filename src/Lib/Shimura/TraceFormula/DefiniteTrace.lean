@@ -84,8 +84,7 @@ private lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Fie
       (fun δ ↦ by
         change δ ∈ S (e γ * g) ↔ γ⁻¹ * δ ∈ S g
         rw [h_mem_S, h_mem_S, map_mul, map_inv, mul_inv_rev, mul_assoc, mul_assoc])
-      (fun δ _ ↦ by
-        simp)
+      (fun δ _ ↦ by simp)
   have invariant (k : K) (g : G) : S (g * k) = S g := by
     ext γ
     rw [h_mem_S, h_mem_S, mul_inv_rev, mul_assoc, mul_mem_cancel_left (inv_mem k.property)]
@@ -219,13 +218,11 @@ lemma New.trace_eq_weighted_sum {A G Γ W M I : Type*} [Field A] [Group G] [Grou
     h_empty h_count
   have h_finite : Module.Finite A M :=
     .of_surjective (lsum A (fun _ : I ↦ W) A J) fun ψ ↦
-      ⟨fun i ↦ w i • ι ψ (r i), by
-        simp_all⟩
+      ⟨fun i ↦ w i • ι ψ (r i), by simp_all⟩
   have T_eq : T = ∑ i, w i • (T * J i ∘ₗ proj (r i) ∘ₗ ι) := by
     ext ψ
     rw [LinearMap.sum_apply]
-    simpa only [LinearMap.smul_apply, mul_apply_eq_comp, LinearMap.comp_apply, proj_apply,
-      map_sum, map_smul] using congrArg T (sum_J ψ).symm
+    simpa using congrArg T (sum_J ψ).symm
   have trace_T : trace A M T = ∑ i, w i * trace A M (T * J i ∘ₗ proj (r i) ∘ₗ ι) := by
     conv_lhs => rw [T_eq]
     simp

@@ -70,8 +70,7 @@ variable {G σ : Type} {R : Type*} [Monoid G] [CommSemiring R] [Fintype σ] {q :
 
 /-- The polynomial `ψ_X(g) = ∏ (1 + X_j) ^ (h_j g)` attached to homomorphisms `h_j : G → ℤ / q`;
 for `q ≠ 0` the exponents are taken in the interval `[0, q)`. -/
-def universalChar (g : G) : MvPolynomial σ R :=
-  ∏ j : σ, (1 + X j) ^ (h j g).toAdd.val
+def universalChar (g : G) : MvPolynomial σ R := ∏ j : σ, (1 + X j) ^ (h j g).toAdd.val
 
 /-- `aeval x` sends `universalChar g` to `∏ j, (1 + x j) ^ (h j g).toAdd.val`. -/
 lemma aeval_universalChar {A : Type*} [CommSemiring A] [Algebra R A] (x : σ → A) (g : G) :

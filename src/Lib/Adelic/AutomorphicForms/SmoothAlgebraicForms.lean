@@ -393,8 +393,7 @@ lemma span_gramForm_highestVector_comp_eq_top [DecidableEq n]
     Submodule.span ℂ (Set.range fun x : Φ → USign (1 : n → ℤˣ) ↦
       gramForm (highestVector κ l) ∘ₗ conjWeylRep κ e x) = ⊤ := by
   -- The common kernel of these forms is zero, so it lies in the kernel of every linear form `f`.
-  refine Submodule.eq_top_iff'.2 fun f ↦
-    FiniteDimensional.mem_span_of_iInf_ker_le_ker fun u hu ↦ ?_
+  refine Submodule.eq_top_iff'.2 fun f ↦ FiniteDimensional.mem_span_of_iInf_ker_le_ker fun u hu ↦ ?_
   have h_orth (x : Φ → USign (1 : n → ℤˣ)) :
       gramForm (highestVector κ l) (conjWeylRep κ e x u) = 0 := (Submodule.mem_iInf _).1 hu x
   simp [eq_zero_of_forall_gramForm_translate_eq_zero hl e u h_orth]

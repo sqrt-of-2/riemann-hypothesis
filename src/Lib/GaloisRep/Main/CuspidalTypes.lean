@@ -238,7 +238,7 @@ lemma exists_isCuspidalType (N : ℕ) [NeZero N] :
       grind
     have h_cross : u (b.map Subtype.val * ((mat x - 1) * (mat y - 1))).trace = 0 :=
       h_small (v_matrix_mul_le hx hy)
-    simp only [h_xy, mul_add, trace_add, mk_add, map_add, h_cross, add_zero, ofAdd_add]
+    simp [h_xy, mul_add, h_cross]
   · -- Cuspidality: the test element for `ε` has `θ ≠ 1`.
     obtain ⟨k, Y, hY, h_trace_ne⟩ :=
       exists_eq_one_add_mul_mul_and_map_trace_ne_zero w N ha hb hu h_idem hε₀ hε₁
@@ -364,8 +364,7 @@ lemma New.exists_retract_of_trace_map_piMatrixUnit_eq_one {k N n : Type} [Field 
   obtain ⟨h_trace', -⟩ := trace_of_idempotent (isIdempotentElem_map_piMatrixUnit f' i)
   obtain ⟨h_trace, h_zero_iff⟩ := trace_of_idempotent (isIdempotentElem_map_piMatrixUnit f i)
   have rank_one : (f' (piMatrixUnit i)).rank = 1 := mod_cast h_trace'.symm.trans (f'_trace i)
-  have rank_ne_zero : (f (piMatrixUnit i)).rank ≠ 0 := fun h_rank ↦
-    f_ne i (by simp_all)
+  have rank_ne_zero : (f (piMatrixUnit i)).rank ≠ 0 := fun h_rank ↦ f_ne i (by simp_all)
   lia
 
 /-- If the image of `s` spans the product of matrix algebras `∏ M_{d i}(k)`, then every diagonal

@@ -175,11 +175,8 @@ lemma hasClassLaws : D.HasClassLaws x.lineBundle.picClass := by
     simp only [lineBundle, x.isGroupBaseChange.atPoint_picClass_pull, LinearEquiv.map_add,
       map_sub x.isGroupBaseChange.pointEquiv, LinearEquiv.map_zero]
     simp_all
-  · have h :=
+  · simpa [pairing, lineBundle, x.isGroupBaseChange.atPoint_picClass_pull] using
       X.class_laws.right (x.isGroupBaseChange.pointEquiv u) (x.isGroupBaseChange.pointEquiv v)
-    simp only [pairing, lineBundle, x.isGroupBaseChange.atPoint_picClass_pull, LinearEquiv.map_add,
-      LinearEquiv.map_smul, LinearEquiv.map_zero]
-    exact h
 
 /-- For the class of the line bundle of an object, `β - m` is adjoint to `β̄ - m`, where
 `β̄ = star β`: `⟨(β - m) • u, v⟩ = ⟨u, (β̄ - m) • v⟩` for the pairing of the class. This is the case

@@ -137,8 +137,7 @@ lemma formalDegree_mul_lintegral_decay_le {M : ℕ} (hM : M = 9 * 𝔰.r ^ 2) :
           (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le_two hb2 M) (pow_nonneg hb0 _))
           (pow_le_pow_left₀ (by norm_num) hb16 M) (pow_nonneg (by norm_num) M)
           (mul_nonneg (pow_nonneg hb0 _) (pow_nonneg hb0 _))
-    _ ≤ ENNReal.ofReal (b ^ (99 * 𝔰.r ^ 2)) :=
-        ofReal_le_ofReal (pow_le_pow_right₀ hb1 (by lia))
+    _ ≤ ENNReal.ofReal (b ^ (99 * 𝔰.r ^ 2)) := ofReal_le_ofReal (pow_le_pow_right₀ hb1 (by lia))
 
 /-- Let `G₁` be the unitary group of `r × r` matrices of the shape `𝔰`, and `l` a discrete series
 parameter of gap `500 r ^ 3 + A`, with entries bounded by `L` and formal degree `deg`. If

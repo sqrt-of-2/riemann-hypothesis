@@ -251,8 +251,7 @@ lemma tsum_classCutoff_mul_inv_pow_le [HasEnoughRootsOfUnity E 5040] [S.IsAdmiss
   have hb : 1 ≤ S.b := S.one_le_b
   let z (p : Σ d : S.Classes, ↥(T ∩ S.termsOver c s d)) : InfinitePlace E → 𝔰.G₁ :=
     (S.ratToInf p.2)⁻¹ * y
-  let weight (p : Σ d : S.Classes, ↥(T ∩ S.termsOver c s d)) : ℝ≥0∞ :=
-    S.classCutoff p.1 (z p)
+  let weight (p : Σ d : S.Classes, ↥(T ∩ S.termsOver c s d)) : ℝ≥0∞ := S.classCutoff p.1 (z p)
   have h_dim : Module.finrank ℝ (⊤ : Submodule ℝ
       (InfinitePlace E → Fin (𝔰.ϱ + 1) → EuclideanSpace ℂ 𝔰.BesselIndex)) =
       2 * 𝔰.n * 𝔰.r * numInfPlaces E := by
@@ -581,8 +580,7 @@ theorem exists_tsum_classCutoff_mul_prod_enorm_le {E : Type} [Field E] [CMType E
   have h_decay (z : InfinitePlace E → 𝔰.G₁) : ∏ v, ‖(S.besselSystem v).besselFn side (z v)‖ₑ ≤
       (∏ v, a v) * .ofReal ((S.scaledBesselLengthProd z)⁻¹ ^ (𝔰.r ^ 3 * numInfPlaces E)) :=
     (le_scaledBesselLengthProd_pow_mul z _ _).trans (pow_mul_prod_enorm_le_bound hw z)
-  let bound : ℝ≥0∞ :=
-    (∏ v, a v) * .ofReal (2 * S.b ^ (12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E))
+  let bound : ℝ≥0∞ := (∏ v, a v) * .ofReal (2 * S.b ^ (12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E))
   have h_bound_fin : bound ≠ ∞ :=
     mul_ne_top (prod_ne_top fun v _ ↦ (hw v).bound_ne_top) ofReal_ne_top
   refine ⟨bound.toNNReal, fun y ↦ ?_⟩

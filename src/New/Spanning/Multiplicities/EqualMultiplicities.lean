@@ -91,8 +91,7 @@ lemma exists_heckeAlgebra_inner_eq_inner_translate {γ : Gf D.E D.RowIndex}
   let K : Subgroup D.offLevelGroup := (stdLevel D.E D.RowIndex).subgroupOf D.offLevelGroup
   have h_closed : IsClosed (D.offLevelGroup : Set (Gf D.E D.RowIndex)) := by
     have h_eq : (D.offLevelGroup : Set (Gf D.E D.RowIndex)) =
-        ⋂ w ∈ Set.range D.chosenPlace, {k | k.atPlace w = 1} := Set.ext fun k ↦ by
-          simp
+        ⋂ w ∈ Set.range D.chosenPlace, {k | k.atPlace w = 1} := Set.ext fun k ↦ by simp
     rw [h_eq]
     exact isClosed_biInter fun w _ ↦ isClosed_eq (continuous_atPlace w) continuous_const
   have h_compact : IsCompact (K : Set D.offLevelGroup) :=
@@ -367,14 +366,7 @@ lemma trace_heckeOnGood_eq_finrank {T : D.heckeAlgebra} {q : FinPlace D.E × ℕ
   have h_le : ⨆ d, D.eigenPart V d ≤ (D.eigenPart V q).comap (T.val V) := by
     refine iSup_le fun d y hy ↦ ?_
     rw [mem_comap, hT d y hy]
-    simp_all
-    obtain ⟨val, property⟩ := T
-    obtain ⟨val_1, property_1⟩ := y
-    simp_all only
-    split
-    next h =>
-      simp_all
-    simp
+    aesop
   have h_proj : IsProj ((D.goodForms V ⊓ D.eigenPart V q).comap (D.goodForms V).subtype)
       (D.heckeOnGood V T) := by
     refine ⟨fun y ↦ mem_inf.2 ⟨(D.heckeOnGood V T y).prop,

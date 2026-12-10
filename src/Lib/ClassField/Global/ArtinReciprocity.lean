@@ -337,12 +337,10 @@ end Cyclotomic
 /-- The abelian lift of the sum of two characters is the product of their abelian lifts. -/
 lemma abelianLift_add_eq_mul (χ ψ : QZChar Γ) :
     abelianLift (χ + ψ) = abelianLift χ * abelianLift ψ := by
-  obtain ⟨val, property⟩ := χ
-  obtain ⟨val_1, property_1⟩ := ψ
-  simp_all only [AddMemClass.mk_add_mk]
+  obtain ⟨χ, hχ⟩ := χ
+  obtain ⟨ψ, hψ⟩ := ψ
   ext x : 3
-  simp_all only [MonoidHom.coe_comp, QuotientGroup.coe_mk', Function.comp_apply, abelianLift_mk, Pi.add_apply,
-    ofAdd_add, toAdd_mul, toAdd_ofAdd, MonoidHom.mul_apply]
+  simp [abelianLift_mk]
 
 omit [MulSemiringAction Γ Ω] in
 /-- Evaluating a `QZChar` character at `g ^ n` equals `n` times its value at `g`. -/

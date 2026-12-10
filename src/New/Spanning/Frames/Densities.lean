@@ -594,8 +594,7 @@ lemma PlaceData.integrable_and_integral_succ_eq_mul_floorForm {W : T.G → Eucli
       _ = t * ((F.headDensity b p q).toReal *
           ∫ c : A, (ρ c).toReal • ∫ z : T.G × T.G, succTerm (z, c) ∂ν) := by
         simp [succTerm, χ, ν, integral_congr_ae hΨ, mul_assoc, integral_const_mul]
-      _ = t * F.floorForm b p q W χ := by
-        simp only [h_fubini, formTerm, floorForm, formIntegrand]
+      _ = t * F.floorForm b p q W χ := by simp only [h_fubini, formTerm, floorForm, formIntegrand]
 
 /-- At a unit `c : Aˣ`, the floor-`(a + 1)` form with `(p, q)` updated to `c` at `a` factors as
 `F.headDensity a p q` times the cell modulus `P.modulus c ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))`

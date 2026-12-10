@@ -600,8 +600,8 @@ theorem leGramFibre_gramSectionMeasure :
       ENNReal.ofReal (sphereDensity 𝔰.k 1 / 2 ^ (𝔰.ϱ + 1) * gramDiscReal p.1 ^ (𝔰.k - 1)) :=
     h_cell.mono fun p hp ↦ by simp only [density, h_corner, enorm_det_pow_mul_sphereMass hp]
   have h_point : ∀ᵐ p ∂μ, (p.2 * gramSection p.1).val.val * 𝔰.frameCols = tuple t₀ p :=
-    h_cell.mono fun p hp ↦ by simp only [tuple, congrGram, ht₀, Subgroup.coe_mul, Units.val_mul,
-      Matrix.mul_assoc p.2.val.val, dualFrameOfGram_mul_eq_gramSection_mul hp]
+    h_cell.mono fun p hp ↦ by simp [tuple, congrGram, ht₀, Matrix.mul_assoc p.2.val.val,
+      dualFrameOfGram_mul_eq_gramSection_mul hp]
   have h_law : (gramSectionMeasure 𝔰).map (fun g : 𝔰.G₁ ↦ g.val.val * 𝔰.frameCols) =
       (μ.withDensity (density t₀)).map (tuple t₀) := by
     rw [gramSectionMeasure, Measure.map_map (by fun_prop) (by fun_prop),

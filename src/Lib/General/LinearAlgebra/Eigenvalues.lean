@@ -197,8 +197,7 @@ lemma New.exists_eigenvector_of_functional (hS : ∀ m : ι, ∀ x ∈ S, φ m x
   -- The functional intertwines the restriction with the scalar operator of eigenvalue `η m`.
   let L := l.comp S.subtype
   let T : End k k := η m • 1
-  have hL : T.comp L = L.comp ((φ m).restrict (hS m)) :=
-    LinearMap.ext fun x ↦ (hl m x).symm
+  have hL : T.comp L = L.comp ((φ m).restrict (hS m)) := LinearMap.ext fun x ↦ (hl m x).symm
   refine not_le (iInf_le_of_le m fun x hx ↦ ?_)
   exact Submodule.disjoint_def.mp (T.disjoint_genEigenspace h_ne 1 ⊤) (L x)
     (End.mem_eigenspace_iff.mpr rfl) (End.mapsTo_genEigenspace_of_comp L hL _ ⊤ hx)

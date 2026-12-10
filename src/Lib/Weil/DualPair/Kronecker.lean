@@ -49,4 +49,4 @@ lemma New.map_kronecker {a b c d R S : Type*} [NonAssocSemiring R] [NonAssocSemi
     (f : R →+* S) (A : Matrix a b R) (B : Matrix c d R) :
     (A ⊗ₖ B).map f = A.map f ⊗ₖ B.map f := by
   ext i j : 1
-  simp_all only [map_apply, kroneckerMap_apply, map_mul]
+  simp

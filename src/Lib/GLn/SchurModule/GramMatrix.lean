@@ -313,8 +313,7 @@ variable {Φ : Type} {R : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ]
 
 /-- For a complex coordinate vector ξ, the real part of ξ* G ξ, where G is the integer Gram
 matrix. It is the squared norm of ξ for the Hermitian form of G, which is positive definite. -/
-noncomputable def weylNormSq : ℝ :=
-  re (star ξ ⬝ᵥ (weylGram n κ).map (Int.cast : ℤ → ℂ) *ᵥ ξ)
+noncomputable def weylNormSq : ℝ := re (star ξ ⬝ᵥ (weylGram n κ).map (Int.cast : ℤ → ℂ) *ᵥ ξ)
 
 @[simp]
 lemma weylNormSq_nonneg : 0 ≤ weylNormSq ξ := weylGramOver_posDef.posSemidef.re_dotProduct_nonneg ξ

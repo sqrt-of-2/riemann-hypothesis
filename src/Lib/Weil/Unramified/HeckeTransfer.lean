@@ -464,7 +464,7 @@ lemma heckePolyOp_pairWeilTarget :
     div_mul_cancel₀ (w.q ^ k * X) (b.frobValue_ne_zero m w), smul_schrodingerOp]
   congr! 2
   ext x
-  simp only [residueDatum, h_split, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
+  simp [residueDatum, h_split]
 
 /-! ### Transfer through equivariant maps and lifts -/
 
@@ -671,8 +671,7 @@ lemma SiegelWeil.hasHeckePolynomial_of_apply_eq_smul_det (hw : w.IsSplit) {s : n
   -- The coset representative of `U` scales `v` by `c ^ dim U`, so the Hecke polynomial at `X` acts
   -- by the sum of its coefficients at `c * X`, which the `q`-binomial theorem evaluates.
   set c : ℂ := ρ.baseChange.atUniformizer w
-  have h_sph : v ∈ sphericalAt π w := fun k ↦ by
-    simp [hv, hρ.det_maxCompactAt_eq_one hw k.property]
+  have h_sph : v ∈ sphericalAt π w := fun k ↦ by simp [hv, hρ.det_maxCompactAt_eq_one hw k.property]
   have h_rep (U : Submodule (ResField w) (n → ResField w)) :
       (ρ.val (detFin s (ofSplitPlace hw (transposeGL (basicCosetRep U)))) : ℂ) =
         c ^ Module.finrank (ResField w) U := by

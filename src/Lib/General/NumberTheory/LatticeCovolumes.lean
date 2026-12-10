@@ -211,8 +211,7 @@ omit [Fintype π] [DecidableEq π] in
 lemma submoduleIndex_intVectors_mul_genIndex_det [PolishSpace A] {a : GL σ A} (hF : IsIntMatrix R F)
     (h_sat : preimageLattice R F = colLattice R a.val) :
     submoduleIndex (intVectors R σ) (preimageLattice R F) * genIndex a.val.det = 1 := by
-  have h_le : intVectors R σ ≤ colLattice R a.val :=
-    le_of_le_of_eq (fun v hv ↦ hF.mulVec hv) h_sat
+  have h_le : intVectors R σ ≤ colLattice R a.val := le_of_le_of_eq (fun v hv ↦ hF.mulVec hv) h_sat
   have h_one : submoduleIndex (colLattice R a.val) (intVectors R σ) = 1 :=
     relIndex_eq_one.2 (toAddSubgroup_mono h_le)
   have h_quot :
@@ -291,8 +290,7 @@ lemma genIndex_det_orthogonal_mul_submoduleIndex_sq [DecidableEq ρ]
   let B : Matrix π (σ ⊕ τ) A := fromCols Q n
   let B' : Matrix (σ ⊕ τ) π A := fromRows P (l - l * Q * P)
   have h_left : B' * B = 1 := fromRows_mul_fromCols_eq_one hPQ hPn hln
-  have h_right : B * B' = 1 :=
-    (mul_eq_one_comm_of_card_eq π (σ ⊕ τ) A (by simp_all)).2 h_left
+  have h_right : B * B' = 1 := (mul_eq_one_comm_of_card_eq π (σ ⊕ τ) A (by simp_all)).2 h_left
   have hB : IsIntMatrix R B := fun i ↦ Sum.rec (hQ i) (hn_int i)
   have hB' : IsIntMatrix R B' := Sum.rec hP (hl.sub ((hl.mul hQ).mul hP))
   let X : Matrix π (σ ⊕ ρ) A := fromCols (u⁻¹.val * Pᴴ - Q) (c⁻¹ • p)
@@ -460,8 +458,7 @@ lemma exists_isQuotientBasis [TopologicalSpace A]
     ∃ (a : GL σ A) (B : Matrix π μ A) (q : Matrix μ π A),
       IsIntMatrix R (ι₀ * a.val) ∧ IsQuotientBasis R J (ι₀ * a.val) B q := by
   -- A block triangular change of basis makes `(ι₀ | y)` a basis `(ι | B)` of `Λ ∩ I^⊥`.
-  obtain ⟨a, e, z, h_int, l, hl_int, hl⟩ :=
-    exists_isPrimitiveMatrix_mul_fromBlocks (R := R) _ h_inv
+  obtain ⟨a, e, z, h_int, l, hl_int, hl⟩ := exists_isPrimitiveMatrix_mul_fromBlocks (R := R) _ h_inv
   have h_orth' : (ι₀ * a.val)ᴴ * J * (fromCols ι₀ y * fromBlocks a.val z 0 e.val) = 0 := by
     rw [conjTranspose_mul, ← Matrix.mul_assoc, Matrix.mul_assoc a.valᴴ, Matrix.mul_assoc a.valᴴ,
       h_orth, Matrix.mul_zero, Matrix.zero_mul]
@@ -684,8 +681,7 @@ lemma Filling.mem_imSkewLattice_iff_exists_real {t : InfinitePlace E → ℝ} {�
       (fun v : InfinitePlace E ↦ t v * ((Φ v ι.val).im * (Φ v a.val.val).re)) = l := by
   have hι_unit : IsUnit ι := isUnit_of_mul_isUnit_left (y := ι) (by simp [hι_sq])
   -- substitute `s = ι * a`; then `star s = -s` says that `a` is fixed by complex conjugation
-  have h_skew (a : 𝓞 E) : star (ι * a) = -(ι * a) ↔ star a = a := by
-    simp [hι_star, hι_unit.ne_zero]
+  have h_skew (a : 𝓞 E) : star (ι * a) = -(ι * a) ↔ star a = a := by simp [hι_star, hι_unit.ne_zero]
   have h_val (a : 𝓞 E) : (fun v : InfinitePlace E ↦ t v * (Φ v (ι * a).val).im) =
       fun v ↦ t v * ((Φ v ι.val).im * (Φ v a.val).re) := by simp [h_re]
   -- the integers `a` of `E` with `star a = a` are the integers of the real subfield

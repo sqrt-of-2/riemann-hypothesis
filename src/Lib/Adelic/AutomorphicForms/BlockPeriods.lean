@@ -104,8 +104,7 @@ lemma isAutomorphic_algFormCoeff_blockEmb (σ : ι ⊕ Unit ≃ X)
     G.blockEmb (one_comp_eq_one_elim_one σ)
   obtain ⟨_, h_rat, K', h_level⟩ := (stdSpace E X).isAutomorphic_algFormCoeff (L := t) ψ
   -- `jf` is the block embedding `k ↦ diag(k, 1)` on finite points.
-  let jf : Gf E ι →* Gf E X :=
-    (MonoidHom.snd _ _).comp (j.comp (((MonoidHom.inr _ _).prod 1)))
+  let jf : Gf E ι →* Gf E X := (MonoidHom.snd _ _).comp (j.comp (((MonoidHom.inr _ _).prod 1)))
   have jf_cont : Continuous fun k : Gf E ι ↦ (j ((1, k), 1)).2 := by fun_prop
   have j_fin (k : Gf E ι) : j ((1, k), 1) = (1, jf k) := Prod.ext (fst_blockEmb_one_one σ k) rfl
   refine ⟨by fun_prop, fun γ _ g ↦ ?_, K'.comap jf jf_cont, fun k hk g ↦ ?_⟩

@@ -556,8 +556,7 @@ lemma isSafePath_sum {P : S.SidePairing S'} {κ : ℕ} {y w x : k.Letter → S.e
       (h_path i).isSafeMoveFst_start
   · exact isSafeMoveSnd_sum hw (fun i ↦ sub_mem (hy' i) (hw' i)) fun i ↦
       (h_path i).isSafeMoveSnd_start
-  · exact isSafeMoveFst_sum (fun i ↦ sub_mem (hw i) (hx i)) hw' fun i ↦
-      (h_path i).isSafeMoveFst_end
+  · exact isSafeMoveFst_sum (fun i ↦ sub_mem (hw i) (hx i)) hw' fun i ↦ (h_path i).isSafeMoveFst_end
   · exact isSafeMoveSnd_sum hx (fun i ↦ sub_mem (hw' i) (hx' i)) fun i ↦
       (h_path i).isSafeMoveSnd_end
 

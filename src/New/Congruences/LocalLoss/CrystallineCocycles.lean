@@ -366,8 +366,7 @@ lemma New.Selmer.CrystallineSizes.differentBound_mul_add_log_le {k : KummerChart
   have ⟨_, (hQ : 99 * (Q * Q + (W + 1) * Q + Q + W + m) ≤ h), (hG : 99 * h ^ 3 ≤ G),
     (hb : 99 * (G * h ^ 3 + G) ≤ b), _, (hδ : δ < η),
     (hη : 99 * ((η + W) * Q + η + h) ≤ h ^ 3)⟩ := h_sizes
-  have h_log {H : ℕ} (hH : H ≤ 4 * b) : ℓ.log H < m :=
-    natLog_lt_of_two_mul_log_lt h_sizes.log_lt hH
+  have h_log {H : ℕ} (hH : H ≤ 4 * b) : ℓ.log H < m := natLog_lt_of_two_mul_log_lt h_sizes.log_lt hH
   have h_bracket : ℓ.log (h ^ 3) + 1 + k.differentBound ≤ h := by
     have h_cube : ℓ.log (h ^ 3) < m := h_log (by lia)
     have h_val : padicValNat ℓ k.e < m := by

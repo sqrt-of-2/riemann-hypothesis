@@ -107,8 +107,7 @@ lemma half_le_piPrimeValuation (d p : ℕ) : 1 / 2 ≤ piPrimeValuation d p := b
   grind [piPrimeValuation]
 
 /-- The Legendre symbol `chiK d d` of the prime `d` with itself is `0`. -/
-lemma chiK_self (d : ℕ) [Fact d.Prime] : chiK d d = 0 := by
-  simpa using chiK_cases d d
+lemma chiK_self (d : ℕ) [Fact d.Prime] : chiK d d = 0 := by simpa using chiK_cases d d
 
 /-- If the Legendre symbol `chiK d p` is nonzero, then `p ≠ d`. -/
 lemma ne_of_chiK_ne_zero {d p : ℕ} [Fact d.Prime] (hp : chiK d p ≠ 0) : p ≠ d :=

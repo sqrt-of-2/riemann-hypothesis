@@ -494,8 +494,7 @@ lemma mem_span_pow_of_p_pow_dvd {a : Ainf} {m : ℕ} (h_dvd : (p : Amax) ^ m ∣
     have h_Xw : (p : Amax) ^ m ∣ xiDivP * w := by
       simpa [pow_succ', mul_assoc, dvd_add_left,
         dvd_cancel_left_mem_nonZeroDivisors p_mem_nonZeroDivisors, -isUnit_map_iff] using h_dvd
-    have hw_mem : w ∈ span {↑p, xi} ^ m :=
-      ih (p_pow_dvd_of_dvd_aeval_mul monic_X w m (by simp_all))
+    have hw_mem : w ∈ span {↑p, xi} ^ m := ih (p_pow_dvd_of_dvd_aeval_mul monic_X w m (by simp_all))
     have hc_mem : p ^ m * c ∈ span {↑p, xi} ^ m := ih (by simp)
     rw [pow_succ']
     exact add_mem (mul_mem_mul (subset_span (by simp)) hw_mem)

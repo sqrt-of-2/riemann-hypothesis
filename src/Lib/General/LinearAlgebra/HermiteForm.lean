@@ -95,8 +95,7 @@ lemma hermite (ι : k ↪ n) (y : Matrix n k A)
   -- Only the rows at `ι` of `U * y` contribute to the product.
   calc y = U⁻¹.val * (U.val * y) := by simp [← Matrix.mul_assoc]
     _ = U⁻¹.val.submatrix id ι * (U.val * y).submatrix ι id :=
-      submatrix_mul_of_eq_zero_outside _ _ id ι id ι.injective fun a j i hi ↦ by
-        simp_all
+      submatrix_mul_of_eq_zero_outside _ _ id ι id ι.injective fun a j i hi ↦ by simp_all
 
 omit [DecidableEq n] in
 /-- If (A, R) satisfies `New.IsValuationPair` (any u, v in A are R-multiples of u - e(u - v) for

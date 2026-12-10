@@ -77,8 +77,7 @@ lemma measurable_boxCutoff [HasEnoughRootsOfUnity E 5040] {c : S.Classes} [S.IsA
   (measurable_classCutoff c).indicator measurableSet_boxedPoints
 
 @[fun_prop]
-lemma measurable_besselCutNormSq : Measurable S.besselCutNormSq := by
-  fun_prop [besselCutNormSq]
+lemma measurable_besselCutNormSq : Measurable S.besselCutNormSq := by fun_prop [besselCutNormSq]
 
 /-- The weight of Schur's test is measurable. -/
 @[fun_prop]

@@ -140,8 +140,7 @@ lemma blockAverage_mulMoebius (a b : SimClass k) :
   intro h_ne
   -- Then that map, say `g`, is semisimple, so the second factor has a stable complement `C`.
   have h_inv_prod : (⊥ : Submodule k (Fin b.out.fst → k)).prod ⊤ ∈
-      invtSubmodule (blockTriangularEnd a.out.snd b.out.snd x) := fun v ↦ by
-        simp_all
+      invtSubmodule (blockTriangularEnd a.out.snd b.out.snd x) := fun v ↦ by simp_all
   obtain ⟨C, C_inv, hC⟩ : ∃ C : Submodule k ((Fin b.out.fst → k) × (Fin a.out.fst → k)),
       C ∈ invtSubmodule (blockTriangularEnd a.out.snd b.out.snd x) ∧
         IsCompl ((⊥ : Submodule k (Fin b.out.fst → k)).prod ⊤) C :=

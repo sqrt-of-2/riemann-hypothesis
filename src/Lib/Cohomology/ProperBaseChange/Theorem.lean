@@ -1208,8 +1208,7 @@ private lemma isProperOver_botLocusBaseChange {p : X ⟶ reprBy (CommRingCat.of 
       valuative_cover := ⟨of (T ⧸ J), ⟨_, (h_mem _).mpr mk_ker.ge⟩, fun O z hz ↦ ?_⟩ }
   · simp_all
   · obtain ⟨f, hf⟩ : ∃ f : T ⟶ of O, XA.map (f ≫ ofHom O.subtype) a = z.val := ha O z.val hz
-    have h_ker : J ≤ RingHom.ker (f ≫ ofHom O.subtype).hom :=
-      (h_mem _).mp (by simp_all)
+    have h_ker : J ≤ RingHom.ker (f ≫ ofHom O.subtype).hom := (h_mem _).mp (by simp_all)
     exact ⟨ofHom (Ideal.Quotient.lift J f.hom fun _ hb ↦ Subtype.ext (h_ker hb)),
       Subtype.ext ((Functor.map_comp_apply ..).symm.trans hf)⟩
 

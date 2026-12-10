@@ -111,9 +111,7 @@ lemma omega_mem_raises_iff {B : ℝ} {Φ : S} {d g₀ : Gf (P.E s) n} {d' h₀ :
     k.ω (g₀, h₀) Φ ∈ k.raises (p := p) (g₀ * d) (h₀ * d') B ↔ Φ ∈ k.raises (p := p) d d' B := by
   -- `ω(g, h) ω(g₀, h₀) = ω(g g₀, h h₀)`, and `(g, h) ↦ (g g₀, h h₀)` is a bijection.
   refine ⟨fun hΦ g h ξ ↦ ?_, fun hΦ g h ξ ↦ ?_⟩
-  · simpa only [k.omega_omega, Prod.mk_mul_mk, mul_assoc, inv_mul_cancel_left, inv_mul_cancel,
-    mul_one]
-      using hΦ (g * g₀⁻¹) (h * h₀⁻¹) ξ
+  · simpa [k.omega_omega, mul_assoc] using hΦ (g * g₀⁻¹) (h * h₀⁻¹) ξ
   · simpa only [k.omega_omega, Prod.mk_mul_mk, mul_assoc] using hΦ (g * g₀) (h * h₀) ξ
 
 end Kernel
@@ -510,8 +508,7 @@ lemma isAdmissibleCombination_vacuumDatum_of_sum_le {B : ℝ}
   -- is coprime to `0`, so integrality asks for nothing.
   let V : Space (P.E s) (n' × n) (homSigns 1 1) := (stdSpace (P.E s) n).hom (stdSpace (P.E s) n')
   have h_int (x : n' × n → 𝔪.ResidueRing) : Ψ (vecToMatrix x) ∈ integralAway 0 :=
-    fun l ⟨hl_prime⟩ hl_coprime ↦
-      absurd (l.coprime_zero_right.1 hl_coprime) hl_prime.ne_one
+    fun l ⟨hl_prime⟩ hl_coprime ↦ absurd (l.coprime_zero_right.1 hl_coprime) hl_prime.ne_one
   -- The integral vacuum is the vacuum at the places of `𝔪`.
   have h_proj : V.projOn 𝔪.places (intVacuum V) = intVacuum V := by simp [intVacuum]
   rw [vacuumScale_pow_smul_vacuumDatum]

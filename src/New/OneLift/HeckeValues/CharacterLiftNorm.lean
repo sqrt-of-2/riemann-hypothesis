@@ -542,8 +542,7 @@ lemma LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card 
   have hS_eq : (S : Set (FinPlace E)) = X.places.conjClosure := by
     ext w
     have h_mem : w ∈ S ↔ (∃ i, star (X.placeAt i) = w) ∨ ∃ i, X.placeAt i = w := by
-      simp only [S, mem_map, mem_univ, true_and, Sum.exists, Function.Embedding.coeFn_mk,
-        Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
+      simp [S, Sum.exists]
     grind [star_star]
   have h_erase : eulerProd ((S : Set (FinPlace E))ᶜ.indicator placeSign) k =
       eulerProd (K := E) placeSign k *

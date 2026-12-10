@@ -163,8 +163,7 @@ theorem isCuspKernel_typeKernel [Nonempty n] {l : NumberField.InfinitePlace E �
   have h_prod (x : GInf E s) : typeKernel l s x = ∏ w, e w (x w) := rfl
   have h_moment : Integrable fun x : GInf E s ↦
       ‖typeKernel l s x‖ * (∏ w, ‖(x w).val.val‖) ^ (B + 1) := by
-    have h_loc : Integrable fun x : GInf E s ↦
-        ∏ w, e w (x w) * (‖(x w).val.val‖ : ℂ) ^ (B + 1) :=
+    have h_loc : Integrable fun x : GInf E s ↦ ∏ w, e w (x w) * (‖(x w).val.val‖ : ℂ) ^ (B + 1) :=
       -- `(… :)`: matching `∏ i, ?f i (x i)` against the statement would unfold the product
       (Integrable.fintype_prod fun w ↦ (h w).integrable_dsKernel_mul_norm_pow (B + 1) le_rfl :)
     simpa [h_prod, prod_mul_distrib, prod_pow] using h_loc.norm
@@ -268,8 +267,7 @@ lemma eventually_norm_realConv_sub_le (K : OpenSubgroup (Gf E n)) (hα : Integra
       = ‖realConv α F (g * (u, 1)) - realConv α F g‖ := by
         rw [h_split, hasLevel_realConv K h_level a ha]
     _ ≤ (∫ x : GInf E s, ‖α (u⁻¹ * x) - α x‖) * ‖C‖ :=
-        norm_realConv_mul_sub_le hF hα g u fun x hx ↦
-          (hC x hx).trans C.le_norm_self
+        norm_realConv_mul_sub_le hF hα g u fun x hx ↦ (hC x hx).trans C.le_norm_self
     _ ≤ ε * ‖C‖ := mul_le_mul_of_nonneg_right (le_of_lt hu) (norm_nonneg C)
 
 /-- For a right-`K`-invariant function, integrating a real kernel times the indicator of `K`

@@ -236,9 +236,7 @@ private lemma apply_rightRegularL2_dsGenerator_eq_inner
   obtain ⟨hd, -, -⟩ := hg.isDerivedAction_toL2_and_inner_toL2
   have norm_eq (g' : USign ε) (y : l.DsModule) : ‖rightRegularL2 g' (hg.toL2 y)‖ = ‖y‖ :=
     -- the norm of `y` is by definition that of `hg.toL2 y`
-    show _ = ‖hg.toL2 y‖ by
-      simp only [rightRegularL2, Function.comp_apply, MonoidHom.coe_mk, OneHom.coe_mk,
-        _root_.smul_apply, one_apply_eq_self, DomMulAct.norm_smul_Lp]
+    show _ = ‖hg.toL2 y‖ by simp [rightRegularL2]
   have h_zero : (φ - innerSL ℂ (hg.toL2 v)) (rightRegularL2 g (hg.toL2 l.dsGenerator)) = 0 :=
     (isKHighest_dsGenerator hg).coeffMap_eq_zero hg.isUnitaryCasimirGe
       (hd.isCoeffMap (φ - innerSL ℂ (hg.toL2 v)))

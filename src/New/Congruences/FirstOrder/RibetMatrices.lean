@@ -378,8 +378,7 @@ lemma coordRows_tau_sub_mem_tiedRows {ι : Type} [Fintype ι] {gen : ι → G} {
         tiedRows u gen p τ φ ε ρ₀ := by
   apply mem_tiedRows_of_polyAction_eq u (tie_mem_tieIdeal u i)
   intro x
-  simp only [map_sub, map_one, LinearMap.map_smul_of_tower, map_smul, smul_eq_mul, map_mul,
-    polyAction_rowValue_coordRows_of_areCoordinates u hz]
+  simp [polyAction_rowValue_coordRows_of_areCoordinates u hz]
 
 /-- If the `z g` are coordinates of the `u · g - 1`, then the element of the row `normalizerRow`
 acts under every `u x` as `ρ₀ = e + (1 - e) (a - 1)`, `e = c₁ (γ - 1)` (`tiedNormalizer`). -/
@@ -467,8 +466,7 @@ lemma tie_mem_traceLeftIdeal (k : J × Bool) :
   have h_X : algebraMap (MvPolynomial J O) (MvPolynomial J L) (MvPolynomial.X k.1) =
       MvPolynomial.X k.1 := by simp
   simp only [h_act]
-  simpa only [trace_sub, trace_smul, map_sub, smul_eq_mul, map_mul, h_X,
-    C_algebraMap_trace] using h𝒥.trace_relation_mem g k
+  simpa [h_X, C_algebraMap_trace] using h𝒥.trace_relation_mem g k
 
 /-- Let `u x` (`x : Y`) be matrix representations of the monoid `G` over `O`. If the `S`-module `𝒥`
 of families `Y → L[X j]` contains the traces under the `u x` of the `p g` and of the ties times `g`,

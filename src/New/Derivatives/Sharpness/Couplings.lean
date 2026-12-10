@@ -378,8 +378,7 @@ lemma IsCouplingFamily.norm_coeff_pairExponent {pr : ℕ → Φ → Φ} {Φ₀ :
     (Φ₀.sigma fun τ : Φ ↦ range (j τ))
   have h_jet : jetPairing (.monomial (pairExponent ν' ν'') 1) G =
       κ ^ (∑ τ ∈ Φ₀, j τ) * jetPairing (.monomial ν'₀ 1) (seriesToCp g * G) := by
-    simp only [← monomial_mul_prod_X_partner pr Φ₀ e j ν', hg_jet, card_sigma, card_range, ν'',
-      hν'₀]
+    simp [← monomial_mul_prod_X_partner pr Φ₀ e j ν', hg_jet, ν'', hν'₀]
   -- Step 2: put `z'' = 0`.
   let ι : Φ × Unit ↪ (Φ × Unit) × Fin 2 := Function.Embedding.sectL (Φ × Unit) 0
   have hG_zero : killCompl ι G = seriesToCp U := by
@@ -568,8 +567,7 @@ lemma leastValLE_partnerDegree_of_isCouplingFamily :
   obtain ⟨W, hW : (C.thetaProd μ m).rescale (fun _ : Φ × Unit ↦ ϖ) = seriesToCp W *
       expSubst ((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum {a : ℕ | Odd a} pr l))⟩ := hΘ
   have hW_unit : IsUnit W := C.isUnit_of_rescale_thetaProd_eq constantCoeff_couplingSum hW
-  have h_norm : ‖ϖ ^ (p + 1) / p‖ = p ^ (1 - 1 / (p - 1) : ℝ) :=
-    norm_pow_div_of_inert h_inert hϖ
+  have h_norm : ‖ϖ ^ (p + 1) / p‖ = p ^ (1 - 1 / (p - 1) : ℝ) := norm_pow_div_of_inert h_inert hϖ
   -- The coefficient for the scaled series `Θ(ϖ z)`, with `∏ Θ(δ_c ϖ z) = U` integral.
   obtain ⟨δ, U, hδ_zero, hδ_le, hU_const, h_prod⟩ :
       ∃ (δ : Fin 6 → ℂ_[p]) (U : MvPowerSeries (Φ × Unit) (valRingCp p)),

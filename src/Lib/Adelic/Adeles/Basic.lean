@@ -926,9 +926,7 @@ lemma idem_mul_self : idem S * idem S = idem S := by rw [idem_mul_idem, Set.inte
 
 lemma idem_compl : idem Sᶜ = 1 - idem S := by
   ext v : 2
-  simp_all only [idem_apply, Set.mem_compl_iff, IsDedekindDomain.FiniteAdeleRing.sub_apply,
-    IsDedekindDomain.FiniteAdeleRing.one_apply]
-  grind
+  by_cases hv : v ∈ S <;> simp [idem_apply, hv]
 
 /-- For a finitely supported family of integers `d` on the finite places of `E` there is a finite
 idele (a unit of the finite adeles `𝔸f E`) whose component at each place `w` is the chosen
@@ -995,10 +993,8 @@ lemma q_star : (star w).q = w.q :=
 
 /-- Complex conjugation carries the idempotent of a set of places to that of its conjugate. -/
 lemma star_idem (S : Set (FinPlace E)) : star (idem S : 𝔸f E) = idem (star ⁻¹' S) := by
-  simp_all only [Set.star_preimage]
   ext v : 2
-  simp_all only [finAdele_star_apply, idem_apply, MonoidWithZeroHom.map_ite_one_zero, Set.mem_star]
-  rfl
+  simp [idem_apply, apply_ite, Set.preimage]
 
 /-- If `w` is the conjugate of the place `u`, complex conjugation carries the adele supported at
 `u` with component `x` to the adele supported at `w` with component the conjugate of `x`. -/

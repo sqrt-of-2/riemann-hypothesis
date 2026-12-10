@@ -279,9 +279,7 @@ variable {G G' W : Type*} [Group G] [Group G'] [AddCommGroup W] [Module ℂ W]
 /-- The left regular representation of `G` on functions `G → ℂ`: `(g • F) x = F (g⁻¹ * x)`. -/
 def Variety.leftTranslation : Representation ℂ G (G → ℂ) where
   toFun g := LinearMap.funLeft ℂ ℂ fun x ↦ g⁻¹ * x
-  map_one' := by
-    simp_all only [inv_one, one_mul]
-    rfl
+  map_one' := by ext; simp
   map_mul' := by aesop (add simp mul_assoc)
 
 /-- There is `a` in the group ring such that `f g` is the coefficient of `gK` in the image of `a` in
@@ -350,8 +348,7 @@ def HeckeCommute (L : Subgroup G) (φ ψ : G → ℂ) : Prop :=
   ∀ x ∈ levelSpace ρ L, heckeFun ρ L φ (heckeFun ρ L ψ x) = heckeFun ρ L ψ (heckeFun ρ L φ x)
 
 @[simp]
-lemma heckeCommute_self (L : Subgroup G) (φ : G → ℂ) : HeckeCommute ρ L φ φ :=
-  fun _ _ ↦ rfl
+lemma heckeCommute_self (L : Subgroup G) (φ : G → ℂ) : HeckeCommute ρ L φ φ := fun _ _ ↦ rfl
 
 /-- On the `L`-fixed vectors, the Hecke operator of `φ` composed with that of `ψ` is the Hecke
 operator of `χ`. -/
@@ -571,8 +568,7 @@ lemma exists_isHeckeFunctionRelation (h_retract : IsLocalRetraction a r S)
       r.ker = trivialOn n S := h_retract
   let family (i : J ⊕ X × ℕ) : Module.End ℂ (levelSpace π L) :=
     (heckeFamily π a L₀ F hu i).restrict (h_family.heckeFamily_mem i)
-  have h_commute (i j : J ⊕ X × ℕ) : Commute (family i) (family j) :=
-    h_family.commute_restrict i j
+  have h_commute (i j : J ⊕ X × ℕ) : Commute (family i) (family j) := h_family.commute_restrict i j
   -- `R k t φ`: `t` is the local operator of index `k` times some `s`, and for all `i` the local
   -- operator of index `i` times `s` is that of the function `(F i ∘ r) · φ · 1_C`.
   let R (k : J) (t : Module.End ℂ (levelSpace π L)) (φ : Gf E n → ℂ) : Prop :=

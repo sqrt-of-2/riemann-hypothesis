@@ -263,7 +263,7 @@ theorem isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r] [De
     have hp : p ≤ card {c : r // s c = η} := not_lt.1 fun h ↦ copy.pos.ne' (hk_cols η p h p.is_lt)
     refine ⟨(u η).symm ⟨i, i.is_lt.trans p.is_lt⟩, (f η).symm ⟨i, i.is_lt.trans_le hp⟩,
       fun b ↦ by rw [symm_apply_eq, Fin.ext_iff, eq_comm], fun d ↦ ?_⟩
-    simp only [Subtype.coe_eq_iff, symm_apply_eq, Fin.ext_iff, hf, exists_prop, eq_comm (a := o d)]
+    simp [Subtype.coe_eq_iff, symm_apply_eq, Fin.ext_iff, hf, eq_comm (a := o d)]
   choose ρ κ hρ hκ using h_place
   have h_rows := isLayering_staircase_rows hk_fit hν hu hu_rev hρ fun t i ↦ ((hκ t i _).1 rfl).1
   refine h_rows.isJointHighest_of_eq_prod_det (isLayering_staircase_cols ho hκ) ?_
@@ -832,8 +832,7 @@ def formLift : X →ₗ[ℂ] S.Form e →ₗ[ℂ] T.Form e' :=
 
 /-- The datum φ is an arrow e → e' for the theta kernel K: forms of type e on S are rapid, and their
 lifts by φ are forms of type e' on T. -/
-def IsArrow (φ : X) : Prop :=
-  ∀ y : S.Form e, y.val ∈ S.rapidFunctions ∧ T.IsForm e' (lift K φ y)
+def IsArrow (φ : X) : Prop := ∀ y : S.Form e, y.val ∈ S.rapidFunctions ∧ T.IsForm e' (lift K φ y)
 
 variable {K e e'}
 

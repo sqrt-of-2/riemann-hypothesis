@@ -227,8 +227,7 @@ lemma ModShortExact.exists_smul_eq_of_push_eq_zero (h_exact : ModShortExact a q)
   exact x.covariant_sequence_exact₂ N h_short hx
 
 /-- `M` is `c`-divisible: multiplication by `c` on `M` is surjective. -/
-def IsSMulDivisible {R : Type*} (M : Type*) [SMul R M] (c : R) : Prop :=
-  Surjective (c • · : M → M)
+def IsSMulDivisible {R : Type*} (M : Type*) [SMul R M] (c : R) : Prop := Surjective (c • · : M → M)
 
 /-- A submodule `K` of a derived π-complete module on which multiplication by `π` is onto is
 zero. -/
@@ -450,9 +449,7 @@ def algCompletion.of : 𝟭 (CommAlg S) ⟶ algCompletion S p where
     intro X_1 Y_1 f
     simp_all only [id_obj, AlgHom.toRingHom_eq_coe, Functor.id_map]
     ext x n : 3
-    simp_all only [smul_eq_mul, Submodule.mapQ_eq_factor, Submodule.factor_eq_factor, CommAlgCat.hom_comp,
-      ConcreteCategory.hom_ofHom, AlgHom.coe_comp, coe_toAlgHom', Function.comp_apply, AlgHom.coe_mk, adicMap_algebraMap,
-      RingHom.coe_coe]
+    simp_all
 
 /-- The functor sending an S-module to its p-adic completion. -/
 def moduleCompletion : ModuleCat S ⥤ ModuleCat S :=

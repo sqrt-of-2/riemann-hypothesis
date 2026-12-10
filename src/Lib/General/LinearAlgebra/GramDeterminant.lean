@@ -76,8 +76,7 @@ lemma norm_det_mul_det_gram_mul_det_le_one {F : Type} [NormedField F] [IsUltrame
       Matrix.transpose_apply, Matrix.conjTranspose_apply, Pi.star_apply]
   have h_det : ‖(ι.mapMatrix (u'ᴴᵀ * (gram ℂ φ * uᵀ))).det‖ ≤ 1 :=
     Matrix.abv_det_le_one_of_isNonarchimedean (abv := NormedField.toAbsoluteValue F)
-      IsUltrametricDist.isNonarchimedean_norm fun a b ↦ by
-        simp_all
+      IsUltrametricDist.isNonarchimedean_norm fun a b ↦ by simp_all
   rw [← ι.map_det] at h_det
   simpa [mul_assoc] using h_det
 

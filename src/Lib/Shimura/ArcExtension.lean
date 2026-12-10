@@ -551,8 +551,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
   have hA : IsSeparatingFamily (atGeneric u.expMap) :=
     isSeparatingFamily_atGeneric_of_surjective u.surjective
   -- `Γ → A` is proper and its image holds the dense points `atGeneric u.expMap z`
-  have h_surj : AlgebraicGeometry.Surjective (p ≫ π.left) :=
-    hA.2.surjective _ P fun z ↦ by grind
+  have h_surj : AlgebraicGeometry.Surjective (p ≫ π.left) := hA.2.surjective _ P fun z ↦ by grind
   -- a coordinate `i₀` of `M` whose theta function does not vanish at `0`
   obtain ⟨i₀, hi₀⟩ := (hf.hasFieldCoords 0).exists_ne_zero
   have hf_ne : (fun z : V ↦ f z i₀) ≠ 0 := ne_of_apply_ne (fun g ↦ g 0) hi₀
@@ -582,8 +581,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
       hf.hasFieldCoords
   have he' (z : V) : u.expMap z ≫ e = s' z := bijective_restrict_genericPt.injective (he z)
   exact ⟨e, he', by simp_all,
-    hA.hom_ext fun z ↦ by
-      simp only [Category.assoc, reassoc_of% (he' z), h_lift, Category.comp_id]⟩
+    hA.hom_ext fun z ↦ by simp only [Category.assoc, reassoc_of% (he' z), h_lift, Category.comp_id]⟩
 
 omit [Finite κ] [Finite ι] h [IsPosRiemann B] hs' hn h_tors_lift hM in
 /-- The product line bundle `(snd)^* M ⊗ (fst)^* (N ^ k)` on `A × A'`. -/

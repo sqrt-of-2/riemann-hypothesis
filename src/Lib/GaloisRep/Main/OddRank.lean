@@ -270,8 +270,7 @@ lemma IsWeakBaseChange.isCompatibleAt_of_attached {κ : Weight E} {a : ℕ}
   · obtain ⟨h_fin', h_one⟩ := isGoodAt_iff.1 h_good
     exact isGoodAt_iff.2 ⟨h_fin h_fin', fun s s_mem ↦ h_poly ⟨s, h_ine s_mem⟩ _ (h_one _ s_mem)⟩
   · -- The split place `w` is matched, so `f'` has the polynomial `Q` above `w`.
-    obtain ⟨hq, hu_split, hQ'⟩ :=
-      hs.hasHeckePolyAt_of_decompGroup_le h_off hA (h_dec hw) h_below hQ
+    obtain ⟨hq, hu_split, hQ'⟩ := hs.hasHeckePolyAt_of_decompGroup_le h_off hA (h_dec hw) h_below hQ
     exact h_poly ⟨s, inv_mem (h_dec hw hs_frob.1)⟩ _ (h_poly' hu_split Q hQ' _ (by rwa [hq]))
 
 /-- For any representation `π` of the trivial group `Unit` and any nonzero vector `v`, the Hecke
@@ -473,8 +472,7 @@ lemma New.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ]
   -- `R` agrees with `ρ₀` on the open subgroup `N₀`, and both have the same image.
   have R_cont : Continuous R := by
     have h_cont : Continuous fun x : N₀ ↦ R x := hρ₀.continuous.congr R_eq
-    exact continuous_of_continuousAt_one R fun W hW ↦
-      hρ₀.isOpenMap.nhds_le 1 (h_cont.tendsto 1 hW)
+    exact continuous_of_continuousAt_one R fun W hW ↦ hρ₀.isOpenMap.nhds_le 1 (h_cont.tendsto 1 hW)
   have R_nondeg : IsTraceNondeg R := by
     intro x hx h_zero
     have h_range : (Set.range fun g : Gal(Ω/E) ↦ (R g).val) ⊆

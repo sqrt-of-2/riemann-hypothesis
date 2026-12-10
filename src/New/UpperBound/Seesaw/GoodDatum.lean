@@ -458,8 +458,7 @@ lemma absNorm_pow_mul_card_dvd_residueMatrixCount_pow {i : ℕ} (hi : i ≤ D.ϱ
     rw [absNorm_piM, ← pow_mul, ← pow_mul, mul_assoc]
   rw [Nat.card_fun, card_Ô_quot_span D.piM_ne_zero, Nat.card_eq_fintype_card, ← pow_add,
     ← pow_add, h_bound]
-  exact pow_dvd_pow _ <| by
-    simp_all
+  exact pow_dvd_pow _ <| by simp_all
 
 /-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places
 `ϑ.Q`, and let `q = ϑ.normQ` be the product of the norms of these places. Let every point `y k` of

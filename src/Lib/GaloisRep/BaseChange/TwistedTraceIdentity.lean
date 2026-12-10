@@ -310,10 +310,7 @@ lemma New.Space.isSampleTotal_twisted_trace {K L : Subgroup (Gf E n)} (σ : Gf E
             ((V.formTranslation κ).asAlgebraHom a v : V.forms κ) :=
         congrArg Subtype.val (hT v)
       -- `using!`: the twist of `ψ` is `g ↦ s (ψ (σ⁻¹ g))` only by unfolding `restrict`
-      simpa only [mul_apply_eq_comp, domRestrict_apply, Submodule.subtype_apply,
-        asAlgebraHom_eq_sum_support, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply,
-        Pi.smul_apply, AddSubmonoidClass.coe_finsetSum, SetLike.val_smul,
-        formTranslation_apply_apply_coe] using! h_T_val _
+      simpa [asAlgebraHom_eq_sum_support] using! h_T_val _
     · -- reindex by `τ`, using `hτ` and `hs`
       have h_reindex (x : Gf E n) :
           ∑ᶠ γ : U V.J, cosetFn L a (x⁻¹ * j (τ γ) * σ x) *
@@ -649,8 +646,7 @@ lemma New.exists_isRootQuotient_of_isNormRoot {E E' n : Type} [Field E] [CMType 
     refine ⟨hν'_C, (hA_uniq _ hν'_C _ ?_).symm, (hB_uniq _ hν'_C _ ?_).symm⟩
     · simpa only [← hq, Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv] using
         isRootQuotient_conj hg.symm (hA ν hν_C)
-    · simpa only [← hq, Gf.coe_mul, Gf.coe_inv, Units.val_mul, coe_units_inv, Subgroup.coe_mul,
-        InvMemClass.coe_inv] using isRootQuotient_conj (hg.map e).symm (hB ν hν_C)
+    · simpa [← hq] using isRootQuotient_conj (hg.map e).symm (hB ν hν_C)
   · -- Roots multiply: the roots for the three factors of `x` have product `B ν`.
     obtain ⟨-, -, h_unit_z⟩ := h_unit hν_C
     obtain ⟨r, hr, -⟩ := existsUnique_isRootQuotient h_unit_z
@@ -1019,8 +1015,7 @@ private lemma New.IsMatchingRoots.exists_bijOn_of_ne_zero [IsGalois E E']
   refine ⟨(y, γ), fun a ↦ (g * j a)⁻¹, fun p ↦
     ⟨fun a ⟨ha_mem, ha_conj⟩ ↦ ?_, ?_, fun a ⟨⟨ha_mem, ha_conj⟩, hp_good⟩ ↦ ?_⟩⟩
   · -- Well defined: `(g * j a)⁻¹` conjugates `ν` to `j p.2`, and `A`, `B` follow the conjugation.
-    have h_semi : SemiconjBy (g * j a)⁻¹ ν (j p.2) := by
-      simp [SemiconjBy, ← ha_conj, hγ, mul_assoc]
+    have h_semi : SemiconjBy (g * j a)⁻¹ ν (j p.2) := by simp [SemiconjBy, ← ha_conj, hγ, mul_assoc]
     obtain ⟨hp_good, hA, hB⟩ := R.good_and_conj_of_semiconjBy (g * j a)⁻¹ hν_good h_semi
     refine ⟨⟨?_, ?_⟩, hp_good⟩
     · simpa only [hm, hB, _root_.mul_inv_rev, map_mul, map_inv, H.map_apply_eq_baseChangeGf,

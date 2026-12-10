@@ -528,8 +528,7 @@ private lemma modulus_inv_mul_pow_le_loss_pow {j : ℕ} {p q : ℕ → Aˣ} {Γ 
   -- In the gauge of scale `α ^ (10 * 𝔰.n) * C` every `(d i)⁻¹`, `j ≤ i`, has size 1, so by
   -- `Gauge.hasMatrixSize_sub_one_of_stableProducts` the matrix `(x - 1) / g` has size `99 * 𝔰.n`.
   have h_scale : (α ^ (10 * 𝔰.n) * C).val ∈ integers := mul_mem (pow_mem hα_mem _) hC
-  let Γ' : Gauge F :=
-    h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star])
+  let Γ' : Gauge F := h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star])
   have h_subset : Γ.ofSize (10 * 𝔰.n) ⊆ Γ'.ofSize 1 := by
     intro b hb
     have hb_int : α.val ^ (10 * 𝔰.n) * b ∈ integers := by simp_all

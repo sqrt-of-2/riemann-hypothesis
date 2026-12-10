@@ -441,8 +441,7 @@ if it meets `T.besselU`, and zero otherwise, where `K = F.congruenceSubgroup`. -
 lemma ascConv_congruenceSubgroup_coset (c : T.G) :
     ascConv heisenbergMeasure (𝔰.ϱ + 2) {u : T.G | u * c ∈ F.congruenceSubgroup} =
       if ∃ u ∈ T.besselU, u * c ∈ F.congruenceSubgroup then F.unipotentMass else 0 := by
-  simpa only [mconv_dirac_one, dirac_apply' _ measurableSet_exists_mul_mem_level, Set.indicator,
-    mem_ofPred_eq, one_mul, Pi.one_apply, mul_ite, mul_one, mul_zero] using
+  simpa [dirac_apply' _ measurableSet_exists_mul_mem_level, Set.indicator] using
     h.ascConv_mconv_unitaryLevel_coset (c := c) (θ := dirac 1) h.integral_data.2.2
 
 /-- The pairing of two translates of the finite Bessel vector as an integral over the Bessel
@@ -552,8 +551,7 @@ theorem lintegral_enorm_sq_besselVector :
       F.groupMeasure Z := by
   let ν : Measure T.G := ascConv heisenbergMeasure (𝔰.ϱ + 2)
   have h_conv : F.groupMeasure = ν ∗ₘ F.quotientMeasureFrom 0 := F.partialGroupMeasure_zero_eq
-  obtain ⟨-, h_top⟩ : F.unipotentMass ≠ 0 ∧ F.unipotentMass ≠ ∞ :=
-    unipotentMass_ne_zero_and_ne_top
+  obtain ⟨-, h_top⟩ : F.unipotentMass ≠ 0 ∧ F.unipotentMass ≠ ∞ := unipotentMass_ne_zero_and_ne_top
   calc F.unipotentMass * ∫⁻ y : T.G, ‖Z.besselVector y‖ₑ ^ 2 ∂F.quotientMeasureFrom 0
     _ = ∫⁻ y : T.G, ‖Z.besselVector y‖ₑ ^ 2 * F.unipotentMass ∂F.quotientMeasureFrom 0 := by
       rw [mul_comm, lintegral_mul_const' _ _ h_top]
@@ -674,8 +672,7 @@ theorem enorm_integral_extendedBesselChar_eq_enorm_mul :
       F.unipotentMass.toReal * F.partialCorrelation 0 (frameCorrelation Z.besselVector 1) 1 x :=
     calc
       _ = ∫ z : T.G, f z ∂(ν ∗ₘ θ) := by rw [← integral_indicator Z.isOpen.measurableSet, h_conv]
-      _ = ∫ y : T.G, ∫ u : T.G, f (u * y) ∂ν ∂θ :=
-        integral_mconv_symm h_int
+      _ = ∫ y : T.G, ∫ u : T.G, f (u * y) ∂ν ∂θ := integral_mconv_symm h_int
       _ = ∫ y : T.G, F.unipotentMass.toReal * ⟪Z.besselVector y, Z.besselVector (y * x)⟫_ℂ ∂θ := by
         simp only [unipotentMass_mul_inner_besselVector Z, f, ν]
       _ = F.unipotentMass.toReal * F.partialCorrelation 0 (frameCorrelation Z.besselVector 1) 1

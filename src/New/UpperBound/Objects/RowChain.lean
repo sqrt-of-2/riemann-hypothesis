@@ -426,8 +426,7 @@ lemma lowerChain_mem_levelSpace (y : D.principalForms (D.spaceY 0)) :
   refine mem_levelSpace.2 fun k ↦ ?_
   -- The reduction `g` of `k` is block triangular, and trivial at the chosen places.
   obtain ⟨hk, hg_mem⟩ := mem_levelOf.1 k.prop
-  set g : LevelReductionsY ϑ D.m :=
-    stdLevel.reduceFamily (D.levelPlaces ϑ).placeAt ⟨k.val, hk⟩
+  set g : LevelReductionsY ϑ D.m := stdLevel.reduceFamily (D.levelPlaces ϑ).placeAt ⟨k.val, hk⟩
   have h_tri (x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex) :
       (g x).val.BlockTriangular (blockNumber D.m) :=
     mem_parabolic_of_mem_lastResidueLevel ϑ hg_mem x

@@ -122,15 +122,12 @@ lemma ellVal_det_sub_one_le_card_mul {i : Fin 2} {μ : Multiset (PadicAlgCl ℓ)
   have h_root : ∀ x ∈ Z.charpoly.roots, ellVal (x - 1) ≤ padicValNat ℓ D.chosenGroupOrder :=
     fun x hx ↦ ellVal_sub_one_le_of_mem_roots_charpoly hμ h_kill hx
   have h_det : (Z - 1).det = (Z.charpoly.roots.map (· - 1)).prod := by
-    simpa only [aeval_sub, aeval_neg, aeval_X, neg_neg, map_one, eval_sub, eval_neg, eval_X,
-      eval_one] using (det_aeval_neg_eq_prod_roots Z (-X - 1) :)
+    simpa using (det_aeval_neg_eq_prod_roots Z (-X - 1) :)
   rw [h_det]
   calc _ ≤ ((Z.charpoly.roots.map (· - 1)).map ellVal).sum :=
         apply_prod_le_sum_map _ ellVal (ellVal_eq_zero_iff.2 norm_one.ge).le fun _ _ ↦ ellVal_mul_le
     _ ≤ _ := sum_le_card_nsmul _ _ (by simpa only [forall_mem_map_iff] using h_root)
-    _ = card r * padicValNat ℓ D.chosenGroupOrder := by
-      simp only [Multiset.map_map, Function.comp_apply, card_map, card_roots_eq_natDegree,
-        charpoly_natDegree_eq_dim, nsmul_eq_mul]
+    _ = card r * padicValNat ℓ D.chosenGroupOrder := by simp [card_roots_eq_natDegree]
 
 /-- Let `D` be the data of the construction with parameters `P`, so that `D.m` is the number of
 lifts and `D.r` the rank of the target, and let `1 ≤ j ≤ D.m`, `1 ≤ t ≤ 4 * D.r + 2`. Let
@@ -379,8 +376,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
   let roots : Multiset K := (scaledTypePoly O c i * (X - 1) ^ t).aroots K
   let μ : Multiset (PadicAlgCl ℓ) := roots.map fun x ↦ ιℓ ((T ^ a) x)
   have h_roots (x : K) (hx : x ∈ roots) : aeval x (scaledTypePoly O c i) = 0 ∨ x = 1 ∧ t ≠ 0 := by
-    simpa only [ne_eq, map_mul, map_pow, aeval_sub, aeval_X, map_one, mul_eq_zero, pow_eq_zero_iff',
-      sub_eq_zero] using (mem_aroots.1 hx).2
+    simpa [sub_eq_zero] using (mem_aroots.1 hx).2
   -- every root is killed by `D.levelPrime l ^ (card r)! - 1` and by some `D.levelPrime l ^ d - 1`
   have h_order (x : K) (hx : x ∈ roots) : x ^ (D.levelPrime l ^ (card r).factorial - 1) = 1 ∧
       ∃ d ∈ Set.Icc 1 D.r, x ^ (D.levelPrime l ^ d - 1) = 1 := by
@@ -422,11 +418,9 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
       · apply IsFaithfulMulChar.injective (T := T)
         simpa only [map_pow, ← T.pow_apply' ha, map_one] using ιℓ.map_eq_one_iff.1 hx_image
     obtain rfl : x = 1 :=
-      (pow_eq_one_iff_of_coprime (h_coprime hs_gen)).1 ⟨hxa, by
-        simp_all⟩
+      (pow_eq_one_iff_of_coprime (h_coprime hs_gen)).1 ⟨hxa, by simp_all⟩
     exact hc.not_isRoot_scaledTypePoly i (by
-      simpa only [IsRoot.def, aeval_def, eval₂_at_one, _root_.map_eq_zero, ht, ne_eq,
-        not_true_eq_false, and_false, or_false] using h_roots 1 hx)
+      simpa [aeval_def, _root_.map_eq_zero, ht] using h_roots 1 hx)
 
 /-- The eigenvalues of inertia above the two primes `D.levelPrime l` of the level. Let `v` be a
 place of `D.E` dividing `p = D.levelPrime l` and `A` a place of `Ω = ℚ̄` over `v`. There is `γ` in
@@ -489,10 +483,8 @@ lemma IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le (hc : IsLiftSetting O 
   refine ⟨γ, N, hγ, ?_, fun s hs ↦ ?_, ?_⟩
   · -- `D.levelPrime l` vanishes in the residue field, so `N` is `-1` there
     rw [hA.valuation_natCast_eq_one_iff]
-    simp only [← D.q_eq_levelPrime hl, ← card_ResField, Nat.card_eq_fintype_card, NeZero.pos,
-      Nat.cast_pred, Nat.cast_pow, ← algebraMap_ResField_eq_zero, map_sub, map_pow, map_natCast,
-      Nat.cast_card_eq_zero, ne_eq, Nat.factorial_ne_zero, not_false_eq_true, zero_pow, map_one,
-      zero_sub, neg_eq_zero, one_ne_zero, N]
+    simp [← D.q_eq_levelPrime hl, ← card_ResField, NeZero.pos, ← algebraMap_ResField_eq_zero,
+      Nat.factorial_ne_zero, N]
   · -- the members of `μ` are roots of `X ^ N - 1`
     obtain ⟨μ, hμ, -⟩ := h_eigen s hs
     rw [map_pow]
@@ -536,12 +528,10 @@ lemma IsRepOfType.exists_inertia_isRoot_charpoly (hc : IsLiftSetting O c ϑ) {R 
   let Z : Multiset K := (Selmer.scaledTypePoly O c i).aroots K
   obtain ⟨⟨s, hs⟩, -⟩ := GaloisRep.exists_isTameExponent T hA (card r)
   have h_poly : PolyKillsAt R A s (Z.map fun ξ ↦ X - C (τ ξ)).prod := by
-    simpa only [τ, RingHom.toMonoidHom_eq_coe, RingEquiv.toRingHom_eq_coe, MonoidHom.coe_comp,
-      MonoidHom.coe_ofClass, RingHom.coe_coe, Function.comp_apply, pow_one] using hR.labeled hs
+    simpa [τ] using hR.labeled hs
   have h_root (x : PadicAlgCl ℓ) (hx : (Z.map fun ξ ↦ X - C (τ ξ)).prod.IsRoot x) :
       ∃ ξ ∈ Z, x = τ ξ := by
-    simpa only [IsRoot.def, eval_multiset_prod, Multiset.map_map, Function.comp_apply, eval_sub,
-      eval_X, eval_C, prod_eq_zero_iff, mem_map, sub_eq_zero] using hx
+    simpa [eval_multiset_prod, sub_eq_zero] using hx
   refine ⟨s, τ, ιℓ.injective.comp IsFaithfulMulChar.injective, fun p hp_root ↦ ?_, ?_⟩
   · have h_fin : IsFiniteTypeAt R A := (hR.local_conditions _ (by simp) hA).1
     refine h_fin.aeval_eq_zero_of_roots h_val s.prop h_poly p fun x hx ↦ ?_
@@ -553,9 +543,7 @@ lemma IsRepOfType.exists_inertia_isRoot_charpoly (hc : IsLiftSetting O c ϑ) {R 
     obtain ⟨ξ, hξ, rfl⟩ := h_root ζ (isRoot_of_isRoot_charpoly (h_poly.1 h_val) hζ)
     obtain ⟨h_pow, -⟩ := ((hc.isLabel i).scaleRoots _).root_pow_eq_one (mem_aroots'.1 hξ).2
     exact ⟨ξ, hξ, hζ, τ.isOfFinOrder
-      (isOfFinOrder_iff_pow_eq_one.2 ⟨_, by
-        simp only [tsub_pos_iff_lt, ne_eq, NeZero.ne, not_false_eq_true, Nat.one_lt_pow_iff,
-          FinPlace.one_lt_q], h_pow⟩)⟩
+      (isOfFinOrder_iff_pow_eq_one.2 ⟨_, by simp [NeZero.ne], h_pow⟩)⟩
 
 omit [PadicIso ℓ] in
 /-- Let `A` be a place of `Ω = ℚ̄`, not over `ℓ`, over the place `w` dividing `D.levelPrime l`, with
@@ -619,8 +607,7 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
   obtain ⟨e, y, hy⟩ := hc.exists_isCommonRootPower (ℓ := ℓ) h_primitive_or_one h_tamePart
   let w : FinPlace D.E := O.chosenPlace i
   obtain ⟨A, hA⟩ : ∃ A : ClosurePlace, IsPlaceOver A w := ⟨_, w.isPlaceOver_placeOver⟩
-  have hwℓ : w ∉ placesDividing D.E ℓ :=
-    fun hw ↦ hl ((w.natCast_prime_mem_iff_eq hli).mp hw)
+  have hwℓ : w ∉ placesDividing D.E ℓ := fun hw ↦ hl ((w.natCast_prime_mem_iff_eq hli).mp hw)
   have hwM : w ∈ placesAboveM D := ⟨l, hli⟩
   have h_val : A.valuation ℓ = 1 := hA.valuation_natCast_eq_one_iff.2 hwℓ
   -- `τ ξ` is an eigenvalue of `R s`
@@ -630,23 +617,18 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
     have h_aeval : aeval (R s).val (X ^ w.q ^ card r - X : (PadicAlgCl ℓ)[X]) = 0 := by
       refine h_kill _ fun η hη ↦ ?_
       rw [IsRoot, eval_sub, eval_X_pow, ← map_pow, hy.pow_q_pow_card_eq η hη, eval_X, sub_self]
-    simpa only [map_pow, Units.ext_iff, Units.val_pow_eq_pow_val, aeval_sub, aeval_X,
-      sub_eq_zero] using h_aeval
+    simpa [Units.ext_iff, sub_eq_zero] using h_aeval
   have h_dist (a : ℕ) (ha : a < card r) (b : ℕ) (hb : b < card r) (hab : a ≠ b) :
       ‖τ ξ ^ w.q ^ a - τ ξ ^ w.q ^ b‖ = 1 :=
-    norm_pow_sub_pow_eq_one h_ord _ _ fun u hu ↦
-      hab (hy.injOn_pow ξ hξ u ha hb (hτ (by grind)))
+    norm_pow_sub_pow_eq_one h_ord _ _ fun u hu ↦ hab (hy.injOn_pow ξ hξ u ha hb (hτ (by grind)))
   obtain ⟨-, N, -, hN, hRN, -⟩ := hR.exists_map_pow_eq_one_and_ellVal_det_le hc hwM hwℓ hA
   have h_large := eventually_span_eq_top_and_exists_scalar_of_tame_pair hli hA h_val h_fin hN hRN
     h_ord h_eigen h_fix h_dist
   -- the scalar is `R (s ^ e) = τ y`, as `X ^ e - τ y` kills `R s`
   have h_scalar : (R ↑(s ^ e)).val = τ y • 1 := by
     have h_aeval : aeval (R s).val (X ^ e - C (τ y) : (PadicAlgCl ℓ)[X]) = 0 :=
-      h_kill _ fun η hη ↦ by
-        simp only [IsRoot.def, eval_sub, eval_pow, eval_X, ← map_pow, hy.pow_eq η hη, eval_C,
-          sub_self]
-    simpa only [SubmonoidClass.coe_pow, map_pow, Units.val_pow_eq_pow_val, Algebra.smul_def,
-      mul_one, aeval_sub, aeval_X, aeval_C, sub_eq_zero] using h_aeval
+      h_kill _ fun η hη ↦ by simp [← map_pow, hy.pow_eq η hη]
+    simpa [Algebra.smul_def, sub_eq_zero] using h_aeval
   -- `y ^ (ℓ ^ a * t)` does not have `ℓ`-power order, as `q₂` does not divide `j * ℓ ^ b * t`
   have h_unit (a t : ℕ) (ht : t ∈ Set.Icc 1 (4 * card r + 2)) :
       ‖τ y ^ (ℓ ^ a * t) - 1‖ = 1 := by
@@ -656,16 +638,14 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
     have hτy : τ y = τ ξ ^ e := by rw [← map_pow, hy.pow_eq ξ hξ]
     have h_norm : ‖τ ξ ^ (e * ℓ ^ a * t) - τ ξ ^ 0‖ = 1 := by
       refine norm_pow_sub_pow_eq_one h_ord _ _ fun u hu ↦ h_ne u (hτ ?_)
-      simpa only [pow_add, pow_mul, pow_right_comm, map_pow, hτy, map_one, pow_zero,
-        one_pow] using hu
+      simpa [pow_add, pow_mul, pow_right_comm, hτy] using hu
     simpa only [hτy, pow_mul, pow_zero] using h_norm
   have h_inertia : (↑(s ^ e) : AbsGal D) ∈
       inertiaAbove (placesAboveM D \ placesDividing D.E ℓ) :=
     ⟨w, ⟨hwM, hwℓ⟩, A, hA, (s ^ e).prop⟩
   exact
     { hR.toIsConjSelfDualOfLevel, hJ with
-      inertia_above_M := fun v ⟨hvM, hvℓ⟩ B ↦
-        hR.exists_map_pow_eq_one_and_ellVal_det_le hc hvM hvℓ
+      inertia_above_M := fun v ⟨hvM, hvℓ⟩ B ↦ hR.exists_map_pow_eq_one_and_ellVal_det_le hc hvM hvℓ
       span_eq_top := h_large.mono fun 𝒪 h𝒪 u hu ↦ (h𝒪 u hu).1
       exists_scalar_cyclotomicChar := h_large.mono fun 𝒪 h𝒪 u hu ↦ (h𝒪 u hu).2
       exists_scalar_inertia := ⟨↑(s ^ e), h_inertia, τ y, h_scalar, h_unit⟩ }
@@ -697,12 +677,7 @@ lemma invAvatar_eq_of_isTameExponent {w : FinPlace D.E} (hw : w ∈ ϑ.Q) (h_spl
           X - C (ιℓ ((faithfulChar (ResField w) ^ a) x))).prod : (PadicAlgCl ℓ)[X]) = 0 :=
     (isLabeledAt_avatar (ℓ := ℓ) ϑ.hasWeight.inv 0 0 h_star h_split ha).1 h_val
   -- on `1 × 1` scalar matrices this says that the avatar takes the value `ιℓ ((T ^ a) x⁻¹)`
-  simpa only [Data.TameChar.invAvatar, neg_zero, MonoidHom.coe_comp, Function.comp_apply,
-    Units.coeHom_apply, GeneralLinearGroup.coe_scalar, scalar_apply, Pi.inv_apply, map_inv,
-    Units.val_inv_eq_inv_val, aroots_X_sub_C, map_inv₀, map_singleton, prod_singleton, aeval_sub,
-    aeval_X, aeval_C, algebraMap_eq_diagonal, diagonal_sub, Pi.algebraMap_apply,
-    Algebra.algebraMap_self, RingHom.id_apply, diagonal_eq_zero, funext_iff, Pi.zero_apply,
-    sub_eq_zero, forall_const] using h_kill
+  simpa [Data.TameChar.invAvatar, algebraMap_eq_diagonal, funext_iff, sub_eq_zero] using h_kill
 
 /-- Each place `O.twistPlace i` of the twist of the pair `O` differs from its conjugate. -/
 lemma isSplit_twistPlace (O : DescentPair D.E r n) (i : O.TwistIndex) : (O.twistPlace i).IsSplit :=
@@ -767,8 +742,7 @@ private lemma hasProductLabel_of_hasTwistParahoricType [DecidableEq n] (hc : IsL
   have h_idem := asAlgebraHom_labelIdem_empty_ne_zero hf i
   have h_lab := h_type.hasProductLabel 1 Function.injective_id h_idem
     (by
-      simp only [Nat.succ_eq_add_one, Nat.reduceAdd, h_tamePart, Matrix.injective_pair_iff_ne,
-        ne_eq, one_eq_inv, hw, ϑ.tamePart_ne_one, not_false_eq_true]) (by simp)
+      simp [h_tamePart, hw, ϑ.tamePart_ne_one]) (by simp)
   exact ⟨_, by simpa only [scaleRoots_one, map_one, Units.val_one, h_tamePart] using h_lab⟩
 
 section QuadraticOnInertia
@@ -835,9 +809,7 @@ lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure {w : FinPlace D.E}
     refine ⟨h_fin, fun s hs ↦ ?_⟩
     have hs_conj : conjGal s⁻¹ ∈ inertiaGroup (AbsGal D) (conjPlace A) := by simp_all
     have h_av : ϑ.invAvatar (ℓ := ℓ) (conjGal s⁻¹) = ϑ.invAvatar s := by
-      simp only [Data.TameChar.invAvatar, neg_zero, map_inv, MonoidHom.coe_comp,
-        Function.comp_apply, eq_inv_of_mul_eq_one_left (avatar_conjGal_mul_avatar _ 0 0 s), inv_inv,
-        Units.coeHom_apply]
+      simp [Data.TameChar.invAvatar, eq_inv_of_mul_eq_one_left (avatar_conjGal_mul_avatar _ 0 0 s)]
     have h_kill : PolyKillsAt R (conjPlace A) (conjGal s⁻¹)
         ((X - C (ϑ.invAvatar s)) * (X - 1)) := by grind
     simpa only [map_inv, inv_inv, conjGal_conjGal] using h_dual _ hs_conj _ h_kill
@@ -863,9 +835,8 @@ lemma normalizedRep_quadratic_on_inertia :
   obtain ⟨-, h_kill⟩ := isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure hc hQ he hR h_type hwQ hA
   have h_aeval : aeval (R s).val ((X - C (ϑ.invAvatar s)) * (X - 1) : (PadicAlgCl ℓ)[X]) = 0 :=
     (h_kill s hs).1 (hA.valuation_natCast_eq_one_iff.2 hℓ)
-  simpa only [MonoidHom.mk'_apply, Units.val_smul, Units.smul_def,
-    normalizingAvatar_eq_of_isFrob_inv hA hℓ 0 (inv_mem hs), map_inv₀, pow_zero, Algebra.smul_def,
-    map_one, one_mul, mul_one, map_mul, aeval_sub, aeval_X, aeval_C] using h_aeval
+  simpa [Units.smul_def, normalizingAvatar_eq_of_isFrob_inv hA hℓ 0 (inv_mem hs), Algebra.smul_def]
+    using h_aeval
 
 end QuadraticOnInertia
 

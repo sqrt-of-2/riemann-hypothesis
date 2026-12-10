@@ -174,8 +174,7 @@ lemma exists_coprime_mul_mem_of_mem_integralAfter [Finite n] {δ : 𝓞 P.K}
   have hp : p.Prime := Fact.out
   obtain ⟨m₀, hm₀, h_clear⟩ :=
     exists_forall_mul_mem_Ô fun c ↦ (algebraMap P.K (P.E s) δ : 𝔸f (P.E s)) * x c
-  obtain ⟨e, m, hm, rfl⟩ : ∃ e m : ℕ, ¬p ∣ m ∧ m₀ = p ^ e * m :=
-    WfDvdMonoid.max_power_factor hm₀ hp
+  obtain ⟨e, m, hm, rfl⟩ : ∃ e m : ℕ, ¬p ∣ m ∧ m₀ = p ^ e * m := WfDvdMonoid.max_power_factor hm₀ hp
   refine ⟨m, hp.coprime_iff_not_dvd.2 hm, fun c ↦ mem_Ô.2 fun u ↦ ?_⟩
   by_cases hu : ↑p ∈ u.asIdeal
   · simpa [mul_left_comm] using nsmul_mem hx m c u hu
@@ -260,7 +259,7 @@ lemma intVacuum_eq_sum_smul_vacElem {V : Space (E P s) n ε} {Y : Type} [Fintype
       (M⁻¹ * (c i * V.vacElem (finVec (x i)))) • intVacuum V := by
     simp only [intVacuum, Space.smul_apply]
     module
-  simp only [h_term, ← Finset.sum_smul, ← Finset.mul_sum, h_sum, inv_mul_cancel₀ hM, one_smul]
+  simp [h_term, ← Finset.sum_smul, ← Finset.mul_sum, h_sum, inv_mul_cancel₀ hM]
 
 variable {V : Space (E P s) n ε} [PadicPlace p]
 
@@ -326,7 +325,7 @@ lemma exists_intVacuum_eq_sum_of_isThetaFunction [V.IsStd] {b : ℕ} (hb : p.Cop
   set M : ℂ := (b * b : ℕ) ^ card (InfinitePlace (P.E s) × n) with hM
   -- Apply the theta functional `V.θ` to `h_inversion`, then insert `h_average` in the vacuum.
   have h_values : ∑ i : Y, coeff i * V.vacElem (finVec (finiteImage (pt i))) = M := by
-    simpa only [map_sum, map_smul, theta_rho, hF_value, smul_eq_mul, mul_one]
+    simpa [theta_rho, hF_value]
       using congrArg V.θ h_inversion
   -- The values of the integral vacuum are integral and `M` is a power of `b`, prime to `p`.
   have h_coeff (i : Y) : ‖ιₚ (M⁻¹ * intVacuum V (finVec (finiteImage (pt i))))‖ ≤ 1 := by
@@ -447,8 +446,7 @@ lemma mem_thetaMultiples_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N : ℕ} (hδ_ne 
       (P.cmCurve.thetaProd (daggerForms (resolutionVectors w (b * k))) (fun _ : I × n ↦ k * k) ^
         N) := by
   set μ : I × n → InfinitePlace (P.E s) × n → ℂ_[p] := daggerForms (resolutionVectors w (b * k))
-  have h_norm : (k * δ : ℂ) * conj (k * δ : ℂ) = (k * k * N : ℕ) := by
-    simp [← hN, mul_mul_mul_comm]
+  have h_norm : (k * δ : ℂ) * conj (k * δ : ℂ) = (k * k * N : ℕ) := by simp [← hN, mul_mul_mul_comm]
   obtain ⟨H, hH, h_prod⟩ : ∃ H ∈ P.cmCurve.multiSeriesRing μ,
       ∏ i : I × n, (taylorVia ιₚ (P.cmCurve.twistedTranslate 1 (t i) P.cmCurve.θ)).subst
         (linearSeries (ιₚ (conj (k * δ : ℂ)) • μ i)) =

@@ -233,9 +233,7 @@ def cechFunctor (m : ℕ) : Arrow (C ⥤ Type 1) ⥤ C ⥤ Type 1 :=
 /-- For u: W → Y and p: E → Y, the fibre product of W and E over Y. -/
 def fiberProd : C ⥤ Type 1 :=
   CategoryTheory.Functor.mk (fun A ↦ {x : W A × E A // u A x.1 = p A x.2}) fun f ↦
-    ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by
-      simp_all only [NatTrans.naturality_apply]
-      grind⟩
+    ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by simp [x.2]⟩
 
 /-- The first projection from the fibre product of W and E over Y to W. -/
 def fiberProd.fst : fiberProd u p ⟶ W where
@@ -583,10 +581,8 @@ lemma IsTest.isComparableRing_of_associated (h : IsTest A)
   obtain ⟨b, v, rfl⟩ : ∃ b : A, Associated (f b) z := hf z
   obtain ⟨e, he_idem, h_dvd_ab, h_dvd_ba⟩ :
       ∃ e : A, IsIdempotentElem e ∧ a ∣ e * b ∧ b ∣ (1 - e) * a := h.isComparableRing a b
-  have h_dvd_yz : f a * u ∣ f e * (f b * v) := by
-    simpa [← mul_assoc] using f.map_dvd h_dvd_ab
-  have h_dvd_zy : f b * v ∣ (1 - f e) * (f a * u) := by
-    simpa [← mul_assoc] using f.map_dvd h_dvd_ba
+  have h_dvd_yz : f a * u ∣ f e * (f b * v) := by simpa [← mul_assoc] using f.map_dvd h_dvd_ab
+  have h_dvd_zy : f b * v ∣ (1 - f e) * (f a * u) := by simpa [← mul_assoc] using f.map_dvd h_dvd_ba
   grind
 
 /-- If any two elements of `B` are comparable by an idempotent `e` of `A` through `f`, then they are
@@ -675,8 +671,7 @@ variable {D : Type _}
 /-! ### Induction on classes and exact functors -/
 
 /-- The functor is exact: it is additive and preserves finite limits and finite colimits. -/
-class abbrev IsExactFunctor :=
-  Additive Ξ, PreservesFiniteLimits Ξ, PreservesFiniteColimits Ξ
+class abbrev IsExactFunctor := Additive Ξ, PreservesFiniteLimits Ξ, PreservesFiniteColimits Ξ
 
 /-- A ring `R` acting on `F` acts on `Ext^n(N,F)` by push-forward along the endomorphism of `F`
 by which `r` acts. -/

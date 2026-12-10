@@ -344,8 +344,7 @@ namespace FinPlace
 
 /-- Every rational prime `p` lies in some finite place of the number field `F`. -/
 lemma exists_natCast_mem : ∃ w : FinPlace F, (p : 𝓞 F) ∈ w.asIdeal := by
-  obtain ⟨P, hP, ⟨h_over⟩⟩ : Nonempty (primesOver (span {(p : ℤ)}) (𝓞 F)) :=
-    nonempty_primesOver _
+  obtain ⟨P, hP, ⟨h_over⟩⟩ : Nonempty (primesOver (span {(p : ℤ)}) (𝓞 F)) := nonempty_primesOver _
   -- A prime ideal over `(p)` is non-zero because `p ≠ 0`.
   exact ⟨⟨P, hP, fun h_bot ↦ by simp [h_bot, NeZero.ne] at h_over⟩, by simpa using h_over.le⟩
 
@@ -463,8 +462,7 @@ lemma eq_map_betaK_pow_iff (hp_ne_two : p ≠ 2) (φ : 𝓞 (QuadField d) →+* 
   have h_frob : φ (sqrtNegDInt d) ^ p = chiK d p * φ (sqrtNegDInt d) := by
     rw [chiK_eq_pow_of_sq_eq_neg hp_ne_two (map_sqrtNegDInt_sq φ), pow_sub_one_mul hp.out.ne_zero]
   have h_iter : φ (sqrtNegDInt d) ^ p ^ n = chiK d p ^ n * φ (sqrtNegDInt d) := by
-    have h_comm : Function.Commute (· ^ p) ((chiK d p : R) * ·) := fun y ↦ by
-      simp [← frobenius_def]
+    have h_comm : Function.Commute (· ^ p) ((chiK d p : R) * ·) := fun y ↦ by simp [← frobenius_def]
     simpa [pow_iterate, mul_left_iterate] using h_comm.iterate_eq_of_map_eq n h_frob
   -- Frobenius is a ring map, and `2` is a unit as `p` is odd.
   have h_add : φ (sqrtNegDInt d) ^ p ^ n = 2 * φ (betaK d) ^ p ^ n - 1 := by

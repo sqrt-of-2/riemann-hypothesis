@@ -121,8 +121,7 @@ lemma partialKernel_ratEmbed_mul {k : GInf E s → ℂ} (φ : Gf E n → ℂ) {Z
   calc V.partialKernel k φ Z (V.ratEmbed ν * g) x
       = ∑' γ : U V.J, V.kernelTerm k φ (Z.indicator 1) (V.ratEmbed ν * g) (ν * γ) x :=
         ((Equiv.mulLeft ν).tsum_eq _).symm
-    _ = V.partialKernel k φ Z g x :=
-        tsum_congr fun γ ↦ by simp [kernelTerm, Set.indicator, hν]
+    _ = V.partialKernel k φ Z g x := tsum_congr fun γ ↦ by simp [kernelTerm, Set.indicator, hν]
 
 /-- For a hermitian space `V` with a point, the partial kernel `V.partialKernel k φ Z g x` is the
 part of the kernel of `k ⊗ φ` at `g, x` coming from the rational points in `Z ⊆ U V.J`; in each of

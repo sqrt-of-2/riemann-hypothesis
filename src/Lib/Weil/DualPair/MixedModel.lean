@@ -436,8 +436,7 @@ lemma homSlice_radicalElement (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸
         D.homSlice T 0 ((V.hom T).ϱ (matrixToVec y) f) := by
     simp [y, homSlice, rho_pairWeil, h_zeroTerm_radicalElt]
   -- The radical element fixes k and sends ι to ι + k c* ε₀, so `y` sends k to x and ι to x c* ε₀.
-  have h_yk : y * D.kAdelic = x := by
-    simp [y, Matrix.mul_assoc, h_kAdelic]
+  have h_yk : y * D.kAdelic = x := by simp [y, Matrix.mul_assoc, h_kAdelic]
   have h_yi : y * D.iAdelic = x * cᴴ * stdForm E s₀ := by
     simp [y, Matrix.mul_assoc, radicalElement_mul_iAdelic, Matrix.mul_add]
   rw [h_sourceTerm_eq, homSlice_rho, h_yk, D.stdAddChar_radicalElement_mul_lAdelic c z x, h_yi,

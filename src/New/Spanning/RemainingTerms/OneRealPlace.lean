@@ -416,8 +416,7 @@ theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
     refine norm_det_eq_norm_det_mul_inclMatrix h_left_inv fun b hb ↦ ?_
     obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
     have h_level : j ≤ b.val := by grind
-    obtain ⟨x, x', h_shared, hx_lead, h_lead, h_above⟩ : PairOccursAt γ ζ 1 b :=
-      h_flag b h_level
+    obtain ⟨x, x', h_shared, hx_lead, h_lead, h_above⟩ : PairOccursAt γ ζ 1 b := h_flag b h_level
     have h_frames : γ.val.val *ᵥ 𝔰.frameCols *ᵥ x' = 𝔰.frameCols *ᵥ x := by
       rw [mulVec_mulVec, mul_inclMatrix]
       exact h_shared.symm
@@ -680,8 +679,7 @@ lemma norm_det_mul_le_volumeRatio (h : IsTriangularBasis hi y Z ω L)
   have h_det : ‖(-K).det‖ = volumeRatio γ y * ‖L.det‖ ^ 2 / ‖(subframeBlock hi Z).det‖ := by
     have h_factor : K = ((γ.val.val * subframeCols hi)ᴴ * 𝔰.J₁ * ω)ᴴ * (subframeBlock hi Z)⁻¹ *
       L := by
-      simp only [K, hω', imageBasis, conjTranspose_mul, conjTranspose_conjTranspose,
-        isHermitian.eq, Matrix.mul_assoc]
+      simp [K, hω', imageBasis, Matrix.mul_assoc, isHermitian.eq]
     rw [(h.isNegativeBasis hZ hδ).volumeRatio_eq hi hγ hij,
       h.conjTranspose_subframeCols_mul_J₁_mul_eq hδ, det_neg, h_factor]
     simp only [det_mul _ L, det_mul _ _⁻¹, det_conjTranspose, det_nonsing_inv, Ring.inverse_eq_inv,

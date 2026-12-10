@@ -153,8 +153,7 @@ def rowMainLength (τ : D.Φ) (i : ℕ) : ℕ :=
 /-- The number of boxes by which row `i` of a lift diagram may exceed its main length:
 `b + offWeight + halfGap ^ 2` for the first row (`i = 0`) and `halfGap ^ 2` for the others. Here
 `b = D.natB`, `offWeight = ⌊a / ⌊x₁⌋⌋` and `halfGap = D.r ^ 8` is half the gap `D.gap`. -/
-def rowSlack (i : ℕ) : ℕ :=
-  (if i = 0 then D.natB + D.offWeight else 0) + D.halfGap ^ 2
+def rowSlack (i : ℕ) : ℕ := (if i = 0 then D.natB + D.offWeight else 0) + D.halfGap ^ 2
 
 /-- The admissible data `D` give the number `m` of lifts, the rank `k` of the first space, index
 sets `D.X j` of sizes `n_j = k + j (t + 1)`, and a weight `κ = D.weight` on the set `D.Φ` of
@@ -251,8 +250,7 @@ lemma card_stdClasses_le_exp {n : Type} [Fintype n] [DecidableEq n] {K : Subgrou
     (hK : principalLevel n (D.piM * D.piN) ≤ K) (hn : Fintype.card n ≤ D.n D.m) :
     Nat.card (StdClasses K) ≤ exp (D.x ^ 30) := by
   -- `K` contains the principal level of `M * N`, which is `piM * piN` times its conjugate.
-  have h_dvd : D.piM * D.piN ∣ ↑(D.M * D.N) := by
-    simp [← piM_mul_star, ← piN_mul_star, mul_dvd_mul]
+  have h_dvd : D.piM * D.piN ∣ ↑(D.M * D.N) := by simp [← piM_mul_star, ← piN_mul_star, mul_dvd_mul]
   calc (Nat.card (StdClasses K) : ℝ)
     _ ≤ exp (D.x ^ 29 * (1 + .log ↑(D.M * D.N))) := D.card_stdClasses_le_exp_mul_log _
       (by lia) ((principalLevel_le_of_dvd h_dvd).trans hK)

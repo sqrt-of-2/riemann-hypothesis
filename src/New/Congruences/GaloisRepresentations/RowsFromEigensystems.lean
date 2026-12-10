@@ -281,10 +281,8 @@ lemma IsRepOfType.isMainSummandLike_twistByChar [PadicIso ℓ]
   have ψ_inv_eq_one : ∀ w : FinPlace D.E, ¬D.IsChosen w → O.tamePart⁻¹ w = 1 := by
     obtain ⟨j, -, _ : O.tamePart = D.chiMLocal ^ (j : ℤ) * (1 : D.Twist).tamePart⟩ :=
       hO.exists_tamePart_eq_chiMLocal_zpow_mul
-    intro w a_1
-    simp_all only [zpow_natCast, Pi.inv_apply, Pi.mul_apply, Pi.pow_apply, not_false_eq_true,
-      chiMLocal_eq_one_of_not_isChosen, one_pow, one_mul, inv_eq_one]
-    rfl
+    intro w hw
+    simp [hψ, D.chiMLocal_eq_one_of_not_isChosen hw, show (1 : D.Twist).tamePart w = 1 from rfl]
   have h_weight_eq : (O.rankDiff - 1 : ℕ) + (2 * a - 0) = (card r - 1 : ℕ) := by
     grind [IsLiftSetting]
   have h_type (σ : D.E →+* ℂ) (u : ℤ) : u + -(O.hasWeight.inv.toAlgebraic 0 a).val.2.toAdd σ =

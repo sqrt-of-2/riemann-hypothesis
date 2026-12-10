@@ -227,8 +227,7 @@ lemma norm_le_one_of_norm_le_naiveHeight_pow {F : ℂ → ℂ}
   have hθ : 0 < ‖ιₚ (C.θ w)‖ ^ m :=
     pow_pos (norm_pos_iff.2 ((map_ne_zero ιₚ).2 (mt C.theta_eq_zero_iff.1 hw))) m
   have h_bound : ‖ιₚ (C.θ w)‖ ^ m * ‖ιₚ (F w)‖ ≤ ‖ιₚ (C.θ w)‖ ^ m * 1 := by
-    simpa only [h_eq w hw, map_mul, norm_mul, map_pow, norm_pow, h_height, mul_one]
-      using h_le w
+    simpa [h_eq w hw, h_height] using h_le w
   simp_all
 
 variable [PrimeSevenModEight d]
@@ -259,8 +258,7 @@ lemma norm_cubic_eq_one {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1)
   · simp only [map_mul, map_add, map_pow, map_ofNat]
     exact mul_mem hc_mem (add_mem (add_mem (mul_mem h_four (pow_mem hc_mem 2))
       (mul_mem (pow_mem ha₁ 2) hc_mem)) h_four)
-  · have h_coeff₁ : ‖(4 : ℂ_[p])‖ < 1 := by
-      simpa [map_ofNat] using h_four_le.trans_lt h_lt
+  · have h_coeff₁ : ‖(4 : ℂ_[p])‖ < 1 := by simpa [map_ofNat] using h_four_le.trans_lt h_lt
     have h_coeff₂ : ‖ιₚ C.a₁ ^ 2‖ < 1 := by grind
     have h_disc : ιₚ C.a₁ ^ 4 - 64 = ιₚ C.a₁ ^ 2 * ιₚ C.a₁ ^ 2 + -16 * 4 := by ring
     exact (norm_lt_one_of_eq_mul_add_mul (pow_mem ha₁ 2) (intCast_mem (valRingCp p) (-16))

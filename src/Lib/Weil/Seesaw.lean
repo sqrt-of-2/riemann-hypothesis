@@ -823,8 +823,7 @@ lemma Exchange.seesaw_periods (J : Type*) {X : J → Type}
     .pi fun o ↦ ∑ i ∈ W o, u o i • Lᵢ o i
   have L_apply (v : fockSpace (realSigns E (homSigns t' s'))) (o : J) :
       L v o = ∑ i ∈ W o, u o i * Lᵢ o i v := by
-    simp only [L, ContinuousLinearMap.pi_apply, FunLike.coe_sum, Finset.sum_apply,
-      FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+    simp [L]
   have h_line (v : fockSpace (realSigns E (homSigns t' s'))) : L v ∈ ℂ ∙ c := by
     -- The preimage of the line is closed and polynomials are dense; matched ones span them.
     refine denseRange_polyVector.induction_on v

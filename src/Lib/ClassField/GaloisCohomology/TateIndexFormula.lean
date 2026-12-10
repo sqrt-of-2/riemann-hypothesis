@@ -208,8 +208,7 @@ lemma card_invariants_linHom (hτ : ∀ a : V, ∑ g : Δ, σ g (τ (σ g⁻¹ a
       x ∈ (linHom ρ σ).invariants := by
     induction k generalizing x with
     | zero => simp_all
-    | succ k ih =>
-      simpa using sub_mem (π_mem x) (ih (π x - x) (by simpa [pow_succ] using hx))
+    | succ k ih => simpa using sub_mem (π_mem x) (ih (π x - x) (by simpa [pow_succ] using hx))
   -- So the invariants are the generalised eigenspace of `π` for the eigenvalue `1`.
   rw [← charpoly_map, matrix_eq, π.charpoly_toMatrix, ← finrank_maxGenEigenspace_eq,
     ← natCard_eq_pow_finrank]

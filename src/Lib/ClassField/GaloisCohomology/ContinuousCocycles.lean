@@ -406,8 +406,7 @@ abbrev QZChar.ker : Subgroup Γ := (toHom χ).ker
 
 /-- A point lies in the kernel of a continuous character into `ℚ/ℤ` exactly when the character
 vanishes there. -/
-lemma QZChar.mem_ker_iff_val_eq_zero (g : Γ) : g ∈ ker χ ↔ χ.val g = 0 :=
-  ofAdd_eq_one
+lemma QZChar.mem_ker_iff_val_eq_zero (g : Γ) : g ∈ ker χ ↔ χ.val g = 0 := ofAdd_eq_one
 
 /-- `QZChar.toHom χ` sends `g` to `χ g`, written multiplicatively. -/
 lemma QZChar.toHom_apply (g : Γ) : toHom χ g = Multiplicative.ofAdd ((χ : Γ → QZ) g) := rfl
@@ -789,8 +788,7 @@ lemma Hom.card_eq_card_comap_mul_card_map (hι : Injective ι) (h_exact : Exact 
         (h_exact _).mp (congrFun (congrArg Subtype.val h_zero) x)
       choose f hf using h_pt
       have h_comp : ⇑ι ∘ f = (c : Γ → N) := funext hf
-      have hf_mem : f ∈ New.Z1 M.ρ :=
-        mem_Z1_of_injective_of_comp_mem_Z1 ι hι f (by simp [h_comp])
+      have hf_mem : f ∈ New.Z1 M.ρ := mem_Z1_of_injective_of_comp_mem_Z1 ι hι f (by simp [h_comp])
       exact ⟨⟨f, hf_mem⟩, Subtype.ext h_comp⟩
     · -- A cocycle `ι ∘ a` goes to `π ∘ ι ∘ a = 0`.
       rintro ⟨a, rfl⟩

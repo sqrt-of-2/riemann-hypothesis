@@ -352,8 +352,7 @@ include hU
 nonzero scalar. -/
 lemma mulVec_injective : Injective U.mulVec := by
   obtain ⟨W, hW⟩ := hU.exists_mul_eq_smul_one
-  have h_scalar : ainfToBPlus ((c.E.val * tau) ^ h) ≠ 0 := by
-    simp [c.E_ne_zero, tau_ne_zero]
+  have h_scalar : ainfToBPlus ((c.E.val * tau) ^ h) ≠ 0 := by simp [c.E_ne_zero, tau_ne_zero]
   rw [← algebraMap_smul BPlus ((c.E.val * tau) ^ h)] at hW
   exact Matrix.mulVec_injective_of_mul_eq_smul_one (IsRegular.of_ne_zero h_scalar).left hW
 

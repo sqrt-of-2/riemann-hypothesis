@@ -288,8 +288,7 @@ lemma New.exists_character_of_eigenvalues {K A V : Type*} [Field K] [DivisibleBy
       mul_mem' := fun {p q} (hp : ρ p.1 f = p.2 • f) (hq : ρ q.1 f = q.2 • f) ↦ by
         simp [hp, hq, smul_smul, mul_comm]
       one_mem' := by simp
-      inv_mem' := fun {p} (hp : ρ p.1 f = p.2 • f) ↦ by
-        simp [inv_apply_eq_iff, hp, smul_smul] }
+      inv_mem' := fun {p} (hp : ρ p.1 f = p.2 • f) ↦ by simp [inv_apply_eq_iff, hp, smul_smul] }
   have h_ker (a : H) (ha : a.val.1 = 1) : a.val.2 = 1 := by
     have h_act : ρ a.val.1 f = (a.val.2 : K) • f := a.prop
     exact Units.ext ((smul_left_inj hf).mp (by simp [← h_act, ha]))

@@ -159,8 +159,7 @@ lemma conj_mem_decompGroup_smul (hσ : σ ∈ decompGroup Γ A) :
 /-- The valuation of the pulled-back subring `comap A' j` is equivalent to the pullback of the
 valuation of `A'` along `j`. -/
 lemma isEquiv_comap : (comap A' j).valuation.IsEquiv (A'.valuation.comap j) :=
-  Valuation.isEquiv_of_val_le_one fun {x} ↦ by
-    simp
+  Valuation.isEquiv_of_val_le_one fun {x} ↦ by simp
 
 /-- An element `x` lies in the maximal ideal of `comap A' j` if and only if `j x` lies in the
 maximal ideal of `A'`. -/

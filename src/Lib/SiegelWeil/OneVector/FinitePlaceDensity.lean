@@ -222,8 +222,7 @@ theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i)) :
   have h_prod_unit : IsUnit (V.val i i * V⁻¹.val i ⬝ᵥ p) := by simp_all
   obtain ⟨t, ht⟩ : IsUnit (V⁻¹.val i ⬝ᵥ p) := isUnit_of_mul_isUnit_right h_prod_unit
   refine ⟨t, V⁻¹.val i, hV.isIntMatrix_inv i, ht.symm, fun c ↦ ⟨fun hc ↦ ?_, fun hc j ↦ ?_⟩⟩
-  · have h_apply : (V⁻¹.val *ᵥ c • p) i = t * c := by
-      simp [mulVec, ht, mul_comm c, -coe_units_inv]
+  · have h_apply : (V⁻¹.val *ᵥ c • p) i = t * c := by simp [mulVec, ht, mul_comm c, -coe_units_inv]
     rw [← h_apply]
     exact hV.isIntMatrix_inv.mulVec (v := c • p) hc i
   · have h_int : V.val j i * (t * c) ∈ integers := mul_mem (hV.isIntMatrix j i) hc
@@ -620,8 +619,7 @@ lemma Place.IsDisintegration.setLIntegral_slab (h : P.IsDisintegration volume J 
       h.lintegral_eq (fun p ↦ W.indicator 1 p.1 * f p.2) (by fun_prop (disch := exact W_meas))
     _ = ∫⁻ b, ∫⁻ x, W.indicator 1 (P.skewUnit⁻¹.1 * (b + t).1) * f x ∂l (b + t) ∂P.skewMeasure :=
       (lintegral_add_right_eq_self _ t).symm
-    _ = _ := lintegral_congr fun b ↦ by
-      by_cases hb : c * b.val ∈ O <;> simp [indicator, mem_W, hb]
+    _ = _ := lintegral_congr fun b ↦ by by_cases hb : c * b.val ∈ O <;> simp [indicator, mem_W, hb]
 
 /-- Let `g` be continuous on the skew elements and `V` a neighbourhood of `g t`. For every unit `y`
 close to zero, `g (b + t)` lies in `V` for all skew `b` in `y ȳ O`, that is, with

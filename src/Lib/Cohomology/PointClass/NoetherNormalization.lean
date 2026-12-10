@@ -250,8 +250,7 @@ private lemma ker_aeval_le_ker_aeval_smul_of_transcendental {κ B K Ω : Type} [
   have h_tw : IsHomogeneousSolution k w (t • toAlgHom k (integralClosure L Ω) Ω ∘ w) :=
     .smul _ t .refl
   rw [hw] at h_tw
-  have hwb : IsHomogeneousSolution k w b :=
-    .of_ker j (AlgHom.id k B) (fun r hr ↦ by simp_all) h_tw
+  have hwb : IsHomogeneousSolution k w b := .of_ker j (AlgHom.id k B) (fun r hr ↦ by simp_all) h_tw
   refine fun F hF ↦ (hwb.smul φ u).aeval_eq_zero_of_transcendental ht.integralClosure ?_
   change aeval (t • toAlgHom k (integralClosure L Ω) Ω ∘ w) F = 0
   rw [hw]
@@ -442,8 +441,7 @@ lemma IsNoetherNormalization.exists_galois_closure (hΛ : IsNoetherNormalization
       -- (c)
       ∀ {K : Type} [Field K] [IsAlgClosed K] [Algebra k K] (φ ψ : B →ₐ[k] K) (u : K),
         u • φ ∘ f ∘ X = ψ ∘ f ∘ X → ∃ τ : G, ∀ σ : G, ψ ∘ b σ = u • φ ∘ b (τ * σ) := by
-  obtain ⟨⟨G, B, fintypeG, f, b, hb_hom, hb_lv, h_fin, h_inj, h_conj⟩⟩ :=
-    hΛ.nonempty_galoisClosure
+  obtain ⟨⟨G, B, fintypeG, f, b, hb_hom, hb_lv, h_fin, h_inj, h_conj⟩⟩ := hΛ.nonempty_galoisClosure
   exact ⟨G, B, fintypeG, f, b, fun σ ↦ ⟨hb_hom σ, hb_lv σ⟩, h_fin, h_inj, h_conj⟩
 
 end New.Variety.CutsOutLocus
@@ -593,8 +591,7 @@ lemma IsCoordsWithUnit.exists_descend_of_injective (hξ : IsCoordsWithUnit L ξ 
   have hgi_unit : IsUnit (g i) := by
     rw [← congrFun h_coord l] at hgl_unit
     simp_all
-  have hvi : v i = 1 :=
-    (map_eq_one_iff _ φ_inj).mp (hgi_unit.mul_eq_left.mp (congrFun h_coord i))
+  have hvi : v i = 1 := (map_eq_one_iff _ φ_inj).mp (hgi_unit.mul_eq_left.mp (congrFun h_coord i))
   have hv : IsUnit (v i) := by simp [hvi]
   obtain ⟨j, _, hj, rfl⟩ := hL.out.exists_isClosedImmersion
   obtain ⟨t, ht_over, ht⟩ := exists_isHomogeneousCoords (Opposite.unop ((specAlg k R).obj A)).hom hv

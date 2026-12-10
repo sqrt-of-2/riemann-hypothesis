@@ -172,8 +172,7 @@ lemma IsThetaProduct.theta_eq_one {V : Space (P.E s) n ε} {C : CMLattice P.d}
   rw [h_fin0, Heisenberg.Rep.rho_zero_apply] at h0
   rw [h0]
   refine Finset.prod_eq_one fun k _ ↦ Finset.prod_eq_one fun j _ ↦ ?_
-  have h_coord0 : P.zetaCoord s k 0 = 0 := by
-    rw [zetaCoord, zero_mul, map_zero, neg_zero, zero_div]
+  have h_coord0 : P.zetaCoord s k 0 = 0 := by rw [zetaCoord, zero_mul, map_zero, neg_zero, zero_div]
   rw [Pi.zero_apply, zetaCoordThetaTranslate, h_coord0, ZeroMemClass.coe_zero, zero_mul,
     CMLattice.twistedTranslate, one_smul, thetaShift_zero, C.theta_zero, one_pow]
 
@@ -222,7 +221,7 @@ lemma exists_isThetaProduct (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.
       mul_div_mul_right _ _ (Nat.cast_ne_zero.2 e.ne_zero)]
   have h_mon : C.monomialSection (1, 0, 0) = C.θ := by
     ext z
-    simp only [monomialSection, Pi.mul_apply, pow_one, pow_zero, Pi.one_apply, mul_one]
+    simp [monomialSection]
   have hδ_E : algebraMap P.K (P.E s) δ = (P.q₁ s * e : P.E s) := by simp [δ]
   -- With these two identities the values and series of `hF` are those of a theta product; the
   -- repeated frame vectors give the powers.

@@ -177,8 +177,7 @@ lemma smul_top_le_sup_smul_top_of_map_le [Fintype X] [Fintype I] {Q B : Matrix (
     a • (⊤ : Submodule O (E → O)) ≤ G ⊔ u • ⊤ := by
   rintro _ ⟨η, -, rfl⟩
   choose Y hY using h_near
-  have h_matrix : u • of Y = A * B - a • (1 : Matrix E E O) :=
-    Matrix.ext fun i j ↦ (hY i j).symm
+  have h_matrix : u • of Y = A * B - a • (1 : Matrix E E O) := Matrix.ext fun i j ↦ (hY i j).symm
   have h_eq : a • η = A *ᵥ B *ᵥ η - u • of Y *ᵥ η := by
     rw [mulVec_mulVec, ← smul_mulVec, ← sub_mulVec, h_matrix, sub_sub_cancel, smul_mulVec,
       one_mulVec]
@@ -577,8 +576,7 @@ lemma mul_defectThreshold_le_mul_degree :
     (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hL (by positivity))
   have hc : (T.congruencePrecision k : ℝ) ≤ 15 / 2 * (k * u) :=
     (T.congruencePrecision_le_mul_log k).trans_eq (by ring)
-  have h_const : (180 : ℝ) ≤ 27 ^ 4 * N ^ 3 * k := by
-    nlinarith [pow_le_pow_left₀ zero_le_two hN 3]
+  have h_const : (180 : ℝ) ≤ 27 ^ 4 * N ^ 3 * k := by nlinarith [pow_le_pow_left₀ zero_le_two hN 3]
   have h_power : (180 * N * k ^ 3 : ℝ) ≤ u ^ 4 :=
     calc (180 * N * k ^ 3 : ℝ) ≤ 27 ^ 4 * N ^ 3 * k * N * k ^ 3 := by gcongr
       _ = (27 * (N * k)) ^ 4 := by ring
@@ -1007,10 +1005,8 @@ lemma IsEdgeCondition.pow_dvd_mul_sub_smul_one {T : FrobeniusCycle N W O} {H Ed 
   have h_entry : (pairingMap u b Q' * nearInverse u Av b' R' -
         a • (pairingMap u b Q' * nearInverse u 1 b' R')) i j =
       ∑ x : H × Ed, (col x ⬝ᵥ (b * Av *ᵥ row x) - a * col x ⬝ᵥ (b * row x)) := by
-    simp only [Matrix.sub_apply, Matrix.smul_apply, pairingMap_mul_nearInverse_apply, one_mulVec,
-      smul_eq_mul, mul_sum, sum_sub_distrib, col, row]
-  have h_col : Q'.col i ∈ valuedIn (H × Ed) (T.allEdgesForms k n r) :=
-    hQ' ⟨Pi.single i 1, by simp⟩
+    simp [pairingMap_mul_nearInverse_apply, one_mulVec, mul_sum, sum_sub_distrib, col, row]
+  have h_col : Q'.col i ∈ valuedIn (H × Ed) (T.allEdgesForms k n r) := hQ' ⟨Pi.single i 1, by simp⟩
   rw [h_scalar, h_entry]
   exact dvd_sum fun x _ ↦ hC.pow_dvd_pairing_average (row x) (col x) (mem_valuedIn.1 h_col x)
 

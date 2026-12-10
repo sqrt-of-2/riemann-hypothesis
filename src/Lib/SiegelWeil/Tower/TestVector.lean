@@ -548,8 +548,7 @@ lemma posCoordMatrix_liftFrame (β : Bool) (a : InfinitePlace E → ℂ)
       atRealPlace (X.frameAt 1 1) w *
         fromBlocks (a w • (1 : Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) ℂ)) 0 0
           (posCoordMatrix s t F u w) * (atRealPlace (X.frameAt 1 1) w)ᴴ := by
-  set U : Matrix r n ℂ :=
-    of fun i j ↦ (posProj (realSigns E (homSigns s t)) *ᵥ u) (w, i, j) with hU
+  set U : Matrix r n ℂ := of fun i j ↦ (posProj (realSigns E (homSigns s t)) *ᵥ u) (w, i, j) with hU
   set xp : Matrix r' (Unit ⊕ Unit) ℂ := atRealPlace (X.lAdelic.fromCols X.kAdelic) w with hxp
   set xi : Matrix r' r ℂ := atRealPlace X.iAdelic w with hxi
   set cp : Matrix (Unit ⊕ Unit) n' ℂ := atRealPlace (A.lCoord.fromRows A.kCoord) w with hcp

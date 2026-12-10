@@ -754,16 +754,14 @@ lemma corestrictH0_ofBase_eq_norm (U : OpenSubgroup Γ) [IsProGalois U.toSubgrou
     (unitsModule Γ).corestrictH0 U (DiscreteUnits.ofBase U.toSubgroup Ω (Additive.ofMul y)) =
       DiscreteUnits.ofBase Γ Ω (Additive.ofMul (y.map (Algebra.norm K))) := by
   let φ : L →ₐ[K] Ω := IsScalarTower.toAlgHom K L Ω
-  let : MulAction Γ (L →ₐ[K] Ω) :=
-    MulAction.compHom _ (MulSemiringAction.toAlgAut Γ K Ω)
+  let : MulAction Γ (L →ₐ[K] Ω) := MulAction.compHom _ (MulSemiringAction.toAlgAut Γ K Ω)
   have : MulAction.IsPretransitive Γ (L →ₐ[K] Ω) :=
     MulAction.isPretransitive_compHom (G := L →ₐ[K] Ω) (toAlgAut_surjective Γ)
   have h_stab : U.toSubgroup = MulAction.stabilizer Γ φ := by
     rw [(eq_fixingSubgroup_of_isProGalois (L := L) (V := U.toSubgroup)).1]
     ext g
     rw [mem_fixingSubgroup_iff, MulAction.mem_stabilizer_iff]
-    exact ⟨fun h ↦ AlgHom.ext fun x ↦ h _ ⟨x, rfl⟩, fun h _ ⟨x, hx⟩ ↦
-      hx ▸ DFunLike.congr_fun h x⟩
+    exact ⟨fun h ↦ AlgHom.ext fun x ↦ h _ ⟨x, rfl⟩, fun h _ ⟨x, hx⟩ ↦ hx ▸ DFunLike.congr_fun h x⟩
   -- Cosets of the stabilizer of `φ` are the embeddings of `L` into `Ω`.
   let e := (Subgroup.quotientEquivOfEq h_stab).trans (TauCeti.quotientStabilizerEquiv Γ φ)
   have he (q : Γ ⧸ U.toSubgroup) : e q = q.out • φ := by

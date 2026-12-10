@@ -104,8 +104,7 @@ lemma G.isClosedEmbedding_blockEmb : Topology.IsClosedEmbedding (blockEmb (E := 
   have h_reindex : Topology.IsClosedEmbedding (reindex (E := E) e.symm hs).symm :=
     (reindex e.symm hs).toEquiv.right_inv.isClosedEmbedding (continuous_reindex e.symm hs)
       (continuous_reindex e h_signs)
-  have h_sum : Topology.IsClosedEmbedding (sum : G E s₁ × G E s₂ →* G E (s₁ ⊕ᵥ s₂)) := by
-    fun_prop
+  have h_sum : Topology.IsClosedEmbedding (sum : G E s₁ × G E s₂ →* G E (s₁ ⊕ᵥ s₂)) := by fun_prop
   exact h_reindex.comp h_sum
 
 variable [WeilData E]
@@ -501,10 +500,8 @@ def starCoordEquiv {ι κ R : Type*} [Semiring R] [TopologicalSpace R] [Continuo
   left_inv x := by
     simp_all only [Pi.star_apply, Units.inv_mul_cancel_left]
     ext x_1 : 1
-    simp_all only [Function.comp_apply, Pi.star_apply, Equiv.apply_symm_apply, star_star]
-  right_inv x := by
-    simp_all only [Pi.star_apply, Function.comp_apply, Equiv.symm_apply_apply, star_mul, star_star,
-        Units.mul_inv_cancel_left]
+    simp_all
+  right_inv x := by simp_all
   map_add' x y := by
     simp_all only [Pi.star_apply, Pi.add_apply, star_add]
     ext x_1 : 1

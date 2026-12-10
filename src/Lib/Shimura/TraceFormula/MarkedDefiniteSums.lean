@@ -457,8 +457,7 @@ lemma smul_tripleBlock (z : GL n E) (x : GL n (𝔸f E)) (y : GL n E) (μ : n) :
     mul_assoc (toFinGL z)]
 
 /-- The block of a triple `p = (q, y, μ)`, read at the chosen representative of the coset `q`. -/
-def blockOf (p : MarkedTriple K n) : Set (MarkedTriple K n) :=
-  tripleBlock K w₀ p.1.out p.2.1 p.2.2
+def blockOf (p : MarkedTriple K n) : Set (MarkedTriple K n) := tripleBlock K w₀ p.1.out p.2.1 p.2.2
 
 /-- If `K` consists of unitary similitudes, the block of `(xK, y, μ)` can be read at `x`. -/
 lemma blockOf_markedTriple (hK : K ≤ GU E n) (x : GL n (𝔸f E)) (y : GL n E) (μ : n) :
@@ -563,8 +562,7 @@ radical with parameter `Y⁻¹ * Y'`, placed at `w₀`, lies in the level `level
 lemma blockPoint_eq_iff (Y Y' : Multiplicative (Matrix n n (LocField w₀.val))) :
     blockPoint 𝔑 w₀ x y μ Y = blockPoint 𝔑 w₀ x y μ Y' ↔ Y⁻¹ * Y' ∈
       ((levelGU n 𝔑).comap (conjAtSplit w₀)).comap (splittingRadical (localAut w₀ y x)) := by
-  simp only [markedTriple_eq_iff, and_true, Subgroup.mem_comap, map_mul, map_inv,
-    _root_.mul_inv_rev, mul_assoc, inv_mul_cancel_left]
+  simp [markedTriple_eq_iff]
 
 /-- If `𝔑 ≠ 0` and the frame `x` satisfies the sign condition `h_sign`, then `countTerm ε f u`
 (the value of `f` times the weight `u`, at classes with the sign condition) is non-zero at only
@@ -773,8 +771,7 @@ lemma finsum_markedTerm_eq_of_irreducible (hn : Odd (Fintype.card n)) (f : hecke
       ⟦markedTriple (levelGU n 𝔑) (U * x) y μ⟧ := hU_move x
   -- The move keeps the argument of `f`; it remains to match the two sign conditions.
   have h_aut : invAutInFrame y (U * x) = invAutInFrame y x := by
-    have h_comm : Commute (toFinGL y)⁻¹ U := by
-      simpa using hU_comm y⁻¹ (Commute.refl y).inv_right
+    have h_comm : Commute (toFinGL y)⁻¹ U := by simpa using hU_comm y⁻¹ (Commute.refl y).inv_right
     simp [invAutInFrame, mul_assoc, h_comm.left_comm]
   change countTerm True f u ⟦markedTriple (levelGU n 𝔑) x y μ⟧ =
     countTerm False f u (σ ⟦markedTriple (levelGU n 𝔑) x y μ⟧)

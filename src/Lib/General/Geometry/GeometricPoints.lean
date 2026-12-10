@@ -276,8 +276,7 @@ def New.Variety.AllSpecializeTo (S : Scheme)
 flat. -/
 instance {Z : Scheme} (s : Z) : Flat (fromSpecStalk Z s) :=
   -- Every stalk map of `Spec 𝒪_{Z,s} ⟶ Z` is an isomorphism, hence flat.
-  Flat.of_stalkMap _ fun _ ↦
-    RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
+  Flat.of_stalkMap _ fun _ ↦ RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
 
 /-- A flat morphism of schemes is injective on stalks. -/
 lemma New.stalkMap_injective_of_flat {X Y : Scheme} (q : X ⟶ Y) [Flat q] (x : X) :

@@ -97,8 +97,7 @@ lemma abTensor_shortExact [HasFlatValues G] {hfg : f ≫ g = 0}
   have h_at (c : C) :
       ((ShortComplex.mk f g hfg).map ((evaluation C AddCommGrpCat).obj c)).ShortExact :=
     hS.map_of_exact _
-  have h_surj (c : C) : Function.Surjective (g.app c).hom.toIntLinearMap :=
-    (h_at c).ab_surjective_g
+  have h_surj (c : C) : Function.Surjective (g.app c).hom.toIntLinearMap := (h_at c).ab_surjective_g
   have h_exact (c : C) :
       Function.Exact (f.app c).hom.toIntLinearMap (g.app c).hom.toIntLinearMap :=
     LongExactSeq.exact_of_shortComplex_exact (h_at c).exact
@@ -287,10 +286,8 @@ noncomputable def contraction : ExteriorAlgebra T M →ₛₗ[a] ExteriorAlgebra
   toFun :=
     ExteriorAlgebra.map (LinearMap.snd T' T' M') ∘
       CliffordAlgebra.contractLeft (LinearMap.fst T' T' M') ∘ exteriorMap φ
-  map_add' x y := by
-    simp
-  map_smul' r x := by
-    simp
+  map_add' x y := by simp
+  map_smul' r x := by simp
 
 @[simp]
 lemma contraction_one : contraction φ 1 = 0 := by

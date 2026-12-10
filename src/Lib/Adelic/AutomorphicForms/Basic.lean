@@ -336,8 +336,7 @@ theorem exists_height_le_mul (hK : IsCompact K) :
   -- `c * R` times as long; so the first minimum at `g` is at most `max 1 (c * R)` times
   -- that at `k`.
   obtain ⟨c, hc, h_lat⟩ := V.exists_smul_mulVec_mem_latticeBall (hK.image continuous_snd)
-  obtain ⟨R, hR⟩ :=
-    hK.exists_bound_of_continuousOn (f := fun x w ↦ (x.1 w).val.val) (by fun_prop)
+  obtain ⟨R, hR⟩ := hK.exists_bound_of_continuousOn (f := fun x w ↦ (x.1 w).val.val) (by fun_prop)
   refine ⟨max 1 (c * R), le_max_left _ _, fun γ g k h_mem ↦ inv_le_of_inv_le₀ (by simp) ?_⟩
   simp [le_firstMinimum_iff, height, field]
   intro y hy y_ne
@@ -457,8 +456,7 @@ lemma isRapid_of_isCocompact (hF : Continuous F) (h_inv : V.Γ.FixesLeft F)
   obtain ⟨K, hK, h_cover⟩ : ∃ K : Set (G E s), IsCompact K ∧ ∀ g, ∃ γ ∈ V.Γ, γ * g ∈ K :=
     h_cocompact
   -- `F` is bounded on `K`, and the height is bounded on the `Γ`-orbit of `K`, the whole group.
-  obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ g ∈ K, ‖F g‖ ≤ C :=
-    hK.exists_bound_of_continuousOn hF.continuousOn
+  obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ g ∈ K, ‖F g‖ ≤ C := hK.exists_bound_of_continuousOn hF.continuousOn
   obtain ⟨D, hD⟩ : ∃ D : ℝ, ∀ g, ∀ γ ∈ V.Γ, γ * g ∈ K → C * V.height g ^ B ≤ D :=
     exists_mul_height_pow_le hK C
   refine ⟨D, fun g ↦ ?_⟩

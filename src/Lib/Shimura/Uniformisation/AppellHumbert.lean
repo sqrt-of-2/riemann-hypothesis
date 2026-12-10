@@ -379,8 +379,7 @@ private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {
     grind
   · have h_form : Real.pi * I * B.riemannForm m l = (B m l - B l m) / 2 := by
       apply Complex.ext
-      · simp only [mul_re, ofReal_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self, zero_mul,
-          sub_re, div_ofNat_re, hB_symm m l, zero_div]
+      · simp [hB_symm m l]
       · simp only [mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero, add_zero, sub_im,
           div_ofNat_im, riemannForm_def]
         rw [zero_add, mul_comm 2 Real.pi, ← mul_div_assoc, mul_div_mul_left _ _ Real.pi_ne_zero]
@@ -407,8 +406,7 @@ private lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
       (by simpa only [h_mult, atGeneric_eq] using h_theta.hasFieldCoords (t • v))
       ((h_theta.hasFieldCoords 0).smul (exp_ne_zero _).isUnit) (N.exists_landsIn _))
   exact ContinuousLinearMap.toSpanSingleton_inj.1
-    (u.linear_ext fun t : ℂ ↦ by
-      simp_all)
+    (u.linear_ext fun t : ℂ ↦ by simp_all)
 
 /-- If `σ` has no zero, `σ * Φ z` is analytic at every `z`, `Φ z z = 1` with `Φ z` nonzero near
 `z`, and `C x y * Φ (a - b) (x - y) * Φ (a + b) (x + y) / (Φ a x * Φ b y) ^ 2` is analytic at

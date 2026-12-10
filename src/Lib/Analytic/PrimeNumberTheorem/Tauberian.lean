@@ -170,8 +170,7 @@ lemma taylorCoeff_transform_eq_integral_gammaMeasure {H : ℝ} (hR : Measurable 
     Real.rpow_natCast, pow_succ]
   simp only [smul_eq_mul, Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow,
     Complex.ofReal_natCast, Complex.ofReal_exp]
-  have hsign : (-(H : ℂ)) ^ k * (-(v : ℂ)) ^ k = (H : ℂ) ^ k * (v : ℂ) ^ k := by
-    simp [← mul_pow]
+  have hsign : (-(H : ℂ)) ^ k * (-(v : ℂ)) ^ k = (H : ℂ) ^ k * (v : ℂ) ^ k := by simp [← mul_pow]
   simp only [sub_add_cancel_left, Complex.ofReal_neg, Complex.ofReal_mul, neg_mul]
   linear_combination (H / k ! * (R v : ℂ) * cexp (-(H * v : ℂ))) * hsign
 

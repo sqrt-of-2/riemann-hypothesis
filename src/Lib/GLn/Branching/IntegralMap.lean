@@ -261,13 +261,8 @@ private lemma map_branchKernel {S T : Type} [CommRing S] [CommRing T] (φ : S �
     (x : Sigma n × ℕ → S) (y : Sigma N × ℕ → S) :
     φ (branchKernel ι γ κ' x y) =
       branchKernel ι γ κ' (fun p : Sigma n × ℕ ↦ φ (x p)) fun p : Sigma N × ℕ ↦ φ (y p) := by
-  simp only [branchKernel, blockScalar.eq_unfold, reindex_apply, squarePart, transpose_of,
-    Pi.one_apply, diagonal_one, branchVector, weylKernel, permArray, map_mul, eval_rowSubst,
-    submatrix_apply, reindex_equiv (ι _), Equiv.symm_apply_apply, sum_sum_type, univ_unique,
-    PUnit.default_eq_unit, sum_singleton, of_apply, ite_mul, one_mul, zero_mul, fromBlocks_apply₁₁,
-    fromBlocks_apply₁₂, Matrix.zero_apply, add_zero, fromBlocks_apply₂₁, sum_const_zero,
-    fromBlocks_apply₂₂, one_apply_eq, zero_add, apply_ite, map_eval, Function.comp_def, map_add,
-    map_sum, map_zero, map_highestPoly]
+  simp [branchKernel, blockScalar.eq_unfold, squarePart, branchVector, weylKernel, permArray,
+    eval_rowSubst, reindex_equiv (ι _), apply_ite, map_eval, Function.comp_def]
 
 section CommRingScalar
 
@@ -564,16 +559,9 @@ private lemma branchingDefect_eq_zero_of_unitary {e e₀ : Φ → ℤ}
   have h_unitary (z : ∀ τ : Φ, Matrix (n τ) (n τ) ℂ) (hz : ∀ τ : Φ, (z τ)ᴴ * z τ = 1) :
       branchingDefect ι κ₀ γ κ' z T i j = 0 := by
     obtain ⟨y, hy, h_equiv⟩ := hT (fun τ ↦ ⟨z τ, (z τ)ᴴ, mul_eq_one_symm (hz τ), hz τ⟩) hz
-    simpa only [branchingDefect, Pi.add_apply, blockScalar.eq_unfold, reindex_apply, Pi.one_apply,
-      diagonal_one, LinearMap.sub_apply, mulRightLinearMap_apply, LinearMap.smul_apply,
-      mulLeftLinearMap_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, sub_eq_zero,
-      weylRep, Units.smul_def, Units.coe_prod, Units.val_zpow_eq_zpow_val,
-      GeneralLinearGroup.val_det_apply, MonoidHom.coe_mk, OneHom.coe_mk, hy,
-      det_submatrix_equiv_self, det_fromBlocks_one₂₂, Matrix.mul_zero, sub_zero, Matrix.mul_smul,
-      he₀, _root_.zpow_add, zpow_natCast, prod_mul_distrib, Units.val_mul,
-      Units.val_pow_eq_pow_val, smul_mul, mul_assoc, mul_eq_mul_left_iff, prod_eq_zero_iff,
-      mem_univ, ne_eq, det_ne_zero_of_left_inverse (hz _), not_false_eq_true, zpow_ne_zero,
-      and_false, exists_false, or_false]
+    simpa [branchingDefect, blockScalar.eq_unfold, sub_eq_zero, weylRep, Units.smul_def, hy, he₀,
+      _root_.zpow_add, prod_mul_distrib, mul_assoc, prod_eq_zero_iff,
+      det_ne_zero_of_left_inverse (hz _), zpow_ne_zero]
       using congrFun₂ h_equiv i j
   rw [← evalMatrix_branchingDefect ι T g i j]
   exact zariski_dense_unitary g _ fun z hz ↦
@@ -725,8 +713,7 @@ lemma _root_.New.exists_branching_matrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ) 
         (∏ τ : Φ, (s τ).val ^ diagramWeight (rankAt N) γ (τ, 0) *
             (g τ).val.det ^ κ' τ (rankAt n τ)) •
           (schur κ₀ (fun τ : Φ ↦ (g τ).val) * B.map (Int.cast : ℤ → R)) := by simp_all
-    have h_det (τ : Φ) : (x τ).val.det = (g τ).val.det * (s τ).val := by
-      simp [hx τ, blockScalar]
+    have h_det (τ : Φ) : (x τ).val.det = (g τ).val.det * (s τ).val := by simp [hx τ, blockScalar]
     simp [weylRep, h_schur, h_det, he₀, Units.smul_def, mul_zpow, _root_.zpow_add, smul_smul,
       prod_mul_distrib, mul_assoc, mul_left_comm]
   · have hc_le : (c : ℝ) ≤ ((L : ℝ) ^ L) ^ 3 := by exact_mod_cast c_le L hL

@@ -158,8 +158,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
   -- `θ ^ p` kills the principal ideles and the ideles that are units outside `T` (their `p`-th
   -- powers lie in `U`), and these two subgroups generate all finite ideles.
   have hθ_pow (a : (𝔸f E)ˣ) : θ a ^ p = 1 := by
-    have h_rat : principalIdele.range ≤ (θ ^ p).ker := fun b hb ↦ by
-      simp [mem_ker.mp (hθ_rat hb)]
+    have h_rat : principalIdele.range ≤ (θ ^ p).ker := fun b hb ↦ by simp [mem_ker.mp (hθ_rat hb)]
     have h_units : idelesUnitOff T ≤ (θ ^ p).ker := fun b hb ↦ by
       have hθ_b : θ (b ^ p) = ψ (b ^ p) := hθ ⟨b ^ p, h_pow_mem b hb⟩
       simp_all
@@ -288,8 +287,7 @@ lemma grunwald [IsTotallyComplex E] {p : ℕ} {S : Set (FinPlace E)} (hp : p.Pri
   have hU_open : U.IsOpen := by
     simpa [U, Subgroup.IsOpen] using
       (isOpen_idelesUnitOff T).inter (isOpen_iInter_of_finite hR_open)
-  have h_pow_mem (b : (𝔸f E)ˣ) (hb : b ∈ idelesUnitOff T) : b ^ p ∈ U := by
-    simp [U, R, pow_mem hb]
+  have h_pow_mem (b : (𝔸f E)ˣ) (hb : b ∈ idelesUnitOff T) : b ^ p ∈ U := by simp [U, R, pow_mem hb]
   obtain ⟨χ, hχ_pow, hχ_eq : ∀ a ∈ U, abelianLift χ (artinMap Gal(Ω/E) a) = ψ a⟩ :=
     exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIdele_eq_one ψ hψ_open hψ_pow
       h_sup hU_open h_pow_mem h_principal
@@ -842,8 +840,7 @@ private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [Embedded
   -- the places `u = star u` (whose norm is not prime) and above `p` it kills the local units.
   have h_neZero : NeZero p := ⟨hp.ne_zero⟩
   let ψ : (𝔸f E)ˣ →* Multiplicative QZ := .mk' (fun b ↦ χ (ideleAt w (star b))) (by simp)
-  have hχ_open : χ.ker.IsOpen :=
-    isOpen_of_forall_pow_mem hp.ne_zero fun x ↦ by simpa using hχ_pow x
+  have hχ_open : χ.ker.IsOpen := isOpen_of_forall_pow_mem hp.ne_zero fun x ↦ by simpa using hχ_pow x
   let S : Set (FinPlace E) := insert (star w) (insert w {u | (p : 𝓞 E) ∈ u.asIdeal})
   have hS : S.Finite := ((finite_natCast_mem p).insert w).insert (star w)
   obtain ⟨ν, hν, h_grun⟩ :=
@@ -868,8 +865,7 @@ private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [Embedded
     rw [star_locIdele]
     by_cases hwu : w = star u
     · subst hwu
-      have hpu : (p : 𝓞 E) ∈ u.asIdeal :=
-        hu.resolve_left fun h_fixed ↦ hw (by simp_all)
+      have hpu : (p : 𝓞 E) ∈ u.asIdeal := hu.resolve_left fun h_fixed ↦ hw (by simp_all)
       rw [ideleAt_locIdele]
       exact apply_eq_one_of_natCast_mem_asIdeal hp χ hχ_pow h_tame (by simpa using hpu) _
         ((v_conjLoc rfl x.val).trans hx)
@@ -965,8 +961,7 @@ lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumbe
   -- unramified
   have h_relDiff (u' : FinPlace (stepField ν)) (hu'_fix : star u' = u') :
       ¬u'.asIdeal ∣ differentIdeal (𝓞 E) (𝓞 (stepField ν)) :=
-    not_dvd_differentIdeal_stepField ν fun hB ↦
-      h_unram hB (.inl (by rw [← below_star, hu'_fix]))
+    not_dvd_differentIdeal_stepField ν fun hB ↦ h_unram hB (.inl (by rw [← below_star, hu'_fix]))
   have h_data : Nonempty (WeilData (stepField ν)) :=
     nonempty_weilData_of_not_dvd_differentIdeal h_relDiff
   exact ⟨ν, u,

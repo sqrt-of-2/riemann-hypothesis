@@ -116,8 +116,7 @@ lemma centreCoeff_mul_right_sub_smul {D' : G E s → ℂ} (hD : IsAutFunction W 
     H.centerCoeff T ((fun x : G E s ↦ D (x * Y)) - c • D') g =
       H.centerCoeff T D (g * Y) - c * H.centerCoeff T D' g := by
   -- the mean is linear, both integrands being periodic and continuous, hence integrable
-  simpa only [centerCoeff, Pi.sub_apply, mul_assoc, Pi.smul_apply, smul_eq_mul, mul_sub,
-    mul_left_comm _ c] using quotMean_sub_const_mul
+  simpa [centerCoeff, mul_assoc, mul_sub, mul_left_comm _ c] using quotMean_sub_const_mul
       (isContPeriodic_mul (H.isContPeriodic_radicalCentre hD (g * Y)) T)
       (isContPeriodic_mul (H.isContPeriodic_radicalCentre hD' g) T) c
 
@@ -346,8 +345,7 @@ def frameStabilizer (D : W.Splitting W₁ p) (e : 𝔸 E) : Subgroup (G E s) whe
   mul_mem' {g h : G E s} hg hh := by
     change (g * h).adeleMatrix * e • D.kAdelic = e • D.kAdelic
     rw [G.adeleMatrix_mul, Matrix.mul_assoc, hh, hg]
-  one_mem' := by
-    simp
+  one_mem' := by simp
   inv_mem' {g : G E s} hg := by
     change g⁻¹.adeleMatrix * e • D.kAdelic = e • D.kAdelic
     rw [← hg, ← Matrix.mul_assoc, ← G.adeleMatrix_mul, inv_mul_cancel, G.adeleMatrix_one,
@@ -927,9 +925,8 @@ lemma ShearInvariant.partialMean_radicalCentre_mul {f : G E s → ℂ} (hf : IsA
       have h_frame : A.ActsOnFrame (A.symm.lineShift B b) 1 := by
         rw [ActsOnFrame, adeleMatrix_lineShift, symm_lAdelic, symm_iAdelic, symm_kCoord,
           symm_iCoord]
-        simp only [Matrix.add_mul, Matrix.one_mul, Matrix.sub_mul, Matrix.mul_assoc,
-          A.iCoord_mul_kAdelic, A.lCoord_mul_kAdelic, Matrix.mul_zero, Matrix.mul_one,
-          sub_zero, add_zero]
+        simp [Matrix.add_mul, Matrix.one_mul, Matrix.sub_mul, Matrix.mul_assoc,
+          A.iCoord_mul_kAdelic, A.lCoord_mul_kAdelic, Matrix.mul_zero, Matrix.mul_one]
       have h := A.mul_radicalCenter h_frame (Y.map toAdele)
       simp_all
     simp only [partialMean, ← mul_assoc (A.symm.lineShift B _), h_comm]

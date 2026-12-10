@@ -508,8 +508,7 @@ noncomputable instance : SemilocalField (LocProd P) where
   isCompact_O := isCompact_univ_pi fun i : P ↦ isCompact_LocInt i.val
   volume_O := (MeasureTheory.volume_pi_pi _).trans (by simp)
   isOpen_O := isOpen_set_pi Set.finite_univ fun i _ ↦ isOpen_integer (LocField i.val)
-  isTopologicallyNilpotent_ϖ :=
-    tendsto_pi_nhds.mpr fun i ↦ tendsto_zero_pow_of_v_lt_one (by simp)
+  isTopologicallyNilpotent_ϖ := tendsto_pi_nhds.mpr fun i ↦ tendsto_zero_pow_of_v_lt_one (by simp)
   isValuationPair a b := by
     -- the idempotent `e` and the two multipliers `y` and `z` are chosen componentwise
     have h_local (i : P) : ∃ e ∈ LocInt i.val, ∃ y ∈ LocInt i.val, ∃ z ∈ LocInt i.val,

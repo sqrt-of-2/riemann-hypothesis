@@ -361,8 +361,7 @@ lemma FrobGroup.snd_inr (g : GroupOverGp.G) : snd (FrobGroup.inr g) = g := rfl
 lemma FrobGroup.snd_phi : snd φ = 1 := rfl
 
 /-- The Frobenius `φ` commutes with every element of `ℤ × Γ`. -/
-lemma FrobGroup.commute_phi (n : FrobGroup Γ) : Commute φ n :=
-  .prod (.all _ _) (.one_left _)
+lemma FrobGroup.commute_phi (n : FrobGroup Γ) : Commute φ n := .prod (.all _ _) (.one_left _)
 
 /-- The submodule `New.Lift.smallPart m` is stable under Γ. -/
 lemma smul_mem_smallPart {m : ℕ} (g : Γ)

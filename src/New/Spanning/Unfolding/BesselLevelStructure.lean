@@ -471,8 +471,7 @@ lemma exists_mem_besselU_eq_eichlerMap {v : 𝔰.BesselIndex → A} [hJ : IsHerm
   have h_low (b c : Fin 𝔰.ϱ) (hcb : c ≤ b) : r * j b.castSucc = 0 ∨ v (inr (inr c)) = 0 := by
     refine (le_or_gt a b.castSucc).imp (fun hb ↦ by simp [hj _ hb]) fun hb ↦ ?_
     simpa [← hm, splitGram, vecMul, dotProduct, Matrix.one_apply] using hm_low c.castSucc (by grind)
-  have hxx : star x ⬝ᵥ T.splitGram *ᵥ x = 0 := by
-    simp [hx, splitGram, mulVec, dotProduct]
+  have hxx : star x ⬝ᵥ T.splitGram *ᵥ x = 0 := by simp [hx, splitGram, mulVec, dotProduct]
   have hvx : star v ⬝ᵥ T.splitGram *ᵥ x = 0 := by
     have h_term (b : Fin 𝔰.ϱ) : star (v (inr (inr b))) * (r * j b.castSucc) = 0 := by grind
     simp [hx, splitGram, mulVec, dotProduct, Matrix.one_apply, h_term]

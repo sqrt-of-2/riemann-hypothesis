@@ -305,8 +305,7 @@ def principalRep : Representation ℂ D.chosenGL (D.principalForms V) :=
 
 /-- The good forms on V: the image of the idempotent e₀ of ℂ[𝖦] acting on forms of principal
 level at the chosen places above p₀, p₁. -/
-def goodForms : Submodule ℂ (D.principalForms V) :=
-  ((D.principalRep V).asAlgebraHom D.e₀).range
+def goodForms : Submodule ℂ (D.principalForms V) := ((D.principalRep V).asAlgebraHom D.e₀).range
 
 /-- The target forms: the good forms (`New.Data.goodForms`) on the space Y₀. -/
 abbrev targetForms : Submodule ℂ (D.principalForms (D.spaceY 0)) := D.goodForms (D.spaceY 0)

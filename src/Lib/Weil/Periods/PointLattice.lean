@@ -426,8 +426,7 @@ lemma exists_lattice_inclXFin_mul_eq [HasEnoughRootsOfUnity E 5040]
   have h_mem (u : Gf E ι) (c : Fin s → 𝔸f E) :
       B *ᵥ c ∈ Y.latticeMinus u ↔ T u *ᵥ c ∈ intVectors (Ô E) ι := by
     change _ ↔ ∀ i : ι, (T u *ᵥ c) i ∈ Ô E
-    simp only [T, mem_latticeMinus, and_iff_left ((hB_span _).2 ⟨c, rfl⟩), Space.mem_lattice,
-      mulVec_mulVec]
+    simp [T, mem_latticeMinus, and_iff_left ((hB_span _).2 ⟨c, rfl⟩), Space.mem_lattice]
   have hB' : IsPrimitiveMatrix (Ô E) (T x') := by
     obtain ⟨⟨L, hLB : L * T x = 1⟩, h_int⟩ :=
       isValuationPair_Ô.isPrimitiveMatrix_iff_mulVec_mem_intVectors.1 hB

@@ -230,8 +230,7 @@ private lemma eventually_norm_sub_le_of_isExpLimit (h0 : φ 0 = 0) {C : Set G}
     (tendsto_norm_zero.const_mul _).eventually_lt_const (by grind)
   filter_upwards [small.eventually_nhds] with v hv x ⟨b, hb, hx⟩
   have near : ∀ᶠ n : ℕ in hyperfilter ℕ, (1 + ε) * ‖(n : ℝ) • b n‖ < r := hb.eventually hv
-  have x_mem : x ∈ C :=
-    C_closed.mem_of_tendsto hx (near.mono fun n hn ↦ (multiples _ n hn).right)
+  have x_mem : x ∈ C := C_closed.mem_of_tendsto hx (near.mono fun n hn ↦ (multiples _ n hn).right)
   have hφ_lim : Tendsto (fun n : ℕ ↦ φ (n • ψ (b n))) (hyperfilter ℕ) (𝓝 (φ x)) :=
     (hC_cont x x_mem).tendsto.comp hx
   have h_est : ‖φ x - v‖ ≤ ε * ‖v‖ :=
@@ -250,8 +249,7 @@ private lemma analyticAt_chart_comp_of_hasFDerivAt (h0 : φ 0 = 0)
     AnalyticAt ℂ (φ ∘ e) 0 := by
   -- `φ ∘ e` is differentiable at every `x` near `0`, as `φ (e (x + y))` is the sum in the chart
   -- of `φ (e x)` and `φ (e y)`.
-  have φe_tendsto : Tendsto (φ ∘ e) (𝓝 0) (𝓝 0) := by
-    simpa [h0] using e_deriv.continuousAt.tendsto
+  have φe_tendsto : Tendsto (φ ∘ e) (𝓝 0) (𝓝 0) := by simpa [h0] using e_deriv.continuousAt.tendsto
   have add_analytic : ∀ᶠ p : V × V in 𝓝 (0, 0),
       AnalyticAt ℂ (fun q : V × V ↦ φ (ψ q.1 + ψ q.2)) (φ (e p.1), φ (e p.2)) :=
     (φe_tendsto.prodMap_nhds φe_tendsto).eventually h_add.eventually_analyticAt
@@ -342,8 +340,7 @@ lemma exists_lie_exponential [IsTopologicalAddGroup G] [CompactSpace G] (h0 : φ
       IsClosed C ∧ C ⊆ {x : G | ψ (φ x) = x ∧ ContinuousAt φ x} :=
     exists_mem_nhds_isClosed_subset (h_left.and hφ_cont)
   have hC_inv (x : G) (hx : x ∈ C) : ψ (φ x) = x := (hC hx).left
-  have add_mem_C : ∀ᶠ p : V × V in 𝓝 0, ψ p.1 + ψ p.2 ∈ C :=
-    hψ.fst'.fun_add hψ.snd' (by simp_all)
+  have add_mem_C : ∀ᶠ p : V × V in 𝓝 0, ψ p.1 + ψ p.2 ∈ C := hψ.fst'.fun_add hψ.snd' (by simp_all)
   have add_deriv : HasStrictFDerivAt (𝕜 := ℂ) (fun p : V × V ↦ φ (ψ p.1 + ψ p.2))
       (ContinuousLinearMap.coprod 1 1) 0 :=
     hasStrictFDerivAt_chart_add ψ_zero h_right h_add

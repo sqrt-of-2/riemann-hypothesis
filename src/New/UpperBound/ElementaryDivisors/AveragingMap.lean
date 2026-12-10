@@ -396,8 +396,7 @@ lemma lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies [IsDomain O] 
       2 * defectThreshold k c < wt / (T.P : ℝ) ^ ℓ := by
     rw [lt_div_iff₀ (pow_pos (zero_lt_one.trans T.one_lt_P) ℓ), ← Int.cast_lt (R := ℝ),
       Int.cast_mul, Int.cast_mul, Int.cast_pow, Int.cast_natCast, Int.cast_natCast, Int.cast_ofNat]
-  obtain ⟨h_lower, h_upper⟩ :=
-    abs_le.1 (T.abs_weight_div_sub_defect_le hp ha h_size hℓ hl h_coeff)
+  obtain ⟨h_lower, h_upper⟩ := abs_le.1 (T.abs_weight_div_sub_defect_le hp ha h_size hℓ hl h_coeff)
   grind
 
 /-! ### The averaging map -/

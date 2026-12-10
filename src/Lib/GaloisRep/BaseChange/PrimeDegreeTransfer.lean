@@ -165,14 +165,14 @@ lemma exists_mem_inf_galoisGf_eq_inv_mul_of_cocyclesSplit {σ : Gal(E'/E)} {S : 
       rw [atPlace_galoisGf σ t' rfl, mem_trivialOn.mp t'_triv _ ((S_σ w).mpr hw), map_one]
     have h_σt : atPlace w (galoisGf σ t) = (atPlace w s)⁻¹ * atPlace w t :=
       galoisGf_atPlace_eq t w (mem_trivialOn.mp ht_triv w hw)
-    simp only [map_mul, map_inv, h_t', h_σt', h_σt, mul_one]
+    simp [h_t', h_σt', h_σt]
   · -- `t` is `1` at `w` and at `w.comap σ`.
     have h_t : atPlace w t = 1 := mem_trivialOn.mp t_triv w hw
     have h_σt : atPlace w (galoisGf σ t) = 1 := by
       rw [atPlace_galoisGf σ t rfl, mem_trivialOn.mp t_triv _ (fun h ↦ hw ((S_σ w).mp h)), map_one]
     have h_σt' : atPlace w (galoisGf σ t') = (atPlace w s)⁻¹ * atPlace w t' :=
       galoisGf_atPlace_eq t' w (mem_trivialOn.mp ht'_triv w hw)
-    simp only [map_mul, map_inv, h_t, h_σt, h_σt', one_mul]
+    simp [h_t, h_σt, h_σt']
 
 /-- Let `t` be a linear map with `t (π g x) = π (σ g) (t x)`, and let `u` and `u.comap σ` be split.
 On a vector `x` such that `t x` is spherical at `u`, `t` carries the Hecke operator `T_j` at
@@ -424,8 +424,7 @@ lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ
       (h_spherical w hw h_unram (mem_levelSpace_formTranslation_iff.mpr hf) u hu_below)
   · obtain ⟨hf, t, rfl, ht⟩ := (hasHeckePolyAt_iff hw_split).mp hP
     -- `u` is split because `w` is, and has the same norm as `w` because `w` is matched.
-    have hu_split : u.IsSplit :=
-      ne_of_apply_ne (FinPlace.below E) (by rwa [below_star, hu_below])
+    have hu_split : u.IsSplit := ne_of_apply_ne (FinPlace.below E) (by rwa [below_star, hu_below])
     obtain ⟨-, h_above⟩ := id h_matched
     have h_norm : u.q = w.q := (h_above u hu_below).left
     exact ⟨hu_split, (hasHeckePolyAt_iff hu_split).mpr
@@ -872,8 +871,7 @@ lemma exists_isWeakBaseChange_of_matching {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : I
     g_image⟩
   · intro w hw hw_unram hf u hu_below
     have hu_above : {u} ⊆ placesAbove E' {w} := by simp [placesAbove, ← hu_below]
-    have hu_max : maxCompactAt n u ≤ 𝓛 :=
-      h_level.kf_inf_supportedOn_le w hw hw_unram hf hu_above
+    have hu_max : maxCompactAt n u ≤ 𝓛 := h_level.kf_inf_supportedOn_le w hw hw_unram hf hu_above
     exact levelSpace_anti hu_max g_fixed
   · intro w hw hw_split hw_matched hf t ht
     exact g_agree w ⟨hw, hw_split, hw_matched, hf⟩ hw_split t ht

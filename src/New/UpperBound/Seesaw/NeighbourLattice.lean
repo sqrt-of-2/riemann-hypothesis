@@ -78,8 +78,7 @@ lemma conjTranspose_mulVec_mem_weightedTranslations {M : Matrix n n₀ (𝔸f E)
   by_cases h_val : v (d i w) = v (d' j w)
   · calc v (d' j w) * v ((star (M i j) * y i) w)
         = v (M i j (star w)) * (v (d i w) * v (y i w)) := by simp [h_val, mul_left_comm]
-      _ ≤ 1 :=
-        mul_le_one' (mem_Ô.1 (hM_int i j) (star w)) (mem_weightedTranslations.1 hy i w hw)
+      _ ≤ 1 := mul_le_one' (mem_Ô.1 (hM_int i j) (star w)) (mem_weightedTranslations.1 hy i w hw)
   · simp [hM_zero i j w h_val]
 
 /-- If `x` lies in `weightedTranslations q d`, then `i ↦ c * star (x (f i))` lies in
@@ -157,8 +156,7 @@ def neighbourAxis : PairIndex X X'' → 𝔸f E :=
 
 /-- The adele `A` such that, when `P` is disjoint from its conjugate, `1 + A` is `π` at `P`, `π̄⁻¹`
 at the conjugate places and `1` elsewhere. -/
-def neighbourScale : 𝔸f E :=
-  idem P * ((π : 𝔸f E) - 1) + star (idem P) * (star (↑π⁻¹ : 𝔸f E) - 1)
+def neighbourScale : 𝔸f E := idem P * ((π : 𝔸f E) - 1) + star (idem P) * (star (↑π⁻¹ : 𝔸f E) - 1)
 
 /-- The matrix `γ = 1 + A ρ ρ*`. When `P` is disjoint from its conjugate, so that `ρ` has norm one,
 it scales `ρ` by `1 + A` and fixes its orthogonal complement; its columns then span a neighbour at
@@ -311,8 +309,7 @@ lemma star_one_add_neighbourScale_mul (hπ : IsSplitSquarefree P (N : E) π) :
     idem (P : Set (FinPlace E)) * π.mul_inv +
     star (idem (P : Set (FinPlace E))) * star_mul_star_inv π
 
-lemma normNegOne_mem : (normNegOne (E := E) : 𝔸f E) ∈ Ô E :=
-  SetLike.coe_mem _
+lemma normNegOne_mem : (normNegOne (E := E) : 𝔸f E) ∈ Ô E := SetLike.coe_mem _
 
 lemma neighbourAxis_mem (i : PairIndex X X'') : neighbourAxis X X'' P i ∈ Ô E := by
   rcases i with (i | i) | (i | i) <;>
@@ -448,8 +445,7 @@ lemma isNeighbourVector_col_neighbourMatrix [DecidableEq X] [DecidableEq X'']
         exact add_mem (mul_mem hπ.star_mem_integralAdeles (h_one i))
           (mul_mem (star_mul_neighbourScale_mem hπ)
             (mul_mem (neighbourAxis_mem i) (star_mem_Ô (neighbourAxis_mem m))))
-      sub_source_mem := by
-        simpa [neighbourCoeff_sub_lastSource hπ] using mul_mem hϖ_mem (h_one _)
+      sub_source_mem := by simpa [neighbourCoeff_sub_lastSource hπ] using mul_mem hϖ_mem (h_one _)
       sub_target_mem := by
         simpa [star_normNegOne_mul_neighbourCoeff_sub_lastTarget hπ] using
           mul_mem hϖ_mem (h_one _) }
@@ -634,8 +630,7 @@ lemma star_idem_mul_neighbour_add_translation (hπ : IsSplitSquarefree P (N : E)
             star (idem P) * x (lastSource, i.2)) := by
   obtain ⟨b, a⟩ := i
   simp only [neighbourMatrix_mulVec, neighbourTranslation, neighbourScale]
-  have h_star_sq : star (idem P) * star (idem P) = (star (idem P) : 𝔸f E) :=
-    star_idem_mul_self _
+  have h_star_sq : star (idem P) * star (idem P) = (star (idem P) : 𝔸f E) := star_idem_mul_self _
   have h_disjoint : idem P * star (idem P) = (0 : 𝔸f E) := idem_mul_star hπ.isConjDisjoint
   have h_norm : star (normNegOne (E := E) : 𝔸f E) * (normNegOne (E := E) : 𝔸f E) = -1 :=
     star_normNegOne_mul_self

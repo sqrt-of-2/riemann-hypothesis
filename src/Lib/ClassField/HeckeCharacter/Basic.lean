@@ -91,15 +91,7 @@ variable {E}
 /-- The homomorphism sending a unitary Hecke character of E to its restriction to the finite
 ideles, with values in ℂ^×. -/
 def HeckeChar.finPart : HeckeChar E →* (𝔸f E)ˣ →* ℂˣ :=
-  MonoidHom.mk' (fun χ ↦ Circle.toUnits.comp (χ.val.toMonoidHom.comp finIdeleIncl)) (by
-    intro a b
-    simp_all only [Subgroup.coe_mul, ContinuousMonoidHom.coe_toMonoidHom]
-    obtain ⟨val, property⟩ := a
-    obtain ⟨val_1, property_1⟩ := b
-    simp_all only
-    ext x : 2
-    simp_all only [MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply, ContinuousMonoidHom.mul_apply,
-      Circle.toUnits_apply, Circle.coe_mul, Units.mk0_mul, Units.val_mul, Units.val_mk0, MonoidHom.mul_apply])
+  MonoidHom.mk' (fun χ ↦ Circle.toUnits.comp (χ.val.toMonoidHom.comp finIdeleIncl)) (by aesop)
 
 /-- The value of the Hecke character χ at the local idele given by the chosen uniformiser at the
 finite place w. -/
@@ -562,8 +554,7 @@ lemma exists_hasWeight (χ : unitary (𝔸 E) →* ℂ) (h_rat : rationalU1 ≤ 
           ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩)) :
     ∃ μ : AutChar E, HasWeight μ e ψ ∧ ∀ u : unitary (𝔸 E), μ.val u = χ u := by
   -- On the open subgroup `integralU1 S` the tame part is trivial and χ is the archimedean monomial.
-  have h_arch : ∀ u ∈ integralU1 S, χ u = ∏ v, (u : 𝔸 E).fst v ^ e v :=
-    eq_of_mem_integralU1 hS hχ
+  have h_arch : ∀ u ∈ integralU1 S, χ u = ∏ v, (u : 𝔸 E).fst v ^ e v := eq_of_mem_integralU1 hS hχ
   -- So |χ| = 1 on `integralU1 S` as on `rationalU1`: |χ| factors through the finite class group,
   -- and a nonnegative real of finite order is 1.
   have h_ker : rationalU1 ⊔ integralU1 S ≤ (normHom.toMonoidHom.comp χ).ker :=
@@ -766,8 +757,7 @@ lemma HasWeight.exists_pow_eq_prod (h : μ.HasWeight e ψ) (hu : (u : 𝔸 E).fs
       eq_of_mem_integralU1 (fun w hw ↦ by simpa [T] using hw) h.apply_eq z hz
     have hμ_g : μ.val g = 1 := μ.property _ hg
     have hμ_z : (μ.val z : ℂ) = (μ.val u : ℂ) ^ H.index := by simp [hz_eq, hμ_g]
-    have hz_fst (v : InfinitePlace E) : (z : 𝔸 E).fst v = Φ v (γ : E) := by
-      simp [hz_eq, ← hγ, hu]
+    have hz_fst (v : InfinitePlace E) : (z : 𝔸 E).fst v = Φ v (γ : E) := by simp [hz_eq, ← hγ, hu]
     simp only [← hμ_z, h_arch, hz_fst]
 
 end AutChar

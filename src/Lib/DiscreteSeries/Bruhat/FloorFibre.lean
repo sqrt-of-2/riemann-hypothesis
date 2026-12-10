@@ -178,8 +178,7 @@ lemma leFiberMeasure_quadricMeasure {ι : Type} [Fintype ι] {T : Matrix ι ι �
       IsUnit p.1.1 :=
     quasiMeasurePreserving_fst.ae (quasiMeasurePreserving_fst.ae Place.ae_isUnit)
   -- The flat charts of the quadrics `h(v, v) = t` are coordinates in which the form is `t`.
-  let ψ (t : ℝ) : (ℂ × (ι → ℂ)) × skewAdjoint ℂ → Fin 2 ⊕ ι → ℂ :=
-    Place.flatChart T (skewOfLevel t)
+  let ψ (t : ℝ) : (ℂ × (ι → ℂ)) × skewAdjoint ℂ → Fin 2 ⊕ ι → ℂ := Place.flatChart T (skewOfLevel t)
   have h_form (t : ℝ) (p : (ℂ × (ι → ℂ)) × skewAdjoint ℂ) (hp : IsUnit p.1.1) :
       (star (ψ t p) ⬝ᵥ planeSumGram T *ᵥ ψ t p).re = t := by
     rw [Place.form_flatChart hT hp]

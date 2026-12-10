@@ -412,8 +412,7 @@ lemma nonempty_infinitePlace_equiv_chosenPlace : Nonempty (D.Φ ≃ D.ChosenPlac
 /-- A chosen bijection from the infinite places of E to the chosen places above p_i. -/
 def chosenEquiv : D.Φ ≃ D.ChosenPlace i := (nonempty_infinitePlace_equiv_chosenPlace i).some
 
-lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
-  (card_congr (D.chosenEquiv i)).symm
+lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f := (card_congr (D.chosenEquiv i)).symm
 
 /-- The level prime N is a uniformiser at each finite place w of E above it: its valuation in the
 completion at w is exp(−1). -/

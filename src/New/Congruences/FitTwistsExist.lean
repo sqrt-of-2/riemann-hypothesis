@@ -319,8 +319,7 @@ lemma exists_isMainSummand_mainPair {D : Data P} {ℓ : ℕ} [ThePrime ℓ] {ι 
   refine exists_isMainSummand_of_isRepOfType ι (isLiftSetting_mainPair 1 hq) 1 (fun _ ↦ {0}) 1
     (isRepOfType_one _) (by simp) ?_
   -- the shifted jump is that of `isMainSummandWeights_mainPair`
-  obtain ⟨h_card, hz_large⟩ : Fintype.card (RankOneIndex q.z) = 2 * q.z ∧ 2 ≤ q.z :=
-    hq.hasLiftRank
+  obtain ⟨h_card, hz_large⟩ : Fintype.card (RankOneIndex q.z) = 2 * q.z ∧ 2 ≤ q.z := hq.hasLiftRank
   have h_weight (v : D.Φ) : q.negWeight v - q.z + 2 * q.z / 2 = q.negWeight v := by
     grind [q.le_negWeight v]
   have h_shift : ((1 : ℕ) - (2 * q.z - 1 : ℕ) : ℤ) / 2 = 1 - q.z := by lia

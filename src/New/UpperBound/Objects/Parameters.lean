@@ -902,8 +902,7 @@ lemma paramsCorrespond_neg_gridParam_insert_first {j : ℕ} {P : Parameters} (D 
       (D.isParam_gridParam τ z (o := i + 1) (j := j) (by lia) (.inr rfl)).neg_signs
   have h_large : (D.gridCentres τ z).IsParam (gridBlocks i 0 (j + 1)) ((-1) ^ i)
       (D.gridParam z i 0 (j + 1) τ) := D.isParam_gridParam τ z (by lia) (.inr rfl)
-  have h_centre : .inr i ∈ (D.gridCentres τ z).centres :=
-    inr_mem_disjSum.2 (mem_range.2 (by lia))
+  have h_centre : .inr i ∈ (D.gridCentres τ z).centres := inr_mem_disjSum.2 (mem_range.2 (by lia))
   rw [gridWeight_not, gridWeight_not]
   exact h_small.isBlockRule_insert_of_down h_large
     (gridBlocks_succ_right_eq_insert_first i 0 j) (D.isSeparated_gridCentres τ z)

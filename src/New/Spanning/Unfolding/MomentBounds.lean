@@ -70,8 +70,7 @@ lemma secondMoment_singleton {V : Type} [NormedAddCommGroup V]
     (A : S.Classes → S.ResidueGL → S.Classes → V) (σ : S.ResidueGL) :
     secondMoment A {σ} = ∑ c : S.Classes, ∑ c' : S.Classes,
       ‖A c σ c'‖ ^ 2 / S.unipotentCovolume ^ 2 :=
-  sum_congr rfl fun c _ ↦ sum_congr rfl fun c' _ ↦
-    sum_eq_single_of_mem σ (by simp) (by simp)
+  sum_congr rfl fun c _ ↦ sum_congr rfl fun c' _ ↦ sum_eq_single_of_mem σ (by simp) (by simp)
 
 /-- The second moment of a family of blocks over a set `Ω` is the sum of its second moments at the
 elements of `Ω`. -/

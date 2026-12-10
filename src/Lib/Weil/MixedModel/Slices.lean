@@ -537,8 +537,7 @@ lemma IntegralFrame.stdDatum_blocks (A : IntegralFrame F m n b) (G : Matrix a (b
   have hL : (k * A.dualK + l * A.dualL + w * A.dualI) * A.L = l := by
     simp [Matrix.add_mul, Matrix.mul_assoc, h_blocks.dualK_mul_L, h_blocks.dualL_mul_L,
       h_blocks.dualI_mul_L]
-  simp only [stdDatum, A.isIntMatrix_iff_blocks (k * A.dualK + l * A.dualL + w * A.dualI),
-    mul_fromCols,
+  simp [stdDatum, A.isIntMatrix_iff_blocks (k * A.dualK + l * A.dualL + w * A.dualI),
     A.blocks_mul_K k l w, hI, hL]
 
 /-- Orthogonality of characters: the integral of `t ↦ h.ψ (c * t)` over `O` is `1` if `c` lies in

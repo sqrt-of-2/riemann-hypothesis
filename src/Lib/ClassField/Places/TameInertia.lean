@@ -81,11 +81,7 @@ namespace Cohomology
 /-- For `s` in inertia and a unit `w` of `A`, `s • w / w ≡ 1` modulo the maximal ideal. -/
 lemma valuation_smul_div_sub_one_lt_one (hs : s ∈ inertiaGroup Γ A) {w : Ω} (hw : A w = 1) :
     A (s • w / w - 1) < 1 := by
-  have hw_ne : w ≠ 0 := by
-    simp_all only [ne_eq]
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all
+  have hw_ne : w ≠ 0 := fun h ↦ by simp_all
   obtain ⟨-, h_frob⟩ := hs
   simpa [div_sub_one hw_ne, hw] using h_frob w
 
@@ -103,11 +99,7 @@ lemma inertia_fixes_root_of_unit (hs : s ∈ inertiaGroup Γ A) (hn : A.valuatio
 /-- If `n` is a unit of `A` and `y ^ n = π`, then `y ≠ 0` and `n ≠ 0`. -/
 lemma ne_zero_of_tame_root (hn : A.valuation n = 1)
     (hy : y ^ n = algebraMap k Ω π) : y ≠ 0 ∧ NeZero n := by
-  have n_ne : n ≠ 0 := by
-    simp_all only [ne_eq]
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all
+  have n_ne : n ≠ 0 := fun h ↦ by simp_all
   exact ⟨by rintro rfl; simpa [n_ne] using hy.symm, ⟨n_ne⟩⟩
 
 include hs hn hy
@@ -173,14 +165,7 @@ lemma Cohomology.exists_inertia_smul_eq_of_orbit_subset {x y : Ω} {T : Finset �
   have ⟨x_ne, val_ne⟩ : x ≠ 0 ∧ A.valuation x ≠ 1 := by
     cases n with
     | zero => simp_all
-    | succ n => simp_all only [Subtype.forall, ne_eq]
-                apply And.intro
-                · apply Aesop.BuiltinRules.not_intro
-                  intro a
-                  simp_all
-                · apply Aesop.BuiltinRules.not_intro
-                  intro a
-                  simp_all
+    | succ n => exact ⟨fun h ↦ by simp_all, fun h ↦ by simp_all⟩
   have orbit_sub : orbit (inertiaGroup Γ A) x ⊆ T := forall_mem_range.mpr h_orbit
   -- `A.valuation x ^ #orbit` is a power of `A.valuation π = A.valuation x ^ n`, so `n` divides the
   -- orbit size.
@@ -296,9 +281,7 @@ lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq_one (hπ : IsUniformizer A π.va
     exact IsPGroup.exists_card_dvd_pow fun g ↦ ⟨1, g.ind' (by simp [← mk_pow, hP])⟩
   obtain ⟨y₁, rfl⟩ := exists_pow_nat_eq y (n ^ M)
   rw [← pow_mul] at hy
-  have hN : A.valuation ↑(n ^ M * n) = 1 := by
-    simp_all only [Subtype.forall, ne_eq, pow_eq_zero_iff', not_and, Decidable.not_not, not_imp,
-        Nat.cast_mul, Nat.cast_pow, map_mul, map_pow, one_pow, mul_one]
+  have hN : A.valuation ↑(n ^ M * n) = 1 := by simp [hn]
   obtain ⟨y₁_ne, ⟨N_ne⟩⟩ := ne_zero_of_tame_root hN hy
   -- An `r` that fixes `y₁` fixes every `x` in the fixed field of `f.ker`, so by Galois theory it
   -- lies in `f.ker`.

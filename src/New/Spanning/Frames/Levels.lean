@@ -734,8 +734,7 @@ lemma floorMeasure_ne_zero (l : ℕ) : F.floorMeasure l ≠ 0 := by
   obtain hl | rfl | hl : l < 𝔰.n ∨ l = 𝔰.n ∨ 𝔰.n < l := lt_trichotomy l 𝔰.n
   · -- the measure maps onto a non-zero quadric measure
     have h_map := measurePreserving_orbitPoint (F := F) ⟨l, hl⟩
-    have h_quadric : F.floorQuadricMeasure ⟨l, hl⟩ ≠ 0 := by
-      simp (disch := fun_prop) [NeZero.ne]
+    have h_quadric : F.floorQuadricMeasure ⟨l, hl⟩ ≠ 0 := by simp (disch := fun_prop) [NeZero.ne]
     exact (Measure.map_ne_zero_iff h_map.aemeasurable).1 (h_map.map_eq ▸ h_quadric)
   · rw [floorMeasure_top]
     exact NeZero.ne F.measureH

@@ -204,8 +204,7 @@ lemma existsUnique_lift_thickening :
 
 /-- The unique `ℤ_p`-algebra map from `ℚ̄_p` to the thickening that lifts the structure map
 `ℚ̄_p → ℂ_p → R[1/p]` along `thickeningProj`. -/
-def uniqueLift : PadicAlgCl p →ₐ[ℤ_[p]] c.Thickening :=
-  c.existsUnique_lift_thickening.exists.choose
+def uniqueLift : PadicAlgCl p →ₐ[ℤ_[p]] c.Thickening := c.existsUnique_lift_thickening.exists.choose
 
 lemma thickeningProj_uniqueLift (z : PadicAlgCl p) :
     c.thickeningProj (c.uniqueLift z) = c.genericStructureMap z :=

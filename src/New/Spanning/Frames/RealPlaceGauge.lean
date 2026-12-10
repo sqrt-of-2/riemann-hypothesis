@@ -125,8 +125,7 @@ lemma dualColumnGaussian_succ_mul_heisenbergElem {a : Fin 𝔰.ϱ} {ν : 𝔰.G�
     ((TraceOne.heisenbergElem a (v, β) : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) *ᵥ
       Pi.single (eStar a) 1
   have col_free (i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}) : col i = v i := by
-    have h_ne (j : 𝔰.BesselIndex) (hj : floorOf j = a) : i.val ≠ j :=
-      fun h ↦ by grind
+    have h_ne (j : 𝔰.BesselIndex) (hj : floorOf j = a) : i.val ≠ j := fun h ↦ by grind
     simp only [col, heisenbergElem_mulVec_single_eStar]
     simp [inclMatrix_val_mulVec, i.property, h_ne (.inl a) rfl, h_ne (eStar a) rfl]
   have col_im : (col (.inl a)).im = (β : ℂ).im := by
@@ -150,8 +149,7 @@ lemma dualColumnGaussian_succ_mul_heisenbergElem {a : Fin 𝔰.ϱ} {ν : 𝔰.G�
   · congr 1
     · grind
     · rw [col_kept (.inl a) le_rfl, col_im]
-  · exact sum_congr rfl fun b hb ↦ by
-      rw [heisenbergElem_mulVec_single_eStar_of_lt (by grind)]
+  · exact sum_congr rfl fun b hb ↦ by rw [heisenbergElem_mulVec_single_eStar_of_lt (by grind)]
 
 /-- At the place `ℂ` the measure `heisenbergMeasure a` on the Heisenberg group of floor `a < ϱ` is
 the image of Lebesgue measure in `(v, r)` under the map to the Heisenberg element with vector `v`
@@ -908,8 +906,7 @@ lemma volume_le_of_subset_closedBall {W : Set ℂ} {t : ℝ} (ht : 0 < t)
     _ ≤ ENNReal.ofReal (36 / t) := by
         gcongr
         linarith only [pi_le_four]
-    _ = (ENNReal.ofReal (t / 36))⁻¹ := by
-        rw [← ofReal_inv_of_pos (by positivity), inv_div]
+    _ = (ENNReal.ofReal (t / 36))⁻¹ := by rw [← ofReal_inv_of_pos (by positivity), inv_div]
 
 /-- The Gram matrix `J₁` swaps `e_a` with `e*_a`, fixes the `x_i` and negates `z`. So it fixes a
 vector `w` with equal coordinates at `e_a` and `e*_a` and with coordinate `0` at `z`. -/

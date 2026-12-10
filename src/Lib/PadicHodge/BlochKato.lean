@@ -331,8 +331,7 @@ lemma isAdmissible_extensionRep {F : Filter Γ} (h : IsAdmissible ρ F) :
   -- Let `i` be the equivariant inclusion of `Bmax ⊗ T` in `Bmax ⊗ (T × C)`, and `y` a period
   -- whose coboundary is `1 ⊗ a x`. Then `1 ⊗ (l, x)` is the sum of `i (1 ⊗ l + y)`, which lies in
   -- the span of the invariants because `ρ` is admissible, and an element fixed by all of `Γ`.
-  have h_inl (g : Γ) (t : T) : inl ℤ_[p] T C (ρ g t) = extensionRep a g (inl ℤ_[p] T C t) := by
-    simp
+  have h_inl (g : Γ) (t : T) : inl ℤ_[p] T C (ρ g t) = extensionRep a g (inl ℤ_[p] T C t) := by simp
   let i : TensorProduct ℤ_[p] Bmax T →ₗ[Bmax] TensorProduct ℤ_[p] Bmax (T × C) :=
     periodTensorMap Bmax Bmax (inl ℤ_[p] T C)
   have h_image : i (1 ⊗ₜ l + y) ∈ span Bmax (fixedPeriods (extensionRep a) Bmax F) :=
@@ -360,11 +359,9 @@ lemma jump_extensionRep_le [Module.Finite R T] {γ : R →ₐ[ℤ_[p]] ℂ_[p]} 
   ext y
   -- The map `res f` is `f` composed with `inl`, so `f` vanishes on `T`. The difference `g y - y`
   -- lies in `T`, so `f y = χ(g) ^ (-u) • g • f y` near `1`, and by Tate's theorem `f y = 0`.
-  have h_vanish (t : T) : f.val (inl R T C t) = 0 :=
-    LinearMap.congr_fun (congrArg Subtype.val hf) t
+  have h_vanish (t : T) : f.val (inl R T C t) = 0 := LinearMap.congr_fun (congrArg Subtype.val hf) t
   have h_fix (g : Γ) : f.val (extensionRep a g y) = f.val y := by
-    have h_diff : extensionRep a g y - y = inl R T C (extensionRep a g y - y).fst := by
-      ext <;> simp
+    have h_diff : extensionRep a g y - y = inl R T C (extensionRep a g y - y).fst := by ext <;> simp
     grind
   -- Near `1`, `f y` is therefore fixed by the twisted Galois action of weight `u`.
   exact eq_zero_of_twist_fixed_nearOne Γ (neg_ne_zero.2 hu)
@@ -556,8 +553,7 @@ lemma IsPotentiallyCrystalline.holdsCorestrictions
   obtain ⟨s, s_one, -, s_mem⟩ := exists_coset_section U
   -- A coboundary of `V` is the image of a coboundary of `T`.
   have h_cob (x : T) : V.coboundary (q x) ∈ (h.reducedCocycle hj q_equivariant q_ker).range :=
-    ⟨⟨fun g : Γ ↦ ρ g x - x, coboundary_mem x⟩, Subtype.ext <| funext fun g ↦ by
-      simp_all⟩
+    ⟨⟨fun g : Γ ↦ ρ g x - x, coboundary_mem x⟩, Subtype.ext <| funext fun g ↦ by simp_all⟩
   refine ⟨q_surj.forall.2 h_cob, ?_⟩
   -- Let `y = q ∘ z` on `U`, with `1 ⊗ z g = g Y - Y`. With `u x g = (s x)⁻¹ g s (g⁻¹ x) ∈ U`, the
   -- Shapiro lift of `y` is `g ↦ (x ↦ s x • y (u x g))`, and its sum over `x` is the reduction of
@@ -644,8 +640,7 @@ lemma exists_pow_mul_coboundary_integral {ι : Type} [Fintype ι] [DecidableEq �
       have h_rhs :
           ∑ j : ι, thetaBdR (algebraMap ℤ_[p] BdRPlus (repMatrix ρ ε g i j) * toGp g • x j) =
             ∑ j : ι, algebraMap ℤ_[p] ℂ_[p] (repMatrix ρ ε g i j) * toGp g • thetaBdR (x j) :=
-        Finset.sum_congr rfl fun j _ ↦ by
-          simp
+        Finset.sum_congr rfl fun j _ ↦ by simp
       rw [h_rhs] at h_th
       rw [← h_th, norm_algebraMap']
     unfold M

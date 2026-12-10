@@ -123,8 +123,7 @@ noncomputable abbrev KummerChart.universalSide {F : Filter Γ}
     jumpSet := k.letterJumps ζ U
     embJumps := U
     inClass := ⟨h.isAdmissible.mono (by gcongr), h.mem_of_jump_ne_zero, h.isKilledBy_of_isWeilPair⟩
-    embJumps_subset := fun {g} {_} hg _ hu ↦
-      mem_insert_of_mem (mem_biUnion.2 ⟨g, by grind, hu⟩)
+    embJumps_subset := fun {g} {_} hg _ hu ↦ mem_insert_of_mem (mem_biUnion.2 ⟨g, by grind, hu⟩)
     -- the module of all crystalline cocycles, with the trivial action
     paramLattice := ⟨crysCocycles L.ρ, 1⟩
     cocycleMap := LinearMap.id

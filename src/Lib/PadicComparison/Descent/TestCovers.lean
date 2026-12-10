@@ -101,8 +101,7 @@ namespace PadicTest
 
 /-- The product ring of a p-adic test c is a test ring: reduced, absolutely integrally closed,
 and any a, b admit an idempotent e with a ∣ eb and b ∣ (1 − e)a. -/
-lemma isTest : IsTest c.ProdRing :=
-  IsTest.pi fun _ ↦ isTest_of_preValuationRing
+lemma isTest : IsTest c.ProdRing := IsTest.pi fun _ ↦ isTest_of_preValuationRing
 
 instance : IsAbsIntegrallyClosed c.ProdRing := c.isTest.toIsAbsIntegrallyClosed
 

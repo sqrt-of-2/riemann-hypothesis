@@ -252,8 +252,7 @@ lemma isTameAtLevel_quotientNatMap (h_tame : IsTameAtLevel σ p m) (N : ℕ) :
   have h_per (y : R) : IsPeriodicPt σ p y := by
     change σ^[p] y = y
     simp [← RingHom.coe_pow, h_tame.pow_eq_one]
-  have hq_pow : quotientNatMap σ N ^ p = 1 :=
-    ringHom_ext (RingHom.ext fun y ↦ (h_per y).map hq)
+  have hq_pow : quotientNatMap σ N ^ p = 1 := ringHom_ext (RingHom.ext fun y ↦ (h_per y).map hq)
   exact h_tame.of_semiconj _ hq hq_pow
 
 /-- Let `R` be profinite (`New.IsProfiniteRing`) and `σ` tame at level `m`. Then some
@@ -430,8 +429,7 @@ lemma IsTameAtLevel.hilbert90_gl_of_isArtinianRing (h_tame : IsTameAtLevel σ p 
     ∃ k : GL n R, ∃ W : Matrix n n R, c * k.val.map σ = k ∧ k.val = 1 + m • W := by
   let : IsArtinianRing R := hart
   rw [twistedNorm_eq_tau] at hc
-  obtain ⟨k, W, h_fix, h_level⟩ :=
-    h_tame.toTauCeti.exists_mul_map_eq_of_twistedNorm_eq_one c hY hc
+  obtain ⟨k, W, h_fix, h_level⟩ := h_tame.toTauCeti.exists_mul_map_eq_of_twistedNorm_eq_one c hY hc
   exact ⟨k, W, congrArg Units.val h_fix, h_level⟩
 
 /-- Hilbert 90 for `GL n` at level `m`. Let `R` be Artinian or profinite, and let `σ` be tame at
@@ -472,8 +470,7 @@ lemma IsTameAtLevel.hilbert90_gl (h_tame : IsTameAtLevel σ p m)
   · -- apply `L` to the equations `hk`: `L` fixes the constant `c` and commutes with `σ`
     have h_const : L (fun N ↦ (GeneralLinearGroup.map (π N) c).val) = c :=
       ext fun i j ↦ Λ.commutes (c i j)
-    have h_σ : L (fun N ↦ (k N).val.map (q N !)) = (L fun N ↦ (k N).val).map σ :=
-      ext fun i j ↦ hΛ _
+    have h_σ : L (fun N ↦ (k N).val.map (q N !)) = (L fun N ↦ (k N).val).map σ := ext fun i j ↦ hΛ _
     calc (c : Matrix n n R) * (L fun N ↦ (k N).val).map σ
         = L ((fun N ↦ (GeneralLinearGroup.map (π N) c).val) * fun N ↦ (k N).val.map (q N !)) := by
           simp_all
@@ -500,16 +497,7 @@ lemma IsTameAtLevel.hilbert90_unit (h_tame : IsTameAtLevel σ p m)
     ext i j
     simpa [c] using eq_add_of_sub_eq' hy
   have hc_norm : twistedNorm (GeneralLinearGroup.map σ) p c = 1 := by
-    simp_all only [RingHom.coe_pow, coe_diagGL, IsUnit.unit_spec, smul_of, c]
-    cases hR with
-    | inl h =>
-      ext i j : 2
-      simp_all only [twistedNorm_diagGL, IsUnit.unit_spec, RingHom.coe_pow, diagonal_apply_eq, Units.val_one,
-        one_apply_eq]
-    | inr h_1 =>
-      ext i j : 2
-      simp_all only [twistedNorm_diagGL, IsUnit.unit_spec, RingHom.coe_pow, diagonal_apply_eq, Units.val_one,
-        one_apply_eq]
+    rcases hR with h | h <;> ext <;> simp_all [c, twistedNorm_diagGL]
   obtain ⟨k, W, hk, hW⟩ := h_tame.hilbert90_gl hR c hc_val hc_norm
   -- `k` is a `1 × 1` matrix, so its determinant is its only entry
   refine ⟨k.det, ?_, ?_⟩

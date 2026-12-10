@@ -442,8 +442,7 @@ lemma fockInner_detTwist_pos {κ : Sort*} (d : C → κ) {P : MvPolynomial C ℂ
   -- The determinant of `z` is positive and of modulus one, so the twist `det z ^ γ` is `1`.
   have h_det : (z : Matrix R R ℂ).det = 1 := by
     simpa using Complex.eq_coe_norm_of_nonneg hz_pos.det_pos.le
-  suffices h_pos : 0 < fockInner (polyVector ε' P) (realWeil (f z) (polyVector ε' P)) by
-    simp_all
+  suffices h_pos : 0 < fockInner (polyVector ε' P) (realWeil (f z) (polyVector ε' P)) by simp_all
   -- The diagonal blocks of `f z` are positive, so `(complexLinearPart (f z))⁻¹ = b * bᴴ`.
   have h_nonneg : 0 ≤ complexLinearPart (f z) := by
     have h_proj (η : C → ℤˣ) : 0 ≤ posProj η := by simp [le_iff, posProj, apply_ite]

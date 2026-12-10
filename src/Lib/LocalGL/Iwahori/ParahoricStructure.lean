@@ -106,10 +106,7 @@ lemma permGL_mem_intGL : permGL σ ∈ intGL n O := ⟨permGL σ, by
 lemma diagGL_mul_permGL (t : n → Rˣ) (σ : Perm n) :
     diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by
   ext i j : 2
-  simp_all only [val_mul, coe_diagGL, MonoidHom.coe_toHomUnits, permMatrixHom_apply, diagonal_mul, toMatrix_apply,
-    toPEquiv_apply, Perm.coe_inv, Option.mem_def, Option.some.injEq, mul_ite, mul_one, mul_zero, Function.comp_apply,
-    mul_diagonal, ite_mul, one_mul, zero_mul]
-  grind
+  by_cases h : i = σ j <;> simp [Equiv.symm_apply_eq, h]
 
 /-- The diagonal matrices in the RH and Tau Ceti conventions agree. -/
 lemma diagGL_eq_tauCeti (t : n → Rˣ) : diagGL t = TauCeti.diagGL t :=
@@ -157,13 +154,7 @@ def residuePreimage (H : Subgroup (GL n (IsLocalRing.ResidueField 𝒪[F])))
     OpenSubgroup (GL n F) where
   toSubgroup :=
     ((H.comap (intGL.map (residue 𝒪[F]))).map (intGL n 𝒪[F]).subtype).copy {g ∈ intGL n 𝒪[F] | P g}
-      (by
-        simp_all only [ne_eq, Subtype.forall, Subgroup.coe_map, Subgroup.subtype_apply, Subgroup.coe_subtype,
-          Subgroup.coe_comap]
-        ext x : 1
-        simp_all only [Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage, SetLike.mem_coe, Subtype.exists, exists_and_left,
-          exists_prop, exists_eq_right_right]
-        grind)
+      (by ext; simp [e, and_comm])
   isOpen' := by
     -- It contains the open subgroup of integral matrices congruent to `1`, whose residue `1`
     -- lies in `H`.

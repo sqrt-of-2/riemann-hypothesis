@@ -598,8 +598,7 @@ lemma pull_eq_of_picClass_eq [Finite H] (h_const : HasConstFunctions A.hom)
   choose U hU U_coord using h.theta_law
   choose U' hU' U'_coord using h'.theta_law
   -- By `hη`, `T ∘ U' m s` and `U m s ∘ T` lift the same map `A ⟶ A'`, so they are proportional.
-  choose b hb using fun m s ↦
-    hT.exists_comp_eq_smul_comp h_const (hη s) (hU m s) (hU' m s)
+  choose b hb using fun m s ↦ hT.exists_comp_eq_smul_comp h_const (hη s) (hU m s) (hU' m s)
   -- Moving `T` to the right gives the scalar `b 1 s * b (-1) 0` on both sides.
   have h_transfer (s : H) (v : N'.H0 R) :
       T (U' 1 s (U' (-1) 0 v)) = U 1 (s + s) (T (U' (-1) 0 (U' 1 s v))) := by

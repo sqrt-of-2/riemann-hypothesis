@@ -117,8 +117,7 @@ lemma New.Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj {G n : Typ
     simp [mul_assoc]
   have h_conj (k : ℕ) : R (γ * φ ^ k) = R (φ ^ k * γ ^ q ^ k) := by
     simpa [map_mul, map_pow] using (h_semiconj.pow_left_pow_pow k).eq.symm
-  have h_mul : u γ * u φ = u φ * u γ ^ q := by
-    simpa [map_mul, map_pow] using u_congr (h_conj 1)
+  have h_mul : u γ * u φ = u φ * u γ ^ q := by simpa [map_mul, map_pow] using u_congr (h_conj 1)
   let w (p : Fin (card n) × Fin (card n)) : G := φ ^ (p.fst : ℕ) * γ ^ (p.snd : ℕ)
   have h_span : Submodule.span O (range (u ∘ w)) = ⊤ := by
     simpa [Function.comp_def, w, map_mul, map_pow] using

@@ -299,8 +299,7 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
     simp only [← one_add_one_eq_two, map_add, map_one, star_sub, star_one]
     grind
   have hnorm := spectrum.norm_le_norm_of_mem hshift
-  have hlt : ‖(X - 1) + star (X - 1)‖ < 2 :=
-    (norm_add_le ..).trans_lt (by rw [norm_star]; linarith)
+  have hlt : ‖(X - 1) + star (X - 1)‖ < 2 := (norm_add_le ..).trans_lt (by rw [norm_star]; linarith)
   rw [Real.norm_eq_abs] at hnorm
   grind
 

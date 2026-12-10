@@ -323,8 +323,7 @@ lemma IsTraceNondeg.hasSemiprimeSpan (h : IsTraceNondeg r) :
   -- If `x * r g * x = 0`, then `x * r g` has square zero, so its trace is zero.
   refine fun x hx h_zero ↦ h x hx fun g ↦ ?_
   have h_sandwich : x * (r g).val * x = 0 := h_zero g
-  have h_square_zero : (x * (r g).val) ^ 2 = 0 := by
-    rw [sq, ← mul_assoc, h_sandwich, zero_mul]
+  have h_square_zero : (x * (r g).val) ^ 2 = 0 := by rw [sq, ← mul_assoc, h_sandwich, zero_mul]
   have h_nilpotent : IsNilpotent (x * (r g).val) := ⟨2, h_square_zero⟩
   exact (Matrix.isNilpotent_trace_of_isNilpotent h_nilpotent).eq_zero
 

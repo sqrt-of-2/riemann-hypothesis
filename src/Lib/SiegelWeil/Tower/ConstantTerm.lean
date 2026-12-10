@@ -167,8 +167,7 @@ lemma constTermAt_smul_k {ξ : E} (hξ : ξ ≠ 0) {f : 𝒮 (W'.hom V')} :
   -- The right side is the mean of a periodic function `F` over `𝔸 ^ n` modulo `E ^ n`.
   let F (y : Unit × n → 𝔸 E) : ℂ := A.homSlice V' (toAdele ξ • X.kAdelic) f
     ((X.homTarget W).iAdelic *ᵥ 0 + (X.homTarget W).kAdelic *ᵥ y)
-  have hF : IsContPeriodic (ratVectors E (Unit × n)) F :=
-    (X.homTarget W).isContPeriodic_along_k _ 0
+  have hF : IsContPeriodic (ratVectors E (Unit × n)) F := (X.homTarget W).isContPeriodic_along_k _ 0
   have h_mean : θ (W.hom V) (lineTerm A X true (toAdele ξ) f) =
       quotMean (ratVectors E (Unit × n)) F := Splitting.zeroTerm_apply _ 0
   -- Substitute `y ↦ ξ • yᴴ`, which is onto as `ξ ≠ 0` and keeps rational points.
@@ -311,8 +310,7 @@ def radicalHomeomorph : RadicalCoord E r ≃ₜ radicalSubgroup X :=
   (isClosedEmbedding_radicalPoint X).toHomeomorph
 
 /-- The measure on the radical that corresponds to the additive Haar measure on its coordinates. -/
-def radicalHaar : Measure (radicalSubgroup X) :=
-  (volume.prod addHaar).map (radicalHomeomorph X)
+def radicalHaar : Measure (radicalSubgroup X) := (volume.prod addHaar).map (radicalHomeomorph X)
 
 /-- The measure `radicalHaar X` is a left Haar measure on the radical. -/
 instance isHaarMeasure_radicalHaar : IsHaarMeasure (radicalHaar X) := by
@@ -420,8 +418,7 @@ def splittingLine : Submodule E (r' → E) := E ∙ X.k.col ()
 
 /-- The rational points of the stabiliser of the isotropic line `splittingLine X`, as a subgroup of
 the adelic unitary group of `V'`. -/
-def lineStabilizer : Subgroup (G E t') :=
-  (stabilizer (U V'.J) (splittingLine X)).map V'.ratEmbed
+def lineStabilizer : Subgroup (G E t') := (stabilizer (U V'.J) (splittingLine X)).map V'.ratEmbed
 
 /-- The rational stabiliser of the isotropic line of `X` consists of the rational points (`V'.Γ`)
 that multiply the vector `X.kAdelic` spanning the line by a unit of `E`. -/

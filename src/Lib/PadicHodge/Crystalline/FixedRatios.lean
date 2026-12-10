@@ -274,8 +274,7 @@ lemma Period.exists_pow_mul_eq_wittFq_mul_of_mul_eq {f : ℕ+} {b b' : Bmax} {α
       algebraMap Ainf BdR (algebraMap (WittFq f) Ainf w₀)) :
     ∃ r : ℕ, ∃ w : WittFq f, p ^ r * b = (w : Ainf) * b' := by
   -- with `w₁ = p ^ r * u` for a unit `u`, `h_mul` gives `p ^ r * α = u⁻¹ * w₀`
-  obtain ⟨r, u, rfl⟩ : ∃ (r : ℕ) (u : (WittFq f)ˣ), w₁ = p ^ r * u :=
-    w₁.exists_eq_pow_p_mul' hw₁
+  obtain ⟨r, u, rfl⟩ : ∃ (r : ℕ) (u : (WittFq f)ˣ), w₁ = p ^ r * u := w₁.exists_eq_pow_p_mul' hw₁
   have hα : (p : BdR) ^ r * α =
       algebraMap Ainf BdR (algebraMap (WittFq f) Ainf (↑u⁻¹ * w₀)) := by
     rw [map_mul, map_mul, ← h_mul, mul_left_comm, ← map_mul, ← map_mul,

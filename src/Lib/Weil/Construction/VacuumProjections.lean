@@ -122,9 +122,7 @@ lemma finHeisenbergOp_finHeisenbergOp (x y : n → 𝔸f E) (f : 𝒮 V) :
       selfDualAddChar E (star traceOneAdele * star y ⬝ᵥ x) * semichar (x + y) := by
     rw [← semichar_add]
     ac_rfl
-  simp only [finHeisenbergOp, _root_.smul_apply, map_smul, rho_finVec_rho_finVec,
-    smul_smul,
-    h_scalar]
+  simp [finHeisenbergOp, _root_.smul_apply, rho_finVec_rho_finVec, smul_smul, h_scalar]
 
 /-- The operator `finHeisenbergOp x` preserves the inner product `dataInner` of `𝒮 V`. -/
 lemma dataInner_finHeisenbergOp (x : n → 𝔸f E) (f f' : 𝒮 V) :
@@ -565,8 +563,7 @@ lemma omega_projOn {g : G E s} (hg : ∀ w ∈ S, g.snd.atPlace w ∈ localIntGL
   let k : Gf E n := componentOn n S g.snd
   let F (y : n → 𝔸f E) : 𝒮 V := V.finHeisenbergOp (idem S.conjClosure • y) (V.ω g f)
   have hk_int : k ∈ stdLevel E n :=
-    (mem_stdLevel_iff_of_supportedOn componentOn_mem_supportedOn).2 fun w hw ↦ by
-      simp_all
+    (mem_stdLevel_iff_of_supportedOn componentOn_mem_supportedOn).2 fun w hw ↦ by simp_all
   have h_lattice : (k : Matrix n n (𝔸f E)).mulVec ⁻¹' stdLattice E n = stdLattice E n := by
     ext y
     simpa [mem_integralBox, mem_stdLattice] using
@@ -692,8 +689,7 @@ places and Δ_f = `New.finMultiplier`. -/
 lemma omega_vacElem {g : Gf E n} :
     V.ω g V.vacElem = finMultiplier g • V.ω g (V.projOn univ (V.ω ↑g⁻¹ V.vacElem)) := by
   -- `projOn_omega` for g⁻¹ and the set of all places gives P ω(g⁻¹)vac = Δ_f(g)⁻¹ vac.
-  have h_proj : V.projOn univ (V.ω ↑g⁻¹ V.vacElem) = (finMultiplier g)⁻¹ • V.vacElem := by
-    simp
+  have h_proj : V.projOn univ (V.ω ↑g⁻¹ V.vacElem) = (finMultiplier g)⁻¹ • V.vacElem := by simp
   simp [h_proj, smul_smul, finMultiplier_ne_zero]
 
 /-- For `x`, `y` in the standard lattice with `g y` also in the lattice, the vector

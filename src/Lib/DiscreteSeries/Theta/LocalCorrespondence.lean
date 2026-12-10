@@ -285,8 +285,7 @@ theorem IsMatch.exists_isMatchedPair_of_outer (hm : IsMatch T l l') {r r' : R} {
   obtain rfl : c₀ = c := hm.col_eq_of_isMatchedPair h_pair₀ h_pair
   -- By `h_dom` the weights of `r` and `r'` have the same sign.
   have h_same_sign : (T.relWeight l r').sign = (T.relWeight l r).sign := by grind
-  obtain ⟨c', h_pair', h_sign'⟩ :=
-    hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r') (by grind)
+  obtain ⟨c', h_pair', h_sign'⟩ := hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r') (by grind)
   have h_var : T.varSign (r', c') = T.varSign (r, c₀) :=
     Units.ext (h_sign'.trans (h_same_sign.trans h_sign.symm))
   exact ⟨c', h_pair', by simpa [pairSign, h_row] using h_var, by grind⟩
@@ -302,8 +301,7 @@ variable (T) (s : Equiv.Perm (ℤˣ × ℤˣ)) (w : ι → ℕ) (t : Fin (univ.s
 /-- The layer `t` for the heights `w` of the variables. Here `t` is a level below the largest height
 together with a pair of signs. The layer consists of the variables of height above that level whose
 signs `(ε r, ε' c)`, for row `r` and column `c`, are sent to that pair by `s`. -/
-abbrev Layer : Type :=
-  {x : ι // t.1 < w x ∧ s ((T.varEquiv.symm x).map ε ε') = t.2}
+abbrev Layer : Type := {x : ι // t.1 < w x ∧ s ((T.varEquiv.symm x).map ε ε') = t.2}
 
 /-- The row of a variable of the layer `t`. -/
 def layerRow (x : T.Layer s w t) : R := (T.varEquiv.symm x).1

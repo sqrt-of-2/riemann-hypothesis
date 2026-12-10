@@ -104,7 +104,8 @@ lemma exists_isComplexConj {w : InfinitePlace K} (hw : w.IsReal) :
   -- An extension `j` of the real embedding to `Ω` and its conjugate agree on `K`, so they differ
   -- by an element `c` of `Γ`.
   let j : Ω →+* ℂ := lift Ω w.embedding
-  have h_agree : j.comp (algebraMap K Ω) = (star j).comp (algebraMap K Ω) := by simp_all only [lift_comp_algebraMap, conjugate_comp, InfinitePlace.conjugate_embedding_eq_of_isReal, j]
+  have h_agree : j.comp (algebraMap K Ω) = (star j).comp (algebraMap K Ω) := by
+    simp [j, InfinitePlace.conjugate_embedding_eq_of_isReal hw]
   obtain ⟨c, hc⟩ := exists_apply_smul_eq_of_comp_algebraMap_eq Γ (K := K) j (star j) h_agree
   exact ⟨c, j, hc⟩
 
@@ -159,8 +160,7 @@ omit [TopologicalSpace Γ] in
 private lemma IsComplexConj.smul_mul_eq_one_of_pow_eq_one (hc : IsComplexConj c)
     {N : ℕ} (hN : N ≠ 0) {ζ : Ω} (hζ : ζ ^ N = 1) : (c • ζ) * ζ = 1 := by
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
-  have h_norm : ‖j ζ‖ = 1 :=
-    norm_eq_one_of_pow_eq_one (by rw [← map_pow, hζ, map_one]) hN
+  have h_norm : ‖j ζ‖ = 1 := norm_eq_one_of_pow_eq_one (by rw [← map_pow, hζ, map_one]) hN
   apply j.injective
   simp [hj, conj_mul', h_norm]
 
@@ -391,9 +391,7 @@ idele of the norm of `x`. -/
 lemma map_adeleNorm_principalIdele (x : Lˣ) :
     (principalIdele x).map (adeleNorm K L) = principalIdele (x.map (Algebra.norm K)) := by
   ext v : 3
-  simp_all only [coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, adeleNorm_algebraMap,
-    IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
-    IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion_ofCompletion]
+  simp
 
 /-- For a finite adele `y` of `L` and a finite place `v` of `K`, the `v`-component of the adelic
 norm of `y` is a limit, in the completion of `K` at `v`, of norms of elements of `L`. -/
@@ -405,8 +403,7 @@ lemma adeleNorm_mem_closure {y : 𝔸f L} {v : IsDedekindDomain.HeightOneSpectru
   have h_cont : Continuous fun y ↦ adeleNorm K L y v := (continuous_evalAt v).comp (by fun_prop)
   have h_on_L (x : L) : adeleNorm K L (algebraMap L (𝔸f L) x) v =
       algebraMap K (v.adicCompletion K) (Algebra.norm K x) := by
-        simp_all only [adeleNorm_algebraMap, IsDedekindDomain.FiniteAdeleRing.algebraMap_apply]
-        rfl
+    rw [adeleNorm_algebraMap]; rfl
   exact map_mem_closure h_cont (denseRange_algebraMap_finAdele y)
     (Set.mapsTo_range_iff.mpr fun x ↦ ⟨x, (h_on_L x).symm⟩)
 

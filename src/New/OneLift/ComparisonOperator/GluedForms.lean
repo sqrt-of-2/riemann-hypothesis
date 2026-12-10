@@ -726,7 +726,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
     rw [RingHom.map_mul, mul_assoc]
     by_cases hj : j ∈ S
     · simp_all
-    · simp only [hj, ↓reduceIte, Finset.piecewise, Pi.one_apply, map_one, mul_one]
+    · simp [hj]
   -- the vector whose norm is the gauge of `v` at `h`
   let w : WeylIndex l κ → ℂ_[p] :=
     schur κ (fun τ : NumberField.InfinitePlace E ↦ h⁻¹.val.val.map (φ τ)) *ᵥ ιₚ ∘ v
@@ -802,8 +802,7 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
       ⟨1, fun _ _ h ↦ (h (mem_univ _)).elim⟩ h_cols_small
   -- Move the action of `g⁻¹` into `cartanProduct` (`weylRep_mulVec_cartanProduct`) and split the
   -- power of `M` by blocks.
-  have hη : ιₚ ∘ η = ιₚ.comp conj ∘ star η :=
-    funext fun x ↦ congrArg ιₚ (star_star (η x)).symm
+  have hη : ιₚ ∘ η = ιₚ.comp conj ∘ star η := funext fun x ↦ congrArg ιₚ (star_star (η x)).symm
   rw [weylGauge, map_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2 (f := ιₚ), hη,
     weylRep_mulVec_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
   rw [denominatorExponent, sum_add_distrib, pow_add, mul_mul_mul_comm, cartanProduct_apply]

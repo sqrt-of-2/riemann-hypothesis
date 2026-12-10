@@ -435,8 +435,7 @@ lemma TotalH.bijective_of_two_triangles {K P I W B : Type*} [AddGroup K] [AddGro
   obtain ⟨h_inj, h_surj⟩ := h_bij
   -- As `d ∘ b` is onto, `d` is onto, so `e = 0` and `f` is injective; as `d ∘ b` is injective,
   -- `a = 0` and `c` is onto.
-  have h_e_zero : ∀ p, e p = 0 :=
-    h_surj.forall.2 fun w ↦ hde.apply_apply_eq_zero (b w)
+  have h_e_zero : ∀ p, e p = 0 := h_surj.forall.2 fun w ↦ hde.apply_apply_eq_zero (b w)
   have h_zero_of_db (w : W) (hw : d (b w) = 0) : w = 0 := (injective_iff_map_eq_zero _).1 h_inj w hw
   constructor
   · -- If `c (f x) = 0` then `f x = b w` with `d (b w) = d (f x) = 0`; so `w = 0` and `f x = 0`.
@@ -616,8 +615,7 @@ lemma exists_isTodaCancellation {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'} {δ : 
   let j : cokernel ι ⟶ S.X₃ := cokernel.desc ι (f ≫ S.g) (by simp [← reassoc_of% hβf])
   -- `τ = (α, κ ≫ T.f)` maps `c₂` to `T`: it lies over `β ≫ n` and restricts to `u` on the kernel.
   let τ : pushout δ' i ⟶ T.X₂ := pushout.desc α (κ ≫ T.f) hα
-  have hτ : τ ≫ T.g = cokernel.π (kernel.ι σ) ≫ β ≫ n := by
-    ext1 <;> simp [τ, hn, reassoc_of% hβ]
+  have hτ : τ ≫ T.g = cokernel.π (kernel.ι σ) ≫ β ≫ n := by ext1 <;> simp [τ, hn, reassoc_of% hβ]
   obtain ⟨u, hu⟩ : ∃ u : kernel σ ⟶ T.X₁, u ≫ T.f = kernel.ι σ ≫ τ :=
     hT.exact.lift' (kernel.ι σ ≫ τ) (by simp [hτ])
   let y : Z₀ ⟶ kernel σ := kernel.lift σ (z ≫ pushout.inr δ' i) (by simp [σ, hz])
@@ -1108,8 +1106,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
         change (v.1.down.val * (ε (R.obj c) (0, X')).val) • _ =
           (ε (R.obj c) (X - 1, 1)).val • _
         rw [mul_smul, ← hε, ← hε]
-        simpa only [zero_mul, add_zero, Prod.smul_mk, smul_eq_mul, mul_one, add_sub_cancel,
-          Prod.mk.injEq] using ⟨rfl, Units.mul_inv _⟩
+        simpa using ⟨rfl, Units.mul_inv _⟩
       obtain ⟨h_unit, h_point⟩ := eq_and_eq_of_smul_unimodularRow_eq h_rows
       have h_frame : v + F c (0, X') = F c (X - 1, 1) :=
         Prod.ext (ULift.down_injective h_unit)
@@ -1137,8 +1134,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
     refine freeAb.hom_ext fun c y ↦ ?_
     let y' : twoDiscs.obj c := ⟨y.fst, ⟨discTwist χ y.fst ≫ y.snd.down⟩⟩
     change (f.app c).hom (((oneSub (discTwist χ)).app c).hom (.of y)) = 0
-    have h_sub : ((oneSub (discTwist χ)).app c).hom (.of y) = .of y - .of y' :=
-      freeAb.desc_of ..
+    have h_sub : ((oneSub (discTwist χ)).app c).hom (.of y) = .of y - .of y' := freeAb.desc_of ..
     refine (congrArg (f.app c).hom h_sub).trans ?_
     refine (_root_.map_sub (f.app c).hom _ _).trans ?_
     refine (congrArg₂ (· - ·) (h_f_app c y) (h_f_app c y')).trans ?_

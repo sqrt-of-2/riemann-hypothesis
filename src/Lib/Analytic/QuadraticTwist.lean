@@ -751,8 +751,7 @@ lemma zero_density_legendreTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) 
   obtain ⟨h8, h_coprime⟩ := h_class d hd_prime.out hd_class
   have h_coprime' : (M ξ).Coprime d := h_coprime.of_dvd_left (hMN ξ)
   have h_level_le : (M ξ : ℝ) ≤ N := Nat.cast_le.mpr (le_of_dvd (NeZero.pos N) (hMN ξ))
-  have h_cond : (M ξ : ℝ) * d ≤ N * X :=
-    mul_le_mul h_level_le hd_le (Nat.cast_nonneg d) hN.le
+  have h_cond : (M ξ : ℝ) * d ≤ N * X := mul_le_mul h_level_le hd_le (Nat.cast_nonneg d) hN.le
   -- The `L`-functions of the two twists differ by Euler factors, which do not vanish at `s`.
   have h_level : ξ.legendreTwist d =
       ((ψ ξ).legendreTwist d).changeLevel (Nat.mul_dvd_mul_right (hMN ξ) d) := by
@@ -763,8 +762,7 @@ lemma zero_density_legendreTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) 
       LFunction_changeLevel _ _ (.inl (legendreTwist_ne_one _ d (by omega) h_coprime'))] at h_zero
     exact (mul_eq_zero.1 h_zero).resolve_right (prod_one_sub_mul_prime_cpow_ne_zero _ (by linarith))
   have h_cond' : (M ξ : ℝ) * d ≤ T ^ 2 := h_cond.trans hT.ge
-  have h_one : (1 : ℝ) ≤ M ξ := by
-    exact_mod_cast (Nat.succ_le_iff.mpr (NeZero.pos (M ξ)))
+  have h_one : (1 : ℝ) ≤ M ξ := by exact_mod_cast (Nat.succ_le_iff.mpr (NeZero.pos (M ξ)))
   have hd_floor : d ≤ ⌊T ^ 2⌋₊ := Nat.le_floor
     ((le_mul_of_one_le_left (by positivity) h_one).trans h_cond')
   exact mem_biUnion.2 ⟨ξ, mem_univ ξ, mem_filter.2 ⟨mem_Ioc.2 ⟨hd_pos, hd_floor⟩,

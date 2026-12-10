@@ -58,8 +58,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] {ι : Type*} {ρ ρ' : ℚ≥0}
 lemma norm_coe_le_one (x : intQpBar ℓ) : ‖x.val‖ ≤ 1 := x.property
 
 /-- The valuation `v = ellVal` of an element of `ℚ̄_ℓ` is `⊤` if and only if the element is `0`. -/
-lemma ellVal_eq_top_iff {x : PadicAlgCl ℓ} : ellVal x = ⊤ ↔ x = 0 := by
-  simp [ellVal]
+lemma ellVal_eq_top_iff {x : PadicAlgCl ℓ} : ellVal x = ⊤ ↔ x = 0 := by simp [ellVal]
 
 /-- The valuation `v = ellVal` of `0 ∈ ℚ̄_ℓ` is `⊤`. -/
 lemma ellVal_zero : ellVal (0 : PadicAlgCl ℓ) = ⊤ := ellVal_eq_top_iff.2 rfl
@@ -206,8 +205,7 @@ lemma exists_eq_C_mul_map_residue_ne_zero (g : (intQpBar ℓ)[X]) :
     · exact dvd_iff_ellVal_le.2 (h_min i hi)
     · simp [notMem_support_iff.1 hi]
   obtain ⟨q, hq⟩ : C (g.coeff k) ∣ g := (C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd
-  have h_one : q.coeff k = 1 :=
-    mul_left_cancel₀ (mem_support_iff.1 hk) (by grind)
+  have h_one : q.coeff k = 1 := mul_left_cancel₀ (mem_support_iff.1 hk) (by grind)
   refine ⟨g.coeff k, q, hq, support_nonempty.1 ⟨k, by simp [h_one]⟩, le_antisymm ?_ ?_⟩
   · exact le_iInf fun i ↦ (dvd_iff_ellVal_le.1 (h_dvd i)).trans le_self_add
   · simpa using gaussVal_le_coeff (ρ := 0) g k

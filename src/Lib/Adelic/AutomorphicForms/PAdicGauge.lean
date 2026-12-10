@@ -443,8 +443,7 @@ lemma norm_map_stdClassSum_gramForm_le {κ : InfinitePlace E → ℕ → ℕ} (K
     rw [← sqrt_mul (h_nonneg N _)]
     refine le_sqrt_of_sq_le ?_
     calc ‖σ ((N : ℚ)⁻¹ • gramForm u v)‖ ^ 2
-      _ = (N : ℝ)⁻¹ ^ 2 * ‖gramForm (σ' ∘ u) (σ ∘ v)‖ ^ 2 := by
-        simp [h_map, Rat.smul_def, mul_pow]
+      _ = (N : ℝ)⁻¹ ^ 2 * ‖gramForm (σ' ∘ u) (σ ∘ v)‖ ^ 2 := by simp [h_map, Rat.smul_def, mul_pow]
       _ ≤ (N : ℝ)⁻¹ ^ 2 * (weylNormSq (σ ∘ v) * weylNormSq (σ' ∘ u)) := by gcongr
       _ = _ := by simp only [Rat.smul_def, Rat.cast_inv, Rat.cast_natCast]; ring
   let m (c : DoubleCosets (stdSpace E n).Γf K) : ℕ := Nat.card (classAut (stdSpace E n).Γf K c.out)
@@ -762,8 +761,7 @@ lemma _root_.New.gramForm_mem_embValRing {g : Gf E n} {u v : WeylIndex n κ → 
   let a (τ : InfinitePlace E) : GL n ℂ_[l] :=
     GeneralLinearGroup.map (adeleExtension (weightEmbedding j.ιₚ τ)) g.val
   let G : Matrix (WeylIndex n κ) (WeylIndex n κ) ℂ_[l] := weylGramOver
-  let x : WeylIndex n κ → ℂ_[l] :=
-    weylRep κ e (fun τ ↦ transposeGL (a τ)) *ᵥ j.ιₚ.comp conj ∘ u
+  let x : WeylIndex n κ → ℂ_[l] := weylRep κ e (fun τ ↦ transposeGL (a τ)) *ᵥ j.ιₚ.comp conj ∘ u
   let y : WeylIndex n κ → ℂ_[l] := weylRep κ e a⁻¹ *ᵥ j.ιₚ ∘ v
   have hx : ‖x‖ ≤ 1 := by
     change weylGauge (ι := ⟨j.ιₚ.comp conj⟩) κ e g u ≤ 1 at hu
@@ -806,8 +804,7 @@ lemma norm_nsmul_inner_le_one {A : ℕ}
     ‖j.ιₚ (A • inner ℂ φ φ')‖ ≤ 1 := by
   -- Every term of the class sum is integral, and `A` clears the weights `1 / #classAut`.
   rw [inner_eq_stdClassSum]
-  exact smul_classSum_mem (embValRing (ι := j)) hA fun g ↦
-    gramForm_mem_embValRing j (hφ g) (hφ' g)
+  exact smul_classSum_mem (embValRing (ι := j)) hA fun g ↦ gramForm_mem_embValRing j (hφ g) (hφ' g)
 
 end Sizes
 

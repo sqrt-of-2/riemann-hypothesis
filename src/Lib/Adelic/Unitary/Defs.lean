@@ -65,8 +65,7 @@ variable {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n] [Decidabl
 place. -/
 lemma matrix_ext_evalAt {m n : Type*} {M N : Matrix m n (𝔸f E)}
     (h : ∀ u : FinPlace E, M.map (evalAt u) = N.map (evalAt u)) : M = N :=
-  Matrix.ext fun i j ↦
-    DFunLike.ext _ _ fun u ↦ by simpa [evalAt_apply] using congr_fun₂ (h u) i j
+  Matrix.ext fun i j ↦ DFunLike.ext _ _ fun u ↦ by simpa [evalAt_apply] using congr_fun₂ (h u) i j
 
 /-- The ring homomorphism 𝔸 → ℂ taking an adele of E to its component at the infinite place v;
 in `𝔸 E` every infinite component is a complex number. -/
@@ -79,8 +78,7 @@ lemma matrix_ext_𝔸 {m n : Type*} {M N : Matrix m n (𝔸 E)}
     (h_inf : ∀ v : InfinitePlace E, M.map (evalInf v) = N.map (evalInf v))
     (h_fin : M.map (RingHom.snd (InfinitePlace E → ℂ) (𝔸f E)) =
       N.map (RingHom.snd (InfinitePlace E → ℂ) (𝔸f E))) : M = N :=
-  Matrix.ext fun i j ↦
-    Prod.ext (funext fun v ↦ congr_fun₂ (h_inf v) i j) (congr_fun₂ h_fin i j)
+  Matrix.ext fun i j ↦ Prod.ext (funext fun v ↦ congr_fun₂ (h_inf v) i j) (congr_fun₂ h_fin i j)
 
 /-- The homomorphism sending g in GL_n(E_w) to the element of GL_n(𝔸_f) with component g at w
 and 1 at the other places. -/

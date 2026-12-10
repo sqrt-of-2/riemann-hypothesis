@@ -1130,13 +1130,11 @@ private lemma New.Variety.cup_rel_eq_map_of_isLocalSymbol {k : Type} [Field k] [
   let p := pointMap (a.prod b).point
   let Q := U.preimage p
   let Z := (offPoints {z}).preimage p
-  let restrict : relFreeAb Q ⟶ relFreeAb Z :=
-    relFreeAb.map (𝟙 (reprBy _)) fun K _ h ↦ hU K h
+  let restrict : relFreeAb Q ⟶ relFreeAb Z := relFreeAb.map (𝟙 (reprBy _)) fun K _ h ↦ hU K h
   let toPoint : relFreeAb Z ⟶ relFreeAb (offPoints {z}) := relFreeAb.map p ξ_local.2.1
   let toSymbol : relFreeAb Z ⟶ relFreeAb (unimodular (k := k) (d := d + 1)) :=
     relFreeAb.map (pointMap ⟨G⟩) ξ_local.1.preimage_fieldLocus_not.le
-  have h_local : ξ.map toPoint = symbolClass.map toSymbol :=
-    ξ_local.2.2.trans (one_smul _ _)
+  have h_local : ξ.map toPoint = symbolClass.map toSymbol := ξ_local.2.2.trans (one_smul _ _)
   have h_comp : ξ.map (restrict ≫ toPoint) = symbolClass.map (restrict ≫ toSymbol) :=
     (HodgeH.map_comp restrict toPoint ξ).trans
       ((congrArg (fun w : HodgeH (relFreeAb Z) (d + 1) ↦ w.map restrict) h_local).trans

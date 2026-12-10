@@ -200,8 +200,7 @@ lemma exists_above :
   -- since its contraction to the integers of `K` is `v`.
   let u : FinPlace L := ⟨(centerPrime Ω A).under (𝓞 L), inferInstance,
     Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot _⟩
-  have hu : IsPlaceOver A u := fun x ↦
-    (mem_centerPrime (x := algebraMap (𝓞 L) (𝓞 Ω) x)).symm
+  have hu : IsPlaceOver A u := fun x ↦ (mem_centerPrime (x := algebraMap (𝓞 L) (𝓞 Ω) x)).symm
   exact ⟨u, hu, hu.isPlaceOver_below.unique h⟩
 
 /-- When `A` lies over `v`, `A n < 1` holds for a natural number `n` if and
@@ -337,8 +336,7 @@ lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
     .principal {g | ∃ A : ValuationSubring Ω, IsPlaceOver A v ∧ g ∈ inertiaGroup Γ A}
   suffices h_lim : l ≤ nhds 1 from
     Filter.Eventually.mono (h_lim (hU.mem_nhds U.one_mem)) fun v hv A hA σ hσ ↦ hv ⟨A, hA, hσ⟩
-  refine le_nhds_of_unique_clusterPt fun g hg ↦
-    (faithful (𝓞 K)).eq_of_smul_eq_smul fun x : 𝓞 Ω ↦ ?_
+  refine le_nhds_of_unique_clusterPt fun g hg ↦ (faithful (𝓞 K)).eq_of_smul_eq_smul fun x : 𝓞 Ω ↦ ?_
   -- If a cluster point `g` moves an integer `x`, so do all `σ` near `g`, in the same way.
   by_contra hx
   refine hg.frequently ((isLocallyConstant_smul (x : Ω)).eventually_eq g) ?_
@@ -504,8 +502,7 @@ lemma valuation_comap_placeOfEmbExtension_isEquiv :
 
 /-- The extension of `σ` to the finite adeles of `E`: take the component at the prime
 `New.placeOfEmb σ`, then apply `New.placeOfEmbExtension σ`. -/
-def adeleExtension : 𝔸f E →+* F :=
-  (placeOfEmbExtension σ).comp (evalAt (placeOfEmb σ))
+def adeleExtension : 𝔸f E →+* F := (placeOfEmbExtension σ).comp (evalAt (placeOfEmb σ))
 
 @[simp]
 lemma adeleExtension_algebraMap (x : E) : adeleExtension σ x = σ x :=

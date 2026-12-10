@@ -113,8 +113,7 @@ lemma lineIdele_divStar_pow (b : Fin s) :
 lemma eq_rev_iff {b : Fin s} : b = b.rev ↔ 2 * b.val + 1 = s := by grind
 
 /-- Show `s` is odd when some element `b : Fin s` equals `b.rev`. -/
-lemma odd_of_eq_rev {b : Fin s} (hb : b = b.rev) : Odd s :=
-  ⟨b.val, (eq_rev_iff.1 hb).symm⟩
+lemma odd_of_eq_rev {b : Fin s} (hb : b = b.rev) : Odd s := ⟨b.val, (eq_rev_iff.1 hb).symm⟩
 
 /-- Show two elements `b, b' : Fin s` equal to their own reverses are equal. -/
 lemma eq_of_eq_rev {b b' : Fin s} (hb : b = b.rev) (hb' : b' = b'.rev) : b = b' := by grind
@@ -528,8 +527,7 @@ lemma exists_place_generates_of_notMem_latticeMinus :
     ∃ w : FinPlace E, (w ∈ P ∨ star w ∈ P) ∧ ∀ z ∈ Y.latticePlus 1,
       ∃ c ∈ Ô E, (idem {w} : 𝔸f E) • (z - c • y) ∈ Y.latticeMinus 1 := by
   -- At a place `w` where the middle coordinate of `y` has a pole, it divides that of `z`.
-  let coord (x : ι → 𝔸f E) (b : Fin s) : 𝔸f E :=
-    (lineIdele a u b)⁻¹.val * x (Y.indexEquiv (.inr b))
+  let coord (x : ι → 𝔸f E) (b : Fin s) : 𝔸f E := (lineIdele a u b)⁻¹.val * x (Y.indexEquiv (.inr b))
   have h_plus (x : ι → 𝔸f E) : x ∈ Y.latticePlus 1 ↔ Y.stringProj x = x ∧
       ∀ b : Fin s, (if b = b.rev then algebraMap E (𝔸f E) N else 1) * coord x b ∈ Ô E :=
     hL.mem_latticePlus_iff hπ

@@ -373,13 +373,7 @@ variable {A : Type*} [CommRing A] (R : Subring A) {l m : Type*} {n : Type*} (M N
 /-- The R-module R^n of vectors in A^n with all entries in R. -/
 def intVectors (n : Type*) : Submodule R (n → A) where
   carrier := {v : n → A | ∀ i : n, v i ∈ R}
-  add_mem' := by
-    intro a b a_1 a_2
-    simp_all only [Set.mem_ofPred_eq, Pi.add_apply]
-    intro i
-    apply AddMemClass.add_mem
-    · simp_all only
-    · simp_all only
+  add_mem' ha hb i := add_mem (ha i) (hb i)
   zero_mem' := by simp
   smul_mem' := by simp_all [mul_mem, R.smul_def]
 
@@ -534,8 +528,7 @@ then `L * X` is invertible. Multiplying `L` on the left by its inverse undoes `X
 lemma HasLeftInv.of_map_mul_eq_one {S : Type*} [CommRing S] [Fintype k]
     (f : R →+* S) [IsLocalHom f] {X : Matrix n k R} (L : Matrix k n R)
     (h : L.map f * X.map f = 1) : HasLeftInv X := by
-  have hu : IsUnit (L * X) := (Matrix.isUnit_map_iff f _).1 <| by
-    simp_all
+  have hu : IsUnit (L * X) := (Matrix.isUnit_map_iff f _).1 <| by simp_all
   exact ⟨hu.unit⁻¹.val * L, by rw [Matrix.mul_assoc, hu.val_inv_mul]⟩
 
 /-- A rectangular matrix has a left inverse exactly when its image under a surjective local ring
@@ -673,8 +666,7 @@ section
 omit [StarRing A]
 
 /-- The negative of a matrix with integral entries has integral entries. -/
-lemma IsIntMatrix.neg (hM : IsIntMatrix R M) : IsIntMatrix R (-M) :=
-  fun i j ↦ R.neg_mem (hM i j)
+lemma IsIntMatrix.neg (hM : IsIntMatrix R M) : IsIntMatrix R (-M) := fun i j ↦ R.neg_mem (hM i j)
 
 /-- Adding `ϱ` hyperbolic planes respects inverses: if `T'` is a right inverse of `T`, then
 `T'.splitGram` is a right inverse of `T.splitGram`. -/

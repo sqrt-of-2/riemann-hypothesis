@@ -172,8 +172,7 @@ lemma pow_chain (S : Filling E 𝔰) :
     10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧ 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k := by
   have hn : 10 ^ 5 ≤ 𝔰.n := Nat.le_trans S.ten_pow_five_le_varrho (Nat.le_succ _)
   refine ⟨?_, ?_, ?_⟩
-  · calc 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 2 * 𝔰.n ^ 4 :=
-          Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hn 2)
+  · calc 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 2 * 𝔰.n ^ 4 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hn 2)
         _ = 𝔰.n ^ 6 := (Nat.pow_add 𝔰.n 2 4).symm
   · have hpos : 1 ≤ 𝔰.n ^ 6 := Nat.one_le_pow _ _ 𝔰.ϱ.succ_pos
     calc 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 6 * 15 := by lia
@@ -798,6 +797,22 @@ def termsOfLink (Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E))
   {γ : S.G E | S.termDisc γ ≠ 0 ∧ link γ = Λ}
 
 export IsAdmissible (one_le_abs_realM abs_realM_le N_le)
+
+/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible`, which give `1 ≤ |κ_v| ≤ b ^ 23` for
+`κ_v = S.realM v` and `b = S.b`. At the infinite place `v` of the CM field `E`, the scale factors
+`S.basisScale v` of the normalised basis at two vectors of the frame differ in norm by a factor at
+most `b ^ (23 ϱ)`. -/
+lemma norm_basisScale_besselFrame_le [S.IsAdmissible] (v : InfinitePlace E) (a k : Fin (𝔰.ϱ + 1)) :
+    ‖S.basisScale v (𝔰.besselFrame a)‖ ≤
+      S.b ^ (23 * 𝔰.ϱ) * ‖S.basisScale v (𝔰.besselFrame k)‖ := by
+  have hκ : 1 ≤ |S.realM v| := one_le_abs_realM v
+  have h_pow : |S.realM v| ^ (𝔰.ϱ - a) ≤ S.b ^ (23 * 𝔰.ϱ) * |S.realM v| ^ (𝔰.ϱ - k) :=
+    calc |S.realM v| ^ (𝔰.ϱ - a) ≤ |S.realM v| ^ 𝔰.ϱ := pow_le_pow_right₀ hκ (𝔰.ϱ.sub_le a)
+      _ ≤ S.b ^ (23 * 𝔰.ϱ) := by grw [abs_realM_le, pow_mul]
+      _ ≤ _ := le_mul_of_one_le_right (pow_nonneg (by linarith [S.one_le_b]) _) (one_le_pow₀ hκ)
+  simp only [basisScale_besselFrame, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs,
+    ← mul_div_assoc]
+  gcongr
 
 end Filling
 

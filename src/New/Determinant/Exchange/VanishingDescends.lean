@@ -223,8 +223,7 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_plane {k : ℕ} {W : Space E n s} 
   have h_left : planeConstantTerm 𝔠 V' A σ'
       (c' • detVector s' t' k (fun w ↦ (μ w - k).toNat) (liftFrame A X F)) y 1 g = 0 := by
     simp only [planeConstantTerm, h_zero c' (liftFrame A X F) _ h_int, integral_zero]
-  have hγ_ne : γ ≠ 0 :=
-    norm_pos_iff.1 ((mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm)
+  have hγ_ne : γ ≠ 0 := norm_pos_iff.1 ((mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm)
   grind
 
 /-- Descent along any positive number `j` of hyperbolic planes `H`. Let the hermitian space `W'`
@@ -257,8 +256,7 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_planes {k : ℕ} {W' : Space E n' 
   | succ j _ ih =>
     -- Descend to `(H ⊕ W, H ⊕ V)`, then remove the last plane.
     have h_card_σ : card (b ⊕ r) = card n := card_congr σ
-    let τ : b ⊕ (Unit ⊕ Unit) ⊕ r ≃ (Unit ⊕ Unit) ⊕ n :=
-      equivOfCardEq (by simp +arith [← h_card_σ])
+    let τ : b ⊕ (Unit ⊕ Unit) ⊕ r ≃ (Unit ⊕ Unit) ⊕ n := equivOfCardEq (by simp +arith [← h_card_σ])
     -- One plane raises each rank by two and each number of negative signs by one.
     have h_card_above : card ((Unit ⊕ Unit) ⊕ n) =
         2 * (k + negCount (Sum.elim (hyperbolicSigns Unit) s)) := by simp +arith [h_card, two_mul]

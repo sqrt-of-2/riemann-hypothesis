@@ -271,8 +271,7 @@ def lineProductMap [CharZero k] : projSpace k d ⊗ projSpace k 1 ⟶ projSpace 
     ext ⟨⟨v⟩, ⟨w⟩⟩
     refine mk_eq_mk_iff_exists_unit.mpr ⟨1, funext fun j ↦ ?_⟩
     cases j using Fin.cases <;>
-      simp only [one_smul, Function.comp_apply, cons_zero, cons_succ, map_mul, map_sum, map_sub,
-        map_natCast]
+      simp
 
 end New.Variety.projSpace
 
@@ -347,8 +346,7 @@ lemma New.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k
     simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, h_q]
   -- `y i` is integral over `k[X]`, so `φ (y i)` is integral over the image of `φ ∘ f = κ ∘ aeval w`
   have h_int (i : Fin N) : κ.toRingHom.IsIntegralElem (φ (y i)) := by
-    have h_comp : (φ.comp f).toRingHom.IsIntegralElem (φ (y i)) :=
-      (h_fin.to_isIntegral (y i)).map _
+    have h_comp : (φ.comp f).toRingHom.IsIntegralElem (φ (y i)) := (h_fin.to_isIntegral (y i)).map _
     rw [hφ] at h_comp
     exact .of_comp h_comp
   -- `A` is absolutely integrally closed, so elements integral over `κ` lie in its range
@@ -508,9 +506,7 @@ lemma New.Variety.CutsOutLocus.exists_map_mul_eq_map_near_prime {k ι G : Type} 
   -- (`h_conj`); these finitely many equations then hold in `A` after multiplication by `a ∉ m`.
   obtain ⟨K, _, _, _, κ, h_near⟩ := exists_geometric_point_near_prime (k := k) hA m
   have h_κ : κ u • κ.comp v₀ ∘ f ∘ X = κ.comp v₁ ∘ f ∘ X :=
-    funext fun j ↦ by
-      simpa only [Pi.smul_apply, Units.smul_def, smul_eq_mul, Function.comp_apply,
-        map_mul, AlgHom.comp_apply] using congrArg κ (congrFun hu j)
+    funext fun j ↦ by simpa [Pi.smul_apply, Units.smul_def] using congrArg κ (congrFun hu j)
   obtain ⟨τ, hτ⟩ := h_conj (κ.comp v₀) (κ.comp v₁) (κ u) h_κ
   have h_eq_κ (l : G × ι) : κ (v₁ (b l.fst l.snd)) = κ (u * v₀ (b (τ * l.fst) l.snd)) := by
     simpa only [Function.comp_apply, AlgHom.comp_apply, Pi.smul_apply, smul_eq_mul,

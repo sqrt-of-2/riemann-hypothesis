@@ -424,8 +424,7 @@ lemma diagonalPeriodForm_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : NodeF
   let u : stdLevel D.E (D.GridIndex false 0 0) := Rows.liftMod (g (false, 0, 0))
   have hu : (gridModulus ϑ).reductionGL u = g (false, 0, 0) := reductionGL_liftMod _
   obtain ⟨h_block, h_red⟩ := map_block_eq_blockGL (gridModulus ϑ).reduction (D.gridDiagEquiv 0) u 1
-  let u' : stdLevel D.E (D.GridIndex true 0 0) :=
-    ⟨U.block (D.gridDiagEquiv 0) (u.val, 1), h_block⟩
+  let u' : stdLevel D.E (D.GridIndex true 0 0) := ⟨U.block (D.gridDiagEquiv 0) (u.val, 1), h_block⟩
   have hu' : g (true, 0, 0) = (gridModulus ϑ).reductionGL u' := by
     refine hg_diag.trans (.trans ?_ h_red.symm)
     simp [← hu, Modulus.reductionGL]
@@ -602,8 +601,7 @@ lemma transposedChain_eq_sum {z : Bool} {b : ℕ} (hb : b ≤ D.m) :
         columnPointDatum z b (update S (columnEdge z 0 b) y) =
           edgePointDatum z b y * columnPointDatum z (b + 1) S := by
       rw [columnPointDatum, prod_eq_prod_Ico_succ_bot hb, update_self]
-      exact congrArg _ (columnPointDatum_congr fun i hi ↦ update_of_ne (fun h ↦ by
-        simp_all) _ _)
+      exact congrArg _ (columnPointDatum_congr fun i hi ↦ update_of_ne (fun h ↦ by simp_all) _ _)
     have h_map (S : EdgeTuple ϑ) (y : M) :
         (GridPath.column hb).formMap (update S (columnEdge z 0 b) y) z =
           (GridPath.column hb).formMap S z :=
@@ -874,8 +872,7 @@ lemma sum_firstPathDatum_mul {ϑ : D.MFoldTwist} (gInf : GInf D.E (D.gridSigns t
   intro periodAt
   set pathEdges : Finset (GridNode × GridNode) := (TwoGridPath.first D.m).edges
   have h_end (x : LevelCosets ϑ) (z : Bool) : x.family (z, 0, D.m) = 1 := by
-    have hne : ((z, 0, D.m) : GridNode) ≠ (true, 0, 0) := fun h ↦ by
-      grind
+    have hne : ((z, 0, D.m) : GridNode) ≠ (true, 0, 0) := fun h ↦ by grind
     rw [LevelCosets.family, update_of_ne hne, LevelCosets.out_zero, dite_eq_right (lt_irrefl _)]
   have h_diag (x : LevelCosets ϑ) :
       x.family (true, 0, 0) = blockInlGL (D.gridDiagEquiv 0) (x.family (false, 0, 0)) := by

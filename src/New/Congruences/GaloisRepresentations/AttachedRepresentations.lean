@@ -270,8 +270,7 @@ lemma exists_chosen_notMem_placesDividing :
   obtain ⟨i, hi⟩ : ∃ i : Fin 2, D.levelPrime i ≠ ℓ := D.levelPrime_injective.exists_ne ℓ
   obtain ⟨w, hw, hwi⟩ : D.ChosenPlace i := D.chosenEquiv i 1
   -- A place above both primes would have a residue field of two characteristics.
-  have h_off : w ∉ placesDividing D.E ℓ :=
-    fun hℓ ↦ hi ((w.natCast_prime_mem_iff_eq hwi).mp hℓ)
+  have h_off : w ∉ placesDividing D.E ℓ := fun hℓ ↦ hi ((w.natCast_prime_mem_iff_eq hwi).mp hℓ)
   exact ⟨w, i, hw, ⟨⟨i, hwi⟩, h_off⟩, D.q_eq_levelPrime hwi⟩
 
 variable {D ℓ} {R : AbsGal D →* GL n (PadicAlgCl ℓ)} {u : AbsGal D →* Matrix n n O}
@@ -362,8 +361,7 @@ lemma coeff_zero_mul_coeff_star {P : Parameters} {D : Data P} {n M : Type} [Fint
     simpa [σ, smul_left_inj, smul_smul, hf, h_top, hs, hu] using h_rel 1 k (by lia)
   have h_zero : (Q w).coeff 0 = (-1) ^ (k + 1) * (w.q : ℂ) ^ (k + k.choose 2) * s (k + 1) := by
     simp [hQs, h_card, Nat.choose]
-  have h_first : (Q w).coeff 1 = (-1) ^ k * (w.q : ℂ) ^ k.choose 2 * s k := by
-    simp [hQs, h_card]
+  have h_first : (Q w).coeff 1 = (-1) ^ k * (w.q : ℂ) ^ k.choose 2 * s k := by simp [hQs, h_card]
   have h_star : (Q (star w)).coeff k = -u 1 := by simp [hQu, h_card]
   grind
 
@@ -647,8 +645,7 @@ theorem IsRepOfType.twist_avatar {O : DescentPair D.E r n} {ϑ : D.Twist}
   let μ : Gal(Ω/D.E) →* (PadicAlgCl ℓ)ˣ := θ.avatar
   let μ₁ : GalRep ℓ D.E (Fin 1) := (GeneralLinearGroup.scalar (Fin 1)).comp μ
   have h_twist (g : Gal(Ω/D.E)) : (twistByChar μ R g).val = (μ g).val • (R g).val := rfl
-  have h_dual : IsConjSelfDual b (twistByChar μ R) :=
-    hR.toIsConjSelfDual.twist_avatar ha k' j hb
+  have h_dual : IsConjSelfDual b (twistByChar μ R) := hR.toIsConjSelfDual.twist_avatar ha k' j hb
   refine { toIsConjSelfDual := h_dual, local_conditions v hv A hA := ?_, labeled i A := ?_ }
   · obtain ⟨hR_fin, hR_jumps, hR_good⟩ :
         IsFiniteTypeAt R A ∧ HasJumpsAt R A J ∧ (v ∉ placesAboveM D → IsGoodAt R A) :=
@@ -662,8 +659,7 @@ theorem IsRepOfType.twist_avatar {O : DescentPair D.E r n} {ϑ : D.Twist}
     have hψ_v : ψ v = 1 := hψ_off v fun h_chosen ↦ hv_off h_chosen.mem_placesAboveM
     have hψ_star : ψ (star v) = 1 :=
       hψ_off (star v) fun h_chosen ↦ hv_off (star_mem_placesAboveM.1 h_chosen.mem_placesAboveM)
-    have h_unr : CharUnramifiedAt θ.character v :=
-      ha.charUnramifiedAt_toAlgebraic hψ_v hψ_star k' j
+    have h_unr : CharUnramifiedAt θ.character v := ha.charUnramifiedAt_toAlgebraic hψ_v hψ_star k' j
     obtain ⟨hμ_good : IsGoodAt μ₁ A, -⟩ := h_compat.isSphericalAbove_of_unramified h_unr hA
     exact (hR_good hv_off).twist h_twist hμ_good
   · -- Let `s` have tame exponent `y` at `A` over `w`, and let `u` be the label of `ψ w`.

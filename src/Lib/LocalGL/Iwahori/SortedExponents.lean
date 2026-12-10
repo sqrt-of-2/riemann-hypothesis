@@ -222,8 +222,7 @@ private lemma IsExponent.quadratic_relation_stepTorus {ξ : (Fin N → Fˣ) →*
   have hij : i < j := hcov.lt
   -- The order of `w i / w j` is `1`, so `IsExponent.apply_permGL_swap_diagGL_compactMean` turns the
   -- first term on the right into `l (s (U_w z))`.
-  have h_order : log (v (stepTorus ϖ j j / stepTorus ϖ j i).val) ≤ 1 := by
-    simp [stepTorus, hij, hϖ]
+  have h_order : log (v (stepTorus ϖ j j / stepTorus ϖ j i).val) ≤ 1 := by simp [stepTorus, hij, hϖ]
   rw [← hl.apply_permGL_swap_diagGL_compactMean hϖ hcov (stepTorus_mem_dominantTorus hϖ j) h_order
     z]
   -- The transvections `1 + c E_ji` with `c` integral fix `U_w z`.
@@ -472,8 +471,7 @@ private lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ
     ∀ᶠ n : ℕ in Filter.atTop, l (ρ (diagGL (s ^ n)) z) = 0 := by
   induction hz using span_induction with
   | zero => simp
-  | add z₁ z₂ _ _ h₁ h₂ =>
-    filter_upwards [h₁, h₂] with n h₁n h₂n using by simp_all
+  | add z₁ z₂ _ _ h₁ h₂ => filter_upwards [h₁, h₂] with n h₁n h₂n using by simp_all
   | smul a z _ h => filter_upwards [h] with n hn using by simp_all
   | mem z hz_mem =>
     -- Write `g = u t σ k` with `u` unitriangular and `k ∈ proIwahori`. For large `n`, `s ^ n`

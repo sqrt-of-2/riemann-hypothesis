@@ -217,8 +217,7 @@ lemma exists_hasHeckePolyAt {ϖ : (LocField w)ˣ} (he : IsEigenform f.val P)
   have B_g (y : ρ) (hy : y ∈ S) : B g y = B u y := by
     rw [hB.compactMean_adjoint, compactMean_eq_self y hy]
   have hg_ne : g ≠ 0 := fun hzero ↦ hu_ne <|
-    hexp.eq_zero_of_eq_zero_on_spherical hϖ hunr hξ_antitone fun y hy ↦ by
-      simp [← B_g y hy, hzero]
+    hexp.eq_zero_of_eq_zero_on_spherical hϖ hunr hξ_antitone fun y hy ↦ by simp [← B_g y hy, hzero]
   -- The Hecke eigenvalues are `e_j (ξ i ϖ) / q ^ (j (j - 1) / 2)`, with `e_j` elementary symmetric.
   let roots : Multiset ℂ := List.ofFn fun i : Fin (card n) ↦ (ξ i ϖ).val
   let t (j : ℕ) : ℂ := roots.esymm j / w.q ^ j.choose 2

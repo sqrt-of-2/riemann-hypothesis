@@ -221,8 +221,7 @@ lemma IsCuspidalAt.convIndicator_mul {hw : w.IsSplit} {K : Subgroup (Gf E n)}
   intro T hT_empty hT_univ t lift h_lift g
   induction b using MonoidAlgebra.induction_linear with
   | zero => simp
-  | add b b' hb hb' =>
-    simp [add_mul, finsum_add_distrib (Set.toFinite _) (Set.toFinite _), hb, hb']
+  | add b b' hb hb' => simp [add_mul, finsum_add_distrib (Set.toFinite _) (Set.toFinite _), hb, hb']
   | single x c =>
     simp [convIndicator_single_mul, ← mul_assoc, ← mul_finsum,
       ha T hT_empty hT_univ t lift h_lift (x⁻¹ * g)]

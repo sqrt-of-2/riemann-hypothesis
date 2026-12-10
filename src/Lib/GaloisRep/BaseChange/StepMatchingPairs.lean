@@ -503,8 +503,7 @@ lemma isMatchingPairAbove_of_mem_biInvariantPairs {μ : (𝔸f E)ˣ →* ℂˣ} 
     obtain ⟨i, rfl⟩ := h_surj.exists.1 (FinPlace.exists_gal_comap_eq h_below.symm)
     simp [Finset.prod_range, add_ite, h_unique hv, h_inj.eq_iff, twistedNorm_map_eq_prod,
       adeleMap_gal_pow, Polynomial.map_prod, adeleMap_apply, idem_apply]
-  obtain ⟨h_root, h_at⟩ :=
-    hμ.isNormRoot_of_one_side (n := n) rfl hμ_loc hV_side h_one h_dvd
+  obtain ⟨h_root, h_at⟩ := hμ.isNormRoot_of_one_side (n := n) rfl hμ_loc hV_side h_one h_dvd
   refine ⟨h_root, fun (γ a : Gf E' n) _ ha ↦ ?_⟩
   -- `a` is `γ` at `V` and `1` at `A`
   have h_off : a ∈ trivialOn n A ∧ γ⁻¹ * a ∈ trivialOn n V := by

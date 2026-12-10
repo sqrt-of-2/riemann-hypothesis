@@ -141,8 +141,7 @@ private def uniformisationOfIsPullbackAlong {Y : ThetaTori.PeriodMap D g ℓ V} 
     (h_pull : x.IsPullbackAlong (genericPt (O := O)) y) : Uniformisation y.groupScheme V :=
   { m.uniformisation with
     expMap := (genericPullSectionEquiv h_pull).symm.toAddMonoidHom.comp m.uniformisation.expMap
-    surjective :=
-      (genericPullSectionEquiv h_pull).symm.surjective.comp m.uniformisation.surjective
+    surjective := (genericPullSectionEquiv h_pull).symm.surjective.comp m.uniformisation.surjective
     eq_zero_iff := by simp [Uniformisation.eq_zero_iff]
     immersive z := by
       rw [atGeneric_symm_comp_expMap m h_pull]
@@ -397,8 +396,7 @@ lemma New.ThetaObject.TorusModel.mem_map_span_of_periodic
     have hw_β (i : D.dualTorsion) (z : W) (hz : a.θ z i ≠ 0) :
         (w () : y.lineBundle.H0 O).val i (.of ℂ) (atGeneric a.uniformisation.expMap z) =
           algebraMap O ℂ β * f z / a.θ z i := by simp_all
-    have h_eq : Λ (w ()) = β • ω :=
-      a.pullSections_eq_smul_of_theta hc0 v hv_eq ω hωf (w ()) β hw_β
+    have h_eq : Λ (w ()) = β • ω := a.pullSections_eq_smul_of_theta hc0 v hv_eq ω hωf (w ()) β hw_β
     obtain ⟨b, -, _j, i, h_ne⟩ := h_orbit _ (specMap (residue O) ≫ (a.uniformisation.expMap 0).left)
     exact h_ne (a.val_residue_translation_eq_zero_of_pullSections_eq_smul hc0 v hv_eq ω (w ())
       (h_nonunit (w ()) β h_eq) h_eq b i)
@@ -826,8 +824,7 @@ lemma eq_of_polarisationForm_eq {β β' : Matrix D.Index D.Index E}
     (h_form : ∀ y w : RealVectors E D.Index,
       polarisationForm D β y w = polarisationForm D β' y w) :
     β = β' := by
-  have hξ : D.ξ ≠ 0 := fun hξ_zero ↦ by
-    simpa [hξ_zero] using D.xi_im_pos_and_re_eq_zero v₀
+  have hξ : D.ξ ≠ 0 := fun hξ_zero ↦ by simpa [hξ_zero] using D.xi_im_pos_and_re_eq_zero v₀
   ext i j
   refine sub_eq_zero.mp ((traceForm_nondegenerate ℚ E).1 (β i j - β' i j) fun c ↦ ?_)
   simpa [hξ, mul_assoc, mul_comm c, sub_eq_zero] using

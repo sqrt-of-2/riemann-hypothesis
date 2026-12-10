@@ -59,8 +59,7 @@ lemma exists_GL_mul_inclMatrix {k : Type*} [Field k] {b : Matrix n r k}
   let e : (r → k) ≃ₗ[k] LinearMap.range (inclMatrix k ι).mulVecLin :=
     ofInjective _ (inclMatrix_mulVecLin_injective ι k)
   obtain ⟨g, hg⟩ := exists_linearEquiv_restrict_eq (e.symm ≪≫ₗ ofInjective b.mulVecLin h)
-  have h_apply (v : r → k) : g (inclMatrix k ι *ᵥ v) = b *ᵥ v := by
-    simpa [e] using (hg (e v)).symm
+  have h_apply (v : r → k) : g (inclMatrix k ι *ᵥ v) = b *ᵥ v := by simpa [e] using (hg (e v)).symm
   refine ⟨.mk'' g.toMatrix' (by simp [← coe_det]), ?_⟩
   simp [ext_iff_mulVec, ← mulVec_mulVec, h_apply]
 

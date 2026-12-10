@@ -270,12 +270,7 @@ lemma HeckeChar.isHeckeOfType_finPart {n : NumberField.InfinitePlace E → ℤ} 
     let a : (𝔸 E)ˣ := .map (.inr (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (principalIdele x) *
       .map (.inl (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (x.map (.pi fun w ↦ Φ w))
     -- It is the image of `x` in the adeles.
-    have h_one : χ.val a = 1 := χ.property a ⟨x.val, by
-      simp_all only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, MonoidHom.inr_apply,
-        MonoidHom.inl_apply, Prod.mk_mul_mk, one_mul, mul_one, a]
-      obtain ⟨val, property⟩ := χ
-      simp_all only
-      rfl⟩
+    have h_one : χ.val a = 1 := χ.property a ⟨x.val, by aesop⟩
     simpa [a, h_inf, Circle.ext_iff, HeckeChar.finPart] using h_one
 
 end ToAlgebraic
@@ -406,8 +401,7 @@ theorem norm_baseChange_locIdele_of_valuation_eq_p {p : ℕ} [hp : Fact p.Prime]
       simpa [↓norm_adeleExtension_eq_iff] using hu
     · simp [hσ, ↓norm_adeleExtension_eq_iff]
   change ‖ι (μ.val (divStar (finIdeleIncl a)) : ℂ)‖ = _
-  have arch : ((divStar (finIdeleIncl a) : unitary (𝔸 E)) : 𝔸 E).fst = 1 :=
-    (unitary _).one_mem.2
+  have arch : ((divStar (finIdeleIncl a) : unitary (𝔸 E)) : 𝔸 E).fst = 1 := (unitary _).one_mem.2
   rw [h.norm_padic_eq_prod ι _ arch, sum_filter, sum_filter, ← sum_sub_distrib,
       ← Real.rpow_intCast, Int.cast_sum, Real.rpow_sum_of_pos hp0]
   -- The denominator of base change supplies the conjugate contribution with the opposite sign.

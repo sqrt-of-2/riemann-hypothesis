@@ -237,18 +237,8 @@ lemma one_le_pow_mul_norm_basisScale_div [S.IsAdmissible]
     (v : NumberField.InfinitePlace E) (a b : Fin (𝔰.ϱ + 1)) :
     1 ≤ S.b ^ (23 * 𝔰.ϱ) *
       ‖S.basisScale v (𝔰.besselFrame b) / S.basisScale v (𝔰.besselFrame a)‖ := by
-  have h_realM : 1 ≤ |S.realM v| := S.one_le_abs_realM v
-  have hN : (√S.N : ℂ) ≠ 0 := by simp [S.N_prime.ne_zero]
-  have h_quot : ‖S.basisScale v (𝔰.besselFrame b) / S.basisScale v (𝔰.besselFrame a)‖ =
-      |S.realM v| ^ (𝔰.ϱ - b) / |S.realM v| ^ (𝔰.ϱ - a) := by
-    rw [basisScale_besselFrame, basisScale_besselFrame, div_div_div_cancel_right₀ hN]
-    simp
-  rw [h_quot, ← mul_div_assoc, one_le_div₀ (by positivity)]
-  calc |S.realM v| ^ (𝔰.ϱ - a) ≤ (S.b ^ 23) ^ 𝔰.ϱ := by grw [Nat.sub_le, abs_realM_le]
-    _ ≤ S.b ^ (23 * 𝔰.ϱ) * |S.realM v| ^ (𝔰.ϱ - b) := by
-        rw [← pow_mul]
-        exact le_mul_of_one_le_right (pow_nonneg (zero_le_one.trans S.one_le_b) _)
-          (one_le_pow₀ h_realM)
+  rw [norm_div, ← mul_div_assoc, one_le_div₀ (norm_pos_iff.2 (S.basisScale_ne_zero v _))]
+  exact S.norm_basisScale_besselFrame_le v a b
 
 /-- Let `f = (e₁, …, e_ϱ, z)` be the frame. Suppose that `γ f` and `γ' f` differ only along the
 `e_x`, and that `γ f_b` and `γ' f_b` have the same coordinates along `e_x` for `x > a`. Then the

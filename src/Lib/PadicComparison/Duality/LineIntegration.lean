@@ -683,8 +683,7 @@ lemma isFiniteLerayHirsch_of_shortExact {X : ShortComplex (AbFunctor (TestOver A
   obtain ⟨h_bij₃, h_fin₃⟩ := h_good₃
   -- Finite: in the exact triangle, the group of `X.X₁` lies between those of `X.X₂` and `X.X₃`.
   obtain ⟨-, h_exact_sub, -⟩ := exact_triangle h (locConstAlong (𝟭 (TestOver A)))
-  have h_fin₁ : Finite (TotalH X.X₁ (locConstAlong (𝟭 (TestOver A)))) :=
-    finite_of_exact h_exact_sub
+  have h_fin₁ : Finite (TotalH X.X₁ (locConstAlong (𝟭 (TestOver A)))) := finite_of_exact h_exact_sub
   -- Bijective: five lemma in the rotated ladder, whose terms are those of `X.X₁` (shifted by one
   -- degree), `X.X₃` and `X.X₂`; it is applied degree by degree to the truncated maps.
   have h_trunc₁ : ∀ n : ℕ, Bijective (truncMap

@@ -155,8 +155,7 @@ private lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Grou
   obtain ⟨y, hyE⟩ := y
   obtain ⟨w, rfl⟩ := y.exists_nsmul (ne l)
   -- The `l`-th root `w` is fixed by every `frob i`, as the symbols vanish.
-  have h_frob (i : ι) : unitsRep (frob i) w = w :=
-    sub_eq_zero.mp (by grind)
+  have h_frob (i : ι) : unitsRep (frob i) w = w := sub_eq_zero.mp (by grind)
   -- So `c = z w - n • w` is an `N`-unit of the field of `U`, and `z y - n • y = l • c`.
   have h_mul :
       l • (unitsRep z w - n • w) =
@@ -564,8 +563,7 @@ lemma New.IsLargeLevel.SplitPlaces.fixes_sub_of_frobeniiDetectRoots {K ι : Type
     unitsRep g (unitsRep z x - 1 • x) = unitsRep z x - 1 • x := by
   -- `U` fixes `x`, so `g` and `z` commute on `x`, and `z` fixes the `l`-torsion element `g x - x`.
   obtain ⟨q, rfl⟩ := hlm
-  have hU : ∀ k ∈ U, unitsRep k x = x :=
-    hdetect x (by simpa [mul_nsmul] using nsmul_mem hx q) hφ
+  have hU : ∀ k ∈ U, unitsRep k x = x := hdetect x (by simpa [mul_nsmul] using nsmul_mem hx q) hφ
   have hswap : unitsRep g (unitsRep z x) = unitsRep z (unitsRep g x) := by
     -- Apply `z * g` to the fact that the commutator `⁅z, (g * z)⁻¹⁆ ∈ U` fixes `x`.
     have hcomm : unitsRep ⁅z, (g * z)⁻¹⁆ x = x := hU _ (hcentral (g * z)⁻¹)

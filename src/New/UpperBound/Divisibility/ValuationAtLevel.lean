@@ -326,8 +326,7 @@ lemma liftAtN_apply
     D.liftAtN ϑ j v Ψ φ = smoothFormRep (stdSpace D.E (D.X (j + 1))).embFin _ (D.diagPointN (j + 1))
       ((D.liftKernel ϑ j).lift (schrodingerOpAt Ψ v)
         (smoothFormRep (stdSpace D.E (D.X j)).embFin _ (D.diagPointN j)⁻¹ φ)) := by
-  simp only [liftAtN, LinearMap.coe_comp, Function.comp_apply, LinearMap.applyₗ_apply_apply,
-    ← (D.liftKernel ϑ j).lift_equivariant (D.diagPointN j), Representation.self_inv_apply]
+  simp [liftAtN, ← (D.liftKernel ϑ j).lift_equivariant (D.diagPointN j)]
 
 /-- The factor by which `Up` moves through the direct lift from `X_j` to `X_{j+1}`: the ratio of the
 values of `liftCharAtN` at `diag (1, …, 1, N)` on `X_j` and on `X_{j+1}`. -/
@@ -356,10 +355,7 @@ lemma liftLaw_liftAtN :
         D.charUnramifiedAt_rankTwist_of_N_mem _ _ _ w (natCast_level_mem _ hw)) _ r g
     rw [liftAtN_apply, liftAtN_apply, liftFn_comp_mul, ← inv_inv (inclGL b),
       D.lift_schrodingerOpAt_comp]
-    simp only [conjEmbedGL, MulEquiv.toMonoidHom_eq_coe, inv_inv, MonoidHom.coe_comp,
-      MonoidHom.coe_ofClass, Function.comp_apply, MulAut.conj_apply, map_mul, h_unr, map_inv,
-      inv_one, div_self', mul_apply_eq_comp, Representation.inv_self_apply, one_smul,
-      Representation.self_inv_apply]
+    simp [conjEmbedGL, h_unr]
   diagNInv_lastRowDatum φ := by
     rw [liftAtN_apply, liftAtN_apply, ← funext lastRowDatum_conj_diagNInv]
     simp only [lastRowDatum, D.lift_schrodingerOpAt_comp]
@@ -564,9 +560,7 @@ lemma omega_schrodingerOpAtN_directDatum (ϑ : D.TameChar) (j : ℕ) (v : (D.hom
     rw [← coe_units_inv (atPlaces _ _), ← map_inv, ← coe_units_inv b.val.val]
     rfl
   have h_right : a.val.val.val.map (evalPlaces _) = (atPlaces D.nonInducedPlaces a.val).val := rfl
-  simp only [coe_units_inv, Gf.coe_inv, Matrix.mul_assoc, vecToMatrix_matrixToVec, Matrix.map_mul,
-    h_left, h_right, map_mul, map_inv, atPlaces_embedGL, _root_.mul_inv_rev, inv_inv, Units.val_mul,
-    isUnits_det_units, mul_nonsing_inv_cancel_left, part]
+  simp [Matrix.mul_assoc, h_left, h_right, atPlaces_embedGL, _root_.mul_inv_rev, part]
 
 /-- **Direct lifts lose little.** For `j < m`, the direct datum at `Σ_N`, in bases of `L_j` and
 `L_{j+1}`, on a translate of the integral vacuum raises `N`-adic gauges from
@@ -646,8 +640,7 @@ lemma gaugeLe_compositeLift_at_N {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
   refine GaugeLe.restrictToY_of_diag D (D.map_adeleExtension_diagPoint _ _) fun g ↦ ?_
   calc _ = ‖ιₚ c‖ * weylGauge _ (D.lastEntry D.m) (g * D.diagPoint D.m D.piNPlaces)
           ((chainCombination ϑ Ψ direct D.m ψ).val g) := weylGauge_smul ..
-    _ ≤ D.N ^ (D.m * D.f * D.b) * D.N ^ ∑ _ ∈ Finset.range D.m, D.f * D.b := by
-      grw [h_direct g, hc]
+    _ ≤ D.N ^ (D.m * D.f * D.b) * D.N ^ ∑ _ ∈ Finset.range D.m, D.f * D.b := by grw [h_direct g, hc]
     _ = D.N ^ (2 * D.m * D.f * D.b) := by
       simp [← rpow_add (Nat.cast_pos.2 D.N_prime.pos), two_mul, add_mul, mul_assoc]
 

@@ -876,8 +876,7 @@ lemma volume_degreeSlab_le {D : ZMod N → ℝ} {B : ℝ} (h_deg : ∀ s : ZMod 
       exact (measure_mono h_subset).trans
         ((measurePreserving_flip.comp h_curry).measure_preimage_le _)
     _ = ∏ s : ZMod N, volume (block s) := volume_pi_pi block
-    _ ≤ ∏ _s : ZMod N, ‖B ^ k / k !‖ₑ :=
-        prod_le_prod fun s _ ↦ volume_sum_mem_Icc_le (h_deg s)
+    _ ≤ ∏ _s : ZMod N, ‖B ^ k / k !‖ₑ := prod_le_prod fun s _ ↦ volume_sum_mem_Icc_le (h_deg s)
     _ = ‖B ^ k / k !‖ₑ ^ N := by simp
 
 /-- There are at least `n ^ k / k !` monomials of degree `n` in `k + 1` variables. -/

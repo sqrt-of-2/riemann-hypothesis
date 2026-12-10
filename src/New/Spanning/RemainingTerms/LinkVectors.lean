@@ -231,8 +231,7 @@ lemma zFormIndex_injective : zFormIndex.Injective := by decide
 /-- The two pairs in the link of `γ` (the graph of `Υ_γ`) with the sources `-Υ_γ⁻¹ z⁺` (column
 `inl ()`) and `-z⁺` (column `inr ()`). -/
 def linkVectorPairs (γ : S.G E) : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Unit ⊕ Unit) E :=
-  (of fun a : Unit ⊕ Unit ↦
-    ((linkSourceEquiv γ).symm (-(linkVectors γ).col (zFormIndex a))).val)ᵀ
+  (of fun a : Unit ⊕ Unit ↦ ((linkSourceEquiv γ).symm (-(linkVectors γ).col (zFormIndex a))).val)ᵀ
 
 /-- Each column `(linkVectorPairs γ).col a` belongs to the link subspace `link γ`. -/
 lemma col_linkVectorPairs_mem (γ : S.G E) (a : Unit ⊕ Unit) : (linkVectorPairs γ).col a ∈ link γ :=

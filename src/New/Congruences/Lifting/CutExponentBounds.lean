@@ -188,8 +188,7 @@ def cutOrders (s η l : ℕ) : ℕ → ℤ → ℤ :=
 
 /-- The depth of the point at which a side rests when the walk meets a cut with a long gap: `r` at
 the level `t` of the pivot, `1` at the other levels below `l`, and `-u` beyond. -/
-def longGapDepth (l t r a : ℕ) (u : ℤ) : ℤ :=
-  if a = t then r else if a < l then 1 else -u
+def longGapDepth (l t r a : ℕ) (u : ℤ) : ℤ := if a = t then r else if a < l then 1 else -u
 
 /-- The steps that may be needed to deepen a point at `i` of a side whose far windows have the
 signs `σ`: two windows, around `0` and `∓ β`, at each of the first `2 J + 2` levels. -/
@@ -708,8 +707,7 @@ lemma _root_.New.Lift.KummerChart.Letter.hasSignBefore_or_isLongGap {T : k.Lette
   obtain ⟨t, ht_lt, ht_sign, ht_far⟩ :
       ∃ t < l, ε (i.stepBack t) ≠ ε (i.stepBack 0) ∧ η < β (i.stepBack t) + V := by
     simpa only [Letter.HasSignBefore, not_forall, not_or, not_le, exists_prop] using h_sign
-  obtain ⟨hk, hp, hb⟩ :=
-    h_unramified_or_constSign.resolve_right fun h_const ↦ ht_sign (h_const _ _)
+  obtain ⟨hk, hp, hb⟩ := h_unramified_or_constSign.resolve_right fun h_const ↦ ht_sign (h_const _ _)
   have ht_thick : T (i.stepBack t) := by grind
   have h_pivot : t + (J + 1) = l :=
     (h_thick_positions t ht_lt ht_thick).resolve_left fun ht_zero ↦ ht_sign (by simp_all)
@@ -848,8 +846,7 @@ lemma _root_.New.Lift.KummerChart.cutSizes_of_isUnramified {s β : k.Letter → 
   have hK_pos : 0 < K := Nat.pos_of_mul_pos_right (Nat.zero_lt_of_lt hGK)
   have hK_seven : K * 7 ≤ K * p := mul_le_mul_right hp K
   exact
-    { le_cost := by
-        grind
+    { le_cost := by grind
       cost_lt := by lia
       ramification_mul_le := by
         have hK_sq : K ≤ K * p ^ 2 := Nat.le_mul_of_pos_right K (by positivity)

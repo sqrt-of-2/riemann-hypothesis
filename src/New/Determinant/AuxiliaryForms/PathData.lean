@@ -376,8 +376,7 @@ lemma gridChar_det {n' : Type} [Fintype n'] [DecidableEq n'] (s : n' → ℤˣ) 
         ((gridModulus ϑ).reductionGL k).val.det := by
   refine (gridChar_hasWeight ϑ c l n).apply_det_eq_charOfTamePart (fun w hw ↦ ?_) _
   -- outside the modulus `w` is neither a chosen place nor in `ϑ.Q`, so the tame part is trivial
-  obtain ⟨hw_chosen, hw_twist⟩ : ¬D.IsChosen w ∧ w ∉ ϑ.Q := by
-    simpa [places_twistModulus] using hw
+  obtain ⟨hw_chosen, hw_twist⟩ : ¬D.IsChosen w ∧ w ∉ ϑ.Q := by simpa [places_twistModulus] using hw
   have h_one : TameChar.one.tamePart w = (1 : MulChar (ResField w) ℂ) := rfl
   cases c <;> simp [liftTamePart, TameChar.pow, hw_chosen, h_one, ϑ.tamePart_eq_one w hw_twist]
 
@@ -489,8 +488,7 @@ abbrev EdgeMatrix (e : GridNode × GridNode) : Type :=
 
 /-- A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist
 `ϑ`. -/
-abbrev EdgeTuple : Type :=
-  ∀ e, EdgeMatrix ϑ e
+abbrev EdgeTuple : Type := ∀ e, EdgeMatrix ϑ e
 
 /-- An invertible matrix modulo `𝔪` for each node. -/
 abbrev NodeFamily : Type := ∀ p : GridNode, GL (D.NodeIndex p) (gridModulus ϑ).ResidueRing

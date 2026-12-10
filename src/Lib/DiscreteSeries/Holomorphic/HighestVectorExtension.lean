@@ -90,8 +90,7 @@ theorem New.exists_expU_eq_maxCompactU (k : maxCompactU ε) :
   have h_normal : IsStarNormal A := isStarNormal_of_mem_unitary h_unitary
   have h_comm : Commute A (signMatrix ε) :=
     (DiscreteSeries.mem_blockDiagAlg_iff_commute.1 (mem_maxCompactU.1 k.property)).symm
-  have h_log_comm : Commute L (signMatrix ε) :=
-    h_comm.cfc (h_normal.commute_star_left h_comm) _
+  have h_log_comm : Commute L (signMatrix ε) := h_comm.cfc (h_normal.commute_star_left h_comm) _
   have h_skew : Lᴴ = -L := by
     dsimp only [L]
     rw [← star_eq_conjTranspose, ← cfc_star (R := ℂ), ← cfc_neg]
@@ -238,8 +237,7 @@ theorem eventually_exists_lowerMask_mul_borel {P Q : Set (Matrix n n ℂ)}
   let L := (lowerMask ε o).restrictScalars ℝ
   have h_mem (Z : Matrix n n ℂ) : 1 + L Z ∈ blockDiagAlg ε :=
     add_mem (one_mem _) (mem_blockDiagAlg.2 fun i j h_sign ↦ by simp [L, h_sign])
-  have h_idem (Z : Matrix n n ℂ) : lowerMask ε o (L Z) = lowerMask ε o Z := by
-    simp +contextual [L]
+  have h_idem (Z : Matrix n n ℂ) : lowerMask ε o (L Z) = lowerMask ε o Z := by simp +contextual [L]
   obtain ⟨ψ, ⟨hψ, hψ_one⟩, h_chart⟩ :=
     exists_borel_chart ε o L (E := fun Z ↦ 1 + Z) (.const_add 1 (hasStrictFDerivAt_id 0))
       (add_zero 1) h_mem h_idem
@@ -520,8 +518,7 @@ theorem coef_mul_triangular (h t : USign ε) (ht : IsBorelMatrix o t) :
     rw [Complex.ofReal_zero, sub_zero, one_mul, zero_smul, expU_zero, mul_one, diagChar]
     congr 1
     rw [exp_sum]
-    exact Finset.prod_congr rfl fun a _ ↦ by
-      rw [Complex.exp_intCast_mul, hθ, diagonal_apply_eq]
+    exact Finset.prod_congr rfl fun a _ ↦ by rw [Complex.exp_intCast_mul, hθ, diagonal_apply_eq]
   simp_all
 
 /-- Under the hypotheses of `New.HCParam.IsKHighest.coef_mul_triangular` (`x` highest of weight
@@ -574,8 +571,7 @@ lemma HCParam.IsKHighest.apply_lowerLiePart_zero (ho : o.Injective) {ρ : GlModu
   -- The signed adjoint is supported strictly above the diagonal within each sign block.
   have U_zero {i j : n} (h : ¬ (o i < o j ∧ ε' j = ε' i)) : U i j = 0 := by
     simp [U, signMatrix_mul_conjTranspose_mul_apply, h]
-  have U_block : U ∈ blockDiagAlg ε' :=
-    mem_blockDiagAlg.2 fun _ _ hij ↦ U_zero fun h ↦ hij h.2.symm
+  have U_block : U ∈ blockDiagAlg ε' := mem_blockDiagAlg.2 fun _ _ hij ↦ U_zero fun h ↦ hij h.2.symm
   have U_tri : U.BlockTriangular o := fun _ _ hij ↦ U_zero fun h ↦ hij.not_gt h.1
   have U_diag (a : n) : U a a = 0 := U_zero fun h ↦ lt_irrefl _ h.1
   have U_apply : ρ U x = 0 := by
@@ -617,8 +613,7 @@ theorem HCParam.IsKHighest.differentiableAt_coeffMap_expU (ho : o.Injective) {ρ
       LinearMap.flip_apply, ContinuousLinearMap.coe_coe, ← hx.apply_lowerLiePart_zero ho]
   have ray (Y : Matrix n n ℂ) (t : ℝ) :
       HasDerivAt (fun t : ℝ ↦ c (h * expU (v (t • Y))) x) (D (t • Y) Y) t := by
-    have v_smul (s : ℝ) : v (s • Y) = s • v Y :=
-      Subtype.ext (map_smul (lowerLiePart ε ε' o 0) s Y)
+    have v_smul (s : ℝ) : v (s • Y) = s • v Y := Subtype.ext (map_smul (lowerLiePart ε ε' o 0) s Y)
     simpa only [D_apply, v_smul] using hc h (v Y) x t
   exact (hasFDerivAt_of_rays (fun Z ↦ c (h * expU (v Z)) x) D D_cont ray).differentiableAt
 
@@ -820,9 +815,7 @@ lemma eventually_exists_isCircleFactorization (ho : o.Injective) {w : n → ℤ}
   let A (Z : Matrix n n ℂ) (s : ℂ) : Matrix n n ℂ :=
     1 + of fun i j ↦ s ^ (o i - o j).toNat * lowerMask ε o Z i j
   -- `A 0 s = 1`, so by compactness of the disc `A Z s ∈ P` holds on it for `Z` near `0`.
-  have A_one (s : ℂ) : A 0 s = 1 := Matrix.ext fun i j ↦ by
-    simp only [A, map_zero, Matrix.add_apply, of_apply, Matrix.zero_apply, mul_zero,
-      add_zero]
+  have A_one (s : ℂ) : A 0 s = 1 := Matrix.ext fun i j ↦ by simp [A]
   have hA_cont : Continuous (Function.uncurry A) :=
     continuous_const.add (continuous_matrix fun i j ↦
       (continuous_snd.pow _).mul
@@ -1051,8 +1044,7 @@ theorem circle_mean_weightMinors (ho : o.Injective) {u : Φ → n → ℤ}
     simpa only [Pi.one_apply, Matrix.mul_one, h_mat, diagChar_one, prod_const_one, one_mul]
       using h_at
   let weight (s : ℂ) : ℂ := (∏ τ, ∏ i, (s ^ o i) ^ u τ i)⁻¹ * q s
-  let lhs (t : ℝ) : ℂ :=
-    ∫ θ : UnitAddCircle, F' (fun τ ↦ d θ.toCircle * c τ t) * weight θ.toCircle
+  let lhs (t : ℝ) : ℂ := ∫ θ : UnitAddCircle, F' (fun τ ↦ d θ.toCircle * c τ t) * weight θ.toCircle
   let rhs (t : ℝ) : ℂ := q 0 * (∏ τ, weightMinors (u τ) (c τ t)) * F 1
   suffices h_path : lhs = rhs by
     simpa only [lhs, rhs, weight, on_path, c_one] using congrFun h_path 1

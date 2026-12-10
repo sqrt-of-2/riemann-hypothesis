@@ -333,8 +333,7 @@ lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
     exists_mk_smul_prod_range_pow_apply_eq h_prof hθ ht hg_fix hg_lev
   refine ⟨y, z, z', fun A _ _ _ _ B hB ↦ ?_⟩
   -- Evaluate at the root `B` of `Q`, through the map `f` from `O[X]/Q` to `A`.
-  let f : AdjoinRoot Q →ₐ[O] A :=
-    Quotient.liftₐ _ (aeval B) (by simp [mem_span_singleton', hB])
+  let f : AdjoinRoot Q →ₐ[O] A := Quotient.liftₐ _ (aeval B) (by simp [mem_span_singleton', hB])
   have hf (q : O[X]) : f (mk Q q) = q.aeval B := rfl
   refine ⟨?_, fun ht ↦ ?_, fun ht ↦ ?_, fun h_rel ↦ ?_⟩
   · rw [← hf, ← hf, hy_fix]

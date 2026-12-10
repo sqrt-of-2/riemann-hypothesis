@@ -129,8 +129,7 @@ abbrev normShift (_ : IsHermitianAction L B F β) : V → (V → ℂ) →ₗ[ℂ
 variable (L F) in
 /-- The lattice a⁻¹L: the additive subgroup of the vectors y of V with ay in L, where a acts
 through F. -/
-def divLattice (a : R) : AddSubgroup V :=
-  L.toAddSubgroup.comap (F a).toAddMonoidHom
+def divLattice (a : R) : AddSubgroup V := L.toAddSubgroup.comap (F a).toAddMonoidHom
 
 /-- The kernel a⁻¹L / L of multiplication by a on the torus V/L. The hermitian action
 provides the finite quotient instance. -/

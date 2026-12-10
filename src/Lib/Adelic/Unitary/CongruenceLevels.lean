@@ -246,10 +246,8 @@ lemma Variety.isOpen_congruenceGL_span (ha_ne : a ≠ 0) :
   -- `a Ô` is the image of the open set `Ô` under multiplication by the unit `a` of `𝔸f E`.
   have h_image : ((Ô E ∙ (a : 𝔸f E) : Submodule (Ô E) (𝔸f E)) : Set (𝔸f E)) =
       (fun x : 𝔸f E ↦ (a : 𝔸f E) • x) '' (Ô E : Set (𝔸f E)) := by
-        simp_all only [ne_eq, smul_eq_mul]
-        ext x : 1
-        simp_all only [SetLike.mem_coe, mem_span_singleton_iff_exists_mul, Set.mem_image]
-        grind
+    ext
+    simp [mul_comm, eq_comm]
   rw [h_image]
   exact (isUnit_algebraMap_finAdele ha_ne).isOpenMap_smul _ (isOpen_Ô (E := E))
 
@@ -597,8 +595,7 @@ level `New.levelOf` w H and character χ. -/
 noncomputable def levelRep {S : Type*} [Group S] (φ : S →* (i : ι) → GL n (ResField (w i)))
     (h : ∀ (s : S) (x : H), ∃ hx : (φ s)⁻¹ * x * φ s ∈ H, χ ⟨(φ s)⁻¹ * x * φ s, hx⟩ = χ x) :
     Representation A S (levelSpace π (levelOf w H) (χ.comp (levelOf.reduction w H))) where
-  toFun s :=
-    (π (liftResidue (φ s))).restrict fun _ hv ↦ map_liftResidue_mem_levelSpace (h s) hv
+  toFun s := (π (liftResidue (φ s))).restrict fun _ hv ↦ map_liftResidue_mem_levelSpace (h s) hv
   map_one' := by
     ext
     simp [apply_liftResidue_eq _ 1]

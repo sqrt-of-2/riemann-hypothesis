@@ -312,8 +312,7 @@ lemma New.Variety.UniversalFamily.GraphClosure.exists_point_act_eq {E : Type} [F
   obtain ⟨z, hz⟩ := datumPoint_eq_iff.mp hab
   obtain ⟨𝔫, h_point_eq⟩ := C.exists_level_point_eq
   exact ⟨⟨_, hz.mem_level.1⟩, h_point_eq
-    { mem_level := by
-        simp only [act, Subgroup.coe_inv, ← mul_assoc, mul_inv_cancel, one_mem]
+    { mem_level := by simp only [act, Subgroup.coe_inv, ← mul_assoc, mul_inv_cancel, one_mem]
       reflection_eq := hz.reflection_eq
       sub_mem_lattice := fun i ↦ by
         simp only [act, Pi.one_apply, map_one, one_smul]
@@ -326,7 +325,7 @@ private lemma New.Variety.datumPoint_act_eq_of_level {E : Type} [Field E] [CMBas
     (hg : h.val⁻¹ * g.val ∈ levelGU D.Index D.level ⊓ levelGU D.Index M) :
     U.datumPoint M (a.act g) = U.datumPoint M (a.act h) := by
   refine datumPoint_eq_iff.2 ⟨1, ?_, by simp only [act, ratConj, map_one, one_smul], fun i ↦ ?_⟩
-  · simpa only [act, map_one, mul_one, mul_inv_rev, mul_assoc, inv_mul_cancel_left] using hg
+  · simpa [act] using hg
   · rw [act, act, realVecAction, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _),
       Matrix.mulVecLin_apply, Matrix.one_mulVec, sub_self]
     simp
@@ -390,7 +389,7 @@ variable {E : Type} [Field E] [CMBase E] {R : Subalgebra (𝓞 E) E}
 
 private lemma ModuliPoint.act_eq_self {n : Type} [Fintype n] [DecidableEq n]
     (a : ModuliPoint E n ν) {g : GUPlus E n} (hg : g.val = 1) : a.act g = a := by
-  simp only [act, hg, mul_one, Pi.one_apply, map_one, one_smul]
+  simp [act, hg]
 
 private lemma ModuliPoint.act_mul {n : Type} [Fintype n] [DecidableEq n]
     (a : ModuliPoint E n ν) (g h : GUPlus E n) : (a.act g).act h = a.act (g * h) := by
@@ -667,7 +666,6 @@ lemma New.Variety.exists_model {E : Type} [Field E] [CMBase E]
                (comp_u (pt_deck i κ) 1 (one_mem_s i)).trans (congrArg (u i) (QuotientGroup.eq.mpr
                  (by rw [mul_one, mul_one, Subgroup.coe_inv, inv_inv]; exact κ.property)))
            tangent i g α a z μ h :=
-             (C i).isTangentPoly_localTerm_of_translate pt_u_one fun a ↦ by
-               rw [← assoc, h.2, hm]
+             (C i).isTangentPoly_localTerm_of_translate pt_u_one fun a ↦ by rw [← assoc, h.2, hm]
            congruence w hw i 𝔭 h𝔭 hs l f _ hq :=
              (C i).congruenceRelation hβ pt_u_one hw (hG _ hw) h𝔭 (fun A ↦ (hs A).2) hq }⟩

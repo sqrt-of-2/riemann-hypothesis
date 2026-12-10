@@ -627,8 +627,7 @@ lemma exists_totalTiedLength_le [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W 
     ∃ b : ℕ, ∀ {N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
       {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)},
       IsTiedPrimes ℓ S₀ V W N P₀ J x → (∀ v ∈ J, (x v).2 = 0) → totalTiedLength T ϖ e J x ≤ b := by
-  have h_dvd (k : ℕ) (hk : k ∈ Icc 1 e) : ϖ ^ k ∣ ℓ ^ M :=
-    (pow_dvd_pow ϖ (mem_Icc.1 hk).2).trans he
+  have h_dvd (k : ℕ) (hk : k ∈ Icc 1 e) : ϖ ^ k ∣ ℓ ^ M := (pow_dvd_pow ϖ (mem_Icc.1 hk).2).trans he
   -- The groups `Sel(∅)` are finite.
   have h_fin (i : ι) (k : ℕ) (hk : k ∈ Icc 1 e) :
       length O (selmerModule (T i).ρ (T i).places (T i).classRelations (QuotSpan (ϖ ^ k))) ≠ ⊤ :=

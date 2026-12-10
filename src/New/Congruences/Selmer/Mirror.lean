@@ -482,9 +482,9 @@ private lemma mirrorForm_self_eq_tameGenerator_mul (t : O) {h : Gal(Ω/E)}
     (cocycleKer _ hz_coc).inv_mem_iff.1 (T.apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer hp hz
       false)
   obtain ⟨hy₀, hy₀_conj⟩ := apply_first_tameGenerator_eq_zero_of_mem_dualSelmer hy
-  simp only [mirrorForm, map_mul, hz_coc, hz₀, hz₀_conj, hy.map_mul _ hγ₀ _ hU,
-    hy.map_mul _ hγ₀_conj _ hU_conj, hy₀, hy₀_conj, zero_add,
-    T.smul_eq_self_of_mem_reductionKer ha hγ₀, T.smul_eq_self_of_mem_reductionKer ha hγ₀_conj]
+  simp [mirrorForm, hz_coc, hz₀, hz₀_conj, hy.map_mul _ hγ₀ _ hU, hy.map_mul _ hγ₀_conj _ hU_conj,
+    hy₀, hy₀_conj, T.smul_eq_self_of_mem_reductionKer ha hγ₀,
+    T.smul_eq_self_of_mem_reductionKer ha hγ₀_conj]
 
 include hz in
 /-- Let `y` lie in the dual Selmer group and `z` in the tied Selmer group, and let `P ∉ R` with

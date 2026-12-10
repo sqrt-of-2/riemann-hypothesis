@@ -202,8 +202,7 @@ variable {K : Type*} [Field K] (exps : List ℤ) (a : K) (q : ℕ)
 
 /-- The product of the factors `1 - a ^ (±1) q ^ (-e)` over a list of integers `e` and both
 signs. -/
-def eulerFactor : K :=
-  (exps.map fun e ↦ ∏ ε : ℤˣ, (1 - a ^ (ε : ℤ) * (q : K) ^ (-e))).prod
+def eulerFactor : K := (exps.map fun e ↦ ∏ ε : ℤˣ, (1 - a ^ (ε : ℤ) * (q : K) ^ (-e))).prod
 
 /-- The Euler factor associated with an empty list of exponents is `1`. -/
 lemma eulerFactor_nil : eulerFactor [] a q = 1 := rfl

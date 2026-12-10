@@ -61,8 +61,7 @@ variable {R S : Type*} [Ring R] [Ring S] {σ : R →+* S} {m k : ℕ}
 /-- A ring map `σ` is a reduction modulo `m / k` if it kills every `x` with `k x ∈ m R`. Then a
 congruence `a ≡ b` modulo `m / k` implies `σ a = σ b`; `exists_isReductionMod` gives a `σ` for which
 the converse holds. -/
-def IsReductionMod (σ : R →+* S) (m k : ℕ) : Prop :=
-  ∀ x y : R, k • x = m • y → σ x = 0
+def IsReductionMod (σ : R →+* S) (m k : ℕ) : Prop := ∀ x y : R, k • x = m • y → σ x = 0
 
 /-- If `σ` is a reduction modulo `m / k` (`IsReductionMod σ m k`), then `σ` kills `m`:
 `(m : S) = 0`. -/
@@ -87,8 +86,7 @@ section Norms
 variable {Γ R : Type*} [Group Γ] [Fintype Γ] [Ring R] (ρ : Γ →* R) {Ψ : R} {n : ℕ}
 
 /-- The norm `∑ ρ h` is fixed by left multiplication with `ρ g`. -/
-lemma mul_sum_monoidHom (g : Γ) : ρ g * ∑ h : Γ, ρ h = ∑ h : Γ, ρ h :=
-  TauCeti.mul_sum_monoidHom ρ g
+lemma mul_sum_monoidHom (g : Γ) : ρ g * ∑ h : Γ, ρ h = ∑ h : Γ, ρ h := TauCeti.mul_sum_monoidHom ρ g
 
 /-- The norm `∑ ρ h` is fixed by right multiplication with `ρ g`. -/
 lemma sum_monoidHom_mul (g : Γ) : (∑ h : Γ, ρ h) * ρ g = ∑ h : Γ, ρ h :=

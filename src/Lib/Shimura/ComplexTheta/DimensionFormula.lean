@@ -777,8 +777,7 @@ lemma IsAppellHumbert.normalizedShift_normalizedShift {χ : V → ℂ} (h : IsAp
     simp only [h_exponent]
     push_cast
     ring
-  simp only [normalizedShift, LinearMap.smul_apply, map_smul, h.thetaShift_thetaShift x y,
-    smul_smul, h_mult]
+  simp [normalizedShift, h.thetaShift_thetaShift x y, smul_smul, h_mult]
 
 end CanonicalMultiplier
 

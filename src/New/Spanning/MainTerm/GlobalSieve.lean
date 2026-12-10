@@ -566,8 +566,7 @@ noncomputable def scaledHead {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) (t : E
 
 /-- The constant of Poisson summation in the entry `a`: the volume of the integral finite adeles
 divided by the Jacobian of the scaling at the infinite places. -/
-noncomputable def poissonConst (a : ℕ) : ℝ :=
-  volÔ E / ∏ v : InfinitePlace E, S.frameScaleSq v a ^ 2
+noncomputable def poissonConst (a : ℕ) : ℝ := volÔ E / ∏ v : InfinitePlace E, S.frameScaleSq v a ^ 2
 
 lemma poissonConst_nonneg (a : ℕ) : 0 ≤ S.poissonConst a :=
   div_nonneg (by positivity) (by positivity)
@@ -694,8 +693,7 @@ lemma re_le_of_last_entries_ne [S.IsAdmissible]
       ε * (Λ (i + 1) (S.scaledHead T p t) * Λ (i + 1) (S.scaledHead T q s)) := by
   let y : E := (S.M : E)⁻¹ * (t.val⁻¹.val - s.val⁻¹.val)
   let ξ : (InfinitePlace E → ℂ) × LocProd T := ratPoint T (fun v ↦ S.M / S.frameScaleSq v i) y
-  have y_ne : y ≠ 0 := by
-    simp [y, sub_eq_zero, Units.val_inj, hts, Nat.Prime.ne_zero]
+  have y_ne : y ≠ 0 := by simp [y, sub_eq_zero, Units.val_inj, hts, Nat.Prime.ne_zero]
   have y_mem : y ∈ ratIntegralOff T := mul_mem hM_inv (sub_mem (hA t t.property) (hA s s.property))
   have ξ_unit : IsUnit ξ := by
     simp [ξ, y_ne, ratPoint, Prod.isUnit_iff, Pi.isUnit_iff, IsUnit.map,
@@ -740,8 +738,7 @@ lemma re_sum_sum_le_densitySum_add [S.IsAdmissible]
       ∑ p, f p = ∑ t : A, ∑ p : Fin i → A, f (Fin.snoc p t) := by
     simp [← (Fin.snocEquiv fun _ ↦ A).sum_comp, sum_prod_type, Fin.snocEquiv]
   let w (t : A) (p : Fin i → A) : ℝ := Λ (i + 1) (S.scaledHead T p t)
-  let d (t s : A) (p q : Fin i → A) : ℝ :=
-    (J (i + 1) (S.scaledHead T p t) (S.scaledHead T q s)).re
+  let d (t s : A) (p q : Fin i → A) : ℝ := (J (i + 1) (S.scaledHead T p t) (S.scaledHead T q s)).re
   calc
     _ = ∑ t, ∑ p, ∑ s, ∑ q, d t s p q := by simp only [d, re_sum, h_split, scaledHead_snoc]
     _ ≤ ∑ t, ∑ p, (∑ q, d t t p q + ∑ s ∈ univ.erase t, ∑ q, ε * (w t p * w s q)) := by
@@ -1113,8 +1110,7 @@ lemma sq_sum_globalWeight_le [S.IsAdmissible] {A : Finset Eˣ}
     (∑ p : Fin i → A, S.globalWeight T i (S.scaledHead T p 1)) ^ 2 ≤
       S.b ^ (400 * 𝔰.n ^ 9 * numInfPlaces E) * ∏ a ∈ range i, S.poissonConst a := by
   have hb : 1 ≤ S.b := S.one_le_b
-  have h_prod : 0 ≤ ∏ a ∈ range i, S.poissonConst a :=
-    prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
+  have h_prod : 0 ≤ ∏ a ∈ range i, S.poissonConst a := prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
   have h_exp : 130 * 𝔰.n ^ 9 * numInfPlaces E * 2 + 100 * 𝔰.n ^ 2 * numInfPlaces E ≤
       400 * 𝔰.n ^ 9 * numInfPlaces E := by
     grw [Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by norm_num : 2 ≤ 9)]

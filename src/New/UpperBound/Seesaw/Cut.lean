@@ -241,8 +241,7 @@ lemma card_le_residueMatrixCount (hQ : ϑ.Q = ∅) {k : ℕ} (hk : k < D.m)
     _ ≤ Ideal.absNorm (Ideal.span {D.piM}) ^ Fintype.card (D.Y k) ^ 2 :=
       relIndex_principalLevel_le D.piM_ne_zero
     _ = D.M ^ (D.f * Fintype.card (D.Y k) ^ 2) := by rw [absNorm_piM, ← pow_mul]
-    _ ≤ D.M ^ (D.f * D.n D.m ^ 2) :=
-      Nat.pow_le_pow_right NeZero.one_le (by grw [D.card_Y_le hk.le])
+    _ ≤ D.M ^ (D.f * D.n D.m ^ 2) := Nat.pow_le_pow_right NeZero.one_le (by grw [D.card_Y_le hk.le])
     _ = D.residueMatrixCount := rfl
 
 /-! ### Sums over the cuts -/

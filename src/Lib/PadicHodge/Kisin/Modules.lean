@@ -259,8 +259,7 @@ def crysForms : Set L.Functional :=
 of B_dR that contains the image of S. -/
 def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient where
   carrier := {x ∈ Q | ∀ μ ∈ L.forms, μ x ∈ valueField 0}
-  add_mem' ha hb :=
-    ⟨add_mem ha.1 hb.1, fun μ hμ ↦ by simpa using add_mem (ha.2 μ hμ) (hb.2 μ hμ)⟩
+  add_mem' ha hb := ⟨add_mem ha.1 hb.1, fun μ hμ ↦ by simpa using add_mem (ha.2 μ hμ) (hb.2 μ hμ)⟩
   zero_mem' := by simp
   smul_mem' s x hx := by
     obtain ⟨hx_mem, hx_val⟩ := hx
@@ -298,10 +297,7 @@ abbrev Hom.wittMap {L' : JumpLattice O} (F : L.Hom L') : L.Ambient →ₗ[WittCF
 
 /-- Scalar multiplication on L by the root of unity ζ of the coefficient ring O, as an
 equivariant map from L to itself. -/
-def mulZeta : L.Hom L := ⟨LinearMap.lsmul O L.Carrier O.ζ, by
-  intro g
-  ext x : 1
-  simp_all only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lsmul_apply, map_smul]⟩
+def mulZeta : L.Hom L := ⟨LinearMap.lsmul O L.Carrier O.ζ, fun g ↦ by ext; simp⟩
 
 /-- The endomorphism ω(i)⁻¹ζ of W(C^♭) ⊗ L, with ζ acting through L and ω(i), the Teichmüller
 lift of the letter i, as a scalar. -/
@@ -620,8 +616,7 @@ lemma comp_letterProj_mem_forms (h : μ ∈ L.forms) : μ ∘ₗ L.letterProj i 
   intro t g
   -- `μ` commutes with `g` on `fracSpan`, and `g` commutes with `letterProj i`
   let γ : k.galMonoid := ⟨inr g.val, g, rfl⟩
-  have h_mk : γ.val • (DiagTensor.mk 1 t : L.Ambient) = DiagTensor.mk 1 (L.ρ g t) := by
-    simp [γ]
+  have h_mk : γ.val • (DiagTensor.mk 1 t : L.Ambient) = DiagTensor.mk 1 (L.ρ g t) := by simp [γ]
   change μ (L.letterProj i (DiagTensor.mk 1 (L.ρ g t))) =
     γ • μ (L.letterProj i (DiagTensor.mk 1 t))
   rw [← h_mk, ← gal_smul_letterProj γ]

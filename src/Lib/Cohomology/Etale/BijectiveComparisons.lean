@@ -148,8 +148,7 @@ private lemma boundary_apply {A : C} (t : (witnessed R (m + 1)).obj A) :
     (boundary R m).app A (of t) =
       ∑ j : Fin (m + 1), (-1 : ℤ) ^ j.val • of ((reindexWitness R j.succAbove).app A t) := by
   refine (sum_app_apply (A := A) (x := of t)
-    (g := fun j : Fin (m + 1) ↦
-      (-1) ^ j.val • freeAb.map (reindexWitness R j.succAbove))).trans ?_
+    (g := fun j : Fin (m + 1) ↦ (-1) ^ j.val • freeAb.map (reindexWitness R j.succAbove))).trans ?_
   exact Finset.sum_congr rfl fun _ _ ↦ rfl
 
 /-- A point of `V` that has a witness is a boundary, as a chain without witnesses. -/
@@ -255,8 +254,7 @@ def universalClass : ∀ n : ℕ, H (relFreeAb U) (abCoker (boundary R n)) n
   | n + 1 => (universalClass n).comp shortExact_boundaryFromCoker_π.extClass rfl
 
 /-- At degree `0`, `universalClass hU 0` equals `mk₀ (fromRel hU)`. -/
-lemma universalClass_zero : universalClass hU 0 = mk₀ (fromRel hU) :=
-  rfl
+lemma universalClass_zero : universalClass hU 0 = mk₀ (fromRel hU) := rfl
 
 /-- The universal class in degree `n + 1` is the universal class in
 degree `n` composed with the extension class of
@@ -550,8 +548,7 @@ theorem cech_descent_step (h_four : StepwiseFourLemma f) {r : ℕ}
   -- `e` forgets the point of the image, which is recovered as `p` of the first witness.
   let e (m : ℕ) : witnessed R (m + 1) ≅ cech p m := NatIso.ofComponents fun A ↦ Equiv.toIso
     { toFun := fun ⟨⟨y, x⟩, h_wit⟩ ↦ ⟨x, fun i j ↦ (h_wit i).2.trans (h_wit j).2.symm⟩
-      invFun := fun ⟨x, h_fibre⟩ ↦
-        ⟨(⟨p.app A (x 0), x 0, rfl⟩, x), fun i ↦ ⟨⟨⟩, h_fibre i 0⟩⟩
+      invFun := fun ⟨x, h_fibre⟩ ↦ ⟨(⟨p.app A (x 0), x 0, rfl⟩, x), fun i ↦ ⟨⟨⟩, h_fibre i 0⟩⟩
       left_inv := fun ⟨⟨y, x⟩, h_wit⟩ ↦ Subtype.ext (Prod.ext (Subtype.ext (h_wit 0).2) rfl) }
   have h_four_iso {m k : ℕ} {P K : D ⥤ Ab} :=
     h_four.bijectiveUpTo_of_iso_abCoker_boundary (R := R)
@@ -739,8 +736,7 @@ lemma projective_and_eval_bijective (F : C ⥤ Ab) {B : C} (z : Y.obj B)
 `d ↦ (ψ c ⟶ ψ d)` is represented by `c` through the identity of `ψ c`: the point map of the
 identity is bijective at every object. -/
 lemma pointMap_id_bijective_of_fullyFaithful (ψ : C ⥤ C') [ψ.Full] [ψ.Faithful] (c : C) :
-    AllBijective fun d : C ↦
-      pointMap (Y := ψ ⋙ reprBy (ψ.obj c)) (A := c) ⟨𝟙 (ψ.obj c)⟩ d := by
+    AllBijective fun d : C ↦ pointMap (Y := ψ ⋙ reprBy (ψ.obj c)) (A := c) ⟨𝟙 (ψ.obj c)⟩ d := by
   intro d
   -- on `d` the map sends `f : c ⟶ d` to `𝟙 _ ≫ ψ.map f`
   have hψ : Bijective (ψ.map : (c ⟶ d) → _) := ⟨ψ.map_injective, ψ.map_surjective⟩

@@ -393,8 +393,7 @@ lemma theta_zeroTerm_stdColDatum_eq_zero {μ : NumberField.InfinitePlace E → �
         stdColDatum 𝔠.semilocalChar z wᵀ) 𝔠.readsAt.star))) = 0 := by
   -- The functional `ℓ` is invariant under the translations along `x = h⁻¹ X.kAdelic`, so it kills
   -- data supported on matrices that do not annihilate `x`.
-  let ℓ : 𝒮 (W.hom U) →L[ℂ] ℂ :=
-    θ (W.hom U₀) ∘L (X.homTarget W).zeroTerm ∘L pairWeil W U α β (g, h)
+  let ℓ : 𝒮 (W.hom U) →L[ℂ] ℂ := θ (W.hom U₀) ∘L (X.homTarget W).zeroTerm ∘L pairWeil W U α β (g, h)
   let x : Matrix b Unit (𝔸 E) := h⁻¹.adeleMatrix * X.kAdelic
   have h_inv (a : Unit × n → 𝔸 E) (f : 𝒮 (W.hom U)) :
       ℓ (ϱ (W.hom U) (shiftMatrix s x 1 *ᵥ a) f) = ℓ f := by

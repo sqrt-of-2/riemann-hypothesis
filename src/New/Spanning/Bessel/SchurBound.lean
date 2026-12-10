@@ -129,8 +129,7 @@ pullback of `deg` times the convolution (`smear`) of `c_λ` with `β` on `U(diag
 lemma convolve_formalDegree_mul_dsCoeffInFrame_comp_frameEquiv (l : HCParam ε) (β : Bumps ε) :
     convolve (fun g : 𝔰.G₁ ↦ (l.formalDegree : ℂ) * l.dsCoeffInFrame g)
         (fun g : 𝔰.G₁ ↦ (β : USign ε → ℂ) (frameEquiv g)) =
-      fun g : 𝔰.G₁ ↦
-        (l.formalDegree : ℂ) * (smear l.dsCoeffSmooth.val) β (frameEquiv g) := by
+      fun g : 𝔰.G₁ ↦ (l.formalDegree : ℂ) * (smear l.dsCoeffSmooth.val) β (frameEquiv g) := by
   -- The frame carries the Haar measure of `G₁` to that of `U(diag ε)`.
   let π : 𝔰.G₁ ≃ₜ* USign ε := frameEquiv
   ext y

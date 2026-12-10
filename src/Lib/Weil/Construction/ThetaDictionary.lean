@@ -310,8 +310,7 @@ structure IsThetaFunction (Y : AddSubgroup (n → E)) (F : (InfinitePlace E × n
 
 omit [DecidableEq n] in
 /-- The semicharacter is invariant under negating its finite adelic argument. -/
-lemma semichar_neg (x : n → 𝔸f E) : semichar (-x) = semichar x := by
-  simp [semichar]
+lemma semichar_neg (x : n → 𝔸f E) : semichar (-x) = semichar x := by simp [semichar]
 
 section CanonicalMultiplier
 
@@ -354,8 +353,7 @@ lemma mem_realLattice {x : InfinitePlace E × n → ℂ} :
 
 /-- The image of `𝔞₀ⁿ` is a lattice of full rank in `ℂ^(Φ × n)`. -/
 instance : IsFullRankLattice (realLattice E n) := by
-  have h_unit : IsUnit (realImage fun _ : n ↦ (1 : E)) := by
-    simp [Pi.isUnit_iff, realImage_apply]
+  have h_unit : IsUnit (realImage fun _ : n ↦ (1 : E)) := by simp [Pi.isUnit_iff, realImage_apply]
   -- The image is the lattice `Variety.classLattice` of the trivial torsion class `⊥` for the scalar
   -- matrix `α`, in the real coordinates scaled by the image of `1`.
   let Q : Variety.RealVectors E n ≃L[ℝ] (InfinitePlace E × n → ℂ) :=
@@ -516,8 +514,7 @@ lemma dualLattice_fockForm_le_realLattice {χ : (InfinitePlace E × n → ℂ) �
   -- The instance needed to find the multiple.
   have h_pos : IsPosRiemann (fockForm (InfinitePlace E × n)) := isPosRiemann_fockForm
   obtain ⟨M, hM, hM_mem⟩ := h_AH.exists_nsmul_mem_of_mem_dualLattice
-  obtain ⟨γ, -, hγ⟩ : ∃ γ ∈ idealLattice E n, realImage γ = M • a :=
-    mem_realLattice.1 (hM_mem a ha)
+  obtain ⟨γ, -, hγ⟩ : ∃ γ ∈ idealLattice E n, realImage γ = M • a := mem_realLattice.1 (hM_mem a ha)
   have h_rat : realImage ((M : E)⁻¹ • γ) = a := by
     funext x
     simpa [realImage_apply, mul_div_assoc, hM, inv_mul_eq_iff_eq_mul₀] using congrFun hγ x

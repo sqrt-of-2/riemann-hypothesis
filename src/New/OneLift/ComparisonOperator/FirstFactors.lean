@@ -169,11 +169,7 @@ lemma constantRows_mul_transpose_eq_mul_fromBlocks (i : D.RowChoice)
         Matrix.one_apply, Matrix.zero_apply, map_apply, map_zero,
         MonoidWithZeroHom.map_ite_one_zero]
   · -- A row of τ(Y), supported on the block of B.
-    obtain z | z | z | z := z <;> simp only [constantRows, Matrix.map_mul, elim_inr,
-      fromCols_apply_inl, fromCols_apply_inr, Matrix.zero_apply, transpose_apply, sum_sum_type,
-      fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂,
-      submatrix_apply, id_eq, Matrix.mul_apply, map_apply, map_zero, zero_mul, mul_zero,
-      sum_const_zero, add_zero, zero_add]
+    obtain z | z | z | z := z <;> simp [constantRows, Matrix.mul_apply, sum_sum_type]
 
 /-- Let `q` be the bound on the number of determinants, `n ≤ (10 m + 1) q` a degree with `n ≤ D.M`
 and `0 < H ≤ (n ^ n) ^ 3` a denominator. Then the constant `chosenGroupOrder ^ 2`, the two class
@@ -222,8 +218,7 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
       false_or, not_or, not_le, Nat.cast_pos, pos, pow_pos, and_self, log_mul, log_pow,
       Nat.cast_ofNat, log_exp, Nat.cast_add, log_sqrt, Nat.cast_one]
     simp_all
-  simp only [CanonicallyOrderedAdd.prod_pos, toAutChar_one_and_toTwist_one_and_Q_one,
-    notMem_empty, FinPlace.q_bounds, implies_true, mul_pos_iff_of_pos_left, pos]
+  simp [pos]
 
 /-- On complex conjugates of vectors of weight μ⁺, the rational unitary point `γ⁻¹` acts through
 the Schur matrix of `A`, the family of images of `γ⁻¹` at the infinite places. -/

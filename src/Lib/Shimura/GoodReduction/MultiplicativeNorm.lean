@@ -197,8 +197,7 @@ one by `a` whenever `a` lies in the dual lattice and `y - a ∈ L`. -/
 private lemma normShift_eq_of_sub_mem {a y : V} (ha : a ∈ B.dualLattice) (hy : y - a ∈ L)
     {s : V → ℂ} (hs : s ∈ B.thetaSpace h.multiplier) :
     h.normShift y s = h.normShift a s := by
-  have s_fixed : h.normShift (y - a) s = s :=
-    (mem_thetaSpace_iff_normalizedShift.mp hs).2 _ hy
+  have s_fixed : h.normShift (y - a) s = s := (mem_thetaSpace_iff_normalizedShift.mp hs).2 _ hy
   have phase : B.riemannPhase (F β a) (y - a) = 1 :=
     h.riemannPhase_eq_one ha (h.map_mem (star β) _ hy)
   calc h.normShift y s = h.normShift (a + (y - a)) s := by simp
@@ -650,8 +649,7 @@ lemma hasShiftBound_of_torsionAction
   refine .of_isPosRiemann_sub h_pull.isAmpleType h_pos fun t ht x ↦ ?_
   have t_diff : Differentiable ℂ t := (mem_thetaSpace_iff_normalizedShift.mp ht).left
   set φ : torsionPoints L → ℝ≥0 := LatticeForm.sizeAt v (B.pullForm (F c)) t with φ_def
-  have hφ : φ ∈ LatticeForm.sizes v (B.pullForm (F c)) :=
-    .of_mem_thetaSpace h_pull.isAmpleType ht
+  have hφ : φ ∈ LatticeForm.sizes v (B.pullForm (F c)) := .of_mem_thetaSpace h_pull.isAmpleType ht
   have h_transl (a : V) (t : V → ℂ) :
       h.normShift (F c a) (t ∘ (F c).inverse) = h_pull.normShift a t ∘ (F c).inverse := by
     ext
@@ -814,10 +812,7 @@ lemma hasMultiplicativeNorm_of_frequently_hasShiftBound
   -- Fix `c` so large that `c^* B - 2 B` is positive. It is enough to show that no torsion point
   -- distorts sizes: `A.HasShiftBound v w 1` for all `A` and `w`.
   have h_tendsto : Tendsto (fun e : V →L[ℂ] V ↦ pullForm e (B + B)) (nhds 0) (nhds 0) := by
-    refine Continuous.tendsto' ?_ 0 0 (by
-      simp_all only [ne_eq, Subtype.forall]
-      ext x x_1 : 2
-      simp)
+    refine Continuous.tendsto' ?_ 0 0 (by ext; simp)
     simp only [continuous_clm_apply, pullForm_apply_apply, add_apply]
     fun_prop
   obtain ⟨e, ⟨c, hc_ne, hce, h_ker⟩, h_pos⟩ : ∃ e : V →L[ℂ] V,
@@ -907,23 +902,9 @@ lemma _root_.New.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p 
   have hpi : ¬p ∣ n * i := hp.not_dvd_mul hn (mt (hi.dvd_iff dvd_rfl).mp hn)
   have h_cop_pow_p : IsCoprime ((p : R) ^ k) ((n * i : ℕ) : R) :=
     (hp.coprime_iff_not_dvd.mpr hpi).cast.pow_left
-  have h_cop_ni : IsCoprime c (n * i) := by
-    exact_mod_cast h_cop_pow_p.mono h_dvd dvd_rfl
+  have h_cop_ni : IsCoprime c (n * i) := by exact_mod_cast h_cop_pow_p.mono h_dvd dvd_rfl
   have h_finite : Finite (R ⧸ span {(n * i : R)}) := finiteQuotientOfFreeOfNeBot _ (by
-    rename_i x
-    simp_all only [exists_and_left, exists_and_right, ne_eq, Nat.cast_mul, Submodule.span_eq_bot, Set.mem_singleton_iff,
-      mul_eq_zero, Nat.cast_eq_zero, or_false, forall_eq]
-    obtain ⟨val, property⟩ := y
-    obtain ⟨w, h_1⟩ := x
-    obtain ⟨left, right⟩ := h_1
-    obtain ⟨left_1, right⟩ := right
-    obtain ⟨left_2, right⟩ := right
-    obtain ⟨left_3, right⟩ := right
-    obtain ⟨w_1, h_1⟩ := left_3
-    simp_all only
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all)
+    simp [hi0, show n ≠ 0 by rintro rfl; simp at hn])
   have h_unit : IsUnit (Ideal.Quotient.mk (span {(n * i : R)}) c) :=
     (h_cop_ni.map _).isUnit_of_dvd (by simp)
   obtain ⟨m, hm_pos, h_pow⟩ := h_unit.isOfFinOrder.exists_pow_eq_one

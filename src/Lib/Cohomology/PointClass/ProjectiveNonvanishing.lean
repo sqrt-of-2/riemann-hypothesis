@@ -108,8 +108,7 @@ def thickeningOver.oneSubMu :
     refine ext fun t ↦ Gm.ext.2 (.symm ?_)
     change thickeningOver.map f (1 - mulMu c t.down) = 1 - mulMu d (genericOver.map f t.down)
     calc
-      _ = thickeningOver.map f 1 - thickeningOver.map f (mulMu c t.down) :=
-        map_sub _ _ _
+      _ = thickeningOver.map f 1 - thickeningOver.map f (mulMu c t.down) := map_sub _ _ _
       _ = _ := congrArg₂ (· - ·) (map_one _) (map_mulMu c d f t.down)
 
 /-- On `p`-adic tests the sequence `0 → T → Bˣ → Tˣ → 0` is short exact: its first map is
@@ -479,8 +478,7 @@ lemma teichmullerCoordinate_comp_proj_charTwist (c : PadicTest) (i : Bool)
       ((teichmullerLift c).comp ((algebraMap OFlat _).toMonoidHom.comp epsPow))
   let g : ℚ≥0 →+ ℚ := cond i coeHom (-coeHom)
   let sign : Multiplicative ℚ := .ofAdd (g 1)
-  have h_eps : sign ∈ θ.ker := by
-    cases i <;> simp [θ, sign, g, teichmullerLift_epsTilt, proj_mulMu]
+  have h_eps : sign ∈ θ.ker := by cases i <;> simp [θ, sign, g, teichmullerLift_epsTilt, proj_mulMu]
   have h_twist : (charTwist epsPow g ≫ t.down).hom
       (AddMonoidAlgebra.single 1 1) =
         algebraMap OFlat (tilt.obj c) (epsPow sign) * t.down.hom (.single 1 1) := by
@@ -584,8 +582,7 @@ private lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor Padic
         exact (H.map_comp ..).symm
       _ = unitsExtClass := by simp_all
   calc
-    _ = H.map genericCoeff (j ≫ genericOver.whiskerLeft (s ≫ r)) 2 ξT := by
-      rw [H.map_comp, h_local]
+    _ = H.map genericCoeff (j ≫ genericOver.whiskerLeft (s ≫ r)) 2 ξT := by rw [H.map_comp, h_local]
     _ = H.map genericCoeff
           (j' ≫ genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2 ξT := by
       grind
@@ -1213,8 +1210,7 @@ lemma New.Variety.projSpace.pointClass_eq_pointClass_affinePoint {k : Type} [Fie
     simp [forall_fin_succ]
     grind
   -- `P(T) = Q(T⁻¹)` forces `P` and `Q` to be one constant.
-  obtain ⟨c, val_x, val_x'⟩ : ∃ c : k, val x = C c ∧ val x' = C c :=
-    eq_C_of_toLaurent_eq _ _ glue
+  obtain ⟨c, val_x, val_x'⟩ : ∃ c : k, val x = C c ∧ val x' = C c := eq_C_of_toLaurent_eq _ _ glue
   -- The first point is `x` at `X = u 0`, the second is `x'` at `X = 0`.
   have hx_eval : mk u hu = (projSpace k d).map (ofHom (aeval (u 0))) x :=
     mk_eq_mk_iff_cross_mul.mpr (by simp [forall_fin_succ])

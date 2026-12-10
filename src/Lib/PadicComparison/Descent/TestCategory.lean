@@ -74,8 +74,7 @@ def pdIdeal : Ideal S where
     rw [h_fact]
     exact mul_dvd_mul_right (mul_dvd_mul (hx j) (hy (n - j))) _
   zero_mem' n := by cases n <;> simp
-  smul_mem' (c : S) {x : S} hx n := by
-    simpa [mul_pow] using dvd_mul_of_dvd_right (hx n) (c ^ n)
+  smul_mem' (c : S) {x : S} hx n := by simpa [mul_pow] using dvd_mul_of_dvd_right (hx n) (c ^ n)
 
 /-- A ring map `f : B → k` sends the ideal `pdIdeal B` of the `x` with `n! ∣ x ^ n` for all `n`
 into `pdIdeal k`. -/
@@ -470,8 +469,7 @@ deriving instance Algebra (ZMod p), IsScalarTower (ZMod p) OFlat for @CFlat p _
 (`New.Variety.locConstAlg`) is perfect. -/
 instance perfectRing_locConstAlg (A : CommRingCat) : PerfectRing (locConstAlg A) p := by
   -- Frobenius is the identity, by Fermat's little theorem at each point.
-  have h_frob : (fun x : locConstAlg A ↦ x ^ p) = _root_.id :=
-    funext fun x ↦ ext fun _ ↦ pow_card _
+  have h_frob : (fun x : locConstAlg A ↦ x ^ p) = _root_.id := funext fun x ↦ ext fun _ ↦ pow_card _
   exact ⟨by simpa only [h_frob] using bijective_id⟩
 
 /-! ### The element p♭ -/

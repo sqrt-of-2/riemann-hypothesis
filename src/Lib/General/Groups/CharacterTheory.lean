@@ -128,8 +128,7 @@ lemma finMean_sum (s : Finset ι) (f : ι → α → ℂ) :
 
 /-- The average of a constant function over a nonempty finite type is that constant. -/
 @[simp]
-lemma finMean_const [Nonempty α] (c : ℂ) : finMean (fun _ : α ↦ c) = c := by
-  simp [finMean_eq]
+lemma finMean_const [Nonempty α] (c : ℂ) : finMean (fun _ : α ↦ c) = c := by simp [finMean_eq]
 
 omit [Finite α] in
 /-- Complex conjugation commutes with `finMean`. -/
@@ -236,8 +235,7 @@ lemma IsChar.isClassFunction (hχ : IsChar χ) : IsClassFunction χ := by
   obtain ⟨V, rfl⟩ := hχ
   simp
 
-lemma IsIrreducibleChar.isChar (hχ : IsIrreducibleChar χ) : IsChar χ :=
-  hχ.imp fun _ h ↦ h.2
+lemma IsIrreducibleChar.isChar (hχ : IsIrreducibleChar χ) : IsChar χ := hχ.imp fun _ h ↦ h.2
 
 /-- The value of an irreducible character at the identity has positive real part. -/
 lemma IsIrreducibleChar.re_apply_one_pos (hχ : IsIrreducibleChar χ) : 0 < (χ 1).re := by
@@ -469,8 +467,7 @@ lemma eq_of_eq_sum_of_classInner_eq_intCast {ι : Type*} [Fintype ι] {χ : ι �
       single_lt_sum (f := fun k ↦ ‖classInner (χ k) f‖ ^ 2) hj (mem_univ i) (mem_univ j)
         (by positivity) (by simp)
     linarith
-  have hf_eq : f = (m : ℂ) • χ i := by
-    simpa +contextual [sum_eq_single i, h_other, hm] using hf
+  have hf_eq : f = (m : ℂ) • χ i := by simpa +contextual [sum_eq_single i, h_other, hm] using hf
   obtain rfl | hm_neg : m = 1 ∨ (m : ℝ) = -1 := by
     simpa +contextual [sum_eq_single i, h_other, hm] using h_sum
   · simpa using hf_eq

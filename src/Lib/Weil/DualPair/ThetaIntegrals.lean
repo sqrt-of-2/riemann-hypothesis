@@ -194,8 +194,7 @@ omit [WeilData E] in
 at the finite places and of norm ≤ Z at the infinite places. -/
 lemma _root_.New.Space.exists_smul_col_mem_latticeBall {q : Type} [Fintype q] (c : Matrix n q E) :
     ∃ (d : ℕ) (Z : ℝ), d ≠ 0 ∧ ∀ j : q, ((d : E) • c).col j ∈ (S.move g).latticeBall Z := by
-  obtain ⟨d, hd, h_int⟩ :=
-    exists_forall_mul_mem_Ô fun i : n × q ↦ (S.coordMatrix g c i.1 i.2).2
+  obtain ⟨d, hd, h_int⟩ := exists_forall_mul_mem_Ô fun i : n × q ↦ (S.coordMatrix g c i.1 i.2).2
   let len (j : q) : EuclideanSpace ℂ (NumberField.InfinitePlace E × n) :=
     (S.move g).archCoords (((d : E) • c).col j)
   refine ⟨d, ‖len‖, hd, fun j ↦ ⟨fun i ↦ ?_, norm_le_pi_norm len j⟩⟩

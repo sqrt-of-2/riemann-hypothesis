@@ -280,8 +280,7 @@ lemma New.Exchange.exists_integral_stages_eq_mul (i : L × H →* G) (hi : IsClo
   intro h_zero
   have hρ_int : Integrable ρ (μ.cosetMeasure (κ.prod ν) i) := by
     simpa [h_inner_eq, hc] using h_int.div_const c
-  have hρ_inv (k : L × H) (g : G) : ρ (i k * g) = ρ g :=
-    mul_right_cancel₀ hc (by simp_all)
+  have hρ_inv (k : L × H) (g : G) : ρ (i k * g) = ρ g := mul_right_cancel₀ hc (by simp_all)
   exact mem_closure_iff_frequently.1 (dense_re_eq_zero_of_integral_cosetMeasure_eq_zero μ
     (κ.prod ν) hi hρ_nonneg hρ_inv hρ_int h_zero g₀) hρ_ne
 

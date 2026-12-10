@@ -250,8 +250,7 @@ lemma continuous_coneIntegrand (z : ℝ) (v : PairFock E s' t') :
   dsimp
   have h_norm : Continuous fun p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ ↦
       ideleAbs (realIdele p.2) ^ z :=
-    (continuous_ideleAbs_realIdele.comp continuous_snd).rpow_const fun p ↦
-      Or.inl ideleAbs_pos.ne'
+    (continuous_ideleAbs_realIdele.comp continuous_snd).rpow_const fun p ↦ Or.inl ideleAbs_pos.ne'
   fun_prop (disch := simp)
 
 /-- Convergence of the cone integral. Let `A` and `X` be base-adapted splittings, by one hyperbolic

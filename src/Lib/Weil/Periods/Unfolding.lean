@@ -70,8 +70,7 @@ lemma New.exists_equiv_quotient_prod_block {Λ Y : Type*} [Group Λ] [MulAction 
   have f_inj : Function.Injective f := by
     rintro ⟨q, y⟩ ⟨q', y'⟩ h_eq
     have h_smul : q.out • (y : Y) = q'.out • (y' : Y) := congrArg Subtype.val h_eq
-    have h_mem : q.out⁻¹ * q'.out ∈ S :=
-      (hC _ _ y'.property).1 (by simp [mul_smul, ← h_smul])
+    have h_mem : q.out⁻¹ * q'.out ∈ S := (hC _ _ y'.property).1 (by simp [mul_smul, ← h_smul])
     obtain rfl : q = q' := by simpa using QuotientGroup.eq.2 h_mem
     exact Prod.ext rfl (Subtype.ext (MulAction.injective _ h_smul))
   have f_surj : Function.Surjective f := by

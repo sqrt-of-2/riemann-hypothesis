@@ -258,8 +258,7 @@ lemma zeroTerm_comp [WeilData E]
     (f : 𝒮 V) : (D.comp D').zeroTerm f = D'.zeroTerm (D.zeroTerm f) := by
   -- The mean over `𝔸^(p ⊕ q)` is the mean over the `q` block of the mean over the `p` block.
   ext y
-  let φ : (q → 𝔸 E) × (p → 𝔸 E) →+ (p ⊕ q → 𝔸 E) :=
-    .mk' (fun a ↦ a.2 ⊕ᵥ a.1) (by simp [funext_iff])
+  let φ : (q → 𝔸 E) × (p → 𝔸 E) →+ (p ⊕ q → 𝔸 E) := .mk' (fun a ↦ a.2 ⊕ᵥ a.1) (by simp [funext_iff])
   rw [zeroTerm_apply, ← quotMean_quotMean (New.ratVectors E q) (isContPeriodic_along_k f _)
     (New.ratVectors E p) φ (Homeomorph.sumArrowHomeomorphProdArrow.continuous_invFun.comp
       continuous_swap) (by simp_all [φ, mem_ratVectors])
@@ -297,8 +296,7 @@ lemma zeroTerm_congr [WeilData E] (D : V.Splitting V₀ p) (D' : V.Splitting V�
     D'.kAdelic_mul_kCoord_mul_kAdelic D
       ((V.gram_at_point_eq_map D'.k D.k).trans (by simp [hk_symm])) hiT.symm
   let φ : (p → 𝔸 E) →+ (q → 𝔸 E) := (D'.kCoord * D.kAdelic).toLin'
-  have h_surj : Function.Surjective φ :=
-    fun x ↦ ⟨D.kCoord *ᵥ D'.kAdelic *ᵥ x, by simp [φ, h_span]⟩
+  have h_surj : Function.Surjective φ := fun x ↦ ⟨D.kCoord *ᵥ D'.kAdelic *ᵥ x, by simp [φ, h_span]⟩
   -- The change of frame is the rational Gram matrix `D'.lᴴ * V.J * D.k`.
   have h_change : D'.kCoord * D.kAdelic = (D'.lᴴ * V.J * D.k).map toAdele :=
     V.gram_at_point_eq_map D'.l D.k

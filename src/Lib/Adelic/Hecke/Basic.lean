@@ -100,8 +100,7 @@ variable {π Γ K H} {Δ : Type*} [Group Δ]
 
 /-- A vector `v` lies in the level space of `(K, χ)` iff `π k v = χ k • v` for all `k ∈ K`. -/
 @[simp]
-lemma mem_levelSpace {χ : K →* A} {v : W} : v ∈ levelSpace π K χ ↔ ∀ k : K, π k v = χ k • v :=
-  .rfl
+lemma mem_levelSpace {χ : K →* A} {v : W} : v ∈ levelSpace π K χ ↔ ∀ k : K, π k v = χ k • v := .rfl
 
 /-- If `π k v = χ k • v` for all `k ∈ K` and the linear map `a` commutes with every `π k`, then
 `a v` satisfies the same equations: it lies in the level space of `(K, χ)`. -/

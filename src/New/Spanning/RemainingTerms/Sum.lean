@@ -152,8 +152,7 @@ lemma IsNearPairOverAgreeingBlock.mem_boundedDiscNearPairs {E : Type} [Field E] 
     {𝔰 : Shape} {S : Filling E 𝔰} [HasEnoughRootsOfUnity E 5040] [S.IsAdmissible] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     (γ, γ') ∈ S.boundedDiscNearPairs (𝔰.k - finrank E (commonLink γ γ')) c c' :=
-  have h_rank : finrank E (commonLink γ γ') ≤ 𝔰.k :=
-    (Submodule.finrank_le _).trans (by simp)
+  have h_rank : finrank E (commonLink γ γ') ≤ 𝔰.k := (Submodule.finrank_le _).trans (by simp)
   ⟨hq, Nat.add_sub_cancel' h_rank, hq.corank_le_and_pairDiscriminant_le.right⟩
 
 /-- Let `S` be data of the filling theorem and let `c`, `c'` be classes and `γ` a rational point of
@@ -167,8 +166,7 @@ lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling
     S.termSize c c' γ ^ 2 ≤
       S.tailScale ^ 4 * D / (S.pairCountScale * S.levelGauge (S.cellRank γ) c c' γ ^ 𝔰.k) := by
   have h_pairCountScale_pos : 0 < S.pairCountScale := pairCountScale_pos
-  have h_moment_nonneg : 0 ≤ S.cellRankSecondMoment (S.cellRank γ) :=
-    cellRankSecondMoment_nonneg _
+  have h_moment_nonneg : 0 ≤ S.cellRankSecondMoment (S.cellRank γ) := cellRankSecondMoment_nonneg _
   rw [termSize, orbitBound, ← levelGauge, mul_pow, Real.sq_sqrt (by positivity)]
   grw [hD]
   grind

@@ -741,8 +741,7 @@ lemma exists_generator_thetaSpace :
 
 /-- A chosen generator of the line of theta functions for the lattice over the Lagrangian
 subgroup. -/
-def lagrangianTheta : V → ℂ :=
-  x.exists_generator_thetaSpace.choose
+def lagrangianTheta : V → ℂ := x.exists_generator_thetaSpace.choose
 
 lemma lagrangianTheta_mem_thetaSpace_lagrangian :
     x.lagrangianTheta ∈ x.automorphyForm.thetaSpace (L := x.latticeOver D.lagrangian)
@@ -911,9 +910,7 @@ lemma exists_thetaCoord_sign_smul (m : ℤˣ) :
     rw [Units.val_neg, Units.val_one, neg_one_smul, neg_one_smul, h_coord_neg]
     -- With `a = x.torsionLift t`, both sides unfold to `χ(a)⁻¹ exp(-B(a, a) / 2 - B(a, -z))` times
     -- `θ(-z + a)` (the right side by `h_reflect`, `χ(-a) = χ(a)` and `B(-a, z) = B(a, -z)`).
-    simp only [thetaCoord, normalizedShift, LinearMap.smul_apply, Pi.smul_apply, thetaShift_apply,
-      smul_eq_mul, h_reflect]
-    simp [canonicalMultiplier, field]
+    simp [thetaCoord, normalizedShift, thetaShift_apply, h_reflect, canonicalMultiplier, field]
 
 attribute [irreducible] thetaCoord bicharacter
 

@@ -312,9 +312,7 @@ theorem orbitalIntegral_eq_prod_mul (φ : TestFunction (Gf E n)) {l : InfinitePl
       (fun u ↦ V.fixesLeft_orbitalIntegrand (typeKernel l s) φ γ _ u.2),
     ← integral_fintype_prod_eq_prod, ← integral_prod_mul, ← integral_mul_left_eq_self _ g]
   refine integral_congr_ae (.of_forall fun x ↦ ?_)
-  simp only [typeKernel, orbitalIntegrand, hγ, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel_left,
-    Prod.fst_mul, Prod.fst_inv, Prod.snd_mul, Prod.snd_inv, Pi.mul_apply, Pi.inv_apply,
-    mul_smul_comm]
+  simp [typeKernel, orbitalIntegrand, hγ, mul_assoc, mul_left_comm]
 
 /-- Let `y` be an elliptic isometry (multiplier `1`) of a form with Gram matrix `1` in the finite
 frame `x` and the sign `s i` on the eigenline of the root `z w (σ w i)`. Then there is a space of
@@ -542,8 +540,7 @@ theorem exists_tsum_signedClasses_eq (hB : 13 * card n ^ 3 ≤ B)
   have h_repr (a : signedClasses (n := n) R 1) : ∃ (u : GL n (𝔸f E)) (y : GL n E),
       y.val.charpoly = R ∧ HasSignType 1 1 y {1} u ∧ frameClass (u, y) = a := a.property
   choose u y h_poly h_sign h_rep using h_repr
-  choose C hC using fun a ↦
-    exists_classIntegral_eq hB φ (h_sign a) (z := z) (by simp_all)
+  choose C hC using fun a ↦ exists_classIntegral_eq hB φ (h_sign a) (z := z) (by simp_all)
   refine ⟨∑' a, C a, fun {s} V l he σ ↦ ?_⟩
   obtain ⟨f, h_image, hf⟩ :=
     exists_perm_signedClasses (ε := 1) (by simp) (prod_prod_comp_symm_eq_one hE s σ) R

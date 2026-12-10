@@ -452,8 +452,7 @@ lemma isotropicRowsIndex_mul_dvd_submoduleIndex
   let L₂ : Submodule (Ô E) (μ → 𝔸f E) :=
     colLattice (Ô E) (P.submatrix id (.map id (Subtype.val : IndexBelow j → Fin 𝔰.ϱ)))
   let L₃ : Submodule (Ô E) (μ → 𝔸f E) := colLattice (Ô E) P
-  let L₄ : Submodule (Ô E) (μ → 𝔸f E) :=
-    intVectors (Ô E) μ ⊓ (colSpan P).restrictScalars (Ô E)
+  let L₄ : Submodule (Ô E) (μ → 𝔸f E) := intVectors (Ô E) μ ⊓ (colSpan P).restrictScalars (Ô E)
   have h_herm : Jᴴ = J := (S.isUnimodular_latticeMiddle.splitGram (R := Ô E)).1
   have h_pair : ιᴴ * J * isotropicFramePair k = 0 :=
     congrArg (fun M ↦ M.submatrix id (Sum.map castSucc castSucc)) h_orth

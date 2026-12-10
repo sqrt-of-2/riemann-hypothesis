@@ -605,8 +605,7 @@ private lemma weylNormSq_mulVec_le_of_adjoint_mul_eq_smul {κ : Φ → ℕ → �
   have h_coe₀ (x : WeylIndexFamily n κ₀ → ℂ) : (weylNormSq x : ℂ) = star x ⬝ᵥ G₀ *ᵥ x := by
     rw [hG₀, coe_weylNormSq]
   -- The pairing of `ξ` and `C (T ξ)` is `‖T ξ‖²`.
-  have h_GCT : G * (C * T) = Tᵀ * (G₀ * T) := by
-    rw [← Matrix.mul_assoc, hGC, Matrix.mul_assoc]
+  have h_GCT : G * (C * T) = Tᵀ * (G₀ * T) := by rw [← Matrix.mul_assoc, hGC, Matrix.mul_assoc]
   have h_pair : star ξ ⬝ᵥ G *ᵥ (C *ᵥ (T *ᵥ ξ)) = (weylNormSq (T *ᵥ ξ) : ℂ) := by
     rw [h_coe₀, star_mulVec_dotProduct, hT_real]
     simp only [mulVec_mulVec, h_GCT]
@@ -644,8 +643,7 @@ lemma weylNormSq_mulVec_le_of_equivariant {c : ℤ}
   -- `T * C = m • 1`. Second, `h_m_le` bounds `weylNormSq (C *ᵥ v) ≤ c ^ 2` via `B_top` and
   -- `weylNormSq_le_mul_of_toPoly_eq`. Third, `weylNormSq_mulVec_le_of_adjoint_mul_eq_smul`
   -- deduces `weylNormSq (T *ᵥ ξ) ≤ c ^ 2 * weylNormSq ξ`.
-  set T : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℂ :=
-    B.map (Int.cast : ℤ → ℂ)
+  set T : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℂ := B.map (Int.cast : ℤ → ℂ)
   have hT_real : Tᴴ = Tᵀ := by
     ext i j
     simp [T]

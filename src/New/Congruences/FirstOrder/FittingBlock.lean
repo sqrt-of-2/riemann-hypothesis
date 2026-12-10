@@ -652,8 +652,7 @@ lemma isCharacterCocycle_of_mem_formsMod {n ι R : Type} [CommRing R] [Algebra O
       linearCombination O (Ψ ∘ z) θ = 0 := by
     rw [← Finsupp.apply_linearCombination]
     simp_all
-  have h_obey : Ψ ∘ z ∈ ribetCocycles u (rankOneRep ξ) p :=
-    mem_ribetCocycles.2 ⟨h_coc, h_rel_eq⟩
+  have h_obey : Ψ ∘ z ∈ ribetCocycles u (rankOneRep ξ) p := mem_ribetCocycles.2 ⟨h_coc, h_rel_eq⟩
   have h_kill (hγ : Ψ (z γ) = 0) (g : G) : (ξ g - 1) • Ψ (z a) = 0 := by
     have h_fix_eq : Ψ ((ξ g - 1) • (c₁ • z γ + z a)) = 0 := hΨ (h_fix g)
     rwa [map_smul, map_add, map_smul, hγ, smul_zero, zero_add] at h_fix_eq
@@ -690,8 +689,7 @@ lemma exists_unit_row {O G : Type} [CommRing O] [DVR O] {Λ A W S₀ : Type} [Co
     grind
   have hK_i : E (v (z (gen (inr (inl i))))) ∈ K := by
     refine mem_of_forall_form_eq_zero (Φ := E.restrictScalars O ∘ₗ v) hp hK_p fun Ψ hΨ ↦ ?_
-    have h_zero : Ψ ∘ z = 0 :=
-      h_detect _ (mem_formsMod.2 ⟨Ψ, hΨ, rfl⟩) fun g hg ↦ hΨ (hK_s ⟨g, hg⟩)
+    have h_zero : Ψ ∘ z = 0 := h_detect _ (mem_formsMod.2 ⟨Ψ, hΨ, rfl⟩) fun g hg ↦ hΨ (hK_s ⟨g, hg⟩)
     exact congrFun h_zero (gen (inr (inl i)))
   have hK_unit : E (Pi.single (inr (inl i)) 1) ∈ K := by
     simpa using K.sub_mem hK_i (hK (h_gen (inr (inl i))))

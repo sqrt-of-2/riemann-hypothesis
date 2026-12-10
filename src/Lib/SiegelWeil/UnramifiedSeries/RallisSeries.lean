@@ -448,8 +448,7 @@ open scoped Classical
 
 omit [WeilData E] in
 /-- The finite set of finite places in `R` and their complex conjugates. -/
-private def finsetConjClosure (R : Finset (FinPlace E)) : Finset (FinPlace E) :=
-  R.image star ∪ R
+private def finsetConjClosure (R : Finset (FinPlace E)) : Finset (FinPlace E) := R.image star ∪ R
 
 /-- The sum `vacuumSum n (card m) b (A ∩ ({w, star w} ∪ S))` equals
 `(∏ u ∈ {w, star w}, loc u) * vacuumSum n (card m) b (A ∩ S)` for a finite set `S` of finite

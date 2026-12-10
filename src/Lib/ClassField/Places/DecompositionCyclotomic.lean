@@ -147,13 +147,8 @@ lemma eq_of_pow_eq_of_val_sub_lt {x y : Ω} (h_pow : x ^ N = y ^ N)
     (h_unit : A.valuation (y ^ N) = 1) (h_val_lt : A.valuation (x - y) < A.valuation N) :
     x = y := by
   have hN : N ≠ 0 := fun h ↦ by simp [h] at h_val_lt
-  have hy : A.valuation y = 1 :=
-    (pow_eq_one_iff_of_nonneg zero_le hN).mp (by simp_all)
-  have hy_ne : y ≠ 0 := by
-    simp_all only [map_pow, one_pow, ne_eq]
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all
+  have hy : A.valuation y = 1 := (pow_eq_one_iff_of_nonneg zero_le hN).mp (by simp_all)
+  have hy_ne : y ≠ 0 := fun h ↦ by simp_all
   have h_root : (x / y) ^ N = 1 := by rw [div_pow, h_pow, div_self (pow_ne_zero _ hy_ne)]
   have h_close : A.valuation (x / y - 1) < A.valuation N := by
     simpa [div_sub_one hy_ne, hy] using h_val_lt

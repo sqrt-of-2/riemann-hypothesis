@@ -68,10 +68,8 @@ lemma exists_family_algHom_charpoly_mem {A : Type*} [CommRing A] [Algebra A (Y �
     congrFun (RingHom.congr_fun hκ c) x
   refine ⟨ρ, fun x r i j ↦ ?_, amitsur_charpoly_mem_of_span ρ ?_⟩
   · induction r using induction_on with
-    | of g =>
-      simp_all
-    | add r r' hr hr' =>
-      simp_all
+    | of g => simp_all
+    | add r r' hr hr' => simp_all
     | smul c r hr =>
       have h_smul : mapRingHom G κ (c • r) = κ c • mapRingHom G κ r := by
         rw [Algebra.smul_def, map_mul (mapRingHom G κ), Algebra.smul_def]
@@ -136,8 +134,7 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
       (fun x : Y ↦ ((u x (.single g 1)).map (algebraMap O L)).charpoly.coeff k) ∈ S)
     (w : O[G]) :
     (fun x : Y ↦ algebraMap O L (u x w).det) ∈ S := by
-  obtain ⟨D, hD⟩ :=
-    Selmer.det_mem_of_coeff_mem_aux u κ hκ (fun g k ↦ ⟨⟨_, h_coeff g k⟩, rfl⟩) w
+  obtain ⟨D, hD⟩ := Selmer.det_mem_of_coeff_mem_aux u κ hκ (fun g k ↦ ⟨⟨_, h_coeff g k⟩, rfl⟩) w
   rw [← hD]
   simp
 

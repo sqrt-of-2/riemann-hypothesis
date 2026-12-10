@@ -70,8 +70,7 @@ def IsResolution (u : J → n → E) (m : J → ℕ) : Prop :=
 /-- The element `y` of the number field `E` is integral at all places above `p`. A finite place
 `w : FinPlace E` is a nonzero prime of `𝓞 E` (a point of `HeightOneSpectrum (𝓞 E)`), `w.asIdeal` is
 its underlying ideal and `w.valuation E` is its adic valuation on `E`. -/
-def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
-  ∀ w : FinPlace E, ↑p ∈ w.asIdeal → w.valuation E y ≤ 1
+def IsIntegralAbove (p : ℕ) (y : E) : Prop := ∀ w : FinPlace E, ↑p ∈ w.asIdeal → w.valuation E y ≤ 1
 
 variable {p : ℕ} [Fact p.Prime]
 

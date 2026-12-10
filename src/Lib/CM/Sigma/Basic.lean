@@ -79,8 +79,7 @@ lemma eq_of_eq_off_lattice (t : ℂ) (hf_diff : Differentiable ℂ f)
     (hg_diff : Differentiable ℂ g) (h_eq : ∀ z : ℂ, z + t ∉ L.lattice → f z = g z) :
     ∀ z : ℂ, f z = g z := by
   -- The exceptional set is countable, so its complement is dense; the set where `f = g` is closed.
-  have h_dense : Dense (range fun l : L.lattice ↦ (l : ℂ) - t)ᶜ :=
-    (countable_range _).dense_compl ℝ
+  have h_dense : Dense (range fun l : L.lattice ↦ (l : ℂ) - t)ᶜ := (countable_range _).dense_compl ℝ
   exact congrFun <| hf_diff.continuous.ext_on h_dense hg_diff.continuous fun z hz ↦
     h_eq z fun h_mem ↦ hz ⟨⟨z + t, h_mem⟩, add_sub_cancel_right z t⟩
 
@@ -454,8 +453,7 @@ function `z ↦ f z - f (-z)` is not zero. -/
 lemma sub_comp_neg_ne_zero_of_mem_thetaSpace (hf : f ∈ L.hermitianForm.thetaSpace (sigmaSign L))
     (hf_ne : f ≠ 0) :
     (f - fun z : ℂ ↦ f (-z)) ≠ 0 :=
-  fun h_zero ↦ not_even_of_mem_thetaSpace hf hf_ne fun z ↦
-    (sub_eq_zero.1 (congrFun h_zero z)).symm
+  fun h_zero ↦ not_even_of_mem_thetaSpace hf hf_ne fun z ↦ (sub_eq_zero.1 (congrFun h_zero z)).symm
 
 /-- There is an odd theta function with derivative `1` at `0` for `L.hermitianForm` and the
 multiplier `sigmaSign L` (`1` on twice the lattice, `-1` elsewhere): an entire `f` with `f
@@ -499,8 +497,7 @@ lemma sigma_neg (z : ℂ) : L.σ (-z) = -L.σ z := by
   obtain ⟨-, h_odd, -⟩ := (exists_odd_mem_thetaSpace_deriv_eq_one (L := L)).choose_spec
   exact h_odd z
 
-@[simp] lemma sigma_apply_zero : L.σ 0 = 0 :=
-  Function.Odd.map_zero sigma_neg
+@[simp] lemma sigma_apply_zero : L.σ 0 = 0 := Function.Odd.map_zero sigma_neg
 
 @[simp] lemma deriv_sigma_zero : deriv L.σ 0 = 1 := by
   obtain ⟨-, -, h_deriv⟩ := (exists_odd_mem_thetaSpace_deriv_eq_one (L := L)).choose_spec
@@ -756,8 +753,7 @@ lemma exists_lattice_eq_mul_tau (L : PeriodPair) :
     · exact ⟨-1, by simp_all⟩
   let ratio : ℂ := (k : ℤˣ) * L.ω₁ * L.ω₂⁻¹
   have h_area : L.area = ‖L.ω₂‖ ^ 2 * ratio.im := by rw [area_eq_norm_sq_mul_abs_im, hk]
-  have h_im : 0 < ratio.im :=
-    pos_of_mul_pos_right ((area_pos L).trans_eq h_area) (sq_nonneg ‖L.ω₂‖)
+  have h_im : 0 < ratio.im := pos_of_mul_pos_right ((area_pos L).trans_eq h_area) (sq_nonneg ‖L.ω₂‖)
   let e : ℤ × ℤ ≃ L.lattice := (k.mulLeft.prodCongr 1).trans L.latticeEquivProd.symm.toEquiv
   refine ⟨L.ω₂, ⟨ratio, h_im⟩, e, fun p ↦ ?_, hω₂, h_area⟩
   calc (e p : ℂ) = (k : ℤˣ) * p.1 * L.ω₁ + p.2 * L.ω₂ := by simp [e, latticeEquiv_symm_apply]

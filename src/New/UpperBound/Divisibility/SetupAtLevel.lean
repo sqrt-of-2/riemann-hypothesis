@@ -37,8 +37,7 @@ namespace New.Data
 variable {P : Parameters} (D : Data P) [PadicPlace D.N]
 
 /-- The set `Σ_N` of the conjugates of the places above `N` that `ιₚ` induces. -/
-def nonInducedPlaces : Finset (FinPlace D.E) :=
-  univ.image fun τ : D.Φ ↦ star (D.inducedPlace τ)
+def nonInducedPlaces : Finset (FinPlace D.E) := univ.image fun τ : D.Φ ↦ star (D.inducedPlace τ)
 
 lemma star_inducedPlace_mem_nonInducedPlaces (τ : D.Φ) :
     star (D.inducedPlace τ) ∈ D.nonInducedPlaces :=
@@ -79,8 +78,7 @@ last coordinate is divisible by `π`. -/
 abbrev diagPointN (j : ℕ) : Gf D.E (D.X j) := D.diagPoint j D.piNPlaces
 
 /-- The point `δ_j^∨`, which takes the standard lattice to the dual lattice `L_j^∨` at `Σ_N`. -/
-abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) :=
-  D.diagPointN j * (D.diagPoint j D.nonInducedPlaces)⁻¹
+abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) := D.diagPointN j * (D.diagPoint j D.nonInducedPlaces)⁻¹
 
 /-- A matrix `a` over `LocProd D.nonInducedPlaces`, the product of the completions at `Σ_N`, goes to
 `δ_j * embedGL a * δ_j⁻¹`. Here `embedGL a` is the unitary adelic point supported above `N` with

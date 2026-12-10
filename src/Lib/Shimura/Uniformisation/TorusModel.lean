@@ -267,13 +267,11 @@ lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
   obtain ⟨F, hF⟩ := u.universal e (hY.holomorphicAt hN 0)
   -- Along `e`, `N` now has two systems of theta coordinates; so their Riemann forms agree
   -- (`h_riem`), and so do their multipliers on `Y.periodLattice` (`hχ'`).
-  have hF_mem : ∀ l ∈ Y.periodLattice, F l ∈ u.lattice := fun l hl ↦ by
-    simp_all
+  have hF_mem : ∀ l ∈ Y.periodLattice, F l ∈ u.lattice := fun l hl ↦ by simp_all
   have h_pull :
       HasThetaCoords Y.periodLattice (atGeneric e) N (B'.pullForm F) (χ' ∘ F) (θ' ∘ F) := by
     -- `atGeneric_eq`, `comp_id` and `pull_id` are rewritten: the kernel is slow to unfold them.
-    have h := hu.pull F (f := 𝟙 _) (e' := atGeneric e) (fun z ↦ by
-      simp_all) hF_mem
+    have h := hu.pull F (f := 𝟙 _) (e' := atGeneric e) (fun z ↦ by simp_all) hF_mem
     simp_all
   -- `N ⊗ N⁻¹` has a frame, as the class of `N` is equal to itself.
   obtain ⟨w, h_frame⟩ := picClass_eq_iff.mp (rfl : N.picClass = N.picClass)
@@ -436,11 +434,9 @@ noncomputable def fullStructure : y.FullLevelStructure where
         simp only [← map_add, m.expMap_periodPoint_eq_iff, frameTorsionClass_ratLift,
           map_add (frameTorsionClass g), implies_true]
       map_smul' := by
-        simp only [RingHom.id_apply, ← equivariant, ← toRealVectors_smul,
-          m.expMap_periodPoint_eq_iff, frameTorsionClass_ratLift, map_smul, implies_true] }
-  injective _ := by
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, m.expMap_periodPoint_eq_iff,
-      frameTorsionClass_ratLift, imp_self, implies_true]
+        simp [← equivariant, ← toRealVectors_smul, m.expMap_periodPoint_eq_iff,
+          frameTorsionClass_ratLift] }
+  injective _ := by simp [m.expMap_periodPoint_eq_iff, frameTorsionClass_ratLift]
   levelPoints_eq := m.level_eq
   weil_pairing ι := by
     -- The frame `g` scales the form by a unit `a`, and `ι` acts on roots of unity through `ε`.
@@ -710,8 +706,7 @@ lemma exists_matrix_of_hom (m : x.TorusModel Y) (m' : x'.TorusModel Y')
   -- Isomorphic bundles with theta coordinates have the same Riemann form
   -- (`riemannForm_eq_of_isFrame`); here `x.lineBundle ^ μ` and `ψ^* x'.lineBundle`.
   have hF_mem : ∀ l ∈ m.uniformisation.lattice, F l ∈ m'.uniformisation.lattice := fun l hl ↦
-    (m'.uniformisation.eq_zero_iff (F l)).mpr <| by
-      simp_all
+    (m'.uniformisation.eq_zero_iff (F l)).mpr <| by simp_all
   have h_cls : (x.lineBundle.pow μ).picClass = (x'.lineBundle.pull ψ.left).picClass := by
     simp [← Pic.pull_picClass, hψ_cls]
   have h_generic (w : V) :

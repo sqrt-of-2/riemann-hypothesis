@@ -133,8 +133,7 @@ private lemma isotropicCols_mul_apply {m : Type*} (N : Matrix (Fin 𝔰.ϱ) m �
       | Sum.inr _ => 0 := by
   rw [Matrix.mul_apply]
   rcases i with a | r
-  · simp only [inclMatrix, submatrix_apply, id_eq, Matrix.one_apply, Sum.inl.injEq,
-      ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, ↓reduceIte]
+  · simp [inclMatrix, Matrix.one_apply]
   · exact sum_eq_zero fun k _ ↦ by
       simp only [inclMatrix, submatrix_apply, id_eq, Matrix.one_apply, reduceCtorEq, ↓reduceIte,
         zero_mul]
@@ -199,8 +198,7 @@ lemma exists_sub_one_mul_frameCols_eq (s : 𝔰.besselGraph) :
     have h_ne : (Sum.inl a : 𝔰.BesselIndex) ≠ 𝔰.besselFrame a.succ := by
       rw [← besselFrame_castSucc]
       exact besselFrame_injective.ne castSucc_lt_succ.ne
-    simp only [submatrix_apply, M, Matrix.sub_apply, Matrix.one_apply_ne h_ne, sub_zero,
-      besselFrame_castSucc]
+    simp [M, Matrix.one_apply_ne h_ne]
 
 /-- An element `s` of `besselGraph` (the group `R`) acts on `X₀`, the span of the columns of
 `definiteCols`, by its image `s.val.snd` in `H`, modulo the span of `e₁, …, e_ϱ` (the columns of
@@ -394,8 +392,7 @@ private lemma exists_mul_eq_frameCols :
     have he : Function.Injective e := Sum.elim_injective.2
       ⟨by simp [Function.Injective], besselFrame_injective,
         by simp [forall_fin_succ', Shape.besselFrame]⟩
-    have h_cols : fromCols 𝔰.definiteCols 𝔰.frameCols = inclMatrix ℂ e := by
-      ext i (a | b) <;> rfl
+    have h_cols : fromCols 𝔰.definiteCols 𝔰.frameCols = inclMatrix ℂ e := by ext i (a | b) <;> rfl
     rw [h_cols]
     exact ⟨_, inclMatrix_gram_eq_one (fun _ _ h ↦ he h)⟩
   obtain ⟨x, hx⟩ : ∃ x : 𝔰.G₁,
@@ -538,8 +535,7 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
         grind
     _ ≤ b * b ^ (4 * (𝔰.ϱ + 1)) :=
         mul_le_mul_of_nonneg_right hb_rank (pow_nonneg (zero_le_one.trans hb_one) _)
-    _ ≤ b ^ (5 * 𝔰.n) :=
-        (pow_succ' b _).ge.trans (pow_le_pow_right₀ hb_one (by simp))
+    _ ≤ b ^ (5 * 𝔰.n) := (pow_succ' b _).ge.trans (pow_le_pow_right₀ hb_one (by simp))
 
 /-- Reindex `X ⊕ Unit ≃ κ` as `X ⊕ Fin 1 ≃ κ` via `finOneEquiv`. -/
 private abbrev finOneTrans {X κ : Type} (τ : X ⊕ Unit ≃ κ) : X ⊕ Fin 1 ≃ κ :=

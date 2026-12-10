@@ -154,8 +154,7 @@ lemma torsionValue_eq (n : ℕ) (G : ℂ → ℂ) (u : ℂ) :
     change -(n • C.hermitianForm u u / 2) = _
     rw [nsmul_eq_mul, hermitianForm_apply, mul_conj']
     ring
-  simp only [torsionValue, thetaShift_apply, zero_add, neg_zero, add_zero, map_zero,
-    ← exp_natCast_mul, ← h_exponent, mul_comm (G u)]
+  simp [torsionValue, thetaShift_apply, ← exp_natCast_mul, ← h_exponent, mul_comm (G u)]
 
 lemma torsionValue_pow (k n : ℕ) (G : ℂ → ℂ) (u : ℂ) :
     C.torsionValue (k * n) (G ^ k) u = C.torsionValue n G u ^ k := by
@@ -233,8 +232,7 @@ lemma norm_theta_le_naiveHeight : ‖ιₚ (C.θ w)‖ ≤ C.naiveHeight w := le
 /-- The naive height is positive, because `σ` and `θ` have no common zero: `t ∉ Λ`. -/
 lemma naiveHeight_pos : 0 < C.naiveHeight w := by
   by_cases hw : w ∈ C.Λ
-  · have hθ : C.θ w ≠ 0 := fun h ↦
-      C.t_notMem ((add_mem_cancel_left hw).1 (C.theta_eq_zero_iff.1 h))
+  · have hθ : C.θ w ≠ 0 := fun h ↦ C.t_notMem ((add_mem_cancel_left hw).1 (C.theta_eq_zero_iff.1 h))
     exact lt_max_of_lt_right (by simpa using hθ)
   · have hσ : C.σ w ≠ 0 := mt sigma_eq_zero_iff.1 hw
     exact lt_max_of_lt_left (by simpa using hσ)

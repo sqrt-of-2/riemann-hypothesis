@@ -110,8 +110,7 @@ selected columns is `χ z.det` when `w * z.map φ = w`, and zero otherwise. -/
 lemma columnDatum_submatrix_of_fixesColsOff {e : r ↪ N} {z : Matrix N N R} (hz : FixesColsOff e z) :
     columnDatum χ φ w e (z.submatrix id e) = if w * z.map φ = w then χ z.det else 0 := by
   obtain ⟨u, rfl⟩ : ∃ u : Matrix N r R, z = 1 + u * (inclMatrix R e)ᵀ :=
-    ⟨(z - 1) * inclMatrix R e, by
-      linear_combination (norm := noncomm_ring [Matrix.mul_assoc]) hz⟩
+    ⟨(z - 1) * inclMatrix R e, by linear_combination (norm := noncomm_ring [Matrix.mul_assoc]) hz⟩
   -- For `z = 1 + u * (inclMatrix R e)ᵀ`: the columns `e` and their minor on the rows `e`.
   have h_cols : (1 + u * (inclMatrix R e)ᵀ).submatrix id e = inclMatrix R e + u := by
     simp [← mul_inclMatrix, Matrix.add_mul, Matrix.mul_assoc, inclMatrix_transpose_mul_self]

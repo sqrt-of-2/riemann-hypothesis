@@ -194,8 +194,7 @@ lemma SelmerDatum.apply_γ_eq_one {E O n : Type} [Field E]
     (hψ : IsFromU1 (placesDividing E ℓ) Q ψ) : ψ T.γ = 1 := by
   obtain ⟨v, ⟨hvS, -⟩, hγ⟩ := T.γ_mem_inertiaAbove
   have hv : v ∈ S₀ := T.subset hvS
-  have hvQ : v ∉ Q := fun hQv ↦ by
-    grind
+  have hvQ : v ∉ Q := fun hQv ↦ by grind
   have hv'Q : star v ∉ Q := fun hQv' ↦ by
     obtain ⟨-, -, -, hv_notMem⟩ := hQ (star v) hQv'
     simp_all

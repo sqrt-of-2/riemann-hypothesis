@@ -769,8 +769,7 @@ lemma exists_isStdMinorFamily_of_isEmpty {Φ J m : Type} [Fintype m] [IsEmpty m]
       intro R _ f _
       rw [f.eq_C_of_isEmpty]
       simp [minorProduct, minor, ← one_eq_span]
-    case character =>
-      simp [alternant, columnWeight, univ_eq_empty]
+    case character => simp [alternant, columnWeight, univ_eq_empty]
   · have h_sum : ∑ j, h j ≠ 0 := by simpa using Function.ne_iff.mp h_ne
     refine ⟨Empty, inferInstance, nofun,
       fun R _ ↦ linearIndependent_empty_type, fun R _ f hf ↦ ?_, fun t N e x ↦ ?_⟩
@@ -808,8 +807,7 @@ lemma exists_isStdMinorFamily {Φ J m : Type} [Fintype m] [Fintype J] (c : m →
   · exact exists_isStdMinorFamily_of_isEmpty c τ h
   -- For each `γ`, the heights `k γ` give the weight lowered by `γ` (`h_weight`), and `lift γ`
   -- borders the fillings that avoid `y` (`h_lift`, `h_monomial`), by `exists_bordering`.
-  have h_border (γ : interlacing ((columnWeight τ h).curry (c y))) :=
-    exists_bordering h γ.prop
+  have h_border (γ : interlacing ((columnWeight τ h).curry (c y))) := exists_bordering h γ.prop
   choose k h_weight lift h_lift h_monomial using h_border
   -- The induction hypothesis: standard families `I γ` for the other rows.
   have h_fewer : Nat.card {a : m // a ≠ y} < n :=

@@ -111,8 +111,7 @@ def positionGroup (ε : n → ℤˣ) (v : Matrix n (Fin (d + 1)) ℂ) : Subgroup
 /-- The sum of the coefficients of `v_j` in `g v_{j + 1}` over `j ≤ d`, where `v_j` are the columns
 of `v` and `g` lies in the group `R = positionGroup ε v`. The choice is unique if the `v_j` are
 independent, see `IsPosition.lowersFlag_unique`. -/
-def positionSum (g : positionGroup ε v) : ℂ :=
-  Exists.choose g.prop
+def positionSum (g : positionGroup ε v) : ℂ := Exists.choose g.prop
 
 /-- The matrix `g - 1` lowers the flag of the columns of `v`, with coefficient sum
 `positionSum g`. -/
@@ -752,8 +751,7 @@ theorem IsSteep.exists_volume_le_mul_norm_integral_dsCoeff [Nonempty n] {B β : 
   let w : USign (Sum.elim ε (1 : Unit → ℤˣ)) :=
     U.of IsHermitianInvolution.isUnit (fromCols i₀ (replicateCol Unit (v.col 0)))
       (hP.gram_fromCols h_norm)
-  have hw : (w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) = fromCols i₀ (replicateCol Unit (v.col 0)) :=
-    rfl
+  have hw : (w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) = fromCols i₀ (replicateCol Unit (v.col 0)) := rfl
   have hw_norm : ‖(w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β :=
     calc _ ≤ card (n ⊕ Unit) ^ 4 * ((6 * B) ^ (M + 1)) ^ 2 :=
           sq_norm_fromCols_le h_vec_le h_isometry_le

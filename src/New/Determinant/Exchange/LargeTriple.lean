@@ -743,8 +743,7 @@ lemma thetaTerm_stdColDatum_eq (v' : PairFock E r t')
   subst hy
   have h_coord : V'.x⁻¹.val * (1 : Matrix b b E).map toAdele = V'.x⁻¹.val := by simp
   have h_scale : V'.x⁻¹.val * q.val = scaleIdele E • Y.val := by simp [q]
-  simpa only [mul_one, conjTranspose_one, one_mul, fromCols_mul_fromRows, Matrix.mul_zero,
-    add_zero] using
+  simpa [conjTranspose_one, fromCols_mul_fromRows, Matrix.mul_zero] using
     thetaTerm_localDatum_of_eq_stdDatum W₁ D V' 𝔠.readsAt.star γ (v := v')
       (β' := rankTwist 𝔠.character m)
       (stdColDatum_mem_schwartzBruhat 𝔠.semilocalChar

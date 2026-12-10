@@ -76,9 +76,7 @@ abbrev permModule (A : DiscreteModule R G) {Δ : Type} [Group Δ] [TopologicalSp
     [DiscreteTopology Δ] (Y : Type) [Finite Y] [MulAction Δ Y] : DiscreteModule R (G × Δ) :=
   of (V := Y → A)
     { toFun g := LinearMap.pi fun x : Y ↦ A.ρ g.1 ∘ₗ LinearMap.proj (g.2⁻¹ • x)
-      map_one' := by
-        simp_all only [Prod.fst_one, map_one, Prod.snd_one, inv_one, one_smul]
-        rfl
+      map_one' := by ext; simp
       map_mul' := by aesop (add simp mul_smul) }
 
 /-- The discrete `G`-module `A` is finite and killed by `n`, the subgroup `Q` acts trivially on it,

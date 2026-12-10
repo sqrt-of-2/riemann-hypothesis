@@ -299,8 +299,7 @@ lemma thetaLarge_eq_smul_of_areMatched (V : Space E r t) (U : Space E b u)
   obtain ⟨h_primitive, z, hz, h_inv⟩ :=
     isPrimitiveMatrix_firstCols σ (one_mem _ : (1 : GL n (LocProd 𝔠.ramifiedPlaces)) ∈ _)
   have h_std_sb := stdColDatum_mem_schwartzBruhat 𝔠.semilocalChar hz
-  obtain ⟨h_mem, h_value⟩ :=
-    h_diff h_std_sb.1 (areMatched_stdRowDatum_stdColDatum σ hz)
+  obtain ⟨h_mem, h_value⟩ := h_diff h_std_sb.1 (areMatched_stdRowDatum_stdColDatum σ hz)
   have h_std_ker : stdColDatum 𝔠.semilocalChar z ∈ M ⊓ 𝒟.ker :=
     ⟨h_mem, by simp [h_value, h_std z hz]⟩
   -- The standard datum is taken with multiplicity `1`.
@@ -794,8 +793,7 @@ lemma exists_equalRankThetaRatio_sq_eq (hv : IsSchwartzVector v) :
     h_reverse_exchange 𝔠
   have h_integral_orders : vol * ξ = c₂ * (c₁ * vol) :=
     eq_mul_of_integral_pairTheta J γ f h_forward_integral h_reverse_integral
-  have h_exchange_product : ξ = c₂ * c₁ :=
-    mul_left_cancel₀ h_vol (by grind)
+  have h_exchange_product : ξ = c₂ * c₁ := mul_left_cancel₀ h_vol (by grind)
   -- Opposite rank differences give reciprocal L-value factors; the normalized ratio remains.
   have h_reciprocal_L_values : lValueProdInt 𝔠 k * lValueProdInt 𝔠 (-k) = 1 := by
     simp [lValueProdInt_natCast, lValueProdInt_neg_natCast, (lValueProd_pos 𝔠 k).ne']
@@ -956,8 +954,7 @@ private lemma exists_semilocalModReduction {E : Type} [Field E] [CMType E]
   -- Reduction modulo `𝔪` only sees these components, so it factors as `π ∘ ev`.
   have h_ker : ker ev ≤ ker 𝔪.reduction := fun y hy ↦ by
     rw [mem_ker, ← map_zero 𝔪.reduction]
-    exact 𝔪.reduction_congr fun w hw ↦
-      congrFun (congrArg Subtype.val hy) ⟨w, h_ramified.ge hw⟩
+    exact 𝔪.reduction_congr fun w hw ↦ congrFun (congrArg Subtype.val hy) ⟨w, h_ramified.ge hw⟩
   let π : SemilocalField.O →+* 𝔪.ResidueRing := ev.liftOfRightInverse sec h_sec ⟨𝔪.reduction, h_ker⟩
   -- `π` is compatible with the residue maps, so it is local and intertwines the tame characters;
   -- it is onto since `𝔪.reduction` is onto.
@@ -1103,10 +1100,8 @@ lemma exchange_theorem (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t +
       weight_pos := fun w ↦ by grind }
   obtain ⟨c, hc, h_exch⟩ := h_core 𝔠
   -- the size of `c`: the right side below is not zero, so neither `C` nor `c` is
-  have hL : lValueProdInt 𝔠 e = lValueProd 𝔪.places ν e := by
-    rw [lValueProdInt_natCast, h_places]
-  replace hc : C * ‖c‖ ^ 2 = lValueProd 𝔪.places ν e * C₀ := by
-    grind
+  have hL : lValueProdInt 𝔠 e = lValueProd 𝔪.places ν e := by rw [lValueProdInt_natCast, h_places]
+  replace hc : C * ‖c‖ ^ 2 = lValueProd 𝔪.places ν e * C₀ := by grind
   have hL_ne : lValueProd 𝔪.places ν e ≠ 0 := hL.symm.trans_ne (lValueProdInt_pos 𝔠 e).ne'
   obtain ⟨_, hc_ne⟩ : C ≠ 0 ∧ c ≠ 0 := by simpa using hc.trans_ne (mul_ne_zero hL_ne hC₀)
   have h_size : ‖c‖ ^ 2 = C₀ / C * lValueProd 𝔪.places ν e := by
@@ -1169,8 +1164,7 @@ theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount 
   set γ : AutChar E := rankTwist ν⁻¹ n
   have h_card : card n = card a + card b := by rw [add_comm, ← card_sum, card_congr σ]
   -- The splitting characters determine `α * α' = γ`.
-  have h_char : α * α' = γ :=
-    (spaceChar_mul_spaceChar_eq_iff h_card ⟨card b + e, by lia⟩).1 h_prod
+  have h_char : α * α' = γ := (spaceChar_mul_spaceChar_eq_iff h_card ⟨card b + e, by lia⟩).1 h_prod
   have h_char' : γ * α⁻¹ = α' := by rw [← h_char, mul_inv_cancel_comm]
   -- The twist law on both kernels, with the factor `d = α (det g)⁻¹`.
   let d : ℂ := (α.val g.det : ℂ)⁻¹

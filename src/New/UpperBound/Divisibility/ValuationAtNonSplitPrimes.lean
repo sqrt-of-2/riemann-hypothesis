@@ -624,8 +624,7 @@ where the rank grows by `t + 1` at each lift. Put `z = p ^ h` and `q = z ^ 2` wi
 `p ^ (f r t)`. -/
 lemma pow_mul_pow_choose_two_dvd {h i r : ℕ} (h_le_f : 2 * h ≤ D.f) (hi : i ≤ r) (hr : r ≤ D.t) :
     (p ^ h) ^ ((D.t + 1) * i) * ((p ^ h) ^ 2) ^ i.choose 2 ∣ p ^ (D.f * r * D.t) := by
-  have h_choose : i + 2 * i.choose 2 = i * i := by
-    induction i <;> grind [Nat.choose_one_right]
+  have h_choose : i + 2 * i.choose 2 = i * i := by induction i <;> grind [Nat.choose_one_right]
   have h_power : (p ^ h) ^ ((D.t + 1) * i) * ((p ^ h) ^ 2) ^ i.choose 2 =
       p ^ (h * (D.t * i + i * i)) := by
     rw [← h_choose]
@@ -1009,8 +1008,7 @@ theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum �
   -- Move one of the `m` copies of `Y` into the datum of each lift, then bound the chain by the
   -- bounds for the new data.
   let Y : Module.End embValRing D.SourceForm := (Λ.attach.toList.map hΛ.scaledHeckeOperator).prod
-  choose t ht using fun j ↦
-    H.exists_lift_eq_chain_scaledHeckeOperator hQ hΛ j Λ.attach.nodup_toList
+  choose t ht using fun j ↦ H.exists_lift_eq_chain_scaledHeckeOperator hQ hΛ j Λ.attach.nodup_toList
   have h_chain (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
       chain (D.liftKernel ϑ) (fun j ↦ t j (D.translateDatum x j)) j v =
         chain (D.liftKernel ϑ) (D.translateDatum x) j ((Y ^ j) v) := by

@@ -61,7 +61,7 @@ noncomputable def primePowerSeries : R⟦X⟧ :=
 lemma map_primePowerSeries {S : Type*} [CommRing S] (f : R →+* S) :
     (primePowerSeries R p I).map f = primePowerSeries S p I := by
   ext n
-  simp only [primePowerSeries, coeff_map, coeff_mk, apply_ite f, map_one, map_zero]
+  simp [primePowerSeries, apply_ite f]
 
 /-- In characteristic `p` the `p`-th power of `∑_{i even} z ^ p ^ i` is `∑_{i odd} z ^ p ^ i`. Here
 `primePowerSeries R p I` is the series `∑_{i ∈ I} z ^ p ^ i`. -/
@@ -80,8 +80,7 @@ lemma primePowerSeries_even_pow [Fact p.Prime] [CharP R p] :
       exact ⟨dvd_pow_self p (by lia), 2 * k, even_two_mul k, by simp [pow_succ, hp]⟩
   ext n
   rw [← h_frob, coeff_map, coeff_expand]
-  simp only [primePowerSeries, coeff_mk, Set.mem_ofPred_eq, ← h_exp, ← ite_and,
-    apply_ite (frobenius R p), map_one, map_zero]
+  simp [primePowerSeries, ← h_exp, ← ite_and, apply_ite (frobenius R p)]
 
 /-- Every nonzero coefficient of `primePowerSeries R p I * primePowerSeries R p J` has degree
 `p ^ i + p ^ j` for some `i ∈ I` and `j ∈ J`. -/

@@ -221,8 +221,7 @@ lemma exists_scalar_mul_besselS {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL
   let γ₀ : S.G E := (scalarIsometry (S.ratMiddle E).splitGram ζ hζ)⁻¹ * γ
   have hγ₀ : γ₀ ∈ besselS := scalarIsometry_inv_mul_mem_besselS hζ fun a ↦ h_flag a bot_le
   -- The scalar `ζ` as an element `z` of the stabilizer of the lattice; `k = z k₀`.
-  have hζ_fin : (ζ : 𝔸f E) * star (ζ : 𝔸f E) = 1 := by
-    simpa using congrArg (algebraMap E (𝔸f E)) hζ
+  have hζ_fin : (ζ : 𝔸f E) * star (ζ : 𝔸f E) = 1 := by simpa using congrArg (algebraMap E (𝔸f E)) hζ
   let z : S.latticeStabilizer := ⟨scalarIsometry _ (ζ : 𝔸f E) hζ_fin,
     mem_intGL.2 ⟨IsIntMatrix.smul h_int .one, IsIntMatrix.smul (star_mem_Ô h_int) .one⟩⟩
   let k₀ : S.latticeStabilizer := z⁻¹ * k
