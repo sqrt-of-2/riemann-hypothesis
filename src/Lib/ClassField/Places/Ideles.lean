@@ -199,7 +199,10 @@ lemma isCompact_idelesUnitOff_empty : IsCompact (idelesUnitOff (K := K) ∅ : Se
 /-- The principal idele of `x` is a unit outside `S` exactly when `x` is an `S`-unit. -/
 lemma principalIdele_mem_idelesUnitOff {x : Kˣ} :
     principalIdele x ∈ idelesUnitOff S ↔ x ∈ S.unit K := by
-  aesop
+  simp_all only [mem_idelesUnitOff, coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
+    FiniteAdeleRing.algebraMap_apply, HeightOneSpectrum.adicCompletion.valued_ofCompletion_apply,
+    Valued.valuedCompletion_apply, WithVal.valued_toVal]
+  rfl
 
 /-! ### Approximating an idele by finitely many components -/
 
@@ -240,8 +243,7 @@ lemma mem_of_locIdele_mem {H : Subgroup (𝔸f K)ˣ} (hH : IsClosed H.carrier)
   have h_unit : a⁻¹ * b ∈ idelesUnitOff ∅ := by aesop (add simp [idelesUnitOff, hb_at, hT'])
   have h_notMem : a⁻¹ * b ∉ (fun x ↦ a⁻¹ * x) '' H.carrierᶜ := by simpa using hb_mem
   obtain ⟨v, hv, hv_ne⟩ : ∃ v ∈ T, ideleAt v (a⁻¹ * b) ≠ 1 := by simpa using hT ⟨h_unit, h_notMem⟩
-  have h_one : ideleAt v (a⁻¹ * b) = 1 := by simp [hb_at, hT', hv]
-  exact hv_ne h_one
+  simp_all
 
 /-- The idele with component `x` at `v` and `1` elsewhere is a unit outside any `S` when `x` is a
 unit of the integers at `v`. -/
@@ -357,7 +359,7 @@ principal idele times an idele that is a unit outside `S`. -/
 lemma exists_superset_sup_idelesUnitOff_eq_top (hR : R.Finite) :
     ∃ S : Set (FinPlace K), S.Finite ∧ R ⊆ S ∧ principalIdele.range ⊔ idelesUnitOff S = ⊤ := by
   obtain ⟨S, hS, hRS, -, h_sup⟩ := exists_sup_idelesUnitOff_eq_top hR ∅ Set.finite_empty
-  exact ⟨S, hS, hRS, h_sup⟩
+  grind
 
 /-- An open subgroup `H` of the finite ideles that contains the principal ideles of the totally
 positive elements of `Kˣ` has finite index. -/

@@ -323,23 +323,19 @@ lemma exists_places_above_one_side {S : Set (FinPlace E)} (h_split : ∀ w ∈ S
     obtain ⟨u, rfl⟩ := FinPlace.comap_surjective (algebraMap E E') w
     obtain ⟨v, hv, h_pair⟩ : ∃ v ∈ V, belowPair E v = belowPair E u :=
       hV_surj_pair (mem_image_of_mem _ hw)
-    rcases Sym2.eq_iff.1 h_pair with ⟨h_eq, -⟩ | ⟨h_eq, -⟩
-    · exact ⟨v, hv, .inl h_eq⟩
-    · exact ⟨v, hv, .inr h_eq⟩
+    rcases Sym2.eq_iff.1 h_pair with ⟨h_eq, -⟩ | ⟨h_eq, -⟩ <;> grind
   have hV_inj : InjOn (FinPlace.below E) V :=
     InjOn.of_comp (g := fun w : FinPlace E ↦ s(w, star w)) hV_inj_pair
   refine ⟨V, hV, hV_inj, ?_, subset_antisymm ?_ ?_⟩
   · rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hvu⟩
     have h_pair_eq : belowPair E u = belowPair E v := by simp [belowPair, hvu, Sym2.eq_swap]
     obtain rfl : u = v := hV_inj_pair hu hv h_pair_eq
-    exact h_split _ (hV hu) hvu.symm
+    grind
   · rintro w (hw | hw)
-    · obtain ⟨v, hv, hvw | hvw⟩ := h_cover w hw
-      exacts [.inl ⟨v, hv, hvw⟩, .inr ⟨v, hv, hvw⟩]
+    · grind
     · obtain ⟨v, hv, hvw | hvw⟩ := h_cover (star w) hw
       exacts [.inr ⟨v, hv, hvw⟩, .inl ⟨v, hv, hvw.trans (star_star w)⟩]
-  · have h_sub : FinPlace.below E '' V ⊆ S := image_subset_iff.2 hV
-    exact union_subset_union h_sub (preimage_mono h_sub)
+  · grind
 
 /-- Let `u` and `v` be places of `E'` above the same place of `E`. If the base change of `g` is
 integral at `v` (its component lies in `localIntGL`, the integral matrices with integral inverse),
@@ -419,7 +415,7 @@ lemma mem_localLevel_placesAbove_image {V : Set (FinPlace E')} {g : Gf E' n} :
     · exact hgV u huV
     · exact hgA u ⟨hu, huV⟩
   rintro u (hu | hu)
-  · exact h_fibre u hu
+  · grind
   · have h_star_below : (star u).below E ∈ FinPlace.below E '' V := by rwa [below_star]
     exact atPlace_star_mem_iff.1 (h_fibre (star u) h_star_below)
 
@@ -525,9 +521,7 @@ lemma isMatchingPairAbove_of_mem_biInvariantPairs {μ : (𝔸f E)ˣ →* ℂˣ} 
     obtain ⟨-, hF_right⟩ := hF _ haV
     simp +contextual [← hF_right γ, haA]
   rintro δ rfl hδ_ne
-  have hδ : δ ∈ localLevel n A := by
-    by_contra h_not
-    simp [h_not] at hδ_ne
+  have hδ : δ ∈ localLevel n A := by simp_all
   -- the conjugates `σ ^ (i + 1) δ` in `twistedNorm δ` are integral at `V`, as `δ` is at `A`
   have h_rest :
       ((List.range (finrank E E').pred).map fun i ↦ (galoisGf σ)^[i + 1] δ).prod ∈
@@ -541,7 +535,7 @@ lemma isMatchingPairAbove_of_mem_biInvariantPairs {μ : (𝔸f E)ˣ →* ℂˣ} 
   have h_at_V : a⁻¹ * δ ∈ localLevel n V := by
     simpa [twistedNorm, mul_div_assoc] using div_mem (inv_mem haV) h_rest
   have h_at_A : a⁻¹ * δ ∈ localLevel n A := mul_mem (inv_mem haA) hδ
-  exact hB.2 ⟨h_at_V, h_at_A⟩
+  simp_all
 
 section OneSidePlaces
 
@@ -662,10 +656,10 @@ lemma exists_isHeckeStableMatching {μ : (𝔸f E)ˣ →* ℂˣ} (hσ : σ ≠ 1
       hV_inj hV_side hx
   · obtain ⟨u, rfl, hu_conj⟩ : ∃ u : FinPlace E', u.below E = w ∧ u ∈ V.conjClosure := by
       obtain ⟨v, hv, hvw⟩ | ⟨v, hv, hvw⟩ := hV_conj.le (.inl hw)
-      · exact ⟨v, hvw, .inl hv⟩
+      · grind
       · have h_below : (star v).below E = w := by rw [below_star, hvw, star_star]
-        have h_star_star : star (star v) ∈ V := by rwa [star_star]
-        exact ⟨star v, h_below, .inr h_star_star⟩
+        have h_star_star : star (star v) ∈ V := by simp_all
+        grind
     obtain ⟨-, h_over⟩ := h_matched _ hw
     obtain ⟨-, h_moved⟩ := h_over u rfl
     exact ⟨u, rfl, isHeckeStableAt_biInvariantPairs hV_inj hV_side hu_conj

@@ -295,7 +295,7 @@ lemma one_le_prod_norm_Φ {y : E} (hy_int : IsIntegral ℤ y) (hy : y ≠ 0) :
   obtain ⟨z, rfl⟩ : ∃ z : 𝓞 E, (z : E) = y := ⟨⟨y, hy_int⟩, rfl⟩
   have h_norm : (1 : ℝ) ≤ |(Algebra.norm ℚ (z : E) : ℝ)| := by
     rw [← coe_norm_int]
-    exact_mod_cast one_le_abs (norm_ne_zero_iff.2 (by simpa using hy))
+    exact_mod_cast one_le_abs (norm_ne_zero_iff.2 (by grind))
   rwa [abs_norm_eq_prod_norm_sq, prod_pow, one_le_sq_iff₀ (by positivity)] at h_norm
 
 /-- For `E` totally complex, the trace of `x` is `∑ w, 2 Re (Φ w x)` over the infinite places `w`,
@@ -528,8 +528,7 @@ lemma denseRange_Φ : DenseRange (RingHom.pi Φ : E →+* NumberField.InfinitePl
       (toAdele r + Exchange.idemAdele univ * u : 𝔸 E).1 = RingHom.pi Φ r :=
     funext fun w ↦ by simp
   refine map_mem_closure continuous_fst h_approx ?_
-  rintro _ ⟨⟨r, u⟩, rfl⟩
-  exact ⟨r, (h_fst r u).symm⟩
+  simp_all
 
 end New
 

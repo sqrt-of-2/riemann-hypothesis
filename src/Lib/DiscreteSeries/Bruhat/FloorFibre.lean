@@ -81,7 +81,7 @@ lemma leFiberMeasure_coords {α β ι : Type} [Fintype α] [Fintype β] [Fintype
   have h_ne (a : α) (b : β) : f a ≠ g b := fun h ↦ h_compl.subset ⟨b, rfl⟩ ⟨a, h⟩
   have h_bij : (Sum.elim f g).Bijective := by
     refine ⟨hf.sumElim hg h_ne, Set.range_eq_univ.1 ?_⟩
-    rw [Set.Sum.elim_range, h_compl, Set.union_compl_self]
+    simp_all
   let φ (p : (α → ℂ) × (β → ℂ)) : ι → ℂ := inclMatrix ℂ f *ᵥ p.1 + inclMatrix ℂ g *ᵥ p.2
   have h_vol : MeasurePreserving φ := by
     simp only [φ, ← inclMatrix_sumElim_mulVec]
@@ -103,7 +103,7 @@ lemma range_oppositeIndex_val (p : 𝔰.BesselIndex → Prop) :
       {i : 𝔰.BesselIndex | p (oppositeIndex i)} :=
   (Set.range_comp oppositeIndex Subtype.val).trans <| by
     rw [Subtype.range_coe_subtype, involutive_oppositeIndex.image_eq_preimage_symm]
-    rfl
+    simp
 
 /-- The skew element `i t / 2`, which indexes the quadric `h(v, v) = t` at the place `ℂ`. -/
 noncomputable def skewOfLevel (t : ℝ) : skewAdjoint ℂ :=
@@ -320,7 +320,7 @@ lemma leFiberMeasure_dualPoint (a : Fin 𝔰.ϱ) :
   let c (i : I) : ℂ := 𝔰.J₁ i.val (eStar a)
   have h_low (i : I) : floorOf i.val < 𝔰.ϱ := by
     rcases i.property with h | h
-    · exact h.trans a.isLt
+    · grind
     · simp [h, floorOf]
   have hf : f.Injective := involutive_oppositeIndex.injective.comp Subtype.val_injective
   have h_ne (i : S) : (.inl a : 𝔰.BesselIndex) ≠ i.val := fun h ↦ by simpa [← h] using i.property
@@ -356,7 +356,7 @@ lemma leFiberMeasure_dualPoint (a : Fin 𝔰.ϱ) :
 lemma re_skewAdjoint_complex (β : skewAdjoint ℂ) : (β : ℂ).re = 0 := by
   have h_neg : star (β : ℂ) = -β := skewAdjoint.mem_iff.1 β.property
   have h_re_neg : (β : ℂ).re = -(β : ℂ).re := congrArg Complex.re h_neg
-  exact self_eq_neg.1 h_re_neg
+  grind
 
 /-- The integral against the image of `dμ dv` under `dualPoint a`, in the coordinates `(v, t, β)`
 with `μ = t / 2 + β - q v`, for a shift `q`, `t` real and `β` skew. -/

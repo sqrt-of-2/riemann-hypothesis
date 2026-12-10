@@ -282,7 +282,7 @@ theorem splittingIntegrand_mul_borel {h : ℕ} (hl : l.HasGap h) {g p r y b : Ma
   have hzb : (yᴴ * (r * g⁻¹ * p) * y * b).det ≠ 0 :=
     (det_mul _ b).trans_ne (mul_ne_zero hz hb.right)
   have hb'_mem : bᴴ ∈ blockDiagAlg ε := conjTranspose_mem_blockDiagAlg hb_mem
-  have hb_adj : IsBorelMatrix (- -l) bᴴ := isBorelMatrix_conjTranspose (by rwa [neg_neg])
+  have hb_adj : IsBorelMatrix (- -l) bᴴ := isBorelMatrix_conjTranspose (by simp_all)
   have h_adj (w : n → ℤ) : diagChar w bᴴ = conj (diagChar w b) := by simp [diagChar]
   -- The rule `m_w(b' z b) = b'^w b^w m_w(z)` for `b'` lower and `b` upper triangular, applied to
   -- each of the three factors.
@@ -367,7 +367,7 @@ theorem apply_mul_zero_eq_zero_of_polarization {D : Matrix n n ℂ × Matrix n n
   have h_diff : D (p * X, 0) - D (0, Xᴴ) = 0 := by
     rw [← smul_eq_zero_iff_right Complex.I_ne_zero, ← map_sub, ← map_smul, ← h_pair]
     exact hD _ (S.smul_mem Complex.I hX)
-  linear_combination (h_sum + h_diff) / 2
+  grind
 
 /-- Let `l` have gap `h`, let `p` be block diagonal for the signs and let `g⁻¹ p` be accretive.
 Then the derivative at `(p, 1)` of `I = HCParam.splittingIntegral l g` vanishes at `(X, 0)` for
@@ -376,7 +376,7 @@ theorem fderiv_splittingIntegral_eq_zero {l : HCParam ε} {h : ℕ} (hl : l.HasG
     {g p X : Matrix n n ℂ} (hp : p ∈ blockDiagAlg ε) (h_acc : (g⁻¹ * p).IsAccretive)
     (hX : X ∈ blockDiagAlg ε) :
     fderiv ℂ (l.splittingIntegral g) (p, 1) (X, 0) = 0 := by
-  have h_acc' : (1 * g⁻¹ * p).IsAccretive := by rwa [one_mul]
+  have h_acc' : (1 * g⁻¹ * p).IsAccretive := by simp_all
   have h_diff : DifferentiableAt ℂ (l.splittingIntegral g) (p, 1) :=
     (analyticAt_splittingIntegral h_acc').differentiableAt
   -- By invariance `I` is constant along `t ↦ (p x, xᴴ)`, `x = 1 + t Y`, for small real `t`.
@@ -418,7 +418,7 @@ theorem flenstedJensen_eq_of_accretive {l : HCParam ε} {h : ℕ} (hl : l.HasGap
     have h_line : HasDerivAt (fun t : ℝ ↦ (a + t • (b - a), (1 : Matrix n n ℂ))) (b - a, 0) t := by
       simpa using (((hasDerivAt_id t).smul_const (b - a)).const_add a).prodMk (hasDerivAt_const t 1)
     have h_diff : DifferentiableAt ℂ (l.splittingIntegral g) (a + t • (b - a), 1) :=
-      (analyticAt_splittingIntegral (by rwa [one_mul])).differentiableAt
+      (analyticAt_splittingIntegral (by simp_all)).differentiableAt
     exact ((h_diff.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt t h_line).congr_deriv
       (fderiv_splittingIntegral_eq_zero hl h_mem h_acc (sub_mem hb ha))
   have h_const : l.splittingIntegral g (b, 1) = l.splittingIntegral g (a, 1) := by
@@ -463,7 +463,7 @@ theorem flenstedJensen_eq_integral_of_eq_mul_mul_conjTranspose {h : ℕ} (hl : l
         l.splittingIntegral g (p * q⁻¹ * q, qᴴ * 1) = l.splittingIntegral g (p * q⁻¹, 1) :=
       splittingIntegral_mul_conjTranspose_mul hl (by simpa using h_acc.det_ne_zero_and_inv_mul.2) hq
         hq_det
-    rw [← h_shift, nonsing_inv_mul_cancel_right q p hq_det.isUnit, mul_one]
+    simp_all
   have h_value : l.flenstedJensen a (a⁻¹ * g) =
       l.splittingIntegral g (p, qᴴ) / l.lowestKType.kTypeNormSq := by
     rw [flenstedJensen_eq_of_accretive hl (mul_mem hp (blockDiagAlg.inv_mem hq)) h_acc ha ha_acc,
@@ -597,7 +597,7 @@ theorem splitCoeff_triangular_mul_mul_triangular {l : HCParam ε} (hl : l.HasGap
         diagChar l.lowestKType a * weightMinors l.lowestKType (x * k) := by
     rw [mul_assoc]
     exact hl.isKDominant_lowestKType.weightMinors_oppBorel_mul hl.neg.injective
-      (by simp [hx, GeneralLinearGroup.det_ne_zero]) ha_mem (by rwa [neg_neg])
+      (by simp [hx, GeneralLinearGroup.det_ne_zero]) ha_mem (by simp_all)
   have h_char : conj (diagChar l.lowestKType bᴴ) = diagChar l.lowestKType b := by simp [diagChar]
   have h_split : b' * (p * z * qᴴ) * b = b' * p * z * (bᴴ * q)ᴴ := by simp [mul_assoc]
   have hb'p : (b' * p).det ≠ 0 := by simp [hb'.right, hp_det]
@@ -606,10 +606,7 @@ theorem splitCoeff_triangular_mul_mul_triangular {l : HCParam ε} (hl : l.HasGap
     splitCoeff_mul_mul_conjTranspose hl (mul_mem hb'_mem hp) (mul_mem hb_adj_mem hq) hb'p hbq hz,
     ← mul_div_assoc, ← integral_const_mul]
   -- Both sides now have the same denominator, and the integrands agree at each `k`.
-  congr 1
-  refine integral_congr_ae (.of_forall fun k ↦ ?_)
-  simp only [h_minors hb'_mem hb' hp_det, h_minors hb_adj_mem hb_adj hq_det, map_mul, h_char]
-  ring
+  grind
 
 /-- Let `l = 2λ` be a parameter of gap `h` (in particular with distinct entries), and
 let `b'` and `b` be block diagonal and invertible, `b'` lower and `b` upper triangular in the order
@@ -721,7 +718,7 @@ theorem fderiv_flenstedJensen_integrand_single [DecidableEq n] {l : HCParam (n :
     rw [hx, hF.self_of_nhds, x_eq, h_arg,
       hl.isKDominant_neg_paramAddRho.weightMinors_mul_borel hl.injective
         (h_acc.conjTranspose_mul_mul (GeneralLinearGroup.det_ne_zero _)).det_ne_zero t_mem
-        (by rwa [neg_neg] at t_tri)]
+        (by simp_all)]
     simp [diagChar, field]
   -- Differentiate along `t = 1 + s • single i j 1`, which is triangular as `l i ≤ l j`.
   have h_direction (s : ℂ) : ↑y + s • c (single i j 1) = c (1 + s • single i j 1) := by

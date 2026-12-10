@@ -106,11 +106,8 @@ theorem conjTranspose_mul_self_eq_one_iff_commute {J A : Matrix n n ℂ} (h_invo
   · intro h_left
     calc J * A = A * Aᴴ * (J * A) := by rw [mul_eq_one_comm.mp h_left, Matrix.one_mul]
       _ = A * (Aᴴ * J * A) := by simp only [Matrix.mul_assoc]
-      _ = A * J := by rw [h_form]
-  · intro h_comm
-    calc Aᴴ * A = Aᴴ * (A * J) * J := by simp only [Matrix.mul_assoc, h_invol, Matrix.mul_one]
-      _ = Aᴴ * J * A * J := by rw [← h_comm.eq, ← Matrix.mul_assoc]
-      _ = 1 := by rw [h_form, h_invol]
+      _ = A * J := by simp_all
+  · grind
 
 /-- An element `g` of `U(diag ε)` lies in the subgroup `New.maxCompactU ε` of unitary matrices
 exactly when it is block diagonal, that is, commutes with `signMatrix ε`. -/

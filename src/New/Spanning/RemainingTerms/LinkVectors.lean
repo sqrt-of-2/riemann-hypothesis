@@ -87,8 +87,7 @@ lemma frameImage_conjTranspose_mulVec_eq_zero_iff (y : 𝔰.BesselIndex → E) :
       (S.ratGram *ᵥ x) ∘ 𝔰.besselFrame := by
     rw [hx, mulVec_mulVec, U.form_mul_inv_eq γ]
     rfl
-  have h_dual (a : Fin 𝔰.ϱ) : (S.ratGram *ᵥ x) (𝔰.besselFrame a.castSucc) = x (eStar a) := by
-    simp [Shape.besselFrame]
+  have h_dual (a : Fin 𝔰.ϱ) : (S.ratGram *ᵥ x) (𝔰.besselFrame a.castSucc) = x (eStar a) := by simp
   have h_z : (S.ratGram *ᵥ x) (𝔰.besselFrame (Fin.last 𝔰.ϱ)) = -(S.N * x 𝔰.z) := by
     rw [splitGram_mulVec]
     simp [Shape.besselFrame, Shape.middleGram, mulVec, dotProduct]

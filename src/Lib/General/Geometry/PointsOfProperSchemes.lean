@@ -249,7 +249,7 @@ lemma New.Variety.isProperOver_pointsToBase [IsProper s] : IsProperOver (pointsT
     obtain ⟨u, hu⟩ := ha (of O) isTest_of_preValuationRing.isComparableRing l
     exact ⟨u, congrArg ULift.up <| by
       change Spec.map (u ≫ ofHom (algebraMap O K)) ≫ a = z.down
-      rw [Spec.map_comp, Category.assoc, hu, hl]⟩
+      simp_all⟩
 
 end ProperSchemes
 
@@ -303,7 +303,7 @@ lemma isOpenSubfunctor_of_landsIn {Z : Scheme}
   obtain ⟨I, hI⟩ := exists_ideal_preimage_eq_top_iff (t x ⁻¹ᵁ V)
   refine ⟨I, fun B φ ↦ ?_⟩
   calc PointsIn.map φ x ∈ U B
-    _ ↔ LandsIn (specMap (φ.hom : A →+* B) ≫ t x) V := by rw [hU, ht]
+    _ ↔ LandsIn (specMap (φ.hom : A →+* B) ≫ t x) V := by simp_all
     _ ↔ specMap (φ.hom : A →+* B) ⁻¹ᵁ t x ⁻¹ᵁ V = ⊤ := eq_top_iff.symm
     _ ↔ I.map (φ.hom : A →+* B) = ⊤ := hI B φ.hom
     _ ↔ I.map φ.hom = ⊤ := by rw [Ideal.map_coe]
@@ -371,7 +371,7 @@ lemma exists_etale_coordinates_of_smooth (d : ℕ) {Y : Scheme} (f : Y ⟶ Spec 
     hσ_smooth.toAlgebra.exists_etale_mvPolynomial
   have h_struct : hV.fromSpec ≫ f = Spec.map σ := hV.fromSpec_comp_eq_SpecMap f
   refine ⟨.of k Γ(Y, V), hV.fromSpec, inferInstance, fun i ↦ g (MvPolynomial.X i),
-    by rwa [hV.opensRange_fromSpec], h_struct, ?_⟩
+    by simp_all, h_struct, ?_⟩
   rwa [MvPolynomial.aeval_unique g] at hg
 
 /-- Suppose the base change `Wₖ` of `W` to `k` is smooth of relative dimension `d`, and `t` sends
@@ -403,22 +403,21 @@ lemma exists_etaleChart_of_smooth (d : ℕ)
   let y : PointsIn (R := R) W B := ⟨homMk (j ≫ fst W.hom b) (h_w.trans (Spec.map_comp ..).symm)⟩
   have hy : t y = j := hom_ext (t_fst y) ((t_snd y).trans hj.symm)
   have t_inj {A : CommAlg k} {x x' : PointsIn W A} (h_eq : t x = t x') : x = x' :=
-    PointsIn.eq_of_left_eq (by rw [← t_fst, h_eq, t_fst])
+    PointsIn.eq_of_left_eq (by grind)
   -- A point is the image of `y` under an algebra map iff it factors through `j`.
   have h_range (A : CommAlg k) (x : PointsIn W A) :
       x ∈ (Subfunctor.range (pointMap y)).obj A ↔ LandsIn (t x) j.opensRange := by
     rw [landsIn_opensRange]
     constructor
     · rintro ⟨⟨φ⟩, hφ : y.map φ = x⟩
-      exact ⟨CommRingCat.ofHom (φ.hom : B →+* A), by rw [← hφ, t_map, hy]⟩
+      grind
     · rintro ⟨u, hu⟩
       obtain ⟨φ, hφ⟩ : ∃ φ : B ⟶ A, specMap (φ.hom : B →+* A) = Spec.map u :=
-        exists_hom_specMap_eq u (by rw [← hj, reassoc_of% hu, t_snd])
-      exact ⟨⟨φ⟩, t_inj (x := y.map φ) (by rw [t_map, hy, hφ, hu])⟩
+        exists_hom_specMap_eq u (by grind)
+      exact ⟨⟨φ⟩, t_inj (x := y.map φ) (by simp_all)⟩
   have h_inj (A : CommAlg k) : Function.Injective fun φ : B ⟶ A ↦ y.map φ := by
     intro φ ψ (h_eq : y.map φ = y.map ψ)
-    have h_spec : specMap (φ.hom : B →+* A) ≫ j = specMap (ψ.hom : B →+* A) ≫ j := by
-      rw [← hy, ← t_map, ← t_map, h_eq]
+    have h_spec : specMap (φ.hom : B →+* A) ≫ j = specMap (ψ.hom : B →+* A) ≫ j := by grind
     simpa [cancel_mono, map_inj, ConcreteCategory.hom_ext_iff] using h_spec
   let chart : EtaleChart d (algPointsOf k R W) :=
     { coordRing := B, point := y, coordinate := coord, etale := h_etale, injective := h_inj
@@ -455,7 +454,7 @@ lemma hasAtlas_algPointsOf (d : ℕ) [IsProper W.hom]
   obtain ⟨z, hzT, _⟩ : ∃ z ∈ T, t x (IsLocalRing.closedPoint K) ∈ V z := by
     simpa using Set.eq_univ_iff_forall.1 hT (t x (IsLocalRing.closedPoint K))
   have h_mem : x ∈ (a z).locus.obj K := by rwa [ha, landsIn_iff_mem]
-  exact ⟨T.equivFin ⟨z, hzT⟩, by simpa using h_mem⟩
+  exact ⟨T.equivFin ⟨z, hzT⟩, by grind⟩
 
 end SmoothAtlas
 
@@ -485,8 +484,7 @@ lemma isAffinelyCovered_algPointsOf {C : Type 1} [Category C] {ι : C ⥤ CommAl
     exists_lift _ _ _ _ (left_comp_hom x)
   obtain ⟨u, hu⟩ : ∃ u : T ⟶ .of (ι c), Spec.map u ≫ t = x' := h_lift _ (h_comparable c) x'
   -- Second projection: `u` is a map of `k`-algebras.
-  have h_snd : Spec.map u ≫ Spec.map ρ = specMap (algebraMap k (ι c)) := by
-    rw [hρ, reassoc_of% hu, hx'_snd]
+  have h_snd : Spec.map u ≫ Spec.map ρ = specMap (algebraMap k (ι c)) := by grind
   obtain ⟨φ, hφ⟩ := exists_hom_specMap_eq (A := .of k T) u h_snd
   -- First projection: it sends `y` to `x`.
   have h_fst : specMap (φ.hom : T →+* ι c) ≫ t ≫ fst W.hom b = x.down.left := by

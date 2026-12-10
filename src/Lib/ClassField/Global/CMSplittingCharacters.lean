@@ -104,8 +104,8 @@ lemma gal_maximalReal_induction {P : Gal(L/maximalRealSubfield L) → Prop} (h_o
     (h_conj : P (complexConj L)) (σ : Gal(L/maximalRealSubfield L)) : P σ := by
   rcases Algebra.IsQuadraticExtension.algEquiv_eq_one_or_eq _ L
     (complexConj_ne_one L) σ with rfl | rfl
-  · exact h_one
-  · exact h_conj
+  · grind
+  · grind
 
 /-- Base change of finite ideles from `L⁺` to `L` sends `x` times the norm of `z` to `x z z̄`. -/
 lemma map_finAdeleIncl_principalIdele_mul_adeleNorm (x : (maximalRealSubfield L)ˣ) (z : (𝔸f L)ˣ) :
@@ -175,8 +175,7 @@ lemma exists_maximalRealSubfield_sign_eq {L : Type*} [Field L] [NumberField L] [
   have h_place : v.val = equivInfinitePlace L (InfinitePlace.mk φ) := by
     rw [equivInfinitePlace_apply, comap_mk]
     rfl
-  have h_sign : signHom a v = r (InfinitePlace.mk φ) := by
-    simpa only [s, h_place, Equiv.symm_apply_apply] using congrFun ha v
+  have h_sign : signHom a v = r (InfinitePlace.mk φ) := by grind
   have h_eval : ((embedding_of_isReal v.property a.val : ℝ) : ℂ) = φ a.val := by
     rw [embedding_of_isReal_apply]
     exact RingHom.congr_fun (embedding_mk_eq_of_isReal h_real) a.val
@@ -206,8 +205,7 @@ lemma bijective_cmType_restrict :
     rw [Function.comp_apply, ← comap_mk, mk_Φ]
     rfl
   refine .of_comp_left ?_ h_inj
-  rw [h_comp]
-  exact (equivInfinitePlace L).bijective
+  simp_all
 
 section Character
 
@@ -255,8 +253,8 @@ lemma exists_sign_eq_principalIdele_mul_adeleNorm {χ : QZChar Gal(Ω/maximalRea
     simpa [mk_Φ, prod_mul_distrib] using univ.prod_pos fun w _ ↦ ha_sign (Φ w)
   have h_sign_iff : ∏ w, s w = 1 ↔ 0 < ∏ w : InfinitePlace L, Φ w (a.val : L) := by
     rcases Int.units_eq_one_or (∏ w, s w) with h_one | h_neg
-    · simpa [h_one] using h_prod
-    · have h_prod_neg : ∏ w : InfinitePlace L, Φ w (a.val : L) < 0 := by simpa [h_neg] using h_prod
+    · simp_all
+    · have h_prod_neg : ∏ w : InfinitePlace L, Φ w (a.val : L) < 0 := by simp_all
       simpa [h_neg] using lt_asymm h_prod_neg
   have h_mem_ker : b * principalIdele a⁻¹ ∈ f.ker := by
     rw [f.ker.mul_mem_iff_of_index_two h_index, map_inv, inv_mem_iff]
@@ -283,7 +281,7 @@ lemma exists_eq_principalIdele_mul_adeleNorm (b : (𝔸f (maximalRealSubfield L)
     · exact ⟨1, by simp [hb]⟩
     · exact ⟨Pi.mulSingle Classical.ofNonempty (-1), by simp [hb]⟩
   obtain ⟨x, y, -, hxy⟩ := exists_sign_eq_principalIdele_mul_adeleNorm hs
-  exact ⟨x, y, hxy⟩
+  grind
 
 /-- A finite idele `t` of `L` with `t̄ = t` is `x z z̄` with `x ∈ Lˣ` and `z` a finite idele. -/
 lemma exists_eq_principalIdele_mul_mul_star_of_star_eq {t : (𝔸f L)ˣ} (ht : star t.val = t.val) :
@@ -305,8 +303,7 @@ lemma exists_sign_principalIdele_mul_norm_eq_one {s : InfinitePlace L → ℤˣ}
   obtain ⟨χ, hχ⟩ := exists_char_isProGalois_ker (L := L)
   -- `χ` kills the Artin symbol of the idele `1` of `L⁺`
   have hs_one : abelianLift χ (artinMap Gal(Ω/maximalRealSubfield L) 1) = 1 ↔
-      ∏ w : InfinitePlace L, s w = 1 := by
-    simpa using hs
+      ∏ w : InfinitePlace L, s w = 1 := by grind
   obtain ⟨x, y, hx_sign, hxy⟩ := exists_sign_eq_principalIdele_mul_adeleNorm hs_one
   have h_one : principalIdele (x.map (maximalRealSubfield L).subtype) * (y * star y) = 1 := by
     rw [← map_finAdeleIncl_principalIdele_mul_adeleNorm, ← hxy, map_one]
@@ -475,7 +472,7 @@ private lemma exists_signs_of_upsilon_eq_one [SplittingChar E] {r : (𝔸 E)ˣ}
           prod_congr rfl fun w _ ↦ by
             simpa [h_real] using (ofReal_div_norm_eq_of_sign (h_r_sign w)).symm
       _ = (υ.val r : ℂ) := (υ_unit r h_mem).symm
-      _ = 1 := by rw [h_one, Circle.coe_one]
+      _ = 1 := by simp_all
   refine ⟨s, Units.ext ?_, h_r_sign⟩
   push_cast
   exact_mod_cast h_prod
@@ -496,7 +493,7 @@ lemma isRealTimesNorm_of_finPart_eq_one [SplittingChar E] {r : (𝔸 E)ˣ} (hr :
   -- some `b ∈ E^×` has the signs `s`, and `b u ū = 1` for a finite idele `u`
   obtain ⟨b, u, h_signs, h_u⟩ := exists_sign_principalIdele_mul_norm_eq_one h_prod
   have hb : star (b : E) = b :=
-    star_eq_of_star_principalIdele_mul_norm (z := u) (by rw [h_u, star_one])
+    star_eq_of_star_principalIdele_mul_norm (z := u) (by simp_all)
   have h_b_real (w : InfinitePlace E) : ((Φ w b).re : ℂ) = Φ w b :=
     conj_eq_iff_re.mp (by rw [starRingEnd_apply, ← map_star_complex, hb])
   have h_b_sign (w : InfinitePlace E) : 0 < ((s w : ℤ) : ℝ) * (Φ w b).re := by
@@ -540,8 +537,7 @@ lemma isRealTimesNorm_of_upsilon_eq_one [SplittingChar E] {x : (𝔸 E)ˣ} (hx :
   let y : (𝔸 E)ˣ := a.map (toAdele (E := E)) * (ζ * star ζ)
   have hy : IsRealTimesNorm E y := ⟨a, ζ, ha, rfl⟩
   have hy_star : star y = y := Units.ext (by simp [y, ζ, ha, mul_comm])
-  have hr_star : star (x / y) = x / y := by
-    rw [div_eq_mul_inv, star_mul, star_inv, hx, hy_star, mul_comm]
+  have hr_star : star (x / y) = x / y := by simp_all
   have hr_fin : finPart (x / y) = 1 := by
     rw [map_div, div_eq_one, h_t]
     exact Units.ext (by simp [y, ζ, finPart])
@@ -573,7 +569,7 @@ theorem upsilon_eq_quadraticIdeleChar [SplittingChar E] {x : (𝔸 E)ˣ} (hx : s
   · have h_ne : (υ.val x : ℂ) ≠ 1 := fun h_one ↦
       h_mem (isRealTimesNorm_of_upsilon_eq_one hx (Circle.ext (h_one.trans Circle.coe_one.symm)))
     rw [quadraticIdeleChar, ite_eq_right h_mem]
-    exact (mul_self_eq_one_iff.mp h_sq).resolve_left h_ne
+    grind
 
 /-- Let `E` be a CM field with a CM type, and let `υ` be a splitting character of `E`. That is, `υ`
 is a unitary Hecke character with `υ x̄ = (υ x)⁻¹`, and it equals `∏ x_τ / |x_τ|` on ideles whose
@@ -681,8 +677,7 @@ private lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E]
   have h_prod_a : ∏ w : InfinitePlace E, Φ w (a : E) = ∏ w : InfinitePlace E, Φ w (y : E) := by
     simp [a, prod_mul_distrib, hδ_prod]
   calc _ = ∏ w : InfinitePlace E, Φ w (y : E) / ‖Φ w (y : E)‖ := prod_congr rfl fun w _ ↦ h_factor w
-    _ = (∏ w : InfinitePlace E, Φ w (a : E)) / ‖∏ w : InfinitePlace E, Φ w (a : E)‖ := by
-      rw [prod_div_distrib, h_prod_a, norm_prod, ofReal_prod]
+    _ = (∏ w : InfinitePlace E, Φ w (a : E)) / ‖∏ w : InfinitePlace E, Φ w (a : E)‖ := by simp_all
     _ = 1 := by rw [norm_of_nonneg' h_pos.le, div_self h_pos.ne']
 
 /-- Let `E` be a CM field with a CM type `Φ` (a complex embedding `Φ w` inducing each infinite place
@@ -706,7 +701,7 @@ lemma New.nonempty_splittingChar {E : Type} [Field E] [CMType E] [HasEnoughRoots
   have h_phase_mul (x y : (𝔸 E)ˣ) : phase (x * y) = phase x * phase y := by
     simp [phase, mul_div_mul_comm, prod_mul_distrib]
   have h_phase_cont : Continuous fun x : (𝔸 E)ˣ ↦ (⟨phase x, h_phase_mem x⟩ : Circle) := by
-    fun_prop (disch := exact fun x ↦ ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (h_ne x _)))
+    fun_prop (disch := simp)
   let S : (𝔸 E)ˣ →ₜ* Circle :=
     ⟨.mk' (fun x ↦ ⟨phase x, h_phase_mem x⟩) fun x y ↦ Subtype.ext (h_phase_mul x y), h_phase_cont⟩
   let U : Subgroup (𝔸 E)ˣ :=
@@ -852,8 +847,7 @@ lemma IsFromU1.apply_idOrConjInv (h : IsFromU1 S I χ) (g : Gal(Ω/E)) :
 
 private lemma ideleAt_locIdele_div_star_eq_one (a : (LocField v)ˣ)
     (a' : (LocField (star v))ˣ) {w : FinPlace E} (hw : w ≠ v) (hw' : w ≠ star v) :
-    ideleAt w (locIdele v a / locIdele (star v) a') = 1 := by
-  rw [map_div, ideleAt_locIdele_of_ne hw, ideleAt_locIdele_of_ne hw', div_one]
+    ideleAt w (locIdele v a / locIdele (star v) a') = 1 := by simp_all
 
 namespace IsFromU1
 
@@ -883,8 +877,7 @@ lemma eq_one_of_mem_decompGroup (hv : v ∈ S) (hA : IsPlaceOver A v)
       (ne_of_mem_of_not_mem hv_mem hw).symm (ne_of_mem_of_not_mem h_star_v_mem hw).symm
   apply hη_one
   · simp +contextual [idelesUnitOff, h_at_one]
-  · intro w hw
-    simp [h_at_one _ _ w (Set.notMem_of_mem_sdiff hw)]
+  · simp_all
 
 /-- If `IsFromU1 S I χ`, then `χ` is trivial on decomposition groups over `S`. A place at which
 `χ` is ramified therefore lies outside `S`. -/
@@ -909,7 +902,7 @@ lemma eq_one_of_mem_inertiaAbove (g : Gal(Ω/E)) (hg_inertia : g ∈ inertiaAbov
   -- `η` kills `x / x̄`: it is a unit everywhere, and `1` at the places of `I`, because
   -- `v ∉ I.conjClosure`
   apply hη_one
-  · have hx_val : Valued.v (x : LocField v) = 1 := by simpa using hx_unit
+  · have hx_val : Valued.v (x : LocField v) = 1 := by assumption
     exact div_mem (locIdele_mem_idelesUnitOff hx_val)
       (locIdele_mem_idelesUnitOff (by simpa using hx_val))
   · rintro w ⟨hw_I, -⟩

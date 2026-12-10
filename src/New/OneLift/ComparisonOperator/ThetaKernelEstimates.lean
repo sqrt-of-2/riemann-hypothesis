@@ -247,7 +247,7 @@ theorem firstMinimum_mul_le_hom [Nonempty n] [Nonempty n']
   -- That image lies in the lattice of `T`, and its length is bounded by means of `norm_k`.
   obtain ⟨image_mem, norm_image⟩ :=
     T.mem_and_norm_le_of_vecAtPoint _ S (Y.val.col j) k 1 norm_k (by rw [one_smul, vec_eq])
-  grw [firstMinimum_le (image_mem (by simpa using k_int) (Y_mem j)) hj, norm_image, Y_short]
+  grw [firstMinimum_le (image_mem (by grind) (Y_mem j)) hj, norm_image, Y_short]
   · have h_pos : 0 < S.firstMinimum := S.firstMinimum_pos
     simp [field]
   all_goals simp [firstMinimum_pos, le_of_lt]
@@ -839,7 +839,7 @@ lemma norm_holMinorsPi_mul_pow_le (h_rank : card n ≤ D.t) (ho : IsPosFirstOrde
           (2 / ‖(h a : Matrix n n ℂ)‖ * ‖(h a : Matrix n n ℂ)‖) ^ (6 * nStar D) := by
         simp only [pow_add, prod_mul_distrib, pow_ite, pow_zero, Fintype.prod_ite_eq', mul_pow,
           mul_assoc]
-    _ = _ := by rw [div_mul_cancel₀ _ ha_ne, mul_comm]
+    _ = _ := by grind
 
 /-- In rank `1 ≤ n ≤ t = D.t` let the order `o` put the signs `+1` first, and let the weights `u τ`
 be dominant within each sign block, with gap `300 n_*` between the blocks, `n_* = nStar D`. Then
@@ -1013,7 +1013,7 @@ lemma norm_integral_mul_holMinorsPi_mul_le (h_rank : card n ≤ D.t) (ho : IsPos
   have hsub : ∫ h, (K * holMinorsPi s u') h * W h - (W * (K - K') * holMinorsPi s u') h = 0 :=
     (integral_congr_ae (.of_forall fun h ↦ by simp; ring)).trans h_orth
   rw [integral_sub h_int hdiff_int, sub_eq_zero] at hsub
-  rwa [hsub]
+  simp_all
 
 omit [Nonempty n] in
 /-- Let the order `o` put the signs `+1` first, let `u` be dominant within each sign block, write
@@ -1046,7 +1046,7 @@ lemma integral_mul_norm_apply_one_mul_le (ho : IsPosFirstOrder s o)
     _ = ‖∫ θ, ∫ h, f h * W θ h‖ := by rw [integral_integral_swap h_int]
     _ ≤ B * (volume : Measure UnitAddCircle).real .univ :=
         norm_integral_le_of_norm_le_const (h_int.prod_right_ae.mono h_le)
-    _ = B := by simp [Measure.real]
+    _ = B := by simp
 
 /-- Given a bounded function `K₀` and a family `K θ` of holomorphic functions of weight `u - u'`
 within `δ * maxOpNorm h ^ (6 * nStar D)` of `K₀`, together with a continuous family `W θ` bounded

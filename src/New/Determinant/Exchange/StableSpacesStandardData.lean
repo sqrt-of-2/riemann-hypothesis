@@ -245,7 +245,7 @@ lemma IntegralFrame.stdColDatum_shear_of_isIntMatrix (A : IntegralFrame F n m b)
   have h_int : IsIntMatrix O (y + A.L * z * (A.dualK * y)) ↔ IsIntMatrix O y :=
     ⟨fun hy ↦ by simpa [hK'y] using hy.sub (h_add _ hy), fun hy ↦ hy.add (h_add y hy)⟩
   simp only [stdColDatum, hK'y]
-  exact if_congr h_int rfl rfl
+  grind
 
 /-- Let π : O → R be a homomorphism to a finite ring, η a primitive character of R, φ a primitive
 additive character of R with φ(π x) = ψ(ϖ⁻¹ x), and l a section of the reduction of matrices by π.
@@ -818,7 +818,7 @@ lemma New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum
       c_mul_k
       h_lift.le_schwartzBruhat Λ_translate h_frame Ψ'_mem
   calc A.partialMean (removePlanes b W) D T (𝒟 Ψ) (ν * g)
-      = Λ Ψ' := by rw [Λ_shear, (hΛ Ψ h_frame).1]
+      = Λ Ψ' := by grind
     _ = A.partialMean (removePlanes b W) D T (𝒟 Ψ') (ν * g) := (hΛ Ψ' Ψ'_mem).1
     _ = A.partialMean (removePlanes b W) D T (𝒟 Ψ) (ν⁻¹ * (ν * g)) := mean_shear
     _ = _ := by rw [inv_mul_cancel_left]

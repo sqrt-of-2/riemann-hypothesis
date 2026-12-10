@@ -218,7 +218,7 @@ lemma linearIndependent_nablaBasis : LinearIndependent R (nablaBasis R n κ) := 
   refine .of_comp split.toLinearMap
     ((linearIndependent_equiv' (piSplitAt τ _) ?_).mpr (linearIndependent_smul h_one h_rest))
   funext i
-  exact (h_split i).symm
+  simp_all
 
 omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over any commutative ring, the polynomial ∏_τ det(y_τ)^{e_τ} is a regular element (not a
@@ -427,7 +427,7 @@ lemma GL.coord_mem_of_coeff_mem (A : AddSubgroup R) (e : Φ → ℕ) {f : Matrix
     linearIndependent_iff.mp (linearIndependent_nablaBasis_mul_detPow e) (fun j ↦ φ (x j)) h_rel i
   -- `φ` is injective: its value at `x i` is zero only if the class of `x i` is.
   have h_class_zero : ((x i : R) : R ⧸ A) = 0 := by simpa [φ, Q, TrivSqZeroExt.ext_iff] using h_zero
-  exact (QuotientAddGroup.eq_zero_iff _).mp h_class_zero
+  simp_all
 
 /-! ### Characterisation of Schur matrices and diagonal matrices -/
 
@@ -498,7 +498,7 @@ lemma weyl_character {a : Φ → ℕ} (e : ∀ τ : Φ, Fin (a τ) ≃ n τ) (x 
         ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h), ∏ s : Fin h, x τ (T.val h j s) := by
     rw [schur_diagonal_eq_prod, trace_diagonal, Fintype.prod_sum]
   rw [h_trace, ← prod_mul_distrib]
-  exact Finset.prod_congr rfl fun τ _ ↦ h_place τ
+  simp_all
 
 /-- The Schur matrix of a family of identity matrices is the identity matrix. -/
 @[simp]
@@ -744,7 +744,7 @@ lemma sum_tableauWeight_le (i : WeylIndexFamily n κ) (τ : Φ) (A : Finset (n �
   have h_col (p : Σ h : Fin (rankAt n τ), Fin (κ τ h)) : count p ≤ min #A p.fst := by
     apply le_min
     · -- the entries of the column that lie in `A` are distinct elements of `A`
-      exact card_le_card_of_injOn _ (fun s hs ↦ by simpa using hs)
+      exact card_le_card_of_injOn _ (fun s hs ↦ by grind)
         (tableau_col_injective i τ p.fst p.snd).injOn
     · exact card_finset_fin_le _
   have h_left : ∑ a ∈ A, tableauWeight i τ a = ∑ p, count p := by
@@ -761,8 +761,7 @@ lemma sum_tableauWeight_le (i : WeylIndexFamily n κ) (τ : Φ) (A : Finset (n �
   have h_all : ∀ p ∈ (univ : Finset (Σ h : Fin (rankAt n τ), Fin (κ τ h))),
       count p = min #A p.fst :=
     (sum_eq_sum_iff_of_le fun p _ ↦ h_col p).mp ((sum_mono h_col).antisymm h_ge)
-  have h_full : count ⟨h, j⟩ = #(univ : Finset (Fin h)) := by
-    simpa [h_le] using h_all ⟨h, j⟩ (mem_univ _)
+  have h_full : count ⟨h, j⟩ = #(univ : Finset (Fin h)) := by simp_all
   exact card_filter_eq_iff.mp h_full s (mem_univ s)
 
 omit [Fintype Φ] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (n' τ)]
@@ -857,9 +856,16 @@ lemma nablaBasis_eq_weylEval_smul_weylKernel_of_lt (e : ∀ τ : Φ, n τ ≃ Fi
   -- is below the height by `h_lt`.
   rw [Matrix.mul_apply, sum_eq_ite ⟨_, h_lt ..⟩]
   · -- the term at that position is the variable of entry `(a, b)`
-    aesop
+    simp_all only [mem_univ, of_apply, ↓reduceIte, Fin.castLE_mk, Fin.eta, EmbeddingLike.apply_eq_iff_eq,
+      Finset.sum_ite_eq', ite_mul, one_mul, zero_mul]
+    split
+    next h => rfl
+    simp_all
   · -- the terms at the other positions are zero
-    aesop
+    rename_i a_1 x_1 a_2 x_2 a_3 m
+    intro b_1 a_4 a_5
+    simp_all only [mem_univ, ne_eq, of_apply, ite_mul, one_mul, zero_mul, ite_eq_right_iff]
+    grind
 
 omit [(τ : Φ) → DecidableEq (n τ)] in
 /-- Let e_τ enumerate the rows at each place τ, and let y be the permutation array of e
@@ -877,7 +883,7 @@ lemma weylEval_permArray_eq_zero_of_le (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n 
     rw [minor, RingHom.map_det]
     apply det_eq_zero_of_row_eq_zero s
     intro b
-    have h_ne : (e τ ((i τ).val k j s) : ℕ) ≠ b := by omega
+    have h_ne : (e τ ((i τ).val k j s) : ℕ) ≠ b := by lia
     simp [permArray, h_ne]
   simp only [weylEval, nablaBasis, tableauPoly, map_prod]
   exact prod_eq_zero (mem_univ τ) (prod_eq_zero (mem_univ k) (prod_eq_zero (mem_univ j) h_minor))
@@ -953,7 +959,7 @@ private lemma exists_equiv_nablaBasis_one_row {a : ℕ} {m σ : Type} [Fintype m
       grind [cases Fin]
   -- Distinct basis vectors are distinct monomials.
   have h_inj : Function.Injective φ := fun i j h_eq ↦
-    (linearIndependent_nablaBasis (R := ℂ)).injective (by rw [hφ, hφ, h_eq])
+    (linearIndependent_nablaBasis (R := ℂ)).injective (by simp_all)
   have h_surj : Function.Surjective φ := by
     rintro ⟨d, hd⟩
     -- A monomial of degree `a` in the first column is semi-invariant of the right weight.
@@ -1042,8 +1048,7 @@ lemma New.continuous_schur {Φ : Type} {n : Φ → Type} {κ : Φ → ℕ → �
   -- By base change (`schur_map`), the entries of `schur κ g` are the polynomial entries of the
   -- Schur matrix of the generic matrices `GL.genericMatrixAt R n`, evaluated at the entries of `g`.
   have h_eval (g : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
-      (schur κ (GL.genericMatrixAt R n)).map (GL.evalMatrix g) = schur κ g := by
-    simp [← schur_map .refl]
+      (schur κ (GL.genericMatrixAt R n)).map (GL.evalMatrix g) = schur κ g := by simp
   refine .congr (continuous_matrix fun i j ↦ ?_) h_eval
   simp only [Matrix.map_apply, MvPolynomial.eval_eq]
   fun_prop

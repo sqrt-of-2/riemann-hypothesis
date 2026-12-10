@@ -299,7 +299,14 @@ lemma fockPairing_monomial :
 /-- The Fock pairing of a constant `a` with `g` is `a` times the constant term of `g`. -/
 lemma fockPairing_C : fockPairing R (C a) g = a * constantCoeff g := by
   classical
-  aesop
+  simp_all only [fockPairing, LinearMap.compl₂_apply, ↓jetPairing_eq_sum, coeff_C, ite_mul, zero_mul,
+    AlgHom.toLinearMap_apply, coeToMvPowerSeries.algHom_apply, Algebra.algebraMap_self, MvPowerSeries.map_id,
+    RingHom.id_apply, coeff_coe, Finset.sum_ite_eq, MvPolynomial.mem_support_iff, ↓reduceIte, ne_eq, prod_zero_index,
+    mul_one, ite_not]
+  split
+  next h =>
+    simp_all
+  next h => rfl
 
 /-- For the Fock form, multiplication by `X i` is adjoint to the derivative in `X i`. -/
 lemma fockPairing_mul_X : fockPairing R (f * X i) g = fockPairing R f (pderiv i g) := by
@@ -557,7 +564,7 @@ lemma minor_mem_nabla {h : ℕ} {τ : Φ} {I : Fin h → m} (hI : ∀ s : Fin h,
   calc aeval (borelMul c b y) (minor R I)
       = (of fun s t : Fin h ↦ borelMul c b y (I s, t)).det := h_minor _
     _ = (∏ i ∈ range h, b (τ, i, i)) * Y.det := by rw [h_block, det_mul, hB_det, mul_comm]
-    _ = (∏ i ∈ range h, b (τ, i, i)) * aeval y (minor R I) := by rw [h_minor]
+    _ = (∏ i ∈ range h, b (τ, i, i)) * aeval y (minor R I) := by grind
 
 omit [∀ τ : Φ, Fintype (n' τ)] in
 /-- Colour the row `(τ, a)` by `τ` (the colouring `fst`). If `f` is a Borel semi-invariant of
@@ -577,7 +584,7 @@ lemma rowSubst_mem_nabla {f : MatrixPoly ((τ : Φ) × n' τ) R} (hf : f ∈ nab
   have h_comm : zy (borelMul fst b y) = borelMul fst b (zy y) := by
     ext x
     simp [zy, borelMul, smul_sum, sum_mul, sum_comm (γ := n _)]
-  rw [h_subst, h_comm, hf, h_subst]
+  simp_all
 
 /-! ### Substitution and the Fock pairing -/
 

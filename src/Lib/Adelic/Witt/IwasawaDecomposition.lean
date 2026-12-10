@@ -137,7 +137,7 @@ private lemma twice_gram_signRows :
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       rcases Int.units_eq_one_or ε with rfl | rfl <;>
         rcases Int.units_eq_one_or (s i) with h | h <;> simp [h, two_mul, add_mul]
-    _ = _ := by rw [h_iso, smul_zero, add_zero]
+    _ = _ := by simp_all
 
 open scoped Classical in
 /-- If a complex matrix `X` is isotropic for the form diag(s), then its rank is at most the number
@@ -431,7 +431,7 @@ lemma exists_mem_maxCompact_actsOnFrame (g : G E s) (wt : p → ℕ) :
     (fun hX ↦ exists_blockTriangular_normalizedFrame hX wt)
     (fun hX hY hX₀ hY₀ ↦ by
       obtain ⟨k, hk, h⟩ := exists_mem_maxCompact_mul_eq_of_isotropic hX hY hX₀ hY₀
-      exact ⟨k.toUnitary, by simpa, h⟩)
+      exact ⟨k.toUnitary, by simp_all, h⟩)
     (by simp [lCoord])
   refine ⟨G.toUnitary.symm κ, hκ, b, hb, ?_⟩
   simpa [ActsOnFrame, G.adeleMatrix] using h_frame
@@ -454,8 +454,7 @@ lemma iwasawa (g : G E s) (wt : p → ℕ) :
   obtain ⟨κ, hκ, b, h_triangular, h_frame⟩ := H.exists_mem_maxCompact_actsOnFrame g wt
   -- An element that stabilises the span of the frame is a radical element times a Levi element.
   obtain ⟨c, z, t, u, h_eq, ht : t.val = b.val, -⟩ := H.exists_eq_radicalElement_mul_levi h_frame
-  obtain rfl : t = b := Units.ext ht
-  exact ⟨κ, hκ, t, h_triangular, h_frame, c, z, u, h_eq⟩
+  grind
 
 /-- The Iwasawa decomposition with an adapted factor: every `g` is an element of the radical times a
 Levi element times an element `h` adapted to the splitting `H` and the basis `1`. -/

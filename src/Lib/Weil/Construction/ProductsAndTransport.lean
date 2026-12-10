@@ -138,8 +138,8 @@ def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
             (ContinuousAddEquiv.mk' Homeomorph.sumArrowHomeomorphProdArrow (by simp [funext_iff])))
           { toFun x := x ∘ e.symm
             invFun x := x ∘ e
-            left_inv := by cat_disch
-            right_inv := by cat_disch
+            left_inv := by grind
+            right_inv := by grind
             map_add' := by cat_disch }
       -- Both `β` and the vacuum are products over the coordinates.
       beta_equiv := by
@@ -493,9 +493,18 @@ def starCoordEquiv {ι κ R : Type*} [Semiring R] [TopologicalSpace R] [Continuo
     (ι → R) ≃ₜ+ (κ → R) where
   toFun x i := u i * Star.star x (e i)
   invFun x := Star.star (fun i ↦ (u i)⁻¹ * x i) ∘ e.symm
-  left_inv x := by aesop
-  right_inv x := by aesop
-  map_add' x y := by aesop
+  left_inv x := by
+    simp_all only [Pi.star_apply, Units.inv_mul_cancel_left]
+    ext x_1 : 1
+    simp_all only [Function.comp_apply, Pi.star_apply, Equiv.apply_symm_apply, star_star]
+  right_inv x := by
+    simp_all only [Pi.star_apply, Function.comp_apply, Equiv.symm_apply_apply, star_mul, star_star,
+        Units.mul_inv_cancel_left]
+  map_add' x y := by
+    simp_all only [Pi.star_apply, Pi.add_apply, star_add]
+    ext x_1 : 1
+    simp_all only [Pi.add_apply]
+    grind
 
 end CoordChange
 

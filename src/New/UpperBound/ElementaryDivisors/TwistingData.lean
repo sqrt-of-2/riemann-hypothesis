@@ -390,7 +390,7 @@ lemma defectWeight_sub_mem_Icc (T : FrobeniusCycle N W R) {i : ZMod N} {a a' : F
     simp only [defectWeight, rootVar_snd, ite_true, ite_eq_right h_ne, ite_eq_right h_ne.symm]
     ring
   have h_first : (T.P : ℝ) ^ (1 + (s - 1 - i).val) ≤ T.q :=
-    mod_cast Nat.pow_le_pow_right (pow_pos T.prime.pos _) (by linarith [(s - 1 - i).val_lt])
+    mod_cast Nat.pow_le_pow_right (pow_pos T.prime.pos _) (by grind)
   have h_second : (5 * T.P ^ (s - i).val : ℝ) ≤ T.q := mod_cast T.five_mul_P_pow_le_q (s - i)
   rw [h_diff]
   exact ⟨by positivity, (div_le_iff₀ q_sub_one_pos).2 (by linarith [T.five_le_q])⟩

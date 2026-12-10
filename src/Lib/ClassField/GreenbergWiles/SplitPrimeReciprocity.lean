@@ -76,7 +76,7 @@ def trivializedCocycles : AddSubgroup ((X → V) × (G → V)) :=
     rintro p ⟨hp, hp_triv, hp_zero⟩ q ⟨hq, hq_triv, hq_zero⟩
     refine ⟨hp.add hq.neg, fun g x ↦ ?_, fun g hg ↦ by simp [hp_zero g hg, hq_zero g hg]⟩
     simp [hp_triv, hq_triv]
-    abel
+    grind
 
 variable {X I V} in
 /-- Membership in `New.DiscreteModule.trivializedCocycles`, written out. -/
@@ -121,7 +121,7 @@ lemma exact_map (hι_inj : Injective ι) (hι_exact : Exact ι π) : Exact (map 
     · simpa [comp_def, leftInverse_invFun hι_inj _] using
         (continuous_of_discreteTopology (f := invFun ι)).comp h_cont
     · simpa [ι.isIntertwining] using h_triv g y
-    · simpa using h_zero g hg
+    · grind
   · rintro ⟨p, hp⟩
     rw [← hp]
     ext y <;> exact hι_exact.apply_apply_eq_zero _
@@ -164,7 +164,7 @@ lemma snd_mem_Z1 [Nonempty X] {p : (X → V) × (G → V)} (hp : p ∈ V.trivial
   obtain ⟨y⟩ : Nonempty X := inferInstance
   have h_two_ways : f ((g * k) • y) + z (g * k) = f ((g * k) • y) + (z g + V.ρ g (z k)) := by
     rw [← h_triv, map_mul, mul_apply_eq_comp, h_triv, map_add, h_triv, mul_smul, add_assoc]
-  exact add_left_cancel h_two_ways
+  simp_all
 
 /-- Let the points `x i` represent the orbits of `G` on `X`, and let `z` be a cocycle that vanishes
 on `I`. If `m i` trivialises `z` on the stabiliser of `x i` for each `i`, then `z` has a
@@ -186,7 +186,7 @@ lemma exists_mem_of_orbit_reps {κ : Sort*} {x : κ → X}
     have h_cocycle : z a = z b + V.ρ b (z (b⁻¹ * a)) := by rw [← hz_cocycle, mul_inv_cancel_left]
     rw [h_cocycle, h_stab j _ h_fixes, map_sub, ← mul_apply_eq_comp, ← map_mul,
       mul_inv_cancel_left]
-    abel
+    grind
   obtain ⟨i, s, hs⟩ : ∃ (i : X → κ) (s : X → G), ∀ y : X, s y • x (i y) = y := by
     simpa only [Classical.skolem] using exists_rep
   refine ⟨fun y ↦ V.ρ (s y) (m (i y)) - z (s y),
@@ -194,14 +194,8 @@ lemma exists_mem_of_orbit_reps {κ : Sort*} {x : κ → X}
   · have h_point : (g * s y) • x (i y) = g • y := by rw [mul_smul, hs]
     have h_index : i (g • y) = i y := index_unique _ _ ((s (g • y))⁻¹ * (g * s y)) <| by
       rw [mul_smul, h_point, inv_smul_eq_iff, hs]
-    have h_same_point : s (g • y) • x (i y) = (g * s y) • x (i y) := by rw [h_point, ← h_index, hs]
-    have h_value : V.ρ (s (g • y)) (m (i y)) - z (s (g • y)) =
-        V.ρ (g * s y) (m (i y)) - z (g * s y) := h_well (i y) _ _ h_same_point
-    simp only [h_index, h_value, hz_cocycle, map_mul, map_sub, mul_apply_eq_comp]
-    abel
-  · have h_index : j = i (x j) := index_unique _ _ (s (x j)) (hs _)
-    have h_fix : s (x j) • x j = x j := by simpa only [← h_index] using hs (x j)
-    simp only [← h_index, h_stab j _ h_fix, sub_sub_cancel]
+    grind
+  · grind
 
 omit [TopologicalSpace G] in
 /-- With `x.out` the chosen representative of a coset `x ∈ G / H`, the element
@@ -335,8 +329,7 @@ lemma eq_one_or_isComplexConj {L : Type} [Field L] [Algebra L Ω] [hG : IsProGal
     g = 1 ∨ IsComplexConj g := by
   -- `g` fixes the embedding that defines `u`, or conjugates it
   have h_stab : MulSemiringAction.toAlgAut G ℚ Ω g ∈
-      MulAction.stabilizer Gal(Ω/ℚ) (InfinitePlace.mk u.embedding) := by
-    rwa [MulAction.mem_stabilizer_iff, u.mk_embedding]
+      MulAction.stabilizer Gal(Ω/ℚ) (InfinitePlace.mk u.embedding) := by simp_all
   obtain h_fix | h_conj := (mem_stabilizer_mk_iff u.embedding _).mp h_stab
   · -- `g` acts trivially on `Ω`, and the action is faithful
     exact .inl (hG.faithful.eq_of_smul_eq_smul (by simpa [AlgEquiv.ext_iff] using h_fix))
@@ -389,7 +382,7 @@ lemma IsLargeLevel.SplitPlaces.apply_inertia_eq_zero (hA : IsPlaceOver A v) {i :
     rw [← hg]
     exact hτ.conj g
   have h_add (σ : G) (hσ : σ ∈ inertiaGroup G (s.valuationSubring i)) (σ' : G) :
-      z.val (σ * σ') = z.val σ + z.val σ' := by rw [hz_cocycle, h_triv σ hσ]
+      z.val (σ * σ') = z.val σ + z.val σ' := by simp_all
   have hm : ↑m ∉ (s.v i).asIdeal := fun hm_mem ↦
     s.level_notMem i (Ideal.mem_of_dvd _ s.dvd_level.natCast hm_mem)
   obtain ⟨c, hc⟩ : ∃ c : ℕ, z.val (g * τ * g⁻¹) = c • z.val γ :=
@@ -458,7 +451,7 @@ lemma exists_kummer_root (h_cyc : ∀ g : G, cyclotomicCharMod Ω m g = 1) (χ :
   have hr_fix (g : G) : unitsRep g (m • r) = m • r := by
     simp [← add_eq_of_eq_sub (hr g), ← map_nsmul, ZMod.natCast_self]
   obtain ⟨x, hx⟩ := (ofBase_bijective G (K := K)).surjective ⟨m • r, hr_fix⟩
-  exact ⟨r, x, (congrArg Subtype.val hx).symm, hr⟩
+  grind
 
 /-- A Kummer map for `U`: an additive map `κ` from the `U`-invariants of `Ωˣ` to the characters
 `U → ℤ/m` with `ζ ^ κ x q = q r / r` whenever `r ^ m = x`. -/
@@ -575,7 +568,7 @@ private lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero
   · exact s.apply_inertia_eq_zero (h_place u).isPlaceOver_below hi (hγ i) ⟨_, z_cts, z_mul⟩
       h_triv (h_zero i) hq
   · exact hP_zero _
-      ((s.mem_inertia_iff _).2 ⟨_, by simpa, h_new, _, (h_place u).isPlaceOver_below, hq⟩)
+      ((s.mem_inertia_iff _).2 ⟨_, by simp_all, h_new, _, (h_place u).isPlaceOver_below, hq⟩)
 
 /-- Artin's law for the character `χ = κ y / m` of an `N`-unit `y` of the field `F` of `U` and an
 element `x` of `F` with an `m`-th root `r`. Let `r` be fixed by the complex conjugations in `U`, by

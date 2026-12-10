@@ -202,11 +202,11 @@ lemma NormOnePairOccursFrom.besselU_mul {j : ℕ} {γ u : T.G} (hu : u ∈ besse
       · simp [h_above i (hb.trans_lt h_gt)]
     simp [mulVec_apply_eq_sum, sum_eq_single b h_off, frameMatrix_unitriangular hu b b le_rfl]
   refine ⟨frameMatrix u *ᵥ x, y, ?_, (h_entry a le_rfl).trans hx_lead, hy_lead,
-    fun b hb ↦ by simpa only [h_entry b hb.le] using h_above b hb⟩
+    fun b hb ↦ by grind⟩
   calc frameImage 1 *ᵥ frameMatrix u *ᵥ x
     _ = u.val.val *ᵥ frameImage 1 *ᵥ x := by
       simp [← submatrix_mul_besselFrame, frameImage_mulVec u.val.val, hu]
-    _ = u.val.val *ᵥ frameImage γ.val.val *ᵥ y := by rw [hxy]
+    _ = u.val.val *ᵥ frameImage γ.val.val *ᵥ y := by simp_all
     _ = frameImage (u * γ).val.val *ᵥ y := by
       simp [frameImage_mulVec γ.val.val, frameImage_mulVec (u.val.val * _), Matrix.mul_assoc]
 
@@ -362,7 +362,7 @@ lemma colSpan_fromCols {K m n₁ n₂ : Type*} [CommRing K] [Fintype n₁] [Fint
     (A : Matrix m n₁ K) (B : Matrix m n₂ K) : colSpan (A.fromCols B) = colSpan A ⊔ colSpan B := by
   ext v
   simp only [Submodule.mem_sup, LinearMap.mem_range, mulVecLin_apply, exists_exists_eq_and]
-  exact ⟨fun ⟨c, hc⟩ ↦ ⟨c ∘ inl, c ∘ inr, by rw [← hc, fromCols_mulVec]⟩,
+  exact ⟨fun ⟨c, hc⟩ ↦ ⟨c ∘ inl, c ∘ inr, by simp_all⟩,
     fun ⟨a, b, hab⟩ ↦ ⟨a ⊕ᵥ b, (fromCols_mulVec_sumElim A B a b).trans hab⟩⟩
 
 namespace Filling
@@ -504,7 +504,7 @@ lemma form_linkSource_eq_form_linkTarget {γ : S.G E} {p q : 𝔰.MiddleIndex �
     dotProduct_ratMiddle_mulVec_eq_sum_sub, dotProduct_ratMiddle_mulVec_eq_sum_sub] at h_unitary
   simp only [dotProduct_positiveGram_mulVec_eq_sum_add, linkMatrix_mulVec, linkSource, linkTarget,
     LinearMap.funLeft_apply, elim_inl, elim_inr, Function.comp_apply]
-  linear_combination -h_unitary
+  grind
 
 /-- A pair `p = (y₀ + λ' z_N, y₀' + λ z_N)` in the link vanishes as soon as one of its images
 `linkSource p = y₀ + λ z⁺` and `linkTarget p = y₀' + λ' z⁺` in the positive space `X₀ ⊥ E z⁺`
@@ -557,7 +557,7 @@ lemma mem_commonIsotropic {γ : S.G E} {y : 𝔰.BesselIndex → E} :
     mem_isotropicSpan_one, mem_isotropicPerp, linkMatrix_mulVec]
   -- Both sides say that the middle and the last block of `y` and of `γ⁻¹ y` vanish.
   simp only [funext_iff, Sum.forall (α := 𝔰.MiddleIndex), elim_inl, elim_inr, Pi.zero_apply]
-  rw [and_and_and_comm, and_comm]
+  grind
 
 /-- The image of the Bessel frame under an isometry consists of distinct columns of its
 invertible matrix, hence is linearly independent. -/
@@ -713,7 +713,7 @@ lemma ker_perpToPositive (γ : S.G E) :
   -- A pair in the link vanishes exactly when its image under `linkSource` vanishes.
   have h_zero : linkSource E 𝔰 (linkMatrix γ *ᵥ y) = 0 ↔ linkMatrix γ *ᵥ y = 0 :=
     ⟨fun h ↦ eq_zero_of_linkSource_or_linkTarget_eq_zero (linkMatrix_mulVec_mem_link hy) (.inl h),
-      fun h ↦ by rw [h, map_zero]⟩
+      fun h ↦ by simp_all⟩
   calc (⟨y, hy⟩ : isotropicPerp γ) ∈ (perpToPositive γ).ker
     _ ↔ linkMatrix γ *ᵥ y = 0 := by rw [LinearMap.mem_ker, perpToPositive_apply, h_zero]
     _ ↔ y ∈ commonIsotropic γ := by rw [mem_commonIsotropic, and_iff_right hy]
@@ -832,7 +832,7 @@ so it is a combination of `f`. -/
 lemma exists_frameImage_eq_of_frameProducts_mulVec_eq_zero {γ : S.G E} {c : Fin (𝔰.ϱ + 1) → E}
     (h_ker : S.frameProducts γ *ᵥ c = 0) :
     ∃ x : Fin (𝔰.ϱ + 1) → E, frameImage 1 *ᵥ x = frameImage γ *ᵥ c := by
-  have h_products : S.frameProducts γ *ᵥ c = Pi.single 𝔰.top 0 := by rw [h_ker, Pi.single_zero]
+  have h_products : S.frameProducts γ *ᵥ c = Pi.single 𝔰.top 0 := by simp_all
   -- The link isometry sends `y₀ + c_z z⁺` to `0`, so this vector and its `X₀`-part `y₀` vanish.
   have h_zero : (((frameImage γ *ᵥ c) ∘ 𝔰.indexX₀) ⊕ᵥ fun _ : Unit ↦ c 𝔰.top) = 0 :=
     (linkIsometry γ).map_eq_zero_iff.1
@@ -876,7 +876,7 @@ lemma termDisc_eq_zero_iff_exists {γ : S.G E} :
     have h_zero : (frameImage γ *ᵥ y) ∘ 𝔰.indexX₀ = 0 :=
       (exists_frameImage_eq_iff h_products').1 ⟨x, hxy⟩
     rwa [h_multiple, mulVec_smul, Pi.smul_comp,
-      smul_eq_zero_iff_right fun ht ↦ hy (by rw [h_multiple, ht, zero_smul])] at h_zero
+      smul_eq_zero_iff_right fun ht ↦ hy (by simp_all)] at h_zero
 
 /-- A linear combination `frameImage γ *ᵥ y` of the columns `γ e_1, …, γ e_ϱ, γ z` vanishes if
 and only if `y = 0`. -/

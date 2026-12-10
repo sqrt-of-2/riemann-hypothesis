@@ -77,7 +77,7 @@ lemma card_block_inter_orbit {π : X → Set X} (h_block : ∀ p q : X, p ∈ π
       {s ∈ π p | (⟦s⟧ : orbitRel.Quotient Γ X) = ⟦p⟧} := by
     refine subset_antisymm ?_ fun s ⟨hs, h_orbit⟩ ↦ ?_
     · rintro _ ⟨z, hz, rfl⟩
-      exact ⟨(h_block _ p).2 ((h_smul z p).trans hz), orbitRel.Quotient.quotient_smul_eq⟩
+      simp_all
     · obtain ⟨z, rfl⟩ : s ∈ orbit Γ p := Quotient.exact h_orbit
       exact ⟨z, (h_smul z p).symm.trans ((h_block _ p).1 hs), rfl⟩
   rw [← h_image, Nat.card_image_of_injective h_inj, SetLike.coe_sort_coe]
@@ -92,7 +92,7 @@ lemma mem_image_block_iff {π : X → Set X} (h_block : ∀ p q : X, p ∈ π q 
   · rintro ⟨p, hp, rfl⟩
     obtain ⟨z, hz⟩ : ∃ z : Γ, z • (⟦p⟧ : orbitRel.Quotient Γ X).out = p :=
       mem_orbit_symm.1 (Quotient.mk_out (s := orbitRel Γ X) p)
-    exact ⟨z, by simpa only [← h_smul, hz] using (h_block p s).1 hp⟩
+    exact ⟨z, by grind⟩
   · rintro ⟨z, hz⟩
     exact ⟨z • a.out, (h_block _ s).2 ((h_smul z _).trans hz), by simp⟩
 
@@ -109,7 +109,7 @@ lemma finsum_orbits_eq_zero_of_free_of_blocks {F : orbitRel.Quotient Γ X → �
   classical
   -- Group the classes `c` by the orbit of the block `π c.out` and show each group sums to zero.
   have h_block (p q : X) : p ∈ π q ↔ π p = π q :=
-    ⟨fun h ↦ by simpa using h_equivariant 1 h, fun h ↦ by simpa only [← h] using h_self p⟩
+    ⟨fun h ↦ by simpa using h_equivariant 1 h, fun h ↦ by grind⟩
   have h_smul (z : Γ) (p : X) : π (z • p) = z • π p := h_equivariant z (h_self p)
   obtain hF | hF := F.support.finite_or_infinite.symm
   · exact finsum_of_infinite_support hF
@@ -124,7 +124,7 @@ lemma finsum_orbits_eq_zero_of_free_of_blocks {F : orbitRel.Quotient Γ X → �
     obtain ⟨hp_mem : p ∈ π c.out, hp_ne : F ⟦p⟧ ≠ 0⟩ := hp
     have h_fibre : {s ∈ T | (⟦s⟧ : orbitRel.Quotient Γ X) = ⟦p⟧} =
         {s ∈ π c.out | (⟦s⟧ : orbitRel.Quotient Γ X) = ⟦p⟧} :=
-      Set.ext fun s ↦ and_congr_left fun hs ↦ and_iff_left (by rwa [mem_ofPred_eq, hs])
+      Set.ext fun s ↦ and_congr_left fun hs ↦ and_iff_left (by simp_all)
     rw [h_fibre, ← (h_block p c.out).1 hp_mem,
       card_block_inter_orbit h_block h_smul (h_free p hp_ne)]
   have h_sum_T : ∑ᶠ p ∈ T, F ⟦p⟧ = 0 :=
@@ -135,8 +135,7 @@ lemma finsum_orbits_eq_zero_of_free_of_blocks {F : orbitRel.Quotient Γ X → �
   have h_image (a : orbitRel.Quotient Γ X) (ha : F a ≠ 0) :
       a ∈ Quotient.mk (orbitRel Γ X) '' T ↔ π a.out ∈ orbit Γ (π c.out) := by
     rw [← mem_image_block_iff h_block h_smul]
-    exact ⟨fun h ↦ image_mono inter_subset_left h,
-      fun ⟨p, hp, h⟩ ↦ ⟨p, ⟨hp, by rwa [mem_ofPred_eq, h]⟩, h⟩⟩
+    grind
   rw [← h_sum_image]
   refine (finsum_cond_eq_sum_of_cond_iff F fun {a} ha ↦ ?_).symm
   rw [Finset.mem_filter, hF.mem_toFinset, mem_support, and_iff_right ha]
@@ -177,7 +176,7 @@ lemma finsum_mem_range_eq_zero_of_translate (hr : ∀ m m' : M, r m = r m' ↔ m
   rw [show range r = range (liftCoset hr) from
       QuotientGroup.mk_surjective.range_comp (liftCoset hr),
     finsum_mem_range h_inj]
-  exact eq_zero_of_mul_eq_self_left hc h_sum
+  grind
 
 /-- Let the fibres of `r` be the cosets of an open subgroup `L`. If every point of the image of `r`
 where `F` is not zero comes from a compact set `C`, there are finitely many such points. -/
@@ -209,13 +208,13 @@ lemma exists_idempotent_mod (P : F[X]) :
     obtain ⟨A, B, hA, hB, rfl⟩ : ∃ A B : F[X], ¬IsUnit A ∧ ¬IsUnit B ∧ P = A * B :=
       (irreducible_or_factor h_unit).resolve_left h_red
     obtain ⟨u, v, huv⟩ : IsCoprime A B := h_sep.isCoprime
-    have h_dvd : A * B ∣ u * A * (u * A) - u * A := ⟨-u * v, by linear_combination u * A * huv⟩
+    have : A * B ∣ u * A * (u * A) - u * A := ⟨-u * v, by grind⟩
     have h_one_sub : ¬IsCoprime (A * B) (1 - u * A) := fun h ↦ by
       rw [← huv, add_sub_cancel_left] at h
       exact hB (isCoprime_self.1 h.of_mul_left_right.of_mul_right_right)
     have h_self : ¬IsCoprime (A * B) (u * A) := fun h ↦
       hA (isCoprime_self.1 h.of_mul_left_left.of_mul_right_right)
-    exact ⟨u * A, h_dvd, fun _ _ _ ↦ ⟨h_one_sub, h_self⟩⟩
+    grind
   · exact ⟨0, by simp, fun h_sep h_red h_unit ↦ absurd ⟨h_sep, h_red, h_unit⟩ hP⟩
 
 /-- A fixed choice of the idempotent modulo `P` of `exists_idempotent_mod`. -/
@@ -396,7 +395,7 @@ lemma charpoly_localAut (y : GL n E) (x : GL n (𝔸f E)) :
   have h_conj :
       (x⁻¹ * toFinGL y * x).val.charpoly = y.val.charpoly.map (algebraMap E (𝔸f E)) := by
     rw [Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj', ← charpoly_map]
-    rfl
+    simp
   rw [localAut, coe_dualComponent, charpoly_transpose, charpoly_map, h_inv, h_conj,
     Polynomial.map_map]
 
@@ -446,9 +445,9 @@ lemma tripleBlock_mul_conjAtSplit (x : GL n (𝔸f E)) (y : GL n E) (μ : n)
     range_splittingRadical_conj_self hb]
   constructor
   · rintro ⟨a, ha, rfl⟩
-    exact ⟨b * a, mul_mem hb ha, by rw [map_mul, mul_assoc]⟩
+    exact ⟨b * a, mul_mem hb ha, by grind⟩
   · rintro ⟨a, ha, rfl⟩
-    exact ⟨b⁻¹ * a, mul_mem (inv_mem hb) ha, by rw [mul_assoc, ← map_mul, mul_inv_cancel_left]⟩
+    exact ⟨b⁻¹ * a, mul_mem (inv_mem hb) ha, by simp⟩
 
 /-- An element `z` of `GL n E` carries the block of `(xK, y, μ)` to the block of
 `(z x K, z y z⁻¹, μ)`. -/
@@ -517,11 +516,9 @@ lemma heckeCosetFn_conjAtSplit_mul {J : Subgroup (GL n (LocField w₀.val))} {χ
     π.asAlgebraHom f (MonoidAlgebra.single (QuotientGroup.mk 1) 1)
   have h_eigen : π (conjAtSplit w₀ j.val⁻¹) v = χ j⁻¹ • v := hJ single_one_mem_levelSpace j⁻¹
   rw [show heckeCosetFn f = v.coeff from rfl]
-  calc _ = v.coeff ((conjAtSplit w₀ j.val⁻¹)⁻¹ • (t : GL n (𝔸f E) ⧸ levelGU n 𝔑)) := by
-        rw [map_inv, inv_inv, Quotient.smul_mk, smul_eq_mul]
+  calc _ = v.coeff ((conjAtSplit w₀ j.val⁻¹)⁻¹ • (t : GL n (𝔸f E) ⧸ levelGU n 𝔑)) := by simp
     _ = (π (conjAtSplit w₀ j.val⁻¹) v).coeff t := (Representation.coeff_ofMulAction _ _ _).symm
-    _ = χ j⁻¹ * v.coeff t := by
-        rw [h_eigen, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+    _ = χ j⁻¹ * v.coeff t := by simp_all
 
 /-- If the Hecke function `f` is not zero on the coset of `t`, the inverse transpose of the
 component of `t` at `w₀` is an integral matrix. -/
@@ -615,7 +612,7 @@ lemma finsum_tripleBlock_eq_zero {J : Subgroup (GL n (LocField w₀.val))} {χ :
   obtain ⟨D, hD⟩ := exists_splittingRadical_conj hj
   rw [tripleBlock_eq_range_blockPoint]
   refine finsum_mem_range_eq_zero_of_translate (F := fun p ↦ countTerm ε f u ⟦p⟧) (a := D)
-    (c := χ j⁻¹) blockPoint_eq_iff (by simpa using hχ) fun Y ↦ ?_
+    (c := χ j⁻¹) blockPoint_eq_iff (by grind) fun Y ↦ ?_
   set d : GL n (LocField w₀.val) := splittingRadical g D
   set a : GL n (LocField w₀.val) := splittingRadical g Y
   have h_comm : Commute a⁻¹ j.val := by
@@ -783,14 +780,14 @@ lemma finsum_markedTerm_eq_of_irreducible (hn : Odd (Fintype.card n)) (f : hecke
     countTerm False f u (σ ⟦markedTriple (levelGU n 𝔑) x y μ⟧)
   rw [h_move, markedTriple, markedTriple, countTerm_mk, countTerm_mk, h_aut]
   by_cases h_zero : heckeCosetFn f (invAutInFrame y x) * u y.val.charpoly μ = 0
-  · rw [h_zero, ite_self, ite_self]
+  · grind
   have h_irr : Irreducible y.val.charpoly :=
     by_contra fun h ↦ right_ne_zero_of_mul h_zero (congrFun (hu _ h) μ)
   obtain ⟨ν, hν : IsScalarFrame (invAutInFrame y x) ν⟩ :=
     (heckeAlgebra.mem_GUPlus_of_ne_zero (left_ne_zero_of_mul h_zero)).1
   refine if_congr ?_ rfl rfl
   rw [isSignedFrame_iff_hasSignType h_irr hν,
-    isSignedFrame_iff_hasSignType (ν := ν) h_irr (by rwa [h_aut]),
+    isSignedFrame_iff_hasSignType (ν := ν) h_irr (by simp_all),
     ← hU_type, reflectionSigns_false, one_mul]
 
 end Irreducible

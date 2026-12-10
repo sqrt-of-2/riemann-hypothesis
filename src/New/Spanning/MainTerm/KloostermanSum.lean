@@ -149,7 +149,7 @@ private lemma kloosterman_pair_eq_of_coset_eq {w₁ w₂ : F.UnipotentCosets × 
   rw [inv_mul_mem_congruenceSubgroup_iff hs] at h₁ h₂
   obtain rfl : u₁ = u₂ :=
     unipotentCosets_eq_of_inv_mul_mem (by simpa [mul_assoc] using mul_mem h₁ (inv_mem h₂))
-  rfl
+  simp
 
 /-- Let `K(M) = F.congruenceSubgroup` be the principal congruence subgroup of level
 `M = F.levelUnit` and `χ = extendedBesselChar F.levelUnit` be the finite Bessel function. For

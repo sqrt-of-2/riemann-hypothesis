@@ -104,7 +104,7 @@ lemma IsOpenElement.leadingMinor_ne_zero {c c' : S.Classes} {s : S.ResidueGL}
   obtain ⟨w, hw⟩ := hs
   obtain ⟨δ, hδ, h_red⟩ := exists_leadingMinor_reduceAt_eq hγ l.castSucc
   intro h_zero
-  exact hw l (by rw [← h_red, show δ = 0 from Subtype.ext (by simp [hδ, h_zero]), map_zero])
+  exact hw l (by simp_all)
 
 /-- With `f` the number of infinite places, the factor `(1 + S.b⁻¹ ^ 10) ^ f` of the sieve is at
 most `1 + S.b⁻¹ ^ 9`, because `f ≤ S.b / 1000` by the hypothesis `S.IsAdmissible`. -/
@@ -120,7 +120,7 @@ lemma one_add_inv_pow_ten_pow_le :
     _ = rexp (Core.numInfPlaces E * S.b⁻¹ ^ 10) := (Real.exp_natCast_mul _ _).symm
     _ ≤ rexp (S.b / 1000 * S.b⁻¹ ^ 10) := by grw [S.numInfPlaces_le_div]
     _ = rexp u := by simp [u, field]
-    _ ≤ 1 + S.b⁻¹ ^ 9 := by linarith [le_abs_self (rexp u - 1), abs_of_nonneg hu]
+    _ ≤ 1 + S.b⁻¹ ^ 9 := by grind
 
 /-- For `0 ≤ u ≤ 1 / 1000` one has `(1 + u⁶) ((1 + u⁹)² (1 + u⁶) + u¹⁰) ≤ 1 + u⁴`. With `u = b⁻¹`
 this collects the error factors in `sieve_constant_le`. -/
@@ -592,8 +592,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.IsAdmissible] {T : 
           (Floors.FloorGroups.weylElem 𝔰.ϱ (padTuple (fun a ↦ (p a).val) (t i)) * σ j)‖ ^ 2 ≤
         (1 + S.b⁻¹ ^ 6) * S.scaledSiegelConst * (∑ p, ∑ q, R (t i) p q *
           (G.lastEntryDensity (S.piNAt T) Y (y p (t i)) (y q (t i)) / Y.massRatio.toReal)).re := by
-    have h_fiber_tail (j : {j // t j = t i}) : S.frameProducts (σ j) 𝔰.top 𝔰.top = t i := by
-      rw [h_tail j, j.property]
+    have h_fiber_tail (j : {j // t j = t i}) : S.frameProducts (σ j) 𝔰.top 𝔰.top = t i := by grind
     have h_fiber_gram (j : {j // t j = t i}) : R (t i) = .gram ℂ fun p : Fin 𝔰.ϱ → T₀ ↦
         ρ (t i) p • besselOrbitalIntegral volume (fun g ↦ .toLp 2 (S.besselFn .cut g))
           (S.ratToInf
@@ -732,17 +731,16 @@ theorem linkSecondMoment_isOpenElement_le :
   -- is the reduction of `j` and `σ j` determines its link
   have h_inj : (fun j ↦ (c j, c' j, S.reduction (n j), σ j)).Injective := by
     intro i j h
-    obtain ⟨hc, hc', h_s, h_eq⟩ : c i = c j ∧ c' i = c' j ∧ s i = s j ∧ σ i = σ j := by
-      simpa [h_red] using h
+    obtain ⟨hc, hc', h_s, h_eq⟩ : c i = c j ∧ c' i = c' j ∧ s i = s j ∧ σ i = σ j := by grind
     have hΛ : Λ i = Λ j := by rw [(h_names i).link_eq, (h_names j).link_eq, h_eq]
-    exact Subtype.ext (Subtype.ext (Prod.ext hc (Prod.ext hc' (Prod.ext (Subtype.ext h_s) hΛ))))
+    grind
   have h_bound : ∑ j : F, ‖classSum j‖ ^ 2 ≤
       (1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg * S.mainSecondMoment *
         S.unipotentCovolume ^ 2 := by
     simpa only [h_sum, ← h_red] using sum_norm_sum_cosetAmplitude_sq_le Sg D h_inj
       (fun j ↦ (h_names j).mem_floorGroup)
       (fun j ↦ (h_names j).frameProducts_top_top) (fun j ↦ (h_names j).sq_lt_norm_sq)
-      (by simpa only [h_red] using fun j ↦ (hs j).left)
+      (by simp_all)
       (fun j ↦ (h_names j).mem_entrySet) hT₀ hT_basis hT_N fun j ↦ (h_names j).isIntegralOff
   refine le_of_eq_of_le ?_ (ENNReal.ofReal_le_ofReal h_bound)
   simp only [ENNReal.ofReal_sum_of_nonneg fun j _ ↦ sq_nonneg ‖classSum j‖,

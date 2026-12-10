@@ -211,7 +211,7 @@ lemma mem_dilationGroup_of_ratEmbed_mem_radical {ν : U W.J} (hν : W.ratEmbed �
       (W.ratEmbed ν).adeleMatrix * W.adelicCoords v = W.adelicCoords ((ν : Matrix n n E) * v) := by
     simp [adelicCoords, adeleMatrix_ratEmbed, mul_assoc]
   refine mk_one_mem_dilationGroup_iff.2 ⟨W.adelicCoords_injective ?_, fun v w hv hw ↦ ?_⟩
-  · rw [← h_act, h_fixes]
+  · simp_all
   · refine map_injective (toAdele (E := E)).injective ?_
     change (wᴴ * (W.J * (ν * v))).map toAdele = (wᴴ * (W.J * v)).map toAdele
     rw [← adelicCoords_gram, ← adelicCoords_gram, ← h_act]
@@ -231,11 +231,9 @@ lemma exists_le_rev_and_mul_rev_lt {k : ℕ} {m : Fin k → ℝ} {c : ℝ} (hc :
     calc c ^ k = ∏ _ : Fin k, c := (Fin.prod_const _ c).symm
       _ ≤ ∏ i : Fin k, m i * m i.rev := by
           gcongr with i
-          exact h_ge i
+          simp_all
       _ = (∏ i : Fin k, m i) ^ 2 := by rw [prod_mul_distrib, Fin.rev_bijective.prod_comp, sq]
-  rcases le_total (m i) (m i.rev) with h_le | h_le
-  · exact ⟨i, h_le, hi⟩
-  · exact ⟨i.rev, by rwa [Fin.rev_rev], by rwa [Fin.rev_rev, mul_comm]⟩
+  grind
 
 /-- The square matrix whose rows, numbered by `e`, are the independent vectors `y 0, …, y j`, the
 last one repeated, has rank `j + 1`. -/
@@ -329,7 +327,7 @@ lemma Space.nonempty_cuspFrame (W : Space E n s) {θ κ : ℝ}
     exists_le_rev_and_mul_rev_lt (m := fun j ↦ α j.castSucc) hθκ_nonneg <|
       calc (∏ j : Fin k, α j.castSucc) ^ 2 < ((θ * κ) ^ (k + 1)) ^ 2 := by gcongr
         _ = (θ * κ) ^ ((k + 1) * 2) := (pow_mul ..).symm
-        _ ≤ (θ * κ) ^ k := pow_le_pow_of_le_one hθκ_nonneg hθκ_le (by omega)
+        _ ≤ (θ * κ) ^ k := pow_le_pow_of_le_one hθκ_nonneg hθκ_le (by lia)
   -- The columns of `X j` are `y 0, …, y j`, the last one repeated.
   let e : n ≃ Fin (k + 1) := equivFinOfCardEq hk
   let X (j : Fin k) : Matrix n n E := (of fun a : n ↦ y (min (e a) j.castSucc))ᵀ
@@ -377,8 +375,7 @@ lemma dist_le_and_mem_principalLevel_of_adeleMatrix_eq {M : ℕ} (hM : M ≠ 0) 
     refine ((((hT.sub hT.star).sub ((hT.star.mul s_small).mul (hT.nsmul M))).mul s_small).nsmul
       2).mono ?_
     field_simp
-    push_cast
-    linarith
+    grind
   have hZ : x.adeleMatrix - 1 = M • Z := by
     simp [hx, Z, M.cast_comm, radicalElem, two_mul, mul_sub, sub_mul, add_mul, mul_assoc]
   have x_small : IsIntBounded δ (x.adeleMatrix - 1) := by
@@ -434,7 +431,7 @@ matrix `radicalElem (stdForm E s) (p aᴴ)` is a rational point of `W`. -/
 lemma mem_Gamma_of_adeleMatrix_eq_radicalElem (P X : Matrix n n E) {x : G E s}
     (hx : x.adeleMatrix = radicalElem (stdForm E s) (W.adelicCoords P * (W.adelicCoords X)ᴴ)) :
     x ∈ W.Γ :=
-  W.mem_Gamma_iff_range.2 (mem_ratMatrices.1 ⟨_, (W.map_radicalElem P X).trans (by rw [hx])⟩)
+  W.mem_Gamma_iff_range.2 (mem_ratMatrices.1 ⟨_, (W.map_radicalElem P X).trans (by simp_all)⟩)
 
 end Space
 
@@ -540,7 +537,7 @@ lemma Space.CuspFrame.radicalCovered {W : Space E n s} {N : ℕ} [NeZero N]
   -- Reduce `u` in the radical with the factor `M` in all parameters, so that the remainder is
   -- divisible by `M`; for this, write `coeffX` as a multiple of `2 * M`.
   obtain ⟨coeffX, rfl⟩ : ∃ b : Matrix n n E, coeffX = algebraMap E (Matrix n n E) (2 * M) * b :=
-    (IsUnit.map _ (by simpa)).dvd
+    (IsUnit.map _ (by simp_all)).dvd
   obtain ⟨c, d, γ, hγ, hγu⟩ :=
     W.exists_mem_Gamma_adeleMatrix_mul_eq_radicalElem hX hXY h_spans (fun c ↦ c.map round) hu
   -- The remainder is small because `lenX * lenY` is: this uses the second summand of `cuspConst`.
@@ -557,7 +554,7 @@ lemma Space.CuspFrame.radicalCovered {W : Space E n s} {N : ℕ} [NeZero N]
       _ ≤ 4 * card n ^ 6 * Core.numInfPlaces E ^ 2 * N * ((lenY + lenY) * lenX) := by gcongr
       _ = 48 * card n ^ 6 * Core.numInfPlaces E ^ 2 * N / 6 * (lenX * lenY) := by ring
       _ ≤ cuspConst E n N / 6 * (δ / (M * cuspConst E n N)) := by gcongr
-      _ = δ / 6 / M := by field_simp
+      _ = δ / 6 / M := by grind
   exact ⟨γ, hγ, dist_le_and_mem_principalLevel_of_adeleMatrix_eq hM hδ_pos hδ_le T_small hγu⟩
 
 /-- A point with a short vector lies high in a cusp. Let `N ≠ 0` lie in the different of `E`, let
@@ -576,7 +573,7 @@ theorem Space.exists_cuspFrame (W : Space E n s) {N : ℕ} [NeZero N]
   have h_le : δ / (M * cuspConst E n N) ≤ δ :=
     div_le_self hδ_pos.le (one_le_mul_of_one_le_of_one_le (mod_cast hM.pos) hκ)
   have h_size : δ / (M * cuspConst E n N ^ 2) * cuspConst E n N = δ / (M * cuspConst E n N) := by
-    field_simp
+    grind
   obtain ⟨A⟩ : Nonempty (W.CuspFrame (δ / (M * cuspConst E n N))) := by
     rw [← h_size]
     exact W.nonempty_cuspFrame h_short hκ (by positivity) (h_size.trans_le (h_le.trans hδ_le))
@@ -588,7 +585,7 @@ private lemma apply_mul_pair_of_mem_level {J : Subgroup (Gf E n)} (h_level : Has
     (g : G E s) (z : GInf E s) {k : Gf E n} (hk : k ∈ J) :
     F (g * (z, k)) = F (g * (z, 1)) := by
   have h_split : g * (z, k) = g * (z, 1) * (1, k) := by simp [mul_assoc]
-  rw [h_split, h_level k hk]
+  grind
 
 /-- Let `A ≠ 0` be the rational isotropic subspace spanned by the columns of `X`, let `J` be a
 compact open subgroup of `Gf E n` inside the standard level, called a level, and let
@@ -616,7 +613,7 @@ theorem Space.norm_le_of_oscillation (he : IsCuspKernel B e) {X : Matrix n n E}
     exact h_inv ν (Space.mem_dilationGroup_of_ratEmbed_mem_radical (W := V.move g) hν) _
   · rintro ⟨z, k⟩ ⟨hz, hk⟩
     rw [Prod.mk_mul_mk z, mul_one, apply_mul_pair_of_mem_level h_level g (z * y) hk, dist_eq_norm]
-    exact hD z hz
+    simp_all
 
 /-- A continuous function `F` on `Γ \ G`, with `Γ = V.Γ` the group of rational points, is cuspidal
 if its constant terms vanish: the integral of `F (u g)` over `u ∈ (Γ ∩ N_A) \ N_A` is zero for every
@@ -679,7 +676,7 @@ theorem Space.IsCuspidal.norm_le_of_firstMinimum_lt (hF : V.IsCuspidal F) {N : �
     (hF.integral_eq_zero g A.isotropicCols A.ne_zero A.isotropic) ?_
   rintro ⟨z, k⟩ ⟨hz, hk⟩
   rw [apply_mul_pair_of_mem_level h_level g z hk, dist_eq_norm]
-  exact hC z hz
+  simp_all
 
 /-- High in a cusp, a form is bounded by its oscillation. Let `F` be a form of type `e`, with `e` a
 cusp kernel, and of principal level `M ≠ 0`. Let `N ≠ 0` lie in the different of `E`, and let
@@ -766,7 +763,7 @@ lemma exists_norm_sub_le_half (he : IsCuspKernel B e) (j : ℕ) : ∃ δ₀ : �
     rcases hv.ne_or_ne 0 with h_left | h_right
     · exact ⟨u, h_near.trans inf_le_right, _, subset_closure h_left, mul_inv_cancel_left u v⟩
     · exact ⟨1, Metric.mem_closedBall_self zero_le_one, v, subset_closure h_right, one_mul v⟩
-  calc ‖f (g * (u, 1)) - f g‖ = ‖realConv α f (g * (u, 1)) - realConv α f g‖ := by rw [h_fix_α]
+  calc ‖f (g * (u, 1)) - f g‖ = ‖realConv α f (g * (u, 1)) - realConv α f g‖ := by simp_all
     _ ≤ (∫ x : GInf E s, ‖α (u⁻¹ * x) - α x‖) * (C * c ^ j) :=
         norm_realConv_mul_sub_le (.of_continuous ⟨T, h_bound⟩ h_cont) α.integrable g u h_le
     _ ≤ (c ^ j)⁻¹ / 2 * (C * c ^ j) := by grw [h_translate (h_near.trans inf_le_left)]
@@ -843,7 +840,7 @@ theorem exists_cuspFrame_of_height [Nonempty n] (J : OpenSubgroup (Gf E n)) :
   obtain ⟨δ, hδ_pos, hδ⟩ :
       ∃ δ : ℝ, 0 < δ ∧ δ ^ Fintype.card n = 2 * c ^ Fintype.card n / V.height g :=
     ⟨_, by positivity, Real.rpow_inv_natCast_pow (by positivity) Fintype.card_ne_zero⟩
-  refine ⟨δ, hδ_pos, by rw [hδ, div_mul_cancel₀ _ h_pos.ne'], fun hδ_le ↦ ?_⟩
+  refine ⟨δ, hδ_pos, by grind, fun hδ_le ↦ ?_⟩
   have h_short : (V.move g).firstMinimum < (δ / c) ^ Fintype.card n :=
     calc _ < 2 * (V.move g).firstMinimum := lt_two_mul_self (V.move g).firstMinimum_pos
       _ = (δ / c) ^ Fintype.card n := by simp [div_pow, hδ, height, field]
@@ -861,7 +858,7 @@ theorem exists_height_le_or_cuspFrame [Nonempty n] (J : OpenSubgroup (Gf E n)) :
   obtain ⟨δ, hδ, h_scale, h_frame⟩ := h_cusp V g
   rcases le_total 1 δ with h_large | h_small
   · exact .inl (h_scale ▸ le_mul_of_one_le_left (V.height_pos g).le (one_le_pow₀ h_large))
-  · exact .inr ⟨δ, ⟨hδ, h_small⟩, h_scale, h_frame h_small⟩
+  · grind
 
 /-- Forms of a fixed level decay uniformly against every power of the height. Let `e` be a cusp
 kernel of order `B` (a minimal idempotent on `G_∞` with ‖x‖^(B+1) e(x) integrable, ‖x‖^B e(x)

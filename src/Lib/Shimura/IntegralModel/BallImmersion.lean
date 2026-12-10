@@ -71,7 +71,7 @@ lemma fderiv_apply_eq_neg_of_eventually_eq_zero {F G : Type*} [NormedAddCommGrou
   by_contra
   have h_ne_seq : ∀ᶠ k : ℕ in atTop, δ (↑k)⁻¹ ≠ 0 :=
     tendsto_natCast_atTop_cobounded
-      (tendsto_inv₀_cobounded' (hδ.eventually_ne (by rwa [Ne, add_eq_zero_iff_eq_neg'])))
+      (tendsto_inv₀_cobounded' (hδ.eventually_ne (by grind)))
   exact h_zero.frequently h_ne_seq
 
 open Filter Submodule in
@@ -342,7 +342,7 @@ lemma holomorphicAt_point (C : U.GraphClosure γ ν) {f : AnalyticFamily D}
     rw [← comp_left, C.point_comp_proj, h_act]
   obtain ⟨h_hol, -⟩ := isHolomorphicImmersionAt_datumPoint (U := U) (𝔪 := (γ j).1)
     (f := f.heckeTranslate (γ j).2) (P := P) p hp
-  simpa only [h_component] using h_hol
+  simp_all
 
 /-- Let `C` be the cover (the reduced closure of the points `C.point a`) and `z` a point of
 `C.scheme`. There are a valuation subring `V` of `ℂ`, an arc `α : Spec V ⟶ C.scheme`, a point `b`
@@ -421,7 +421,7 @@ lemma exists_arc_centre_eq (C : U.GraphClosure γ ν)
   refine ⟨V, α, b, φ, ?_, h_arc⟩
   calc specMap (φ.comp (residue V)) ≫ α = specMap φ ≫ specMap (residue V) ≫ α := by
         simp [specMap]
-    _ = specMap φ ≫ specMap ρ ≫ C.scheme.left.fromSpecResidueField s := by rw [h_centre_ρ]
+    _ = specMap φ ≫ specMap ρ ≫ C.scheme.left.fromSpecResidueField s := by simp_all
     _ = t.left := by simpa [specMap] using hφ₀
 
 /-- Every element `g` of `GUPlus E n` is a scalar frame for some positive natural number `μ`. -/

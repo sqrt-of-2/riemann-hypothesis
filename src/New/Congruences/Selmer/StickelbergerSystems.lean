@@ -98,10 +98,7 @@ prime norm, neither they nor their conjugates lie in `S`, and their conjugates l
 Then every subset `I` of `I'` is auxiliary for `S`. -/
 lemma IsAuxiliary.mono {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
     {S I I' : Finset (FinPlace E)} (h_aux : IsAuxiliary S I') (h_subset : I ⊆ I') :
-    IsAuxiliary S I := by
-  intro v hv
-  obtain ⟨hvS, h_prime, h_star_notMem, h_starS⟩ := h_aux v (h_subset hv)
-  exact ⟨hvS, h_prime, fun h_mem ↦ h_star_notMem (h_subset h_mem), h_starS⟩
+    IsAuxiliary S I := by grind
 
 namespace Selmer
 

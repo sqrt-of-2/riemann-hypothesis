@@ -212,7 +212,7 @@ lemma abelianLift_artinMap_eq_one_iff (a : (𝔸f K)ˣ) :
     refine eq_of_le_of_not_lt (sup_le h_pos_le h_norm_le) fun hlt ↦ ?_
     have h_lt : N.index < W.index := index_strictAnti hlt
     have h_ker_index : N.index = finrank K L := index_ker_abelianLift_comp_artinMap χ
-    omega
+    lia
   -- Membership in `W`, written out, is the right side.
   change a ∈ N ↔ _
   rw [← hW_eq]

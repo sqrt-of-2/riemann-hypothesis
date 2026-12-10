@@ -109,7 +109,7 @@ lemma rescale_translatedY_mem_integralSeriesRing {N : ℕ}
   -- Both theta series have constant term `1`, so `R₁` is a unit of `𝒪[[y]]`, with inverse `S`.
   have h_const : constantCoeff R₁ = 1 := by simpa using (congrArg constantCoeff hθ).symm
   obtain ⟨S, hS, h_inv⟩ : ∃ S ∈ C.integralSeriesRing, R₁ * S = 1 :=
-    C.isSeriesGenerator_translatedY.exists_mul_eq_one hR₁ (by rw [h_const, norm_one])
+    C.isSeriesGenerator_translatedY.exists_mul_eq_one hR₁ (by simp_all)
   have hθ_ne : (taylorVia ιₚ C.θ ^ N) ^ 3 ≠ 0 :=
     pow_ne_zero 3 (pow_ne_zero N (ne_of_apply_ne constantCoeff (by simp)))
   have h_quot : (taylorVia ιₚ C'.translatedY).rescale (ιₚ a) * R₁ ^ 3 = R₃ := by
@@ -132,7 +132,7 @@ lemma norm_le_one_of_mapsTo_lattice (h_maps : ∀ x ∈ C.Λ, a * x ∈ C'.Λ) :
   have h_le : ‖coeff 1 ((taylorVia ιₚ C'.translatedY).rescale (ιₚ a))‖ ≤ 1 :=
     C.isSeriesGenerator_translatedY.norm_coeff_one_le_one
       (C.rescale_translatedY_mem_integralSeriesRing hN)
-  rwa [coeff_rescale, C'.isSeriesGenerator_translatedY.coeff_one, pow_one, mul_one] at h_le
+  simp_all
 
 /-- Let `δ ≠ 0`, let multiplication by the conjugate `δ̄` be an isogeny of degree `N` of the
 lattice `Λ` to itself, and let `δ v ∈ Λ`. Let `T_v θ = C.twistedTranslate 1 v C.θ`, the function

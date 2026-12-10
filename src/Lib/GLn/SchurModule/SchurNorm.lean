@@ -148,13 +148,7 @@ lemma exists_enum_prod_le {ι : Type*} (d : ι → NNReal) (S : Finset ι) :
       obtain rfl | ⟨c, hc⟩ : A = ∅ ∨ A.Nonempty := A.eq_empty_or_nonempty
       · simp
       -- Remove from `A` one element `b` (namely `a`, if present) so that the rest lies in `S`.
-      obtain ⟨b, hb, h_sub, h_le⟩ : ∃ b ∈ A, A.erase b ⊆ S ∧ d b ≤ d a := by
-        by_cases haA : a ∈ A
-        · exact ⟨a, haA, fun x hx ↦ (mem_insert.mp (h_A_subset (mem_of_mem_erase hx))).resolve_left
-            (ne_of_mem_erase hx), le_rfl⟩
-        · exact ⟨c, hc, fun x hx ↦ (mem_insert.mp (h_A_subset (mem_of_mem_erase hx))).resolve_left
-            fun hxa ↦ haA (hxa ▸ mem_of_mem_erase hx),
-            h_max c ((mem_insert.mp (h_A_subset hc)).resolve_left fun hca ↦ haA (hca ▸ hc))⟩
+      obtain ⟨b, hb, h_sub, h_le⟩ : ∃ b ∈ A, A.erase b ⊆ S ∧ d b ≤ d a := by grind
       rw [← prod_erase_mul A d hb, ← card_erase_add_one hb, prod_range_succ']
       exact mul_le_mul' (h_prod _ h_sub) h_le
 
@@ -450,7 +444,7 @@ lemma gramForm_map_weightRep (σ : ℂ →+* ℂ) (γ : U (stdSpace E n).J) (u v
   -- `γ` acts as `x` does in `conjWeylRep`, because embeddings of the CM field commute with
   -- conjugation.
   let x (τ : NumberField.InfinitePlace E) : USign (1 : n → ℤˣ) :=
-    U.map (σ.comp (Φ τ)) (by simp) (by simp [stdSpace]) γ
+    U.map (σ.comp (Φ τ)) (by simp) (by simp) γ
   have h_rep (w : WeylIndex n κ → ℂ) :
       σ ∘ (stdSpace E n).weightRep κ e γ w = conjWeylRep κ e x (σ ∘ w) := by
     rw [map_weightRep]

@@ -200,7 +200,8 @@ variable {ρ}
 given), the additive map `f ↦ u ∘ f ∘ φ` from continuous 1-cocycles of `ρ` to those of `ρ'`. -/
 abbrev pairMapZ1 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) :
     Z1 ρ →+ Z1 ρ' where
-  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by aesop)⟩
+  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by
+    simp_all)⟩
   map_zero' := by bound
   map_add' := by bound
 
@@ -299,8 +300,7 @@ lemma QZ.carry_add_add_carry (a b c : QZ) :
   -- in `ℚ`, by `QZ.cast_carry`, both sides are the sum of the three representatives minus that of
   -- `a + b + c`
   qify
-  rw [← add_assoc a b c]
-  ring
+  grind
 
 variable {R G M : Type*} [CommRing R] [Group G] [TopologicalSpace G] [AddCommGroup M] [Module R M]
   [TopologicalSpace M] [DiscreteTopology M] (ρ : Representation R G M)
@@ -696,7 +696,9 @@ discrete, with action (gf)(x) = g·f(g⁻¹x). -/
 abbrev funModule : DiscreteModule R Γ :=
   of
     { toFun g := LinearMap.pi fun x : Γ ⧸ U ↦ A.ρ g ∘ₗ LinearMap.proj (g⁻¹ • x)
-      map_one' := by aesop
+      map_one' := by
+        simp_all only [map_one, inv_one, one_smul]
+        rfl
       map_mul' := by aesop (add simp mul_smul) }
 
 /-- The Γ-equivariant linear map from A to A-valued functions on Γ/U sending m to the constant

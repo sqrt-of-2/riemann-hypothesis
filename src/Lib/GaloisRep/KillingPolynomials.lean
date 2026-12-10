@@ -105,10 +105,10 @@ lemma exists_factor_charpoly [IsDomain R] [IsIntegrallyClosed R]
     z.minpoly_dvd_charpoly.trans (charpoly_map y (algebraMap R F)).dvd
   have h_lifts : minpoly F z ∈ lifts (algebraMap R F) := by
     obtain ⟨g, hg⟩ := IsIntegrallyClosed.eq_map_mul_C_of_dvd F y.charpoly_monic h_dvd
-    exact (mem_lifts _).mpr ⟨g, by simpa [h_monic.leadingCoeff] using hg⟩
+    exact (mem_lifts _).mpr ⟨g, by simp_all⟩
   obtain ⟨p, hp, hp_deg, hp_monic⟩ := lifts_and_natDegree_eq_and_monic h_lifts h_monic
   obtain ⟨q, hq⟩ : p ∣ y.charpoly :=
-    (map_dvd_map (algebraMap R F) (IsFractionRing.injective R F) hp_monic).mp (by rwa [hp])
+    (map_dvd_map (algebraMap R F) (IsFractionRing.injective R F) hp_monic).mp (by simp_all)
   -- The image of `p(y)` over `F` is `p(z)`, a value of the minimal polynomial of `z`.
   have hz_root : (ofId R F).mapMatrix (p.aeval y) = 0 := by
     rw [← aeval_algHom_apply, ← Polynomial.aeval_map_algebraMap F, hp, minpoly.aeval]
@@ -159,7 +159,7 @@ private lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmall
       diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C := by
     ext i j
     simp [y, hψ_X, LaurentPolynomial.algebraMap_apply]
-  have h_zero : ψ (powMinor y m a) = 0 := by rw [map_powMinor, h_subst, h_vanish a]
+  have : ψ (powMinor y m a) = 0 := by simp_all
   -- The monomials of the minor have one degree `≤ (n + 1) ^ 2`, so by freeness the substitution
   -- keeps them apart.
   have h_deg : ∑ i : Fin m, (i : ℕ) ≤ (n + 1) ^ 2 := by
@@ -173,8 +173,7 @@ private lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmall
   have h_support : (ψ (powMinor y m a)).coeff.support =
       (powMinor y m a).support.image (Finsupp.weight e) :=
     Finsupp.mapDomain_support_of_injOn _ h_inj
-  rw [h_zero] at h_support
-  simpa using h_support.symm
+  simp_all
 
 /-- If a polynomial `p` over `MvPolynomial (Fin n) k` annihilates `y = diagonal (X ∘ c) * x` and
 its constant term `p.coeff 0` has a nonzero coefficient at the square-free monomial `α` (`⇑α = 1`),
@@ -252,8 +251,20 @@ lemma inv_scalar_on_blocks (hm_le : m ≤ n + 1)
     simp [ite_apply, apply_ite]
   set Φ : (MvPolynomial (Fin n) k)[X] ≃ₐ[k] MvPolynomial (Option (Fin n)) k :=
     (optionEquivLeft k (Fin n)).symm with hΦ
-  have hp_ne : Φ p ≠ 0 := by aesop
-  have hq_ne : Φ q ≠ 0 := by aesop
+  have hp_ne : Φ p ≠ 0 := by
+    simp_all only [det_mul, det_diagonal, Function.comp_apply, ne_eq, mul_eq_zero, not_or, map_mul,
+      EmbeddingLike.map_eq_zero_iff, y, Φ]
+    obtain ⟨left, right⟩ := h_det
+    apply Aesop.BuiltinRules.not_intro
+    intro a
+    simp_all
+  have hq_ne : Φ q ≠ 0 := by
+    simp_all only [det_mul, det_diagonal, Function.comp_apply, ne_eq, mul_eq_zero, not_or, map_mul,
+      EmbeddingLike.map_eq_zero_iff, y, Φ]
+    obtain ⟨left, right⟩ := h_det
+    apply Aesop.BuiltinRules.not_intro
+    intro a
+    simp_all
   -- Total degrees add, that of `α` is at most that of `p`, and that of `q` is at least
   -- `q.natDegree`; so `α` has degree at most `p.natDegree`.
   have hα_p : ∑ i, α i ≤ (Φ p).totalDegree := calc
@@ -335,7 +346,7 @@ private lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →�
     (hN : card N = n) {M : Matrix N N K} {P : K[X]} (h_root : P.aeval M = 0)
     (h_monic : P.IsMonicOfDegree n) (h_minor : powMinor (φ M) n ≠ 0) : M.charpoly = P := by
   have h_char : M.charpoly.IsMonicOfDegree n :=
-    ⟨by rw [charpoly_natDegree_eq_dim, hN], charpoly_monic M⟩
+    ⟨by simp_all, charpoly_monic M⟩
   by_contra hne
   have h_sub_root : (M.charpoly - P).aeval M = 0 := by simp [h_root, aeval_self_charpoly]
   exact h_minor (powMinor_eq_zero_of_aeval_eq_zero φ (sub_ne_zero.mpr hne) h_sub_root
@@ -392,9 +403,7 @@ private lemma not_forall_conj_entries_of_diagonal_mem (Q : GL N k)
     have h_diag' : (Q : Matrix N N k) a t * (Q : Matrix N N k)⁻¹ t a =
         (Q : Matrix N N k) b t * (Q : Matrix N N k)⁻¹ t b := by
       simpa [hφ, Matrix.mul_apply, diagonal, apply_ite, Pi.single_apply] using h_diag_eq
-    rcases h_off' with h_Q | h_Qinv
-    · rw [h_Q, zero_mul]
-    · rw [h_diag', h_Qinv, mul_zero]
+    grind
   simpa [Matrix.mul_apply, h_unit] using congrFun₂ Q.val_inv a a
 
 /-- Let `E` be a number field inside `Ω` (`EmbeddedNumberField E`), and let `p` be a property of the
@@ -408,8 +417,7 @@ private lemma eventually_mostFrobenii_of_open {E : Type} [Field E] [EmbeddedNumb
   intro V hV hV_ne
   obtain ⟨O, hOV, hO, hO_ne, h_O⟩ := h V hV hV_ne
   refine ⟨O, hOV, hO, hO_ne, .of_forall ?_⟩
-  rintro - - s - - - hs_O
-  exact h_O s hs_O
+  simp_all
 
 /-- Let `e : Fin n → ℤ` be injective and let every `e i` be a value of `κ : N → ℤ`. If all minors
 of order `n + 1` of the powers of `diagonal (T ∘ κ)` vanish, then `κ = e ∘ c` for an onto `c`. -/

@@ -430,8 +430,7 @@ lemma Hom.wittMap_mem_kisinLoc (F : L.Hom L') (hx : x ∈ L.kisinLoc) :
   -- `F.wittMap` respects the Kisin modules, and `φ^a E` can be cancelled in `L'.kisinLoc`.
   refine kisinLoc_induction (C := fun y : L.Ambient ↦ F.wittMap y ∈ L'.kisinLoc) hx
     (fun y hy ↦ kisinModule_le_kisinLoc (F.wittMap_mem_kisinModule hy)) fun a y _ h_smul ↦ ?_
-  have h_unit : k.frobEUnit a ^ (1 : ℤ) • F.wittMap y ∈ L'.kisinLoc := by
-    simpa [smul_def'] using h_smul
+  have h_unit : k.frobEUnit a ^ (1 : ℤ) • F.wittMap y ∈ L'.kisinLoc := by simp_all
   exact frobEUnit_zpow_smul_mem_kisinLoc_iff.mp h_unit
 
 /-- The A_inf-span `L.kisinAinf` of the Kisin module is stable under the Galois group Γ' of the
@@ -522,7 +521,7 @@ lemma valueAt_mem_hodgeFil_of_mem_ainfLattice (hμ : μ ∈ L.formsOfType (i.ste
       ((hodgeFil (-u)).restrictScalars Ainf).comap (μ ∘ₗ L.letterProj (i.stepBack a)) :=
     span_le.2 (range_subset_iff.2 hμ.2)
   have h_letter : L.letterProj (i.stepBack a) ((φ ^ a)⁻¹ • x) = (φ ^ a)⁻¹ • x :=
-    mem_letterPart_iff_letterProj.1 (phi_pow_smul_mem_letterPart_iff.1 (by simpa))
+    mem_letterPart_iff_letterProj.1 (phi_pow_smul_mem_letterPart_iff.1 (by simp_all))
   rw [valueAt_def, ← h_letter]
   exact h_span (smul_mem_ainfLattice (φ ^ a)⁻¹ hx)
 
@@ -868,10 +867,9 @@ lemma valueAt_mem_of_hodgeFil_le (W : Submodule BdRPlus BdR)
   obtain ⟨y, hy⟩ : ∃ y : BdRPlus, algebraMap BdRPlus BdR y = valueAt a μ (r • x) := by
     simpa using mem_hodgeFil.1 (h_all 0)
   obtain rfl : y = 0 := Adic.eq_zero_of_forall_pow_dvd fun n ↦
-    algebraMap_mem_hodgeFil_iff_xi_pow_dvd.1 (by simpa only [← hy] using h_all n)
+    algebraMap_mem_hodgeFil_iff_xi_pow_dvd.1 (by simp_all)
   -- Since `r ≠ 0`, the value on `x` is 0 as well, and `0 ∈ W`.
-  have h_zero : L.valueAt a μ x = 0 := by simpa [nonZeroDivisors.ne_zero hr] using hy.symm
-  simp [h_zero] at h_not
+  simp_all
 
 /-- Let x lie in the Kisin module `L.kisinLoc` (all φ^a E inverted) and g in the Galois group Γ' of
 the chart. If gx − x has orders c at the letter i (`L.withOrders i c`), then so does
@@ -913,7 +911,10 @@ intersection of the preimages of Q under the maps g − 1; `copy` only makes mem
 displayed condition.) -/
 def invariantsMod : Submodule ℤ_[p] L.Ambient :=
   (⨅ g : k.galMonoid, (Q.restrictScalars ℤ_[p]).comap (toLinearMap ℤ_[p] L.Ambient g - 1)).copy
-    {x : L.Ambient | ∀ g : k.galMonoid, g • x - x ∈ Q} (by aesop)
+    {x : L.Ambient | ∀ g : k.galMonoid, g • x - x ∈ Q} (by
+      simp_all only [Subtype.forall, Submonoid.mk_smul, coe_iInf, comap_coe, coe_restrictScalars]
+      ext x_1 : 1
+      simp)
 
 /-- Let the Kummer chart be unramified: `E = z + p` and the ramification index is `1`, so that the
 number `d = k.differentBound` is `0`. Then the cost `k.cost a n = v_p(n) + d + 3a` is at most `3a`

@@ -189,7 +189,7 @@ lemma rho_integrated_realCoord (y : n → 𝔸 E) (v : Model (realHeisenberg (re
   · -- The bicharacter of the real vector `realVec (realCoord y)` and the finite vector is `1`.
     simp [adelicHeisenberg, dotProduct, stdAddChar, stdForm, mulVec_diagonal, fst_sum, snd_sum,
       realVec]
-  · exact fun i ↦ rfl
+  · simp
 
 /-- A Heisenberg operator ϱ(y) acts on v ⊗ f through another real datum w and the finite operator
 ϱ_f(α⁻¹y_f); the datum w does not depend on f. -/
@@ -343,8 +343,7 @@ lemma omega_integrated (g : G E s) (v : Model (realHeisenberg (realSigns E s))) 
         (heisenbergOp ((adelicSum E s).equiv.symm y).snd IsVacuum.vacElem) := by
     rw [map_one, one_apply_eq_self, vacElem, ← (adelicSum E s).tmul_vacElem]
     exact heisenbergOp_tmul ..
-  rw [h_tensor]
-  exact h_pure _ _
+  simp_all
 
 /-- The projection ⟨vac, f⟩ vac on the vacuum is the projection above all finite places followed
 by the real vacuum projection. -/
@@ -427,10 +426,7 @@ lemma dataInner_projOn : V.dataInner (V.projOn S f) f' = V.dataInner f (V.projOn
     rw [← V.dataInner_finHeisenbergOp (idem S.conjClosure • y) _ u', V.finHeisenbergOp_projOn hy]
   have h_conj (u u' : 𝒮 V) : starRingEnd ℂ (V.dataInner u u') = V.dataInner u' u :=
     conj_modelInner u u'
-  calc V.dataInner (V.projOn S f) f'
-      = V.dataInner (V.projOn S f) (V.projOn S f') := (h_inner f f').symm
-    _ = starRingEnd ℂ (V.dataInner (V.projOn S f') f) := by rw [← h_inner f' f, h_conj]
-    _ = V.dataInner f (V.projOn S f') := h_conj _ _
+  grind
 
 /-- The value of f at an adelic vector y is the pairing of the translate ϱ(y) vac with f. -/
 lemma val_eq_dataInner_rho_vacElem (f : 𝒮 V) (y : n → 𝔸 E) :
@@ -466,7 +462,7 @@ lemma dataInner_finHeisenbergOp_vacElem_vacElem (y : n → 𝔸f E) :
     rw [hu, V.dataInner_finHeisenbergOp_vacElem_vacElem, ite_eq_left hy]
   have h_conj : starRingEnd ℂ (V.dataInner u V.vacElem) = V.dataInner V.vacElem u :=
     conj_modelInner u V.vacElem
-  have h_right : V.dataInner V.vacElem u = 1 := by rw [← h_conj, h_left, map_one]
+  have h_right : V.dataInner V.vacElem u = 1 := by simp_all
   have h_self : V.dataInner u u = 1 := by simp [hu, dataInner_finHeisenbergOp]
   refine sub_eq_zero.mp (V.eq_zero_of_dataInner_self ?_)
   simp [h_left, h_right, h_self]
@@ -567,7 +563,7 @@ lemma omega_projOn {g : G E s} (hg : ∀ w ∈ S, g.snd.atPlace w ∈ localIntGL
   let F (y : n → 𝔸f E) : 𝒮 V := V.finHeisenbergOp (idem S.conjClosure • y) (V.ω g f)
   have hk_int : k ∈ stdLevel E n :=
     (mem_stdLevel_iff_of_supportedOn componentOn_mem_supportedOn).2 fun w hw ↦ by
-      simpa [k, atPlace_componentOn, show w ∈ S.conjClosure from Or.inl hw] using hg w hw
+      simp_all
   have h_lattice : (k : Matrix n n (𝔸f E)).mulVec ⁻¹' stdLattice E n = stdLattice E n := by
     ext y
     simpa [mem_integralBox, mem_stdLattice] using
@@ -683,7 +679,7 @@ the part of y above S ∪ S̄. Then ω(g)f = f. -/
 lemma omega_eq_self_of_mem_stdLevel {g : Gf E n} {f : 𝒮 V} (hg : g ∈ supportedOn n S)
     (hf_fix : V.projOn S f = f) (hk : g ∈ stdLevel E n) : V.ω g f = f := by
   -- As `g` is integral at every place, ω(g) commutes with P^S; and Δ_f(g⁻¹) = 1.
-  calc V.ω g f = V.ω g (V.projOn S f) := by rw [hf_fix]
+  calc V.ω g f = V.ω g (V.projOn S f) := by simp_all
     _ = V.projOn S (V.ω g f) := V.omega_projOn (fun w _ ↦ mem_stdLevel_iff.mp hk w) f
     _ = f := by
       rw [V.projOn_omega hg hf_fix, finMultiplier_eq_one_of_mem (inv_mem hk), inv_one, one_smul]
@@ -705,8 +701,7 @@ lemma finHeisenbergOp_mulVec_add_vacElem {g : Gf E n} {x y : n → 𝔸f E} (hx 
   -- Apply `ω g` to the additivity of `finHeisenbergOp` on the lattice at the vector
   -- `ω g⁻¹ vacElem`.
   have h_add : V.ω g (V.finHeisenbergOp (x + y) (V.ω ↑g⁻¹ V.vacElem)) =
-      V.ω g (V.finHeisenbergOp x (V.finHeisenbergOp y (V.ω ↑g⁻¹ V.vacElem))) := by
-    rw [V.finHeisenbergOp_add hx hy]
+      V.ω g (V.finHeisenbergOp x (V.finHeisenbergOp y (V.ω ↑g⁻¹ V.vacElem))) := by simp_all
   simpa [finHeisenbergOp_vacElem hgy, rep_apply_apply, mk_one_one] using h_add
 
 /-- Let `g` be in the finite adelic unitary group `Gf E n`, and `q` a coset of the standard lattice
@@ -887,8 +882,8 @@ lemma exists_eq_smul_omega_vacElem {g : Gf E n} (hf : f ∈ V.finitePart)
     rw [dataInner_vacElem_smul_vacElem, h_fin, h_real]
   refine ⟨V.dataInner V.vacElem f', ?_⟩
   calc f = V.ω (1, g) f' := by simp [f', rep_apply_apply, Prod.mk_one_one]
-    _ = V.ω (1, g) (V.dataInner V.vacElem f' • V.vacElem) := by rw [h_vac]
-    _ = V.dataInner V.vacElem f' • V.ω (1, g) V.vacElem := by rw [map_smul]
+    _ = V.ω (1, g) (V.dataInner V.vacElem f' • V.vacElem) := by simp_all
+    _ = V.dataInner V.vacElem f' • V.ω (1, g) V.vacElem := by simp
 
 /-- Vectors of the finite part are smooth: for f in 𝒮_f, ω(1,k)f = f for all k in a
 neighbourhood of 1 in the finite adelic unitary group. -/

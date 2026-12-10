@@ -380,14 +380,14 @@ lemma exists_sections_of_translation_stable [Finite κ] [IsPosRiemann B] {n : �
   have hp_ne : (⟨_, h_coord_theta p⟩ : B.thetaSpace χ) ≠ 0 := fun h0 ↦
     hθ (congrFun (congrArg Subtype.val h0) 0)
   obtain ⟨γ, hγ, h_scale⟩ := h.isAppellHumbert.exists_proportional_orbit_lattice
-    (fun j ↦ ⟨f j, hf j⟩) (fun k ↦ ⟨_, h_coord_theta k⟩) i p c hn h_torsion (by simpa) hp_ne hc_unit
+    (fun j ↦ ⟨f j, hf j⟩) (fun k ↦ ⟨_, h_coord_theta k⟩) i p c hn h_torsion (by simp_all) hp_ne hc_unit
   have h_iff (M : Submodule O (L.H0 O)) (hM : ∀ a ∈ B.dualLattice, ∀ r ∈ M, Φ a r ∈ M) :
       (∀ k : κ, coordSection h.isLinearSystem k ∈ M) ↔
         ∀ j : ι, ∃ r ∈ M, ∀ (i : κ) (z : V), θ z i ≠ 0 →
           r.val i (CommRingCat.of ℂ) (atGeneric u.expMap z) = γ * f j z / θ z i := by
     have h_stable (a : V) (ha : a ∈ B.dualLattice) :
         ∀ x ∈ M.map T, c a • B.thetaShift a x ∈ M.map T :=
-      fun _ ⟨r, hr, hx⟩ ↦ ⟨_, hM a ha r hr, by rw [hc a ha, hx]⟩
+      fun _ ⟨r, hr, hx⟩ ↦ ⟨_, hM a ha r hr, by grind⟩
     simpa [← hT_coord, hT_inj.eq_iff, hT_iff, -Subtype.exists] using h_scale _ h_stable
   choose r hrN hr using (h_iff N hΦN).mp hN
   refine ⟨γ, hγ, fun j ↦ ⟨r j, hrN j⟩, hr,
@@ -552,7 +552,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
     isSeparatingFamily_atGeneric_of_surjective u.surjective
   -- `Γ → A` is proper and its image holds the dense points `atGeneric u.expMap z`
   have h_surj : AlgebraicGeometry.Surjective (p ≫ π.left) :=
-    hA.2.surjective _ P fun z ↦ by rw [← Category.assoc, hP, ← hπ]
+    hA.2.surjective _ P fun z ↦ by grind
   -- a coordinate `i₀` of `M` whose theta function does not vanish at `0`
   obtain ⟨i₀, hi₀⟩ := (hf.hasFieldCoords 0).exists_ne_zero
   have hf_ne : (fun z : V ↦ f z i₀) ≠ 0 := ne_of_apply_ne (fun g ↦ g 0) hi₀
@@ -581,7 +581,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
     hA.exists_map_of_coords (ProjSpace.isLinearSystem_hyperplaneBundle.pull W) hM h_lifts
       hf.hasFieldCoords
   have he' (z : V) : u.expMap z ≫ e = s' z := bijective_restrict_genericPt.injective (he z)
-  exact ⟨e, he', by rw [heM, hW_cls],
+  exact ⟨e, he', by simp_all,
     hA.hom_ext fun z ↦ by
       simp only [Category.assoc, reassoc_of% (he' z), h_lift, Category.comp_id]⟩
 
@@ -657,7 +657,7 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom)
     by_contra! h_none
     simpa [← one_add_one_eq_two] using
       (IsLocalRing.maximalIdeal O).sub_mem (h_none 2 nofun) (h_none 1 nofun)
-  have : NeZero (μ + k) := ⟨by omega⟩
+  have : NeZero (μ + k) := ⟨by lia⟩
   let S := AddMonoidHom.mk' (fun z ↦ lift (u.expMap z) (s' z)) fun a b ↦ by
     ext1 <;> simp [add_comp]
   have hQ : (prodBundle N M k).IsProjEmbedding ((fst A A').1 ≫ A.hom) :=

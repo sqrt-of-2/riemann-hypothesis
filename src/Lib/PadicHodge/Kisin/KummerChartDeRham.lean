@@ -173,7 +173,7 @@ lemma exists_derivative_dvd_p_pow :
   · -- for `e = 1` the remainder `R` is a constant, so `P' = 1`
     have hR_derivative : R.derivative = 0 := by
       ext i
-      simp [coeff_derivative, hR_deg (i + 1) (by omega)]
+      simp [coeff_derivative, hR_deg (i + 1) (by lia)]
     simp [he_one, hR_derivative]
   exact theta_derivative_sub_dvd_pow_padicValNat hR_deg
 

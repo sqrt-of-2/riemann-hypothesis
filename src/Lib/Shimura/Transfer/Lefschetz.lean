@@ -282,12 +282,12 @@ private lemma existsUnique_isFixedPair (h_neat : IsNeat n 𝔑)
     (hzP : ∀ j : Fin ν, p.markedPoint j ∈ solutionLattice p.frame z (α j)) :
     ∃! t : GL n E × n,
       IsFixedPair b α p t ∧ (invAutInFrame t.fst p.frame : GL n (𝔸f E) ⧸ levelGU n 𝔑) = γ := by
-  have h_ne : heckeCosetFn b (invAutInFrame z p.frame) ≠ 0 := by rwa [hzγ]
+  have h_ne : heckeCosetFn b (invAutInFrame z p.frame) ≠ 0 := by simp_all
   -- By regularity, the reflection of `p` is the reflection of `z` marked by exactly one `μ`.
   obtain ⟨μ, hμ⟩ : ∃ μ : n, ∀ j : n, p.reflection = markedReflection z j ↔ μ = j := by
     obtain ⟨μ, -, hμ⟩ := (isReflection_markedReflection_and_exists_eq_iff (h_reg h_ne)).right _
       p.isReflection hzℓ
-    exact ⟨μ, hμ⟩
+    simp_all
   refine ⟨(z, μ), ⟨⟨h_ne, (hμ μ).mpr rfl, hzP⟩, hzγ⟩, ?_⟩
   rintro ⟨z', μ'⟩ ⟨ht, htγ⟩
   -- `z * z'⁻¹` fixes the frame modulo the level and the reflection, so it is `1` by neatness.
@@ -470,7 +470,9 @@ lemma Model.isNullHecke_of_isNullFamily [Nonempty n] (h_neat : IsNeat n 𝔑) {h
   intro h_reg α
   have h_out_mem (c : (heckeCosetFn b).support) :
       (c : GL n (𝔸f E) ⧸ levelGU n 𝔑).out ∈ GUPlus E n :=
-    heckeAlgebra.mem_GUPlus_of_ne_zero (f := b) (by aesop)
+    heckeAlgebra.mem_GUPlus_of_ne_zero (f := b) (by
+      simp_all only [Quotient.out_eq, Filter.eventually_atTop, ne_eq]
+      grind)
   -- Choose a deep level `i` whose set `X.legIndices i` contains the representatives `c.out`.
   obtain ⟨i, h_null, h_translate⟩ :=
     (h_deep.and (Filter.eventually_all.mpr fun c ↦ X.eventually_translate ∅ (h_out_mem c))).exists
@@ -520,7 +522,7 @@ lemma Model.isNullHecke_of_isNullFamily [Nonempty n] (h_neat : IsNeat n 𝔑) {h
       c ∈ (fun s ↦ tripleClass 𝔑 (q s.snd.down).frame (r s)) '' S := by
     obtain ⟨p, h_fixed, h_cl_p⟩ := exists_isFixedPair_of_countTerm_ne_zero h_reg α hc
     obtain ⟨s, ⟨hs, h_cl⟩, -⟩ := (h_bij h_fixed).surjOn ⟨(0, 1), rfl⟩
-    exact ⟨s, hs, h_cl.trans h_cl_p⟩
+    grind
   refine ⟨(S_finite.image _).subset (support_subset _), ?_⟩
   -- Sum over the fibres (`finsum_image_eq_zero_of_fibers`): the term of a class divided by the
   -- size of its fibre is the local term of the coincidence divided by `|X.deckGroup i|`.

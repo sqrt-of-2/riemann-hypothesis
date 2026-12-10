@@ -155,7 +155,7 @@ lemma G.onHom_scalarFin (ν ν' : unitary (𝔸f E)) :
       (1, scalarFin (n' × n) (ν' / ν)) := by
   apply ext_adeleMatrix
   -- both sides are the scalar matrix `(1, ν' / ν) • 1`
-  have h_inv : ((1, scalarFin n ν) : G E s)⁻¹ = (1, scalarFin n ν⁻¹) := by simp [← map_inv]
+  have h_inv : ((1, scalarFin n ν) : G E s)⁻¹ = (1, scalarFin n ν⁻¹) := by simp
   rw [adeleMatrix_onHom, h_inv, adeleMatrix_scalarFin, adeleMatrix_scalarFin, adeleMatrix_scalarFin]
   simp [smul_kronecker, kronecker_smul, smul_smul, div_eq_mul_inv, mul_comm]
 
@@ -244,7 +244,7 @@ lemma pairWeil_schrodingerOp_of_mem_supportedOn (hA : A.IsConjDisjoint) {Ψ : (n
   -- `ω u` moves `Ψ` to `Ψ (u⁻¹ ·)`, with the factor `conj (chiAdelic (detOn A u))`
   rw [pairWeil_apply, onHom_fin, omega_schrodingerOp_of_mem_supportedOn hA _
     (onHom_mem_supportedOn hg hh), smul_smul, h_scalar]
-  simp only [onHom_snd_inv_mulVec]
+  simp
 
 /-- Let `A` be a set of finite places disjoint from its conjugate, `Φ` a Schwartz–Bruhat function of
 finite adelic vectors above `A`, and Φ⊗ = `schrodingerOp A Φ` the operator on `𝒮 S` that is the
@@ -278,7 +278,7 @@ lemma pairWeil_schrodingerOp_of_mem (hA : A.IsConjDisjoint) {Ψ : (n' × n → �
   rw [pairWeil_apply, pairWeil_apply, map_smul,
     omega_schrodingerOp_of_mem hA fun w _ ↦ onHom_atPlace_mem (mem_stdLevel_iff.1 hg w)
       (mem_stdLevel_iff.1 hh w)]
-  simp only [onHom_snd_inv_mulVec]
+  simp
 
 end PairFinite
 

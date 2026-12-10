@@ -46,7 +46,7 @@ lemma jet_rescale {R X : Type*} [CommSemiring R] {Q : MvPolynomial X R} {l : ℕ
   refine Finset.sum_congr rfl fun α hα ↦ ?_
   simp only [MvPowerSeries.coeff_rescale, Finsupp.prod, Finset.prod_pow_eq_pow_sum,
     ← hQ.degree_eq_sum_deg_support hα]
-  ac_rfl
+  grind
 
 /-- Let `E` be a CM number field with a chosen CM type (`CMType`) and the data of its Weil
 representation (`WeilData`). For a homogeneous polynomial `Q` of degree `l` and a vector `f` of

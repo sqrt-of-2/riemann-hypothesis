@@ -121,12 +121,7 @@ theorem isUniformizer_iff_of_isEquiv (h_equiv : (A.valuation.comap (algebraMap K
       A.valuation (algebraMap K Ω x) ≤ A.valuation (algebraMap K Ω π) ↔ w x ≤ w π :=
     h_equiv x π
   simp only [IsUniformizer, valuationVia, h_lt, h_le]
-  obtain ⟨p, hp⟩ := h_exists
-  refine ⟨fun h_unif ↦ ?_, fun h_π x ↦ by rw [h_π]⟩
-  -- Test with `x = π` and with `x = p`, of valuation `exp (-1)`.
-  have h_π_le : w π ≤ exp (-1) := (h_unif π).mpr le_rfl
-  have h_le_π : exp (-1) ≤ w π := hp.ge.trans ((h_unif p).mp hp.le)
-  exact le_antisymm h_π_le h_le_π
+  grind
 
 end Cohomology
 

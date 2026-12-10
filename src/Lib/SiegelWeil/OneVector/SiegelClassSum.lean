@@ -489,7 +489,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff [WeilData E] [DecidableEq κ] (h_c
   simp only [(hasSum_σ _).tsum_eq]
   refine ⟨P_int, fun h ↦ (hasSum_σ h).summable, fun γ hγ h ↦ ?_, ?_⟩
   · exact (pairThetaKer (hyperbolicSpace E Unit) (stdSpace E κ) _ 1).swap.theta_rat_mul γ hγ h
-  · rw [hSW g, h_zero, zero_add, zero_terms]
+  · grind
 
 /-! ### The factors at the infinite places and the class sum -/
 
@@ -578,13 +578,13 @@ sphere `x* x = a` has the mass `πⁿ aⁿ⁻¹ / (n-1)!` for the measure `dx / 
 lemma New.integral_fourierChar_mul_gaussian_pow {n : ℕ} (hn : 2 ≤ n) {a : ℝ} (ha : 0 ≤ a) :
     ∫ t : ℝ, 𝐞 (a * t) * (∫ w : ℂ, cexp (-(1 + 2 * π * Complex.I * t) * ‖w‖ ^ 2)) ^ n =
       π ^ n / (n - 1)! * a ^ (n - 1) * cexp (-a) := by
-  obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := ⟨n - 1, by lia⟩
   have h_gauss (t : ℝ) : ∫ w : ℂ, cexp (-(1 + 2 * π * Complex.I * t) * ‖w‖ ^ 2) =
       π * (1 + 2 * π * Complex.I * t)⁻¹ := by
     rw [integral_cexp_neg_mul_sq_norm (by simp)]
     simp [division_def]
   simp_rw [h_gauss, mul_pow, inv_pow, mul_left_comm _ ((π : ℂ) ^ (k + 1)), integral_const_mul,
-    integral_fourierChar_mul_inv_pow (show 1 ≤ k by omega) ha, Nat.add_sub_cancel]
+    integral_fourierChar_mul_inv_pow (show 1 ≤ k by lia) ha, Nat.add_sub_cancel]
   ring
 
 /-- By Fubini, the integral over the adelic vectors `x` of the Gaussian times `Φ₀`, twisted by the
@@ -790,8 +790,7 @@ lemma New.classSum_eq_mul_normDensity [WeilData E] [DecidableEq κ] (h_card : 3 
       simpa using hΦ₀_inv k⁻¹ (K.inv_mem h_mem) x
     simp [← mulVec_mulVec, σ, h_inv, Matrix.mul_inv_rev]
   have sum_right (k : Gf E κ) (h_mem : k ∈ K) (h : Gf E κ) :
-      ((∑' ξ : κ → E, σ (h * k) ξ : NNReal) : ℝ) = (∑' ξ : κ → E, σ h ξ : NNReal) := by
-    rw [σ_right k h_mem h]
+      ((∑' ξ : κ → E, σ (h * k) ξ : NNReal) : ℝ) = (∑' ξ : κ → E, σ h ξ : NNReal) := by simp_all
   rw [classSum_eq_mul_integral K sum_left sum_right,
     classSum_eq_mul_integral K (c := 1) (by simp) (by simp), ofReal_mul, ← integral_complex_ofReal]
   simpa [σ, mul_assoc] using congrArg ((stdLevelIndex K : ℂ) * ·) h_int
@@ -866,7 +865,7 @@ lemma New.norm_sub_one_le_of_normDensity_eq {n : Type} [Fintype n] {u : ℕ}
   have zeta : idealZeta (Ô E) (u + 1 + u + 4) ^ 1 ≤ .ofReal (1 + 2⁻¹ ^ (u + 1)) :=
     idealZeta_intAdeles_pow_le (u + 1) (by grind [finrank_eq_two_mul_card_infinitePlace])
   have gauss : ∫⁻ z, ‖F z‖ₑ ≤ idealZeta (Ô E) (u + 1 + u + 4) * volÔ E ^ Fintype.card n :=
-    lintegral_gauss_sum_le_idealZeta (le_two_of_pow_le_ofReal zeta) (by omega) 1
+    lintegral_gauss_sum_le_idealZeta (le_two_of_pow_le_ofReal zeta) (by lia) 1
   -- On `C`, of measure `1`, the character is trivial on `L`, so `F = vol L` there:
   -- `y* y - 1 = t + t̄` with `t = (y* y - 1) * traceOneAdele` integral, and
   -- `ψf E ((w + w̄) / 2) = ψf E w` (`ψf_inv_two_mul_add_star`) for `w = z t`.
@@ -912,7 +911,7 @@ lemma New.abs_log_mass_ratio_sub_le (j u : ℕ) (hu : 8 * Core.numInfPlaces E �
   have siegel : (mass E j : ℂ) = mass E (j + 1) * √√((rootDiscr E ^ Core.numInfPlaces E) ^ 2) *
       (π ^ (j + 1) / j.factorial) ^ Core.numInfPlaces E *
       (x * volÔ E ^ Fintype.card (Fin j ⊕ Unit)) := by
-    rw [hx, mass_eq_mass_succ_mul_normDensity E (by omega : 2 ≤ j)]
+    rw [hx, mass_eq_mass_succ_mul_normDensity E (by lia : 2 ≤ j)]
   have x_ne : x ≠ 0 := fun h ↦ (mass_pos E j).ne' (by simpa [h] using siegel)
   have near : ‖x - 1‖ ≤ (2 ^ (u + 1))⁻¹ :=
     norm_sub_one_le_of_normDensity_eq hu (by simpa using hj.trans j.le_succ) x_ne hx.symm

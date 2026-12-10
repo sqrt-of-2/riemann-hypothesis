@@ -141,14 +141,14 @@ lemma ae_measureH_mem_besselH : ∀ᵐ x : T.G ∂F.measureH, x ∈ besselH :=
 lemma measureH_mconv_dirac (hs : s ∈ besselH) :
     F.measureH ∗ₘ dirac s = F.measureH := by
   obtain ⟨-, h_right, -⟩ := F.measureH_mem_and_invariant_and_le_one
-  exact h_right s hs
+  simp_all
 
 /-- For every g, the h with h g ∈ U K, that is u h g ∈ K for some u in U, have mass at most 1 for
 `F.measureH`. Here U = `besselU` is the Bessel unipotent group and K = `F.boxSet`. -/
 lemma measureH_setOf_mul_mem_boxSet_le_one (g : T.G) :
     F.measureH {h : T.G | ∃ u ∈ besselU, u * (h * g) ∈ F.boxSet} ≤ 1 := by
   obtain ⟨-, -, h_mass⟩ := F.measureH_mem_and_invariant_and_le_one
-  exact h_mass g
+  simp_all
 
 /-- The measure θ_l of floor l on G^(l). For l ≤ ϱ the map `orbitPoint l` carries it to the quadric
 measure `F.floorQuadricMeasure l`, and for l < ϱ it lives on the big cell. Floor n = ϱ + 1 carries
@@ -286,12 +286,12 @@ lemma floorIndexEnum_injective (a : Fin 𝔰.ϱ) : Injective (floorIndexEnum a) 
   -- the only coincidences to exclude are those of `e_a`, `e*_a` with a higher pair
   suffices (∀ c : Fin 𝔰.ϱ, a < c → a ≠ c) ∧ ∀ c : Fin 𝔰.ϱ, a < c → c ≠ a by
     simpa [floorIndexEnum, Injective] using this
-  exact ⟨fun c hc ↦ hc.ne, fun c hc ↦ hc.ne'⟩
+  grind
 
 /-- The enumeration `floorIndexEnum a` lists exactly the basis indices of floor at least a. -/
 lemma mem_range_floorIndexEnum (a : Fin 𝔰.ϱ) (i : 𝔰.BesselIndex) :
     i ∈ Set.range (floorIndexEnum a) ↔ a.val ≤ floorOf i := by
-  have h_le (c : Fin 𝔰.ϱ) : c = a ∨ a < c ↔ a ≤ c := by rw [le_iff_eq_or_lt, eq_comm]
+  have h_le (c : Fin 𝔰.ϱ) : c = a ∨ a < c ↔ a ≤ c := by grind
   obtain c | (k | z) | c := i
   · -- `e_c` is listed if `c = a` or `a < c`
     simp [floorIndexEnum, h_le]
@@ -314,7 +314,7 @@ lemma gram_inclMatrix_floorIndexEnum (a : Fin 𝔰.ϱ) :
   suffices (∀ c : Fin 𝔰.ϱ, a < c → a = c → (1 : A) = 0) ∧
       ∀ c : Fin 𝔰.ϱ, a < c → c = a → (1 : A) = 0 by
     simpa [floorIndexEnum, upperGram, ← ext_iff] using this
-  exact ⟨fun c hc h ↦ absurd h hc.ne, fun c hc h ↦ absurd h hc.ne'⟩
+  grind
 
 /-- For a < ϱ, the measure `F.floorQuadricMeasure a.castSucc` on the quadric h(v, v) = 0 of V_a can
 be computed in the basis `floorIndexEnum a`. It is the image, under extension by zero, of the
@@ -376,7 +376,7 @@ lemma inclMatrix_mulVec_flatChart_eq_heisenbergElem_mulVec (a : Fin 𝔰.ϱ) (t 
     rw [flatChart, h_scale]
     congr 2
     rw [ZeroMemClass.coe_zero]
-    linear_combination (-element * t * c) * h_cancel
+    grind
   have h_incl (x y : A) (w : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → A) :
       inclMatrix A (floorIndexEnum a) *ᵥ (![x, y] ⊕ᵥ w) =
         Pi.single (eStar a) y + inclMatrix A Subtype.val *ᵥ w + x • Pi.single (.inl a) 1 := by
@@ -384,7 +384,7 @@ lemma inclMatrix_mulVec_flatChart_eq_heisenbergElem_mulVec (a : Fin 𝔰.ϱ) (t 
     simp [floorIndexEnum, inclMatrix, mulVec_apply_eq_sum, Pi.single_apply, Matrix.one_apply,
       add_comm, add_assoc]
     -- the two sums differ only in their `Fintype` instances
-    congr!
+    grind
   rw [h_chart, h_incl, mulVec_smul, h_weyl, heisenbergElem_mulVec, h_form]
   simp [inclMatrix_val_mulVec, ↓splitGram_col]
 
@@ -677,7 +677,7 @@ lemma partialGroupMeasure_mconv_dirac (h : l + i = 𝔰.ϱ + 2) (hs : s ∈ floo
   induction i generalizing l s with
   | zero =>
     rw [floorGroup_eq_bot (by lia)] at hs
-    rw [hs, mconv_dirac_one]
+    simp_all
   | succ i ih =>
     -- Write the measure as `ρ ∗ₘ F.floorMeasure l` and apply `lintegral_floorMeasure_mul_right` to
     -- the `ρ`-average of a test function.
@@ -743,8 +743,7 @@ lemma floorMeasure_ne_zero (l : ℕ) : F.floorMeasure l ≠ 0 := by
   · rw [floorMeasure_top]
     exact NeZero.ne F.measureH
   · have h_dirac : F.floorMeasure l = dirac 1 := by grind [floorMeasure]
-    rw [h_dirac]
-    exact dirac_ne_zero
+    simp_all
 
 /-- The measure `F.partialGroupMeasure l i` of the place data `F` is non-zero. It is the convolution
 of the measures `heisenbergMeasure a` and `F.floorMeasure a` over the `i` floors l ≤ a < l + i.
@@ -757,8 +756,7 @@ lemma partialGroupMeasure_ne_zero : F.partialGroupMeasure l i ≠ 0 := by
       intro h_zero
       apply F.floorMeasure_ne_zero a
       rw [floorMeasure, ite_eq_left ha, h_zero, mconv_zero]
-    · rw [heisenbergMeasure_eq_dirac_one ha]
-      exact dirac_ne_zero
+    · simp_all
   -- the total mass of a convolution is the product of the total masses
   have h_univ (μ μ' : Measure T.G) [SFinite μ] [SFinite μ'] :
       (μ ∗ₘ μ') Set.univ = μ Set.univ * μ' Set.univ := by
@@ -838,7 +836,7 @@ lemma lintegral_partialGroupMeasure_weylElem_inv_mul [F.groupMeasure.IsHaarMeasu
     refine mconv_comm_of_ae (ae_partialGroupMeasure_mem.mono fun s hs ↦ ?_)
     have h_commute : (weylElem j p : T.G)⁻¹ * s = s * (weylElem j p)⁻¹ :=
       (commute_weylElem hs).inv_left.eq
-    rw [dirac_mconv_dirac, dirac_mconv_dirac, h_commute]
+    simp_all
   have h_right (t : T.G) (ht : t ∈ floorGroup j) :
       F.partialGroupMeasure j i ∗ₘ dirac t = F.partialGroupMeasure j i :=
     partialGroupMeasure_mconv_dirac hij.symm ht

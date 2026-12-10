@@ -79,7 +79,7 @@ lemma IsReductionMod.comp_of_exact_of_comp {W X Y Z : Type*} [SMul ℕ W] [AddGr
   obtain ⟨x, rfl⟩ := hq_surj y
   obtain ⟨w, hw : π (j w) = π x⟩ := hj_surj (π x)
   have h_diff : q (j w - x) = 0 := (h_ker _).mpr (by simp [hw])
-  exact ⟨w, by simpa [sub_eq_zero] using h_diff⟩
+  grind
 
 variable (p) in
 /-- The functor from test rings to `ℤ_[p]`-algebras sending `A` to `W(L)`, where `L` is the ring

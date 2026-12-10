@@ -246,7 +246,7 @@ lemma dense_of_small_mesh {s : Set V}
   -- Write `l + c z ∈ K` for some `l ∈ L`. The corresponding point maps to `-l` under `c`.
   obtain ⟨l, hl, hu⟩ := h_cover (c z)
   refine ⟨z - d (l + c z), hd _ hu, h_lattice _ ?_⟩
-  simpa [hcd] using hl
+  simp_all
 
 /-- A continuous function that vanishes on lattices of arbitrarily small mesh is zero. -/
 lemma eq_zero_of_small_mesh (hf : Continuous f)

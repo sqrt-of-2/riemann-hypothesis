@@ -58,7 +58,7 @@ lemma sum_lambdaKResidueClass_mul_posPart [NeZero q] (A : ℕ) {z : ℝ} (hz : 0
       A * (primeRemainder d q z + log z / q.totient + (logDerivMean d q 1).re) := by
   have hA : (A : ℝ) ≠ 0 := (hz.trans_le hzA).ne'
   rw [primeRemainder_eq_sum A hz hzA, ← sum_div]
-  field
+  grind
 
 namespace Data
 
@@ -124,7 +124,7 @@ private lemma sum_apply_weight (s : Finset D.Φ) (place : D.Φ → D.Φ) (g : �
   have h (σ : D.Φ) : g (D.weight σ) = g (D.a / D.x₁) +
       if σ ∈ D.bPlaces then g (D.a / D.x) - g (D.a / D.x₁) else 0 := by
     rw [cast_weight]
-    split_ifs <;> ring
+    grind
   simp only [h, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
 
 /-- The contribution of one integer `n` to the sum of the prime sums `D.primeSum D.a τ` over the
@@ -179,9 +179,9 @@ lemma card_aPlaces_mul_mainPrimeSum :
         #D.bPlaces * ((D.logX - D.logX₁) / P.q₀.totient)) := by
   have hf : (#D.aPlaces * P.q₀.totient : ℝ) ≠ 0 := by
     rw [← Nat.cast_mul, ← f_eq_card_aPlaces_mul]
-    exact (HasLogBound.pos D).ne'
+    simp
   rw [mainPrimeSum, sum_log_weight, f_eq_card_aPlaces_mul, Nat.cast_mul]
-  field [left_ne_zero_of_mul hf, right_ne_zero_of_mul hf]
+  grind
 
 /-- The total remainder `∑_{τ ∈ Φ_a} (D.primeSum a τ - D.mainPrimeSum)` is
 `a (#Φ_b (R_{q₀}(x) - R_{q₀}(x₁)) + #Φ_a R₁(x₁))`. -/

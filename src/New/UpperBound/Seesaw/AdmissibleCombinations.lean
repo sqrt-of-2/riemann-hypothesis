@@ -107,12 +107,12 @@ def integralAway (n : ℕ) : Subring ℂ where
   mul_mem' hx hy l _ hl ι := by
     simpa only [map_mul, norm_mul] using
       (mul_le_of_le_one_left (norm_nonneg _) (hx l hl ι)).trans (hy l hl ι)
-  one_mem' := by simp only [Set.mem_ofPred_eq, map_one, norm_one, le_refl, implies_true]
+  one_mem' := by simp
   add_mem' hx hy l _ hl ι := by
     grw [map_add, IsUltrametricDist.norm_add_le_max, hx l hl ι, hy l hl ι, max_self]
   zero_mem' := by
-    simp only [Set.mem_ofPred_eq, map_zero, norm_zero, zero_le_one, implies_true]
-  neg_mem' := by simp only [Set.mem_ofPred_eq, map_neg, norm_neg, imp_self, implies_true]
+    simp
+  neg_mem' := by simp
 
 /-- The conditions on finitely supported coefficients `r`: the support lies in `A`, each `d * r x`
 is integral away from `n` (`New.Seesaw.integralAway`) and, if `p` holds, `∑ ‖σ (r x)‖ ≤ B` for
@@ -190,7 +190,7 @@ lemma eq_rev_iff_of_odd (hs : Odd s) (c : Fin s) : c = c.rev ↔ c = ⟨s / 2, b
   have hc : (c : ℕ) < 2 * k + 1 := c.isLt
   rw [Fin.ext_iff, Fin.ext_iff, Fin.val_rev]
   dsimp only
-  omega
+  lia
 
 /-- For even `s`, the reversal `c ↦ s - 1 - c` of `Fin s` has no fixed point. -/
 lemma ne_rev_of_not_odd (hs : ¬ Odd s) (c : Fin s) : c ≠ c.rev := by
@@ -215,7 +215,7 @@ private lemma gluedGram_mulVec_apply [Fintype X] {K : Type*} [CommRing K] (p q :
     (gluedGram p q *ᵥ v) i = match i with
       | .inl (.inl x) => v (.inl (.inl x))
       | .inl (.inr _) => if h : Odd s then
-          q * v (.inl (.inr ())) - v (.inr ⟨s / 2, by obtain ⟨k, rfl⟩ := h; omega⟩)
+          q * v (.inl (.inr ())) - v (.inr ⟨s / 2, by grind⟩)
         else v (.inl (.inr ()))
       | .inr b => if b = b.rev then -v (.inl (.inr ())) - p * v (.inr b) else v (.inr b.rev) := by
   classical
@@ -225,7 +225,7 @@ private lemma gluedGram_mulVec_apply [Fintype X] {K : Type*} [CommRing K] (p q :
   · by_cases hs : Odd s
     · simp [hs, eq_rev_iff_of_odd hs, sub_eq_add_neg]
     · simp [hs, ne_rev_of_not_odd hs]
-  · have rev (c : Fin s) : b = c.rev ↔ c = b.rev := by rw [eq_comm, Fin.rev_eq_iff]
+  · have rev (c : Fin s) : b = c.rev ↔ c = b.rev := by grind
     by_cases h : b = b.rev
     · simp [rev, ← h, sub_eq_add_neg]
     · simp [rev, h]
@@ -239,7 +239,7 @@ lemma gluedGram_mul_eq_one [Fintype X] {K : Type*} [CommRing K] (p : K) :
   rcases i with (x | ⟨⟩) | b
   · simp only [gluedGram_mulVec_apply]
   · by_cases hs : Odd s
-    · let m : Fin s := ⟨s / 2, by obtain ⟨k, rfl⟩ := hs; omega⟩
+    · let m : Fin s := ⟨s / 2, by grind⟩
       have hm : m = m.rev := (eq_rev_iff_of_odd hs m).2 rfl
       simp only [gluedGram_mulVec_apply, dite_eq_left hs,
         show (⟨s / 2, _⟩ : Fin s) = m from rfl, hm.symm,
@@ -268,7 +268,7 @@ lemma isHermitian_map_gradedGram_natCast (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {S 
   -- The blocks are `1`, `0`, `0` and a symmetric matrix with entries fixed by `star`.
   rw [map_gradedGram, map_natCast]
   refine (isHermitian_one.fromBlocks (by simp) (.ext fun b c ↦ ?_)).submatrix e.symm
-  have h_rev : c = b.rev ↔ b = c.rev := by rw [eq_comm, Fin.rev_eq_iff]
+  have h_rev : c = b.rev ↔ b = c.rev := by grind
   have h_eq : c = b ↔ b = c := eq_comm
   change star (if c = b.rev then (if c = b then -(N : R) else 1) else 0) =
     if b = c.rev then (if b = c then -(N : R) else 1) else 0
@@ -393,14 +393,9 @@ lemma gram_gradedLatticeBasis_eq_gluedGram
     · simp only [hrev, ↓reduceIte]
       by_cases hs : Odd s
       · simp only [hs, ↓reduceIte, apply_ite f, map_neg, map_natCast, map_one]
-        calc star (u : R) * (if c.rev = c then -(N : R) else 1) * (u : R)
-            = (star (u : R) * (u : R)) * (if c.rev = c then -(N : R) else 1) := by ring
-          _ = if c.rev = c then -(N : R) else 1 := by rw [hu, one_mul]
+        grind
       · have hne : c.rev ≠ c := (ne_rev_of_not_odd hs c).symm
-        have hlt : 2 * (c.rev : ℕ) < s ↔ ¬ 2 * (c : ℕ) < s := by
-          obtain ⟨k, rfl⟩ := Nat.not_odd_iff_even.mp hs
-          have hc := c.isLt
-          rw [Fin.val_rev]; omega
+        have hlt : 2 * (c.rev : ℕ) < s ↔ ¬ 2 * (c : ℕ) < s := by grind
         simp only [hs, ↓reduceIte, hne, map_one, hlt]
         by_cases hc : 2 * (c : ℕ) < s
         · simp only [hc, ↓reduceIte, not_true_eq_false]
@@ -471,16 +466,12 @@ def stringSign (s : ℕ) (b : Fin s) : ℤˣ := if (b : ℕ) < (s + 1) / 2 then 
 private lemma stringSign_mid {s : ℕ} (a : Fin s) (ha : a = a.rev) :
     ((stringSign s a : ℤ) : ℂ) = -1 := by
   rw [Fin.ext_iff, Fin.val_rev] at ha
-  have h : (a : ℕ) < (s + 1) / 2 := by omega
+  have h : (a : ℕ) < (s + 1) / 2 := by lia
   simp [stringSign, h]
 
 /-- For `a ≠ a.rev`, `a.rev` lies in the first half of `Fin s` exactly when `a` does not. -/
 private lemma rev_lt_half_iff {s : ℕ} (a : Fin s) (ha : a ≠ a.rev) :
-    (a.rev : ℕ) < (s + 1) / 2 ↔ ¬ (a : ℕ) < (s + 1) / 2 := by
-  have h_ne : (a : ℕ) ≠ s - 1 - a := fun h ↦ ha (Fin.ext (by rw [Fin.val_rev]; omega))
-  have hlt := a.isLt
-  rw [Fin.val_rev]
-  omega
+    (a.rev : ℕ) < (s + 1) / 2 ↔ ¬ (a : ℕ) < (s + 1) / 2 := by grind
 
 /-- For `a ≠ a.rev` the signs `stringSign s a` and `stringSign s a.rev` are opposite. -/
 private lemma stringSign_mul_rev (a : Fin s) (ha : a ≠ a.rev) :
@@ -557,17 +548,9 @@ private lemma sum_stringFrame_mul_rev {s N : ℕ} (hN : 0 < N) (a b : Fin s) :
   · subst b
     by_cases ha : a = a.rev
     · simp only [h_col, ← ha, σ, stringSign_mid a ha, revCoeff, ↓reduceIte, neg_one_mul]
-      linear_combination -hr
-    · simp only [h_col, revCoeff, ha, Ne.symm ha, ↓reduceIte, add_zero, zero_add, one_mul]
-      linear_combination 2 * σ a * ht
-  · by_cases har : a = b.rev
-    · subst a
-      have hb : b ≠ b.rev := Ne.symm hab
-      simp only [h_col, revCoeff, hb, hab, Fin.rev_rev, ↓reduceIte, add_zero, zero_add, one_mul]
-      linear_combination t * t * hσ_rev b hb
-    · have hrb : a.rev ≠ b := fun h ↦ har (Fin.rev_eq_iff.mp h)
-      have hrr : a.rev ≠ b.rev := fun h ↦ hab (Fin.rev_inj.mp h)
-      simp only [h_col, hab, har, hrb, hrr, ↓reduceIte, ite_self, add_zero, mul_zero]
+      grind
+    · grind
+  · grind
 
 /-- On a string of `s` vectors `e_b`, take the form that pairs `e_b` and `e_{s - 1 - b}` to `1`, or
 to `-N` if they are equal, with `N` a positive integer. Let `σ = stringSign s` be `-1` at the first
@@ -763,7 +746,7 @@ lemma of_sum {s : Finset α} {c : α → ℂ} (hc : ∀ i ∈ s, (d : ℂ) * c i
     · simp only [indicator_apply, hx, ↓reduceDIte, hc]
     · simp only [indicator_apply, hx, ↓reduceDIte, mul_zero, zero_mem]
   · exact (sum_indicator_index (h := fun _ x ↦ ‖σ x‖) _
-      (fun _ _ ↦ by rw [map_zero, norm_zero])).trans_le (hB hp σ)
+      (fun _ _ ↦ by simp)).trans_le (hB hp σ)
   · exact (sum_indicator_index (h := fun _ a ↦ a • v _) _ (fun _ _ ↦ zero_smul ℂ _)).symm
 
 variable (v) in
@@ -785,17 +768,16 @@ lemma smul_single {c : ℂ} {x : α} (hx : x ∈ A) (hc_int : (d : ℂ) * c ∈ 
   · by_cases hy : x = y
     · simp only [hy, single_eq_same, hc_int]
     · simp only [ne_eq, hy, not_false_eq_true, single_eq_of_ne', mul_zero, zero_mem]
-  · simpa only [map_zero, norm_zero, sum_single_index] using hc_size
+  · simp_all
   · simp only [sum_single_index, zero_smul]
 
 /-- Each vector `v x` with `x ∈ A` is an admissible combination of size `1`, for any
 denominator `d`. -/
 lemma single (x : α) (hx : x ∈ A) : IsAdmissibleCombination v A n d p 1 (v x) := by
   have hc_int : (d : ℂ) * 1 ∈ integralAway n := by
-    rw [mul_one]
-    exact fun l _ _ ι ↦ by rw [map_natCast]; exact IsUltrametricDist.norm_natCast_le_one _ d
+    simp
   simpa only [one_smul] using smul_single (v := v) (c := 1) hx hc_int
-    (by simp only [map_one, norm_one, le_refl, implies_true])
+    (by simp)
 
 /-- Substitution. Fix a natural number `n` and a proposition `p`. A vector is an admissible
 combination of the `v x`, `x ∈ A`, with denominator `d` and size `B` if it is a finite sum
@@ -839,7 +821,7 @@ lemma bind {v' : α' → Z} {e : ℕ} {C : ℝ} (hz : IsAdmissibleCombination v 
             norm_sum_le c.support fun x ↦ σ (c x * r x y)
       _ = ∑ x ∈ c.support, ‖σ (c x)‖ * ∑ y ∈ T, ‖σ (r x y)‖ := by
         simp only [T.sum_comm, Finset.mul_sum]
-      _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by grw [h_size x hx]
+      _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by simp_all
       _ ≤ C := by grw [← Finset.sum_mul, ← hB hp, ← hc.sum_norm_le hp σ, sum]
   · calc c.sum (fun x a ↦ a • v x)
       _ = ∑ x ∈ c.support, c x • linearCombination ℂ v' (r x) :=
@@ -852,8 +834,8 @@ the `v' y`, with the same denominator and size. -/
 lemma bind_one {v' : α' → Z} (hz : IsAdmissibleCombination v A n d p B z)
     (hv : ∀ x ∈ A, IsAdmissibleCombination v' A' n 1 p 1 (v x)) :
     IsAdmissibleCombination v' A' n d p B z :=
-  hz.bind 1 1 hv (by simp only [mul_one, dvd_refl])
-    (fun _ ↦ by simp only [abs_one, mul_one, le_rfl])
+  hz.bind 1 1 hv (by simp)
+    (fun _ ↦ by simp)
 
 /-- A linear map `L` sends an admissible combination of the `v x` to one of the `L (v x)`, with the
 same coefficients. -/
@@ -867,13 +849,13 @@ lemma map (hz : IsAdmissibleCombination v A n d p B z) (L : Z →ₗ[ℂ] Z') :
 lemma smul (hz : IsAdmissibleCombination v A n d p B z) {c : ℂ} (hc_int : c ∈ integralAway n)
     (hc_size : p → ∀ σ : ℂ ≃+* ℂ, ‖σ c‖ ≤ 1) : IsAdmissibleCombination v A n d p B (c • z) :=
   (hz.map (LinearMap.lsmul ℂ Z c)).bind_one fun _ hx ↦
-    smul_single hx (by simpa only [Nat.cast_one, one_mul] using hc_int) hc_size
+    smul_single hx (by simp_all) hc_size
 
 /-- Admissible combinations are stable under a scalar that is `0` or a root of unity. -/
 lemma smul_of_eq_zero_or_isOfFinOrder (hz : IsAdmissibleCombination v A n d p B z) {ζ : ℂ}
     (hζ : ζ = 0 ∨ IsOfFinOrder ζ) : IsAdmissibleCombination v A n d p B (ζ • z) := by
   obtain rfl | hζ := hζ
-  · exact hz.smul (zero_mem _) (by simp only [map_zero, norm_zero, zero_le_one, implies_true])
+  · exact hz.smul (zero_mem _) (by simp)
   · -- Every ring homomorphism sends a root of unity to a root of unity, which has norm `1`.
     exact hz.smul (fun l _ _ ι ↦ (ι.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le)
       fun _ σ ↦ (σ.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le
@@ -929,7 +911,7 @@ lemma normUnit_smul {C : ℂ} (a : ℂ) (hd : d ≠ 0)
   let z₀ : Z := r.sum fun x c ↦ c • v x
   have h_comb : IsAdmissibleCombination v A n 1 p (d * B) ((d : ℂ) • z₀) := by
     refine ⟨d • r, ⟨fun x hx ↦ h_supp x (support_smul hx), fun x ↦ ?_, fun hp σ ↦ ?_⟩, ?_⟩
-    · simpa only [Nat.cast_one, coe_smul, Pi.smul_apply, nsmul_eq_mul, one_mul] using h_int x
+    · simp_all
     · simpa only [map_zero, norm_zero, implies_true, sum_smul_index', nsmul_eq_mul, map_mul,
         map_natCast, Complex.norm_mul, RCLike.norm_natCast, ← mul_sum, Nat.cast_pos, hd.pos,
         mul_le_mul_iff_right₀] using h_size hp σ
@@ -941,11 +923,8 @@ lemma normUnit_smul {C : ℂ} (a : ℂ) (hd : d ≠ 0)
   rw [h_vec]
   by_cases haC : a * C = 0
   · simpa only [haC, zero_div, normUnit_zero, Units.val_one, mul_zero, zero_smul] using
-      h_comb.smul (zero_mem _) (c := 0) (by simp only [map_zero, norm_zero, zero_le_one,
-        implies_true])
-  · simpa only [normUnit, div_eq_zero_iff, haC, Nat.cast_eq_zero, hd, or_self, ↓reduceDIte,
-      Units.val_inv_eq_inv_val, Units.val_mk0, inv_div, isUnit_iff_ne_zero, ne_eq,
-      not_false_eq_true, IsUnit.div_mul_cancel] using h_comb
+      h_comb.smul (zero_mem _) (c := 0) (by simp)
+  · simp_all
 
 end New.Seesaw.IsAdmissibleCombination
 
@@ -1119,7 +1098,7 @@ lemma star_idem_smul_mem_translations {q : ℕ} (𝔪 : Modulus E) {d : Ô E}
     simpa only [h_eq] using star_mem_Ô (mul_mem (idem_mem_Ô _) (mul_mem h_dq (z i).property))
   have h_unit : Valued.v ((q : 𝔸f E) w) = 1 :=
     by simpa only [finAdele_natCast_apply, map_natCast] using v_algebraMap_eq_one hw
-  calc Valued.v (t w) = Valued.v ((q : 𝔸f E) w * t w) := by rw [map_mul, h_unit, one_mul]
+  calc Valued.v (t w) = Valued.v ((q : 𝔸f E) w * t w) := by simp_all
     _ ≤ 1 := mem_Ô.1 h_int w
 
 section SchrodingerOp
@@ -1175,9 +1154,9 @@ lemma isAdmissibleCombination_schrodingerOp_of_reduction {d : Ô E}
   have h_comb : IsAdmissibleCombination δ (Finset.univ : Finset (n → 𝔪.ResidueRing)) q 1 p B
       (V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) u) := by
     simpa only [h_sum] using .of_sum
-      (fun a _ ↦ by rw [Nat.cast_one, one_mul]; exact hΨ_int a) hΨ_size
-  exact h_comb.bind _ 1 (fun a _ ↦ h_point a) (by simp only [one_mul, dvd_refl])
-    (fun _ ↦ by simp only [abs_one, mul_one, le_rfl])
+      (fun a _ ↦ by simp_all) hΨ_size
+  exact h_comb.bind _ 1 (fun a _ ↦ h_point a) (by simp)
+    (fun _ ↦ by simp)
 
 /-- The case `d = g` of `isAdmissibleCombination_schrodingerOp_of_reduction`. Let `V` be a hermitian
 space over the CM field `E`, `u` a vector of its Weil representation `𝒮 V`, and `𝔪` a modulus that

@@ -180,7 +180,7 @@ lemma exists_torus_mul_rational_fixes (γ : U W₀.J) :
       (X := (1 : Matrix m m E)) (Y := γ.val.val) ⟨1, one_mul 1⟩ ⟨γ.val.inv, γ.val.inv_val⟩
       (by simp [show γ.val.valᴴ * _ * _ = _ from mem_unitaryGroupOf_iff.1 γ.property]) Γ hΓ
   obtain rfl : γ = γ' := Subtype.ext (Units.ext (by simp [← hγ]))
-  exact (mem_Γ γ).1 hγ'Γ
+  simp_all
 
 end RadicalInvariant
 
@@ -242,7 +242,7 @@ lemma IsAutFunction.apply_eq_apply_one {S : Set (FinPlace E)}
     ext_adeleMatrix <| by
       simp [Splitting.levi, cutGL, ← H.sum_frame_mul_coord_eq_one, -coe_units_inv,
         Matrix.add_mul, Matrix.mul_add]
-      module
+      grind
   -- Weak approximation in `W₀`: up to points trivial on `R`, the rational points are dense.
   have h_levi (R : Set (FinPlace E)) (hR : R.Finite) (t : GL Unit (𝔸 E)) (x : G E s₀) :
       D (closurePart R (H.levi (t, x))) = D 1 := by
@@ -271,7 +271,7 @@ lemma IsAutFunction.apply_eq_apply_one {S : Set (FinPlace E)}
   obtain ⟨a, ha, b, hb, hab, h_ab⟩ :=
     exists_supportedOn_mul_trivialOn S (k⁻¹ * componentOn n Tᶜ (k * κ.2))
   calc D (γ.val * (1, k)) = D (1, k) := hD.2 _ γ.property _
-    _ = D ((1, k) * (1, a) * (1, b)) := by rw [hK b ⟨(h_ab h_int).2, hb⟩, h_on a ha]
+    _ = D ((1, k) * (1, a) * (1, b)) := by simp_all
     _ = D (closurePart Tᶜ ((1, k) * κ)) := by simp [closurePart, mul_assoc, ← hab, Prod.map]
     _ = D (closurePart Tᶜ (H.levi (t, x))) := by
       rw [h_iw, map_mul, closurePart_radicalElement, h_rad]

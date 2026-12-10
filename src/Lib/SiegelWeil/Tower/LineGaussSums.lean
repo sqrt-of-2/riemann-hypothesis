@@ -401,13 +401,10 @@ lemma mul_stdColDatum_triangularForm (ε : ℂ) (β : Bool) (c : F) (p : Matrix 
       · rw [ite_eq_left ⟨hM, hc, hz⟩, ite_eq_left hz, ite_eq_left hM,
           invOnUnits_mul (mul_mem hc (hz _)) hM.det_mem, invOnUnits_mul hc (hz _)]
         ring
-      · rw [ite_eq_right fun h ↦ hz h.2.2, ite_eq_right hz]
-        simp
+      · grind
     · have h0 : invOnUnits χ c = 0 := ite_eq_right fun h ↦ hc h.1
-      rw [ite_eq_right fun h ↦ hc h.2.1]
-      split_ifs <;> simp [h0]
-  · rw [ite_eq_right fun h ↦ hM h.1, ite_eq_right hM]
-    simp
+      simp_all
+  · simp_all
 
 /-- The quotient `invOnUnits χ x / invOnUnits χ y` is `χ⁻¹(x) χ(y)` if `x` and `y` are units of
 `O`. Otherwise it is `0`, as its numerator or its denominator is `0`. The lemma states this under
@@ -664,7 +661,7 @@ lemma exists_linear_centreCoeff (x : G E r) :
       (e • (H.kAdelic * N * H.lCoord) - star e • (H.kAdelic * Nᴴ * H.lCoord)) := by
     rw [H.adeleMatrix_radicalCenter]
     simp [Matrix.mul_sub, Matrix.sub_mul]
-  obtain ⟨h_mem, h_cf⟩ := h𝒟.centreCoeff_shear H T hΨ h_mat (by simp [← Matrix.mul_assoc]) x
+  obtain ⟨h_mem, h_cf⟩ := h𝒟.centreCoeff_shear H T hΨ h_mat (by simp) x
   -- The coefficient at `ν⁻¹ * x` is `ψ (tr (T * idemAdele S • N))` times the coefficient at `x`.
   rw [← H.centreCoeff_radicalCentre_mul (h𝒟.isAutFunction hΨ) (e • N) (_ * x),
     mul_inv_cancel_left] at h_cf
@@ -677,7 +674,7 @@ lemma exists_linear_centreCoeff (x : G E r) :
       (stdAddChar_idemAdele_mul (𝔠.ramifiedPlaces : Set (FinPlace E))
         ((invDifferentIdele E)⁻¹.val • T.map toAdele * N).trace).symm
   simp only [← Matrix.map_mul, Matrix.mul_assoc x⁻¹.adeleMatrix]
-  exact ⟨h_mem, by rw [hL _ h_mem, hL _ hΨ, h_cf, h_char, smul_eq_mul]⟩
+  simp_all
 
 end CentreCoeff
 

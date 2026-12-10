@@ -50,7 +50,7 @@ lemma encard_le_of_encard_range_le {α β : Type} {A : Set α} {R : α → α �
   rw [← ENNReal.tsum_set_one]
   refine tsum_le_of_encard_range_le (w := fun _ ↦ 1) φ h_colours h_rel fun B hB a ha h_pairs ↦ ?_
   rw [ENNReal.tsum_set_one]
-  exact h_class B hB a ha h_pairs
+  grind
 
 /-- Let `E` be a CM field and let `K` and `K'` be submodules of vectors of finite adeles over
 `Ô E`. Assume `K ∩ K'` has finite index in `K'`. For each `a` in the set `A`, let `f a` be a family
@@ -103,7 +103,7 @@ private lemma HasCellRank.mul_of_mem_classUnipotent₀ {j : Fin (𝔰.ϱ + 2)}
   have h_stable : S.HasCellRank j (u⁻¹⁻¹ * γ * 1) ↔ S.HasCellRank j γ :=
     isStable_hasCellRank j u⁻¹ (inv_mem (Subgroup.mem_inf.1 (Subgroup.mem_inf.1 hu).1).1) 1
       (one_mem _) γ
-  simpa [h_cellRank] using h_stable
+  simp_all
 
 end Moves
 
@@ -155,7 +155,7 @@ lemma IsFrameSet.encard_range_frameProducts_le [S.IsAdmissible] (hB : S.IsFrameS
   have h_radius : 1 + 2 * S.b ^ (134 * 𝔰.n) ≤ S.b ^ (135 * 𝔰.n) :=
     one_add_two_mul_pow_le_pow (by linarith) (by lia)
   grw [h_packing, h_radius, ← pow_mul, card_prod, Fintype.card_fin]
-  exact le_of_eq (by ring_nf)
+  grind
 
 /-- There are `ϱ + 2` cell ranks, and `ϱ + 2 ≤ b ^ (2 f)` with `f` the number of infinite places. -/
 private lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2 * numInfPlaces E) :=
@@ -409,8 +409,7 @@ lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
   have h_index_ne : submoduleIndex (d • P) P ≠ 0 := by
     exact_mod_cast h_index.trans_ne (pow_pos (genIndex_pos d) l).ne'
   have h_factor : ENNReal.ofReal ((genIndex d.val ^ l) ^ 𝔰.n) =
-      ENNReal.ofReal ((submoduleIndex (d • P) P : ℝ) ^ card (Fin 𝔰.n)) := by
-    rw [h_index, Fintype.card_fin]
+      ENNReal.ofReal ((submoduleIndex (d • P) P : ℝ) ^ card (Fin 𝔰.n)) := by simp_all
   rw [h_factor]
   refine encard_le_of_colouring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i) h_index_ne h_mem
     fun D hD p₁ hp₁ h_congr ↦ ?_
@@ -422,7 +421,7 @@ lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
       obtain ⟨v, hv, h_value⟩ : ∃ v ∈ P, d.val • v =
           ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i - ((↑) : E → 𝔸f E) ∘ (x p₁ - x p₀).col i :=
         (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 (h_congr p hp p₁ hp₁ i)
-      exact ⟨v, saturatedLattice_le _ _ hv, h_value.trans (by ext a; simp)⟩
+      exact ⟨v, saturatedLattice_le _ _ hv, h_value.trans (by simp)⟩
     have h_moved_cellRank (q : S.Classes × S.G E) (hq : q ∈ B) : S.HasCellRank j (u q * q.2) :=
       (h_cellRank q hq).mul_of_mem_classUnipotent₀ (hu q hq)
     have hZ₁ : S.frameProducts (u p₁ * p₁.2) = Z := hZ_moved p₁ (hD hp₁)
@@ -430,8 +429,8 @@ lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
       (hZ_moved p (hD hp)).trans hZ₁.symm
     obtain ⟨v, hv, h_moved⟩ : ∃ v ∈ S.classUnipotent₀ c, framePartX₀ (v * (u p * p.2)) = x p₁ :=
       (h_moved_cellRank p₁ (hD hp₁)).exists_framePartX₀_mul_eq_of_sub_mem
-        (h_moved_cellRank p (hD hp)) hZ_eq (by rw [hZ₁, hd]) (by rwa [hZ₁]) h_multiple
-    exact ⟨v * u p, mul_mem hv (hu p (hD hp)), by rwa [mul_assoc]⟩
+        (h_moved_cellRank p (hD hp)) hZ_eq (by simp_all) (by simp_all) h_multiple
+    exact ⟨v * u p, mul_mem hv (hu p (hD hp)), by grind⟩
   choose! u' hu' h_eq using h_join
   exact (hB.mono hD).encard_le_of_framePartX₀_eq (fun p hp ↦ h_cellRank p (hD hp))
     (fun p hp ↦ hZ p (hD hp)) hu' (fun p hp q hq ↦ (h_eq p hp).trans (h_eq q hq).symm) hd'
@@ -473,7 +472,7 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
   have h_factor :
       ENNReal.ofReal ((discriminant r (colLattice (Ô E) (finAdeleMatrix y * a.val)) ^ 2) ^ 𝔰.ϱ) =
         ENNReal.ofReal ((submoduleIndex K (intVectors (Ô E) (Fin r)) : ℝ) ^ card (Fin 𝔰.ϱ)) := by
-    rw [h_index, Fintype.card_fin]
+    simp_all
   rw [h_factor]
   refine encard_le_of_colouring (fun p i ↦ (finAdeleMatrix (w p) * a.val) i) h_index_ne
     (fun p hp i ↦ (hw p hp).isIntMatrix i) fun D hD p₁ hp₁ h_congr ↦ ?_
@@ -510,7 +509,7 @@ private lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
     IsLatticeOfRank.discriminant_pos ⟨y, a, hy, rfl⟩
   have h_disc_sq : discriminant r (colLattice (Ô E) (finAdeleMatrix y * a.val)) ^ 2 ≤ N := by
     grw [h_disc, discriminantBound, ← pow_mul]
-    exact pow_le_pow_right₀ hb (by lia)
+    grind
   have h_minor : leadingMinor (S.frameProducts p₀.2) j ≠ 0 :=
     (h_cellRank p₀ hp₀).leadingMinor_ne_zero
   have hM_ne : (S.M : E) ≠ 0 := by simp [S.levelPrime_prime_and_ne, Nat.Prime.ne_zero]
@@ -527,7 +526,7 @@ private lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
     h_le_termLattice (hd := rfl) (hd' := rfl), h_disc_sq, hd_le, hd'_le]
   simp (disch := positivity) only [← ofReal_mul]
   simp only [N, ← pow_mul, ← pow_add]
-  exact le_of_eq (by ring_nf)
+  grind
 
 /-- **Frames over a lattice.** Let `L ⊆ Λ ∩ X₀` be a lattice of corank `l` and discriminant at most
 `b ^ (n³ f)`, and `B` a frame set for the class `c`: near terms `(c', γ)` with `γ` over some block
@@ -571,12 +570,11 @@ theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
           (R := fun p q ↦ rankOf p = rankOf q) (fun _ _ h ↦ h) ?_
         intro D hD p₀ hp₀ h_same
         refine h_one_rank (rankOf p₀) D hD fun p hp ↦ ?_
-        rw [← h_same p hp p₀ hp₀]
-        exact h_rankOf p (hD hp)
+        grind
     _ = ENNReal.ofReal (S.b ^ ((2 + 270 * 𝔰.n ^ 3 + (366 * 𝔰.n ^ 4 +
           2 * 𝔰.n ^ 3 * (𝔰.ϱ + l * 𝔰.n + 𝔰.n * 𝔰.ϱ))) * numInfPlaces E)) := by
         simp (disch := positivity) only [count, ← ofReal_mul, ← pow_add]
-        ring_nf
+        grind
     _ ≤ ENNReal.ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (l + 1) * numInfPlaces E)) :=
         ofReal_le_ofReal (pow_le_pow_right₀ hb (Nat.mul_le_mul_right _ (by lia)))
 
@@ -606,13 +604,13 @@ theorem encard_setOf_isNearTermAt_and_le_termLattice_le [HasEnoughRootsOfUnity E
     {p : S.Classes × S.G E | S.IsNearTermAt c t p ∧ L ≤ S.termLattice c p.1 p.2}
   have h_near : ∀ p ∈ B, S.IsNear p.2 := by
     rintro p ⟨⟨⟨⟨h_near, -⟩, -⟩, -⟩, -⟩
-    exact h_near
+    grind
   have h_over : ∀ p ∈ B, ∃ s : S.ResidueGL, p.2 ∈ S.termsOver c s p.1 := by
     rintro p ⟨⟨-, s, h_over, -⟩, -⟩
-    exact ⟨s, h_over⟩
+    grind
   have h_cellRank : ∀ p ∈ B, ∃ i : Fin (𝔰.ϱ + 2), S.HasCellRank i p.2 := by
     rintro p ⟨⟨⟨-, h_cellRank⟩, -⟩, -⟩
-    exact h_cellRank
+    grind
   -- Terms of one label are determined by their frames modulo moves.
   have h_frames : S.IsFrameSet c B :=
     ⟨h_near, h_over, fun p hp q hq u hu u' hu' ↦ hp.1.eq_of_frameImage_eq hu hu' hq.1⟩

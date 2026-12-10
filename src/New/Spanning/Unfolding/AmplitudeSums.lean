@@ -204,16 +204,16 @@ lemma tsum_mul_inv_pow_le_of_layers {α : Type*} {w : α → ℝ≥0∞} {u : α
   have h_vol (R : ℝ) (hR : R ≥ 1) : μ {p | u p ≤ R} ≤ .ofReal ((K * R ^ e) ^ d) * 1 := by
     rw [withDensity_apply _ MeasurableSpace.measurableSet_top,
       ← lintegral_indicator MeasurableSpace.measurableSet_top, lintegral_count, mul_one]
-    exact h_count R hR
+    simp_all
   calc
     _ = ∫⁻ p, .ofReal (u p ^ (-i : ℝ)) ∂μ := by
       rw [lintegral_withDensity_eq_lintegral_mul _ measurable_from_top measurable_from_top,
         lintegral_count]
-      simp only [Pi.mul_apply, Real.rpow_neg (zero_le_one.trans (hu _)), Real.rpow_natCast, inv_pow]
+      simp
     _ ≤ .ofReal (K ^ d * 2) * 1 :=
       lintegral_rpow_neg_le_of_measure_sublevel_le hu h_vol (by linarith)
         (by linarith)
-    _ = .ofReal (2 * K ^ d) := by rw [mul_one, mul_comm]
+    _ = .ofReal (2 * K ^ d) := by grind
 
 variable (S) in
 /-- The product over the infinite places `v` of the scaled lengths of `y v`, each of which is
@@ -316,7 +316,7 @@ lemma le_scaledBesselLengthProd_mul {γ : S.G E} {y : InfinitePlace E → 𝔰.G
   -- For the full kernel this gives equality; for the cut kernel there is nothing to prove.
   cases side with
   | full => exact h_ne (by simp only [besselKernel, besselFn, h_left, h_right])
-  | cut => exact h_ne rfl
+  | cut => simp_all
 
 section Majorant
 
@@ -522,9 +522,8 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
   have hν : 0 < S.unipotentCovolume := S.unipotentCovolume_pos
   have hb : 1 ≤ S.b := S.one_le_b
   have hk : 12 * 𝔰.n ^ 3 + 500 ≤ 𝔰.k := by
-    have h_large : 1000 * (2 * 𝔰.ϱ + 2) ^ 3 ≤ 𝔰.k := S.pow_le_k.trans' (by gcongr; simp)
-    rw [show 2 * 𝔰.ϱ + 2 = 2 * 𝔰.n by ring, mul_pow] at h_large
-    linarith [Nat.one_le_pow 3 𝔰.n 𝔰.ϱ.succ_pos]
+    have : 1000 * (2 * 𝔰.ϱ + 2) ^ 3 ≤ 𝔰.k := S.pow_le_k.trans' (by grind)
+    grind
   have h_rank : 𝔰.k + 1 ≤ 𝔰.r := by simp +arith
   have h_pow : S.b * S.b ^ (12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E) *
       (S.b ^ (400 * 𝔰.r ^ 2)) ^ numInfPlaces E * S.b ^ (2 * 𝔰.k * numInfPlaces E) *
@@ -542,7 +541,7 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
   have h_card : (card S.BesselCoord : ℝ) ≤ S.b ^ (2 * 𝔰.k * numInfPlaces E) :=
     IsAdmissible.card_besselCoord_le
   grw [h_card, show (2 : ℝ) ^ 3 ≤ S.b by linarith [S.thousand_le_b]]
-  exact h_pow
+  simp_all
 
 /-! ### Convergence and the tail bound -/
 

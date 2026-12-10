@@ -295,12 +295,12 @@ lemma ReadsAt.continuous_lift (h : ReadsAt S π) : Continuous h.lift :=
 
 lemma ReadsAt.apply_lift (h : ReadsAt S π) (y : F) : π (h.lift y) = y := by
   obtain ⟨-, h_section, -⟩ := h.continuous_lift_and_apply_lift
-  exact h_section y
+  simp_all
 
 /-- The lift of `π x` equals the multiplication `idem S * x`. -/
 lemma ReadsAt.lift_apply (h : ReadsAt S π) (x : 𝔸f E) : h.lift (π x) = idem S * x := by
   obtain ⟨-, -, h_idem⟩ := h.continuous_lift_and_apply_lift
-  exact h_idem x
+  simp_all
 
 section
 
@@ -558,11 +558,7 @@ lemma ReadsAt.mem_Ô_iff (h : ReadsAt S π) (c : 𝔸f E) :
     c ∈ Ô E ↔ idem S.conjClosureᶜ * c ∈ Ô E ∧ π (Star.star c) ∈ O ∧ π c ∈ O := by
   have h_star : π (Star.star c) ∈ O ↔ idem (Star.star ⁻¹' S) * c ∈ Ô E := h.star.mem_iff c
   rw [h_star, h.mem_iff, idem_mul_mem_Ô, idem_mul_mem_Ô, idem_mul_mem_Ô, mem_Ô]
-  refine ⟨fun hc ↦ ⟨fun w _ ↦ hc w, fun w _ ↦ hc w, fun w _ ↦ hc w⟩, ?_⟩
-  rintro ⟨h_off, h_conj, h_on⟩ w
-  by_cases hw : w ∈ S.conjClosure
-  · exact hw.elim (h_on w) (h_conj w)
-  · exact h_off w hw
+  grind
 
 /-- Multiplying the indicator of integrality off `S.conjClosure` by the product of Fourier
 integrals of `h.ψ (π (star (y i)) * t)` over `O` (cut off to `π (y i) ∈ O`) collapses to the

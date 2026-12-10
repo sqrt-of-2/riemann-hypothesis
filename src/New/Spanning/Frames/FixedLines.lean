@@ -92,9 +92,7 @@ theorem b_pow_ten_le_q (hT : T ⊆ S.chosenPlacesAndConj) {w : FinPlace E} (hw :
       s ∈ S.chosenPlaces i ∧ (w = s ∨ w = star s) :=
     mem_chosenPlacesAndConj.1 (hT hw)
   have h_conj : w.q = s.q := by
-    obtain rfl | rfl := hws
-    · rfl
-    · exact q_star s
+    obtain rfl | rfl := hws <;> simp
   rw [h_conj, S.chosenPlaces_q i s hs]
   exact S.le_levelPrime i
 
@@ -152,8 +150,7 @@ private lemma volume_setOf_uniformizer_inv_mul_mem_integers (w : T) :
   rw [volume_setOf_mul_mem, modulus_eq_inv_genIndex, genIndex_eq_inv_prod_norm,
     Fintype.prod_eq_single w]
   · simp [norm_locField_eq_q_zpow]
-  · intro i hi
-    simp [hi]
+  · simp_all
 
 /-- Let `S` be an admissible filling with base `b = S.b`, let every place of `T` be a chosen place
 of `S` or the conjugate of one, and let `P.integers` be the ring of integers of the product
@@ -189,13 +186,11 @@ theorem volume_integers_diff_intUnits_le (hT : T ⊆ S.chosenPlacesAndConj) :
     _ ≤ ∑ w : T, volume {x : LocProd T | (c w)⁻¹.val * x ∈ integers} :=
       (measure_mono_ae h_sub).trans (measure_iUnion_fintype_le _ _)
     _ ≤ ∑ _ : T, ENNReal.ofReal (S.b ^ 10)⁻¹ := sum_le_sum fun w _ ↦ h_vol w
-    _ = ENNReal.ofReal (#T * (S.b ^ 10)⁻¹) := by
-      rw [sum_const, card_univ, card_coe, ← ofReal_nsmul, nsmul_eq_mul]
+    _ = ENNReal.ofReal (#T * (S.b ^ 10)⁻¹) := by simp
     _ ≤ ENNReal.ofReal (S.b * (S.b ^ 10)⁻¹) := by gcongr
     _ = (ENNReal.ofReal (S.b ^ 9))⁻¹ := by
       rw [← ofReal_inv_of_pos (by positivity)]
-      congr 1
-      field_simp
+      grind
 
 /-! ### One place -/
 
@@ -322,7 +317,7 @@ theorem exists_exponent_le_k :
   have h_size := 𝔰.r_eq
   have h_pos : 0 < 𝔰.n ^ 4 := by positivity
   have h_le : 𝔰.n ≤ 𝔰.n ^ 4 := Nat.le_self_pow (by norm_num) _
-  exact ⟨𝔰.k - 10 ^ 10 * 𝔰.n ^ 4, by omega⟩
+  exact ⟨𝔰.k - 10 ^ 10 * 𝔰.n ^ 4, by lia⟩
 
 end Reduction
 
@@ -690,7 +685,7 @@ lemma mem_besselU_iff_toFibers {x : U (S.latticeMiddle (LocProd T)).splitGram} :
     rw [eq_iff_evalFiber_eq blk]
     simp [toFibers_apply, Matrix.one_apply]
   simp only [mem_besselU, h_entry]
-  exact ⟨fun hx i a b hab ↦ hx a b hab i, fun hx a b hab i ↦ hx i a b hab⟩
+  grind
 
 end Groups
 
@@ -889,16 +884,10 @@ theorem exists_option_eq_some_iff (Sg : Finset (S.chosenPlaces 0)) (w : FinPlace
     have h_not_conj (a b : S.chosenPlaces 0) : (b : FinPlace E) ≠ star (a : FinPlace E) :=
       ne_of_mem_of_not_mem b.prop (S.star_notMem_chosenPlaces a.prop)
     have h_unique (s' : Sg) (hs' : w = s' ∨ star w = s') : s = s' := by
-      have h_place : (s : FinPlace E) = s' := by
-        obtain rfl | hs := hs
-        · exact hs'.resolve_right (h_not_conj s s').symm
-        · obtain rfl | hs' := hs'
-          · exact absurd hs.symm (h_not_conj s' s)
-          · exact hs.symm.trans hs'
-      exact Subtype.ext (Subtype.ext h_place)
+      grind
     refine ⟨some s, fun s' ↦ ⟨fun h_eq ↦ ?_, fun hs' ↦ congrArg some (h_unique s' hs')⟩⟩
-    rwa [← Option.some_injective Sg h_eq]
-  · exact ⟨none, by simpa using hw⟩
+    simp_all
+  · exact ⟨none, by grind⟩
 
 /-- Let `S` be an admissible filling, `F` a filling datum at `T`, and let the inverse of the level
 `S.ideleM` be integral off `T`. Let `Sg` be a set of chosen places above the first level prime
@@ -939,8 +928,7 @@ theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissib
     ⟨by simp +contextual [fT.out, h_star]⟩
   have h_places (i : Option Sg) :
       ∀ w ∈ i, ∀ j : FinPlace E, j ∈ placeFiber T blk i ↔ j ∈ T ∧ (j = w ∨ star j = w) := by
-    rintro w rfl j
-    simp [hblk]
+    simp_all
   -- A filling datum `F' i` and a group `Z i` on each block.
   choose P' F' h' using fun i : Option Sg ↦ S.exists_isFillingData (placeFiber T blk i)
   let K' (i : Option Sg) : Subgroup (S.latticeMiddle (LocProd (placeFiber T blk i))).G :=
@@ -964,7 +952,7 @@ theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissib
     exact ⟨fun x hx i hi ↦ (Z i).prop.left (hx i hi), fun x hx i hi ↦ (Z i).prop.right (hx i hi)⟩
   refine ⟨⟨Q fun i ↦ Z i, h_between⟩, fun k hk i _ ↦ ?_, ?_⟩
   · rw [toFibers_toPlaces]
-    exact hZ_mem i k hk
+    simp_all
   -- Multiply the inequalities of the blocks: those of `Sg` give one factor `B` each, the rest `1`.
   have h_gain : ENNReal.ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg =
       ∏ i : Option Sg, i.elim 1 fun _ ↦ B := by simp [B]

@@ -84,7 +84,7 @@ lemma New.Selmer.sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ l ∈ T, 
         Finsupp.sum_of_support_subset _ subset_union_right _ (by simp)]
     _ ≤ log b := by
       rw [← log_of_nat_eq_posLog, ← log_of_nat_eq_posLog]
-      exact posLog_le_posLog (by linarith [a.cast_nonneg (α := ℝ)]) (Nat.cast_le.2 hab)
+      exact posLog_le_posLog (by grind) (Nat.cast_le.2 hab)
 
 /-- The sum of `(1 / 2) ^ l * log l` over any finite set `T` of natural numbers
 is bounded above by `2`. -/
@@ -217,8 +217,7 @@ lemma isNegligible_denominatorError :
         rw [mul_sum, mul_sum, ← sum_add_distrib]
         refine sum_congr rfl fun l _ ↦ ?_
         rw [denominatorError_eq_natCast, ENNReal.toReal_natCast]
-        push_cast [c]
-        ring
+        grind
     _ ≤ D.t * D.x ^ 2000 + c * log D.chosenGroupOrder := by
         grw [(isNegligible_padicValNat_oddClassBound D).sum_mul_log_le T hT,
           sum_padicValNat_mul_log_le T hT le_rfl]
@@ -325,7 +324,7 @@ lemma exists_isMainSummand_mainPair {D : Data P} {ℓ : ℕ} [ThePrime ℓ] {ι 
     hq.hasLiftRank
   have h_weight (v : D.Φ) : q.negWeight v - q.z + 2 * q.z / 2 = q.negWeight v := by
     grind [q.le_negWeight v]
-  have h_shift : ((1 : ℕ) - (2 * q.z - 1 : ℕ) : ℤ) / 2 = 1 - q.z := by omega
+  have h_shift : ((1 : ℕ) - (2 * q.z - 1 : ℕ) : ℤ) / 2 = 1 - q.z := by lia
   have h_jump (s c z : ℤ) : 0 - (1 - z - s * -c) = z - 1 - s * c := by ring
   simpa only [DescentPair.rankDiff, Fintype.card_unit, h_card, h_weight, h_shift,
     Multiset.map_singleton, h_jump] using isMainSummandWeights_mainPair hq

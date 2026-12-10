@@ -118,8 +118,7 @@ theorem trace_eq_of_isCuspidalAt (hE : Even (Core.numInfPlaces E)) (hn : 2 ≤ c
         ∃ k ∈ lineStabilizer v i, g.atPlace v = x * k :=
       exists_atPlace_eq_of_convIndicator_ne_zero hv
         (lineHecke_pow_mem_spanOn v i m.succ_pos) (a ^ (j + 1)) hg
-    rw [h_eq]
-    exact hx k hk
+    simp_all
 
 end New
 

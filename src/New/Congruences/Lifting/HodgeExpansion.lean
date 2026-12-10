@@ -220,7 +220,7 @@ lemma apply_phi_pow_succ_smul_mem_hodgeFil_zero (hμ : μ ∈ L.forms) (hx : x �
     simp [val_frobE, pow_add, mul_smul, frobGroup_smul_smul]
   have h_mul : phiInvToBdR 0 (k.frobE (m + 1 + j)).val * μ (φ ^ (m + 1) • y) ∈ hodgeFil 0 := by
     rwa [h_factor, ← valueAt_zero, map_smulₛₗ, valueAt_zero] at hy
-  exact (mul_mem_hodgeFil_iff_of_not_frobE_dvd h_not_dvd 1).1 (by rwa [zpow_one])
+  exact (mul_mem_hodgeFil_iff_of_not_frobE_dvd h_not_dvd 1).1 (by simp_all)
 
 /-- Frobenius shifts exponents. If `x` has exponents `c` at `i.stepBack l`, then `φ ^ l • x` has the
 following exponents at `i`: `0` at levels `a < l`, and `c (a - l)` at levels `a ≥ l`. -/
@@ -267,7 +267,7 @@ lemma smul_mem_ainfLattice_of_frobE_smul_mem (hx : x ∈ L.withOrders i (stdOrde
     have h_coeff : D (μ s) ∈ hodgeFil (0 + κ) :=
       hD (μ s) 0 fun t ↦ by rw [hμ]; exact algebraMap_mem_hodgeFil_zero
     have h_val : ν ((φ ^ a)⁻¹ • x) ∈ hodgeFil (-κ) := valueAt_mem_of_hodgeFil_le _ hx hν
-      fun v _ hv ↦ hodgeFil_anti (by simpa [stdOrders, hla.not_gt] using hv)
+      fun v _ hv ↦ hodgeFil_anti (by grind)
     simpa using mul_mem_hodgeFil h_coeff h_val
   -- So φ^{-a}(`coord s`) is φ^{-a}(φ^a(E) r) times an integral element; it lies in `hodgeFil 1`,
   -- which means divisibility by φ^a(E).
@@ -330,7 +330,7 @@ lemma mem_withOrders_stdOrders_iff :
         fun κ ν hν D _ hD ↦ ?_
       simpa [valueAt] using mul_mem_hodgeFil
         (mem_hodgeFil_zero_and_mem_valueField_zero_of_fixed fun g ↦ hD μ μ g fun t ↦ hμ t g).1
-        (valueAt_mem_of_hodgeFil_le _ h_shift hν (by grind [hodgeFil_anti.imp]))
+        (valueAt_mem_of_hodgeFil_le _ h_shift hν (by grind))
     simpa [valueAt, smul_smul, pow_mul_comm] using h_int
   · -- Conversely, x has exponents -u since τⁿ x ∈ `L.ainfLattice` and τ is prime to φ^a(E).
     refine phi_pow_smul_mem_withOrders (c := fun _ u ↦ -u)
@@ -418,7 +418,7 @@ lemma apply_smul_wittPairing_mem_hodgeFil {n : ℤ} {x : L.Ambient}
     have hβ (t' : Rep.of (overZp L.ρ)) :
         β (A.letterProj j (.mk 1 t)) (.mk 1 t') ∈ hodgeFil (-u) := by
       simpa [β, wittPairing_letterProj_left] using hu.2 (b t t')
-    exact hodgeFil_anti (by omega) (h_fil (β (A.letterProj j (.mk 1 t))) (-u) hβ)
+    exact hodgeFil_anti (by lia) (h_fil (β (A.letterProj j (.mk 1 t))) (-u) hβ)
   exact h_terms κ ν hν σ hσ hσ_type
 
 /-- The extension `wittPairing b` of a bilinear map `b` of lattices maps
@@ -530,8 +530,8 @@ lemma exists_thetaBdR_sub_sum_smul_eq_zero {N r : ℕ} (t : Fin N → Fin r → 
   have h_rank : finrank ℂ_[p] U ≤ r := by grw [LinearMap.finrank_range_le, finrank_fin_fun]
   refine ⟨d, h_rank, s, A, fun j m ↦ ?_⟩
   -- expand column `m` in the basis `z` and read the entry in row `j`
-  let col : U := ⟨fun i ↦ thetaBdR (t i m), Pi.single m 1, by ext; simp⟩
-  have h_expand : col.val j = (∑ i, z.repr col i • z i : U).val j := by rw [z.sum_repr]
+  let col : U := ⟨fun i ↦ thetaBdR (t i m), Pi.single m 1, by simp⟩
+  have h_expand : col.val j = (∑ i, z.repr col i • z i : U).val j := by simp
   simpa [smul_def', ← z.coord_apply, mul_comm, h_coord, entry, hA, sub_eq_zero, col] using h_expand
 
 variable [Γ : GroupOverGp p] {k : KummerChart Γ} {O : Coeffs} {L : JumpLattice O}
@@ -561,7 +561,7 @@ lemma exists_sub_sum_smul_mem_withOrders_raiseOrder (o : ℕ → ℤ → ℤ) {u
   let x' : L.Ambient := x j - ∑ m : Fin d, (φ ^ b • A j m) • x (s m)
   have hx' : x' ∈ L.withOrders l o := sub_mem (hx j) (sum_smul_mem _ _ fun m _ ↦ hx (s m))
   refine mem_withOrders_of_mem_hodgeFil hx' fun a v _ h_lt μ hμ ↦ ?_
-  obtain ⟨rfl, rfl⟩ : b = a ∧ u = v := by simpa [raiseOrder, eq_comm] using h_lt.ne
+  obtain ⟨rfl, rfl⟩ : b = a ∧ u = v := by grind
   rw [show raiseOrder o b u b u = 1 + o b u by simp [raiseOrder, add_comm]]
   -- the leading terms of the `ν m` cancel on `x'`
   have h_coeff (a : Ainf) (y : BdR) : phiInvToBdR b (φ ^ b • a) * y = a • y := by
@@ -601,7 +601,7 @@ lemma exists_eq_one_and_sum_smul_eq_zero {d n : ℕ} (hd : d ≤ n)
   obtain ⟨j₀, h_dvd⟩ : ∃ j₀, ∀ j, ∃ c : ℤ_[p], a j = a j₀ * c := by
     simpa [addVal_le_iff_dvd, dvd_def] using Finite.exists_min (addVal ℤ_[p] ∘ a)
   choose c hc using h_dvd
-  have ha₀ : a j₀ ≠ 0 := fun h_zero ↦ hj₁ (by rw [hc j₁, h_zero, zero_mul])
+  have ha₀ : a j₀ ≠ 0 := fun h_zero ↦ hj₁ (by grind)
   refine ⟨c, j₀, by simpa [ha₀] using hc j₀, fun m ↦ ?_⟩
   have h_smul : a j₀ • ∑ j, c j • w j m = 0 := by
     simpa [smul_sum, ← mul_smul, ← hc] using congrFun h_rel m

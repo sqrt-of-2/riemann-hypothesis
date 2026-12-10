@@ -144,7 +144,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
   have h_kill (a : U) (ha : U.subtype a ∈ principalIdele.range) : ψ.domRestrict U a = 1 := by
     obtain ⟨x, hx : principalIdele x = a⟩ := ha
     change ψ a = 1
-    simpa [hx] using h_principal x (by simp [hx])
+    grind
   obtain ⟨θ, hθ_rat : principalIdele.range ≤ θ.ker, hθ : ∀ a : U, θ a = ψ a⟩ :=
     -- the instance `DivisibleBy QZ ℤ` is not found for `Additive (Multiplicative QZ)`: pass it
     exists_monoidHom_extend (C := Multiplicative QZ) (d := instDivisibleByQZInt) U.subtype
@@ -163,14 +163,14 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
       simp [mem_ker.mp (hθ_rat hb)]
     have h_units : idelesUnitOff T ≤ (θ ^ p).ker := fun b hb ↦ by
       have hθ_b : θ (b ^ p) = ψ (b ^ p) := hθ ⟨b ^ p, h_pow_mem b hb⟩
-      simpa [hψ_pow] using hθ_b
+      simp_all
     simpa using sup_le h_rat h_units (h_sup.ge (mem_top a))
   refine ⟨⟨μ, hμ_cont, μ.map_mul⟩, ?_, fun a ha ↦ ?_⟩
   · -- at `g`, `p • χ` takes the value `θ a ^ p = 1`, for an idele `a` whose Artin symbol is `g`
     refine Subtype.ext (funext fun g ↦ ?_)
     obtain ⟨a, ha⟩ := artinMap_surjective _ (g : TopologicalAbelianization Gal(Ω/E))
     change μ g ^ p = 1
-    rw [hμ a g ha, hθ_pow]
+    grind
   · obtain ⟨g, hg⟩ := mk_surjective (artinMap Gal(Ω/E) a)
     calc _ = μ g := (congrArg _ hg.symm).trans (abelianLift_mk _ g)
       _ = θ a := hμ a g hg.symm
@@ -197,16 +197,10 @@ private lemma locIdele_mem_inf_iInf_pow {p : ℕ} {ι : Type} {S T : Set (FinPla
     (hu : u ∈ S ∨ ¬ u.q.Prime ∧ v x.val = 1) :
     locIdele u x ∈ idelesUnitOff T ⊓ ⨅ q, (powMonoidHom p).range.comap (ideleAt (w q)) := by
   -- `u` is none of the `w q`, which lie outside `T` and have prime norm
-  have h_ne (q : ι) : w q ≠ u := by
-    rintro rfl
-    rcases hu with hu_S | ⟨hu_not_prime, -⟩
-    · exact hwT q (hST hu_S)
-    · exact hu_not_prime (hw_prime q)
+  have h_ne (q : ι) : w q ≠ u := by grind
   refine ⟨locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one (hu.imp (fun hu_S ↦ hST hu_S) And.right),
     mem_iInf.mpr fun q ↦ ?_⟩
-  change ideleAt (w q) (locIdele u x) ∈ (powMonoidHom p).range
-  rw [ideleAt_locIdele_of_ne (h_ne q) x]
-  exact one_mem _
+  simp_all
 
 /-- If `x : Eˣ` is not a `p`-th power in `Eˣ` for a prime `p`, and `T` is a finite set of finite
 places, then Chebotarev yields a place `w ∉ T` of prime norm at which `x` is not a local `p`-th
@@ -366,14 +360,14 @@ instance : IsCMField (stepField χ) := by
     have h_inv : conjGal g * g = 1 := by
       ext z
       change cmConj (c (cmConj (cmConj (c (cmConj z))))) = z
-      rw [cmConj_cmConj, apply_apply_of_mem_complexConjugations hc, cmConj_cmConj]
+      simp_all
     have hg : g ∈ ker (symmetrize χ) := map_mul_eq_one (toHom χ) (mul_eq_one_symm h_inv)
     exact y.prop ⟨g, hg⟩
   -- Thus every conjugation agrees with `cmConj` on the step field, and any two compose to 1.
   intro c₁ hc₁ c₂ hc₂ y
   change c₁ (c₂ (y : Ω)) = y
   rw [apply_eq_of_apply_eq_of_mem_complexConjugations hc₂ (h_fix c₂ hc₂ y)]
-  exact h_fix c₁ hc₁ y
+  grind
 
 end
 
@@ -389,7 +383,13 @@ noncomputable instance [CMType E] (χ : QZChar Gal(Ω/E)) : CMTypeOver E (stepFi
       e
     else
       star e
-  mk_Φ := by aesop
+  mk_Φ := by
+    intro w
+    simp_all only
+    obtain ⟨val, property⟩ := χ
+    split
+    next h => simp_all only [mk_embedding]
+    simp
   eq_chosen_iff := by grind [embedding_mk_eq, Φ_mk_eq_or_star_eq, comap_mk, conjugate_comp,
     star_star]
 
@@ -534,7 +534,7 @@ lemma New.Φ_algebraMap_eq_Φ_comap {E L : Type} [Field E] [CMType E] [Field L] 
     [h : CMTypeOver E L] (u : InfinitePlace L) (r : E) :
     Φ u (algebraMap E L r) = Φ (u.comap (algebraMap E L)) r := by
   have h_comp : (Φ u).comp (algebraMap E L) = Φ (u.comap (algebraMap E L)) := by
-    simpa only [mk_Φ] using (h.eq_chosen_iff (Φ u)).mp (by rw [mk_Φ])
+    simpa only [mk_Φ] using (h.eq_chosen_iff (Φ u)).mp (by simp)
   exact RingHom.congr_fun h_comp r
 
 /-- Let the CM type of `L` restrict to that of `E` (`New.CMTypeOver E L`), and let `w` be an
@@ -620,7 +620,7 @@ lemma New.multiplicity_star_differentIdeal {L : Type} [Field L] [CMType L] (u : 
     ext x
     have hx : e.symm x = star x := e.symm_apply_eq.mpr (by change x = star (star x); simp)
     change e.symm x ∈ u.asIdeal ↔ star x ∈ u.asIdeal
-    rw [hx]
+    simp_all
   simpa [hu, hD] using (multiplicity_map_eq eI (a := u.asIdeal) (b := differentIdeal ℤ (𝓞 L)))
 
 /-- Let `E` carry Weil data and let the finite place `w` be fixed by complex conjugation. Then the
@@ -634,15 +634,14 @@ lemma New.WeilData.log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [W
   have hα : v (α.val (star w)) = v (α.val w) := by rw [hw_fix]
   have h_ne : v ((algebraMap E (𝔸f E) j * α.val * star α.val : 𝔸f E) w) ≠ 0 := by
     rw [self_dual w]
-    exact exp_ne_zero
+    simp
   have h_log : (v ((algebraMap E (𝔸f E) j * α.val * star α.val : 𝔸f E) w)).log =
       (exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)) : ℤ)).log := by rw [self_dual w]
   -- `log` turns the self-duality at `w` into a sum of orders; `star α` has the order of `α` at `w`
   have h_sum : (w.valuation E j).log + (v (α.val w)).log + (v (α.val w)).log =
       multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)) := by
     -- no factor vanishes, by `h_ne`
-    have hα_ne : v (α.val w) ≠ 0 := by simp_all
-    simpa [j_ne_zero, log_mul, hα, hα_ne] using h_log
+    simp_all
   linarith
 
 /-- Let `L / E` be an extension of CM fields with compatible CM types, where `E` carries Weil data,
@@ -665,8 +664,7 @@ lemma New.WeilData.two_dvd_log_valuation_j_sub_multiplicity {E L : Type} [Field 
   rw [multiplicity_eq_zero_of_not_dvd hu, zero_add] at h_tower
   refine ⟨-(u.asIdeal.ramificationIdx (𝓞 E) * (v (α.val w)).log), ?_⟩
   rw [h_tower, ← w.valuation_liesOver L, log_pow, hj]
-  push_cast
-  ring
+  grind
 
 /-- Given a finite idele `s` of a CM field `L` whose valuation orders are invariant under complex
 conjugation and even at places fixed by conjugation, there is a finite idele `β` of `L` whose norm
@@ -802,7 +800,7 @@ lemma New.GaloisRep.apply_eq_one_of_natCast_mem_asIdeal {E : Type} [Field E] [Nu
   have h_fact : Fact p.Prime := ⟨hp⟩
   have h_dvd : p ∣ w.q := (w.natCast_mem_iff_dvd hpw).mp w.asIdeal.absNorm_mem
   have h_cop : p.Coprime (w.q - 1) := .of_dvd_left h_dvd (by simp)
-  exact (pow_eq_one_iff_of_coprime h_cop).mp ⟨hχ_pow x, by rw [← map_pow, h_tame x hx]⟩
+  exact (pow_eq_one_iff_of_coprime h_cop).mp ⟨hχ_pow x, by simp_all⟩
 
 /-- The local behaviour of the Galois character `ν` of `E` that Grunwald's theorem gives in the
 proof of `New.GaloisRep.exists_isStepOfLocalChar`, for a character `χ` of `E_wˣ` (`LocField w`)
@@ -859,18 +857,18 @@ private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [Embedded
     have h_place : u ∈ S ∨ ¬u.q.Prime ∧ v x.val = 1 := by
       rcases hu with h_fixed | h_above
       · exact .inr ⟨fun hq ↦ isSplit_of_q_prime hq h_fixed, hx⟩
-      · exact .inl (by simp [S, h_above])
+      · grind
     rw [h_grun u x h_place]
     change χ (ideleAt w (star (locIdele u x))) = 1
     rw [star_locIdele]
     by_cases hwu : w = star u
     · subst hwu
       have hpu : (p : 𝓞 E) ∈ u.asIdeal :=
-        hu.resolve_left fun h_fixed ↦ hw (by rw [h_fixed, h_fixed])
+        hu.resolve_left fun h_fixed ↦ hw (by simp_all)
       rw [ideleAt_locIdele]
       exact apply_eq_one_of_natCast_mem_asIdeal hp χ hχ_pow h_tame (by simpa using hpu) _
         ((v_conjLoc rfl x.val).trans hx)
-    · rw [ideleAt_locIdele_of_ne hwu, map_one]
+    · simp_all
   exact ⟨ν, hν, hν_w, h_sym_w, hν_unit⟩
 
 /-- Let the Galois character `ν` of `E` have the local behaviour of
@@ -884,7 +882,7 @@ private lemma New.GaloisRep.IsGrunwaldChar.inertiaGroup_le_ker_symmetrize {E : T
     {u : FinPlace E} (hB : IsPlaceOver B u) (hu : star u = u ∨ (p : 𝓞 E) ∈ u.asIdeal) :
     inertiaGroup Gal(Ω/E) B ≤ ker (symmetrize ν) := by
   have hu_star : star (star u) = star u ∨ (p : 𝓞 E) ∈ (star u).asIdeal :=
-    hu.imp (fun h_fixed ↦ by rw [h_fixed, h_fixed]) fun h_above ↦ by simpa using h_above
+    hu.imp (fun h_fixed ↦ by simp_all) fun h_above ↦ by simpa using h_above
   refine (hB.artinAt_units_trivial_iff_inertiaGroup_le (symmetrize ν)).mp fun x hx ↦ ?_
   have hx_star : v (x.map (conjLoc (rfl : star u = star u)).toMonoidHom).val = 1 := by
     simpa using hx

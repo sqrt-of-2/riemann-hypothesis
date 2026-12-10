@@ -71,7 +71,7 @@ lemma secondMoment_singleton {V : Type} [NormedAddCommGroup V]
     secondMoment A {σ} = ∑ c : S.Classes, ∑ c' : S.Classes,
       ‖A c σ c'‖ ^ 2 / S.unipotentCovolume ^ 2 :=
   sum_congr rfl fun c _ ↦ sum_congr rfl fun c' _ ↦
-    sum_eq_single_of_mem σ (by simp) (by simp +contextual)
+    sum_eq_single_of_mem σ (by simp) (by simp)
 
 /-- The second moment of a family of blocks over a set `Ω` is the sum of its second moments at the
 elements of `Ω`. -/
@@ -144,7 +144,7 @@ lemma levelPrime_pow_le_meetNorm_of_mem_fixer
     (hs : s ∈ S.fixer univ vectors) : S.levelPrime 0 ^ Core.numInfPlaces E ≤ S.meetNorm s := by
   classical
   let φ (w : S.chosenPlaces 0) : (Σ j : Fin 2, S.chosenPlaces j) × Bool := (⟨0, w⟩, (vectors w).1)
-  have hφ : φ.Injective := fun w w' h ↦ by simpa [φ] using congrArg Prod.fst h
+  have hφ : φ.Injective := fun w w' h ↦ by grind
   have h_meet : ∀ p ∈ univ.image φ, S.MeetsAt s p :=
     forall_mem_image.2 fun w hw ↦ meetsAt_of_mem_vectorFixer (mem_fixer.1 hs w hw)
   refine le_trans ?_ (prod_le_meetNorm h_meet)
@@ -165,7 +165,7 @@ lemma sum_secondMoment_inScalarCoset_le
         sum_le_card_nsmul _ _ _ fun s _ ↦ h_le s
     _ ≤ _ := by
       grw [nsmul_eq_mul, card_inScalarCoset_le, identitySecondMoment]
-      exact le_of_eq (by push_cast; ring)
+      grind
 
 /-- Let the filling `S` be admissible (`IsAdmissible`). Then `8 M ^ f 𝒟_id ≤ b^(-6kf) 𝒟_main`, as
 `b^(11kf) 𝒟_id ≤ 𝒟_main`, `8 M ^ f ≤ b (b²³) ^ f` and `23 f + 1 ≤ 5 k f`. -/
@@ -304,8 +304,8 @@ lemma secondMoment_fixer_univ_le [HasEnoughRootsOfUnity E 5040] [S.IsAdmissible]
         ∑ s : S.ResidueGL with s ∈ fixerOffScalarCosets S vectors, β s := by
       gcongr
       · exact fun s _ _ ↦ secondMoment_nonneg
-      · exact And.right
-    _ ≤ target := by linarith [h_cosets, h_rest]
+      · simp
+    _ ≤ target := by grind
 
 /-- Let the filling `S` be admissible (`IsAdmissible`) and assume Weil data on `E`. Over the open
 `s` that fix the given nonzero vectors of the span of the frame at a set of `a` chosen places above
@@ -468,14 +468,14 @@ lemma sum_not_isOpenElement_le {V : Type*} [NormedAddCommGroup V]
       · exact sum_nonneg fun l _ ↦ ite_nonneg (h_nonneg s) le_rfl
       · obtain ⟨l, hl⟩ : ∃ l : Fin 𝔰.n, δ l s.val = 0 := by_contra fun h ↦ hs ⟨w, not_exists.1 h⟩
         refine le_trans ?_ (single_le_sum (fun l _ ↦ ite_nonneg (h_nonneg s) le_rfl) (mem_univ l))
-        rw [ite_eq_left hl]
+        simp_all
     _ ≤ card (Fin 𝔰.n) • (3 * (∑ s : Γ, β s.val) / S.b ^ 10) :=
       sum_le_card_nsmul _ _ _ fun l _ ↦ sum_leadingMinor_eq_zero_le h_nonneg h_posType h_stab l
     _ ≤ (S.b ^ 4)⁻¹ * ∑ s : Γ, β s.val := by
       -- `3 n ≤ 3 b ≤ b⁶`
       have h_three : 3 ≤ S.b ^ 5 := le_trans (by linarith) (le_self_pow₀ S.one_le_b (by norm_num))
       grw [Fintype.card_fin, nsmul_eq_mul, S.succ_le_b, h_three]
-      exact le_of_eq (by field)
+      exact le_of_eq (by grind)
 
 section PositiveType
 

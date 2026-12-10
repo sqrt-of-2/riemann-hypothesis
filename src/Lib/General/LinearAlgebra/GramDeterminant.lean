@@ -77,8 +77,7 @@ lemma norm_det_mul_det_gram_mul_det_le_one {F : Type} [NormedField F] [IsUltrame
   have h_det : ‖(ι.mapMatrix (u'ᴴᵀ * (gram ℂ φ * uᵀ))).det‖ ≤ 1 :=
     Matrix.abv_det_le_one_of_isNonarchimedean (abv := NormedField.toAbsoluteValue F)
       IsUltrametricDist.isNonarchimedean_norm fun a b ↦ by
-        simpa only [NormedField.toAbsoluteValue_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-          h_entry] using h_inner a b
+        simp_all
   rw [← ι.map_det] at h_det
   simpa [mul_assoc] using h_det
 

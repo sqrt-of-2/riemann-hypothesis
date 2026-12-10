@@ -119,12 +119,12 @@ theorem HCParam.exists_highest_vector (W : Submodule ℂ H) [Module.Finite ℂ W
     refine (Set.Finite.pi' fun a ↦ finite_hasEigenvalue (restrict _ (hW_stable a a rfl))).subset ?_
     rintro μ ⟨v, hv, hv0, hμ⟩ a
     exact hasEigenvalue_of_hasEigenvector (x := ⟨v, hv⟩)
-      ⟨mem_eigenspace_iff.2 (Subtype.ext (hμ a)), by simpa⟩
+      ⟨mem_eigenspace_iff.2 (Subtype.ext (hμ a)), by simp_all⟩
   have h_ne : S.Nonempty := by
     -- The diagonal operators commute, so they have a common eigenvector in `W`.
     have h_comm (a b : n) (v : H) (_ : v ∈ W) : ρ.E a a (ρ.E b b v) = ρ.E b b (ρ.E a a v) := by
       rw [E_apply_E_apply]
-      by_cases hab : a = b <;> simp [hab, eq_comm (a := b)]
+      grind
     have : Nontrivial W := Submodule.nontrivial_iff_ne_bot.2 hW_ne
     exact (exists_eigenvector_of_commute _ (fun a ↦ hW_stable a a rfl) h_comm bot_ne_top).imp
       fun _ ⟨_, hv⟩ ↦ hv
@@ -134,7 +134,7 @@ theorem HCParam.exists_highest_vector (W : Submodule ℂ H) [Module.Finite ℂ W
   -- A nonzero `ρ.E a b v` has weight `μ + e_a - e_b`, whose pairing is larger by `l a - l b > 0`.
   have h_mem : μ + (single a 1 - single b 1) ∈ S :=
     ⟨ρ.E a b v, hW_stable a b hab hv, h_raise, fun c ↦ E_self_E_apply_eq_smul (hμ c) a b⟩
-  exact (h_max _ h_mem).not_gt (by simpa)
+  exact (h_max _ h_mem).not_gt (by simp_all)
 
 omit [Fintype n] in
 /-- The coordinates of `wordWeight ν w` differ from those of ν by at most the length of w. -/
@@ -147,11 +147,7 @@ theorem abs_wordWeight_sub_le (ν : n → ℤ) (w : List (n × n)) (a : n) :
     have h_diff : wordWeight ν ((c, d) :: w) a - wordWeight ν w a =
         (if a = c then 1 else 0) - (if a = d then 1 else 0) := by
       simp [wordWeight, Pi.single_apply]
-    calc |wordWeight ν ((c, d) :: w) a - ν a|
-        ≤ |wordWeight ν ((c, d) :: w) a - wordWeight ν w a| + |wordWeight ν w a - ν a| :=
-          abs_sub_le ..
-      _ ≤ 1 + w.length := add_le_add (by grind) ih
-      _ = ((c, d) :: w).length := by simp [add_comm]
+    grind
 
 /-- Let x be a K-highest vector of weight ν. The word w, a product of operators E_ab, sends x to a
 vector of weight `wordWeight ν w`. -/
@@ -222,10 +218,10 @@ theorem HCParam.IsKHighest.filtration_le_of_word_mem (hx : l.IsKHighest ρ ν x)
       · simp [hx_raise c d hcd h_upper]
     exact (mem_preimage _ U y).1 (mem_sInf.1 hy _ ⟨isStable_preimage _ hU, hx_preimage⟩) a b hab
   | succ s ih =>
-    refine sup_le (ih T hT fun w hw ↦ h_words w (by omega)) (iSup₂_le fun a b ↦ ?_)
+    refine sup_le (ih T hT fun w hw ↦ h_words w (by lia)) (iSup₂_le fun a b ↦ ?_)
     -- Prefixing one letter to a word of length at most `s` gives a word of length at most `s + 1`.
     have h_le : ρ.filtration ε x s ≤ preimage ⊤ T := ih _ (isStable_preimage ⊤ hT) fun w hw ↦
-      (mem_preimage ⊤ T _).2 fun c d _ ↦ h_words ((c, d) :: w) (by simpa)
+      (mem_preimage ⊤ T _).2 fun c d _ ↦ h_words ((c, d) :: w) (by simp_all)
     exact map_le_iff_le_comap.2 fun y hy ↦ (mem_preimage ⊤ T y).1 (h_le hy) a b trivial
 
 /-- The bound `(l ⬝ (ν + ν + l) + l.casimirKValue ν).toNat` on the length of a word whose value is
@@ -285,7 +281,7 @@ theorem HCParam.IsKHighest.finite_filtration (hx : l.IsKHighest ρ ν x) [hg : l
         have h_wt : l ⬝ᵥ wordWeight ν ((a, b) :: w) = l ⬝ᵥ wordWeight ν w + (l a - l b) := by
           simp [wordWeight]
         grind
-      · obtain rfl : w = [] := by simpa using hw
+      · obtain rfl : w = [] := by grind
         exact subset_span ⟨self_mem_filtration, [], by simp [wordWeight]⟩
     -- The words with a nonzero value have bounded length, so `G` is finite.
     have h_fin : G.Finite := by
@@ -355,7 +351,7 @@ theorem IsKInvariantForm.sum_inner_casimirK (hρ : IsUnitaryCasimirGe l ρ)
   suffices h_sum : ∑ c : n, ∑ d : n with ε c = ε d, ⟪u, D (ρ.E c d (ρ.E d c v))⟫_ℂ =
       ∑ c : n, ∑ d : n with ε c = ε d, ⟪ρ.E d c u, D (ρ.E d c v)⟫_ℂ by
     simpa [sum_comm (γ := I), GlModule.casimir, hD_form] using h_sum
-  exact sum_congr rfl fun c _ ↦ sum_congr rfl fun d hd ↦ h_move c d (by simpa using hd) _
+  exact sum_congr rfl fun c _ ↦ sum_congr rfl fun d hd ↦ h_move c d (by grind) _
 
 /-- A bound for `Ω_K` on the highest vectors holds on all vectors. Let the inner product be
 invariant under 𝔲(diag ε), with Casimir Ω ≥ κ_λ (`New.IsUnitaryCasimirGe l ρ`; only the invariance
@@ -418,8 +414,8 @@ theorem HCParam.IsKHighest.casimirK_bound_of_highest (hx : l.IsKHighest ρ ν x)
       have h_selfAdj : ⟪ρ.E a a (ρ.word w x), z⟫_ℂ = ⟪ρ.word w x, ρ.E a a z⟫_ℂ := by
         simp [hρ.inner_E_left a a]
       rw [hx.E_self_word_eq_smul, hz_wt a, inner_smul_left, inner_smul_right] at h_selfAdj
-      simpa [hw_ne] using h_selfAdj
-    exact ⟨fun a ↦ by rw [h_weight, hz_wt a], hz_high⟩
+      simp_all
+    exact ⟨fun a ↦ by simp_all, hz_high⟩
   -- Pair `T z - e z` with `z`, on which `Ω_K` acts by the scalar `c_K` of its weight.
   have h_pair : ⟪z, T z - (e : ℂ) • z⟫_ℂ = 0 := hz_orth z hzU
   have h_scalar :
@@ -598,8 +594,7 @@ theorem casimirKValue_lowestKType_add_le {A : ℕ} {l : HCParam ε}
     have hab_ne : a ≠ b := ne_of_apply_ne ε hab
     have h_separated : 1000 * (Fintype.card n : ℤ) ^ 3 ≤ |l a - l b| := by
       have h_threshold := hl.gap a b hab
-      rify [gapThreshold] at h_threshold ⊢
-      linarith [A.cast_nonneg (α := ℝ)]
+      grind
     -- The weight of `z` is `Λ + μ` with `μ = e_a - e_b`, and the Casimir bound applies to it.
     let μ : n → ℤ := Pi.single a 1 - Pi.single b 1
     have h_lower : -(Fintype.card n : ℤ) ^ 3 - 2 ≤ l a - l b := by
@@ -922,7 +917,7 @@ theorem New.mem_orthogonal_filtration_of_casimirK {n : Type} [Fintype n] [Decida
       congrArg re (hJ.isKInvariantForm.sum_inner_casimirK h a a)
   have h_le : (l.casimirKValue l.lowestKType + 2 * t) * ∑ i : I, ‖J i a‖ ^ 2 ≤
       θ * ∑ i : I, ‖J i a‖ ^ 2 :=
-    ((hJ.casimirK_bound a ih).trans (by gcongr; exact sub_le_self _ (sq_nonneg _))).trans_eq
+    ((hJ.casimirK_bound a ih).trans (by gcongr; simp)).trans_eq
       h_eigen.symm
   refine orthogonal_le (filtration_mono ((Nat.cast_le (α := ℝ)).1 ?_)) ha_perp
   linarith [le_of_mul_le_mul_right h_le h_pos, t.cast_nonneg (α := ℝ)]
@@ -1008,7 +1003,7 @@ theorem HCParam.IsKHighest.coeffMap_eq_zero [InnerProductSpace ℂ H] {ρ : GlMo
       positivity
     -- as `s < m` the induction hypothesis bounds `f_v' = f_{Y v}` below the barrier's derivative
     calc _ ≤ exp (m * -decay t) * (exp (R + 1 + (s + 1 : ℕ)) * (|D| * ‖ρ Y v‖ + 1)) :=
-          ih _ (by omega) (s + 1) rfl _ hYv_mem t
+          ih _ (by lia) (s + 1) rfl _ hYv_mem t
             ⟨ht_nonneg, ht_lt.le⟩
       _ < exp (m * -decay t) * (exp (R + 1 + (s + 1 : ℕ)) *
           ((growth + 1) * (m * decay t) * (|D| * ‖v‖ + 1))) := by gcongr

@@ -96,11 +96,10 @@ lemma twistedNorm_conj (τ : G →* G) (p : ℕ) {y : G} (hy : τ^[p] y = y) (δ
     induction k with
     | zero => simp [twistedNorm]
     | succ k ih =>
-      have h_factor : τ^[k] (y⁻¹ * δ * τ y) = (τ^[k] y)⁻¹ * τ^[k] δ * τ^[k + 1] y := by
-        rw [iterate_map_mul, iterate_map_mul, iterate_map_inv, Function.iterate_succ_apply]
+      have h_factor : τ^[k] (y⁻¹ * δ * τ y) = (τ^[k] y)⁻¹ * τ^[k] δ * τ^[k + 1] y := by simp
       rw [twistedNorm_succ, twistedNorm_succ, ih, h_factor]
       group
-  rw [h_partial, hy]
+  simp_all
 
 /-- If `τ` maps the subgroup `K` into itself, then the twisted norm of every `δ ∈ K` lies in `K`. -/
 lemma twistedNorm_mem {K : Subgroup G} (τ : G → G) (p : ℕ) (hK : ∀ k ∈ K, τ k ∈ K) {δ : G}
@@ -121,8 +120,7 @@ lemma map_twistedNorm {σ : M → M} {τ : Γ → Γ} (e : Γ →* M)
 /-- Splitting off the first factor of the twisted norm, for the monoid endomorphism `τ`. -/
 lemma twistedNorm_succ' (δ : M) : twistedNorm τ (p + 1) δ = δ * τ (twistedNorm τ p δ) := by
   -- The factors after `δ` form the twisted norm of `τ δ`, which is `τ` of the twisted norm of `δ`.
-  have h_tail : twistedNorm τ (p + 1) δ = δ * twistedNorm τ p (τ δ) := by
-    simp [twistedNorm, List.range_succ_eq_map, Function.comp_def, Function.iterate_succ_apply]
+  have h_tail : twistedNorm τ (p + 1) δ = δ * twistedNorm τ p (τ δ) := by simp
   rw [h_tail, map_twistedNorm τ (fun x : M ↦ rfl) p δ]
 
 end TwistedNorm
@@ -260,7 +258,7 @@ lemma bijective_pow_of_ne_one_of_prime_finrank [IsGalois E E']
     orderOf_eq_prime (by rw [← h_card, pow_card_eq_one']) hσ
   refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun i j h_pow_eq ↦ ?_, ?_⟩
   · exact Fin.ext (pow_injOn_Iio_orderOf (by simp [h_order]) (by simp [h_order]) h_pow_eq)
-  · rw [h_card, Nat.card_fin]
+  · simp_all
 
 variable [IsCMField E']
 

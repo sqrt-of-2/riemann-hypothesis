@@ -227,8 +227,7 @@ lemma multihomogeneousIdeal_eq_top_iff {a : T} {c : TestOver A}
       funext i
       change affinePt (B := (ringOf (𝟭 (TestOver A))).obj c)
         (MvPolynomial.aeval x (e.symm (e (.X i)))) = q i
-      rw [AlgEquiv.symm_apply_apply, MvPolynomial.aeval_X]
-      simpa using hx i
+      simp_all
     subst h_pt
     exact ⟨⟨_, (multihomogeneousIdeal_affineToLines_eq_top_iff e _).mp h_top⟩, rfl⟩
   · rintro ⟨⟨ψ, hψ⟩, rfl⟩
@@ -442,7 +441,7 @@ private lemma exists_eq_add_mul_and_sub_derivative_mem {P : StandardEtalePair R}
   obtain ⟨k, hk⟩ := (p.map coeff).binomExpansion (ψ X) (-t)
   simp only [show ψ X + -t = w (root P.f) by simp [hX], eval_w, derivative_map, eval_ψ] at hk
   refine ⟨ψ (derivative p) - k * t, ?_, ?_⟩
-  · linear_combination -hk
+  · grind
   · simpa using m.neg_mem (m.mul_mem_left k ht)
 
 /-- Near the prime `m` of the test ring, the pair `(w, ψ)` lies in `rootPairs P`: `w` is a root of
@@ -551,9 +550,7 @@ private lemma isZariskiLocallyTop_range_rootPairsToProdLine_sup :
   -- Where `ε` is a unit, `f q₁ = f q₂ * (x - y)`, so `(x - y : 1)` is the image of `q`.
   have h_one : f.hom.hom ε = 1 := h_unit.mul_eq_left.mp (h_idem.map _)
   have h_row : f.hom.hom (unimodularRow q).1 = f.hom.hom (unimodularRow q).2 *
-      (f.hom.hom (ψ X) - f.hom.hom (asAlgHom w.val (root P.f))) := by
-    rw [hψ_X, map_add, add_sub_cancel_left, map_mul, ← mul_assoc, ← map_mul f.hom.hom, ← hz,
-      h_one, one_mul]
+      (f.hom.hom (ψ X) - f.hom.hom (asAlgHom w.val (root P.f))) := by grind
   exact .inl ⟨⟨_, h_mem⟩, Prod.ext rfl (affinePt_eq_map _ _ _ h_row)⟩
 
 /-! ### Principal open sets of affine space and standard étale charts -/

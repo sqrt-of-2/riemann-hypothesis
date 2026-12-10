@@ -71,16 +71,27 @@ entry. -/
 abbrev finAdeleMatrix (M : Matrix m n E) : Matrix m n (𝔸f E) := M.map ((↑) : E → 𝔸f E)
 
 lemma finAdeleMatrix_conjTranspose (M : Matrix m n E) :
-    finAdeleMatrix Mᴴ = (finAdeleMatrix M)ᴴ := by aesop
+    finAdeleMatrix Mᴴ = (finAdeleMatrix M)ᴴ := by
+      ext i j v : 3
+      simp_all only [map_apply, conjTranspose_apply, IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
+        IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion_ofCompletion, star_algebraMap_finAdele]
 
 /-- A complex embedding of a CM field commutes with conjugation, hence with the conjugate
 transpose of matrices. -/
-lemma map_conjTranspose (M : Matrix m n E) (φ : E →+* ℂ) : Mᴴ.map φ = (M.map φ)ᴴ := by aesop
+lemma map_conjTranspose (M : Matrix m n E) (φ : E →+* ℂ) : Mᴴ.map φ = (M.map φ)ᴴ := by
+  ext i j : 1
+  simp_all only [map_apply, conjTranspose_apply, map_star_complex, Complex.star_def]
 
 omit [IsCMField E] in
 @[simp]
 lemma finAdeleMatrix_smul (M : Matrix m n E) (a : E) :
-    finAdeleMatrix (a • M) = (a : 𝔸f E) • finAdeleMatrix M := by aesop
+    finAdeleMatrix (a • M) = (a : 𝔸f E) • finAdeleMatrix M := by
+      simp_all only [algebraMap_smul]
+      ext i j v : 3
+      simp_all only [map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, IsDedekindDomain.FiniteAdeleRing.mul_apply,
+        IsDedekindDomain.FiniteAdeleRing.algebraMap_apply,
+        IsDedekindDomain.HeightOneSpectrum.adicCompletion.toCompletion_mul]
+      rfl
 
 /-- The Gram matrix of an adelic combination of rational columns. -/
 lemma gram_finAdeleMatrix_mul_self [Fintype m] [Fintype n] (x : Matrix m n E)
@@ -141,7 +152,7 @@ lemma exists_isKernelExtension {A : Matrix σ P k} {x : Matrix P σ k} (h_det : 
     obtain ⟨d, hd⟩ : v - x *ᵥ C *ᵥ v ∈ colSpan y :=
       hy.ge ⟨sub_mem hv (hL ⟨C *ᵥ v, rfl⟩), h_ker⟩
     have h_sum : x *ᵥ C *ᵥ v + y *ᵥ d = v := add_eq_of_eq_sub' hd
-    exact ⟨C *ᵥ v ⊕ᵥ d, by rw [mulVecLin_apply, fromCols_mulVec_sumElim, h_sum]⟩
+    exact ⟨C *ᵥ v ⊕ᵥ d, by simp_all⟩
   · rintro t ⟨r, hr : x *ᵥ r = y *ᵥ t⟩
     have hr0 : r = 0 := by simpa [mulVec_mulVec, hCx, hCy] using congrArg (C *ᵥ ·) hr
     simpa [hr0, mulVec_mulVec, hl] using congrArg (l *ᵥ ·) hr.symm
@@ -317,8 +328,7 @@ lemma exists_basis_sublatticeDiscriminant (hLH : L * H = 1) (V : Submodule E (σ
   subst s
   obtain ⟨y, a, hy, hV, hm⟩ := exists_sublatticeBasis_eq_finAdeleMatrix_mul hLH V
   refine ⟨y, a, hy, hV, ?_, ?_⟩
-  · rw [← hm]
-    exact isPrimitiveMatrix_mul_sublatticeBasis hLH V
+  · grind
   · have h := sublatticeDiscriminant_sq_mul_genIndex_sq hLH (V := V) (w := a.val) (A := 1)
       (by simpa using hm.symm)
     -- The generalised index of an element of `E` is the absolute value of its norm.
@@ -487,7 +497,7 @@ lemma ideleAbs_det_mul_sqrt_eq_one {s : ℕ} {y : Matrix κ (Fin s) E}
     congr 1
     exact eq_inv_of_mul_eq_one_right (by simp [← prod_mul_distrib, hr_det])
   rw [ideleAbs_det_mkAdelicGL, ha, h_norm, ← mul_pow, Real.sqrt_sq (by positivity)]
-  field_simp
+  grind
 
 /-- Let `r v` make the columns of `y` orthonormal at each infinite place `v`, with embedding `Φ v`.
 Then the Euclidean length of `y c` over all infinite places is that of the vectors `(r v)⁻¹ (Φ v c)`
@@ -668,7 +678,7 @@ lemma exists_inv_sublatticeDiscriminant_pow_le_prod (u : Gf E κ) {T : Submodule
           (card κ + 1) := by
         grw [h_siegel]
         gcongr
-        omega
+        lia
       _ = C ^ s * d ^ (card κ + 1) := by
         rw [hC, hn, mul_pow, ← pow_mul, ← pow_mul, mul_right_comm _ s]
   calc
@@ -724,7 +734,7 @@ lemma tsum_sublatticeDiscriminant_inv_le (u : Gf E κ) (s : ℕ) :
       .ofReal ((200 * (numInfPlaces E * card κ) * rootDiscr E) ^ n) := by
     rw [← ofReal_tsum_of_nonneg h_wt (h_summable.mul_right C), tsum_mul_right]
     grw [h_packing, pow_mul, ← mul_pow]
-    exact le_of_eq (by ring_nf)
+    grind
   have h_term (T : {T : Submodule E (κ → E) // finrank E T + s = card κ}) :
       ∃ X : Fin s → L, (of fun i ↦ (X i).val)ᵀᴴ.mulVecLin.ker = T.val ∧
         (sublatticeDiscriminant u.val.val_inv T.val ^ (card κ + 1))⁻¹ ≤ ∏ i, wt (X i) := by

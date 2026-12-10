@@ -177,7 +177,7 @@ lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) :
   obtain ⟨C, hC⟩ : ∃ C : ℂ, ∀ ϑ : D.Twist,
       (‖Rows.twistFactor j ϑ‖ : ℂ) ^ 2 = C / heckeValueProd j ϑ := exists_norm_twistFactor_sq_eq j
   have hC_ne : C ≠ 0 := fun h ↦ by simpa [h, twistFactor_ne_zero] using hC 1
-  rw [hC, hC, div_div_div_cancel_left₀ _ _ hC_ne]
+  grind
 
 /-- The twisted-to-untwisted Hecke-value ratio is nonzero at every twist. -/
 lemma heckeValueProd_div_ne_zero (j : D.LiftIndex) (ϑ : D.Twist) :
@@ -465,7 +465,7 @@ lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
       grw [h_classes, h_card, card_columnFilling_colsMinus_le, hookNumberMinus_le]
     _ = exp (A / 2 + A + 6 * D.x ^ 999) := by
       simp only [← exp_natCast_mul, ← exp_add]
-      ring_nf
+      grind
     _ ≤ exp (2 * A) := exp_le_exp.2 (by linarith)
 
 /-- Let `c a` be coefficients with `‖σ (c a)‖ ≤ K` and `f a` tuples of forms with

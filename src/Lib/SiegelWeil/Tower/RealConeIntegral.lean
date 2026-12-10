@@ -103,8 +103,7 @@ lemma exists_sq_rpow_mul_one_add_log_sq_le {z : ℝ} (hz : 0 < z) :
     · refine le_add_of_nonneg_of_le (by positivity) ?_
       gcongr
       exacts [log_nonneg h_ge, log_le_self hy.le]
-  calc (y ^ 2) ^ z * (1 + Real.log y ^ 2) ≤ z⁻¹ ^ 2 * 1 + (1 + y) ^ k * (1 + y ^ 2) := by
-        linarith only [h_pow, h_log]
+  calc (y ^ 2) ^ z * (1 + Real.log y ^ 2) ≤ z⁻¹ ^ 2 * 1 + (1 + y) ^ k * (1 + y ^ 2) := by grind
     _ ≤ z⁻¹ ^ 2 * (1 + y) ^ (k + 2) + (1 + y) ^ k * (1 + y) ^ 2 := by
         gcongr
         exacts [one_le_pow₀ h_one, by linarith]
@@ -128,7 +127,7 @@ lemma exists_prod_norm_sq_rpow_le {ι K : Type*} [Fintype ι] [NormedDivisionRin
   rw [← finsetProd_rpow _ _ (by simp) z]
   calc ∏ w, (‖a.val w‖ ^ 2) ^ z ≤ ∏ w, (1 + ‖a.val‖) ^ m * c * (1 + log ‖a.val w‖ ^ 2)⁻¹ := by
         gcongr with w
-        exact h_place w
+        simp_all
     _ = (1 + ‖a.val‖) ^ (m * d) * (c ^ d * ∏ w, (1 + log ‖a.val w‖ ^ 2)⁻¹) := by
         rw [prod_mul_distrib, prod_const, card_univ, mul_pow, ← pow_mul, mul_assoc]
 
@@ -157,7 +156,7 @@ lemma exists_fockMoment_lineTermReal_le (N M : ℕ) :
       ≤ (1 + ‖y‖ₑ) ^ M * fockMoment N (lineTermReal A X β a v) := by grw [h_norm]
     _ ≤ C * fockMoment (N + M) v := by
         rw [lineTermReal]
-        exact h_slice y v
+        grind
 
 /-- The `N`-th moment of the cone integrand at `(k, a)` is `(∏ w, ‖a w‖ ^ 2) ^ z` times the moment
 of the line term at `a` of `k v`: the phases and determinants have modulus `1`. On the right the

@@ -203,7 +203,7 @@ lemma lintegral_classCutoff_mul_sq_le [HasEnoughRootsOfUnity E 5040] [S.IsAdmiss
           ∏ v : NumberField.InfinitePlace E, (card (S.besselSystem v).Index : ENNReal) := by
       gcongr with v
       exact (S.besselSystem v).isCutPair.lintegral_sq_cut_le
-    _ = _ := by rw [card_pi, Nat.cast_prod]
+    _ = _ := by simp
 
 /-- Let `𝔰.G₁` be the complex unitary group of the shape `𝔰`. Let `f` be measurable on the product
 of its copies at the infinite places of the CM field `E`. The integral of `f` is an iterated

@@ -235,7 +235,7 @@ lemma mem_torsionBySet_of_pow_smul_eq_zero_of_torsionClass_inv_mulVec_eq_zero
       simp [-coe_units_inv, RingHom.map_mulVec, invHeckeIsogeny_inv_at_eq_basicCosetRep hw]
     obtain ⟨-, h_inv_entries, -⟩ := basicCosetRep_mem_basicDoubleCoset C
     rw [hv_eq]
-    exact mul_le_mul' ((intValuation_le_pow_iff_mem w.val a 1).mpr (by simpa using ha))
+    exact mul_le_mul' ((intValuation_le_pow_iff_mem w.val a 1).mpr (by grind))
       (v_matrix_mul_le h_inv_entries (fun j _ ↦ h_zero j w.val) i i)
   -- At the other places `v` itself is integral.
   refine mul_le_one' (u.intValuation_le_one a) ?_
@@ -245,13 +245,12 @@ lemma mem_torsionBySet_of_pow_smul_eq_zero_of_torsionClass_inv_mulVec_eq_zero
     have h_below : FinPlace.below (QuadField d₀) u ≠ star (w.val.below (QuadField d₀)) := by
       refine fun h_eq ↦ w.val.isPrime.notMem_of_isCoprime_of_mem h_coprime hb ?_
       have h_mem_iff : betaK d₀ - b ∈ (FinPlace.below (QuadField d₀) u).asIdeal ↔
-          betaK d₀ - b ∈ (star (FinPlace.below (QuadField d₀) w.val)).asIdeal := by
-        rw [h_eq]
+          betaK d₀ - b ∈ (star (FinPlace.below (QuadField d₀) w.val)).asIdeal := by simp_all
       -- `using!`: simp leaves `RingOfIntegers.mapRingHom` where the goal has `algebraMap` between
       -- the rings of integers, which agree only by unfolding
       have h_iff : D.β - b ∈ u.asIdeal ↔ star D.β - b ∈ w.val.asIdeal := by
         simpa [hβ, ↓D.star_beta] using! h_mem_iff
-      exact h_iff.mp hu_mem
+      simp_all
     simpa only [invHeckeIsogeny_inv_mulVec_of_ne hu h_below] using h_zero i u
   · -- `β - b` is a unit at `u`, so `v` is integral there by `hN`.
     simpa [intValuation_eq_one_iff.mpr hu_mem] using hN i u
@@ -512,8 +511,7 @@ lemma exists_factor_of_conj_pow_smul_factors {l n : ℕ} [Fact l.Prime] [CharP k
       ∃ c₁ c₂ : 𝓞 E, c₁ * (D.β - b) ^ n + c₂ * (star D.β - b) ^ n = 1 := h_cop.pow
   -- Bézout: `u ≫ g` is a combination of `u ≫ (D.β - b) ^ n • g` and `u ≫ (star D.β - b) ^ n • g`
   have h_comb :
-      u ≫ ((c₁ * (D.β - b) ^ n + c₂ * (star D.β - b) ^ n) • g) = u ≫ ((1 : 𝓞 E) • g) := by
-    rw [h_bezout]
+      u ≫ ((c₁ * (D.β - b) ^ n + c₂ * (star D.β - b) ^ n) • g) = u ≫ ((1 : 𝓞 E) • g) := by simp_all
   simpa [add_smul, mul_smul, h_conj, h_self, comp_add] using h_comb.symm
 
 omit [IsIsogeny g] in
@@ -531,7 +529,7 @@ lemma eq_of_comp_eq_of_pull_picClass_eq (h_rigid : x'.HasSpanningCoords)
     refine ⟨fun c ↦ (epi_of_epi_left g').left_cancellation _ _ ?_⟩
     -- after `g'`, both sides are `c • g`, by `hj` and the linearity of `g`
     simpa [← assoc, ← hj] using IsLinear.smul_id_comp (f := g) c
-  have hj_one : g' ≫ j = (1 : 𝓞 E) • g := by rw [one_smul, hj]
+  have hj_one : g' ≫ j = (1 : 𝓞 E) • g := by simp_all
   -- by descent along `g'`, it is enough to compare the pairings on the image of `g'`
   have hj_pair : ∀ ⦃T : Over (Spec (CommRingCat.of k))⦄ (u v : T ⟶ x'.groupScheme),
       x'.lineBundle.picClass.pairing u v = x.lineBundle.picClass.pairing (u ≫ j) (v ≫ j) :=
@@ -676,7 +674,7 @@ lemma exists_isTwistedReduction_isIsogeny [IsAlgClosed k] (hπ : Function.Surjec
   have hg_isog : IsIsogeny g :=
     isIsogeny_of_locallyQuasiFinite g
       (locallyQuasiFinite_of_pull_picClass x₀.isProjEmbedding NeZero.out hg_cls) (hg.surjective hπ)
-  exact ⟨x, hx, g, hg, hg_cls, hg_isog⟩
+  grind
 
 end TwistedReduction
 
@@ -843,14 +841,14 @@ lemma exists_apply_eq_conj_pow_smul_of_comp_eq_zero {d₀ : ℕ} [HasQuadSubfiel
   have h_zero : e.torsionPoint ((star D.β - b) ^ M • s) ≫ ψ = 0 := by simp [hs]
   obtain ⟨v, hv⟩ :=
     h_range _ M (pow_smul_conj_pow_smul_eq_zero hβ hb (h_tor_killed s hs)) h_zero
-  exact ⟨⟨v, by rwa [← h_ker_res, hv]⟩, hv⟩
+  grind
 
 /-- A place `w` good for `D` contains `D.β - b` for an integer `b` with `D.β - b` coprime to its
 conjugate. -/
 lemma _root_.New.PEL.IsGoodAt.exists_coprime {w : Ideal (𝓞 E)} (h_good : D.IsGoodAt w) :
     ∃ b : ℤ, D.β - b ∈ w ∧ IsCoprime (D.β - b) (star D.β - b) := by
   obtain ⟨-, p, b, -, -, hb, h_cop, -⟩ := h_good
-  exact ⟨b, hb, h_cop⟩
+  grind
 
 /-- Let the torsion section of `σ t` reduce to zero at the closed point, and let
 `l ^ m B * q ^ dim B` be the same for all subspaces `B` of `k_wⁿ`. If `A' ⊔ span t = A ⊔ span t`,
@@ -883,7 +881,7 @@ private lemma pow_mul_sectionCount_eq_of_sup_span_eq {V : ValuationSubring ℂ} 
     simpa [Φ, SetLike.ext_iff, ht_red, Submodule.mem_span_singleton,
       (algebraMap_ResField_surjective _).exists, comp_add] using
       congrArg (fun B : Submodule (ResField w.val) (D.Index → ResField w.val) ↦ (Φ B).range) h_sup
-  rw [h_fibre A, h_fibre A', h_range]
+  grind
 
 /-- The kernel and rigidity steps of `New.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup`.
 Here `X` is a theta family of the PEL datum `D` of the CM field `E`, `k` is a field,
@@ -1044,7 +1042,7 @@ lemma New.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup {E k : Type} 
       toUnit (map (specMap π) (specOver k k)) ≫ e.fullStructure.torsionPoint s = 0 := by
     rw [hσ_range]
     obtain ⟨-, h_exists_zero, -⟩ := exists_param_pow_card_eq_zero h_good e.fullStructure hx₀
-    exact h_exists_zero
+    simp_all
   -- The reduced isogenies `g B` all have multiplier `l ^ m ⊥ = q ^ n`: a factor `q ^ dim B` from
   -- `ψ B` and `l ^ m B = q ^ (n - dim B)` from Frobenius.
   have h_split (B : Submodule (ResField w.val) (D.Index → ResField w.val)) :

@@ -297,8 +297,7 @@ lemma gridSpace_subdiag (j : ℕ) :
   have h_neg :
       negCount (D.gridSigns true 0 j (j + 1)) = negCount (D.gridSigns false 0 (j + 1) j) := by
     rw [negCount_gridSigns, negCount_gridSigns]
-    simp only [Bool.toNat_true, Bool.toNat_false]
-    omega
+    grind
   obtain ⟨τ, hτ⟩ := exists_equiv_comp_eq_of_negCount_eq (a := D.gridSigns true 0 j (j + 1))
     (b := D.gridSigns false 0 (j + 1) j) h_card h_neg
   -- both spaces are the diagonal forms `signedSpace` of their signs
@@ -451,7 +450,7 @@ lemma sum {X : Type*} [Fintype X] {f : X → R} (hf : ∀ x : X, IsSumOfRootsOfU
   refine ⟨∑ x : X, s x, ?_, fun c hc ↦ ?_, by simp [Multiset.sum_sum, h_sum]⟩
   · simpa [Multiset.card_sum] using sum_le_card_nsmul univ _ N fun x _ ↦ h_card x
   · obtain ⟨x, -, hx⟩ := Multiset.mem_sum.1 hc
-    exact h_root x c hx
+    grind
 
 open Pointwise in
 /-- Let `z` be a sum of at most `N` roots of unity. If a set contains `0` and all multiples of `a`
@@ -756,15 +755,13 @@ lemma eq_and_le_of_mem_edges {p : GridPath a₀ b₀ a b} {u v : GridNode} (he :
   | @down a b p ih =>
     obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b + 1 ≤ b₀ := p.le_and_le
     rcases mem_insert.1 he with h_last | h_old
-    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
-      simp [ha, hb]
+    · simp_all
     · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
       exact ⟨hu, hv, le_trans (by simp) h_lower, h_step, h_upper⟩
   | @right a b p ih =>
     obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b ≤ b₀ := p.le_and_le
     rcases mem_insert.1 he with h_last | h_old
-    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
-      simp [ha, hb]
+    · simp_all
     · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
       exact ⟨hu, hv, h_lower, h_step, h_upper.trans (by simp)⟩
 
@@ -777,16 +774,16 @@ lemma card_edges (p : GridPath a₀ b₀ a b) : #(p.edges z) + a₀ + b = a + b�
     have h_new : columnEdge z a b ∉ p.edges z := by
       intro he
       obtain ⟨-, -, h_lower, -, -⟩ := eq_and_le_of_mem_edges he
-      exact (Nat.lt_succ_self b).not_ge h_lower.2
+      simp_all
     rw [edges, card_insert_of_notMem h_new]
-    omega
+    lia
   | @right a b p ih =>
     have h_new : rowEdge z a b ∉ p.edges z := by
       intro he
       obtain ⟨-, -, -, -, h_upper⟩ := eq_and_le_of_mem_edges he
-      exact (Nat.lt_succ_self a).not_ge h_upper.1
+      simp_all
     rw [edges, card_insert_of_notMem h_new]
-    omega
+    lia
 
 /-- Paths in different grids have disjoint edge sets. -/
 lemma disjoint_edges_of_ne {c₀ d₀ c d : ℕ} (p : GridPath a₀ b₀ a b) (q : GridPath c₀ d₀ c d)
@@ -808,7 +805,7 @@ lemma TwoGridPath.card_edges (Γ : TwoGridPath m) : #Γ.edges = 2 * m := by
     ((Γ.half false).disjoint_edges_of_ne (Γ.half true) Bool.false_ne_true)]
   have h₀ := (Γ.half false).card_edges (z := false)
   have h₁ := (Γ.half true).card_edges (z := true)
-  omega
+  lia
 
 namespace Data
 
@@ -823,7 +820,7 @@ lemma card_tuplesOn_edges_le (Γ : TwoGridPath D.m) :
   obtain ⟨z, hz⟩ : ∃ z, (p, q) ∈ (Γ.half z).edges z := by simpa [TwoGridPath.edges] using hpq
   obtain ⟨-, -, -, hp, hq⟩ := GridPath.eq_and_le_of_mem_edges hz
   have hq' : q.2 ≤ (D.m, D.m) := hq.trans ⟨Γ.diagonalIndex_le, le_rfl⟩
-  exact ⟨hp.trans hq', hq'⟩
+  grind
 
 /-- The period of a conjugate form on `Y^j_j` and a form on `Ỹ^j_j` along `U(Y^j_j) → U(Ỹ^j_j)`. The
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th

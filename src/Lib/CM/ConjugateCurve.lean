@@ -135,7 +135,7 @@ lemma exists_conjugate_factor_of_mem {z : ℂ} (hz : z + C'.t ∈ C'.Λ) :
       C'.translatedYThetaCube z = μ ^ 3 * σ (C.translatedYThetaCube C.t) := by
   -- `C'.θ` vanishes at `z` and `C.θ` at `C.t`, where the curve equation
   -- `translatedYThetaCube_sq_add` reads `translatedYThetaCube² = C.σ⁶ ≠ 0`, and likewise for `C'`.
-  have hθz : C'.θ z = 0 := by simpa
+  have hθz : C'.θ z = 0 := by simp_all
   have hθt : C.θ C.t = 0 := by simp [C.two_t_mem]
   have h_z : C'.translatedYThetaCube z ^ 2 = C'.σ z ^ 6 := by
     simpa [hθz] using C'.translatedYThetaCube_sq_add z
@@ -143,18 +143,14 @@ lemma exists_conjugate_factor_of_mem {z : ℂ} (hz : z + C'.t ∈ C'.Λ) :
     simpa [hθt] using congrArg σ (C.translatedYThetaCube_sq_add C.t)
   have hσz : C'.σ z ≠ 0 := by grind [sigma_eq_zero_iff, t_notMem, add_mem_cancel_left]
   have hσt : σ (C.σ C.t) ≠ 0 := by simp [sigma_eq_zero_iff, C.t_notMem]
-  have hGt : σ (C.translatedYThetaCube C.t) ≠ 0 := fun h ↦ hσt (by simpa [h] using h_t.symm)
+  have : σ (C.translatedYThetaCube C.t) ≠ 0 := fun h ↦ hσt (by grind)
   -- With `r`, `q` the ratios of the values of `translatedYThetaCube` and of the sigma functions,
   -- `r² = q⁶`; so `μ = r / q²` has `μ² = q²` and `μ³ = r`.
   set r : ℂ := C'.translatedYThetaCube z / σ (C.translatedYThetaCube C.t) with hr
   set q : ℂ := C'.σ z / σ (C.σ C.t) with hq
-  have h_ratio : r ^ 2 = q ^ 6 := by rw [div_pow, div_pow, h_z, h_t]
+  have h_ratio : r ^ 2 = q ^ 6 := by grind
   have hμ₂ : (r / q ^ 2) ^ 2 = q ^ 2 := by simp [div_pow, h_ratio, field]
-  have hμ₃ : (r / q ^ 2) ^ 3 = r := by simp [pow_succ _ 2, hμ₂, field]
-  have hq₀ : q ≠ 0 := div_ne_zero hσz hσt
-  refine ⟨r / q ^ 2, fun h ↦ hq₀ (by simpa [h] using hμ₂.symm),
-    by simp [hθz, hθt], ?_, by rw [hμ₃, hr, div_mul_cancel₀ _ hGt]⟩
-  rw [hμ₂, map_pow, ← mul_pow, hq, div_mul_cancel₀ _ hσt]
+  grind
 
 /-- Let `σ` be a ring automorphism of `ℂ`, let `C`, `C'` be CM lattices with `C'.a₁ = σ C.a₁`, and
 let `z : ℂ` satisfy `z + C'.t ∉ C'.Λ`. Pulling back the curve coordinates of `z` on `C'` by `σ⁻¹`
@@ -203,7 +199,7 @@ lemma exists_conjugate_point_of_notMem (ha₁ : C'.a₁ = σ C.a₁) {z : ℂ} (
   have hy : σ (C.translatedY (w - C.t)) = C'.translatedY z := by
     simp [translatedY, hx, hwy, ha₁, map_ofNat]
   obtain ⟨hσ_z, hG_z⟩ := C'.sigma_sq_eq_and_translatedYThetaCube_eq z hz
-  obtain ⟨hσ_u, hG_u⟩ := C.sigma_sq_eq_and_translatedYThetaCube_eq (w - C.t) (by simpa using hw)
+  obtain ⟨hσ_u, hG_u⟩ := C.sigma_sq_eq_and_translatedYThetaCube_eq (w - C.t) (by grind)
   exact ⟨w - C.t, C'.θ z / σ (C.θ (w - C.t)), div_ne_zero hθz hθu, (div_mul_cancel₀ _ hθu).symm,
     by simp [hσ_z, hσ_u, hx, field], by simp [hG_z, hG_u, hy, field]⟩
 
@@ -221,7 +217,7 @@ lemma exists_conjugate_point (ha₁ : C'.a₁ = σ C.a₁) (z : ℂ) :
       C'.translatedYThetaCube z = μ ^ 3 * σ (C.translatedYThetaCube u) := by
   by_cases hz : z + C'.t ∈ C'.Λ
   · obtain ⟨μ, hμ, h_values⟩ := exists_conjugate_factor_of_mem (C := C) σ hz
-    exact ⟨C.t, μ, hμ, fun _ ↦ rfl, h_values⟩
+    grind
   · obtain ⟨u, μ, hμ, h_values⟩ := exists_conjugate_point_of_notMem σ ha₁ hz
     exact ⟨u, μ, hμ, fun hθ ↦ absurd (C'.theta_eq_zero_iff.1 hθ) hz, h_values⟩
 
@@ -329,7 +325,7 @@ lemma exists_conj_isogeny_sections :
     simp (disch := fun_prop) [hA_ser, hB_ser, taylorAtZero_monomialSection σ hD, ← rescale_map,
       taylorVia, monomialDeg]
     ring
-  refine ⟨A, hA, B, by simpa [monomialDeg] using hB, ?_, ?_, fun h_zero ↦ ?_, ?_, fun z ↦ ?_⟩
+  refine ⟨A, hA, B, by simp_all, ?_, ?_, fun h_zero ↦ ?_, ?_, fun z ↦ ?_⟩
   · -- The value at 0 is the constant coefficient.
     simpa [thetaQuotient, monomialSection] using congrArg constantCoeff hA_ser
   · simpa [thetaQuotient, monomialSection] using congrArg constantCoeff hB_ser
@@ -352,7 +348,7 @@ lemma conj_isogeny_mul_mem_lattice {l : ℂ} (hl : l ∈ C'.Λ) :
   have hB_l : B l ≠ 0 := by
     rw [← zero_add l, hB_per l hl 0]
     simp [hB_zero, C'.isAppellHumbert_multiplier.ne_zero hl]
-  exact sigma_eq_zero_iff.1 (by simpa [hA_l, hB_l] using h_quot l)
+  exact sigma_eq_zero_iff.1 (by grind)
 
 /-- Let `a` be an isogeny of degree `N` from `C` to `D`, and let the invariants `a₁` of `C'`, `D'`
 be the `σ`-conjugates of those of `C`, `D`. If `σ a` takes the point `t` of order two of `C'` to a
@@ -364,7 +360,7 @@ lemma mul_t_mem_of_conj_isogeny_mul_t_mem (ht : σ a * C'.t ∈ D'.Λ) :
   have hθ_ne : D'.θ (σ a * C'.t) ≠ 0 := by
     simp [theta_eq_zero_iff, add_mem_cancel_left ht, D'.t_notMem]
   have hA_zero : A C'.t = 0 := by simpa [hθ_ne, sigma_eq_zero_iff.2 ht] using h_quot C'.t
-  exact hA_t hA_zero
+  simp_all
 
 end ConjugateIsogeny
 
@@ -419,7 +415,7 @@ lemma exists_galConjugate : ∃ C' : CMLattice d, C'.a₁ = σ C.a₁ := by
     PeriodPair.exists_g₂_g₃_eq
       (by simpa [map_ofNat] using σ.injective.ne (weierstrass_disc_ne_zero C.periodPair))
   obtain ⟨C', -, h_a₁⟩ := C.exists_galConjugate_of_g₂_g₃ σ L hg₂ hg₃
-  exact ⟨C', h_a₁⟩
+  grind
 
 /-- The conjugate curve: a chosen CM lattice whose number `a₁` is `σ C.a₁`, see
 `New.CMLattice.galConjugate_a₁`. -/
@@ -472,7 +468,7 @@ lemma rescale_thetaQuotient_of_conj_isogeny [PrimeSevenModEight d'] {N : ℕ}
       simpa using C'.exists_eq_const_mul_twistedTranslate_theta D' (u := 0) (a := σ a)
         (by simpa using ha₀) (by simpa using C'.comp_mul_mem_sections h_isog D'.theta_mem) hB
         (by simpa using h_zero)
-    obtain rfl : 1 = c := by simpa [hB_zero] using hc 0
+    obtain rfl : 1 = c := by simp_all
     simpa [funext_iff] using hc
   have hθ : taylorAtZero D'.θ = thetaQuotient D σ D' * taylorVia (↑σ) D.θ := by
     simpa [monomialSection] using taylorAtZero_monomialSection σ hD (1, 0, 0)
@@ -529,7 +525,7 @@ lemma thetaQuotient_eq_one (hD : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 
     have h_moduli : ‖ω‖ ^ n = ‖ω‖ ^ 2 := by rw [← norm_pow, h_pow, norm_mul, norm_star, sq]
     exact pow_right_injective₀ (by positivity) hω_norm.ne' h_moduli
   -- This is absurd: `ω = (1 + i√d) / 2` has a nonzero imaginary part.
-  have h_real : ω = star ω := mul_left_cancel₀ hω_ne (by rw [← h_pow, sq])
+  have h_real : ω = star ω := mul_left_cancel₀ hω_ne (by grind)
   simp [ω, quadGen, Complex.ext_iff, NeZero.ne, eq_neg_iff_add_eq_zero] at h_real
 
 /-- If `D.a₁ = σ C.a₁` for an automorphism `σ` of `ℂ` over `K`, the Taylor series at 0 of every
@@ -639,7 +635,7 @@ lemma exists_forall_apply_mul_eq_pow_mul {u u' μ : ℂ} (ha : a ∈ quadInt d)
     refine eq_of_taylorAtZero_eq hG.1 (by fun_prop) ?_
     simp (disch := fun_prop) [hG_ser, hfg, taylorVia, ← rescale_map,
       map_eq_self_of_mem_quadInt σ ha]
-  exact hG_val
+  simp_all
 
 variable {C D} in
 /-- In the situation of `exists_forall_apply_mul_eq_pow_mul` (each section `f` of degree `m` of `D`
@@ -674,8 +670,7 @@ lemma exists_quadInt_of_twistedTranslate_theta_eq_zero {n : ℤ} {s w z : ℂ}
         (C.t + C.t))) :=
     hΛ.1 (zsmul_mem (add_mem hz (sub_mem hz C.two_t_mem)) n)
   refine ⟨b, hb, mul_left_cancel₀ (a := (2 * n ^ 2 : ℂ)) (by simp [hn]) ?_⟩
-  rw [zsmul_eq_mul] at hb_eq
-  linear_combination -hb_eq
+  grind
 
 variable {C D} in
 /-- `sections m` are the theta functions with form `m H` and multiplier `χ^m`;
@@ -721,13 +716,13 @@ lemma eq_one_of_taylorVia_twistedTranslate_theta {n : ℤ} {s w w' c μ : ℂ}
   have h_double (v : ℂ) : s * (2 * n ^ 2 * v) = n * (n * s * v) + n * (n * s * v) := by ring
   rw [h_double, h_double] at h_shift h_origin
   by_cases hp : C.θ (n * (n * s * w)) = 0
-  · have hq : D.θ (n * (n * s * w')) = 0 := by simpa [hp, hμ] using h_plain
+  · have hq : D.θ (n * (n * s * w')) = 0 := by simp_all
     rw [C.twistedTranslate_add_self_apply_zero hp,
       D.twistedTranslate_add_self_apply_zero hq] at h_origin
     simpa using h_origin
   · rw [twistedTranslate_add_self_apply_neg, twistedTranslate_add_self_apply_neg,
       ← h_plain] at h_shift
-    exact (mul_eq_right₀ hp).1 h_shift
+    simp_all
 
 /-- Single-shift Taylor-series conjugacy for the twisted translate of `θ`. Under the transport
 hypotheses of `eq_one_of_taylorVia_twistedTranslate_theta`, if `C.latticeModule` is `2 n² w 𝓞_K`

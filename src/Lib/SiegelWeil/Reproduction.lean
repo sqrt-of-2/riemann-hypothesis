@@ -297,9 +297,7 @@ lemma letterPoly_highestVector_mem_holomorphicData (hO : IsPosFirstOrder s O) {o
     fin_cases c <;> simp [Fin.val_inj, Injective]
   have h_cols (τ : InfinitePlace E) (η : ℤˣ) (i : ℕ) (hi_gt : card {a : n // s a = η} < i)
       (_ : i < card n') : (Pi.single c (κ τ) : ℤˣ → ℕ → ℕ) η i = 0 := by
-    obtain rfl | hη := eq_or_ne η c
-    · rw [Pi.single_eq_same, hκ τ i hi_gt]
-    · rw [Pi.single_eq_of_ne hη, Pi.zero_apply]
+    obtain rfl | hη := eq_or_ne η c <;> simp_all
   refine prod_mem_holomorphicData hO (fun _ ↦ hl)
     (fun τ ↦ isJointHighest_prod_det_pow_staircaseWeight hl_inj h_inj ho_count (Pi.single c (κ τ))
       (h_cols τ)
@@ -371,7 +369,7 @@ lemma realConv_holMinorsPi_eq_zero_of_lift_eq_zero (ho : IsPosFirstOrder s O) [W
   have h_scale : realConv φ ψ = fockInner v₀ v₀ • realConv (holMinorsPi s u) ψ := funext fun y ↦ by
     simp [realConv, coeff, ← integral_const_mul, mul_assoc, mul_left_comm (holMinorsPi s u _)]
   have inner_ne : fockInner v₀ v₀ ≠ 0 := eq_zero_of_modelInner_self.mt (by simp [v₀, hQ₀_ne])
-  exact (smul_eq_zero_iff_right inner_ne).1 (h_scale.symm.trans conv_zero)
+  simp_all
 
 /-- Let the characters `c` and `b` define the theta kernel of a hermitian space `S` of signs `s` and
 the standard definite space of rank `card n'`, let `c` have weight `γ'` and trivial tame part

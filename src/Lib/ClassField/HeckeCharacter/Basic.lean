@@ -91,7 +91,15 @@ variable {E}
 /-- The homomorphism sending a unitary Hecke character of E to its restriction to the finite
 ideles, with values in ℂ^×. -/
 def HeckeChar.finPart : HeckeChar E →* (𝔸f E)ˣ →* ℂˣ :=
-  MonoidHom.mk' (fun χ ↦ Circle.toUnits.comp (χ.val.toMonoidHom.comp finIdeleIncl)) (by aesop)
+  MonoidHom.mk' (fun χ ↦ Circle.toUnits.comp (χ.val.toMonoidHom.comp finIdeleIncl)) (by
+    intro a b
+    simp_all only [Subgroup.coe_mul, ContinuousMonoidHom.coe_toMonoidHom]
+    obtain ⟨val, property⟩ := a
+    obtain ⟨val_1, property_1⟩ := b
+    simp_all only
+    ext x : 2
+    simp_all only [MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply, ContinuousMonoidHom.mul_apply,
+      Circle.toUnits_apply, Circle.coe_mul, Units.mk0_mul, Units.val_mul, Units.val_mk0, MonoidHom.mul_apply])
 
 /-- The value of the Hecke character χ at the local idele given by the chosen uniformiser at the
 finite place w. -/
@@ -274,7 +282,7 @@ theorem exists_eq_mul_star {K : Type*} [Field K] [StarRing K] {j : K} (hj_ne : j
     (hj_star : star j = -j) {a : K} (ha_norm : a * star a = 1) :
     ∃ b : K, b ≠ 0 ∧ b = a * star b := by
   by_cases h_one_add : 1 + a = 0
-  · exact ⟨j, hj_ne, by linear_combination (-a) * hj_star + j * h_one_add⟩
+  · grind
   · exact ⟨1 + a, h_one_add, by simp [mul_add, ha_norm, add_comm]⟩
 
 /-- Hilbert's Theorem 90 for the ideles: every `u` with `u ū = 1` is `y / ȳ` for an idele `y`. -/
@@ -291,7 +299,7 @@ lemma divStar_surjective : Function.Surjective (divStar : (𝔸 E)ˣ →ₜ* uni
   choose b hb_ne hb using h_circle
   let z : (𝔸 E)ˣ := .mkOfMulEqOne (b, 1) (fun τ ↦ (b τ)⁻¹, 1)
     (Prod.ext (funext fun τ ↦ mul_inv_cancel₀ (hb_ne τ)) (one_mul 1))
-  have h_finite : (1 : 𝔸f E) = (w : 𝔸 E).snd * star 1 := by rw [hy, star_one, one_mul]
+  have h_finite : (1 : 𝔸f E) = (w : 𝔸 E).snd * star 1 := by simp_all
   have h_z_eq : (z : 𝔸 E) = (w : 𝔸 E) * star (z : 𝔸 E) := Prod.ext (funext hb) h_finite
   refine ⟨z * finIdeleIncl y, ?_⟩
   rw [map_mul, divStar_eq_of_eq_mul_star h_z_eq, hw, div_mul_cancel]
@@ -409,7 +417,7 @@ residue field at `w`. -/
 lemma isUnit_reduceAt_unitary (h : (u : 𝔸 E).snd ∈ Ô E) (w : FinPlace E) :
     IsUnit (reduceAt w ⟨(u : 𝔸 E).snd, h⟩) := by
   rw [← val_reduceU1 w (mem_integralU1_empty_of_snd_mem_Ô h)]
-  exact Units.isUnit _
+  simp
 
 /-- Every complex embedding `φ` of `E` sends an element `γ` of `E` with `γ γ̄ = 1` to the unit
 circle. -/
@@ -490,7 +498,7 @@ lemma eq_of_mem_integralU1 {f g : unitary (𝔸 E) → ℂ} (hS : ∀ w : FinPla
     rw [finprod_tame_eq_prod_reduceU1 u hS h_int]
     refine Finset.prod_eq_one fun w hw ↦ ?_
     rw [val_reduceU1, reduceAt_eq_one_of_mem_integralU1 hu hw, map_one]
-  rw [h_eq u h_int, h_tame, mul_one]
+  simp_all
 
 namespace HasWeight
 
@@ -613,7 +621,7 @@ lemma exists_hasWeight_of_prod_eq_one (hS : ∀ w : FinPlace E, w ∉ S → ψ w
     -- At `u`, `χ` is `θ`, which is the formula.
     exact congrArg Units.val (hχ ⟨u, mem_integralU1_empty_of_snd_mem_Ô hu⟩)
   obtain ⟨μ, hμ, -⟩ := exists_hasWeight (e := e) ((coeHom ℂ).comp χ) h_rat_ℂ hS h_formula
-  exact ⟨μ, hμ⟩
+  grind
 
 /-- For a finite set S of finite places, the group of pairs (μ, ψ): μ a character of U(1)(𝔸) of
 weight 0 with tame part ψ, and ψ trivial outside S. -/
@@ -717,8 +725,7 @@ lemma finite_setOf_hasWeight (e : InfinitePlace E → ℤ)
     {μ : AutChar E | μ.HasWeight e ψ}.Finite := by
   -- Division by one such character `ν` gives characters of weight `0` and trivial tame part.
   obtain h_empty | ⟨ν, hν⟩ := {μ : AutChar E | μ.HasWeight e ψ}.eq_empty_or_nonempty
-  · rw [h_empty]
-    exact Set.finite_empty
+  · simp_all
   have h_quot (μ : {μ : AutChar E | μ.HasWeight e ψ}) :
       (μ.val * ν⁻¹, 1) ∈ tameChars (∅ : Finset (FinPlace E)) :=
     ⟨by simpa using HasWeight.mul μ.prop (HasWeight.inv (h := hν)), fun _ _ ↦ rfl⟩
@@ -753,7 +760,7 @@ lemma HasWeight.exists_pow_eq_prod (h : μ.HasWeight e ψ) (hu : (u : 𝔸 E).fs
       (isUnit_reduceAt_unitary z hz_int w).ne_zero (reduceAt_eq_zero.mpr h_lt)
     have hz_snd : (z : 𝔸 E).snd = (u : 𝔸 E).snd ^ H.index * ((γ : E) : 𝔸f E) := by
       simp [hz_eq, ← hγ, mul_comm]
-    rwa [hz_snd] at h_val
+    grind
   · -- μ(z) is the archimedean monomial, μ(g) = 1, and z and γ have the same archimedean part.
     have h_arch : (μ.val z : ℂ) = ∏ v, (z : 𝔸 E).fst v ^ e v :=
       eq_of_mem_integralU1 (fun w hw ↦ by simpa [T] using hw) h.apply_eq z hz

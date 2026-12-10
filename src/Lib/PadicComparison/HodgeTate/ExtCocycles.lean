@@ -152,18 +152,16 @@ def extension : ShortComplex (AbFunctor C) where
             G.map g (G.map f y + D.component f x) + D.component g (F.map f x)
           rw [G.map_comp, D.cocycle_comp, (G.map g).hom.map_add]
           exact (add_assoc _ _ _).symm
-        · change F.map (f ≫ g) x = F.map g (F.map f x)
-          rw [F.map_comp]
-          rfl }
+        · simp }
   X₃ := F
   f :=
     { app _ := ofHom (AddMonoidHom.inl ..)
       naturality _ _ f := by
         ext y
         · change G.map f y = G.map f y + D.component f 0
-          rw [(D.component f).hom.map_zero, add_zero]
+          simp
         · change 0 = F.map f 0
-          exact (F.map f).hom.map_zero.symm }
+          simp }
   g :=
     { app _ := ofHom (AddMonoidHom.snd ..)
       naturality _ _ _ := by
@@ -290,16 +288,14 @@ noncomputable def contraction : ExteriorAlgebra T M →ₛₗ[a] ExteriorAlgebra
     ExteriorAlgebra.map (LinearMap.snd T' T' M') ∘
       CliffordAlgebra.contractLeft (LinearMap.fst T' T' M') ∘ exteriorMap φ
   map_add' x y := by
-    dsimp only [Function.comp_apply]
-    rw [(exteriorMap φ).map_add, map_add, map_add]
+    simp
   map_smul' r x := by
-    dsimp only [Function.comp_apply]
-    rw [exteriorMap_smul, map_smul, map_smul]
+    simp
 
 @[simp]
 lemma contraction_one : contraction φ 1 = 0 := by
   dsimp only [contraction, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply]
-  rw [(exteriorMap φ).map_one, contractLeft_one, map_zero]
+  simp
 
 /-- For semilinear φ: M→T'×M', the map of exterior algebras ΛM→ΛM' induced by the second
 component M→M' of φ. -/
@@ -324,7 +320,7 @@ lemma contraction_ι_mul (m : M) (x : ExteriorAlgebra T M) :
   dsimp only [contraction, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply]
   rw [(exteriorMap φ).map_mul, exteriorMap_iota, contractLeft_ι_mul, map_sub, map_smul, map_mul,
     ExteriorAlgebra.map_apply_ι, map_snd_exteriorMap]
-  rfl
+  simp
 
 /-- The graded Leibniz rule for `contraction φ` along the ring map `exteriorMapSnd φ`. The sign
 when the contraction passes `x` comes from the grade involution `exteriorMap s`, induced by the

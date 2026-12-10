@@ -213,7 +213,7 @@ lemma sq_le_pow_mul_firstMinimum (h_size : HasDeepLevelSizes D n A L N β m)
     simp [NeZero.pos]
   calc m ^ 2
     _ = m ^ (3 * card n + 2) * (m⁻¹ ^ 2 / m) ^ card n := by
-      rw [show m⁻¹ ^ 2 / m = (m ^ 3)⁻¹ by field, inv_pow, ← pow_mul, pow_add]
+      rw [show m⁻¹ ^ 2 / m = (m ^ 3)⁻¹ by grind, inv_pow, ← pow_mul, pow_add]
       field
     _ ≤ m ^ (3 * card n + 2) * V.firstMinimum := by grw [← h_large, const_le]
 
@@ -256,7 +256,7 @@ lemma integral_typeKernelMajorant_le :
   calc ∫ u : GInf D.E s, ∏ w, factor w (u w)
     _ = ∏ w, ∫ g : USign s, factor w g := integral_fintype_prod_volume_eq_prod factor
     _ ≤ C ^ D.f := (prod_le_prod₀ (fun w _ ↦ by positivity [formalDegree_pos (h_gap w)])
-      fun w _ ↦ (tail w).right).trans_eq (by rw [prod_const, card_univ])
+      fun w _ ↦ (tail w).right).trans_eq (by simp)
     _ ≤ m / (16 * β) / (β ^ N * (2 * β) ^ (3 * A)) ^ D.f := h_size.pow_places_le_div
 
 /-- The kernel `typeKernel l s` varies slowly. Let the parameters `l w` have large gaps for `4 A`
@@ -283,7 +283,7 @@ lemma norm_typeKernel_inv_mul_sub_le {u : GInf D.E s} (hu : dist u 1 ≤ m⁻¹ 
       _ ≤ ∏ w, (2 / ‖(g w : Matrix n n ℂ)‖) ^ (4 * A) := by
         gcongr with w
         exact norm_dsCoeff_le_pow (h_gap w) le_add_self (g w)
-      _ = decay g ^ 2 := by simp only [decay, ← prod_pow, ← pow_mul]; ring_nf
+      _ = decay g ^ 2 := by simp only [decay, ← prod_pow, ← pow_mul]; grind
   have lipschitz : ‖ψ (u⁻¹ * z) - ψ z‖ ≤ β * (β * m⁻¹ ^ 2) :=
     norm_prod_conj_dsCoeff_inv_mul_sub_le n A h_gap hl h_size.rank_pow_le h_size.places_le hu z
   have ψ_sub_le : ‖ψ (u⁻¹ * z) - ψ z‖ ≤ (decay (u⁻¹ * z) + decay z) * (β / m) := by
@@ -299,8 +299,8 @@ lemma norm_typeKernel_inv_mul_sub_le {u : GInf D.E s} (hu : dist u 1 ≤ m⁻¹ 
   calc ‖typeKernel l s (u⁻¹ * z) - typeKernel l s z‖
     _ = deg * ‖ψ (u⁻¹ * z) - ψ z‖ := by
       rw [kernel_eq, kernel_eq, ← mul_sub, norm_mul, Complex.norm_of_nonneg deg_pos.le]
-    _ ≤ deg * ((decay (u⁻¹ * z) + decay z) * (β / m)) := by gcongr
-    _ = _ := by rw [majorant_eq, majorant_eq, ← mul_add, mul_assoc]
+    _ ≤ deg * ((decay (u⁻¹ * z) + decay z) * (β / m)) := by simp_all
+    _ = _ := by grind
 
 /-- High in a cusp a form is at most half of its bound. Assume the size conditions
 `HasDeepLevelSizes D n A L N β m`, and let the parameters `l w` have large gaps for `4 A` and
@@ -341,7 +341,7 @@ lemma norm_le_half_of_firstMinimum_lt {y : G D.E s → ℂ} (hy : V.IsForm (type
       rw [integral_mul_const, integral_add shift_int major_int, integral_mul_left_eq_self major,
         two_mul]
     _ ≤ 2 * (m / (16 * β)) * (β / m) * S := by gcongr
-    _ = S / 8 := by field
+    _ = S / 8 := by grind
     _ ≤ S / 2 := by linarith
 
 end KernelMajorant
@@ -473,8 +473,7 @@ lemma norm_dsKernel_mul_pow_le {l : HCParam s} (h_gap : l.HasLargeGap (4 * A))
       grw [kernel_le, norm_le, mul_assoc ρ, ← sq, hω, hβ]
     _ = l.formalDegree * (2 / ρ) ^ (2 * A) * (2 * β) ^ (3 * A) := by
       simp only [pow_mul, mul_assoc, ← mul_pow]
-      congr 2
-      field
+      grind
 
 /-- Let the parameters `l w` have large gaps for `4 A`, so that their formal degrees are positive,
 and let `ω` be a real point, with a component `ω w` in `U(s ⊕ᵥ 1)` at each infinite place `w`. Pair

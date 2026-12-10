@@ -155,7 +155,7 @@ private lemma norm_neg_mul_cpow_le_rpow_of_norm_le_one (ha : ∀ v : FinPlace K,
   grw [norm_neg, norm_mul_le, ha, one_mul, norm_cpow_le, ht]
   · -- `‖q ^ (-s)‖ = q ^ (-s)` for the positive real `q`.
     simp
-  · exact mod_cast v.one_lt_q.le
+  · simp
 
 /-- For `‖a v‖ ≤ 1` and real `s ≥ 1`, the term `-(a v * q ^ (-s))` has norm at most `1 / q`. -/
 private lemma norm_neg_mul_cpow_le_inv_of_norm_le_one (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1)
@@ -191,7 +191,7 @@ lemma norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one (ha : ∀ v : FinP
     grw [norm_log_one_add_sub_self_le (h_half.trans_lt (by norm_num)),
       ← sub_le_sub_left h_half, h_inv, hq.minFac_eq]
     ring_nf
-    linarith [sq_nonneg (v.q : ℝ)⁻¹]
+    simp
   · -- Nothing is subtracted, `‖log (1 + w)‖ ≤ 2 / q` and `minFac q ^ 2 ≤ q`.
     have h_sq : ((v.q.minFac : ℝ) ^ 2) ≤ v.q :=
       mod_cast Nat.minFac_sq_le_self (zero_lt_one.trans v.one_lt_q) hq
@@ -239,15 +239,13 @@ lemma eulerProd_eq_exp (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
 the logarithms of the Euler factors `1 - a v * q ^ (-s)`. -/
 lemma eulerProd_eq_exp_neg_tsum_log_of_norm_le_one (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
     eulerProd a s = exp (-∑' v : FinPlace K, Complex.log (1 + -(a v * v.q ^ (-s : ℂ)))) := by
-  obtain ⟨h_eq, -, -⟩ := eulerProd_eq_exp ha hs
-  exact h_eq
+  simp_all
 
 /-- For `‖a v‖ ≤ 1` and real `s > 1`, the logarithms of the Euler factors `1 - a v * q ^ (-s)` are
 summable over the primes `v`. -/
 lemma summable_log_one_add_neg_mul_cpow_of_norm_le_one (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1)
     (hs : 1 < s) : Summable fun v : FinPlace K ↦ Complex.log (1 + -(a v * v.q ^ (-s : ℂ))) := by
-  obtain ⟨-, h_sum, -⟩ := eulerProd_eq_exp ha hs
-  exact h_sum
+  simp_all
 
 /-- If `‖a v‖ ≤ 1` for all primes `v` of `K` and `s > 1` is real, the Euler product
 `∏ v, (1 - a v * q ^ (-s))⁻¹` converges unconditionally to `New.eulerProd a s`. -/
@@ -590,9 +588,7 @@ lemma hasPrimeDensity_card_degree_one (L : Type*) [Field L] [NumberField L] [Alg
       exact ⟨rfl, h_q_eq.symm⟩
     -- On `S` every term is the same, since `w.q = v.q` there.
     have h_term (w : S) : ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ) =
-        ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ) := by
-      obtain ⟨w, -, hw_q⟩ := w
-      rw [hw_q]
+        ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ) := by grind
     -- Only the `w ∈ S` contribute to the sum over the primes above `v`.
     have h_support : Function.support (fun w : (fun w : FinPlace L ↦ w.below K) ⁻¹' {v} ↦
         ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ)) ⊆
@@ -600,10 +596,9 @@ lemma hasPrimeDensity_card_degree_one (L : Type*) [Field L] [NumberField L] [Alg
       have hq : (w : FinPlace L).q.Prime := of_not_not fun hq ↦ by simp [hq] at hw
       ⟨⟨w, h_prime w w.property hq⟩, rfl⟩
     calc ite v.q.Prime (c * S.ncard) 0 * (v.q : ℂ) ^ (-s : ℂ)
-        = S.ncard • (ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ)) := by
-          by_cases hq : v.q.Prime <;> simp [hq, mul_left_comm, mul_assoc]
+        = S.ncard • (ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ)) := by grind
       _ = ∑' w : S, ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ) := by
-          rw [tsum_congr h_term, tsum_const, Nat.card_coe_set_eq]
+          simp_all
       _ = _ := (Set.inclusion_injective hS).tsum_eq h_support
   exact (hs.tsum_fiberwise fun w : FinPlace L ↦ w.below K).congr_fun h_fiber
 

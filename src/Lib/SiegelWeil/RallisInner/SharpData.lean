@@ -192,7 +192,7 @@ lemma inf_supportedOn_le :
   have h_zero : weilMatrixCoeff b φ φ (1, 1 * k) = 0 := by
     rw [hF.weilMatrixCoeff_integrated_mul 0 vacVector 1 (one_mem _) (stdLevel_le_localLevel k_int)]
     simp [h_not]
-  exact h_ne (by rw [mul_one, ← h_zero, one_mul])
+  simp_all
 
 /-- Let `b` have a weight and a tame part. If `F` is sharp, a vacuum off `S₀`, then `b ∘ det` is
 trivial on the integral points supported on the places of `S₀ᶜ` and their conjugates. -/
@@ -708,7 +708,7 @@ lemma SiegelWeil.IsSharpFn.isSharp (hΨ : IsSharpFn S T b 𝔪 J Ψ)
       star Ψ ⬝ᵥ Ψ / card (m × n → 𝔪.ResidueRing) := by
     simp [vacuumDatum, ← h_curry, ↓ isConjDisjoint_places, ↓ dataInner_schrodingerOp,
       ↓ localInner_liftFn]
-  refine ⟨?_, (vacuumDatum S T 𝔪 Ψ).property, fun B v hB ↦ ?_, fun g g_off ↦ ?_, by rw [h_norm],
+  refine ⟨?_, (vacuumDatum S T 𝔪 Ψ).property, fun B v hB ↦ ?_, fun g g_off ↦ ?_, by simp_all,
     fun v ↦ hn.imp_right fun ⟨w⟩ ↦ ?_⟩
   · open scoped ComplexOrder in simp [h_norm, dotProduct_star_self_eq_zero, hΨ.ne_zero]
   · -- a vacuum off `𝔪 𝔪̄`
@@ -801,7 +801,7 @@ lemma glMultiplier_singleGL_uniformizer_zpow (z : ℤ) :
   let g : GL Unit (LocField w) := diagGL fun _ ↦ uniformizer w ^ z
   let y : GL Unit (LocField w) := diagGL fun _ ↦ uniformizer w ^ (-z).toNat
   have h_pow (i : ℕ) : (uniformizer w).val ^ i ∈ LocInt w :=
-    (LocInt w).pow_mem ((v_uniformizer w).trans_le (by decide)) i
+    (LocInt w).pow_mem ((v_uniformizer w).trans_le (by simp)) i
   have h_sat : IsSaturating (LocInt w).matrix ((singleGL w g).map (evalAt w)) y := by
     -- The witnesses are `l = y⁻¹ - g` and `m = 1` in `y⁻¹ = l + m g`.
     refine ⟨?_, ?_, _, ?_, 1, ?_, eq_add_of_sub_eq rfl⟩
@@ -817,10 +817,7 @@ lemma mem_localIntGL_unit_iff (g : GL Unit (LocField w)) :
   have h_ne : v g.val.det ≠ 0 := by simp [-det_unique, GeneralLinearGroup.det_ne_zero]
   rw [← WithZero.exp_eq_one, WithZero.exp_log h_ne]
   refine mem_intGL_iff_det.trans ⟨And.right, fun hv ↦ ⟨?_, hv⟩⟩
-  intro i j
-  cases i
-  cases j
-  simpa only [Matrix.det_unique] using hv.le
+  simp_all
 
 variable {l : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
 
@@ -977,7 +974,7 @@ lemma vacuumSum_pair {k : ℕ} (hν : ν.HasWeight l ψ) (hψ : ψ w = 1) (hψ_s
   have h_level : localLevel Unit ({w, star w} : Set (FinPlace E)) = localLevel Unit {w} :=
     Subgroup.ext fun g ↦ by simp [mem_localLevel]
   rw [vacuumSum_eq_tsum h_unram (2 * k) (r := fun γ : ι ↦ (r γ).val)
-    (fun γ ↦ supportedOn_mono (by simp) (r γ).property) (by rwa [h_level]), h_sum.tsum_eq]
+    (fun γ ↦ supportedOn_mono (by simp) (r γ).property) (by simp_all), h_sum.tsum_eq]
 
 omit [DecidableEq m] in
 /-- The Euler product in rank one. Let `ν` have weight `l` and tame part `ψ`, trivial off the set
@@ -997,7 +994,7 @@ theorem vacuumSum_eq_L_div_eulerProd {k : ℕ} (hν : ν.HasWeight l ψ) {S : Se
   let D : Set (FinPlace E) := S.conjClosure
   have hD_star (w : FinPlace E) : star w ∈ Dᶜ ↔ w ∈ Dᶜ := by simp [D, and_comm]
   have hψ_off (w : FinPlace E) (hw : w ∈ Dᶜ) : ψ w = 1 := hψ w fun h ↦ hw (.inl h)
-  have hk_real : 1 < (k : ℝ) := by exact_mod_cast hk
+  have hk_real : 1 < (k : ℝ) := by simp_all
   let a : FinPlace E → ℂ := heckeCoeff ν⁻¹.baseChange.finPart D
   let ε : FinPlace E → ℂ := Dᶜ.indicator placeSign
   have ha (w : FinPlace E) : ‖a w‖ ≤ 1 := hν.inv.isHeckeOfType.norm_heckeCoeff_le w

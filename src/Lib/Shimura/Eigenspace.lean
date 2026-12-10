@@ -216,7 +216,7 @@ private noncomputable def semilinearPairing (W : ModuleCat ℚ_[ℓ]) :
         { toFun φ := φ x
           map_add' _ _ := rfl
           map_smul' _ _ := rfl }
-      map_add' x y := by ext φ; exact map_add φ x y
+      map_add' x y := by ext φ; simp
       map_smul' a x := by
         ext φ
         simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, smul_eq_mul,
@@ -692,9 +692,7 @@ lemma aeval_heckePoly_eq_zero_of_isEigenQuotient
     rw [mul_smul, cast_smul_eq_zsmul, h_rep, ← map_pow (matrixRep r), hF_gal, h_eigenvalue,
       ← hF_hecke _ (w, j), ← map_zsmul]
   rw [← map_sum, congrArg (F n) (h_inj n (l w) ?_), map_zero]
-  have hs_t : IsFrob A (t ^ f) s⁻¹ := by
-    rw [← hq]
-    exact hs
+  have hs_t : IsFrob A (t ^ f) s⁻¹ := by simp_all
   simpa only [map_sum, map_smul_of_tower, hT_pull, sum_filter, smul_sum, smul_ite, smul_zero,
     sum_comm, sum_ite_eq, Finset.mem_range_succ_iff, finrank_fintype_fun_eq_card, Fintype.card_fin,
     (finrank_le _).trans_eq, ↓reduceIte, map_zero, reduceNegSucc, Nat.cast_pow, inv_inv] using

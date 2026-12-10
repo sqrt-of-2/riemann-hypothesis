@@ -71,7 +71,7 @@ def frobEnd : U ⟶ U where
     have h_hom : f ≫ ofHom (frobPow (hU_char Y (U.map f x)) j) =
         ofHom (frobPow (hU_char X x) j) ≫ f :=
       CommRingCat.hom_ext <| RingHom.ext fun b ↦ (map_pow f.hom b (p ^ j)).symm
-    rw [h_hom]
+    simp_all
 
 /-- The absolute Frobenius acts trivially on ℓ-adic cohomology. Let p = 0 in every ring B in which
 U has a point (`hU_char`). Then the endomorphism `New.Variety.ellAdicCohom.frobEnd` of U, which
@@ -86,7 +86,7 @@ lemma ellAdicPull_frobEnd (hU_char : ∀ B : CommRingCat, U B → (p : B) = 0) (
     { app A := ⟨ofHom (frobPow (hU_char _ A.val) j)⟩
       naturality _ _ _ := by
         ext
-        exact (map_pow ..).symm }
+        simp }
   -- it acts trivially on the coefficients, since it fixes every prime ideal
   have h_coef : Functor.whiskerRight η (ellAdicCoeff (ℓ := ℓ)) ≫ 𝟙 _ = 𝟙 _ := by
     ext A ⟨⟨y⟩⟩
@@ -365,7 +365,6 @@ lemma galoisAction_eq_one_of_inertia {g : Γ} (hg : g ∈ inertiaGroup Γ A) :
   simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.val_zero, Fin.val_one,
     pow_zero, pow_one, inv_inv, op_id, map_one, one_apply_eq_self, neg_smul, one_smul] at h
   rw [(ellAdicCohom R Ω n).map_id, ModuleCat.id_apply, ModuleCat.id_apply, neg_add_eq_zero] at h
-  rw [one_apply_eq_self]
-  exact h.symm
+  grind
 
 end New.Variety.ellAdicCohom

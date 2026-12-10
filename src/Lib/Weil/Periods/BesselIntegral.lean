@@ -97,9 +97,7 @@ private lemma exists_matrix_eq_ite_of_sub_one_lowers (w : ι → ℤ) (q : 𝔸 
       ((n - 1) * Z.map toAdele) i k := by
     rw [Matrix.mul_apply]
     refine Finset.sum_congr rfl fun l _ ↦ ?_
-    by_cases h : w i < w l
-    · rw [dite_eq_left h, Matrix.map_apply]
-    · rw [dite_eq_right h, hn i l h, zero_mul, zero_mul]
+    simp_all
   rw [← h_sum]
   exact wf.fix_eq (step k) i
 
@@ -120,7 +118,7 @@ private lemma exists_unitriangular_mul_map_mem_matrix (w : ι → ℤ) {A : Set 
     (hZ i k).trans (ite_eq_left h)
   have Z_det : IsUnit Z.det := by
     rw [det_eq_one_of_unitriangular Z_tri]
-    exact isUnit_one
+    simp
   obtain ⟨r, rfl⟩ : IsUnit Z := (isUnit_iff_isUnit_det Z).mpr Z_det
   refine ⟨r, mem_agreeWithOneOn.mpr Z_tri, fun i k ↦ ?_⟩
   have h_entry_eq : (n * (r : Matrix ι ι E).map toAdele) i k =
@@ -136,7 +134,7 @@ private lemma exists_unitriangular_mul_map_mem_matrix (w : ι → ℤ) {A : Set 
       · simp [Z_tri l k (h.trans hl.le), Matrix.one_apply_ne (show l ≠ k by lia)]
       · simp [hn i l hl]
     simp [h_sub_one_mul_eq_zero, apply_ite, Matrix.one_apply]
-  · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (hq _))
+  · simp_all
 
 /-- A rational unitary element `β : U V.J` whose underlying matrix is
 `unitriangular` for `fun i : ι ↦ -Y.gradeOf i` lies in `Y.besselGroup` after
@@ -177,7 +175,7 @@ private lemma exists_compact_cover_unipotent :
     intro i l h_not_lt
     have h_grade : Y.gradeOf i < Y.gradeOf l + 1 := by
       have : -Y.gradeOf l ≤ -Y.gradeOf i := not_lt.mp h_not_lt
-      omega
+      lia
     exact Y.mem_unipotent.mp (inv_mem m_unipotent) i l h_grade
   obtain ⟨r, hr, r_mem⟩ := exists_unitriangular_mul_map_mem_matrix w hq _ m_inv_raises
   obtain ⟨β, β_mem, β_uni⟩ := exists_unitriangular_mul_mem_K m ⟨r, hr⟩ r_mem
@@ -270,9 +268,7 @@ lemma exists_ratCoordMatrix_eq_eichlerMap (x y : ι → 𝔸 E) (k : ℤ)
       star z ⬝ᵥ J *ᵥ x = 0 := by
     rw [dotProduct_mulVec, dotProduct]
     refine Finset.sum_eq_zero fun a _ ↦ ?_
-    by_cases ha : Y.gradeOf a ≤ 0 ⊔ k
-    · rw [hx a ha, mul_zero]
-    · rw [h_vecMul, Pi.star_apply, hz a ha, star_zero, zero_mul, zero_mul]
+    by_cases ha : Y.gradeOf a ≤ 0 ⊔ k <;> simp_all
   have h_iso : star x ⬝ᵥ J *ᵥ x = 0 :=
     orth_x x fun a _ ↦ hx _ (by rw [gradeOf_stringReversal]; omega)
   have h_orth : star y ⬝ᵥ J *ᵥ x = 0 :=
@@ -319,7 +315,7 @@ private lemma besselRow_mul_of_mem_unipotent {q : Type*} (v : q ↪ {l : ι // Y
     {n m : G E ε} (hn : n ∈ Y.unipotent) (hm : m ∈ Y.unipotent) :
     Y.besselRow v (n * m) = Y.besselRow v n + Y.besselRow v m := by
   funext p
-  have h := Y.degreePart_ratCoordMatrix_mul (by decide : (0 : ℤ) < 1)
+  have h := Y.degreePart_ratCoordMatrix_mul (by simp : (0 : ℤ) < 1)
     (Y.mem_unipotent.mp hn) (Y.mem_unipotent.mp hm)
   have h_ne : (v p.1 : ι) ≠ Y.indexEquiv (.inl p.2) :=
     ne_of_apply_ne Y.gradeOf (by simp [(v p.1).property])
@@ -339,7 +335,7 @@ private lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype 
   funext ⟨j, x'⟩
   -- There is at most one index of grade `1`, as the grades `s - 1 - 2 i` of the string differ.
   have string_grade_inj (a₁ : Fin s) (h₁ : (s : ℤ) - 1 - 2 * (a₁ : ℕ) = 1) (a₂ : Fin s)
-      (h₂ : (s : ℤ) - 1 - 2 * (a₂ : ℕ) = 1) : a₁ = a₂ := Fin.ext (by omega)
+      (h₂ : (s : ℤ) - 1 - 2 * (a₂ : ℕ) = 1) : a₁ = a₂ := Fin.ext (by lia)
   have grade_one_subsingleton : Subsingleton {l : ι // Y.gradeOf l = 1} := by
     constructor
     simpa [reindex_equiv Y.indexEquiv] using string_grade_inj
@@ -374,10 +370,10 @@ private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
   let y (b : q × X → 𝔸 E) (l : ι) : 𝔸 E := ∑ k : q × X,
     (if l = Y.indexEquiv (.inl k.snd) then ↑(Y.genericConst : E)⁻¹ else 0) * star (b k)
   have x_supp (p : ι) (hp : Y.gradeOf p ≤ 0 ⊔ 0) : x p = 0 :=
-    Pi.single_eq_of_ne (by omega : Y.gradeOf p ≠ 1) 1
+    Pi.single_eq_of_ne (by lia : Y.gradeOf p ≠ 1) 1
   have y_supp (b : q × X → 𝔸 E) (l : ι) (hl : Y.gradeOf l ≠ -0) : y b l = 0 := by
     refine Finset.sum_eq_zero fun k _ ↦ ?_
-    rw [ite_eq_right (ne_of_apply_ne Y.gradeOf (by rwa [gradeOf_inl])), zero_mul]
+    rw [ite_eq_right (ne_of_apply_ne Y.gradeOf (by simp_all)), zero_mul]
   have exists_u (b : q × X → 𝔸 E) : ∃ u ∈ Y.unipotent,
       V.ratCoordMatrix u = eichlerMap J x (y b) (toAdele 2⁻¹ * star (y b) ⬝ᵥ J *ᵥ y b) :=
     Y.exists_ratCoordMatrix_eq_eichlerMap x (y b) 0 x_supp (y_supp b)
@@ -390,7 +386,7 @@ private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
     Y.besselRow_mul_of_mem_unipotent v hn (u_mem b)
   have row_u : Y.besselRow v (u b) = b :=
     Y.besselRow_eq_of_ratCoordMatrix_eq_eichlerMap v b _ (u_mat b)
-  rw [h_add, row_u, add_comm]
+  grind
 
 /-- Haar measure on the preimage `S` of the rational points of `U(X)` under a homomorphism `pr`
 from the Bessel group is right invariant, when `S` is closed and `pr` keeps rational points
@@ -685,7 +681,7 @@ lemma formAdjoint_mul_self_mulVec_apply_eq_of_survives {w : Matrix ι' ι (𝔸 
   let x : ι → 𝔸 E := Pi.single (Y.stringReversal k) c
   have v_supp (p : ι) (hp : Y.gradeOf p ≤ 0 ⊔ Y.gradeOf k) : v p = 0 := hv p (by omega)
   have x_supp (q : ι) (hq : Y.gradeOf q ≠ -Y.gradeOf k) : x q = 0 :=
-    Pi.single_eq_of_ne (ne_of_apply_ne Y.gradeOf (by rwa [gradeOf_stringReversal])) _
+    Pi.single_eq_of_ne (ne_of_apply_ne Y.gradeOf (by simp_all)) _
   obtain ⟨u, u_mem, u_mat⟩ : ∃ u ∈ Y.unipotent, V.ratCoordMatrix u =
       eichlerMap (V.J.map toAdele) v x (toAdele 2⁻¹ * star x ⬝ᵥ V.J.map toAdele *ᵥ x) :=
     Y.exists_ratCoordMatrix_eq_eichlerMap v x (Y.gradeOf k) v_supp x_supp
@@ -720,7 +716,7 @@ lemma exists_gradeOf_succ_isUnit_stringMap (k : ι')
   obtain ⟨x' | k', rfl⟩ := Y'.indexEquiv.surjective k
   · simp at hk
   -- Take for `a` the index at the same position of the longer string.
-  refine ⟨Y.indexEquiv (.inr ⟨k', by omega⟩), ?_, ?_, ?_⟩
+  refine ⟨Y.indexEquiv (.inr ⟨k', by lia⟩), ?_, ?_, ?_⟩
   · simp
     omega
   · simp [stringMap] at hk ⊢
@@ -752,10 +748,10 @@ lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (h�
     have hw0 : HasDegreeGe d Y.gradeOf 0 (w - Y.stringMap Y') := by
       simpa [HasDegreeGe, d, max_lt_iff, and_imp, sub_eq_zero, AgreesWithStringMap] using hw
     have hδ0 : HasDegreeGe d d 0 (V'.ratCoordMatrix δ) :=
-      fun b c h ↦ Y'.hasDegreeGe_zero_of_mem_besselGroup hδ b c (by dsimp [d] at h; omega)
+      fun b c h ↦ Y'.hasDegreeGe_zero_of_mem_besselGroup hδ b c (by grind)
     have hprod := hδ0.mul (hw0.mul (Y.hasDegreeGe_zero_of_mem_besselGroup hγ) (le_refl 0))
-      (le_refl 0) b a (by dsimp [d]; omega)
-    have hT := sub_eq_zero.mp (Y.hasDegreeGe_zero_mul_stringMap_mul_sub hγ hδ b a (by omega))
+      (le_refl 0) b a (by grind)
+    have hT := sub_eq_zero.mp (Y.hasDegreeGe_zero_mul_stringMap_mul_sub hγ hδ b a (by lia))
     simpa [Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_apply, sub_eq_zero, hT] using hprod
   have agrees : Y.AgreesWithStringMap Y' (w * V.ratCoordMatrix γ) := by
     simpa using of_mem (one_mem _)
@@ -765,19 +761,11 @@ lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (h�
   obtain ⟨a, _, unit, col⟩ := Y.exists_gradeOf_succ_isUnit_stringMap Y' k hk
   have hk0 : 0 ≤ Y'.gradeOf k := by split at hk <;> omega
   -- By `ih`, row `b` of `δ - 1` vanishes in the weights above that of `k`.
-  have h_row : ∀ l : ι', Y'.gradeOf l ≤ Y'.gradeOf k ∨ (V'.ratCoordMatrix δ - 1) b l = 0 := by
-    intro l
-    rcases le_or_gt (Y'.gradeOf l) (Y'.gradeOf k) with hl | hl
-    · exact Or.inl hl
-    · exact Or.inr (ih l (neg_lt_neg hl) (by split <;> omega) (hbk.trans hl.le))
+  have h_row : ∀ l : ι', Y'.gradeOf l ≤ Y'.gradeOf k ∨ (V'.ratCoordMatrix δ - 1) b l = 0 := by grind
   -- The entry `(b, a)` of `(δ - 1) * (w * γ)` is this entry times a unit (`col`, using `ih`), and
   -- it vanishes because `δ * (w * γ)` and `w * γ` both agree with `stringMap` there.
   rw [← unit.mul_left_eq_zero, ← col agrees _ h_row, ← Matrix.mul_apply', Matrix.sub_mul]
-  change (V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ) -
-      (1 : Matrix ι' ι' (𝔸 E)) * (w * V.ratCoordMatrix γ)) b a = 0
-  have ha_pos : 0 < Y.gradeOf a := by omega
-  have hba : Y'.gradeOf b < Y.gradeOf a := by omega
-  simp only [Matrix.sub_apply, Matrix.one_mul, hδ b a ha_pos hba, agrees b a ha_pos hba, sub_self]
+  simp_all
 
 omit [Fintype X'] in
 private lemma formAdjoint_mul_self_entry_eq_of_survives {w : Matrix ι' ι (𝔸 E)} {D : ι' → ℤ}
@@ -787,16 +775,11 @@ private lemma formAdjoint_mul_self_entry_eq_of_survives {w : Matrix ι' ι (𝔸
     (V.formAdjoint V' (Y.stringMap Y') * Y.stringMap Y') k i = (V.formAdjoint V' w * w) k i := by
   have h := Y.formAdjoint_mul_self_mulVec_apply_eq_of_survives Y' survives (Pi.single i 1) k
     (fun p hp ↦ by
-      apply Pi.single_eq_of_ne
-      rintro rfl
-      exact (not_lt_of_ge hi) hp)
-    (fun p hp ↦ by simpa only [mulVec_single_one, Matrix.col_apply] using hcol p hp)
+      grind)
+    (fun p hp ↦ by simp_all)
     (fun p q hp ↦ by
-      by_cases hq : q = i
-      · subst q
-        exact Or.inl (hdual p hp)
-      · exact Or.inr (Pi.single_eq_of_ne hq _))
-  simpa only [mulVec_single_one, Matrix.col_apply] using h
+      grind)
+  simp_all
 
 omit [WeilData E] in
 /-- Let `y` vanish at every entry `(p, j)` with `p` of grade below that of `b` and below
@@ -835,31 +818,31 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
   rw [Matrix.sub_apply, sub_eq_zero]
   -- Suppose that the entry `(b, a)` of `w` differs from that of `stringMap`.
   by_cases h_eq : w b a = Y.stringMap Y' b a
-  · exact h_eq
+  · simp_all
   -- By `hw` a bad entry has `gradeOf b < gradeOf a ≤ 0`, so the index dual to `b` has positive
   -- weight.
   have ha : Y.gradeOf a ≤ 0 :=
-    le_of_not_gt fun h ↦ h_eq (hw b a h (by omega))
+    le_of_not_gt fun h ↦ h_eq (hw b a h (by lia))
   have h_rev_pos : (if (Y'.indexEquiv.symm (Y'.stringReversal b)).isRight then 0 else 1) ≤
       Y'.gradeOf (Y'.stringReversal b) := by
     rw [gradeOf_stringReversal]
-    split <;> omega
+    grind
   obtain ⟨i, hi, unit, col⟩ :=
     Y.exists_gradeOf_succ_isUnit_stringMap Y' (Y'.stringReversal b) h_rev_pos
   rw [gradeOf_stringReversal] at hi
   -- Below row `b`, induction transfers the degree bound of the string map to `w`.
   have low (p : ι') (j : ι) (hp : Y'.gradeOf p < Y'.gradeOf b)
       (hj : Y'.gradeOf p < Y.gradeOf j - 1) : w p j = 0 := by
-    have he := ih p hp j (by omega)
+    have he := ih p hp j (by lia)
     rw [Matrix.sub_apply, sub_eq_zero] at he
-    exact he.trans (Y.hasDegreeGe_neg_one_stringMap p j (by omega))
+    exact he.trans (Y.hasDegreeGe_neg_one_stringMap p j (by lia))
   -- On the basis vector `i`, the coordinate dual to `a` of `w† w` is this entry of `w†` times a
   -- unit (`col`, using `ih`); likewise for `stringMap`.
   have adj_eq :
       V.formAdjoint V' (Y.stringMap Y') (Y.stringReversal a) (Y'.stringReversal b) =
         V.formAdjoint V' w (Y.stringReversal a) (Y'.stringReversal b) := by
     have h_entry := Y.formAdjoint_mul_self_entry_eq_of_survives Y' survives i (Y.stringReversal a)
-      (by rw [gradeOf_stringReversal]; omega) (fun p hp ↦ by
+      (by rw [gradeOf_stringReversal]; lia) (fun p hp ↦ by
         rw [gradeOf_stringReversal] at hp
         rw [hw p i (by omega) (by omega)]
         exact Y.hasDegreeGe_neg_one_stringMap p i (by omega)) (fun p _ ↦ by
@@ -897,7 +880,7 @@ private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
     simpa [v, A, funext_iff, mulVec_apply_eq_sum, ← map_mul, ← map_sum, sum_dite] using hu
   -- At the next index `k`, the shift `T† T` agrees on `v` with `x† x`, which kills `v`; but
   -- `(Y.shift *ᵥ v) k` is a nonzero multiple of `u a`.
-  let k : ι := Y.indexEquiv (.inr ⟨a + 1, by omega⟩)
+  let k : ι := Y.indexEquiv (.inr ⟨a + 1, by lia⟩)
   have shift_eq :
       (Y.shift *ᵥ v) k = ((V.formAdjoint V' (x.map toAdele) * x.map toAdele) *ᵥ v) k := by
     -- The three conditions of `formAdjoint_mul_self_mulVec_apply_eq_of_survives`: `v` lives in the
@@ -908,8 +891,8 @@ private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
           x.map toAdele p (Y.stringReversal k) = 0 ∨ v q = 0 := by
       rw [v_ker]
       simp [v, k, A, reindex_equiv Y.indexEquiv]
-      exact ⟨fun b hb hb' ↦ ih b hb' (Fin.lt_def.mpr (by omega)),
-        fun p b hb ↦ Or.inr fun h ↦ absurd h (by omega)⟩
+      exact ⟨fun b hb hb' ↦ ih b hb' (Fin.lt_def.mpr (by lia)),
+        fun p b hb ↦ Or.inr fun h ↦ absurd h (by lia)⟩
     obtain ⟨h_shift, -⟩ : V.formAdjoint V' (Y.stringMap Y') * Y.stringMap Y' = Y.shift ∧
         (Y'.genericConst = Y.genericConst → Y.stringMap Y' * V.formAdjoint V' (Y.stringMap Y') =
           Y'.shift) :=
@@ -967,15 +950,15 @@ lemma exists_agreesWithStringMap (w : Matrix ι' ι (𝔸 E)) (hw : w ∈ ratMat
       simpa [← hT₀, Matrix.mul_apply, incl] using Y.gram_entry_eq_of_survives Y' survives
         (mem_filter.mp k.property).2 (mem_filter.mp i.property).2
   -- `T₀` survives trivially, as the two phases are the same.
-  have hT₀_survives : Y.Survives Y' 0 (T₀.map toAdele) := fun u _ _ ↦ by rw [hT₀]
+  have hT₀_survives : Y.Survives Y' 0 (T₀.map toAdele) := fun u _ _ ↦ by simp_all
   obtain ⟨g, hg⟩ : ∃ g : U V'.J,
       (g : Matrix ι' ι' E) * w.submatrix id incl = T₀.submatrix id incl :=
     V'.witt (Y.hasLeftInv_submatrix_of_survives Y' survives)
       (Y.hasLeftInv_submatrix_of_survives Y' hT₀_survives) h_gram
   refine ⟨V'.ratEmbed g, ⟨g, rfl⟩, fun b a a_pos _ ↦ ?_⟩
-  have ha_mem : a ∈ A := by simpa [A] using a_pos
+  have ha_mem : a ∈ A := by grind
   have h_entry : toAdele (((g : Matrix ι' ι' E) * w.submatrix id incl) b ⟨a, ha_mem⟩) =
-      toAdele (T₀.submatrix id incl b ⟨a, ha_mem⟩) := by rw [hg]
+      toAdele (T₀.submatrix id incl b ⟨a, ha_mem⟩) := by simp_all
   simpa [Matrix.mul_apply, ratCoordMatrix, ratEmbed, ← hT₀, incl, U.map] using h_entry
 
 end New.Grading

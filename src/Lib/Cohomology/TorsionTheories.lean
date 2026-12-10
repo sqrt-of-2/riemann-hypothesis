@@ -224,7 +224,7 @@ lemma exists_isTensorClass [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2) :
         (extClass_sign_comm (shortExact_abTensor_restrictAlong φ h_exact) y)
         (extClass_sign_comm (shortExact_abTensor_restrictAlong φ h_exact₁) y)
         (naturality (abTensor.flip.map (φ.whiskerLeft u)) (DirectSum.of _ a y))
-    | zero => simp only [map_zero, AddMonoidHom.zero_apply]
+    | zero => simp
     | add y y' hy hy' => simp only [map_add, AddMonoidHom.add_apply, hy, hy']
   · intro D instD φ S instS
     rw [TotalH.map_map]
@@ -349,9 +349,7 @@ lemma map_eq_zero_of_dies_along_quotient_sieve {A : C'} {R : Subfunctor (reprBy 
   rw [homOfValue_app, homOfValue_app]
   have h_zero : (φ ⋙ F).map (φ.preimage (q ≫ g.down)) x = 0 :=
     h_dies d _ (h_mem _ g.down (φ.map_preimage _).symm)
-  refine Eq.trans ?_ (map_zero (F.map g.down).hom).symm
-  change F.map g.down (F.map q x) = 0
-  simpa using h_zero
+  simp_all
 
 /-- Let `φ : C' ⥤ C` be full and faithful, `q : φ A ⟶ b`, and `R` the sieve of the maps `f` out of
 `A` such that `φ f` factors, uniquely, through `q`. Let `b` be acyclic for `F` along `φ`
@@ -410,7 +408,7 @@ lemma Comparison.HasUniversalPoints.on_elements {E' : C' ⥤ Type 1} {u : E' ⟶
     exact f.map_val
   refine ⟨⟨g, hg_el⟩, ⟨hg_x, ?_⟩, ?_⟩
   · ext
-    exact hg_comp
+    simp_all
   · rintro g' ⟨hg'_x, hg'_comp⟩
     ext
     exact h_uniq g'.hom ⟨hg'_x, congrArg (·.hom) hg'_comp⟩
@@ -424,7 +422,10 @@ lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
   intro b y
   -- the universal point over `y : a.fst ⟶ b` is `y` itself, read as a map from `a` to the
   -- point `E.map y a.snd` over `b`; the coefficient map is the identity of `G b`
-  refine ⟨E.elementsMk b (E.map y.down a.val), ⟨⟨y.down, rfl⟩⟩, 𝟙 b, by aesop, ?_,
+  refine ⟨E.elementsMk b (E.map y.down a.val), ⟨⟨y.down, rfl⟩⟩, 𝟙 b, by
+    simp_all only [yoneda_obj_obj, Functor.comp_obj, Functor.Elements.π_obj, ConcreteCategory.hom_ofHom,
+      CategoryTheory.Functor.map_id, CategoryTheory.id_apply]
+    rfl, ?_,
     ConcreteCategory.bijective_of_isIso (G.map (𝟙 b))⟩
   rintro d ⟨z, hz⟩ f ⟨⟩
   -- the map `f : b ⟶ d.fst` respects the elements of `E`, as `y ≫ f` does; it gives the unique
@@ -432,7 +433,12 @@ lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
   have hf_el : E.map f (E.map y.down a.val) = d.val :=
     (E.map_comp_apply y.down f a.val).symm.trans hz
   refine ⟨⟨f, hf_el⟩, ?_⟩
-  aesop
+  simp_all only [yoneda_obj_obj, Functor.Elements.π_obj, Functor.Elements.π_map, Category.id_comp, and_true, and_imp]
+  apply And.intro
+  · rfl
+  · intro y_1 a_1 a_2
+    subst a_2
+    rfl
 
 /-- The tautological section (c, x) ↦ x of the pull-back of X to its own category of elements. -/
 def tautologicalSection : onePointFunctor X.Elements ⟶ elementsProj X ⋙ X :=
@@ -449,10 +455,19 @@ lemma hasUniversalPoints_elements :
   refine ⟨X.elementsMk a y, PUnit.unit, 𝟙 a, ?_, fun d z f hf ↦ ?_,
     ConcreteCategory.bijective_of_isIso (G.map (𝟙 a))⟩
   · -- the tautological section at `(a, y)` is `y`
-    aesop
+    simp_all only [Functor.comp_obj, Functor.Elements.π_obj, Functor.const_obj_obj, CategoryTheory.Functor.map_id,
+      CategoryTheory.id_apply]
+    rfl
   · refine ⟨⟨f, hf.symm⟩, ?_⟩
     -- it is unique, as maps between elements are determined by their underlying maps
-    aesop
+    simp_all only [Functor.const_obj_obj, Functor.const_obj_map, CategoryTheory.id_apply, Functor.Elements.π_obj,
+      Functor.Elements.π_map, Category.id_comp, and_true, and_imp]
+    apply And.intro
+    · simp_all only [Functor.comp_obj, Functor.Elements.π_obj, Functor.const_obj_obj]
+      rfl
+    · intro y_1 a_1 a_2
+      subst a_1 a_2
+      rfl
 
 /-- The relative cohomology of a pair `U ⊆ X` is computed on the category of elements of `X`, as
 that of the point relative to the preimage of `U`: restricting to the elements of `X` and pulling
@@ -913,7 +928,7 @@ lemma Theory.isCohomDense_botLocus : IsCohomDense (I.zerosCoeff Θ.functor) I.bo
       have h_at : (I.toZerosCoeff Θ.functor).app d (Θ.functor.map f x) =
         (I.toZerosCoeff Θ.functor).app d 0 :=
         (add_zero _).symm.trans (congrArg (fun w ↦ w.app d (.of ⟨⟨f⟩, hd⟩)) hx)
-      exact h_at
+      simp_all
     | succ n => exact injective_of_subsingleton _
   · -- on the sieve of the maps that kill `I.ideal c`, classes in `I.zerosCoeff Θ.functor` come from
     -- `Θ.functor`, and those extend to `c` by `Θ.restrict_surjective`

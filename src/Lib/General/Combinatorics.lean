@@ -107,8 +107,7 @@ lemma New.q_binomial_submodule (n k : Type*) [Finite n] [Field k] [Finite k]
     TauCeti.card_submodule_finrank_eq_gaussianBinomial]
   rw [show ((TauCeti.gaussianBinomial q d j : ℕ) : ℂ) = TauCeti.gaussianBinomial (q : ℂ) d j
     from TauCeti.map_gaussianBinomial (Nat.castRingHom ℂ) q d j]
-  dsimp only [weight]
-  ring
+  grind
 
 end QBinomial
 

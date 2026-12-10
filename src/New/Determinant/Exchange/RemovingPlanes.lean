@@ -269,7 +269,7 @@ lemma exists_isBaseAdapted (t : r → ℤˣ) (h_rank : card r = card n + 2 * car
   -- Relabel `hyperbolicSum p W` along a bijection of index sets that matches the signs.
   obtain ⟨ε, hε⟩ : ∃ ε : r ≃ (p ⊕ p) ⊕ n, (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t :=
     exists_equiv_comp_eq_of_negCount_eq (by simpa +arith)
-      (by simpa only [negCount_sumElim_hyperbolicSigns] using h_neg)
+      (by simp_all)
   let W' : Space E r t := (hyperbolicSum p W).reindex ε.symm hε
   let A : W'.Splitting W p := splittingOfGram (submatrix 1 ε id) (by simp [W']) h_rank
   -- The frame of `A` is that of `removePlanes` with the rows permuted.
@@ -518,7 +518,7 @@ lemma RowColExchangeIdentity.congr_second_space
     simpa using exists_thetaLarge_eq_mul_thetaLarge W W V₁ V 1 1 (by simp) 𝔠
   -- The factor `c` for `V` is replaced by `a * c`, which has the same modulus.
   obtain ⟨c, h_norm, h_eq⟩ := h_rel 𝔠
-  refine ⟨a * c, by simpa [Circle.norm_coe] using h_norm, fun z hz ↦ funext fun g ↦ ?_⟩
+  refine ⟨a * c, by simp_all, fun z hz ↦ funext fun g ↦ ?_⟩
   simp [h_move, h_eq z hz, mul_assoc]
 
 /-- The exchange identity `RowColExchangeIdentity W V U μ σ x y ℓ` says: for every split tame
@@ -569,8 +569,7 @@ lemma RowColExchangeIdentity.of_planeConstantTerm_eq {V' : Space E r' t'}
   · have h_rank : (card r' - card n' / 2 : ℤ) = card r - card n / 2 + 1 := by
       grind [A.card_eq, X.card_eq, card_unit]
     calc D * C / ‖κ.val‖ ^ 2 * ‖c * κ / γ‖ ^ 2 = C * (D * ‖c‖ ^ 2) / ‖γ‖ ^ 2 := by simp [field]
-      _ = C * lValueProdInt 𝔠 (card r - card n / 2 + 1) * ℓ 𝔠 / ‖γ‖ ^ 2 := by
-          rw [hc, h_rank, mul_assoc]
+      _ = C * lValueProdInt 𝔠 (card r - card n / 2 + 1) * ℓ 𝔠 / ‖γ‖ ^ 2 := by grind
       _ = lValueProdInt 𝔠 (card r - card n / 2) * ℓ 𝔠 := by
           rw [← hγ]
           field
@@ -587,7 +586,7 @@ lemma RowColExchangeIdentity.of_planeConstantTerm_eq {V' : Space E r' t'}
       _ = γ * ((c * κ / γ) •
           thetaSmall W U 𝔠 (realSlice A U 0 y) (stdColDatum 𝔠.semilocalChar w)) g := by
         rw [Pi.smul_apply, smul_eq_mul]
-        field
+        grind
 
 -- Both sides of Poisson's formula descend by the same constant-term argument.
 private theorem RowColExchangeIdentity.descendCone {V' : Space E r' t'}
@@ -686,7 +685,7 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
   -- Strong induction on the number of planes.
   induction' hd : card p using Nat.strongRec with d ih generalizing p n n' r r'
   obtain _ | _ | d := d
-  · cases card_ne_zero hd
+  · simp_all
   · -- One plane: index it by `Unit`.
     let e : Unit ≃ p := equivOfCardEq (by simp [hd])
     obtain ⟨B, _, hBA⟩ := exists_isBaseAdapted_reindex A e

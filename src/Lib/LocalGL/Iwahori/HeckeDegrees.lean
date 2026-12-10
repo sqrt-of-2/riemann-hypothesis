@@ -209,10 +209,8 @@ over `i < j`, the number of cosets in `K t K / K`. -/
   have h_card_ne : Nat.card C ≠ 0 := by
     have h_degree_ne : iwahoriDegree t ≠ 0 :=
       Finset.prod_ne_zero_iff.mpr fun p _ ↦ by
-        rw [Complex.ofReal_ne_zero, norm_ne_zero_iff]
-        exact (t p.2 / t p.1).ne_zero
-    rw [h_card] at h_degree_ne
-    exact_mod_cast h_degree_ne
+        simp
+    simp_all
   have : Finite C := Nat.finite_of_card_ne_zero h_card_ne
   let : Fintype C := Fintype.ofFinite C
   -- An element `r c` of `K` with the matrix `unitriangularOfClasses c`.
@@ -373,8 +371,7 @@ lemma inv_mul_mem_partialCosets_iff (hϖ : v ϖ.val = exp (-1)) (r : Fin N)
       g ∈ partialCosets r (j + 1) ∧ g.val.map residueOrZero r = 0 := by
   -- Row `r` of the product is row `r` of `g` divided by `ϖ`: it is integral iff row `r` of `g` lies
   -- in the maximal ideal. Column `r` of the inverse gains the factor `ϖ`, the determinant `ϖ⁻¹`.
-  have h_inv_val : v ϖ⁻¹.val = exp 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hϖ, WithZero.exp_neg, inv_inv]
+  have h_inv_val : v ϖ⁻¹.val = exp 1 := by simp_all
   have h_mul (a b : Fin N) :
       ((diagGL (mulSingle r ϖ))⁻¹ * g).val a b = (if a = r then ϖ⁻¹.val else 1) * g.val a b := by
     rw [Units.val_mul, ← map_inv, coe_diagGL, diagonal_mul, Pi.inv_apply, mulSingle_apply]
@@ -446,8 +443,7 @@ lemma mem_partialCosets_iff_residueKer (hg : g ∈ basicDoubleCoset (Fin N) w j)
     · subst hab
       rw [diagonal_apply_eq]
       split_ifs <;> simp
-    · rw [diagonal_apply_ne _ hab, map_zero]
-      exact _root_.zero_le
+    · simp_all
   have h_lhs :
       g ∈ partialCosets m j ↔ ∀ a b : Fin N, v ((z * (transposeGL g)⁻¹.val) a b) ≤ 1 := by
     refine ⟨fun h a b ↦ ?_, fun h ↦ ⟨hg, fun b a hb ↦ ?_⟩⟩
@@ -456,8 +452,7 @@ lemma mem_partialCosets_iff_residueKer (hg : g ∈ basicDoubleCoset (Fin N) w j)
       split_ifs with ha
       · rw [one_mul]
         exact h.2 a b ha
-      · rw [zero_mul, map_zero]
-        exact _root_.zero_le
+      · simp
     · have hba := h b a
       dsimp only [z] at hba
       rw [diagonal_mul] at hba
@@ -473,19 +468,15 @@ lemma mem_partialCosets_iff_residueKer (hg : g ∈ basicDoubleCoset (Fin N) w j)
         rw [diagonal_apply_eq, diagonal_apply_eq]
         split_ifs
         · exact (residueOrZero_coe 1).trans (IsLocalRing.residue _).map_one
-        · exact (residueOrZero_coe 0).trans (IsLocalRing.residue _).map_zero
-      · rw [diagonal_apply_ne _ hab, diagonal_apply_ne _ hab]
-        exact (residueOrZero_coe 0).trans (IsLocalRing.residue _).map_zero
+        · simp
+      · simp_all
     rw [LinearMap.mem_ker, mulVecLin_apply, hz_map, funext_iff]
     refine ⟨fun h i hi ↦ ?_, fun h i ↦ ?_⟩
     · have hi' := h i
       rw [mulVec_diagonal, Pi.zero_apply] at hi'
-      simp only [hi, ↓reduceIte, one_mul] at hi'
-      exact hi'
+      simp_all
     · rw [mulVec_diagonal, Pi.zero_apply]
-      split_ifs with hi
-      · rw [one_mul, h i hi]
-      · exact zero_mul _
+      simp_all
   rw [h_lhs, h_integral_iff, and_iff_right hz]
   exact ⟨fun h u hu ↦ (h_rhs u).mp (h hu), fun h u hu ↦ (h_rhs u).mpr (h u hu)⟩
 
@@ -525,7 +516,7 @@ lemma card_echelonRows_mem_residueKer (hg : g ∈ partialCosets r (j + 1)) :
     rw [mem_partialCosets_iff_residueKer hg_basic]
     refine ⟨fun h u hu ↦ h u hu r (Nat.lt_succ_self r), fun h u hu i hi ↦ ?_⟩
     obtain hi | hi := Nat.lt_succ_iff_lt_or_eq.mp hi
-    · exact h_low u hu i hi
+    · simp_all
     · rw [Fin.ext hi]
       exact h u hu
   have h_dim : finrank (ResField w) (residueKer (transposeGL g).val) = j + 1 :=
@@ -781,8 +772,8 @@ lemma IsExponent.apply_partialHecke (hϖ : v ϖ.val = exp (-1))
         mul_div_cancel₀ _ (pow_ne_zero _ hq)] at h_count
       have h_div := congrArg (· / (w.q : ℂ) ^ j) h_count
       rw [mul_div_cancel_left₀ _ (pow_ne_zero _ hq), mul_div_right_comm] at h_div
-      exact eq_add_of_sub_eq' h_div.symm
-    rw [h_rec, ih, ih, List.drop_eq_getElem_cons (i := r) (by simpa using hr)]
+      simp_all
+    rw [h_rec, ih, ih, List.drop_eq_getElem_cons (i := r) (by grind)]
     -- `e_{j+1}(y_r ::ₘ s) = e_{j+1}(s) + y_r e_j(s)` and `(j + 1).choose 2 = j.choose 2 + j`
     simp [esymm, sum_map_mul_left, Nat.choose, ← cons_coe, pow_add, div_eq_mul_inv]
     ring
@@ -824,8 +815,7 @@ private lemma inv_mul_invTransposeGL_mem_partialCosets (hϖ : v ϖ.val = exp (-1
       (diagGL fun a : Fin N ↦ if a.val < m then 1 else ϖ⁻¹)⁻¹ * invTransposeGL g ∈
         partialCosets m i := by
   set c := diagGL (fun a : Fin N ↦ if a.val < m then 1 else ϖ⁻¹) with hc
-  have h_inv_val : v ϖ⁻¹.val = exp 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hϖ, WithZero.exp_neg, inv_inv]
+  have h_inv_val : v ϖ⁻¹.val = exp 1 := by simp_all
   have h_mul (a b : Fin N) :
       (c⁻¹ * invTransposeGL g).val a b = (if a.val < m then 1 else ϖ.val) * g⁻¹.val b a := by
     rw [Units.val_mul, hc, ← map_inv, coe_diagGL, diagonal_mul, Pi.inv_apply,
@@ -871,7 +861,7 @@ lemma mem_partialCosets_invTransposeGL_iff (hϖ : v ϖ.val = exp (-1)) {i : ℕ}
   -- Dualizing twice recovers the original lattice. For the converse, exchange the two indices.
   refine ⟨inv_mul_invTransposeGL_mem_partialCosets hϖ h_sum, fun h ↦ ?_⟩
   have hc_inv : invTransposeGL c = c⁻¹ := Units.ext (Matrix.diagonal_transpose _)
-  have h_back := inv_mul_invTransposeGL_mem_partialCosets hϖ (i := j) (by rwa [Nat.add_comm j i]) h
+  have h_back := inv_mul_invTransposeGL_mem_partialCosets hϖ (i := j) (by grind) h
   rwa [map_mul, map_inv, hc_inv, inv_inv, ← mul_assoc, inv_mul_cancel, one_mul,
     show invTransposeGL (invTransposeGL g) = g from invTransposeGL.symm_apply_apply g] at h_back
 

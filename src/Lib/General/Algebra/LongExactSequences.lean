@@ -274,7 +274,7 @@ lemma exists_preimage_mod_f (h : LongExactSeq.Hom L L' a b c)
     rw [h.comm_delta, hxy, (L'.exact_g_delta n).apply_apply_eq_zero]
   obtain ⟨z, hz⟩ := (L.exact_g_delta n x).1 hδ
   obtain ⟨w, hw⟩ := (L'.exact_f_g n (y - b n z)).1 (by rw [map_sub, ← h.comm_g, hz, hxy, sub_self])
-  exact ⟨z, ⟨w, by rw [hw, add_sub_cancel]⟩, hz⟩
+  grind
 
 /-- The surjectivity chase for a morphism h = (a, b, c) of long exact sequences L → L': if a is onto
 in degree n and injective in degree n + 1, and `c x = g' y`, then some z has `b z = y` and

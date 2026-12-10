@@ -170,9 +170,9 @@ lemma ThetaTori.PeriodMap.multiplier_eq_of_pullback {A : Over (Spec (CommRingCat
         (θ ∘ F) := by
     -- `atGeneric_eq`, `comp_id` and `pull_id` are rewritten: the kernel is slow to unfold them.
     have h := hM.pull F (f := 𝟙 _) (e' := fun z ↦ (e z).left) (fun z ↦ by
-      rw [Category.comp_id, atGeneric_eq]; exact congrArg Over.Hom.left (hF z))
+      simp_all)
       fun l hl ↦ by rw [u.eq_zero_iff, hF, h_kill l hl]
-    rwa [LineBundle.pull_id] at h
+    simp_all
   -- Evaluation along `e` sends sections of `N` to functions on `V`, and the coordinates to
   -- `Y.thetaCoord`.
   obtain ⟨ev, h_ev, h_ev_coord, -⟩ := exists_theta_evaluation hY
@@ -210,7 +210,7 @@ lemma ThetaTori.PeriodMap.multiplier_eq_of_pullback {A : Over (Spec (CommRingCat
     -- At the points `e z` both sides are computed from `hσ_val` and the coordinates of `N`, `M`.
     simp +contextual [h_lifts .., hσ_val, (h_pull hM).hasFieldCoords .., field]
   obtain ⟨G, hG, hG_val⟩ := hu.exists_theta_of_isSection hM h_sec (hu.holomorphicAt hN)
-    fun l hl z p ↦ by rw [u.atGeneric_add_of_mem l hl z]
+    fun l hl z p ↦ by simp_all
   -- `G` has no zero on the image of `F`: where `Y.thetaCoord i z` and `θ (F z) a` are nonzero, the
   -- value of `σ a` is nonzero by `hσ_val` and a multiple of `G (F z)` by `hG_val`.
   have hG_ne (z : V) : G (F z) ≠ 0 := by
@@ -221,7 +221,7 @@ lemma ThetaTori.PeriodMap.multiplier_eq_of_pullback {A : Over (Spec (CommRingCat
     have hi' : θ' (F z) i ≠ 0 := by
       obtain ⟨h_lands_iff, -⟩ := h_lifts z i
       obtain ⟨h_lands_iff', -⟩ := (h_pull hu).hasFieldCoords z i
-      exact (h_lands_iff'.mp (h_lands_iff.mpr hi.isUnit)).ne_zero
+      simp_all
     intro h_zero
     apply ha
     simpa [h_zero, hσ_val, hF, hi, q] using hG_val i a (F z) hi'
@@ -270,13 +270,13 @@ lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
   -- Along `e`, `N` now has two systems of theta coordinates; so their Riemann forms agree
   -- (`h_riem`), and so do their multipliers on `Y.periodLattice` (`hχ'`).
   have hF_mem : ∀ l ∈ Y.periodLattice, F l ∈ u.lattice := fun l hl ↦ by
-    rw [u.eq_zero_iff, hF, h_kill l hl]
+    simp_all
   have h_pull :
       HasThetaCoords Y.periodLattice (atGeneric e) N (B'.pullForm F) (χ' ∘ F) (θ' ∘ F) := by
     -- `atGeneric_eq`, `comp_id` and `pull_id` are rewritten: the kernel is slow to unfold them.
     have h := hu.pull F (f := 𝟙 _) (e' := atGeneric e) (fun z ↦ by
-      rw [Category.comp_id, atGeneric_eq, atGeneric_eq]; exact congrArg Over.Hom.left (hF z)) hF_mem
-    rwa [LineBundle.pull_id] at h
+      simp_all) hF_mem
+    simp_all
   -- `N ⊗ N⁻¹` has a frame, as the class of `N` is equal to itself.
   obtain ⟨w, h_frame⟩ := picClass_eq_iff.mp (rfl : N.picClass = N.picClass)
   obtain ⟨h_riem, hχ', -⟩ := h_pull.riemannForm_eq_of_isFrame hY h_frame (hY.holomorphicAt hN)
@@ -287,7 +287,7 @@ lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
       (l : Fin d → ℂ) (hl : l ∈ u.lattice) : B'.riemannPhase l b = 1 := by
     have h := Y.multiplier_eq_of_pullback hN h_sep hY h_kill hu hF h_riem
       (hu.pull_translate (u.atGeneric_add b))
-      (fun l' hl' ↦ by rw [hb l' hl', mul_one]; exact hχ' l' hl') l hl
+      (fun l' hl' ↦ by simp_all) l hl
     exact mul_left_cancel₀ (hu.isAppellHumbert.ne_zero hl) (h.trans (mul_one _).symm)
   -- `F` is bijective since the pulled-back Riemann form is nondegenerate and `h_dual` holds.
   have h_nondeg : (RealComplexForm.riemannForm (B'.pullForm F)).Nondegenerate := by
@@ -299,7 +299,7 @@ lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
   -- If `e z = 0` then `F z ∈ u.lattice` pairs integrally with `F y` for `y` in the dual of
   -- `Y.periodLattice`; so `z` pairs integrally with that dual, and `z ∈ Y.periodLattice`.
   have h_ker (z : V) (hz : e z = 0) : z ∈ Y.periodLattice := by
-    have hFz_mem : F z ∈ u.lattice := by rw [u.eq_zero_iff, hF, hz]
+    have hFz_mem : F z ∈ u.lattice := by simp_all
     refine Y.isPosRiemann.isDualFamily.mem_of_forall_eq_one z fun y ↦ ?_
     have h_dual_y : ∀ l ∈ Y.periodLattice, B'.riemannPhase (F l) (F y) = 1 := fun l hl ↦ by
       simpa [← h_riem, riemannForm_pullForm] using (Y.isPosRiemann.isDualFamily.periodic y).2 l hl 0
@@ -518,7 +518,7 @@ lemma exists_isTranslationLift_of_mem_dualLattice :
         ⟨frameTorsionClass g w, hw⟩) =
         m.uniformisation.expMap (Y.periodPoint w) :=
     (m.fullStructure.levelPoints_eq _).trans (m.torsionPoint_frameTorsionClass w)
-  refine ⟨Φ, by simpa [← h_point] using h_lift, span_le.mpr ?_⟩
+  refine ⟨Φ, by simp_all, span_le.mpr ?_⟩
   simp [h_coord, range_subset_iff, smul_mem, mem_span_of_mem]
 
 /-- Let `S` be the `O`-span of the coordinates of `y.lineBundle` and `b` a vector of the lattice
@@ -602,12 +602,7 @@ lemma multiplier_eq_canonicalMultiplier (l : V) (hl : l ∈ m.uniformisation.lat
   have h_ne : m.χ l * m.χ (F D.β l) ≠ 0 :=
     mul_ne_zero (m.hasThetaCoords.isAppellHumbert.ne_zero hl)
       (m.hasThetaCoords.isAppellHumbert.ne_zero (hF_mem l hl))
-  have h_eq :
-      m.χ l * m.χ (F D.β l) * m.χ l =
-        m.χ l * m.χ (F D.β l) * canonicalMultiplier Y.automorphyForm (F D.β) l := by
-    rw [← h_add, ← h_mult]
-    ring
-  exact mul_left_cancel₀ h_ne h_eq
+  grind
 
 end New.ThetaObject.TorusModel
 
@@ -719,8 +714,7 @@ lemma exists_matrix_of_hom (m : x.TorusModel Y) (m' : x'.TorusModel Y')
   -- (`riemannForm_eq_of_isFrame`); here `x.lineBundle ^ μ` and `ψ^* x'.lineBundle`.
   have hF_mem : ∀ l ∈ m.uniformisation.lattice, F l ∈ m'.uniformisation.lattice := fun l hl ↦
     (m'.uniformisation.eq_zero_iff (F l)).mpr <| by
-      rw [hF, (m.uniformisation.eq_zero_iff l).mp hl]
-      exact (IsAddMonHom.addMonoidHom ψ _).map_zero
+      simp_all
   have h_cls : (x.lineBundle.pow μ).picClass = (x'.lineBundle.pull ψ.left).picClass := by
     simp [← Pic.pull_picClass, hψ_cls]
   have h_generic (w : V) :
@@ -876,7 +870,7 @@ lemma exists_isIsogenyOfMatrix (z : GL D.Index E) (hz : ratConj z ℓ = ℓ')
     rw [frameLattice, Submodule.mem_toAddSubgroup, mem_classLattice] at hPz
     obtain ⟨y', hy', hy'_eq⟩ := hPz
     rw [m'.lattice_eq, mem_classLattice]
-    exact ⟨y', hy', by rw [hF_Q, ← hy'_eq]; rfl⟩
+    exact ⟨y', hy', by rw [hF_Q, ← hy'_eq]; simp⟩
   -- `z` pulls the form `Y'.formMatrix` back to `μ • Y.formMatrix`, by positivity and `hμ`
   -- (`conjTranspose_mul_mul_eq_smul`).
   have h_riem :

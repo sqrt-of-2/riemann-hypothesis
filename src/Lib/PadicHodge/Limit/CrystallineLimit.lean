@@ -178,7 +178,7 @@ lemma New.Lift.uniform_period_bound {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ
   obtain ⟨t, ht⟩ := k.exists_smul_z 1
   obtain ⟨G, hG⟩ := Z_gal _ (h_fix t.val)
   obtain ⟨V, C, hC, hV, -⟩ :=
-    k.radius_lemma (h_fix t.val) (by simpa using ht) hZ hZ' hG (p.le_pow_clog Fact.out _) 0
+    k.radius_lemma (h_fix t.val) (by grind) hZ hZ' hG (p.le_pow_clog Fact.out _) 0
   -- on matrices: `act x` is the action of `x`, and `incl` the inclusion of `Amax` in `BPlus`
   let act (x : FrobGal) : Matrix ι ι BPlus →+* Matrix ι ι BPlus :=
     (toRingHom FrobGal BPlus x).mapMatrix
@@ -208,7 +208,7 @@ lemma New.Lift.uniform_period_bound {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ
           rw [hQL, Matrix.map_smul' (hf := _root_.map_mul α),
             Matrix.map_one α (map_zero α) (_root_.map_one α), smul_smul, ← _root_.map_mul,
             ← mul_pow, map_pow]
-          rfl
+          simp
   · -- Invariance can be checked over `BPlus`: `U` is invariant, `m` commutes with `toGp g`, and
     -- `toGp g` fixes `C`.
     -- `using!`: the coercions from `ℤ_p` and `Amax` to `Bmax` agree with the composite maps only
@@ -467,7 +467,7 @@ lemma linearIndependent_of_mem_fixedPeriods {c : Chart} (hc : c.IsChartOf (Γ :=
     simpa [WittVector.p_ne_zero] using Fintype.linearIndependent_iff.mp hy_indep _ hrel t
   ext t
   have hp : (p : Bmax) ≠ 0 := (NeZero.of_faithfulSMul ℚ_[p] Bmax p).out
-  simpa [hp, hb₀] using hb t
+  simp_all
 
 /-- Let `A = Amax`, and let `W = WittFq c.f` be the coefficient ring of a chart `c` for `Δ`, with
 an algebra map `W → A` that agrees with `W → Ainf` after both are mapped to `Bmax` (`halg`). Let
@@ -684,7 +684,7 @@ private lemma baseChange_mem_nsmulRange_and_eq_zero_of_eq_zero {T : AlgCat ℤ_[
       (hπ_ker k z).mp hz ⟨⟨l, hl⟩, x⟩
     refine ⟨htrace k _ fun g ↦ ?_, fun l hl ↦ (hπ_ker l z).mpr fun s ↦ ?_⟩
     · simpa [hu] using hη k (z * .single g 1) (by simp [hX₀ k le_rfl])
-    · exact hX₀ _ (s.fst.prop.trans hl) _
+    · grind
   -- Then after base change: `v` is a sum of elements `a ⊗ z` with `π k z = 0`.
   obtain ⟨v, rfl⟩ : v ∈ Set.range (lTensor Amax (ker (π k).toLinearMap).subtype) :=
     (lTensor_exact Amax (exact_subtype_ker_map (π k).toLinearMap) (hπ k) v).mp hv
@@ -784,11 +784,9 @@ lemma isCrystalline_of_trace_limit [IsTopologicalGroup G]
       -- `σ` is the action on `A ⊗ T` written through `q`.
       rw [show σ (Q v) = Q (tensorAction A (OverGp.toGp g) (mulLeft ℤ_[p] (w g)) v) from
         tensorAction_periodTensorMap (g := mulLeft ℤ_[p] (w g)) (by simp) .., ← map_sub]
-      exact (hker (hinv.mp hv g)).left
+      grind
     -- `σ z - z = (σ (Q v) - Q v) - σ (Q v - z) + (Q v - z)`
-    have h_tel : σ z - z = (σ (Q v) - Q v) - σ (Q v - z) + (Q v - z) := by
-      rw [map_sub]
-      abel
+    have h_tel : σ z - z = (σ (Q v) - Q v) - σ (Q v - z) + (Q v - z) := by simp
     rw [h_tel]
     exact add_mem (sub_mem h₁ (nsmulRange.map_mem σ hvz)) hvz
   -- `D q` is saturated because `A ⊗ T` is torsion free.
@@ -808,7 +806,7 @@ lemma isCrystalline_of_trace_limit [IsTopologicalGroup G]
   simp only [Q, periodTensorMap, LinearMap.baseChange_tmul, map_one, AlgebraTensorModule.map_tmul,
     Algebra.linearMap_apply, LinearMap.comp_apply, LinearMap.flip_apply, AlgHom.toLinearMap_apply,
     Matrix.mulVecBilin_apply, Matrix.one_mulVec, smul_tmul', smul_eq_mul, mul_one]
-  rfl
+  grind
 
 end New.Period
 

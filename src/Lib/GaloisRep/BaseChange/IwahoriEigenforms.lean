@@ -131,7 +131,7 @@ lemma v_ringHom_pow_apply (hv : ∀ x : F, v (σ x) = v x) (i : ℕ) (x : F) :
     v ((σ ^ i) x) = v x := by
   rw [RingHom.coe_pow]
   induction i with
-  | zero => rfl
+  | zero => simp
   | succ i ih => rw [iterate_succ_apply', hv, ih]
 
 /-- Hilbert 90 for the pro-`p` Iwahori subgroup `New.proIwahori` of `GL N F`. Let `σ` be an
@@ -286,7 +286,7 @@ private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F,
     simp only [hs_norm, Units.ext_iff, Units.val_mul, twistedNorm_diagGL]
     simp [prod_mul_distrib, mul_left_comm]
   have hr : ((g * diagGL s)⁻¹ * x).map ι = diagGL e * twistedNorm (.map σ) p (diagGL d) * k⁻¹ := by
-    rw [h_map_r, hx, h_diag_eq, inv_mul_cancel_left]
+    simp_all
   have hg_mem : g ∈ proIwahori := by
     rw [← map_mem_proIwahori_iff_of_isEquiv h_val, hg, map_inv]
     exact mul_mem hk (inv_mem he_mem)
@@ -376,8 +376,7 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
       k⁻¹ * γ₀ * k = ν d := by
     rcases hγ₀_mem with ⟨x, hx, rfl⟩ | ⟨δ, hδ, rfl⟩
     · exact exists_conj_map_eq_twistedNorm_diagGL h_val h_norms hs_mono hs_norm hx
-    · obtain ⟨k, hk, d, hd, -, h_norm⟩ := h_of_norm hδ rfl
-      exact ⟨k, hk, d, hd, h_norm⟩
+    · grind
   have hP : γ₀.val.charpoly = (diagonal (ρ d₀)).charpoly := by
     simp only [← hν, ← h_conj₀, Units.val_mul, coe_units_inv, charpoly_units_conj']
   have h_inj {d : Fin N → Fˣ} (hd : diagGL d ∈ proIwahori) :
@@ -391,7 +390,7 @@ lemma proIwahori_doubleCoset_match [CompactSpace 𝒪[F]]
       (ha : a.val = aeval γ.val z) {d : Fin N → Fˣ} (k : GL (Fin N) F)
       (hd : diagGL d ∈ proIwahori) (h_conj : k⁻¹ * γ * k = ν d) :
       k * diagGL (t * d₀) * k⁻¹ = a := by
-    have h_diag : (k⁻¹ * γ * k).val = diagonal (ρ d) := by rw [h_conj, hν]
+    have h_diag : (k⁻¹ * γ * k).val = diagonal (ρ d) := by simp_all
     rw [Units.ext_iff, ha, aeval_eq_conj_diagonal_eval hγ h_diag (h_inj hd) z, funext hz,
       Units.val_mul, Units.val_mul, coe_diagGL]
   simp only [hP]
@@ -563,10 +562,10 @@ private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (
   obtain ⟨h_supp, h_retract, h_ker⟩ := hρ_retr
   refine ⟨embedAtSplit hu t, ?_, ?_, ?_⟩
   · -- `ρ` retracts `embedAtSplit hu`, so the component at `u` is `t ∈ proIwahori`
-    rwa [Subgroup.mem_comap, h_retract]
+    simp_all
   · -- `embedAtSplit hu t` is `1` off the places above `w`
     rw [← idem_compl, idem_smul_eq_iff_mem_trivialOn]
-    simpa [Gf.trivialOn, Gf.supportedOn, Subgroup.mem_iInf] using h_supp t
+    simp_all
   · -- above `w`, being trivial means lying in the kernel of `ρ`, and `t⁻¹ * ρ δ * σ t = 1`
     rw [idem_smul_eq_iff_mem_trivialOn, ← h_ker, MonoidHom.mem_ker, map_mul, map_mul, map_inv,
       hρ_gal, h_retract, mul_assoc, ht_eq, inv_mul_cancel]
@@ -865,7 +864,7 @@ lemma exists_baseChange_isIwahoriEigen
     · simpa [Pi.mul_def] using s.prop.mul_strictMono ht (by simp [pos_iff_ne_zero]) (by simp)
     · rw [id_eq, heckeFun_iwahoriDoubleCoset_mul (localFormRep (stdSpace E m) κ hw)
         ((h_dom _ s.val).mpr s.prop) ((h_dom _ t.val).mpr t.prop) x hx]
-      simp [Function.comp_def, Pi.mul_def]
+      simp
   case trace =>
     -- The space contains `f ≠ 0`, and the operator has one non-zero generalised eigenvalue on it.
     intro W hfW _ h_maps

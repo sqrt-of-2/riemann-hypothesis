@@ -47,10 +47,9 @@ lemma tsum_le_tsum_mul_of_encard_le {I Y : Type} {v : I → ℝ≥0∞} {w : Y �
   choose chosenY h_over h_weight using h_cover
   calc ∑' i, v i = ∑' y, ∑' i : chosenY ⁻¹' {y}, v i := (tsum_fiberwise v chosenY).symm
     _ ≤ ∑' y, w y * x := tsum_le_tsum fun y ↦ by
-      have h_const (i : chosenY ⁻¹' {y}) : v i = w y := by
-        rw [h_weight i, show chosenY i = y from i.property]
+      have h_const (i : chosenY ⁻¹' {y}) : v i = w y := by grind
       have h_subset : chosenY ⁻¹' {y} ⊆ {i : I | R i y} :=
-        fun i (hi : chosenY i = y) ↦ by simpa [hi] using h_over i
+        fun i (hi : chosenY i = y) ↦ by grind
       rw [tsum_congr h_const, tsum_set_const, mul_comm]
       grw [h_subset, h_fibre]
     _ = (∑' y, w y) * x := ENNReal.tsum_mul_right
@@ -61,7 +60,7 @@ lemma two_mul_count_exponent_le {n f l : ℕ} (hn : 0 < n) (hl : l ≤ n ^ 3) :
     2 * (2000 * n ^ 6 * (l + 1) * f) ≤ 10 ^ 5 * n ^ 9 * f := by
   have h_cube : 1 ≤ n ^ 3 := Nat.pow_pos hn
   have h_corank : n ^ 6 * (l + 1) * f ≤ n ^ 6 * (n ^ 3 + n ^ 3) * f := by gcongr
-  linarith [Nat.zero_le (n ^ 9 * f)]
+  grind
 
 variable (S) in
 /-- The terms `γ` and `γ'` from the class `c'` to the class `c` both have the label `t`
@@ -181,7 +180,7 @@ lemma sum_pairDiscriminant_inv_le_tsum :
     rintro ⟨c', ⟨γ, γ'⟩, h_mem⟩ ⟨c'', ⟨δ, δ'⟩, h_mem'⟩ h_eq
     obtain ⟨⟨rfl, rfl⟩, -, rfl⟩ : (c' = c'' ∧ γ = δ) ∧ c' = c'' ∧ γ' = δ' := by
       simpa only [termPair, Prod.mk.injEq] using h_eq
-    rfl
+    simp
   rw [← tsum_fintype (L := .unconditional _), ← tsum_sigma]
   refine (tsum_le_tsum_mul_of_encard_le (x := .ofReal S.tailScale)
     (w := fun (_, L) ↦ .ofReal (discriminant r L.val ^ 𝔰.k)⁻¹)
@@ -240,8 +239,7 @@ theorem sum_pairDiscriminant_inv_le {l : ℕ} (hl_le : l ≤ 𝔰.n ^ 3) :
     _ = .ofReal (S.tailScale ^ (l + 2) * S.pairCountScale) := by
         rw [← ofReal_natCast, ← ofReal_mul (by positivity), ← ofReal_mul (by positivity),
           pairCountScale]
-        congr 1
-        ring
+        grind
 
 end AdmissibleCount
 

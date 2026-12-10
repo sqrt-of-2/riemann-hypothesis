@@ -66,8 +66,7 @@ variable {j : ℕ} (σ : D.Φ)
 lemma weight_mem_Icc : (D.weight σ : ℝ) ∈ Icc (D.a / D.x₁) (D.a / D.x) := by
   have h_le : (D.a / D.x₁ : ℝ) ≤ D.a / D.x := D.le_of_hasLogBound
   rw [cast_weight]
-  split_ifs
-  exacts [⟨h_le, le_rfl⟩, ⟨le_rfl, h_le⟩]
+  grind
 
 /-- For `y ≤ a` and `x₁ ≤ t` we have `(y / t - κ(τ))₊ = 0`, since the weight `κ(τ)` of every
 infinite place `τ` is at least `a / x₁`. -/
@@ -99,8 +98,7 @@ lemma weight_le_liftWeight_sub (j : ℕ) (σ : D.Φ) :
     (D.weight σ : ℝ) ≤ D.liftWeight j σ - D.halfGap := by
   have h_nonneg : (0 : ℝ) ≤ j * D.gap := by positivity
   rw [liftWeight_eq]
-  push_cast
-  linarith
+  simp_all
 
 /-- For `i ≤ 4 m` the shifted weight `D.shiftedWeight i σ = κ + (i + 1) Δ / 2` lies between `κ` and
 `κ + x⁴²`, where `κ = D.weight σ` and `Δ / 2 = D.halfGap` is half the gap. -/
@@ -127,7 +125,7 @@ lemma log_shiftedWeight_le {i : ℕ} (hi : i ≤ 4 * D.m) (σ : D.Φ) :
 `κ = D.weight σ`. -/
 lemma liftWeight_le_weight_add (hj : j ≤ 2 * D.m) (σ : D.Φ) :
     (D.liftWeight j σ : ℝ) ≤ D.weight σ + D.x ^ 42 :=
-  (D.shiftedWeight_mem_Icc (by omega) σ).2
+  (D.shiftedWeight_mem_Icc (by lia) σ).2
 
 /-- For `j ≤ 2 m` the shifted weight `κ_j = D.liftWeight j σ` is at most `2 b`. -/
 lemma liftWeight_le_two_mul_b (hj : j ≤ 2 * D.m) (σ : D.Φ) :
@@ -149,7 +147,7 @@ instance {l : ℝ} [D.HasLogLower (D.weight σ) l] : D.HasLogLower (D.liftWeight
 `κ = D.weight σ`. -/
 lemma log_liftWeight_le (hj : j ≤ 2 * D.m) (σ : D.Φ) :
     log (D.liftWeight j σ) ≤ log (D.weight σ) + D.x⁻¹ :=
-  D.log_shiftedWeight_le (by omega) σ
+  D.log_shiftedWeight_le (by lia) σ
 
 end Weights
 
@@ -228,7 +226,7 @@ lower end satisfies `m log b ≤ log N₋ ≤ 24 m log b`, for the number `m = D
 `log b = D.logB`. -/
 lemma logLevelTarget_mem_Icc : D.logLevelTarget ∈ Icc (D.m * D.logB) (24 * D.m * D.logB) := by
   have h_one_le_weight (τ : D.Φ) : (1 : ℝ) ≤ D.weight τ := D.le_of_hasLogBound
-  have h_two_le_m : 2 ≤ D.m := by linarith [D.ten_thousand_le_m]
+  have h_two_le_m : 2 ≤ D.m := by grind
   exact P.logLevelMin_mem_Icc h_two_le_m D.le_of_hasLogBound
     (fun τ ↦ ⟨h_one_le_weight τ, D.weight_le_b τ⟩) D.M_mem_Icc D.le_of_hasLogBound
 
@@ -257,7 +255,7 @@ false), from `m log b ≤ log N ≤ 30 m log b` and `√x ≤ m ≤ 2 √x`. -/
 instance {u : Bool} :
     D.HasLogBound u (Real.log D.N) (D.logX / 2 + Real.log D.logB + (if u then 32 else 0)) :=
   .of_mem_Icc (D.m * D.logB) (30 * D.m * D.logB) D.log_N_mem_Icc
-    (by cases u <;> grind [D.scale_inequalities])
+    (by grind)
 
 /-- The level `N` is prime. -/
 instance : Fact D.N.Prime := ⟨D.N_prime⟩

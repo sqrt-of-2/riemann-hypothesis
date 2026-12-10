@@ -258,7 +258,7 @@ private lemma periodic_and_mdifferentiable_transvection {u : InfinitePlace E →
       φ_shift_eq, t_fix] using (f_eq z).symm
   · have φ_analytic : AnalyticAt ℂ φ (x z) := by
       rw [show x z = fun w ↦ (h z w : Matrix n n ℂ) * b z w from funext (x_eq z)]
-      exact φ_an z
+      simp_all
     exact (φ_analytic.differentiableAt.comp _ (by fun_prop)).comp_mdifferentiableAt
       z.mdifferentiable_coe
 

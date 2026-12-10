@@ -169,7 +169,7 @@ lemma isLerayHirschBasis_of_forall_isField [InvertsPrime A ℓ] {F : AbFunctor D
       rw [← h_value i]
       exact comp_homClass_sectionEquiv (locConstAlong (𝟭 (TestOver A))) (residueTest c P).hom (m i)
     rw [← lerayHirsch_mapRange_comp θ (map_homClass (f := r P)) (s c m), h_family]
-    rfl
+    grind
   refine ((s c).bijective_comp _).mp ((bijective_iff_existsUnique _).mpr fun y ↦ ?_)
   let coef (P : PrimeSpectrum c.obj) : I →₀ ZMod ℓ :=
     (E P).symm (pullbackAlong ((restrictAlong g).map (r P)) y)
@@ -299,7 +299,7 @@ lemma exists_isLerayHirschBasis_of_isCohomDense [InvertsPrime A ℓ] (M : Torsio
     by_cases h_uj : u j = 0
     · simp [h_uj]
     · rw [Set.singleton_inter_of_mem (Function.mem_support.2 h_uj)]
-      exact .singleton h_uj
+      simp_all
   obtain ⟨b, -, h_jb, h_span, h_indep⟩ := exists_linearIndepOn_extension hj (Set.subset_univ _)
   -- Every class of the point is pulled back along `oneLocConst`
   -- (`TorsionCoeff.pullbackAlong_oneLocConst_surjective`), so the `u i` span.
@@ -444,8 +444,8 @@ lemma TotalH.bijective_of_two_triangles {K P I W B : Type*} [AddGroup K] [AddGro
     refine (injective_iff_map_eq_zero (c.comp f)).2 fun x hx ↦ ?_
     obtain ⟨w, hw⟩ : ∃ w : W, b w = f x := (hbc (f x)).1 hx
     obtain rfl : w = 0 := h_zero_of_db w (by rw [hw, hfd.apply_apply_eq_zero x])
-    obtain ⟨p, rfl⟩ := (hef x).1 (by rw [← hw, map_zero])
-    exact h_e_zero p
+    obtain ⟨p, rfl⟩ := (hef x).1 (by simp_all)
+    simp_all
   · -- Write `y = c r` and correct `r` by some `b w` so that it lies in the kernel of `d`.
     intro y
     obtain ⟨r, rfl⟩ : ∃ r : I, c r = y :=
@@ -509,7 +509,7 @@ lemma isCohomEquiv_pushout_desc {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'} {δ : 
       (IsCohomEquiv.of_isIso (Φ.map (inv e)) k).surjective.subsingleton
   refine h_inl.comp_iff.1 ?_
   rw [← Φ.map_comp, pushout.inl_desc]
-  exact h_eqv i h_acyclic
+  simp_all
 
 /-- Let `Φ` be an exact functor after which `σ : P ⟶ W` is an equivalence for `F`. Then the
 product with the image under `Φ` of the class of `0 → ker σ → P → W → coker σ → 0`, the product of
@@ -726,13 +726,13 @@ lemma etaAt_swap (x : TotalH (abTensor S (freeAb (projLineAlong g))) Θ.functor)
     refine h_cut q fun c hc ↦ ?_
     ext s
     change _ ⊗ₜ FreeAddCommGroup.of (q.val c) = _ ⊗ₜ FreeAddCommGroup.of (r.val c)
-    rw [hJ c hc]
+    simp_all
   -- Taking `r` to be the base point, where both `x` and `η` vanish, kills the diagonal terms.
   have h_diag (q : (projLineAlong g).sections) : o q q = 0 := by
     have h_eta_base : o q (basePt g) = 0 := Θ.comp_etaAt_basePt _
     have h_x_base (r : (projLineAlong g).sections) : o (basePt g) r = 0 := by
       simp [o, show pullbackAlong (t (basePt g)) x = 0 from h_inf]
-    simpa [h_eta_base, h_x_base] using h_sum q (basePt g)
+    grind
   simpa [h_diag] using h_sum q r
 
 /-- Let `Θ` be a theory along `g` with coefficient `F`, and let `η` be `etaClass` of the line.
@@ -1019,7 +1019,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
     have h_image : Prod.map (R.map f) (R.map f) ((ε (R.obj c) x).val • unimodularRow ⟨⟦x⟧⟩) =
         (1 + R.map f x.1 * R.map f x.2, R.map f x.2) := by
       rw [← hε (R.obj c) x]
-      simp only [Prod.map_apply, RingHom.map_add, RingHom.map_one, RingHom.map_mul]
+      simp
     have h_row := hε (R.obj d) (R.map f x.1, R.map f x.2)
     exact Prod.ext (add_rowUnit_eq (R.map f) _ (h_image.trans h_row)) rfl
   -- The untilt `ρ` is natural, and it sends a constant `s` from `OFlat` to the untilt of `s`.
@@ -1129,8 +1129,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
       rw [h_a, h_rhs, h_f_app, h_f_app]
       have h_coord (g : ℚ≥0 →+ ℚ) :
           (discToTorus g ≫ y'.down).hom (single 1 1) = y'.down.hom (single (g 1) 1) := by
-        change y'.down.hom (mapDomain g (single 1 1)) = _
-        exact congrArg y'.down.hom (AddMonoidAlgebra.mapDomain_single ..)
+        simp
       simp only [z₀, z₁, Bool.cond_false, Bool.cond_true, h_coord]
       change v = (F c (0, 0) - F c (0, X')) - (F c (0, 0) - F c (X - 1, 1))
       simpa only [sub_sub_sub_cancel_left, eq_sub_iff_add_eq] using h_frame
@@ -1194,7 +1193,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
             (κ.app c).hom (FreeAddCommGroup.of z₀) - (κ.app c).hom (FreeAddCommGroup.of z₁) :=
           (congrArg (κ.app c).hom (gluing_apply_torus c y')).trans
             (_root_.map_sub (κ.app c).hom _ _)
-        rw [h_sub, h_zero, h_one, zero_sub]
+        simp_all
       change (α.app c).hom (((oneSub (pointOrTorusTwist χ)).app c).hom (FreeAddCommGroup.of y₁)) =
         ((kummerSeq (genericTestOver A)).f.app c).hom
           ((κ.app c).hom ((gluing.app c).hom (FreeAddCommGroup.of y₁)))

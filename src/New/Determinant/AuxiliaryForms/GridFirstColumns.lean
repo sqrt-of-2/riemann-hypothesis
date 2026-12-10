@@ -381,8 +381,8 @@ lemma formRep_formMap_column_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : N
     have hu : g (z, 0, b + 1) = (gridModulus ϑ).reductionGL u := by
       dsimp only [u]
       split_ifs with h
-      · rw [h, hg_end, map_one]
-      · exact (reductionGL_liftMod _).symm
+      · grind
+      · simp
     have h_edge (x : D.GridForm z 0 (b + 1)) :
         (D.gridSpace 0 z 0 b).formRep (D.gridKernel z 0 b true) k.val
             (transposedMove (tupleAction g S (columnEdge z 0 b)) x) =
@@ -519,7 +519,7 @@ edges between these two nodes. -/
 lemma columnPointDatum_congr {z : Bool} {b : ℕ} {S S' : EdgeTuple ϑ}
     (hS : ∀ i ∈ Ico b D.m, S (columnEdge z 0 i) = S' (columnEdge z 0 i)) :
     columnPointDatum z b S = columnPointDatum z b S' :=
-  prod_congr rfl fun i hi ↦ by rw [hS i hi]
+  prod_congr rfl fun i hi ↦ by simp_all
 
 /-- A value of `Ψ¹` is `0` or `1`, so it is a sum of at most one root of unity. -/
 lemma isSumOfRootsOfUnity_firstPointDatum (S : EdgeTuple ϑ) :
@@ -602,9 +602,7 @@ lemma transposedChain_eq_sum {z : Bool} {b : ℕ} (hb : b ≤ D.m) :
           edgePointDatum z b y * columnPointDatum z (b + 1) S := by
       rw [columnPointDatum, prod_eq_prod_Ico_succ_bot hb, update_self]
       exact congrArg _ (columnPointDatum_congr fun i hi ↦ update_of_ne (fun h ↦ by
-        have : i = b := congrArg (fun e : GridNode × GridNode ↦ e.1.2.2) h
-        have := (mem_Ico.1 hi).1
-        omega) _ _)
+        simp_all) _ _)
     have h_map (S : EdgeTuple ϑ) (y : M) :
         (GridPath.column hb).formMap (update S (columnEdge z 0 b) y) z =
           (GridPath.column hb).formMap S z :=
@@ -632,7 +630,7 @@ lemma transposedChain_one_true_eq_transposedChain {b : ℕ} (ϑ : D.MFoldTwist) 
         simp only [gridChar, Bool.not_true, Bool.cond_false]
       dsimp only [pointTransposedLift, triangleGLCard, triangleModulus, triangleTwist,
         Bool.cond_true, Bool.cond_false]
-      rw [h_char]
+      simp_all
     rw [transposedChain_of_lt 1 hb, transposedChain_of_lt ϑ hb, ih, h_step]
 
 /-- Let `ϑ` be an m-fold twist (`MFoldTwist`), `y'` a conjugate form on `Y_m` and `φ` a form on
@@ -675,7 +673,7 @@ lemma pairing_transposedChain_eq_sum {ϑ : D.MFoldTwist}
     rw [sum_tuplesOn_union h_disjoint, sum_comm]
     simp only [h_datum, h_formMap_false, p.formMap_congr (h_glue_true _ _), LinearMap.coe_sum,
       Finset.sum_apply, LinearMap.smul_apply, map_sum, map_smul, smul_eq_mul, mul_sum, mul_assoc]
-    exact sum_congr rfl fun _ _ ↦ sum_congr rfl fun _ _ ↦ mul_left_comm _ _ _
+    grind
   rw [show (TwoGridPath.first D.m).edges = p.edges false ∪ p.edges true from rfl, h_sum,
     transposedChain_one_true_eq_transposedChain ϑ zero_le, transposedChain_eq_sum zero_le,
       transposedChain_eq_sum zero_le,
@@ -709,7 +707,7 @@ lemma map_eq_one_and_edgeChar_eq_one_of_mem_nodeLevel {ϑ : D.MFoldTwist} {z : B
       (D.gridModulus 1).charOfTamePart (gridTamePart 1 false b)
         ((D.gridModulus 1).reductionGL k₀).val.det :=
     (gridChar_det (ϑ := ϑ) false b Unit 1 k₀).symm.trans (gridChar_det (ϑ := 1) false b Unit 1 k₀)
-  exact ⟨hk, by simp [h_char, hk₀]⟩
+  simp_all
 
 /-- Let `g` be a family of invertible matrices modulo `gridModulus ϑ`, one at each node, whose
 members on the first path (the nodes `(z, 0, i)`, `i ≤ D.m`) lie in `nodeLevel`: they are `1` for
@@ -789,7 +787,7 @@ lemma firstPathDatum_invariant {ϑ : D.MFoldTwist} {g : NodeFamily ϑ} (hg : IsA
     obtain rfl | hi := hi.eq_or_lt
     · rw [LevelCosets.out_zero, LevelCosets.out_zero, dite_eq_right (lt_irrefl _),
         dite_eq_right (lt_irrefl _), inv_one, one_mul, mul_one]
-      exact hg_end z
+      grind
     · rw [LevelCosets.out_zero, LevelCosets.out_zero, dite_eq_left hi, dite_eq_left hi,
         ← QuotientGroup.eq]
       exact (QuotientGroup.out_eq' (σ x (z, ⟨i, hi⟩))).trans
@@ -805,10 +803,10 @@ lemma firstPathDatum_invariant {ϑ : D.MFoldTwist} {g : NodeFamily ϑ} (hg : IsA
         update_self, update_self, hg_diag 0, ← MonoidHom.map_mul (blockInlGL (D.gridDiagEquiv 0)),
         ← MonoidHom.map_inv (blockInlGL (D.gridDiagEquiv 0)),
         ← MonoidHom.map_mul (blockInlGL (D.gridDiagEquiv 0)), h_zero, MonoidHom.map_one]
-      exact one_mem _
+      simp
     · rw [Pi.mul_apply, Pi.inv_apply, Pi.mul_apply, LevelCosets.family, LevelCosets.family,
         update_of_ne h_corner, update_of_ne h_corner]
-      exact h_coset z i hi
+      grind
   rw [← firstPointDatum_invariant h_level (tupleAction (σ x).family S)]
   simp only [← mul_assoc, ← edgeCharProd_mul, ← tupleAction_mul, mul_inv_cancel, one_mul]
 
@@ -844,11 +842,11 @@ lemma isPathDatum_firstPathDatum (ϑ : D.MFoldTwist) :
     -- Some translate of `Ψ¹` is nonzero at `S`, and translation keeps split injectivity.
     obtain ⟨x, -, hx⟩ := exists_ne_zero_of_sum_ne_zero hS
     obtain ⟨z, i, hi, rfl⟩ := mem_edges_first.1 he
-    obtain rfl : z = false := by simpa [IsVerticalEdge] using h_vertical
+    obtain rfl : z = false := by grind
     have h_false : columnPointDatum false 0 (tupleAction x.family S) ≠ 0 :=
       left_ne_zero_of_mul (right_ne_zero_of_mul hx)
     obtain ⟨L, hL⟩ : HasLeftInv (tupleAction x.family S (columnEdge false 0 i)) :=
-      hasLeftInv_of_edgePointDatum_ne_zero (prod_ne_zero_iff.1 h_false i (by simpa))
+      hasLeftInv_of_edgePointDatum_ne_zero (prod_ne_zero_iff.1 h_false i (by simp_all))
     refine ⟨(x.family (false, 0, i)).val * L * (x.family (false, 0, i + 1))⁻¹.val, ?_⟩
     -- Conjugate the equation of the left inverse `L` by the matrix at `(0, i)`.
     simpa only [tupleAction, Matrix.mul_assoc, Matrix.mul_one, ← Units.val_mul, mul_inv_cancel,
@@ -876,8 +874,7 @@ lemma sum_firstPathDatum_mul {ϑ : D.MFoldTwist} (gInf : GInf D.E (D.gridSigns t
   set pathEdges : Finset (GridNode × GridNode) := (TwoGridPath.first D.m).edges
   have h_end (x : LevelCosets ϑ) (z : Bool) : x.family (z, 0, D.m) = 1 := by
     have hne : ((z, 0, D.m) : GridNode) ≠ (true, 0, 0) := fun h ↦ by
-      have hm : D.m = 0 := congrArg (fun p : GridNode ↦ p.2.2) h
-      simp [m_eq_two_mul_varrho_add_two] at hm
+      grind
     rw [LevelCosets.family, update_of_ne hne, LevelCosets.out_zero, dite_eq_right (lt_irrefl _)]
   have h_diag (x : LevelCosets ϑ) :
       x.family (true, 0, 0) = blockInlGL (D.gridDiagEquiv 0) (x.family (false, 0, 0)) := by
@@ -889,8 +886,7 @@ lemma sum_firstPathDatum_mul {ϑ : D.MFoldTwist} (gInf : GInf D.E (D.gridSigns t
       edgeCharProd x.family pathEdges * firstPointDatum (tupleAction x.family S) * periodAt S =
         ∑ S ∈ tuplesOn ϑ pathEdges, firstPointDatum S * periodAt S := by
     rw [← sum_tuplesOn_tupleAction x.family fun S ↦ firstPointDatum S * periodAt S]
-    refine sum_congr rfl fun S _ ↦ ?_
-    rw [h_period, mul_left_comm, ← mul_assoc]
+    grind
   simp only [firstPathDatum, sum_mul]
   rw [sum_comm, sum_eq_card_nsmul fun x _ ↦ h_translate x, card_univ, nsmul_eq_mul]
 

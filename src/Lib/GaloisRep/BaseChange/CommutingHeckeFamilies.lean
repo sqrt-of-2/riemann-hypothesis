@@ -184,7 +184,7 @@ variable {σ μ S g}
 lemma star_mem_placesAbove : star u ∈ placesAbove E' S ↔ u ∈ placesAbove E' S := by
   -- `star` exchanges the two parts of `S.conjClosure`.
   simp only [placesAbove, Set.mem_preimage, below_star, Set.conjClosure, Set.mem_union, star_star]
-  exact or_comm
+  grind
 
 omit [Algebra E E'] in
 /-- An invertible matrix over the completion at `w` is integral with integral inverse exactly when
@@ -280,7 +280,9 @@ variable {G G' W : Type*} [Group G] [Group G'] [AddCommGroup W] [Module ℂ W]
 /-- The left regular representation of `G` on functions `G → ℂ`: `(g • F) x = F (g⁻¹ * x)`. -/
 def Variety.leftTranslation : Representation ℂ G (G → ℂ) where
   toFun g := LinearMap.funLeft ℂ ℂ fun x ↦ g⁻¹ * x
-  map_one' := by aesop
+  map_one' := by
+    simp_all only [inv_one, one_mul]
+    rfl
   map_mul' := by aesop (add simp mul_assoc)
 
 /-- There is `a` in the group ring such that `f g` is the coefficient of `gK` in the image of `a` in
@@ -698,12 +700,11 @@ lemma exists_remaining_places (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S)
   · refine DFunLike.ext _ _ fun u ↦ ?_
     by_cases hu : u ∈ placesAbove E' T <;> simp [h_mem_Y, hu]
   · refine (Gf.supportedOn_le_trivialOn (fun u hu ↦ ?_)).trans trivialOn_le_localLevel
-    have hu_T := ((h_mem_Y u).1 hu).2
-    exact ⟨hu_T, by simpa [below_star, and_comm] using hu_T⟩
+    simp_all
   · rw [h_compl]
     ext u
     simp only [placesAbove, mem_preimage, mem_union]
-    tauto
+    grind
   · rw [← idem_compl, h_compl]
     refine DFunLike.ext _ _ fun u ↦ ?_
     by_cases hu : u ∈ placesAbove E' T <;> simp [idem_apply, h_mem_Y, hu]

@@ -724,9 +724,7 @@ lemma _root_.New.exists_branching_matrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ) 
     have h_schur : B.map (Int.cast : ℤ → R) * schur (γ + κ') (fun τ : Φ ↦ (x τ).val) =
         (∏ τ : Φ, (s τ).val ^ diagramWeight (rankAt N) γ (τ, 0) *
             (g τ).val.det ^ κ' τ (rankAt n τ)) •
-          (schur κ₀ (fun τ : Φ ↦ (g τ).val) * B.map (Int.cast : ℤ → R)) := by
-      rw [funext hx]
-      exact B_equiv R (fun τ : Φ ↦ (g τ).val) fun τ : Φ ↦ (s τ).val
+          (schur κ₀ (fun τ : Φ ↦ (g τ).val) * B.map (Int.cast : ℤ → R)) := by simp_all
     have h_det (τ : Φ) : (x τ).val.det = (g τ).val.det * (s τ).val := by
       simp [hx τ, blockScalar]
     simp [weylRep, h_schur, h_det, he₀, Units.smul_def, mul_zpow, _root_.zpow_add, smul_smul,
@@ -736,7 +734,7 @@ lemma _root_.New.exists_branching_matrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ) 
       _ ≤ (c : ℝ) ^ 2 * weylNormSq ξ := weylNormSq_mulVec_le_of_equivariant ι B_top B_block ξ
       _ ≤ (((L : ℝ) ^ L) ^ 3) ^ 2 * weylNormSq ξ := by
         gcongr
-        exact weylNormSq_nonneg ξ
+        simp
 
 end New.GL
 

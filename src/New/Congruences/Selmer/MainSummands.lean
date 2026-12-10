@@ -308,7 +308,7 @@ private lemma IsMainSummandLike.exists_selmerDatum_of_lattice (hrow : IsMainSumm
       places := S
       subset := coe_subset.1 (hS.le.trans h_bad)
       placesDividing_subset := Set.subset_union_left.trans hS.ge
-      unramified s hs := hu.eq_one (hrow.eq_one_of_mem_inertiaAbove s (by simpa [hS] using hs))
+      unramified s hs := hu.eq_one (hrow.eq_one_of_mem_inertiaAbove s (by simp_all))
       Z v' := crysCocyclesAt v' u
       finite_Z v' :=
         crysCocycles.fg (hrow.toIsConjSelfDualOfLevel.inClass_localLattice hrow hu

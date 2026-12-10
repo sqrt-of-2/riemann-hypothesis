@@ -50,7 +50,7 @@ theorem polya_vinogradov (hχ : χ ≠ 1) (X : ℕ) :
   -- Apply Tau Ceti's bound for the primitive `ψ` mod `M` that induces `χ`.
   obtain ⟨M, hMq, ψ, _, hψ, h_ind⟩ := exists_isPrimitive_changeLevel_eq χ
   obtain ⟨r, hr⟩ := exists_eq_mul_right_of_dvd hMq
-  have hψ₀ : ψ ≠ 1 := fun h ↦ hχ (by rw [← h_ind, h, changeLevel_one])
+  have hψ₀ : ψ ≠ 1 := fun h ↦ hχ (by simp_all)
   have hM_pos : (0 : ℝ) < M := Nat.cast_pos.mpr (NeZero.pos M)
   have hM_le : (M : ℝ) ≤ q := mod_cast le_of_dvd (NeZero.pos q) hMq
   have hr0 : r ≠ 0 := right_ne_zero_of_mul (hr.symm.trans_ne (NeZero.ne q))
@@ -64,12 +64,12 @@ theorem polya_vinogradov (hχ : χ ≠ 1) (X : ℕ) :
   have hlog₀ : 0 ≤ Real.log M := Real.log_nonneg (mod_cast hM_one)
   calc ‖∑ v ∈ Ioc 0 X, χ v‖
       = ‖∑ n ∈ Icc 1 X, changeLevel hMq ψ n‖ := by
-        have h_Icc : Ioc 0 X = Icc 1 X := by ext; simp; omega
+        have h_Icc : Ioc 0 X = Icc 1 X := by grind
         simp [h_Icc, ← h_ind]
     _ ≤ 2 ^ ω r * (√M * (1 + Real.log M)) := h
     _ ≤ 2 * √r * (√M * (1 + Real.log q)) :=
         mul_le_mul h_two_pow (mul_le_mul_of_nonneg_left (by linarith) (Real.sqrt_nonneg _))
           (mul_nonneg (Real.sqrt_nonneg _) (by linarith)) (by positivity)
-    _ = 2 * √q * (1 + Real.log q) := by rw [hsq]; ring
+    _ = 2 * √q * (1 + Real.log q) := by grind
 
 end New

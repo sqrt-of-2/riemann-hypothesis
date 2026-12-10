@@ -286,9 +286,7 @@ lemma ψf_unit_mul_eq_one_iff (ν : (Ô ℚ)ˣ) {a : 𝔸f E} :
     simp [← zsmul_eq_mul, reindex_equiv Rat.ringOfIntegersEquiv.symm, h_int]
   have h_cancel : finAdeleIncl ℚ E (ν⁻¹ : (Ô ℚ)ˣ) * (finAdeleIncl ℚ E ν * a) = a := by
     simp [← mul_assoc, ← map_mul, ← Subring.coe_mul]
-  refine ⟨fun h_unit ↦ ?_, h_mul_eq_one ν⟩
-  rw [← h_cancel]
-  exact h_mul_eq_one (ν⁻¹ : (Ô ℚ)ˣ) h_unit
+  grind
 
 /-- On rational vectors y, z in Eⁿ, `New.Variety.polarisationForm D β` is the trace from E to ℚ of
 ξ·zᴴβy. Here ξ comes from the datum D. -/
@@ -315,7 +313,7 @@ lemma fourierChar_polarisationForm {a : 𝔸f E}
   rw [xiForm, frameCoords_eq_mulVec, frameCoords_eq_mulVec, star_mulVec_dotProduct, mulVec_mulVec]
   simp [dotProduct, RingHom.map_mulVec, ← gram_inv_of_gram_eq h_gram, smul_mulVec,
     Finset.mul_sum]
-  exact Finset.sum_congr rfl fun _ _ ↦ by ring
+  grind
 
 end New.Variety
 
@@ -484,18 +482,14 @@ lemma intAction_mem_periodLattice (c : 𝓞 E) :
   -- `x.intAction c` sends the image of `y` to the image of `c • y`, and `c • y` is again integral.
   have h_image : x.intAction c (x.realEquiv (toRealVectors y)) = x.periodPoint (c • y) := by
     simp [intAction, ← toRealVectors_smul]
-  have h_class : frameTorsionClass g (c • y) ∈ (⊥ : AddSubgroup (AdelicTorsion E D.Index)) := by
-    rw [AddSubgroup.mem_bot] at hy ⊢
-    rw [map_smul, hy, smul_zero]
-  rw [h_image]
-  exact x.mem_latticeOver.mpr h_class
+  simp_all
 
 /-- For `m ≠ 0`, `m • u` lies in the lattice over `S` exactly when `u` lies in the lattice over the
 classes that multiplication by `m` sends into `S`. -/
 lemma nsmul_mem_latticeOver {m : ℕ} (hm : m ≠ 0) :
     m • u ∈ x.latticeOver S ↔ u ∈ x.latticeOver (S.comap (nsmulAddMonoidHom m)) := by
   -- Every rational vector is `m` times a rational vector, and `m` cancels.
-  have hm_cast : (m : E) ≠ 0 := by exact_mod_cast hm
+  have hm_cast : (m : E) ≠ 0 := by simp_all
   refine (MulAction.surjective₀ hm_cast).exists.trans ?_
   simp only [mem_classLattice]
   refine exists_congr fun y ↦ and_congr ?_ ?_
@@ -505,7 +499,7 @@ lemma nsmul_mem_latticeOver {m : ℕ} (hm : m ≠ 0) :
   · rw [Nat.cast_smul_eq_nsmul E]
     simp only [AddMonoidHom.comp_apply, AddMonoidHom.coe_ofClass, map_nsmul]
     rw [← Nat.cast_smul_eq_nsmul ℝ, ← Nat.cast_smul_eq_nsmul ℝ m u]
-    exact smul_right_inj (Nat.cast_ne_zero.mpr hm)
+    simp_all
 
 /-- The lattice over `S`, as an additive subgroup, is the image under `x.realEquiv ∘ toRealVectors`
 of the rational vectors whose class lies in `S`. -/
@@ -551,10 +545,9 @@ lemma riemannForm_intAction_rescaledBeta (u w : V) :
   -- With `#T = 2 τ + 1` we have `rescaledBeta = (2 τ + 1) β - τ`, and `star β = 1 - β`.
   have h_star : star D.rescaledBeta = 1 - D.rescaledBeta := by
     obtain ⟨τ, hτ⟩ : ∃ τ : ℕ, Nat.card D.dualTorsion = 2 * τ + 1 := D.odd_card
-    have h_half : Nat.card D.dualTorsion / 2 = τ := by omega
+    have h_half : Nat.card D.dualTorsion / 2 = τ := by lia
     rw [rescaledBeta, h_half, hτ, star_sub, star_nsmul, D.star_beta, star_natCast, nsmul_eq_mul]
-    push_cast
-    ring
+    grind
   -- For the Riemann form, the adjoint of `rescaledBeta` is `star rescaledBeta`. The flags
   -- `-smul_eq_mul` and `-mul_re` stop `simp` from expanding the form into coordinates.
   -- Stated for all vectors, so that `reindex_equiv x.realEquiv` can move it to the real vectors.
@@ -563,7 +556,7 @@ lemma riemannForm_intAction_rescaledBeta (u w : V) :
     simp [reindex_equiv x.realEquiv, intAction, riemannForm_eq, polarisationForm,
       ← map_star_complex,
       ← Pi.smul_def, -smul_eq_mul, ← coe_star_ringOfIntegers, -mul_re, Matrix.mulVec_smul]
-  rw [h_adj u w, h_star, map_sub, map_one, _root_.sub_apply, one_apply_eq_self, map_sub]
+  simp_all
 
 /-- The multiplier χ is a semicharacter of every subgroup of the lattice over `D.lagrangian`. -/
 lemma isAppellHumbert_of_le {L : Submodule ℤ V} (hL : L ≤ x.latticeOver D.lagrangian) :
@@ -710,7 +703,7 @@ lemma mem_lagrangian_of_bicharacter_sq
   -- The hypothesis at the class of `y`, moved to `l` by `riemannPhase_rescaledBeta_eq`.
   have h_phase : x.bicharacter (x.torsionLift_mem_latticeOver s) ⟨frameTorsionClass g y, hyT⟩ =
       x.automorphyForm.riemannPhase l (τ • x.torsionLift s) := by
-    rw [show τ = Nat.card D.dualTorsion / 2 by omega, ← hyl]
+    rw [show τ = Nat.card D.dualTorsion / 2 by lia, ← hyl]
     exact x.riemannPhase_rescaledBeta_eq (x.torsionLift_mem_latticeOver s)
       (x.torsionLift_mem_latticeOver _)
       (frameTorsionClass_ratLift _).symm
@@ -724,12 +717,10 @@ lemma mem_lagrangian_of_bicharacter_sq
           simp [RealComplexForm.riemannPhase, ← Complex.exp_natCast_mul, mul_assoc, mul_left_comm]
       _ = 1 := h_sq_phase
   -- `(2 τ + 1) r = m` and `2 τ r = n` for `r = riemannForm l (x.torsionLift s)`; subtract.
-  have h_odd : (2 * τ + 1) * x.automorphyForm.riemannForm l (x.torsionLift s) = m := by
-    simpa [hτ] using hm
+  have : (2 * τ + 1) * x.automorphyForm.riemannForm l (x.torsionLift s) = m := by simp_all
   refine ⟨n - m, ?_⟩
   rw [riemannForm_swap]
-  push_cast
-  linarith
+  grind
 
 /-- The theta functions for the lattice over the Lagrangian subgroup form a line: there is a
 nonzero one of which all are complex multiples. -/
@@ -1078,7 +1069,7 @@ lemma thetaCoord_vector_ne_zero (z : V) : (x.thetaCoord · z) ≠ 0 := by
     exact ⟨f₀, h_ball, rfl⟩
   simp [ev, map_span, ← range_comp', h_zero,
     bot_pow x.hasGoodReduction_one.one_lt.ne_bot] at h_eval
-  exact hfz (by simp [h_eval])
+  simp_all
 
 end PeriodMap
 

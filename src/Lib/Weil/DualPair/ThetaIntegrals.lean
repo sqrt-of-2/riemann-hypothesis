@@ -202,9 +202,7 @@ lemma _root_.New.Space.exists_smul_col_mem_latticeBall {q : Type} [Fintype q] (c
   have h_entry : (S.move g).vecAtPoint ((d : E) • c.col j) i = d * S.coordMatrix g c i j := by
     rw [LinearMap.map_smulₛₗ, vecAtPoint_move, map_natCast]
     rfl
-  change ((S.move g).vecAtPoint ((d : E) • c.col j) i).2 ∈ Ô E
-  rw [h_entry]
-  exact h_int (i, j)
+  simp_all
 omit [WeilData E] in
 /-- If a nonzero rational column `x` of `T` is paired with a finite adelic map `y` whose restriction
 to the columns of `c` at `g` is right invertible after a ring map `φ`, then the pairing (finite part
@@ -331,7 +329,7 @@ lemma hasIntegrableTerms_integrated_schrodingerOp :
   -- The integrand is bounded and the measure is finite.
   obtain ⟨C, h_le⟩ := D.exists_tsum_thetaTerm_schrodingerOp_le T a b hP hΨ φ hv h_supp
   exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _
-    ⟨C, fun k ↦ by simpa only [mul_one] using h_le k⟩
+    ⟨C, fun k ↦ by simp_all⟩
 
 end SchrodingerOp
 
@@ -469,7 +467,7 @@ lemma IsTargetBounded.isAutFunction_thetaIntegral (hf : IsTargetBounded S T f) :
   · -- on a compact set `K` the kernel is bounded by a constant: dominated convergence
     obtain ⟨D, hD⟩ := S.exists_mul_height_pow_le hK C
     have h_dom (g : G E s) (hg : g ∈ K) (h : G E s') : ‖pairTheta S T α β f (g, h)‖ ≤ D :=
-      (h_bound α β g h).trans (hD g 1 (one_mem _) (by simpa using hg))
+      (h_bound α β g h).trans (hD g 1 (one_mem _) (by grind))
     exact continuousOn_of_dominated (by fun_prop) (fun g hg ↦ .of_forall (h_dom g hg))
       (integrable_const D) (.of_forall (by fun_prop))
   · -- the kernel itself is left invariant under the rational points

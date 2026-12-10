@@ -377,9 +377,9 @@ lemma v_locMap_eq_of_isUnit_log (hw : w.comap f = u)
   -- the valuation is raised to a power `e` that divides a unit of `ℤ`, so `e = 1`
   obtain ⟨e, -, h_pow⟩ := exists_v_locMap_eq_pow f hw
   obtain ⟨z, hz⟩ := h_unit
-  have h_mul : IsUnit (e * (v z).log) := by simpa [h_pow] using hz
+  have h_mul : IsUnit (e * (v z).log) := by simp_all
   obtain rfl : e = 1 := by simpa [Int.ofNat_isUnit] using isUnit_of_mul_isUnit_left h_mul
-  rw [h_pow, pow_one]
+  simp_all
 
 /-- For a surjective field homomorphism f, the map of completions preserves the valuation. -/
 lemma v_locMap_eq_of_surjective (hw : w.comap f = u)
@@ -444,7 +444,9 @@ lemma map_star_CM [IsCMField K] [IsCMField L] (x : K) : f (star x) = star (f x) 
 
 instance : InvolutiveStar (FinPlace E) where
   star := comap (starRingEnd (𝓞 E)) star_involutive.surjective
-  star_involutive w := by aesop
+  star_involutive w := by
+    ext x_1 : 2
+    simp
 
 /-- The finite place w of the CM field E is split over the maximal real subfield: it differs
 from its complex conjugate. -/
@@ -486,7 +488,7 @@ lemma star_mul_self_of_isPrimitiveRoot {n : ℕ} {y : 𝓞 E} (hn : n ≠ 0)
   have hu : IsOfFinOrder u := (hy.isUnit_unit hn).isOfFinOrder hn
   have h_conj : unitsComplexConj E u = u⁻¹ := unitsComplexConj_torsion E ⟨u, hu⟩
   calc star y * y = (unitsComplexConj E u * u : (𝓞 E)ˣ) := rfl
-    _ = 1 := by rw [h_conj, inv_mul_cancel, Units.val_one]
+    _ = 1 := by simp_all
 
 omit [NumberField E] [IsCMField E] in
 /-- If the field `E` contains a primitive 5040-th root of unity, then its integers contain a
@@ -520,13 +522,11 @@ lemma _root_.HasEnoughRootsOfUnity.exists_add_star_eq_one_mul_star_eq_two
   have h_sum : 1 + η + η ^ 2 + η ^ 3 + η ^ 4 + η ^ 5 + η ^ 6 = 0 := by
     simpa [Finset.sum_range_succ] using hη.geom_sum_eq_zero (by norm_num)
   have h_inv : star η * η = 1 := star_mul_self_of_isPrimitiveRoot (by norm_num) hη
-  have h_star : star η = η ^ 6 := by linear_combination η ^ 6 * h_inv - star η * h_pow
+  have h_star : star η = η ^ 6 := by grind
   have h_conj : star (-(η + η ^ 2 + η ^ 4)) = -(η ^ 3 + η ^ 5 + η ^ 6) := by
     simp only [star_neg, star_add, star_pow, h_star]
-    linear_combination (-η ^ 5 - η ^ 3 * (η ^ 14 + η ^ 7 + 1)) * h_pow
-  refine ⟨-(η + η ^ 2 + η ^ 4), ?_, ?_⟩
-  · linear_combination h_conj - h_sum
-  · linear_combination -(η + η ^ 2 + η ^ 4) * h_conj + h_sum + (3 + η + η ^ 2 + η ^ 3) * h_pow
+    grind
+  grind
 
 /-- If the CM field `E` contains a primitive 5040-th root of unity, then its ring of integers `𝓞 E`
 contains a square root `i` of `-1`, negated by complex conjugation `star`, and an element `ω` of
@@ -550,8 +550,8 @@ lemma _root_.HasEnoughRootsOfUnity.exists_isUnit_sub_star [HasEnoughRootsOfUnity
   -- `i * ω - star (i * ω) = i * (ω + star ω) = i`, with inverse `-i`
   have h_sub : i * ω - star (i * ω) = i := by
     rw [star_mul', hi_star]
-    linear_combination i * hω_trace
-  exact ⟨i * ω, .of_mul_eq_one (-i) (by rw [h_sub, mul_neg, hi_sq, neg_neg])⟩
+    grind
+  exact ⟨i * ω, .of_mul_eq_one (-i) (by simp_all)⟩
 
 /-- For finite places u, w with ū = w, the homomorphism E_u → E_w of completions induced by
 complex conjugation. -/
@@ -749,7 +749,7 @@ lemma exists_dvd_algebraMap_sub {a : 𝓞 E} (ha : a ≠ 0) (x : Ô E) :
     ∃ b : 𝓞 E, algebraMap (𝓞 E) (Ô E) a ∣ algebraMap (𝓞 E) (Ô E) b - x := by
   -- Apply density modulo the completed principal ideal, then reverse the difference.
   obtain ⟨b, hb⟩ := FiniteAdeleRing.exists_sub_mem_completedIdeal (K := E)
-    (N := Ideal.span {a}) (by simpa only [ne_eq, Ideal.span_singleton_eq_bot] using ha) x
+    (N := Ideal.span {a}) (by simp_all) x
   rw [FiniteAdeleRing.completedIdeal_def, Ideal.map_span, Set.image_singleton,
     Ideal.mem_span_singleton] at hb
   refine ⟨b, ?_⟩
@@ -833,7 +833,11 @@ lemma star_algebraMap_finAdele (x : E) : star (x : 𝔸f E) = ↑(star x) :=
 /-- Complex conjugation of adeles, given by that of `ℂ` at the infinite places and by `star` on the
 finite adeles, extends that of the CM field `E` along the diagonal embedding `toAdele`. -/
 @[simp]
-lemma star_toAdele [PlaceEmbedding E] (x : E) : star (toAdele (x : E)) = ↑(star x) := by aesop
+lemma star_toAdele [PlaceEmbedding E] (x : E) : star (toAdele (x : E)) = ↑(star x) := by
+  ext : 1
+  · ext x_1 : 1
+    simp_all only [Prod.fst_star, Pi.star_apply, toAdele_apply_fst, Complex.star_def, map_star_complex]
+  · simp
 
 /-- The integral finite adeles are stable under complex conjugation. -/
 lemma star_mem_Ô {x : 𝔸f E} (h_mem : x ∈ Ô E) : star x ∈ Ô E :=
@@ -907,7 +911,7 @@ lemma reduceAt_idem : reduceAt w ⟨idem S, idem_mem_Ô S⟩ = if w ∈ S then 1
   change IsLocalRing.residue (LocInt w) ⟨idem S w, mem_Ô.1 (idem_mem_Ô S) w⟩ = _
   have h_comp : (⟨idem S w, mem_Ô.1 (idem_mem_Ô S) w⟩ : LocInt w) = if w ∈ S then 1 else 0 :=
     Subtype.ext (by simp [apply_ite Subtype.val])
-  rw [h_comp, apply_ite (IsLocalRing.residue (LocInt w)), map_one, map_zero]
+  simp_all
 
 /-- The product of the idempotents supported on `S` and `T` is the idempotent on `S ∩ T`. -/
 lemma idem_mul_idem (T : Set (FinPlace E)) : idem S * idem T = idem (S ∩ T) := by
@@ -919,7 +923,11 @@ lemma idem_mul_idem (T : Set (FinPlace E)) : idem S * idem T = idem (S ∩ T) :=
 
 lemma idem_mul_self : idem S * idem S = idem S := by rw [idem_mul_idem, Set.inter_self]
 
-lemma idem_compl : idem Sᶜ = 1 - idem S := by aesop
+lemma idem_compl : idem Sᶜ = 1 - idem S := by
+  ext v : 2
+  simp_all only [idem_apply, Set.mem_compl_iff, IsDedekindDomain.FiniteAdeleRing.sub_apply,
+    IsDedekindDomain.FiniteAdeleRing.one_apply]
+  grind
 
 /-- For a finitely supported family of integers `d` on the finite places of `E` there is a finite
 idele (a unit of the finite adeles `𝔸f E`) whose component at each place `w` is the chosen
@@ -986,7 +994,11 @@ lemma q_star : (star w).q = w.q :=
   Ideal.absNorm_comap_of_ringEquiv starRingAut w.asIdeal
 
 /-- Complex conjugation carries the idempotent of a set of places to that of its conjugate. -/
-lemma star_idem (S : Set (FinPlace E)) : star (idem S : 𝔸f E) = idem (star ⁻¹' S) := by aesop
+lemma star_idem (S : Set (FinPlace E)) : star (idem S : 𝔸f E) = idem (star ⁻¹' S) := by
+  simp_all only [Set.star_preimage]
+  ext v : 2
+  simp_all only [finAdele_star_apply, idem_apply, MonoidWithZeroHom.map_ite_one_zero, Set.mem_star]
+  rfl
 
 /-- If `w` is the conjugate of the place `u`, complex conjugation carries the adele supported at
 `u` with component `x` to the adele supported at `w` with component the conjugate of `x`. -/

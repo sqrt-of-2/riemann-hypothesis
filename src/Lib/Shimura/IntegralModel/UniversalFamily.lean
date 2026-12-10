@@ -299,7 +299,7 @@ lemma New.ThetaObject.TorusModel.pullSections_eq_smul_of_theta
       = w.val i (CommRingCat.of ℂ) (atGeneric a.uniformisation.expMap z) := by
         simp [atGeneric_comp_nsmul a hc0 v hv_eq]
     _ = algebraMap O ℂ β * (f z / a.θ z i) := by rw [hw i z hθ_ne, mul_div_assoc]
-    _ = algebraMap O ℂ β * ω.val i (CommRingCat.of ℂ) (atGeneric v z) := by rw [hωf i z hθ_ne]
+    _ = algebraMap O ℂ β * ω.val i (CommRingCat.of ℂ) (atGeneric v z) := by simp_all
     _ = (β • ω).val i (CommRingCat.of ℂ) (atGeneric v z) := by
         simp [H0_smul, atGeneric, ValuativeArc.genericPt_eq]
 
@@ -397,7 +397,7 @@ lemma New.ThetaObject.TorusModel.mem_map_span_of_periodic
     -- in particular on the orbit of the reduction of `expMap 0`.
     have hw_β (i : D.dualTorsion) (z : W) (hz : a.θ z i ≠ 0) :
         (w () : y.lineBundle.H0 O).val i (.of ℂ) (atGeneric a.uniformisation.expMap z) =
-          algebraMap O ℂ β * f z / a.θ z i := by rw [hw () i z hz, hβ]
+          algebraMap O ℂ β * f z / a.θ z i := by simp_all
     have h_eq : Λ (w ()) = β • ω :=
       a.pullSections_eq_smul_of_theta hc0 v hv_eq ω hωf (w ()) β hw_β
     obtain ⟨b, -, _j, i, h_ne⟩ := h_orbit _ (specMap (residue O) ≫ (a.uniformisation.expMap 0).left)
@@ -594,7 +594,7 @@ lemma New.ThetaObject.TorusModel.hasSpanningCoords_of_specMap_comp_eq
   obtain ⟨ϕ, rfl⟩ : ∃ ϕ : CommRingCat.of k ⟶ CommRingCat.of B, Spec.map ϕ = b := map_surjective b
   have hx : x.IsPullbackAlong (Spec.map (CommRingCat.ofHom χ ≫ ϕ)) y := by
     change Spec.map (CommRingCat.ofHom χ ≫ ϕ) ≫ y = x
-    rwa [Spec.map_comp_assoc, hχ]
+    simp_all
   have h_cst : HasConstFunctions x.groupScheme.hom :=
     hasConstFunctions_of_isPullback (Over.w (AddMonObj.zero (X := x₀.groupScheme)))
       hx₀.isGroupBaseChange.isPullback
@@ -816,7 +816,7 @@ lemma torsionClass_mulVec_eq_of_mem_levelGU {n : Type} [Fintype n] [DecidableEq 
     fun i j ↦ mem_span_singleton_iff_exists_mul.mp (hk_cong i j)
   choose M hM_int hM_eq using h_entry
   have hk_eq : k.val = 𝔞 • Matrix.of M + 1 := eq_add_of_sub_eq (Matrix.ext hM_eq)
-  have hy_int : torsionClass (𝔞 • y) = 0 := by rwa [map_smul]
+  have hy_int : torsionClass (𝔞 • y) = 0 := by simp_all
   rw [hk_eq, add_mulVec, smul_mulVec, ← mulVec_smul, map_add,
     torsionClass_mulVec_eq_zero (h := Matrix.of M) hM_int hy_int, zero_add, one_mulVec]
 
@@ -1022,7 +1022,7 @@ lemma ThetaFamily.IsPointOf.eq_iff
     exact m.exists_mem_levelGU_of_comp_toFamily_eq m' h_tor hP
   · rintro ⟨z, ⟨h𝔑, h𝔪⟩, hz, hP⟩
     obtain ⟨hx, h_tors, h_marked⟩ := m.eq_and_comp_toFamily_eq_of_mem_levelGU m' h𝔑 h𝔪 hz hP
-    exact ⟨hx, fun s hs _ ↦ h_tors s hs, h_marked⟩
+    simp_all
 
 namespace Variety.UniversalFamily
 

@@ -75,8 +75,8 @@ lemma le_constantBound :
         |Real.log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖| :=
       sum_nonneg fun w _ ↦ abs_nonneg _
     rw [Parameters.constantBound]
-    linarith [abs_nonneg (chowlaSelbergConst P.d)]
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+    grind
+  grind
 
 /-- The five inequalities between the scales of the data, as one statement. They say that
 `100 P.constantBound ≤ log log b`, `(log b) ^ 100 ≤ x`, `x ^ 1000 ≤ x₁`, `x₁ ^ 100 ≤ b` and
@@ -126,7 +126,7 @@ lemma cast_weight (σ : D.Φ) : (D.weight σ : ℝ) = D.a / if σ ∈ D.bPlaces 
 `D.natB` (the scale `b` as a natural number) and `D.offWeight`. -/
 lemma weight_le_natB_add_offWeight (σ : D.Φ) : D.weight σ ≤ D.natB + D.offWeight := by
   rw [weight_eq_ite]
-  split <;> omega
+  grind
 
 /-- The weight `D.weight σ` of an infinite place `σ` of the number field `E` of the data is a
 multiple of `q₁ = D.q₁`, the order of the root of unity that generates `E` over the imaginary
@@ -159,8 +159,7 @@ lemma dvd_levelPrime_sub_one (i : Fin 2) : P.q₂ D.towerExp ^ 2 ∣ D.levelPrim
 /-- The rank `r` is odd, since it is a power of `3`. -/
 lemma r_odd : Odd D.r := by
   obtain ⟨e, hr⟩ : ∃ e : ℕ, D.r = 3 ^ (e + 1) := D.exists_r_eq_three_pow
-  rw [hr]
-  exact Odd.pow (by decide)
+  grind
 
 /-- The rank `m` is even, since it is a power of `2` with positive exponent. -/
 lemma m_even : Even D.m := by
@@ -273,18 +272,17 @@ instance (priority := low) hasLogBound_natCast [NeZero A] :
     simpa using NeZero.one_le (n := A)
   · refine D.hasLogUpper_iff.2 ?_
     have h_le : (A : ℝ) + 1 ≤ exp A := add_one_le_exp A
-    rw [abs_of_nonneg A.cast_nonneg, ite_eq_left rfl]
-    linarith
+    grind
 
 /-- A numeral `A ≥ 2` lies between `exp 0` and `exp A`. -/
 instance (priority := low) [A.AtLeastTwo] : HasLogBound D u ofNat(A) (if u then ofNat(A) else 0) :=
   hasLogBound_natCast
 
 /-- The exponent of `1` is `0`, in both directions. -/
-instance : HasLogBound D u 1 0 := ⟨by cases u <;> simp⟩
+instance : HasLogBound D u 1 0 := ⟨by simp⟩
 
 /-- The exponent of `exp c` is `c`, in both directions. -/
-instance : HasLogBound D u (Real.exp c) c := ⟨by cases u <;> simp⟩
+instance : HasLogBound D u (Real.exp c) c := ⟨by simp⟩
 
 variable [HasLogBound D u F l]
 
@@ -366,13 +364,13 @@ instance [HasLogBound D u G⁻¹ l'] : HasLogBound D u (F / G) (l + l') := by
   exact hasLogBound_mul
 
 /-- An exponent of the real product of `A` and `B` is one of the cast of `A * B`. -/
-instance [HasLogBound D u (A * B) l] : HasLogBound D u ↑(A * B) l := by simpa
+instance [HasLogBound D u (A * B) l] : HasLogBound D u ↑(A * B) l := by simp_all
 
 /-- An exponent of the real sum of `A` and `B` is one of the cast of `A + B`. -/
-instance [HasLogBound D u (A + B) l] : HasLogBound D u ↑(A + B) l := by simpa
+instance [HasLogBound D u (A + B) l] : HasLogBound D u ↑(A + B) l := by simp_all
 
 /-- An exponent of the real power `A ^ B` is one of the cast of `A ^ B`. -/
-instance [HasLogBound D u (A ^ B) l] : HasLogBound D u ↑(A ^ B) l := by simpa
+instance [HasLogBound D u (A ^ B) l] : HasLogBound D u ↑(A ^ B) l := by simp_all
 
 /-- Let `l` be an exponent of `F` of kind `u` (the instance `HasLogBound D u F l` among the
 variables) and `c` an upper exponent of `|F| + 1`. Then `⌈F⌉₊` has the upper exponent `c` if `u` is
@@ -428,7 +426,7 @@ instance (priority := low) [D.HasLogUpper F l] [D.HasLogLower F l'] :
   have h_upper : Real.log F ≤ l :=
     (log_le_iff_le_exp h_pos).2 ((le_abs_self F).trans (D.hasLogUpper_iff.1 inferInstance))
   have h_abs : |Real.log F| ≤ max l (-l') :=
-    abs_le.2 ⟨by linarith [le_max_right l (-l')], h_upper.trans (le_max_left l (-l'))⟩
+    abs_le.2 ⟨by grind, h_upper.trans (le_max_left l (-l'))⟩
   -- `y ≤ exp y` for `y = max l (-l') - 99 * logB`
   have h_le : |Real.log F| ≤ 99 * D.logB + exp (max l (-l') - 99 * D.logB) := by
     linarith [add_one_le_exp (max l (-l') - 99 * D.logB)]
@@ -502,12 +500,12 @@ instance : HasLogBound D u π (if u then 4 else 0) := by
 /-- The number `m` of lifts lies between `x^(1/2)` and `2 x^(1/2)`. -/
 instance : HasLogBound D u D.m (D.logX / 2 + (if u then 2 else 0)) :=
   .of_mem_Icc (exp (D.logX / 2)) (2 * exp (D.logX / 2)) D.m_mem
-    (by cases u <;> grind [D.scale_inequalities])
+    (by grind)
 
 /-- The rank `r` lies between `x⁵` and `3 x⁵`. -/
 instance : HasLogBound D u D.r (5 * D.logX + (if u then 3 else 0)) :=
   .of_mem_Icc (exp (5 * D.logX)) (3 * exp (5 * D.logX)) D.r_mem
-    (by cases u <;> grind [D.scale_inequalities])
+    (by grind)
 
 /-- The constant `P.constantBound` is at most `log b`, since `100 P.constantBound ≤ log log b`. -/
 instance : D.HasLogUpper P.constantBound (Real.log D.logB) := by
@@ -536,12 +534,12 @@ instance : HasLogBound D u D.k (5 * D.logX + (if u then 3 else -2)) := by
   have m_le : D.m ≤ (D.r / 2 : ℝ) := D.le_of_hasLogBound
   have h_mem : (D.k : ℝ) ∈ Set.Icc (D.r / 2 : ℝ) D.r := by
     grind [ten_thousand_le_m, k, cast_sub, one_le_cast]
-  exact .of_mem_Icc (D.r / 2) D.r h_mem (by cases u <;> grind [D.scale_inequalities])
+  exact .of_mem_Icc (D.r / 2) D.r h_mem (by simp_all)
 
 /-- The number `t = 5 r` lies between `x⁵` and `e⁸ x⁵`. -/
 instance : HasLogBound D u D.t (5 * D.logX + (if u then 8 else 0)) := by
   rw [t]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- The exponents of `m ^ 22` are those of `2 ^ s`, for the exponent `s = D.towerExp` of the data,
 which satisfies `2 ^ s = m ^ 22`. -/
@@ -550,7 +548,7 @@ instance [HasLogBound D u (D.m ^ 22) l] : HasLogBound D u (ofNat(2) ^ D.towerExp
   obtain ⟨e, hm, hs⟩ : ∃ e : ℕ, D.m = 2 ^ (e + 1) ∧ D.towerExp = (e + 1) * 22 :=
     D.exists_m_eq_two_pow
   have h_pow : (2 : ℝ) ^ D.towerExp = D.m ^ 22 := by simp [hm, hs, pow_mul]
-  rwa [h_pow]
+  simp_all
 
 /-- `x¹¹ ≤ towerDeg s ≤ x¹¹ (log b)^{1/5}`, where `s = D.towerExp` and
 `towerDeg s = 3 ^ (Nat.log 3 s + 5) * 2 ^ s` is the ratio `q₁ / q₀` of the orders of the roots of
@@ -561,7 +559,7 @@ instance :
   -- the power of `3` in `towerDeg D.towerExp` is controlled by
   -- `3 ^ Nat.log 3 D.towerExp ≤ D.towerExp + 1`
   have h_succ : D.HasLogUpper (D.towerExp + 1 : ℕ) (max (Real.log D.logX₁) 1 + 1) :=
-    .of_lower_of_upper (by grind [D.scale_inequalities])
+    .of_lower_of_upper (by simp)
   have h_pow : D.HasLogUpper (3 ^ Nat.log 3 D.towerExp : ℕ) (max (Real.log D.logX₁) 1 + 1) :=
     D.hasLogUpper_of_le (pow_log_le_add_one 3 D.towerExp)
   -- so instance search has an exponent for each factor of `3 ^ (Nat.log 3 s + 5) * 2 ^ s`
@@ -573,7 +571,7 @@ the number field `E = P.E D.towerExp` of the data. -/
 instance hasLogBound_f :
     HasLogBound D u D.f (11 * D.logX + if u then Real.log D.logB / 5 + P.constantBound else 0) := by
   rw [f, P.numInfPlaces_E]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- An upper exponent of the number `f` of infinite places of `E` is one of `#S` for every set `S`
 of such places. -/
@@ -588,7 +586,7 @@ instance : HasLogBound D u (D.n D.m) (5.5 * D.logX + (if u then 12 else 0)) := b
 /-- The primes `p₀`, `p₁` lie between `b¹⁰` and `b¹¹`. -/
 instance (i : Fin 2) : HasLogBound D u (D.levelPrime i) ((if u then 11 else 10) * D.logB) :=
   .of_mem_Icc (D.b ^ 10) (D.b ^ 11) (D.levelPrime_mem i)
-    (by cases u <;> grind [D.scale_inequalities])
+    (by simp_all)
 
 /-- `b²⁰ ≤ M ≤ b²²` for `M = p₀ p₁`. -/
 lemma M_mem_Icc : (D.M : ℝ) ∈ Set.Icc (D.b ^ 20) (D.b ^ 22) := by
@@ -605,27 +603,27 @@ instance : HasLogBound D u D.M ((if u then 22 else 20) * D.logB) := by
 /-- The half-gap `halfGap = r ^ 8` lies between `x⁴⁰` and `e²⁵ x⁴⁰`. -/
 instance : HasLogBound D u D.halfGap (40 * D.logX + (if u then 25 else 0)) := by
   rw [halfGap]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- The gap `Δ = 2 r ^ 8` lies between `x⁴⁰` and `e²⁷ x⁴⁰`. -/
 instance : HasLogBound D u D.gap (40 * D.logX + (if u then 27 else 0)) := by
   rw [gap]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- `a = x b` has the exponent `log b + log x`. -/
 instance : HasLogBound D u D.a (D.logB + D.logX) := by
   rw [cast_a]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- The weight `D.natB` at the `b`-places, which is the scale `b`, has the exponent `log b`. -/
 instance : HasLogBound D u D.natB D.logB := by
   rw [cast_natB]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by simp)
 
 /-- `offWeight = a / x₁` has the exponent `log b - log x₁ + log x`. -/
 instance : HasLogBound D u D.offWeight (D.logB - D.logX₁ + D.logX) := by
   rw [cast_offWeight]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  exact .of_lower_of_upper (by grind)
 
 /-- If `l` is an upper exponent of `#S` and `l'` one of every term `v y`, then `l + l'` is an upper
 exponent of `∑ y ∈ S, v y`. -/
@@ -645,7 +643,7 @@ instance [D.HasLogUpper (|log F| + |log G|) l] : D.HasLogUpper (Real.log (F * G)
   grind [HasLogBound, log_mul]
 
 /-- An upper exponent of `A log F` is one of `log (F ^ A)`. -/
-instance [D.HasLogUpper (A * log F) l] : D.HasLogUpper (Real.log (F ^ A)) l := by simpa
+instance [D.HasLogUpper (A * log F) l] : D.HasLogUpper (Real.log (F ^ A)) l := by simp_all
 
 /-- An upper exponent of `A log A` is one of `log A!`. -/
 instance [D.HasLogUpper (A * Real.log A) l] : D.HasLogUpper (Real.log A !) l := by
@@ -661,12 +659,12 @@ lemma hundred_mul_m_le_k : 100 * D.m ≤ D.k := D.nat_le_of_hasLogBound
 @[simp]
 lemma k_pos : 0 < D.k := by
   have h_one : 1 ≤ D.k := D.nat_le_of_hasLogBound
-  exact h_one
+  grind
 
 /-- The ranks `n j = k + j (t + 1)` increase with `j`. -/
 lemma n_mono : Monotone D.n := fun i j _ ↦ by
   simp only [n]
-  gcongr
+  simp_all
 
 /-- `k = r + 1 - m` is even, as `r` is odd and `m` is even. -/
 lemma k_even : Even D.k := by grind
@@ -681,11 +679,7 @@ lemma t_odd : Odd D.t := by grind
 /-- `r + 6 ≤ t`, as `t = 5 r` and `r` is a positive power of `3`. -/
 lemma r_add_six_le_t : D.r + 6 ≤ D.t := by
   obtain ⟨e, hr⟩ : ∃ e : ℕ, D.r = 3 ^ (e + 1) := D.exists_r_eq_three_pow
-  have h_three : 3 ≤ D.r := by
-    rw [hr]
-    exact Nat.le_self_pow e.succ_ne_zero 3
-  rw [t]
-  omega
+  grind
 
 /-- The gap `gap = 2 r ^ 8` is twice the half-gap `halfGap = r ^ 8`. -/
 lemma gap_eq_two_mul_halfGap : D.gap = 2 * D.halfGap := rfl

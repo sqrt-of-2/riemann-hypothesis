@@ -85,7 +85,7 @@ lemma New.Variety.prod_map_tauHecke_mem_spanOn {E : Type} [Field E] [NumberField
     suffices (invHeckeIsogeny (v : SplitFinPlace E) U).map (evalAt (w₁ : FinPlace E)) = 1 by
       simp [dualComponent, this]
     rw [invHeckeIsogeny, map_mul,
-      evalAt_conjAtSplit_of_ne (hu := fun h ↦ h_notMem (by rwa [← h]))
+      evalAt_conjAtSplit_of_ne (hu := fun h ↦ h_notMem (by simp_all))
         (hu' := fun h ↦ h_below_ne (by rw [← h, below_star, star_star])),
       mul_one, uniformizerNorm, ← map_pow, ← map_inv, ← map_pow, ← map_inv]
     exact evalAt_centralScalar_of_ne h_below_ne _
@@ -350,10 +350,9 @@ lemma New.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase
       h_test.isCuspidalType h_type
       (j := j) ?_
     rw [pow_succ, ← mul_assoc]
-    exact h_null _
+    simp_all
   obtain ⟨k, hk⟩ := h_nilpotent
-  have h_kill : definiteForms.rep 𝔑 ξ ((b * p) ^ k) ⟨φ, hφ⟩ = 0 := by
-    rw [map_pow, hk, LinearMap.zero_apply]
+  have h_kill : definiteForms.rep 𝔑 ξ ((b * p) ^ k) ⟨φ, hφ⟩ = 0 := by simp_all
   exact (hb k).left (congrArg Subtype.val h_kill)
 
 /-- Inverting nonzero numbers `r i` and reversing their order in a generalized Vandermonde
@@ -454,7 +453,7 @@ lemma New.Variety.mul_trace_weylRep_eq_prod_rootCoeffEval {E : Type} [Field E] [
   have hx_inj (v : InfinitePlace E) :
       Function.Injective fun i : Fin a ↦ if p v then (r (Φ v) i.rev)⁻¹ else r (star (Φ v)) i := by
     intro i j
-    by_cases hv : p v <;> simp [hv]
+    grind
   let x (v : InfinitePlace E) : Fin a ↪ ℂ :=
     ⟨fun i ↦ if p v then (r (Φ v) i.rev)⁻¹ else r (star (Φ v)) i, hx_inj v⟩
   have hx_root (v : InfinitePlace E) (i : Fin a) : IsRoot
@@ -655,7 +654,7 @@ private lemma trace_twistedWeylRep_inv (κ : Weight E) (p : InfinitePlace E → 
           if p v then y⁻¹.map (Φ v) else transposeGL (y.map (star (Φ v)))).trace := by
   change (Matrix.toLin' ((∏ σ : E →+* ℂ, σ y.val.det) ^ m • weylRep κ.1 κ.2 fun v ↦
     if p v then y⁻¹.map (Φ v) else transposeGL (y.map (star (Φ v))))).trace ℂ _ = _
-  rw [trace_toLin'_eq, trace_smul, smul_eq_mul]
+  simp
 
 /-- The exponents in Weyl's character formula for weight `κ` at infinite place `v` and index
 `j : Fin a`. -/

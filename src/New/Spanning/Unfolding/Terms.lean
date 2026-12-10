@@ -182,7 +182,7 @@ lemma frameImage_inv_mul_eq_iff :
   -- cancel the invertible matrix `s⁻¹` on the left
   refine Iff.trans ?_ s⁻¹.val.val.mul_right_inj_of_invertible
   rw [← frameImage_mul, ← frameImage_mul, inv_mul_cancel, eq_comm]
-  rfl
+  simp
 
 /-- A unitary γ preserves the form on combinations of frame vectors: γf · y has the same product
 with itself as f · y. -/
@@ -427,7 +427,7 @@ lemma _root_.New.NormOnePairOccursFrom.ratToInf (v : InfinitePlace E) {j : ℕ}
         = d i * Φ v ((frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x) i) := by
           simpa [d, Function.comp_def, Pi.mul_def] using
             frameImage_ratToInf_mulVec (S := S) 1 v (𝔰.besselFrame a) i x
-      _ = d i * Φ v ((frameImage γ.val.val *ᵥ y) i) := by rw [hxy]
+      _ = d i * Φ v ((frameImage γ.val.val *ᵥ y) i) := by simp_all
       _ = (frameImage (S.ratToInf γ v).val.val *ᵥ (d ∘ 𝔰.besselFrame * Φ v ∘ y)) i :=
           (frameImage_ratToInf_mulVec γ v (𝔰.besselFrame a) i y).symm
   · simp +contextual [hd, hxa, hya, h_above]
@@ -516,8 +516,7 @@ lemma pow_le_tailScale {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.n ^ 9 * numInfPlaces 
 lemma tailScale_pow_four :
     S.tailScale ^ 4 = S.b ^ (𝔰.k * numInfPlaces E) := by
   rw [tailScale, ← rpow_mul_natCast (by linarith [S.thousand_le_b]), ← rpow_natCast]
-  push_cast
-  ring_nf
+  simp
 
 /-- The ratio of `mainSecondMoment` to `identitySecondMoment` is at least `τ ^ 44 = b ^ (11 k f)`,
 where `τ = tailScale`. -/
@@ -583,7 +582,7 @@ lemma IsNear.norm_frameProducts_le [S.IsAdmissible] (w : InfinitePlace E)
   -- Both norms are at most `frameBoxRadius = b ^ (37 n)`, and `N ≤ b ^ (60 n)`.
   grw [← one_le_abs_realM, one_pow, one_mul, h_box, frameBoxRadius, h_box', frameBoxRadius, N_le,
     ← pow_add, ← pow_add] at h_entry
-  exact h_entry.trans_eq (by ring)
+  grind
 
 /-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `IsNear`), the
 leading minors of the matrix `S.frameProducts γ` of products of the frame with its image under `γ`

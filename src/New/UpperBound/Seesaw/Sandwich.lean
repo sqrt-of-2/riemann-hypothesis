@@ -233,7 +233,7 @@ private lemma odd_and_exists_mem_latticeSplitsAt_of_notMem {Y : Grading V N (X �
   have h_split : Y.LatticeSplitsAt w x :=
     latticeSplitsAt_of_generates h_lower h_dual hy (hq w hw) (hq (star w) hw_star) h_gen
   rcases hw with hw | hw
-  · exact ⟨hs, w, hw, h_split⟩
+  · grind
   · exact ⟨hs, star w, hw, h_split.conj⟩
 
 /-- Let the lattice of `1` have the basis `gradedLatticeBasis` built from the ideles `a`, `π` and

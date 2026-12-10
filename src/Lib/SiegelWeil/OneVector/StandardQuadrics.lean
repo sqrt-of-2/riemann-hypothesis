@@ -161,7 +161,7 @@ private lemma flatChart_hyperbolicGram_add_shift_mem_coordinateBox_iff
         star (w₁ ⊕ᵥ w') ⬝ᵥ hyperbolicGram σ T *ᵥ (w₁ ⊕ᵥ w') := by
     rw [star_dotProduct_hyperbolicGram_mulVec, star_dotProduct_hyperbolicGram_mulVec,
       star_add, add_dotProduct, dotProduct_add, AddSubgroup.coe_add]
-    linear_combination -h_e
+    grind
   simp only [flatChart, h_value]
   have h_mem (s : A) (w : σ → A) :
       (![s, t] ⊕ᵥ (w ⊕ᵥ w')) ∈ coordinateBox (Fin 2 ⊕ σ ⊕ ν ⊕ σ) {z : A | u.val * z ∈ P.integers} ↔
@@ -363,7 +363,7 @@ variable {A κ : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] [Fi
 
 /-- A finite type with at least two elements has the cardinality of a pair plus a rest. -/
 lemma card_eq_card_pair_sum (h : 2 ≤ card κ) : card κ = card (Fin 2 ⊕ Fin (card κ - 2)) := by
-  rw [card_sum, card_fin, card_fin, Nat.add_sub_cancel' h]
+  simp_all
 
 /-- An orthonormal block splits integrally into hyperbolic pairs indexed by `σ` and
 orthonormal vectors indexed by `ν`. -/
@@ -432,7 +432,7 @@ lemma IntegralPlace.isDisintegration_of_hyperbolic_basis (h_rank : 2 ≤ card κ
     {B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A} (hB : Bᴴ * B = planeSumGram 1) :
     P.IsDisintegration volume (1 : Matrix κ κ A)
       fun b : skewAdjoint A ↦ (P.quadricMeasure 1 b).map (B *ᵥ ·) :=
-  have h_gram : Bᴴ * (1 : Matrix κ κ A) * B = planeSumGram 1 := by rw [Matrix.mul_one, hB]
+  have h_gram : Bᴴ * (1 : Matrix κ κ A) * B = planeSumGram 1 := by simp_all
   have h_det : P.modulus (1 : Matrix κ κ A).det = 1 := by simp
   isDisintegration_map_quadricMeasure h_gram (card_eq_card_pair_sum h_rank) h_det
     conjTranspose_one (mul_one 1)
@@ -490,7 +490,7 @@ theorem IntegralPlace.exists_kernel_isDisintegration_le {μ r : ℕ}
       rw [mulVec_smul, mulVec_mulVec, h_left, one_mulVec]
     have h_int := (h_gram_int.mul hB_int.conjTranspose).mulVec (v := u.val • B *ᵥ y) hy i
     rw [← h_eq] at h_int
-    exact h_int
+    simp_all
   calc l β (coordinateBox κ {x : A | u.val * x ∈ P.integers})
       = P.quadricMeasure S β ((B *ᵥ ·) ⁻¹' coordinateBox κ {x : A | u.val * x ∈ P.integers}) := by
         rw [h_eq]

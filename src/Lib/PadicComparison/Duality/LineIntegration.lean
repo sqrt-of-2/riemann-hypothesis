@@ -207,11 +207,7 @@ lemma isZariskiLocallyTop_preimage_topLocus_inf_sup
   -- if `L` and `J` both lay in `m`, then at `c'` the family `L'` would agree with `L` and be zero
   have h_not : ¬L.ideal c ≤ m ∨ ¬J.ideal c ≤ m := by
     refine not_and_or.1 fun ⟨hL_le, hJ_le⟩ ↦ hm.ne_top ?_
-    have hL_eq : L.ideal c' = L'.ideal c' := h_eq c' ((bot_iff J).2 hJ_le)
-    have hL'_bot : L'.ideal c' = ⊥ := by
-      rw [← hL_eq]
-      exact (bot_iff L).2 hL_le
-    exact eq_top_mono ((bot_iff L').1 hL'_bot) hL'_top
+    grind
   rcases h_not with hL | hJ
   · obtain ⟨a, ha, h_top⟩ := L.exists_notMem_eq_top hL
     exact ⟨a, ha, fun B f hf ↦ ⟨Subtype.prop _, .inl (h_top B f hf)⟩⟩
@@ -254,7 +250,7 @@ lemma exists_move_kernel_of_eq_imp_eq (K : TorsionCoeff g)
   have hs_eq (c : C) (hc : J.ideal c = ⊥) : s.val c = s'.val c := h_agree c (hJ c hc)
   have h_L_eq (c : C) (hc : J.ideal c = ⊥) : (L s).ideal c = (L s').ideal c := by
     change I.ideal (X.elementsMk (g.obj c) (s.val c)) = I.ideal (X.elementsMk (g.obj c) (s'.val c))
-    rw [hs_eq c hc]
+    grind
   -- Where `L s'` is the unit ideal, locally `L s` or `J` is the unit ideal too.
   have h_loc :
       IsZariskiLocallyTop (ringOf g)
@@ -400,7 +396,7 @@ lemma map_foldr_etaAt {X : C ⥤ Type 1} {J : Type*}
         (fun j : J ↦ comp.flip (M.onElements.etaAt ((elementsProj X).whiskerLeft (b j))).toTotalH)
         (TotalH.map (restrictAlong (elementsProj X)) y) := by
   induction l with
-  | nil => rfl
+  | nil => grind
   | cons j l ih => exact (map_comp _).trans congr(comp $ih $(M.map_etaAt_onElements X (b j)))
 
 variable (h : M.HasLineFormula) {φ} {M' : TorsionCoeff (φ ⋙ g)} (β : φ ⋙ M.functor ⟶ M'.functor)
@@ -816,7 +812,7 @@ private lemma lerayHirsch_injective_of_retract [HasFlatValues N]
         _ = comp (h_ses.map_of_exact (restrictAlong g)).extClass.toTotalH
               (lerayHirsch D.comparison N u) :=
           lerayHirsch_mapRange_comp D.comparison (map_extClass h_ses) u
-        _ = comp (h_ses.map_of_exact (restrictAlong g)).extClass.toTotalH v := by rw [hu]
+        _ = comp (h_ses.map_of_exact (restrictAlong g)).extClass.toTotalH v := by simp_all
         _ = lerayHirsch D.comparison (abCoker (ℓ • 𝟙 N)) w := hv
   have h_r (i : ι) : (r i).app D.constStage (δ (u m)) = (r i).app D.constStage (w m) :=
     D.naturalOp_apply_eq_of_lerayHirsch_eq (r i) hN'_inj h_cob m

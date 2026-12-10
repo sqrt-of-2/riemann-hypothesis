@@ -74,15 +74,13 @@ lemma sum_cost_eq_card_mul {n : ℕ} {b : ℤ} {s : Finset ℤ} (h : NoMultipleN
     ∑ y ∈ s, k.cost 0 y = #s * k.differentBound := by
   refine sum_const_nat fun y hy ↦ ?_
   have h_zero := h.eq_zero_of_dvd (hs hy)
-  have h_val : padicValInt p y = 0 := padicValInt.eq_zero_iff.2 (by tauto)
+  have h_val : padicValInt p y = 0 := padicValInt.eq_zero_iff.2 (by grind)
   simp [cost, h_val]
 
 /-- The integers within `n` of `0`, `b` or `-b`, described by inequalities. -/
 lemma mem_twoWindows_union_iff {n : ℕ} {b y : ℤ} :
     y ∈ twoWindows n b ∪ twoWindows n (-b) ↔
-      -n ≤ y ∧ y ≤ n ∨ b - n ≤ y ∧ y ≤ b + n ∨ -b - n ≤ y ∧ y ≤ -b + n := by
-  simp only [twoWindows, mem_union, mem_Icc]
-  omega
+      -n ≤ y ∧ y ≤ n ∨ b - n ≤ y ∧ y ≤ b + n ∨ -b - n ≤ y ∧ y ≤ -b + n := by grind
 
 /-- Deepening at the level `0`. Let the side `S` have a point over `p ^ κ • c` at the letter `i`
 with exponents `lo` and depth `o`. If all steps `y` from `o` to the depth `o'` are at the level `0`
@@ -97,7 +95,7 @@ lemma pointsOver_nonempty_of_steps_level_zero {κ stepCost : ℕ} {i : k.Letter}
     (S.pointsOver c i (κ + stepCost) (improvedOrders lo o') o').Nonempty := by
   obtain ⟨x, hx⟩ := h_point
   exact pointsOver_nonempty_of_costs hx (({0} : Finset ℕ).sigma fun _ ↦ steps)
-    (by simpa using h_steps) (by simpa [sum_sigma] using h_cost)
+    (by grind) (by simpa [sum_sigma] using h_cost)
 
 private lemma steps_at_level_zero {s a t : ℕ} {i : k.Letter} {steps : Finset ℤ}
     (h : ∀ u ∈ S.jumpSet i, Ico (-u - s) (a + t - u) ⊆ steps)
@@ -106,7 +104,7 @@ private lemma steps_at_level_zero {s a t : ℕ} {i : k.Letter} {steps : Finset �
     l = 0 ∧ y ∈ steps := by
   obtain ⟨rfl, hy⟩ : l = 0 ∧ -u - s ≤ y ∧ y < a + t - u := by
     dsimp only [raisedOrdersAtZero, plainDepth, standardDepth] at hlo hhi
-    split_ifs at hlo hhi <;> omega
+    grind
   exact ⟨rfl, h u hu (mem_Ico.2 hy)⟩
 
 /-- Deep points under a gap below `0`. Let `p ^ κ * E ^ a` kill the cokernel of the side `S` at the
@@ -128,15 +126,15 @@ lemma pointsOver_nonempty_of_gap {a κ η stepCost : ℕ} {i : k.Letter}
   refine ⟨x, mem_pointsOver_of_exponent_le hx fun l u hu ↦ ?_⟩
   have h_out : l = 0 → ¬(-(a : ℤ) ≤ u ∧ u < 0) := by
     rintro rfl
-    exact mem_Ico.not.1 (h_gap u hu)
+    simp_all
   dsimp only [improvedOrders, raisedOrdersAtZero, plainDepth, standardDepth]
-  split_ifs <;> omega
+  grind
 
 private lemma mem_pointsOver_of_no_pole {i : k.Letter} {c : S.paramLattice} {e : ℕ}
     {d : ℕ → ℤ → ℤ} {x : S.extensionLattice.Ambient} (t : ℕ)
     (hx : x ∈ S.pointsOver c i e (raisedOrdersAtZero 0) d) :
     x ∈ S.pointsOver c i e (raisedOrdersAtZero (-t)) d :=
-  mem_pointsOver_of_exponent_le hx fun l u _ ↦ raisedOrdersAtZero_mono (by omega) l u
+  mem_pointsOver_of_exponent_le hx fun l u _ ↦ raisedOrdersAtZero_mono (by lia) l u
 
 /-- The scaled cup coboundary under a gap below `0`. Let `P` be a pairing of the lattices of the
 sides `S` and `S'`, and `P.tateDualSide` the side on the Tate dual of their tensor product that
@@ -217,13 +215,10 @@ lemma pointsOver_nonempty_of_fitsWindows {a κ η W t n β : ℕ} {σ : ℤˣ} {
       (plainDepth a t 1 0)).Nonempty := by
   refine pointsOver_nonempty_of_near_steps hk hβ_gap (pointsOver_nonempty_of_killsCokernel h_kill c)
     (steps_at_level_zero ?_) ?_
-  · intro u hu y hy
-    rw [mem_Ico] at hy
-    have hu_window := low_or_far_of_fitsWindows h_window hu
-    exact mem_twoWindows_union_iff.2 (by omega)
+  · grind
   · intro l u _
     dsimp only [improvedOrders, raisedOrdersAtZero, plainDepth, standardDepth]
-    split_ifs <;> omega
+    grind
 
 /-- Let the chart be unramified, let all jumps of the side `S` lie in `[-η, 0]`, and let `p` divide
 no nonzero integer within `n ≥ a + t + η` of `0` or `± β`. Then at every letter `i` the side `S` has
@@ -242,11 +237,9 @@ lemma pointsOver_nonempty_of_jumps_nonpos {a η t n : ℕ} {β : ℤ} (hk : k.Is
   -- Deepen the resulting point without pole by free steps at the level `0`.
   refine pointsOver_nonempty_of_near_steps hk hβ_gap (pointsOver_nonempty_of_killsCokernel h_kill c)
     (steps_at_level_zero fun u hu y hy ↦ ?_) fun l u _ ↦ ?_
-  · have := mem_Icc.1 (h_nonpos i hu)
-    have := mem_Ico.1 hy
-    exact mem_twoWindows_union_iff.2 (.inl (by omega))
+  · grind
   · dsimp only [improvedOrders, raisedOrdersAtZero, plainDepth, standardDepth]
-    split_ifs <;> omega
+    grind
 
 /-- On an unramified chart let the jumps `u` of the side `S'` lie in `[-η, 0]`, and let `x₀'` be a
 point over `c'` at the letter `i.stepBack 1` before `i`, without pole and of depth `a + t - u` at
@@ -274,15 +267,14 @@ lemma pointsOver_stopOrders_nonempty {a η : ℕ} {i : k.Letter} {c' : S'.paramL
     fun l u hu y hy_ge hy_lt ↦ by
       have hu' := mem_Icc.1 (h_nonpos _ hu)
       dsimp only [shiftedOrders, plainDepth, standardDepth] at hy_ge hy_lt
-      refine ⟨by split_ifs at hy_ge hy_lt <;> omega, mem_twoWindows_union_iff.2 ?_⟩
-      split_ifs at hy_ge hy_lt <;> omega
+      grind
   have h_exponent : ∀ l : ℕ, ∀ u ∈ S'.jumpSet (i.stepBack l), stopOrders t 1 l u ≤
       improvedOrders (shiftedOrders 1 0 (raisedOrdersAtZero 0)) (plainDepth a t 1 t) l u :=
     fun l u hu ↦ by
       have hu' := mem_Icc.1 (h_nonpos _ hu)
       dsimp only [stopOrders, stdOrders, improvedOrders, shiftedOrders, raisedOrdersAtZero,
         plainDepth, standardDepth]
-      split_ifs <;> omega
+      grind
   exact pointsOver_nonempty_of_near_steps hk hβ_gap ⟨_, h_frob⟩ h_steps h_exponent
 
 namespace SidePairing
@@ -459,7 +451,7 @@ lemma isScaledCupCoboundary_of_killsCokernel {a κ η H W n : ℕ}
   · exact P.isScaledCupCoboundary_of_no_gap_jump h_kill_tateDual h_kill h_kill' hb_gap hn
       h_window h_window' h_gap hH c c'
   · exact P.isScaledCupCoboundary_of_jumps_nonpos hk h_kill_tateDual h_kill hb_gap hn h_window
-      h_nonpos (by omega) c c'
+      h_nonpos (by lia) c c'
 
 end SidePairing
 

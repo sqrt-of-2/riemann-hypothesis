@@ -155,8 +155,7 @@ lemma exists_tilt_lift_of_character (a : Multiplicative ℚ →* ℂ_[p])
   have h_mem (s : Multiplicative ℚ) : a s ∈ valRingCp p := by
     have h_den : s ^ s.toAdd.den = .ofAdd 1 ^ s.toAdd.num := by
       exact congrArg Multiplicative.ofAdd (by
-        change s.toAdd.den • s.toAdd = s.toAdd.num • (1 : ℚ)
-        rw [nsmul_eq_mul, zsmul_eq_mul, Rat.den_mul_eq_num, mul_one])
+        simp)
     have h_fin : IsOfFinOrder (a s ^ s.toAdd.den) := by simp [← map_pow, h_den, ha]
     exact mem_valRingCp.mpr (h_fin.of_pow s.toAdd.den_nz).norm_eq_one.le
   -- Send `s` to the compatible sequence `a (s / p ^ n)` of `p`-power roots of `a s` in `OC`,
@@ -269,7 +268,9 @@ instance actOFlat : MulSemiringAction FrobGal OFlat := by
   -- `(n, g)` acts by the map induced by `g` on the tilt, followed by `x ↦ x ^ p ^ n`
   apply actionOfHoms _
     fun m ↦ (iterateFrobenius _ p m.1.toAdd).comp (PreTilt.map p (toRingHom _ _ m.2))
-  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by aesop, RingHom.ext_iff]
+  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by
+    ext x_1 : 2
+    simp_all only [toRingHom_apply, one_smul, RingHom.id_apply], RingHom.ext_iff]
   · have hab (a b : Gp p) :
         toRingHom (Gp p) OC (a * b) = (toRingHom (Gp p) OC a).comp (toRingHom (Gp p) OC b) := by
       aesop (add simp mul_smul)
@@ -322,7 +323,7 @@ lemma OFlat.coeff_smul_eq : Perfection.coeff (ModP OC p) p n (g • x) =
     Ideal.Quotient.mk (Ideal.span {(p : OC)}) (g • x.untiltRoot n) :=
   (congrArg _ (smul_oFlat_eq_preTiltMap g x)).trans <| by
     rw [← PreTilt.coeff_def, PreTilt.coeff_map, ← x.mk_untiltRoot n, ModP.map_mk]
-    rfl
+    simp
 
 open algebraMap
 
@@ -353,7 +354,10 @@ instance [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (Wit
 lemma OFlat.frobEnd_apply : frobEnd x = x ^ p := by
   -- `φ = (ofAdd 1, 1)` acts by the identity of `G_p` on the tilt followed by `x ↦ x ^ p`
   have h_frob : frobEnd x = PreTilt.map p (toRingHom (Gp p) OC 1) x ^ p ^ 1 := rfl
-  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by aesop]
+  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by
+    simp_all only [pow_one]
+    ext x_1 : 2
+    simp_all only [toRingHom_apply, one_smul, RingHom.id_apply]]
 
 variable {G : Type*} [Group G] [MulSemiringAction G OFlat] [MulSemiringAction FrobGal S]
 
@@ -483,7 +487,7 @@ lemma untilt_ofAdd_smul (n : ℕ) (g : Gp p) (t : OFlat) :
     ((Multiplicative.ofAdd n, g) • t).untilt = (g • t.untilt) ^ p ^ n := by
   -- `(n, g)` acts on `O^♭` by the map that `g` induces on the tilt, then by `x ↦ x ^ p ^ n`
   change (PreTilt.map p (toRingHom (Gp p) OC g) t ^ p ^ n).untilt = _
-  rw [map_pow, PreTilt.untilt_natural, toRingHom_apply]
+  simp
 
 /-- The untilt of `m • t` is `(m.2 • t^♯) ^ p ^ m.1`, where `m = (m.1, m.2)` in `ℕ × G_p`. -/
 lemma untilt_frobGal_smul : (m • t).untilt = (m.2 • t.untilt) ^ p ^ m.1.toAdd := by
@@ -612,7 +616,7 @@ lemma toWittResidue_tau : toWittResidue tau = 0 := by
   have h_res : residue OFlat epsRoot = 1 := by
     have h_zero : residue OFlat (epsRoot - 1) = 0 := by
       rwa [← residue_ne_zero_iff_isUnit, not_not] at h_coeff
-    rwa [map_sub, map_one, sub_eq_zero] at h_zero
+    grind
   have h_teich : toWittResidue (teichmuller p epsRoot) = teichmuller p (residue OFlat epsRoot) :=
     map_teichmuller p (residue OFlat) epsRoot
   simp [tau, h_teich, h_res]
@@ -722,9 +726,7 @@ lemma mu_dvd_of_theta_frobEnd (h_theta : ∀ j : ℕ, theta (frobEnd^[j] a) = 0)
     funext x
     rw [WittVector.frobeniusEquiv_apply, ← frobEnd_eq_frobenius]
   have h_theta' (j : ℕ) : fontaineTheta OC p
-      ((⇑(WittVector.frobeniusEquiv p OFlat))^[j] a) = 0 := by
-    rw [hφ]
-    exact h_theta j
+      ((⇑(WittVector.frobeniusEquiv p OFlat))^[j] a) = 0 := by simp_all
   -- The library uses the integers for the norm valuation on `ℂ_[p]`, which are `OC`.
   have hp_nonunit : Fact ¬IsUnit (p : OC) := inferInstance
   have hcomplete : IsAdicComplete (span {(p : OC)}) OC := inferInstance
@@ -769,9 +771,7 @@ lemma _root_.Prime.mul_mem_span_pair_pow_succ_iff {R : Type*} [CommRing R] [IsDo
   -- Membership of `x` in `(q ^ n, d)` means `d ∣ x + b * q ^ n` for some `b`.
   simp only [Ideal.mem_span_insert', Ideal.mem_span_singleton]
   refine exists_congr fun b ↦ ?_
-  have h_factor : q * x + b * q ^ (n + 1) = q * (x + b * q ^ n) := by
-    rw [pow_succ]
-    ring
+  have h_factor : q * x + b * q ^ (n + 1) = q * (x + b * q ^ n) := by grind
   rw [h_factor]
   exact ⟨fun h ↦ (hq.left_dvd_or_dvd_right_of_dvd_mul h).resolve_left hd,
     fun h ↦ dvd_mul_of_dvd_right h q⟩
@@ -782,7 +782,11 @@ lemma dvd_of_forall_exists_sub_mem_span_pow (ha : ¬IsUnit a) (hc : ¬IsUnit c) 
     (h_approx : ∀ m : ℕ, ∃ x : Ainf, y - δ * x ∈ span {a, c} ^ m) :
     δ ∣ y := by
   -- Apply `dvd_of_mem_of_constantCoeff_dvd` to the ideal `I = ⋂ m, (p ^ m, δ)`, which contains `δ`.
-  refine dvd_of_mem_of_constantCoeff_dvd (I := ⨅ m : ℕ, span {↑(p ^ m), δ}) (by aesop) ?_ ?_ y
+  refine dvd_of_mem_of_constantCoeff_dvd (I := ⨅ m : ℕ, span {↑(p ^ m), δ}) (by
+    simp_all only [Nat.cast_pow, Submodule.mem_iInf]
+    intro i
+    apply Submodule.mem_span_of_mem
+    simp) ?_ ?_ y
     (mem_iInf.mpr fun m ↦ ?_)
   · -- The intersection `I` is `p`-saturated by cancelling `p` against each higher power.
     simp only [mem_iInf, Nat.cast_pow]

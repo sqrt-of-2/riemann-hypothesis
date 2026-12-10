@@ -81,7 +81,7 @@ lemma map_localIntGL_ofSplitPlace (hw : w.IsSplit) :
     (localIntGL n w).map (ofSplitPlace hw) = maxCompactAt n w := by
   have h_comap : (stdLevel E n).comap (ofSplitPlace hw) = localIntGL n w := by
     ext x
-    exact ofSplitPlace_mem_stdLevel hw x
+    simp
   rw [← h_comap, Subgroup.map_comap_eq, range_ofSplitPlace, inf_comm]
 
 /-- The Hecke operator `T_{w,j}` at a split place `w`: the operator of the double coset of
@@ -106,7 +106,23 @@ variable {π} {σ : A →+* A}
 lemma FinPlace.IsSplit.star (hw : w.IsSplit) : (Star.star w).IsSplit := star_injective.ne hw
 
 /-- The elements supported at `w, w̄` do not depend on which of the two places is named. -/
-lemma Gf.supportedOn_star : supportedOn n {star w} = supportedOn n {w} := by aesop
+lemma Gf.supportedOn_star : supportedOn n {star w} = supportedOn n {w} := by
+  ext x : 1
+  simp_all only [mem_supportedOn, mem_singleton_iff, star_inj]
+  apply Iff.intro
+  · intro a w_1 a_1 a_2
+    apply a
+    · apply Aesop.BuiltinRules.not_intro
+      intro a_3
+      simp_all
+    · assumption
+  · intro a w_1 a_1 a_2
+    apply a
+    · assumption
+    · apply Aesop.BuiltinRules.not_intro
+      intro a_3
+      subst a_3
+      simp_all only [star_inj, star_star, not_true_eq_false]
 
 /-- For a finite set S of places containing neither w nor w̄, every vector of π fixed by the
 elements of K₀ with component 1 at all places of S is spherical at w. -/
@@ -141,9 +157,9 @@ lemma heckeSplit_comm_of_trivialOn (j : ℕ) {g : Gf E n} (hg : g ∈ trivialOn 
   -- An element trivial at `w, w̄` commutes with every element supported there.
   refine map_heckeSplit hw j (π g) fun k hk ↦ ?_
   have h_comm : Commute k g := commute_supportedOn_trivialOn hk hg
-  calc π g (π k v) = π (g * k) v := by rw [map_mul, mul_apply_eq_comp]
-    _ = π (k * g) v := by rw [h_comm.eq]
-    _ = π k (π g v) := by rw [map_mul, mul_apply_eq_comp]
+  calc π g (π k v) = π (g * k) v := by simp
+    _ = π (k * g) v := by grind
+    _ = π k (π g v) := by simp
 
 /-! ### The operators on spherical vectors -/
 
@@ -238,9 +254,9 @@ lemma heckeSplit_comm_of_atPlace_mem (j : ℕ) (hv : v ∈ sphericalAt π w) {g 
     simpa using mem_levelSpace.mp h_T_sph ⟨g.atPlace w, hg⟩
   have h_g (x : W) : π g x = π (g / k) (π k x) := by
     rw [← mul_apply_eq_comp (π (g / k)) (π k), ← map_mul, div_mul_cancel]
-  calc heckeSplit π hw j (π g v) = heckeSplit π hw j (π (g / k) v) := by rw [h_g, h_fix]
+  calc heckeSplit π hw j (π g v) = heckeSplit π hw j (π (g / k) v) := by simp_all
     _ = π (g / k) (heckeSplit π hw j v) := (heckeSplit_comm_of_trivialOn hw j h_off).symm
-    _ = π g (heckeSplit π hw j v) := by rw [h_g, h_fix_T]
+    _ = π g (heckeSplit π hw j v) := by simp_all
 
 /-- The adjoint of `T_{w,j}` is `T_{w̄,j}`. Let `w` be split, let `v` and `v'` be spherical at `w`
 for `π` and `π'`, and let `B` be an invariant pairing of `π` with `π'`, `σ`-semilinear in the first
@@ -270,7 +286,7 @@ lemma heckeSplit_mem_levelSpace (j : ℕ) (hv : v ∈ sphericalAt π w) {K : Sub
   have hk_int : (k : Gf E n).atPlace w ∈ localIntGL n w := mem_stdLevel_iff.mp (hK k.prop) w
   calc π k (heckeSplit π hw j v) = heckeSplit π hw j (π k v) :=
         (heckeSplit_comm_of_atPlace_mem hw j hv hk_int).symm
-    _ = χ k • heckeSplit π hw j v := by rw [mem_levelSpace.mp hv_eigen k, map_smul]
+    _ = χ k • heckeSplit π hw j v := by simp_all
 
 end SplitPlace
 
@@ -563,7 +579,7 @@ lemma sum_coeff_invOfUnit_smul_eq {R V : Type*} [CommRing R] [Algebra R ℂ] [Ad
           simp [mul_sum, mul_comm (f _), ← PowerSeries.coeff_map]
       _ = PowerSeries.coeff r (map (algebraMap R ℂ) (invOfUnit Q 1) *
           coeToPowerSeries.ringHom (Q.map (algebraMap R ℂ) * ∑ i ∈ s, f (a i) • .X ^ i)) := by
-          rw [h_poly]
+          simp_all
       _ = f (a r) := by simp [← mul_assoc, h_inv, hr]
   simpa [Algebra.smul_def] using h_eq
 
@@ -585,7 +601,7 @@ theorem heckeSplit_mem_of_heckePolyOp (N : Submodule ℂ (Module.End ℂ W))
       simpa [heckePolyOp, heckePolyEval, mul_smul] using hN_mem j
     exact (N.smul_mem_iff (by simp [w.q_bounds] : (w.q ^ i.choose 2 : ℂ) ≠ 0)).1 h_coeff
   · -- for `i > card n` the double coset `basicDoubleCoset` is empty and the operator is zero
-    have h_gt : Fintype.card n < i := by simpa [Nat.add_one_le_iff] using hi
+    have h_gt : Fintype.card n < i := by simp_all
     have h_empty : basicDoubleCoset n w i = ∅ :=
       Set.eq_empty_of_forall_notMem fun g hg ↦ (le_card_of_mem_basicDoubleCoset hg).not_gt h_gt
     simp [heckeSplit_eq_heckeFun, h_empty, heckeFun]

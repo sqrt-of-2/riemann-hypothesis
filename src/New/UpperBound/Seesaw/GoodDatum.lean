@@ -57,7 +57,7 @@ lemma chosenRatio_mul_star : D.chosenRatio * star D.chosenRatio = 1 :=
     _ = D.chosenIdele * ↑D.chosenIdele⁻¹ * star (D.chosenIdele * ↑D.chosenIdele⁻¹ : 𝔸f D.E) := by
       simp only [chosenRatio, star_mul', star_star]
       ring
-    _ = 1 := by rw [Units.mul_inv, star_one, mul_one]
+    _ = 1 := by simp
 
 section AboveN
 
@@ -93,7 +93,7 @@ lemma v_star_piM_mul_chosenRatio (w : FinPlace D.E) :
     _ = Valued.v ((star β * star (↑D.chosenIdele⁻¹ : 𝔸f D.E)) w) *
           Valued.v ((D.chosenIdele : 𝔸f D.E) w) := by
       rw [chosenRatio, ← mul_assoc, FiniteAdeleRing.mul_apply, map_mul]
-    _ = Valued.v (β w) := by rw [h_conj, one_mul, hβ]
+    _ = Valued.v (β w) := by simp_all
 
 /-- Let `η = normNegOne` be the chosen unit of norm `-1`, `α` the idele of the Weil data and
 `c = D.chosenIdele`. The idele `flipScale = η̄ ᾱ / α` times `a / ā`, for `a = D.ideleA = α / c̄`,
@@ -459,7 +459,7 @@ lemma absNorm_pow_mul_card_dvd_residueMatrixCount_pow {i : ℕ} (hi : i ≤ D.ϱ
   rw [Nat.card_fun, card_Ô_quot_span D.piM_ne_zero, Nat.card_eq_fintype_card, ← pow_add,
     ← pow_add, h_bound]
   exact pow_dvd_pow _ <| by
-    simpa only [Fintype.card_prod, Fintype.card_sum (α := D.X (2 * i))] using h_exp
+    simp_all
 
 /-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places
 `ϑ.Q`, and let `q = ϑ.normQ` be the product of the norms of these places. Let every point `y k` of
@@ -593,6 +593,6 @@ lemma exists_isAdmissibleCombination_gluedVacuum :
     .pure (v := fun i x ↦ C i • gluedTranslate D.N D.piNPlaces x)
       (A := fun j ↦ translations (D.X (j + 1) × D.X j) ϑ.normQ (star (D.piM : 𝔸f D.E)))
       (D.residueMatrixCount ^ 4) 1 (D.ϱ + 1) fun i hi ↦ hC i (Nat.le_of_lt_succ hi) ϑ y hy
-  simpa only [h_pure, h_den, abs_one, one_pow] using h_tensor
+  simp_all
 
 end New.Data

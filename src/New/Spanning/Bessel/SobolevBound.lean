@@ -103,8 +103,7 @@ lemma New.lintegral_besselU_le_of_frameMatrix_le {𝔰 : Shape} {φ : 𝔰.G₁ 
   -- over `u` is at most `K`, and it vanishes unless all coordinates of `x` have norm at most `R`.
   let box : Set (UpperEntries 𝔰.n) := .pi ⊤ fun _ ↦ Metric.closedBall 0 R
   by_cases! hφy : ∀ u : (𝔰.middleGram (1 : ℂ)).besselU, φ (u * y) = 0
-  · rw [lintegral_congr hφy, lintegral_zero]
-    exact zero_le
+  · simp_all
   obtain ⟨u₀, hu₀⟩ := hφy
   -- Outside the box the integrand vanishes, by `hR` at `u₀ * y`.
   have h_zero (x : UpperEntries 𝔰.n) (hx : x ∉ box) (u : (𝔰.middleGram (1 : ℂ)).besselU0) :
@@ -112,7 +111,7 @@ lemma New.lintegral_besselU_le_of_frameMatrix_le {𝔰 : Shape} {φ : 𝔰.G₁ 
     refine by_contra fun _ ↦ hx fun ⟨(a, b), hab⟩ _ ↦ ?_
     obtain ⟨hu_mem, hu_frame⟩ := mem_besselU0_iff.1 u.prop
     have h_entry : ‖frameMatrix (u * liftUnitriangular x : 𝔰.G₁) a b‖ ≤ R :=
-      hR _ hu₀ _ (mul_mem hu_mem (liftUnitriangular_mem_besselU x)) (by rwa [mul_assoc]) a b
+      hR _ hu₀ _ (mul_mem hu_mem (liftUnitriangular_mem_besselU x)) (by grind) a b
     have h_frame : frameMatrix (u * liftUnitriangular x : 𝔰.G₁) = unitriangularMatrix x := by
       simp [frameMatrix_mul, liftUnitriangular_mem_besselU, hu_frame]
     simpa [h_frame, unitriangularMatrix, hab] using h_entry
@@ -390,7 +389,7 @@ lemma New.RealPlace.lintegral_lintegral_gramSection_le {P c : ℝ} (hP : 1 ≤ P
   calc _ ≤ ∫⁻ Z in Q, J Z := setLIntegral_mono' hQ le_J
     _ ≤ ∫⁻ Z in 𝔰.openCell, J Z := lintegral_mono_set Q_subset
     _ ≤ ∫⁻ γ, χQ γ * w γ := lintegral_gramSection_le (f := fun γ ↦ χQ γ * w γ) h_xw
-    _ ≤ _ := by rwa [one_mul] at unfolding
+    _ ≤ _ := by simp_all
 
 /-- The family `V` of functions on `G₁`, indexed by the words in an alphabet `L`, behaves like the
 iterated right derivatives of `V []`: along a curve `γ` in `G₁` with `γ' = γ X` and `‖X‖ ≤ C` near
@@ -441,7 +440,7 @@ lemma New.RealPlace.sobolev_const_mul_le_pow {P N Λ : ℝ} (hP : 8 ≤ P) (h_no
     2 / (P ^ 8)⁻¹ * (1 + (N * (Λ * P ^ 85)) ^ 2) * (2 * P ^ 2) ≤ P ^ 275 := by
   have one_le : 1 ≤ P := by linarith
   calc
-    _ = 4 * P ^ 10 * (1 + (N * Λ * P ^ 85) ^ 2) := by rw [div_inv_eq_mul]; ring
+    _ = 4 * P ^ 10 * (1 + (N * Λ * P ^ 85) ^ 2) := by grind
     _ ≤ 4 * P ^ 10 * (P ^ 258 + (P ^ 44 * P ^ 85) ^ 2) := by
       gcongr
       exact one_le_pow₀ one_le
@@ -459,9 +458,7 @@ private lemma New.RealPlace.norm_apply_lt_inv_pow_six_of_mem_cube {P : ℝ}
   have norm_x_le : ‖x‖ ≤ (P ^ 8)⁻¹ := by
     simpa [abs_of_pos hP] using dist_le_of_mem_pi_Icc hx (Set.left_mem_Icc.2 (hx.1.trans hx.2))
   calc ‖e x‖ ≤ P ^ 2 * (P ^ 8)⁻¹ / 8 := by grw [he x, norm_x_le]
-    _ = (P ^ 6)⁻¹ / 8 := by
-      rw [show P ^ 8 = P ^ 2 * P ^ 6 by ring, mul_inv, ← mul_assoc,
-        mul_inv_cancel₀ (pow_ne_zero 2 hP.ne'), one_mul]
+    _ = (P ^ 6)⁻¹ / 8 := by grind
     _ < (P ^ 6)⁻¹ := div_lt_self (by positivity) (by norm_num)
 
 /-- For `P ≥ 8 r`, where `r = 𝔰.r` is the size of the matrices in `G₁`, there are real coordinates
@@ -564,7 +561,7 @@ theorem New.RealPlace.lintegral_gramSection_le_of_hasDerivWords {I L : Type}
   -- Sobolev's inequality on a cube of side `P⁻⁸` at `Z`, in the `2 n ^ 2` real coordinates of the
   -- matrix; the integrals over the cube are bounded by `lintegral_lintegral_gramSection_le`.
   have one_le_rank : (1 : ℝ) ≤ 𝔰.r := Nat.one_le_cast.2 card_pos
-  obtain ⟨eight_le, one_le⟩ : 8 ≤ P ∧ 1 ≤ P := by constructor <;> linarith
+  obtain ⟨eight_le, one_le⟩ : 8 ≤ P ∧ 1 ≤ P := by grind
   let cube : Set (𝔰.FrameCoord → ℝ) := Icc 0 fun _ ↦ (P ^ 8)⁻¹
   let Q : Set 𝔰.FrameMatrix := ball Z (P ^ 6)⁻¹
   obtain ⟨e, e_preserving, speed_le, e_mapsTo⟩ := exists_real_coordinates_mapsTo_ball hP Z
@@ -848,7 +845,7 @@ theorem New.RealPlace.lintegral_gramSection_integral_le {I : Type} [Fintype I]
   have schur (i : List 𝔰.ConvolutionDerivIndex) (hi : i.length ≤ 2 * 𝔰.n ^ 2) :
       ∫⁻ g, ‖W i g‖ₑ ^ 2 ∂besselQuotMeasure ≤
         .ofReal (P ^ (2 * (2 * 𝔰.n ^ 2))) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
-    have h_len : (i.map Prod.fst).length ≤ 2 * 𝔰.n ^ 2 := by rwa [List.length_map]
+    have h_len : (i.map Prod.fst).length ≤ 2 * 𝔰.n ^ 2 := by simp_all
     refine (V_schur (i.map Prod.fst) h_len (ψ i) (ψ_int i)).trans ?_
     rw [List.length_map]
     exact mul_le_mul'
@@ -867,6 +864,6 @@ theorem New.RealPlace.lintegral_gramSection_integral_le {I : Type} [Fintype I]
           letters_le W_meas W_inv schur
     _ ≤ _ := by
       grw [← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), ← pow_add,
-        show 550 * 𝔰.n ^ 2 + 2 * (2 * 𝔰.n ^ 2) ≤ 2000 * 𝔰.n ^ 2 by omega]
+        show 550 * 𝔰.n ^ 2 + 2 * (2 * 𝔰.n ^ 2) ≤ 2000 * 𝔰.n ^ 2 by lia]
 
 end SobolevCell

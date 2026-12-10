@@ -98,13 +98,17 @@ lemma cmConj_algebraMap (x : E) : cmConj (algebraMap E Ω x) = algebraMap E Ω (
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ y : Ω, j (cmConj y) = star (j y) := isComplexConj_cmConj
   have h_star : j (algebraMap E Ω (star x)) = star (j (algebraMap E Ω x)) :=
     map_star_complex (j.comp (algebraMap E Ω)) x
-  exact j.injective (by rw [hj, h_star])
+  exact j.injective (by simp_all)
 
 /-- The endomorphism `g ↦ c g c` of `Gal(Ω/E)`, where `c` is the chosen complex conjugation
 `New.cmConj`. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
   MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
-    (by aesop)
+    (by
+      intro a b
+      simp_all only [AlgEquiv.toEquiv_eq_coe]
+      ext a_1 : 1
+      simp_all only [AlgEquiv.coe_mk, EquivLike.coe_coe, AlgEquiv.mul_apply, AlgEquiv.coe_restrictScalars, cmConj_cmConj])
 
 /-! ### Characters that come from the norm-one torus -/
 

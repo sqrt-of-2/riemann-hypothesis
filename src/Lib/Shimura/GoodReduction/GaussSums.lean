@@ -97,7 +97,7 @@ lemma action_injective [IsDomain R] [Algebra.IsAlgebraic ℤ R] : (⇑(F a)).Inj
   -- `a` divides a nonzero integer `r`, and `F r` is multiplication by `r` on a complex space.
   obtain ⟨b, r, hr, hab⟩ := exists_smul_eq_mul ℤ 1 (NeZero.ne a)
   intro x y hxy
-  have h_key : F (r • 1) (x - y) = F (a * b) (x - y) := by rw [hab]
+  have h_key : F (r • 1) (x - y) = F (a * b) (x - y) := by simp_all
   -- the left side is `r • (x - y)` and the right side is `F b (F a x - F a y) = 0`
   have h_smul : (r : ℂ) • (x - y) = 0 := by
     simpa [hxy, action_comm a, ← Int.cast_smul_eq_zsmul ℂ] using h_key
@@ -420,9 +420,9 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
     simpa [M_mul, and_comm] using IsAccretive.det_ne_zero h_pos
   -- `M κ` is skew-hermitian, as `κ̄ = -κ`.
   have h_real : conj (M κ).det ^ 4 = (M κ).det ^ 4 := by
-    have h_star : star κ = -κ := by rw [hκ, star_sub, star_star, neg_sub]
+    have h_star : star κ = -κ := by simp_all
     have h_skew : (M κ)ᴴ = -M κ := by rw [M_adj, h_star]; ext; simp [M]
-    have h_four : (M κ)ᴴ ^ 4 = M κ ^ 4 := by rw [h_skew, Even.neg_pow (by decide)]
+    have h_four : (M κ)ᴴ ^ 4 = M κ ^ 4 := by rw [h_skew, Even.neg_pow (by grind)]
     simpa [det_pow] using congrArg det h_four
   -- `g c` is the Gaussian, and `g α` below gives the terms of the Gauss sum.
   let g (a : R) (x : V) : ℂ := exp (B x (F (κ * a) x))
@@ -453,7 +453,7 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
     simp [integral_const_mul, integral_add_right_eq_self (g c)]
   -- `conj (det c̄)` cancels; the covolume is real, and the Gauss sum and `det (M κ)` have real
   -- fourth powers.
-  rw [h_int_sum, h_gauss, smul_mul_assoc, mul_assoc, inv_mul_cancel_right₀ (by simpa using h_det_c)]
+  rw [h_int_sum, h_gauss, smul_mul_assoc, mul_assoc, inv_mul_cancel_right₀ (by grind)]
   simp [IsSelfAdjoint, mul_pow, h_sum_real, h_real]
 
 end New.ThetaTori.IsHermitianAction

@@ -549,7 +549,7 @@ lemma exists_shared_frame_vector {b : Fin (𝔰.ϱ + 1)} (hjb : j.val ≤ b.val)
     ext a
     by_cases ha : a.val < j.val
     · -- A row of index `< j ≤ b` is a row of the products, and it is not the last one.
-      have ha_top : a ≠ 𝔰.top := Fin.ne_of_val_ne (by simp; lia)
+      have ha_top : a ≠ 𝔰.top := Fin.ne_of_val_ne (by grind)
       have hab : a ≠ b := Fin.ne_of_val_ne (by lia)
       calc (paddedLeading j (S.frameProducts γ) *ᵥ x) a = (S.frameProducts γ *ᵥ x) a := by
             simp [paddedLeading, mulVec, dotProduct, ha]
@@ -560,7 +560,7 @@ lemma exists_shared_frame_vector {b : Fin (𝔰.ϱ + 1)} (hjb : j.val ≤ b.val)
   -- The padded matrix is invertible, its determinant being a nonzero leading minor.
   have hx_col : col (paddedLeading j (S.frameProducts γ))⁻¹ b = x := by
     simp [← mulVec_single_one, ← h_col, h.leadingMinor_ne_zero]
-  exact ⟨w, by rw [hx_col, hwx]⟩
+  grind
 
 /-- If `γ` has cell rank `j` (`S.HasCellRank j γ`), which includes that `j = ϱ + 1` exactly when
 `gr(γ) = S.termDisc γ ≠ 0`, and `S.termDisc γ = 0`, then `j ≤ ϱ`. -/
@@ -622,7 +622,7 @@ lemma HasCellRank.unique {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G 
   · exact (h.isLeast_normOnePairOccursFrom h_disc).unique (h'.isLeast_normOnePairOccursFrom h_disc)
   · have hj := h.lt_iff_termDisc_ne_zero.2 h_disc
     have hj' := h'.lt_iff_termDisc_ne_zero.2 h_disc
-    omega
+    lia
 
 end New.Filling
 
@@ -721,7 +721,7 @@ lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {γ : S.G E} (h : S.HasCe
   · have h_row : S.frameProducts γ 𝔰.top = paddedLeading j (S.frameProducts γ) 𝔰.top := by
       ext b
       simp [paddedLeading, hj]
-    rw [h_row, updateRow_eq_self, det_paddedLeading, minorNorm, show j.val - 𝔰.ϱ = 1 by omega,
+    rw [h_row, updateRow_eq_self, det_paddedLeading, minorNorm, show j.val - 𝔰.ϱ = 1 by lia,
       mul_one, mul_div_cancel₀ _ (by simp [S.N_prime.ne_zero])]
   -- Below the top rank, the last column `y` of the inverse of the padded matrix gives a shared
   -- vector `γ z + … = ζ z + …` with `ζ ζ̄ = 1`, and the last row of `Z` sends `y` to `-N ζ`.
@@ -738,7 +738,7 @@ lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {γ : S.G E} (h : S.HasCe
     simpa [hy_top, sq] using
       congrArg (fun t : E ↦ ‖Φ v t‖) (star_mul_last_eq_of_frameImage_eq hxy)
   rw [det_updateRow_of_mulVec_eq_single h_padded, det_paddedLeading, h_last, minorNorm,
-    show j.val - 𝔰.ϱ = 0 by omega, abs_norm_eq_prod_norm_sq, abs_norm_eq_prod_norm_sq]
+    show j.val - 𝔰.ϱ = 0 by lia, abs_norm_eq_prod_norm_sq, abs_norm_eq_prod_norm_sq]
   simp [mul_pow, h_unit, Finset.prod_mul_distrib, ← pow_mul]
 
 /-- Let the CM field `E` have `r` infinite places and contain a primitive `5040`-th root of unity.

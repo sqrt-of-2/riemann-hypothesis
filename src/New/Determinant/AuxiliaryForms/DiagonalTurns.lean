@@ -478,14 +478,12 @@ lemma isTurn_diagonalCorner (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1
     obtain ⟨h_end, h_diag⟩ := hg
     refine ⟨update (update g (false, j, j) k) (true, j, j) (blockInlGL (D.gridDiagEquiv j) k),
       ⟨fun z ↦ ?_, fun a ↦ ?_⟩, ?_, by simp, fun p hp hp' ↦ ?_⟩
-    · have h_ne (b : Bool) : (z, 0, D.m) ≠ (b, j, j) := by grind
-      rw [update_of_ne (h_ne true), update_of_ne (h_ne false)]
-      exact h_end z
+    · grind
     · obtain rfl | ha := eq_or_ne a j
       · simp
-      · simpa [ha] using h_diag a
+      · simp_all
     · simp
-    · rw [update_of_ne hp', update_of_ne hp]
+    · simp_all
 
 /-- The character of the corner on the diagonal is the inverse product of the characters `edgeChar`
 modulo `𝔪` of the edges `Y^j_j → Y^j_(j+1)` (`columnEdge`) and `Y^j_j → Y^(j+1)_j` (`rowEdge`),
@@ -595,7 +593,7 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
       h_dep
   rw [columnPeriod, ← h_square, mul_sum]
   simp only [f, periodPairing_columnLineKernel_eq hj (h_line _)]
-  exact sum_congr rfl fun _ _ ↦ mul_left_comm ..
+  grind
 
 /-- One turn on the diagonal, at `j < m`. There are numbers `c ϑ ≠ 0` of absolute value
 `turnRatio j j ϑ` up to a constant and a power of `Nm Q`, with `Q` the modulus of the twist `ϑ`,
@@ -648,7 +646,7 @@ theorem exists_transfersPeriods_of_turn {j i : ℕ} (hi : i < D.m) (hj : j < D.m
   · obtain ⟨c, hc, h_transfer⟩ := exists_transfersPeriods_diagonal hj
     refine ⟨c, hc, fun Γ' Γ h_turn ↦ ?_⟩
     obtain ⟨q, rfl, rfl⟩ := h_turn.exists_eq_down_and_eq_right
-    exact h_transfer q
+    simp_all
   · obtain ⟨c, hc, h_transfer⟩ := exists_transfersPeriods_off_diagonal true hij hi
     exact ⟨c, hc, fun Γ' Γ h_turn ↦ (h_transfer Γ' Γ h_turn).mono h_one_le⟩
 

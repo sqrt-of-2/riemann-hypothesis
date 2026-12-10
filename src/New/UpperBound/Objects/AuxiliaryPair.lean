@@ -842,7 +842,7 @@ lemma realPairWeil_fockPoly {γ' : InfinitePlace E → ℤ} (y : GInf E 1)
   rw [realPairWeil_one_polyVector, h_conj]
   simp only [fockPoly, LinearMap.comp_apply, mulVecLin_apply, fockRowSubst_tensorPoly,
     MixedCartanEmbedding.intertwines]
-  rfl
+  simp
 
 /-! ### Joint harmonics and the edge -/
 
@@ -921,7 +921,7 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
     intro i j _
     by_cases hi : card {c // O.signs c = 1} < i
     · exact Or.inl (h_fits.colsPlus_eq_zero w i hi)
-    · exact Or.inr (h_fits.colsMinus_eq_zero w j (by omega))
+    · exact Or.inr (h_fits.colsMinus_eq_zero w j (by lia))
   · -- The weight on the rows is the lowest K-type of `O.paramV w`: unfold both and split the sum
     -- over the minors of sign `-1`, using that the orders of `± O.paramV w` are reverse.
     have h_lt : decreasingPosition (O.paramV w) a < card n := by simp [decreasingPosition_paramV]
@@ -932,11 +932,11 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
       have h_rev : decreasingPosition (-O.paramV w) a + 1 = card n - decreasingPosition (O.paramV w)
         a := by
         grind [decreasingPosition_paramV]
-      rw [h_rev, sum_Ico_consecutive _ (by omega) (by omega)]
+      rw [h_rev, sum_Ico_consecutive _ (by lia) (by lia)]
     simp [subtype_card, Int.units_ne_iff_eq_neg, vacuumWeight, mixedDetExp, sum_Ico_reflect,
       diagramWeight_apply, ← Ico_succ_left_eq_Ioo, O.isHCParam_paramV.lowestKType_eq,
       sum_add_distrib, negCount, rankAt]
-    omega
+    lia
 
 omit [DecidableEq n] in
 /-- If l fits O, the lowest K-type of −l_w on W is `New.staircaseWeight`, the column weight of the
@@ -1094,7 +1094,7 @@ lemma normalizedDescent_eq_smul_star_lift_swap (Ξ : O.FormV) :
     obtain ⟨K, K', h_level⟩ := exists_level_pairWeil O.charW O.charV O.blockDatum.prop
     refine (O.pairThetaKernel.swap.isAutomorphic K' (fun k hk ↦ ?_) y).conj
     change pairWeil O.W (stdSpace E n) O.charW O.charV ((1, 1), 1, k) (O.fockDatum (star v)) = _
-    rw [pairWeil_integrated_fin, h_level 1 (one_mem K) k hk]
+    simp_all
   -- `Φ (x, g)` is `O.conjKernel y g` of the translate of the highest vector by the real point `x`.
   have h_real (x : GInf E (1 : n → ℤˣ)) (g : Gf E n) :
       Φ (x, g) = O.conjKernel y g (conjWeylRep O.columnCount O.detExp x v) := by
@@ -1108,7 +1108,7 @@ lemma normalizedDescent_eq_smul_star_lift_swap (Ξ : O.FormV) :
     intro k hk g
     have h_law := O.conjKernel_equivariant 1 ⟨k, hk⟩ (Ξ.val.val g) y g
     rw [← levelSpace_smoothFormRep_apply Ξ.prop] at h_law
-    simpa using h_law
+    grind
   rw [Pi.smul_apply, h_lift,
     integral_mul_eq_classIntegral O.isHCParam_paramV O.levelGroup h_aut (O.conjKernel y) h_real,
     classIntegral_eq_classSum h_inv]

@@ -142,7 +142,7 @@ theorem IsPosFirstOrder.isKDominant_shift (ho : IsPosFirstOrder ε o)
     linarith [(neg_sum_abs_le_and_le_sum_abs (u τ) i).1, (neg_sum_abs_le_and_le_sum_abs (u τ) j).2]
   refine ⟨fun i j _ hij ↦ ?_, fun i j _ hij ↦ ?_⟩ <;> obtain h_same | ⟨hi, hj⟩ := h_signs hij
   · simpa [h_same] using hu τ i j h_same hij
-  · simpa [hi, hj] using h_diff i j
+  · simp_all
   · simp [h_same]
   · simp [hi, hj, sum_nonneg]
 
@@ -191,8 +191,7 @@ theorem isHolOfWeight_holMinorsPi : IsHolOfWeight ε o u (holMinorsPi ε u) := b
     simp only [Pi.add_apply, diagChar_add _ _ ((hb _).diag_ne_zero ho.1), prod_mul_distrib]
   refine ⟨h_an₁.div h_an₂ (h_eq₂.trans_ne (mul_ne_zero h_char_ne (shiftMinors_ne_zero u h))), ?_⟩
   rw [Pi.div_apply, h_eq₁, h_eq₂, h_char, holMinorsPi_eq_div u h]
-  field_simp
-  rfl
+  grind
 
 /-- Let `o` put the signs `1` first, let each `u τ` be K-dominant for `o` (decreasing weakly within
 the indices of each sign), and let `F` be holomorphic of weight `u` (`New.IsHolOfWeight`:
@@ -229,7 +228,7 @@ theorem IsHolOfWeight.circle_mean_holMinorsPi
   have h_cancel (θ : UnitAddCircle) : χ c θ * (χ (u + c) θ)⁻¹ = (χ u θ)⁻¹ := by
     have h_ne : χ c θ ≠ 0 := by simp [χ, prod_ne_zero_iff, zpow_ne_zero]
     rw [show χ (u + c) θ = χ u θ * χ c θ by simp [χ, prod_mul_distrib, zpow_ne_zero, zpow_add₀]]
-    field_simp
+    simp_all
   rw [holMinorsPi_eq_div u h, div_mul_eq_mul_div, eq_div_iff (shiftMinors_ne_zero u h), ← h_mean,
     ← integral_mul_const]
   refine integral_congr_ae (.of_forall fun θ ↦ ?_)
@@ -285,7 +284,7 @@ theorem IsHolOfWeight.eq_holMinorsPi_mul (hF : IsHolOfWeight ε o u F)
       F ((fun _ ↦ diagTorus ε t) * h) * ∏ τ : Φ, ∏ i : n, (((t i ^ u τ i)⁻¹ : Circle) : ℂ) =
         F h := by
     rw [mul_comm, ← h_left, inv_mul_cancel_left]
-  calc F h = ∫ _ : UnitAddCircle, F h := by simp [Measure.real]
+  calc F h = ∫ _ : UnitAddCircle, F h := by simp
     _ = ∫ θ : UnitAddCircle, F ((fun _ : Φ ↦ diagTorus ε fun i : n ↦ θ.toCircle ^ o i) * h) *
           ∏ τ : Φ, ∏ i : n, ((((θ.toCircle ^ o i) ^ u τ i)⁻¹ : Circle) : ℂ) := by
         simp only [h_const]
@@ -324,7 +323,7 @@ theorem IsInCornerBlock.mul_mul {s : ℤˣ} {y p q : Matrix n n ℂ} (hy : IsInC
   have h_term (a b : n) : p i a * y a b * q b j = 0 := by
     by_cases h_row : ε i = ε a
     · by_cases h_col : ε b = ε j
-      · simp [hy a b (by rwa [← h_row, h_col])]
+      · simp [hy a b (by simp_all)]
       · simp [mem_blockDiagAlg.1 hq b j h_col]
     · simp [mem_blockDiagAlg.1 hp i a h_row]
   simp only [Matrix.mul_apply, sum_mul, h_term, sum_const_zero]
@@ -423,7 +422,7 @@ theorem eventually_exists_eq_corner_mul_mul_corner (ε : n → ℤˣ) {P : Set (
       simp [ha, blockDiagPart, h_sign, hb.1 ((h_level (ε i) (ε j)).2 h_signs)]
   have h_sub : a⁻¹ * b - 1 = a⁻¹ * (b - a) * 1 := by
     rw [mul_one, mul_sub, nonsing_inv_mul a ha_det.isUnit]
-  refine ⟨1 + z, a, a⁻¹ * b, by rwa [add_sub_cancel_left], ha_mem, ha_near, ?_,
+  refine ⟨1 + z, a, a⁻¹ * b, by simp_all, ha_mem, ha_near, ?_,
     by rw [mul_assoc, mul_nonsing_inv_cancel_left a b ha_det.isUnit]⟩
   rw [h_sub]
   exact h_upper.mul_mul (blockDiagAlg.inv_mem ha_mem) (one_mem _)
@@ -568,7 +567,7 @@ theorem eventually_flenstedJensen_eq_holMinors_of_mem_blockDiagAlg (hl : l.HasGa
   calc l.flenstedJensen 1 ((1 + z) * b)
       = diagChar l.lowestKType (1 + z) * diagChar l.lowestKType b * l.flenstedJensen 1 1 := by
         simpa only [mul_one] using flenstedJensen_triangular_mul_mul_triangular hl hb'_mem hb'_param
-          hb_mem hb_param PosDef.one.isAccretive (by rwa [mul_one])
+          hb_mem hb_param PosDef.one.isAccretive (by simp_all)
     _ = holMinors ε l.lowestKType ((1 + z) * b) := by
         rw [h_one, ← holMinors_oppBorel_mul_mul_borel ho h_dom hb' (by simp) hb, mul_one]
 
@@ -659,7 +658,6 @@ private lemma hasLargeGap_and_order_of_hasHolGap {n : Type} [Fintype n]
       grind [card_lt_add_card_gt_add_one h_inj a]
     have h_apart (a b : n) (h_sign : ε a ≠ ε b) : 2 * (gapThreshold n A : ℤ) ≤ |l a - l b| := by
       -- By `h_jump` and `hγ`.
-      rw [gapThreshold]
       grind
     exact ⟨h_distinct, h_parity, h_apart⟩
   exact ⟨hl_gap, h_same, h_cross⟩

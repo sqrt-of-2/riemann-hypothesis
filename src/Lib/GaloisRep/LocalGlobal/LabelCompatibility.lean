@@ -262,7 +262,7 @@ private lemma exists_inertStep {E : Type} [Field E] [EmbeddedNumberField E] [CMT
   obtain ⟨μ, u, h_step⟩ := GaloisRep.exists_isStepOfLocalChar hw hA hp η
     (DFunLike.ne_iff.2 ⟨uniformizer w, by simp [η, map_eq_zero_iff]⟩)
     (fun x ↦ by simp [η, ← ofAdd_nsmul, ← map_nsmul, ZMod.natCast_self])
-    (fun x hx ↦ by rw [map_pow, hη_unit x hx, one_pow])
+    (fun x hx ↦ by simp_all)
   have h_unram : inertiaGroup Gal(Ω/E) A ≤ ker (symmetrize μ) :=
     (hA.artinAt_units_trivial_iff_inertiaGroup_le (symmetrize μ)).1
       fun x hx ↦ (h_step.abelianLift_symmetrize_artinAt x).trans (hη_unit x hx)
@@ -383,7 +383,7 @@ private lemma New.GaloisRep.exists_baseChange_productLabel_of_inertStep {p : ℕ
       (lift_mul_prod_rankPart (K := K) (lift_labelChar_self T h_label)
         fun _ ↦ rfl).evalGL_mem_virtualChars)
     (lift_mul_prod_rankPart (K := K)
-      (shintani_lift_labelChar (by rwa [h_res_rank]) T h_label) hχ') h_has
+      (shintani_lift_labelChar (by simp_all) T h_label) hχ') h_has
   obtain ⟨r', hr'⟩ := (sphericalCompat_std u hf' he').1
   have h_sep' : (c.map j * ∏ l, (X - C (charName T (χ' l)).val)).Separable := by
     simpa [hχ', Polynomial.map_prod] using h_sep.map (f := j)
@@ -431,8 +431,8 @@ private lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {g : ℕ}
     IsLabelledAt A T g (PolyKillsAt r A)
       (c * ∏ l : Fin s, (X - C (charName T (χ l)).val) ^ t l) := by
   induction g using induction_on_primes generalizing E with
-  | zero => exact absurd rfl hg
-  | one => exact hr.isLabelledAt_one hf he hA h_prod_label (by simpa using h_roots)
+  | zero => simp_all
+  | one => exact hr.isLabelledAt_one hf he hA h_prod_label (by grind)
   | prime_mul p g hp ih =>
     obtain ⟨μ, u, ⟨_, h_step⟩, h_inert⟩ := exists_inertStep hw hA hp
     obtain ⟨h_unram, h_ram, hq⟩ := h_inert
@@ -454,15 +454,13 @@ private lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {g : ℕ}
       obtain ⟨h_fin, h_jump, h_lab⟩ := ih hf' he' hr' hAu h_prod_label'
         (right_ne_zero_of_mul hg) fun x hx ↦ by
           rw [← hq, ← pow_mul]
-          exact h_roots x ((c.aeval_map_algebraMap (ResField u) x).symm.trans hx)
+          simp_all
       refine ⟨⟨h_down.isFiniteTypeAt h_fin, h_down.hasJumpsAt _ h_jump⟩, r', h_down, ?_⟩
       rwa [map_mul_prod_X_sub_C_charName (T := T)] at h_lab
     obtain ⟨h_fin, h_jump⟩ : IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (Fintype.card n)) := by
       let φ : ResField u →ₐ[ResField w] K := IsAlgClosed.lift
       algebraize [φ.toRingHom]
-      have : IsScalarTower (ResField w) (ResField u) K :=
-        .of_algebraMap_eq fun y ↦ (φ.commutes y).symm
-      exact descend.1
+      simp_all
     refine ⟨h_fin, h_jump, fun σ a h_tame ↦ ?_⟩
     have hσ := h_tame.mem_inertiaGroup
     obtain ⟨_, _, h_tame'⟩ := h_tame.of_unramified T

@@ -98,7 +98,7 @@ lemma New.Rows.span_piM {P : Parameters} (D : Data P) :
     mem_prod_finPlace_iff D.isConjApart_chosenPlace.injective]
   simp only [h_places, Set.forall_mem_range]
   -- The image of `x` reduces to `0` at a place exactly if the place contains `x`.
-  exact forall_congr' fun i ↦ by simp
+  simp
 
 /-! ## The trivial modulus, the carrier φ° and the coefficients 𝖺 -/
 
@@ -606,7 +606,7 @@ lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) (300 *
       (card D.SecondFactorIndex), ((untwistedDescentPair j).colsMinus τ x : ℤ) :=
     mod_cast mul_nStar_le_sum_colsMinus j τ neg
   rw [kernelWeight_of_eq_one j τ pos, kernelWeight_of_eq_neg_one j τ neg]
-  omega
+  lia
 
 /-- Every entry of the weight `conjHolomorphicWeight j τ` at a vector of sign `-1` exceeds every
 entry at a vector of sign `+1` by at least `300 n_*`. Here `n_* = nStar D = 2 f t ^ 3`, with
@@ -621,7 +621,7 @@ lemma hasHolGap_conjHolomorphicWeight :
       (card (FirstFactorIndex j)), ((untwistedDescentPair j).colsPlus τ x : ℤ) := by positivity
   rw [conjHolomorphicWeight_of_eq_one j τ pos, conjHolomorphicWeight_of_eq_neg_one j τ neg]
   rw [kernelWeight_of_eq_one j τ pos] at kernel_gap
-  omega
+  lia
 
 variable {j}
 
@@ -828,7 +828,7 @@ theorem New.Rows.exists_int_weylRep_invariant_fockPoly_eq_smul_monomial {P : Par
   -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
   -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
   let ι (c : D.Φ × n × Unit) : (Σ _ : D.Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
-  have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
+  have hι : Injective ι := fun c c' h ↦ by grind
   let δ : (Σ _ : D.Φ, n) × ℕ →₀ ℕ := (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain ι
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : D.Φ, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=

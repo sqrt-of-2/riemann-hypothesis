@@ -295,12 +295,12 @@ lemma New.Variety.exists_eq_lift_of_comp_whiskerRight_eq {S : Scheme.{0}} {A A�
   obtain ⟨u', hu'⟩ : ∃ u' : Over.mk s ⟶ A ⊗ A', u'.left = t' := ⟨homMk t' ht', rfl⟩
   have h_image : u ≫ f ▷ A' = u' ≫ f ▷ A' := by
     apply OverMorphism.ext
-    rw [comp_left, comp_left, hu, hu', same_image]
+    simp_all
   have h_fst : (u ≫ fst A A') ≫ f = (u' ≫ fst A A') ≫ f := by simpa using h_image =≫ fst A₁ A'
   have h_snd : u ≫ snd A A' = u' ≫ snd A A' := by simpa using h_image =≫ snd A₁ A'
   refine ⟨s, u ≫ fst A A', u' ≫ fst A A', u ≫ snd A A', h_fst, ?_, ?_⟩
   · rw [lift_comp_fst_snd, hu]
-  · rw [h_snd, lift_comp_fst_snd, hu']
+  · simp_all
 
 variable {k : Type} [Field k]
   {A₀ : Over (Spec ⟨k⟩)} [IsAbelianScheme A₀] [IsIntegral A₀.left] {S : Scheme}
@@ -333,8 +333,7 @@ lemma New.Variety.exists_apply_lift_eq_mul_of_isFrame {R : CommRingCat} {s : Spe
     hasConstFunctions_of_isPullback (Over.w (AddMonObj.zero (X := A₀)))
       (.paste_horiz (.flip (.of_hasPullback ..)) hp)
   have h_over (a : Over.mk s ⟶ A') :
-      (lift (𝟙 (Over.mk s)) a).left ≫ (fst (Over.mk s) A').left = 𝟙 (Over.mk s).left := by
-    rw [← comp_left, lift_fst, id_left]
+      (lift (𝟙 (Over.mk s)) a).left ≫ (fst (Over.mk s) A').left = 𝟙 (Over.mk s).left := by simp
   refine ⟨PointFn.ofSection r R (lift (𝟙 (Over.mk s)) 0).left, fun j a ha ↦ ?_⟩
   have h_point {X : Over S} (w : Over.mk s ⟶ X) :
       (lift (𝟙 (Over.mk s)) a).left ≫ (w ▷ A').left = (lift w a).left := by

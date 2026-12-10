@@ -105,8 +105,7 @@ theorem exists_denominator_ideal (x : T.G) :
     rw [← ht ε, Option.forall, Prod.forall]
     simp only [D, Option.elim, Function.uncurry, mul_one]
   refine ⟨t⁻¹, J, hc, hJ_ne, hJ_card, hJ, ?_⟩
-  rw [hJ, inv_inv]
-  exact Set.ext h_den
+  simp_all
 
 /-- If the shell `F.idealShell J` has a point `x`, then `J = c R` for a unit `c` of `A` that lies in
 `R = P.integers`, and the index of `J` is `(modulus c)⁻¹`. -/
@@ -122,7 +121,7 @@ theorem exists_generator_of_mem_idealShell {J : Ideal P.integers} {x : T.G}
       integers.subtype '' (J : Set P.integers) := h_den'.symm.trans h_den
   obtain rfl : J' = J :=
     SetLike.coe_injective (integers.subtype_injective.image_injective h_image)
-  exact ⟨c, hc, h_card, hJ'⟩
+  grind
 
 /-- An ideal of denominators of large index forces a deep vector. Let `F` be a large lattice datum
 with level unit `g = F.levelUnit`, and let `Γ = h.gauge α` be the gauge of scale `α`. Let `p`, `q`
@@ -186,7 +185,7 @@ theorem two_pow_clog_le_two_mul {N : ℕ} (hN : N ≠ 0) : 2 ^ Nat.clog 2 N ≤ 
   · simp
   · have h_pred : 2 ^ (Nat.clog 2 N).pred < N := Nat.pow_pred_clog_lt_self 2 h_one
     rw [← Nat.succ_pred_eq_of_pos (Nat.clog_pos one_lt_two h_one), pow_succ']
-    omega
+    lia
 
 /-- If `idealZeta P.integers m ≤ 2`, then there is a finite set `S` of ideals of `P.integers` with
 nonzero quotient cardinality such that `#S ≤ 2 * (2 ^ t) ^ m` and an ideal `J` belongs to `S` if
@@ -328,7 +327,7 @@ theorem lintegral_shells_le {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGrou
         exact le_of_eq (by ring)
     _ ≤ min 1 e ^ r * Z.massRatio * Γ.loss ^ (10 ^ 9 * 𝔰.n ^ 4) := by
         gcongr
-        · exact Γ.one_le_loss
+        · simp
         · lia
 
 /-- Let `F` be a large lattice datum, let `Z` be a group with `F.congruenceSubgroup` ≤ `Z` ≤ K,
@@ -371,19 +370,15 @@ theorem exists_unit_common_divisor (ξ β : Aˣ) :
         e ∈ P.integers ∧ ∃ y ∈ P.integers, β = (ξ - e * (ξ - β)) * y := by
     simpa using isValuationPair ξ.val β
   -- Since `e d = e β`, one has `d = ξ + (e - x e) β`, with inverse `ξ⁻¹ x`.
-  have h_ed : e * (ξ - e * (ξ - β) : A) = e * β := by
-    linear_combination (β - ξ : A) * he_idem
-  have hd_eq : (ξ + (e - x * e) * β : A) = ξ - e * (ξ - β) := by
-    linear_combination e * hξ + x * h_ed
+  have : e * (ξ - e * (ξ - β) : A) = e * β := by grind
+  have : (ξ + (e - x * e) * β : A) = ξ - e * (ξ - β) := by grind
   have hd_inv : (ξ - e * (ξ - β) : A) * (ξ⁻¹.val * x) = 1 := by
     linear_combination ξ.mul_inv - ξ⁻¹.val * hξ
-  let η : Aˣ := .mkOfMulEqOne (ξ + (e - x * e) * β) (ξ⁻¹.val * x) (by rw [hd_eq, hd_inv])
+  let η : Aˣ := .mkOfMulEqOne (ξ + (e - x * e) * β) (ξ⁻¹.val * x) (by grind)
   have hη_inv : η⁻¹.val = ξ⁻¹.val * x := rfl
   refine ⟨η, ?_, ?_, e - x * e, sub_mem he (mul_mem hx he), rfl⟩
-  · rwa [hη_inv, Units.mul_inv_cancel_left]
-  · have hy_eq : ξ⁻¹.val * x * β = y := by
-      linear_combination (ξ⁻¹.val * x) * hβ + y * hd_inv
-    rwa [hη_inv, hy_eq]
+  · grind
+  · grind
 
 /-- The unit that gives the gain for the weights of `enorm_floorForm_le`. Let `F` be a large lattice
 datum with level unit `g = F.levelUnit`, let `α` be a unit of `A` that is integral and fixed by the
@@ -441,7 +436,7 @@ theorem exists_unit_formIntegrandL1Norm_sq_le {F : PlaceData ι T (m + 1)} (Z : 
     refine ⟨ξ, β, hβ, ?_, by simp,
       fun x hx ↦ Γ.formIntegrandL1Norm_sq_le_of_heads h_cut hj hp_head hx hi hξ, ?_⟩
     · have hβξ : β.val * ξ ∈ integers := hξ_size
-      rwa [mul_comm]
+      grind
     · simp [ENNReal.mul_inv_cancel, pow_le_one']
 
 /-- If `ξ`, `w` are units of `A` with `w` and `ξ w` in `R = P.integers`, then `P.modulus w` is at
@@ -548,9 +543,7 @@ theorem enorm_floorForm_le {F : PlaceData ι T (m + 1)} [h : IsLargeLatticeData 
     min_sqrt_genIndex_pow_le t hw hξw hξη (h_md.trans (by grw [hβ_md]))
   -- The exponents of `Γ.loss` add up to at most `K / 4`.
   let E : ℕ := 200 * 𝔰.n ^ 2 * 6 + 10 ^ 9 * 𝔰.n ^ 4
-  have hE : 4 * E ≤ K := by
-    have h_sq : 𝔰.n ^ 2 ≤ 𝔰.n ^ 4 := Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by norm_num)
-    omega
+  have hE : 4 * E ≤ K := by grind
   calc ‖F.floorForm j p q Z.besselVector ω‖ₑ
       ≤ F.headDensity j p q * ∫⁻ x : T.G,
         F.formIntegrandL1Norm j p q Z.besselVector x ω ∂F.groupMeasure :=
@@ -578,7 +571,7 @@ theorem modulus_le_inv_of_le_cardQuot {A : Type} [SemilocalField A] [StarRing A]
     rintro rfl
     -- `1` lies in the image of the whole ring, which is the set of `x` with `c⁻¹ * x` integral.
     have h_one : (1 : A) ∈ {x : A | c⁻¹.val * x ∈ integers} := hI_eq.le ⟨1, Submodule.mem_top, rfl⟩
-    exact hc_inv (by simpa using h_one)
+    simp_all
   rw [ENNReal.le_inv_iff_le_inv, ← hI_card]
   exact_mod_cast hQ_le I h_proper hI_ne
 
@@ -601,7 +594,7 @@ theorem modulus_le_volume_nonunits {A : Type} [SemilocalField A] [StarRing A] [P
   rintro ⟨-, v, hv : v⁻¹.val ∈ integers, hcv : (v : A) = c * a⟩
   have h_inv : c⁻¹.val = a * v⁻¹.val := by grind [Units.mul_inv]
   have h_mem : a * v⁻¹.val ∈ integers := mul_mem ha hv
-  exact hc_inv (by rwa [h_inv])
+  simp_all
 
 /-- Let `F` be a large lattice datum with level unit `g` and congruence subgroup
 K(g) = `F.congruenceSubgroup`, let `Z` be an integral group that contains K(g), and let `e` bound
@@ -624,9 +617,7 @@ theorem hasDeepVector_of_notMem_congruenceSubgroup {F : PlaceData ι T (m + 1)} 
     obtain ⟨c, hc, hc_mem, hc_vol⟩ : ∃ c : Aˣ, c.val ∈ integers ∧ c.val ∈ F.stableProducts a y x ∧
         volume (F.stableProducts a y x) ≤ P.modulus c :=
       exists_unit_mem_stableProducts Z a x hy
-    have hc_inv : c⁻¹.val ∈ integers := by
-      by_contra h_not
-      exact (h_big a ha).not_ge (hc_vol.trans (he c hc h_not))
+    have hc_inv : c⁻¹.val ∈ integers := by grind
     exact ⟨c, hc_mem, by simpa [Γ] using hc_inv⟩
   have h_size : Γ.HasMatrixSize (99 * 𝔰.n) (F.levelUnit⁻¹.val • (x.val.val - 1)) :=
     Γ.hasMatrixSize_sub_one_of_stableProducts Γ h_head h_head (hM := by simp) (hS := by simp)

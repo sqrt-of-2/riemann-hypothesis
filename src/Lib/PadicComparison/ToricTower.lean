@@ -133,8 +133,7 @@ lemma TimesBNat.isLine_fst {X : C ⥤ Type 1} :
     rintro ⟨g₁, g₂⟩ ⟨h_image, h_comp⟩
     -- the second coordinate of the image of `(y, 0)` is `0` shifted by `g₂`, which is `g₂`
     have h_snd : g₂ = k := congrArg (fun p ↦ p.snd.down) h_image
-    have h_fst : g₁ = f := by simpa using h_comp
-    rw [h_fst, h_snd]
+    simp_all
   · -- the coefficients are pulled back along the identity of `A`
     simpa [Function.id_def] using bijective_id
 
@@ -311,9 +310,7 @@ private lemma wangPow_comp_homOfValue {A : C} {q : Y ⟶ TimesBNat.fst C ⋙ rep
   have r_app : (homOfValue (.restrict (TimesBNat.fst C ⋙ ψ) F') (wangProj e) (F'.map i y)).app D
       (.of (x, k)) = F'.map (e.inv.app D.1 x).down (F'.map i y) := homOfValue_app ..
   change F'.map (ψ.map (q.app D ((shiftEnd Y k.down).asHom.app D.1 x)).down) y = _
-  calc
-    _ = F'.map (i ≫ (e.inv.app D.1 x).down) y := by rw [h_shift, h_comp]
-    _ = _ := (F'.map_comp_apply _ _ _).trans r_app.symm
+  simp_all
 
 end TimesBNat
 
@@ -374,7 +371,7 @@ lemma IsLine.of_acyclic {Y : TimesBNat C ⥤ Type 1} {ψ : C ⥤ C'} {A : C} {E 
       Surjective fun z : F'.obj E ↦ F'.map g z - z := h_koszul
   refine isBijective_reprBy_iff.mpr ⟨⟨fun y y' hy ↦ ?_, fun φ ↦ ?_⟩, fun n ↦ ?_⟩
   · -- Injective: pulled back along `S.g`, the section of `y` is `r (F'.map i y)`.
-    exact h_inj (hr_bij.injective (by rw [← hq, ← hq, hy]))
+    exact h_inj (hr_bij.injective (by grind))
   · -- A section `φ` on `Y` pulls back to some `r z` that `S.f` kills, so `z` is fixed by `g`.
     obtain ⟨z, hz⟩ : ∃ z : F'.obj E, r z = S.g ≫ φ := hr_bij.surjective (S.g ≫ φ)
     have hz_fixed : F'.map g z - z = 0 :=
@@ -498,11 +495,30 @@ def periodicSeq : Subalgebra R (ℕ → R) where
 @[local simp]
 def periodicSeq.shift : periodicSeq R →ₐ[OFlat] periodicSeq R where
   toFun f := ⟨f.val ∘ Nat.succ, f.property.mono (by grind [Periodic])⟩
-  map_one' := by aesop
-  map_mul' := by aesop
-  map_zero' := by aesop
-  map_add' := by aesop
-  commutes' := by aesop
+  map_one' := by
+    simp_all only [OneMemClass.coe_one, one_comp]
+    rfl
+  map_mul' := by
+    intro x y
+    simp_all only [MulMemClass.coe_mul]
+    obtain ⟨val, property⟩ := x
+    obtain ⟨val_1, property_1⟩ := y
+    simp_all only
+    rfl
+  map_zero' := by
+    simp_all only [ZeroMemClass.coe_zero, zero_comp]
+    rfl
+  map_add' := by
+    intro x y
+    simp_all only [AddMemClass.coe_add]
+    obtain ⟨val, property⟩ := x
+    obtain ⟨val_1, property_1⟩ := y
+    simp_all only
+    rfl
+  commutes' := by
+    intro r
+    simp_all only [Subalgebra.coe_algebraMap]
+    rfl
 
 open periodicSeq Multiplicative NeZero NNRat IsCell Submonoid Equiv MonoidalCategory
 
@@ -653,7 +669,7 @@ lemma periodicSeq.existsUnique_hom (f : R →+* D) (s : D → E) (ζ r u : Multi
         (x t).val (a (N (x t))) = (x t).val (a m) ∧ (ζ ^ a m * r) t = u t :=
       ((h_lim (x t)).and (h_large t)).exists
     change s (f ((x t).val (a (N (x t))))) = u t
-    rw [h_eq, hx, h_exp]
+    grind
   · rintro ψ ⟨rfl, hψ⟩
     ext y
     -- `ψ` is evaluation at one index `k` on both `y` and `x (q (N y))`; the latter pins `k` down
@@ -731,7 +747,7 @@ private lemma untilt_map_eq_mul_of_forall {c D : PadicTest}
         PreTilt.map p ev_j (ϕ (algebraMap c.TiltRing (periodicSeq c.TiltRing) (y.val k)))) :
       (ϕ y).untilt j = (baseOfHom ϕ).toRingHom (y.val k).untilt j := by
     simpa [ev_j, PreTilt.untilt_natural, ← preTiltMap_baseOfHom_apply] using congrArg untilt hy
-  rw [Pi.mul_apply, h_at_k w (hk 0), h_at_k w' (hk 1), hw, map_mul, Pi.mul_apply]
+  simp_all
 
 /-- The character `a ↦ (ε ^ a)^♯` of `ℚ≥0` valued in the ring of a `p`-adic test `c`. -/
 private def epsChar (c : PadicTest) : Multiplicative ℚ≥0 →* c.ProdRing :=

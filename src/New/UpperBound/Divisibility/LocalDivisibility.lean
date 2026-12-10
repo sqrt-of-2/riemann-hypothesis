@@ -214,7 +214,7 @@ lemma gaugeLe_restrictedChain_one (hN : p ≠ D.N) (hd : p ≠ P.d) :
           boxes D.columnCount (Fintype.card (D.X (j + 1)))) :=
       P.mem_raises_of_standardData (c := star D.piMBar) D.piMBar_ne_zero
         (hΨ.translateDatum_mem_standardData hQ hN hx j (.inl rfl))
-    rwa [h_ratio, one_pow, ← rpow_zero p] at h_standard
+    simp_all
   have h_chain : GaugeLe 1 (p ^ ∑ _j ∈ range D.m, (0 : ℝ)) (restrictedChain ϑ Ψ v) :=
     hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hN (fun x hx j _ ↦ h_raises x hx j) hv
   simpa using h_chain

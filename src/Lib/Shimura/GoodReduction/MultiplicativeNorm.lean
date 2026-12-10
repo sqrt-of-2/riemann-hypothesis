@@ -202,12 +202,12 @@ private lemma normShift_eq_of_sub_mem {a y : V} (ha : a ∈ B.dualLattice) (hy :
     (mem_thetaSpace_iff_normalizedShift.mp hs).2 _ hy
   have phase : B.riemannPhase (F β a) (y - a) = 1 :=
     h.riemannPhase_eq_one ha (h.map_mem (star β) _ hy)
-  calc h.normShift y s = h.normShift (a + (y - a)) s := by rw [add_sub_cancel]
+  calc h.normShift y s = h.normShift (a + (y - a)) s := by simp
     _ = h.normShift a (h.normShift (y - a) s) := by
       simp only [normShift, h.isAppellHumbert.normalizedShift_normalizedShift
         h.riemannForm_apply_beta_eq_sub,
         phase, one_smul]
-    _ = h.normShift a s := by rw [s_fixed]
+    _ = h.normShift a s := by simp_all
 
 /-- Let `d = star c`, and let `c` and `d` act as the identity on the dual lattice modulo `L`. For
 `a` in the dual lattice and a theta function `t` with the canonical multiplier, the averaged
@@ -237,7 +237,7 @@ private lemma averagedPullback_normShift_of_mem_dualLattice (hd : star c = d)
     _ = h.normShift (F d a) (h.averagedPullback c d t) := by
       rw [averagedPullback_apply, averagedPullback_apply, LinearMap.sum_apply, LinearMap.sum_apply,
         map_sum, pull]
-      exact Finset.sum_congr rfl fun z _ ↦ term_comm z
+      grind
     _ = h.normShift a (h.averagedPullback c d t) :=
       h.normShift_eq_of_sub_mem ha (hd_dual a ha) (h.averagedPullback_mem_thetaSpace hd ht)
 
@@ -261,13 +261,12 @@ private lemma exists_averagedPullback_eq_smul (hd : star c = d)
       have commutes : h.averagedPullback c d (h.normShift a t) =
           h.normShift a (h.averagedPullback c d t) :=
         h.averagedPullback_normShift_of_mem_dualLattice hd hc_dual hd_dual ha t.prop
-      rwa [shift_eq_smul, shift_eq_smul, map_smul] at commutes
-    exact (smul_right_injective (V → ℂ) multiplier_ne scaled).symm
+      simp_all
+    simp_all
   obtain ⟨μ, hμ⟩ : ∃ μ : ℂ, Q = μ • 1 :=
     h.isAppellHumbert.schur_lemma (hp := h.isAmpleType.isPosRiemann) Q_commute
   refine ⟨μ, fun t ht ↦ ?_⟩
-  have Q_apply : Q ⟨t, ht⟩ = μ • ⟨t, ht⟩ := by
-    rw [hμ, LinearMap.smul_apply, one_apply_eq_self]
+  have Q_apply : Q ⟨t, ht⟩ = μ • ⟨t, ht⟩ := by simp_all
   simpa [Q] using congrArg Subtype.val Q_apply
 
 /-- Let `d = star c` with `c` and `d` non-zero, and let `c` and `d` act as the identity on the dual
@@ -392,7 +391,7 @@ lemma sum_normShift_eq_zero (hd : star c = d) (hd_dual : ∀ a ∈ B.dualLattice
   have comb : F (a * c + b * star c) z.out ∈ L := by
     simpa using add_mem (h.map_mem a _ cz_mem)
         (h.map_mem b _ (map_divLattice_mem (L := L) (F := F) _ z.out))
-  have z_mem : (z.out : V) ∈ L := by simpa [hab] using comb
+  have z_mem : (z.out : V) ∈ L := by simp_all
   exact hz ((h.out_mem_iff_eq_zero _ z).mp z_mem)
 
 omit [IsDomain R] [IsFullRankLattice L] [Module.Finite ℤ R] in
@@ -459,17 +458,7 @@ lemma exists_theta_identity (hd : star c = d)
   -- `μ = δ * a` with `a = m * conj δ`; `a * conj a = 1` and `a ^ 4` is real, so `a ^ 8 = 1`
   have conj_pow_four_eq : starRingEnd ℂ m ^ 4 * δ ^ 4 = (m * starRingEnd ℂ δ) ^ 4 := by
     simpa [IsSelfAdjoint, mul_pow] using h.isSelfAdjoint_quotMean_pow c rfl
-  have a_mul_conj : m * starRingEnd ℂ δ * starRingEnd ℂ (m * starRingEnd ℂ δ) = 1 := by
-    rw [← conj_m_mul_μ, μ_eq, map_mul, Complex.conj_conj]
-    ring
-  calc μ ^ 8
-    _ = δ ^ 8 * ((m * starRingEnd ℂ δ) ^ 4 * (starRingEnd ℂ m ^ 4 * δ ^ 4)) := by
-      rw [conj_pow_four_eq, μ_eq]
-      ring
-    _ = δ ^ 8 * (m * starRingEnd ℂ δ * starRingEnd ℂ (m * starRingEnd ℂ δ)) ^ 4 := by
-      rw [map_mul, Complex.conj_conj]
-      ring
-    _ = δ ^ 8 := by rw [a_mul_conj, one_pow, mul_one]
+  grind
 
 omit h in
 /-- Let `v` be a valuation on `ℂ` with values in `ℝ≥0`, let `p` be a prime and `ζ` a `p ^ n`-th root
@@ -826,7 +815,10 @@ lemma hasMultiplicativeNorm_of_frequently_hasShiftBound
   -- Fix `c` so large that `c^* B - 2 B` is positive. It is enough to show that no torsion point
   -- distorts sizes: `A.HasShiftBound v w 1` for all `A` and `w`.
   have h_tendsto : Tendsto (fun e : V →L[ℂ] V ↦ pullForm e (B + B)) (nhds 0) (nhds 0) := by
-    refine Continuous.tendsto' ?_ 0 0 (by aesop)
+    refine Continuous.tendsto' ?_ 0 0 (by
+      simp_all only [ne_eq, Subtype.forall]
+      ext x x_1 : 2
+      simp)
     simp only [continuous_clm_apply, pullForm_apply_apply, add_apply]
     fun_prop
   obtain ⟨e, ⟨c, hc_ne, hce, h_ker⟩, h_pos⟩ : ∃ e : V →L[ℂ] V,
@@ -918,7 +910,21 @@ lemma _root_.New.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p 
     (hp.coprime_iff_not_dvd.mpr hpi).cast.pow_left
   have h_cop_ni : IsCoprime c (n * i) := by
     exact_mod_cast h_cop_pow_p.mono h_dvd dvd_rfl
-  have h_finite : Finite (R ⧸ span {(n * i : R)}) := finiteQuotientOfFreeOfNeBot _ (by aesop)
+  have h_finite : Finite (R ⧸ span {(n * i : R)}) := finiteQuotientOfFreeOfNeBot _ (by
+    rename_i x
+    simp_all only [exists_and_left, exists_and_right, ne_eq, Nat.cast_mul, Submodule.span_eq_bot, Set.mem_singleton_iff,
+      mul_eq_zero, Nat.cast_eq_zero, or_false, forall_eq]
+    obtain ⟨val, property⟩ := y
+    obtain ⟨w, h_1⟩ := x
+    obtain ⟨left, right⟩ := h_1
+    obtain ⟨left_1, right⟩ := right
+    obtain ⟨left_2, right⟩ := right
+    obtain ⟨left_3, right⟩ := right
+    obtain ⟨w_1, h_1⟩ := left_3
+    simp_all only
+    apply Aesop.BuiltinRules.not_intro
+    intro a
+    simp_all)
   have h_unit : IsUnit (Ideal.Quotient.mk (span {(n * i : R)}) c) :=
     (h_cop_ni.map _).isUnit_of_dvd (by simp)
   obtain ⟨m, hm_pos, h_pow⟩ := h_unit.isOfFinOrder.exists_pow_eq_one

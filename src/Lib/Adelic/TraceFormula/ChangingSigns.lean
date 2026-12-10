@@ -175,7 +175,7 @@ satisfies r r̄ = ν, under every embedding of E into ℂ. -/
 lemma IsEllipticSimilitude.root_mul_star (σ : E →+* ℂ) (r : ℂ)
     (hr : r ∈ (y.val.charpoly.map σ).roots) : r * star r = ν := by
   rcases Φ_mk_eq_or_star_eq σ with hσ | hσ
-  · exact h.root_mul_star_Φ (.mk σ) r (by rwa [hσ])
+  · exact h.root_mul_star_Φ (.mk σ) r (by simp_all)
   · rw [← hσ, roots_map_conjugate, Multiset.mem_map] at hr
     obtain ⟨s, hs, rfl⟩ := hr
     rw [star_star, mul_comm, h.root_mul_star_Φ (.mk σ) s hs]
@@ -211,10 +211,10 @@ lemma eq_of_mk_lift_numberedRoots_eq [Fact (Irreducible y.val.charpoly)]
     simpa [r, InfinitePlace.mk_eq_iff, AdjoinRoot.ringHom_ext_iff] using h_eq
   · -- `Φ w` determines `w`, and the numbering of the roots is injective
     obtain rfl : w' = w := by rw [← mk_Φ w', h_emb, mk_Φ]
-    rw [(r w').injective h_root_eq]
+    simp_all
   · -- here too `w' = w`, so `Φ w` would be a real embedding of a CM field
     obtain rfl : w' = w := by rw [← mk_Φ w', ← mk_conjugate_eq, h_emb, mk_Φ]
-    exact absurd h_emb (IsTotallyComplex.complexEmbedding_not_isReal (Φ w'))
+    simp_all
 
 /-- Let y be an elliptic similitude with multiplier ν₀ and characteristic polynomial P, and let η be
 signs of total product 1. There are polynomials δ, c over E and g over the finite adeles with four
@@ -252,7 +252,7 @@ lemma exists_coprime_sign_dvd_norm_sub {ν₀ : ℚ} {β : Matrix n n E}
     aeval_root_finAdele_surjective _
   refine ⟨δ, c, g, ?_, fun w i ↦ ?_, fun ν h_circle ↦ ?_, ?_⟩
   · rw [hP.out.coprime_iff_not_dvd, ← mk_eq_zero, hδ]
-    exact x.ne_zero
+    simp
   · -- only `(w, i)` lies over the place of `φ w i`
     have hs_eq : s (.mk (φ w i)) = η w i :=
       prod_eq_single_of_mem (w, i) (by simp) fun p hp hp_ne ↦ absurd
@@ -319,7 +319,7 @@ lemma exists_aeval_hasSignType_mul_iff (P : E[X]) {η : InfinitePlace E → n �
   have h_frame : (U * x).valᴴ * β.map (algebraMap E (𝔸f E)) * (U * x).val =
       x.valᴴ * (β * aeval y.val δ).map (algebraMap E (𝔸f E)) * x.val := by
     rw [Units.val_mul, gram_mul, hU, gram_aeval_eq_map_mul_aeval h (hc ν h.root_mul_star) hg]
-  rw [h_frame]
+  simp_all
 
 /-- Change of signs. Let η assign a sign to each mark μ, infinite place w and index i, with product
 1 for each μ. A marked triple (q, y, μ) is a coset q ∈ GL_n(𝔸_f)/`K`, y ∈ GL_n(E) and a mark μ;

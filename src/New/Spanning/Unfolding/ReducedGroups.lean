@@ -84,7 +84,7 @@ lemma conjTranspose_one_add_smul_sub_one_mul_mul_eq {J u u' : Matrix n n R} {e :
         simp only [conjTranspose_add, conjTranspose_smul, conjTranspose_sub, conjTranspose_one,
           star_star, add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_add,
           smul_sub, smul_smul, he, he', he_star, mul_comm (star e) e, one_mul, mul_one, zero_smul]
-        abel
+        grind
     _ = J := by simp [h_adj, h_adj']
 
 /-- The split form `T.splitGram` (`ϱ` hyperbolic planes and a middle space with Gram matrix `T`)
@@ -98,7 +98,7 @@ lemma splitGram_apply_eq_zero {A : Type} [CommRing A] {𝔰 : Shape} (T : 𝔰.F
   case inl.inr.inr | inr.inr.inl =>
     have h_ne : a ≠ b := by
       simp only [BesselIndex.level, Sum.elim_inl, Sum.elim_inr] at h_level
-      omega
+      lia
     simp [splitGram, h_ne]
   case inr.inl.inr.inl => exact absurd (two_mul 𝔰.ϱ).symm h_level
   -- The six remaining blocks are zero.
@@ -117,7 +117,7 @@ lemma splitGram_mul_conjTranspose_mul_splitGram_apply_eq_zero {A : Type} [CommRi
   refine sum_eq_zero fun d _ ↦ sum_eq_zero fun c _ ↦ ?_
   by_cases h_left : BesselIndex.level i + BesselIndex.level c = 2 * 𝔰.ϱ
   · by_cases h_right : BesselIndex.level d + BesselIndex.level j = 2 * 𝔰.ϱ
-    · rw [conjTranspose_apply, hZ d c (by omega), star_zero, mul_zero, zero_mul]
+    · rw [conjTranspose_apply, hZ d c (by lia), star_zero, mul_zero, zero_mul]
     · rw [splitGram_apply_eq_zero T h_right, mul_zero]
   · rw [splitGram_apply_eq_zero T' h_left, zero_mul, zero_mul]
 
@@ -134,10 +134,9 @@ lemma exists_invAdjoint_unitriangular {A : Type} [CommRing A] [StarRing A] {𝔰
   obtain ⟨T', hT'⟩ : ∃ T' : 𝔰.Form A, T * T' = 1 := hT.exists_right_inv
   have h_inv : T.splitGram * T'.splitGram = 1 := splitGram_mul_splitGram_eq_one hT'
   refine ⟨1 + T'.splitGram * (u⁻¹.val - 1)ᴴ * T.splitGram, ?_, fun i j hij ↦ ?_⟩
-  · calc _ = u.valᴴ * (1 + T.splitGram * T'.splitGram * (u⁻¹.val - 1)ᴴ) * T.splitGram := by
-          noncomm_ring
+  · calc _ = u.valᴴ * (1 + T.splitGram * T'.splitGram * (u⁻¹.val - 1)ᴴ) * T.splitGram := by grind
       _ = (u⁻¹.val * u.val)ᴴ * T.splitGram := by simp [h_inv, -Units.inv_mul, -coe_units_inv]
-      _ = T.splitGram := by rw [u.inv_mul, conjTranspose_one, one_mul]
+      _ = T.splitGram := by simp
   · rw [Matrix.add_apply, add_eq_left]
     exact splitGram_mul_conjTranspose_mul_splitGram_apply_eq_zero T' T
       (fun d c hdc ↦ sub_eq_zero.2 (inv_mem hu d c hdc)) hij
@@ -174,8 +173,8 @@ lemma exists_idempotent_reduceAt_eq_ite :
     change idem places w * star (idem places) w = 0
     by_cases hw : w ∈ places
     · obtain ⟨p, -, rfl⟩ := hw
-      rw [star_idem, idem_of_notMem (h_star_notMem p), mul_zero]
-    · rw [idem_of_notMem hw, zero_mul]
+      simp_all
+    · simp_all
   · simp only [e, places, reduceAt_idem, S.chosenPlaces_injective.mem_set_image]
   · rw [show star e = ⟨idem (star ⁻¹' places), idem_mem_Ô _⟩ from Subtype.ext (star_idem places),
       reduceAt_idem, ite_eq_right (h_star_notMem p)]

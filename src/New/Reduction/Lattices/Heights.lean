@@ -59,7 +59,7 @@ at most `exp (e l)` under `ι.iso` for every pair `ι` of a prime `l = ι.prime`
 lemma _root_.TauCeti.PrimePadicIso.HeightLe.of_le {e : ℕ → ℝ}
     (h_sum : ∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → ∑ l ∈ T, e l ≤ c)
     (h_norm : ∀ ι : PrimePadicIso, ‖ι.iso (y ι)‖ ≤ exp (e ι.prime)) : HeightLe y c :=
-  .of_mul_le (α := 0) one_ne_zero (by simp) e (by simpa using h_norm) (by simpa using h_sum)
+  .of_mul_le (α := 0) one_ne_zero (by simp) e (by grind) (by grind)
 
 /-- Let `H` be an algebraic number of degree `n` and `F` an algebraically closed normed field of
 characteristic zero with the cardinality of `ℂ`. If `‖ι H‖ ≤ exp b` for all isomorphisms
@@ -124,7 +124,7 @@ lemma _root_.TauCeti.PrimePadicIso.HeightLe.nonneg_of_one (h_one : HeightLe 1 c)
   refine nonneg_of_mul_nonneg_right ?_ (Nat.cast_pos.2 (finrank_pos : 0 < n))
   calc 0 = log q + ∑ l ∈ range N with l.Prime, log (padicNorm l q) :=
       by simpa only [Real.log_abs] using
-        (Rat.log_abs_add_sum_log_padicNorm_eq_zero q (B := N) (by omega) (by omega)).symm
+        (Rat.log_abs_add_sum_log_padicNorm_eq_zero q (B := N) (by lia) (by lia)).symm
     _ ≤ n * α + ∑ l ∈ range N with l.Prime, n * (e l * log l) :=
       add_le_add h_inf (sum_le_sum fun l hl ↦ h_fin l (mem_filter.1 hl).2)
     _ = n * (α + ∑ l ∈ range N with l.Prime, e l * log l) := by rw [mul_add, mul_sum]

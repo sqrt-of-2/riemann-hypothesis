@@ -289,12 +289,12 @@ lemma cupProduct_flip {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S]
   have h_expand : b (x (g * h)) (y (g * h)) = b (x g) (y g) + b (x g) (N.ρ g (y h))
       + b (M.ρ g (x h)) (y g) + W.ρ g (b (x h) (y h)) := by
     simp only [hx_mul, hy_mul, map_add, AddMonoidHom.add_apply, h_equivariant]
-    abel
+    grind
   -- the coboundary condition at `(g, h)`, with both cup products written out
   change b.flip (y g) (M.ρ g (x h)) - -b (x g) (N.ρ g (y h))
       = W.ρ g (-b (x h) (y h)) - -b (x (g * h)) (y (g * h)) + -b (x g) (y g)
   rw [AddMonoidHom.flip_apply, h_expand, map_neg]
-  abel
+  grind
 
 end New
 
@@ -417,7 +417,7 @@ lemma mk_eq_neg_cyclicClass_ofZModCocycle {n : ℕ} [NeZero n]
   suffices h_coeff : (ξ.val h).val • (unitsRep g a - a) +
       (ofZMod n (ξ.val g)).carry (ofZMod n (ξ.val h)) • n • a =
     (ξ.val h).val • unitsRep g a - (ξ.val g + ξ.val h).val • a + (ξ.val g).val • a by
-    simpa [hz, ofZModCocycle, hξ_cocycle, ← ha] using h_coeff
+    simp_all
   linear_combination (norm := module) carry_eq (ξ.val g) (ξ.val h) • a
 
 include K
@@ -480,17 +480,13 @@ lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
     invFun_eq ((hμ_range _).mpr (hc_torsion g))
   have h_log_mul (g h : Γ) :
       invFun μ (c.val (g * h)) = invFun μ (c.val g) + invFun μ (c.val h) :=
-    hμ_inj (by rw [map_add, h_log, h_log, h_log, hc_cocycle, h_fix g _ (hc_torsion h)])
+    hμ_inj (by grind)
   refine ⟨a, ⟨invFun μ ∘ c.val, continuous_bot.comp hc_cont, fun g h ↦ ?_⟩, ha, fun b hb g ↦ ?_⟩
   · -- The cocycle condition for the trivial action on `ℤ/n` says that `f` is a homomorphism.
-    simpa only [comp_apply, Representation.trivial_apply] using h_log_mul g h
+    simp_all
   · -- Another root `b` differs from `a` by a root of unity, so it has the same coboundary.
     have h_diff : unitsRep g (a - b) = a - b := h_fix g _ (by simp [smul_sub, ha, hb])
-    have h_cob_eq : unitsRep g a - a = unitsRep g b - b := by
-      rwa [map_sub, sub_eq_sub_iff_sub_eq_sub] at h_diff
-    calc (rootPowHom Ω n).val ((invFun μ ∘ c.val) g) = c.val g := h_log g
-      _ = unitsRep g a - a := hc g
-      _ = unitsRep g b - b := h_cob_eq
+    grind
 
 end New
 
@@ -570,8 +566,7 @@ private lemma exists_characterCarry_step {Q : Type*} [Group Q] [Finite Q] [Decid
   obtain ⟨γ, hγ⟩ := exists_carry_eq_one_sub_ite f hf
   refine ⟨γ, fun p q ↦ ?_⟩
   rw [carry_mul_right]
-  simp only [characterCarry, hγ]
-  abel
+  simp_all
 
 include K in
 /-- Hilbert 90 for functions on cosets: for an open subgroup `U` of `Γ`, every continuous
@@ -619,10 +614,10 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   -- `D` kills the constant left side of `ha`, so `D ∘ a` is a 1-cocycle, hence a coboundary.
   have Da_cocycle (g l : Γ) : D (a (g * l)) = D (a g) + N.ρ g (D (a l)) := by
     funext q
-    have hD_ha : D (fun _ ↦ z.val (g, l)) q = D (N.ρ g (a l) - a (g * l) + a g) q := by rw [ha g l]
+    have hD_ha : D (fun _ ↦ z.val (g, l)) q = D (N.ρ g (a l) - a (g * l) + a g) q := by simp_all
     linear_combination (norm :=
       (simp [N, D, smul_eq, mul_assoc, sub_eq_zero]
-       abel)) hD_ha
+       grind)) hD_ha
   -- Hilbert 90 for `U`, with Shapiro's lemma.
   obtain ⟨ε, hε : ∀ g : Γ, D (a g) = N.ρ g ε - ε⟩ :=
     hilbert90_funModule (K := K) U ⟨D ∘ a, by fun_prop, Da_cocycle⟩
@@ -654,7 +649,7 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   have ha_γ : z.val (g, l) = N.ρ g (a l) γ - a (g * l) γ + a g γ := congrFun (ha g l) γ
   linear_combination (norm :=
     (simp [N, c, characterCarry, χ_eq, sub_eq_zero]
-     abel)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
+     grind)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
 
 include K in
 /-- A symbol that vanishes is a norm. Let `Γ` be the profinite Galois group of the extension `Ω/K`
@@ -698,7 +693,7 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
     -- `ha g l` and the carry cocycle at `(g, l, l⁻¹ • g⁻¹ • q)`
     linear_combination (norm :=
       (simp [z, N, h_q, hw_fixed, mul_smul, sub_smul]
-       abel)) -ha g l - carry_cocycle g l (l⁻¹ • g⁻¹ • q) • w.val
+       grind)) -ha g l - carry_cocycle g l (l⁻¹ • g⁻¹ • q) • w.val
   obtain ⟨η, hη : ∀ g : Γ, z g = N.ρ g η - η⟩ :=
     hilbert90_funModule (K := K) U ⟨z, by fun_prop, z_cocycle⟩
   -- The point mass at the identity has sum `w`. Subtracting `D η` makes it invariant,
@@ -706,12 +701,12 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
   let δ : Γ ⧸ U.toSubgroup → M := Pi.single 1 w.val
   have h_invariant : δ - D η ∈ N.H0 := by
     refine fun g ↦ funext fun q ↦ ?_
-    have hD_hη : D (z g) q = D (N.ρ g η - η) q := by rw [hη g]
+    have hD_hη : D (z g) q = D (N.ρ g η - η) q := by simp_all
     -- The difference of the carry in `z g` gives exactly the two translated point masses.
     linear_combination (norm :=
       (simp [z, N, D, c, δ, Pi.single_apply, smul_eq, mul_assoc, apply_ite (M.ρ g),
         hw_fixed, sub_smul]
-       abel)) hD_hη - (carry_step g (g⁻¹ • q)) • w.val
+       grind)) hD_hη - (carry_step g (g⁻¹ • q)) • w.val
   obtain ⟨y, hy⟩ : ∃ y : ↥(M.restrictTo U.toSubgroup).H0,
       (fun q : Γ ⧸ U.toSubgroup ↦ M.ρ q.out y) = δ - D η :=
     shapiro_H0 U ⟨_, h_invariant⟩
@@ -748,7 +743,7 @@ lemma QZChar.cyclicClass_spec (χ : ↥(QZChar Γ)) :
     have h_zero : QZChar.comap (subgroupIncl U) χ = 0 :=
       Subtype.ext (funext fun u : U.toSubgroup ↦ u.property)
     rw [cyclicClass_corestrictH0 U χ y hy 0, smul_zero]
-    rw [h_zero, map_zero, map_zero, AddMonoidHom.zero_apply]
+    simp_all
 
 variable [IsAlgClosed Ω] [Module.Finite K L] [Algebra.IsSeparable K L]
 

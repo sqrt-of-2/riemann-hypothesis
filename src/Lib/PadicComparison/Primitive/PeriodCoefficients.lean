@@ -140,13 +140,12 @@ lemma exists_isReductionMod_wittOfMaxIdeal {p : ℕ} [ThePrime p] :
     Subtype.ext_iff.trans (h_mod.right x)
   refine h_zero_iff.trans ?_
   suffices h_iff : (∃ y : Ainf, p * y = x) ↔ ∃ y ∈ wittOfMaxIdeal, p * y = x by
-    simpa [Subtype.ext_iff] using h_iff
+    simp_all
   constructor
   · rintro ⟨y, rfl⟩
     -- The Witt vectors of the residue field form a domain, and `p` is nonzero there.
     exact ⟨y, by simpa [wittOfMaxIdeal, p_ne_zero] using hx, rfl⟩
-  · rintro ⟨y, -, rfl⟩
-    exact ⟨y, rfl⟩
+  · grind
 
 /-- There are `S`-linear maps between `S ⊗ W(𝔪)` and `S`, with `W(𝔪) = wittOfMaxIdeal`, that compose
 to `τ` in both orders: `s ⊗ w ↦ w s` and `s ↦ s ⊗ τ`. -/
@@ -163,7 +162,7 @@ lemma exists_comp_eq_tau_smul_id {p : ℕ} [ThePrime p] (S : Type*) [CommRing S]
     simp [← tmul_smul, h_comm]
   · -- `u (v 1) = u (1 ⊗ τ) = τ`.
     ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    simp
 
 /-- The zeroth coordinates give a natural map `red b : (S ⊗ W(𝔪)) ⊗ W(b) → b ⊗ (O♭ ⊗ S) ⊗ 𝔪`
 that kills `p` and is reduction modulo `p` for perfect `b`. The same reductions show that `p`

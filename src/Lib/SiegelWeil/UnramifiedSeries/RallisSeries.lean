@@ -192,7 +192,7 @@ lemma hasSum_integral_mul_rallisSeries {Z : Type*} [MeasurableSpace Z]
     refine integral_mono (h_int q).norm ((hf.norm.mul_const C).const_mul _) fun z ↦ ?_
     simp only [term, norm_mul]
     gcongr
-    exact hC _
+    simp_all
   have h_summable : Summable fun q ↦ ∫ z, ‖term q z‖ ∂μ :=
     ((summable_norm_vacuumCoeff h_rank b A).mul_right _).of_nonneg_of_le
       (fun q ↦ integral_nonneg fun z ↦ norm_nonneg _) h_le
@@ -498,9 +498,7 @@ private lemma vacuumSum_inter_finsetConjClosure (h_rank : 2 * card n < card m)
     have h_star : star w ∈ finsetConjClosure R ↔ w ∈ finsetConjClosure R := by
       simp [finsetConjClosure, star_involutive.eq_iff, or_comm]
     by_cases hw : w ∈ finsetConjClosure R
-    · have h_subset : {w, star w} ⊆ finsetConjClosure R := by
-        simp [Finset.insert_subset_iff, hw, h_star]
-      rwa [h_insert, Finset.union_eq_right.2 h_subset]
+    · simp_all
     have h_disj : Disjoint {w, star w} (finsetConjClosure R) := by simp [hw, h_star]
     rw [h_insert, Finset.prod_union h_disj, ← ih]
     exact vacuumSum_inter_union_pair h_rank (hA w) hb h_disj (fun u _ ↦ h_off u) (h_pair w)

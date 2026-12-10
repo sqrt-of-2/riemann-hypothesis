@@ -192,7 +192,7 @@ lemma lift_sub (x y : M 0) (m : ℕ) (s : TensorChain S m) :
     refine LinearMap.congr_fun (g := lift b x (m + 1) - lift b y (m + 1))
       (TensorProduct.ext' (M := S m) (N := TensorChain S m) fun u r ↦ ?_) s
     change b m u (lift b (x - y) m r) = b m u (lift b x m r) - b m u (lift b y m r)
-    rw [ih r, map_sub]
+    simp_all
 
 /-- For endomorphisms `t i` of `S i`, the endomorphism `t (j-1) ⊗ ⋯ ⊗ t 0` of
 `S (j-1) ⊗ ⋯ ⊗ S 0`; the identity of `ℂ` for `j = 0`. -/

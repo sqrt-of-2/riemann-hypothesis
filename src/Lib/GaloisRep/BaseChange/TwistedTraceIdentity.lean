@@ -114,7 +114,7 @@ lemma New.IsSampleTotal.mul_eq_mul_of_bijOn {P Q A B : Type*} {c d a b : ℂ} {M
   have sum_to (x : P) : d * F x = F x * ∑ y ∈ u.support, u y * (N y (m x)).ncard := by
     by_cases hx : F x = 0
     · simp [hx]
-    rw [← hu (m x) fun y g hg ↦ by rwa [hF'_eq x (hF_supp x hx) y g hg], mul_comm]
+    rw [← hu (m x) fun y g hg ↦ by grind, mul_comm]
   -- The terms agree: a move from `y` to `m x`, `x ∈ S`, gives `F' y = F x`, and `F x = 0` off `S`.
   have term_eq (x : P) (y : Q) :
       F' y * {g ∈ N y (m x) | x ∈ S}.ncard = F x * (N y (m x)).ncard := by
@@ -219,8 +219,7 @@ private lemma New.Space.sum_inv_card_classAut_mul_card_eq_relIndex {L J : Subgro
       (((Nat.card (classAut V.Γf J i.out) : ℚ)⁻¹ : ℚ) : ℂ) * #(S x i.out) = 1 := by
     simp [h_card, out_eq', ↓card_classAut_out x, -mem_classAut, -MonoidHom.coe_range]
   simp_rw [classSum, finsum_eq_sum_of_fintype, Rat.smul_def] at h_sum
-  rw [h_sum, h_one]
-  simp
+  simp_all
 
 /-- The `L`-fixed forms of weight `κ` on `V`, seen as functions on `Gf E n`, are the functions that
 are equivariant for `ρ = V.weightRep κ.fst κ.snd` (`ψ (V.embFin γ * g) = ρ γ (ψ g)`) and right
@@ -646,7 +645,7 @@ lemma New.exists_isRootQuotient_of_isNormRoot {E E' n : Type} [Field E] [CMType 
   refine ⟨A, B, fun {ν ν'} g hν_C hg ↦ ?_, fun {ν δ} hν_C hν ↦ ?_⟩
   · -- Conjugate elements have the same `q`, and roots are unique.
     have hq : q ν = q ν' := by simp [q, ← mul_inv_eq_of_eq_mul hg]
-    have hν'_C : C (q ν') := by rwa [← hq]
+    have hν'_C : C (q ν') := by simp_all
     refine ⟨hν'_C, (hA_uniq _ hν'_C _ ?_).symm, (hB_uniq _ hν'_C _ ?_).symm⟩
     · simpa only [← hq, Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv] using
         isRootQuotient_conj hg.symm (hA ν hν_C)
@@ -769,8 +768,7 @@ private lemma New.isBaseChangeMaps (μ : (𝔸f E)ˣ →* ℂˣ) [IsStep (E := E
     fun γ ↦ Subtype.ext (Units.ext (Matrix.ext fun a b ↦ by
       change algebraMap E' (𝔸f E') (algebraMap E E' _) =
         adeleMap (algebraMap E E') (((stdSpace E n).embFin γ).val.val a b)
-      rw [stdSpace_embFin]
-      exact (adeleMap_algebraMap (algebraMap E E') _).symm)),
+      simp)),
     fun γ ↦ Subtype.ext (Units.ext (Matrix.ext fun a b ↦ σ.commutes ((γ : Matrix n n E) a b))),
     fun g ↦ Subtype.ext (Units.ext (Matrix.ext fun a b ↦
       (adeleMap_adeleMap _ _ _).trans (congrArg (fun f ↦ adeleMap f _) hσ_alg))),
@@ -808,7 +806,7 @@ private lemma New.IsBaseChangeMaps.semiconjBy_twistedNorm [IsGalois E E']
   rw [inv_mul_cancel, one_mul, ← H.map_apply_eq_galoisGf,
     ← map_twistedNorm e H.map_apply_eq_galoisGf, ← map_twistedNorm ω (fun _ ↦ rfl),
     mul_assoc (e δ)⁻¹, mul_inv_cancel_left, ← map_mul, ← map_mul] at h_conj
-  exact h_conj
+  simp_all
 
 /-- `(A ν)⁻¹` commutes with a good `ν`: take `g = ν' = ν` in
 `IsMatchingRoots.good_and_conj_of_semiconjBy`. -/
@@ -856,7 +854,7 @@ private lemma New.IsMatchingRoots.apply_inv_mul_embFin_mul_eq [IsGalois E E']
   have h_bc : baseChangeGf (x⁻¹ * (stdSpace E n).embFin γ * x) = y⁻¹ * e (j γ) * y := by
     simp [y, ← H.map_apply_eq_baseChangeGf, h_comm_B.left_comm, mul_assoc]
   obtain ⟨h_value, -⟩ := h_match y
-  rw [h_value _ h_bc h_norm, h_eq]
+  simp_all
 
 /-- For a matching pair `(f, φ)` (`IsMatchingPair`) over a step `E'/E`, with `e` the inclusion of
 rational into finite adelic unitary points over `E'`, `ω` the action of `σ` on rational points
@@ -880,9 +878,7 @@ private lemma New.exists_isMatchingRoots (hσ : σ ≠ 1) {μ : (𝔸f E)ˣ →*
       (e δ : Matrix n n (𝔸f E')).charpoly = (q δ).map (algebraMap E' (𝔸f E')) := charpoly_map _ _
   have charpoly_conj (x : Gf E' n) (ν : U (1 : Matrix n n E')) :
       ((x⁻¹ * e ν * x : Gf E' n) : Matrix n n (𝔸f E')).charpoly =
-        (q ν).map (algebraMap E' (𝔸f E')) := by
-    change (x.val⁻¹ * (e ν).val * x.val).val.charpoly = _
-    rw [Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj', charpoly_e]
+        (q ν).map (algebraMap E' (𝔸f E')) := by simp_all
   let supp : Set (Gf E' n) :=
     baseChangeGf '' support f ∪ twistedNorm (galoisGf σ) (finrank E E') '' support φ
   let C (P : E'[X]) : Prop := P.map (algebraMap E' (𝔸f E')) ∈
@@ -1034,7 +1030,7 @@ private lemma New.IsMatchingRoots.exists_bijOn_of_ne_zero [IsGalois E E']
   · simp [H.j_injective.eq_iff]
   · -- Surjective: `a` twists `(A (j p.2))⁻¹`, of twisted norm `j p.2`, to `δ`, so it conjugates
     -- `j p.2` to `ν`; then `(a * g)⁻¹` is `σ`-fixed and descends to a move `a'` over `E`.
-    have ha_δ : a⁻¹ * (A (j p.2))⁻¹ * ω a = δ := by simpa only [hm, hτ] using ha_conj
+    have ha_δ : a⁻¹ * (A (j p.2))⁻¹ * ω a = δ := by simp_all
     have h_semi : a⁻¹ * j p.2 = ν * a⁻¹ := H.e_injective <| by
       -- `-map_inv` with `e.map_inv a`: of the inverses under `e`, only that of `a` is pulled out.
       simp [hν_def, ← ha_δ, H.map_apply_eq_galoisGf, H.twistedNorm_conj, -map_inv, e.map_inv a,

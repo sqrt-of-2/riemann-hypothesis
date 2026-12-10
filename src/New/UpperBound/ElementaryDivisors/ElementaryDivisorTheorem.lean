@@ -153,8 +153,7 @@ lemma card_add_card_le_mul_finrank [Fintype X] [Fintype I] [DecidableEq X] [Deci
     · simp
     · simp [hRU i (inr_mem_disjSum.1 hj)]
     · simp [Matrix.one_apply, Matrix.mul_apply (N := R * U.val), hRU _ (inr_mem_disjSum.1 hj)]
-  · rintro (j | j) hj
-    exacts [hQ j, hU j (inr_mem_disjSum.1 hj)]
+  · simp_all
 
 omit [DecidableEq E] in
 /-- If `u` is a multiple of `a * w` with `w` in the maximal ideal and `a • O ^ E` lies in
@@ -471,7 +470,7 @@ from `congruencePrecision = 5 N * multinomialExponent` and `multinomialExponent_
 lemma congruencePrecision_le_mul_log (k : ℕ) :
     (T.congruencePrecision k : ℝ) ≤ 15 / 2 * k ^ 2 * N * Real.log T.q := by
   grw [congruencePrecision, Nat.cast_mul, Nat.cast_mul, T.multinomialExponent_le_mul_log k]
-  exact le_of_eq (by ring)
+  grind
 
 namespace IsLargeDegree
 
@@ -560,7 +559,7 @@ denominator in the degree condition `(N k log T.q / θ) ^ 5 T.P ^ (3 r) ≤ n` a
 lemma mul_log_pow_mul_le : (N * k * Real.log T.q) ^ 5 * T.P ^ (3 * r) ≤ θ * n := by
   have hθ : 0 < θ := h_large.proportion_pos
   calc (N * k * Real.log T.q) ^ 5 * T.P ^ (3 * r)
-      = θ ^ 5 * ((N * k * Real.log T.q / θ) ^ 5 * T.P ^ (3 * r)) := by field_simp
+      = θ ^ 5 * ((N * k * Real.log T.q / θ) ^ 5 * T.P ^ (3 * r)) := by grind
     _ ≤ θ ^ 5 * n := by grw [h_large.le_degree]
     _ ≤ θ * n := by grw [pow_le_of_le_one hθ.le h_large.proportion_le_one (by norm_num)]
 
@@ -605,7 +604,7 @@ lemma mul_defectThreshold_le_mul_degree :
 `c₀ = T.multinomialExponent k = k ^ 2 log_p q` for the prime `p = T.p` of which `P` is a power. -/
 lemma multinomialExponent_mul_le_degree : (T.multinomialExponent k : ℝ) * T.P ^ (2 * r) ≤ n := by
   have hN : 0 < N := NeZero.pos N
-  have hk : 0 < k := lt_of_lt_of_le (by decide : 0 < 2) h_large.two_le_rank
+  have : 0 < k := lt_of_lt_of_le (by simp : 0 < 2) h_large.two_le_rank
   have h_coeff : T.multinomialExponent k ≤
       8 * N * k * defectThreshold k (T.congruencePrecision k) := by
     simp only [defectThreshold, congruencePrecision, ← Nat.mul_assoc]
@@ -723,7 +722,7 @@ theorem exists_isEdgeCondition (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
   set c : ℕ := T.congruencePrecision k
   have hr_pos : 0 < r := h_large.block_pos
   have hc : 0 < c :=
-    Nat.mul_pos (by decide)
+    Nat.mul_pos (by simp)
       (zero_lt_two.trans_le (T.two_le_mul_multinomialExponent h_large.two_le_rank))
   lift r to Fin k using by linarith [h_large.two_mul_block_le]
   obtain ⟨a, ha⟩ : ∃ a : Fin k, a + 1 = r.val :=
@@ -1236,7 +1235,7 @@ theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [
     simp [π, LinearMap.range_comp, LinearMap.range_eq_top.2 (regroup_surjective J)]
   refine ⟨?_, l, hl.trans_eq ?_, h_colength.map π (le_sup_of_le_left h_range.ge) ?_⟩
   · rintro _ ⟨_, ⟨F, rfl⟩, rfl⟩
-    exact ⟨T.edgeHeckeOperator n J 𝓔 F, (hY_apply F).symm⟩
+    simp_all
   · simp only [Nat.card_eq_fintype_card, Fintype.card_congr J, Fintype.card_prod, Nat.cast_mul]
     ring
   · rw [Submodule.map_sup, Submodule.map_pointwise_smul, h_range]

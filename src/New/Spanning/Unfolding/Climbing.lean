@@ -441,7 +441,7 @@ lemma tsum_indicator_smul_eq_tsum_stabilizer {H X : Type*} [Group H] [MulAction 
       ∑' u : stabilizer H (a x • x), f (a x • x) (u * a x) := by
   classical
   have h_mem (u : H) : u • a x • x = a (u • a x • x) • u • a x • x ↔ u • a x • x = a x • x := by
-    rw [ha (u • a x • x), ← mul_smul, Quotient.sound (s := orbitRel H X) (mem_orbit x _), ← ha]
+    simp_all
   calc _ = ∑' u : H, {z : X | z = a z • z}.indicator 1 ((u * a x) • x) *
         f ((u * a x) • x) (u * a x) := ((Equiv.mulRight (a x)).tsum_eq _).symm
     _ = ∑' u : H, (stabilizer H (a x • x) : Set H).indicator
@@ -605,10 +605,9 @@ lemma PairOccursInColumnsAt.of_le
     (h_start : PairOccursInColumnsAt P P' μ μ' j) (hjl : j ≤ l) :
     PairOccursInColumnsAt P P' μ μ' l := by
   induction l using Fin.induction with
-  | zero => rwa [Fin.le_zero_iff.1 hjl] at h_start
+  | zero => simp_all
   | succ i ih =>
-    obtain rfl | h_lt := hjl.eq_or_lt
-    exacts [h_start, h_step i (ih (le_castSucc_iff.2 h_lt))]
+    grind
 
 /-- If every linear form `m` that kills the columns of index below `j` of `P` and `P'` takes the
 same value on `μ` times column `j` of `P` and `μ'` times column `j` of `P'`, then some vector lies
@@ -731,7 +730,7 @@ lemma CharsAgree.mul_star_ne_zero_of_isTopIndex (h_agree : S.CharsAgree γ) {x y
     {j : Fin (𝔰.ϱ + 1)} (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y) (hx : x ≠ 0)
     (h_top : IsTopIndex x y j) : x j * star (x j) ≠ 0 := by
   obtain hxj | hyj : x j ≠ 0 ∨ y j ≠ 0 := h_top.ne_zero_or_ne_zero hx
-  · exact mul_ne_zero hxj (star_ne_zero.2 hxj)
+  · simp_all
   · simp [h_agree.mul_star_eq_of_isTopIndex hxy h_top, hyj]
 
 end New.Filling
@@ -819,7 +818,7 @@ lemma exists_eichler_mem_latticeStabilizer (a : Fin (𝔰.ϱ + 1)) (r : Ô E) (x
   obtain ⟨u, hu, hu_sum, hu_eq⟩ := exists_mem_besselU_eq_eichlerMap a x r hv hx hm
   let u' : S.GFin := U.map (Ô E).subtype (by simp) (map_splitGram_latticeMiddle _) u
   have hu'_sum : simpleRootSum u' = (simpleRootSum u : Ô E) := (map_sum (Ô E).subtype _ _).symm
-  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by rw [hu'_sum, hu_sum, Subring.coe_mul],
+  refine ⟨⟨u', _, rfl⟩, hu.map_mem_agreeWithOneOn _, by simp_all,
     fun w hw ↦ ?_⟩
   change u.val.val.map (S.reduceAboveM w) = _
   -- The last term of `eichlerMap` carries the factor `star x`, so it vanishes modulo `w`.
@@ -992,7 +991,7 @@ lemma meetNorm_le_genIndex_star {s : S.ResidueGL} {δ : Ô E} (h_unit : IsUnit (
   -- The index is `|Ô / δ|`, and `Ô / δ` maps onto the product of the residue fields at the set `A`
   -- of places where `s` meets.
   have h_index : genIndex (star (δ : 𝔸f E)) = Nat.card (Ô E ⧸ Ideal.span {δ}) := by
-    simpa using genIndex_eq_card isOpen_Ô isCompact_Ô δ.property (by simpa using h_unit)
+    simpa using genIndex_eq_card isOpen_Ô isCompact_Ô δ.property (by grind)
   have h_finite : Finite (Ô E ⧸ Ideal.span {δ}) := finite_of_card_ne_zero
     (Nat.cast_ne_zero.1 (h_index.symm.trans_ne (genIndex_pos h_unit.unit).ne'))
   let A : Finset ((Σ i : Fin 2, S.chosenPlaces i) × Bool) := {w | S.MeetsAt s w}
@@ -1053,7 +1052,7 @@ lemma reduceAboveM_det_eq_zero_of_meetsAt {k : S.latticeStabilizer} (hk : S.Agre
   have h_last : x 𝔰.top = 0 ∧ y 𝔰.top = 0 := by
     simpa [lastIndices, funext_iff, reindex_equiv ρ.symm] using
       eq_zero_of_mulVec_eq_zero (by rwa [← RingHom.map_det]) h_ker_last
-  exact not_and_or.2 h_not_both h_last
+  simp_all
 
 /-- Let `k` stabilize the lattice, and let its reduction agree: integral unipotent `u`, `u'` with
 `u k ≡ k u'` modulo `M`, the product of the two level primes, have the same unipotent character. Let
@@ -1180,7 +1179,7 @@ lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰
     rintro rfl
     exact hy_ne (frameImage_mulVec_eq_zero_iff.1 (by simpa using hxy.symm))
   obtain ⟨l, hl, -, hyl⟩ := h_agree.exists_coords_ne_zero_of_common_vector h_least hxy hx
-  exact hyl (h_above l hl)
+  simp_all
 
 /-- Let the characters of `γ` agree, and let `S.termDisc γ = 0`, which says that the spans of the
 frame `f` and of `γ f` share a nonzero vector. Then `γ` has a cell rank `j`. That is, for one `ζ`

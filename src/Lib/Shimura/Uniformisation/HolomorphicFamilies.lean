@@ -328,9 +328,9 @@ lemma of_affine (hU : IsAffineOpen U) (h_near : ∀ᶠ w : T in 𝓝 w₀, Lands
     have ev_G : p w 0 = p w 1 ^ n * f _ (φ w) := by
       simpa [p, ← ofSection_eq in_basic, ofSection_map _ _ in_basic, ha _ _ in_basic,
         TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict] using h_eval
-    exact ⟨in_basic.mono basic_le, by rw [ev_G, mul_div_cancel_left₀ _ (pow_ne_zero n H_ne_w)]⟩
+    exact ⟨in_basic.mono basic_le, by simp_all⟩
   have analytic : AnalyticAt ℂ (fun q : Fin 2 → ℂ ↦ q 0 / q 1 ^ n) (p w₀) :=
-    ContDiffAt.analyticAt (by fun_prop (disch := exact pow_ne_zero n H_ne))
+    ContDiffAt.analyticAt (by fun_prop (disch := simp_all))
   exact (eventually_and.mp quotient).imp_right (p_comp analytic)
 
 /-- Let `N` embed `X` in projective space over `Spec R`, and let all points `φ w` lie over one
@@ -357,8 +357,7 @@ lemma of_isHomogeneousCoords {s : X ⟶ Spec R} {φ : T → (Spec (CommRingCat.o
     filter_upwards [near, h_coords, in_chart] with w p_ne coords_w in_chart_w
     have affine_coords (j : ι) : N.transition i j (CommRingCat.of ℂ) (φ w) = p w j / p w i := by
       rw [(coords_w i).right j p_ne.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv]
-    rw [ev_π in_chart_w, h_over, funext affine_coords]
-    simp [MvPolynomial.aeval_eq_eval, MvPolynomial.eval_map]
+    simp_all
   exact p_comp (.aeval_mvPolynomial coord (F.map (preimage b).hom)) ev_F
 
 /-- Let `W` be proper over `Spec R`, with finitely many maps `π l` to projectively embedded
@@ -405,8 +404,8 @@ lemma lift {A : Over (Spec ⟨ℂ⟩)} {N : LineBundle A.left ι} (hN : N.IsProj
     (h_emb := fun _ ↦ ⟨hN⟩)
     (fun h_proj ↦ CartesianMonoidalCategory.hom_ext _ _ (h_proj 0) (h_proj 1))
     (Fin.forall_fin_two.mpr ⟨?_, ?_⟩) fun w ↦ Over.w (CartesianMonoidalCategory.lift (φ w) (ψ w))
-  · simpa only [Matrix.cons_val_zero, ← comp_left, lift_fst] using hφ
-  · simpa only [Matrix.cons_val_one, Matrix.cons_val_zero, ← comp_left, lift_snd] using hψ
+  · simp_all
+  · simp_all
 
 end HasGermAt
 
@@ -550,7 +549,7 @@ lemma isFirstOrderConst_iff {v : P} :
   simp only [hU.comp, true_and, isRegularOn_ofSection s _ _ hU, CommRingCat.hom_ofHom,
     algebraMap_eq_inl, TrivSqZeroExt.ext_iff, fst_inl, fst_add, fst_inr, add_zero, snd_inl,
     snd_add, snd_inr, zero_add, LinearMap.applyₗ_apply_apply, ContinuousLinearMap.coe_coe]
-  exact eq_comm
+  grind
 
 /-! ### Immersions and tangent vectors of group schemes -/
 
@@ -567,7 +566,7 @@ lemma Uniformisation.isHolomorphicImmersionAt_of_isPullback {p : A.left ⟶ X}
   obtain ⟨τ, hτ⟩ := h_hol.exists_isJet (M := ℂ) (.applyₗ v)
   obtain rfl : τ = specMap (algebraMap ℂ (TrivSqZeroExt ℂ ℂ)) ≫ atGeneric u.expMap z :=
     h_pb.hom_ext ((hτ.comp_hom p).unique h_still) (by simp [hτ.comp_base_eq])
-  exact hτ
+  simp_all
 
 /-- Let 𝒜 be a commutative group scheme over X, smooth of relative dimension d, φ a family of
 complex points of 𝒜 holomorphic at w₀, and n ≠ 0. If the family w ↦ n • φ(w) is constant to first
@@ -595,10 +594,10 @@ lemma HolomorphicAt.isFirstOrderConst_of_nsmul {v : P} {𝒜 : Over X} [AddObj �
   have h_nsmul_sub : n • (y - y₀) = 0 := by
     rw [comp_nsmul, Category.comp_id, comp_nsmul, Category.comp_id] at h_comp_eq
     rw [smul_sub, sub_eq_zero]
-    exact h_comp_eq
+    simp_all
   obtain ⟨h_inj, -⟩ := tiny.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero hd (𝟙 _) n
   have h_unit : IsUnit (n : TrivSqZeroExt ℂ ℂ) :=
-    isUnit_iff_isUnit_fst.mpr (by rw [fst_natCast]; exact (Nat.cast_ne_zero.mpr hn).isUnit)
+    isUnit_iff_isUnit_fst.mpr (by simp_all)
   have y_eq : y = y₀ := sub_eq_zero.mp (h_inj h_unit h_nsmul_sub)
   rwa [show τ = τ₀ from congrArg CommaMorphism.left y_eq] at hτ
 
@@ -663,14 +662,14 @@ private noncomputable def Uniformisation.chartLinearEquivOfIsLieChart {O : Type}
     have h_sec : specMap (fstHom ℂ ℂ ℂ).toRingHom ≫ specMap (algebraMap ℂ (TrivSqZeroExt ℂ ℂ)) =
         𝟙 (Spec (CommRingCat.of ℂ)) := by
       rw [specMap, specMap, ← Spec.map_comp, ← ofHom_comp]
-      exact (congrArg (fun φ ↦ Spec.map (ofHom φ)) (RingHom.ext fun _ ↦ rfl)).trans (Spec.map_id _)
+      simp
     rw [Hom.zero_def]
     change (u.expMap 0).left ≫ p.left =
       (specMap (fstHom ℂ ℂ ℂ).toRingHom ≫ specMap (algebraMap ℂ (TrivSqZeroExt ℂ ℂ)) ≫ s) ≫
         (AddMonObj.zero (X := 𝒜)).left
     rw [map_zero, Hom.zero_def]
     change (𝟙 _ ≫ (AddMonObj.zero (X := A)).left) ≫ p.left = _
-    rw [Category.id_comp, zero_p, ← Category.assoc, h_sec, Category.id_comp]
+    grind
   let D₀ : V →ₗ[ℂ] Fin d → ℂ := LinearMap.pi fun j ↦
     (fderiv ℂ (fun w ↦ PointFn.ofSection (z j) _ (atGeneric u.expMap w ≫ p.left)) 0).toLinearMap
   -- The coordinates of `τ v` differ from those of `0` by `ε • D₀ v`, by the definition of a jet.
@@ -690,7 +689,7 @@ private noncomputable def Uniformisation.chartLinearEquivOfIsLieChart {O : Type}
       simp [zero_p, Hom.zero_def]
     have h_jet_p : IsJet (M := ℂ) (atGeneric u.expMap · ≫ p.left) 0 (.applyₗ v) (τ₀ v ≫ p.left) :=
       (jet v).comp_hom p.left
-    rwa [const] at h_jet_p
+    grind
   let D : V ≃ₗ[ℂ] Fin d → ℂ := D₀.linearEquivOfInjective D₀_inj (by simpa using hd)
   have τ_F (a : O) (v : V) : τ (F a v) = a • τ v :=
     u.isJet_apply_eq_smul hF (jet v) (jet (F a v))
@@ -714,17 +713,17 @@ private lemma hasSignature_iff_of_linearEquiv {O : Type} {d : ℕ} [CommRing O]
   constructor
   · rintro ⟨X, ξ, k, hXk, h_eig, h_mat⟩
     refine ⟨D.symm X,
-      fun hY ↦ hXk.ne_zero (congrFun (show X = 0 by rw [← D.apply_symm_apply X, hY, map_zero]) k),
+      fun hY ↦ hXk.ne_zero (congrFun (show X = 0 by simp_all) k),
       fun a ↦ D.injective ?_,
       { toFun w := ξ ⬝ᵥ D w
-        map_add' u v := by rw [map_add, dotProduct_add]
-        map_smul' r v := by rw [map_smul, dotProduct_smul, RingHom.id_apply] },
+        map_add' u v := by simp
+        map_smul' r v := by simp },
       fun w ↦ D.injective ?_⟩
-    · rw [hD_F, map_smul, D.apply_symm_apply, h_eig a]
+    · simp_all
     · rw [map_sub, hD_F, map_smul, map_smul, D.apply_symm_apply]
       have h_app := congrArg (· *ᵥ D w) h_mat
       rw [sub_mulVec, smul_mulVec, one_mulVec, vecMulVec_mulVec, op_smul_eq_smul] at h_app
-      exact h_app
+      simp_all
   · rintro ⟨Y, hY, h_eig, ξ, h_mat⟩
     have hDY_ne : D Y ≠ 0 := fun h0 ↦ hY (D.injective (h0.trans (map_zero D).symm))
     obtain ⟨k, hk⟩ := Function.ne_iff.mp hDY_ne
@@ -735,7 +734,7 @@ private lemma hasSignature_iff_of_linearEquiv {O : Type} {d : ℕ} [CommRing O]
       rw [map_sub, hD_F, map_smul, map_smul, D.apply_symm_apply, mulVec_single_one] at h_col
       simp only [Pi.sub_apply, Pi.smul_apply, Matrix.col_apply, smul_eq_mul, Matrix.sub_apply,
         Matrix.smul_apply, Matrix.one_apply, vecMulVec_apply, Pi.single_apply] at h_col ⊢
-      exact h_col.trans (mul_comm _ _)
+      grind
 
 /-- The signature condition read on a uniformisation. Let `u` uniformise `A`, a group scheme over
 `ℂ` on which `O` acts, by a space `V` of dimension `d`, and let `A` be the fibre at the complex
@@ -797,7 +796,7 @@ lemma Uniformisation.linear_ext {F G : V' →L[ℂ] V} (h : ∀ z : V', u.expMap
   ext z
   have h_const : (⟨(F - G) z, h_mem z⟩ : u.lattice) = ⟨(F - G) 0, h_mem 0⟩ :=
     TotallyDisconnectedSpace.eq_of_continuous _ ((F - G).continuous.subtype_mk h_mem) z 0
-  simpa [sub_eq_zero] using h_const
+  grind
 
 /-- Let L be a lattice in a finite-dimensional complex space V and F an injective ℂ-linear
 endomorphism of V with F(L) ⊂ L. Then the index of L in F⁻¹(L) equals det F times its
@@ -843,15 +842,14 @@ lemma Uniformisation.card_torsion (u : Uniformisation A V) {m : ℕ} (hm : m ≠
   have h_ker : u.expMap.ker = u.lattice.toAddSubgroup := (AddSubgroup.ext u.eq_zero_iff).symm
   have h_comap : (nsmulAddMonoidHom m).ker.comap u.expMap = u.lattice.toAddSubgroup.comap F :=
     AddSubgroup.ext fun z ↦ by
-      change m • u.expMap z = 0 ↔ F z ∈ u.lattice
-      rw [← map_nsmul, ← hF z, u.eq_zero_iff]
+      simp_all
   have h_card : Nat.card {y : 𝟙_ _ ⟶ A // m • y = 0} =
       relIndex u.lattice.toAddSubgroup (u.lattice.toAddSubgroup.comap F) := by
     rw [← h_comap, ← h_ker, relIndex_ker, map_comap_eq_self_of_surjective u.surjective]
-    rfl
+    simp
   have h_index : relIndex u.lattice.toAddSubgroup (u.lattice.toAddSubgroup.comap F) = F.det * conj
     F.det :=
-    relIndex_comap_eq_det_mul_conj_det (fun z hz ↦ by simpa only [hF] using nsmul_mem hz m)
+    relIndex_comap_eq_det_mul_conj_det (fun z hz ↦ by simp_all)
       (lsmul_injective (Nat.cast_ne_zero.mpr hm))
   have h_det : F.det = (m : ℂ) ^ finrank ℂ V := by simp [F]
   rw [h_card, ← Nat.cast_inj (R := ℂ), h_index, h_det]
@@ -1063,7 +1061,7 @@ lemma riemannForm_eq_of_isFrame (h : HasThetaCoords L e N B χ θ)
   -- `χ / χ' = 1` on `L`, and `G z = G 0 * exp ((B - B') z z / 2)`.
   obtain ⟨hw_section, hw_unit⟩ := hw
   obtain ⟨G, hG, hwG⟩ :=
-    h.exists_theta_of_isSection h' hw_section he fun l hl z q ↦ by rw [hL l hl z]
+    h.exists_theta_of_isSection h' hw_section he fun l hl z q ↦ by simp_all
   have hG_ne (z : V) : G z ≠ 0 := by
     -- In a chart containing `e z` both coordinates are nonzero, so the unit `w` would vanish.
     intro hz

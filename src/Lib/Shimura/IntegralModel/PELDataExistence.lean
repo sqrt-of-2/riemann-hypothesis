@@ -95,7 +95,7 @@ lemma eventually_hasPadding {E : Type} [Field E] [NumberField E] [IsCMField E] (
   obtain ⟨n, hn⟩ : ∃ a : Fin (Module.finrank ℤ (𝓞 E)) → ℤ, b.equivFun.symm a = ∑ l : Fin (1 + d),
     (1 - star (v l) * v l) := b.equivFun.symm.surjective (∑ l, (1 - star (v l) * v l))
   have hn_star : star (b.equivFun.symm n) = star (∑ l : Fin (1 + d), (1 - star (v l) * v l)) := by
-    rw [hn]
+    simp_all
   let zeros : ℕ := (∑ i, (n i * n i).natAbs) + 1
   -- A large `r` is `m + (1 + d + (d + zeros) + 3)` for some `m`.
   rw [← map_add_atTop_eq_nat (1 + d + (d + zeros) + 3), eventually_map]
@@ -121,7 +121,7 @@ lemma eventually_hasPadding {E : Type} [Field E] [NumberField E] [IsCMField E] (
   have hsq : (∑ i : Fin d, (((n i * n i).natAbs : ℕ) : 𝓞 E)) =
       ∑ i : Fin d, (n i : 𝓞 E) * (n i : 𝓞 E) :=
     Finset.sum_congr rfl fun i _ ↦ by
-      rw [← Int.cast_natCast, Int.natAbs_of_nonneg (mul_self_nonneg (n i)), Int.cast_mul]
+      simp
   rw [hsq, hn, hn_star]
   ring
 
@@ -241,8 +241,7 @@ lemma exists_star_eq_neg_and_im_pos {E : Type} [Field E] [CMBase E]
     have hγ_mem : γ ∈ differentIdeal (𝓞 F) (𝓞 E) := by simp [F]
     exact Ideal.mul_mem_mul hγ_mem (Ideal.mem_map_of_mem (algebraMap (𝓞 F) (𝓞 E)) hμ)
   · -- The terms in `z - star z` agree; what is left follows from `c s + μ a = 1` and `γ ^ 2 = -1`.
-    have h_one_E : ((c • (s : F) + algebraMap (𝓞 F) F μ * a : F) : E) = 1 := by
-      rw [h_one, OneMemClass.coe_one]
+    have h_one_E : ((c • (s : F) + algebraMap (𝓞 F) F μ * a : F) : E) = 1 := by simp_all
     have hγ_sq_E : (γ : E) * γ = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hγ_sq
     linear_combination (norm := skip) h_one_E - ((μ • a : F) : E) * hγ_sq_E
     have hF (x : 𝓞 F) : algebraMap (𝓞 E) E (algebraMap (𝓞 F) (𝓞 E) x) =
@@ -271,26 +270,14 @@ lemma exists_cmBase_restrict_ne {d : ℕ} {E : Type} [Field E] [NumberField E] [
   have hmk (v : InfinitePlace E) : mk (Φfun v) = v := by
     dsimp only [Φfun]
     split_ifs with h1 _
-    · exact h1.symm
-    · exact (mk_eq_iff.mpr (.inr rfl)).symm.trans (mk_embedding v)
-    · exact mk_embedding v
+    · simp_all
+    · simp
+    · simp
   have h_star_ne (f : E →+* ℂ) : (star f).comp i ≠ f.comp i := fun h ↦ by
-    have hval : star (f (i (sqrtNegD d))) = f (i (sqrtNegD d)) := DFunLike.congr_fun h (sqrtNegD d)
-    rw [← map_star_complex f, ← map_star_CM i] at hval
-    have hq : star (sqrtNegD d) = sqrtNegD d := i.injective (f.injective hval)
-    rw [star_sqrtNegD] at hq
-    have h0 : sqrtNegD d = 0 := by linear_combination -hq / 2
-    have hsq := sqrtNegD_sq d
-    rw [h0, zero_pow two_ne_zero] at hsq
-    exact neg_ne_zero.mpr (Nat.cast_ne_zero.mpr (NeZero.ne d)) hsq.symm
+    simp_all
   refine ⟨{ v₀ := mk σ, Φ := Φfun, mk_Φ := hmk }, ite_eq_left rfl, fun v hv ↦ ?_⟩
   change (Φfun v).comp i ≠ (Φfun (mk σ)).comp i
-  dsimp only [Φfun]
-  rw [ite_eq_left rfl]
-  split_ifs with h1 h_eq
-  · exact absurd h1 hv
-  · exact h_eq ▸ h_star_ne v.embedding
-  · exact h_eq
+  grind
 
 /-- On integers, the map `𝓞 (QuadField d) → 𝓞 E` induced by the inclusion is the algebra map. -/
 private lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E]
@@ -337,7 +324,7 @@ lemma pel_good_of_safe {d : ℕ} {E : Type} [Field E] [CMBase E]
   · have h_star_mem : star (betaK d - b) ∈ u.asIdeal := by
       simpa [u, ← h_eq, h_star, mapRingHom_algebraMap_eq] using hbP
     exact IsPrime.notMem_of_isCoprime_of_mem h_coprime hb h_star_mem
-  · exact h_conj𝔑 P' h_eq h𝔑P
+  · grind
 
 section
 
@@ -354,10 +341,8 @@ lemma ψf_xiForm_eq_one_of_torsionClass_eq_zero [IsCMField E] {m : Type} [Fintyp
   have heq : xiForm (r ^ 2 * ξ) x y = (star (r • y) ⬝ᵥ r • x) * algebraMap E (𝔸f E) ξ := by
     simp only [xiForm, dotProduct, Pi.star_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply,
       star_mul, star_natCast, map_mul, map_pow, map_natCast, Finset.mul_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    ring
-  rw [heq]
-  exact hξ _ h_int
+    grind
+  simp_all
 
 /-- If a subgroup `T` of `AdelicTorsion E m` is killed by `κ : 𝓞 E`, then every prime dividing
 `Nat.card T` divides `Ideal.absNorm (span {κ})`. -/
@@ -396,11 +381,10 @@ lemma coprime_card_of_le_torsionBySet {m : Type} [Fintype m] {s : ℕ} {c : 𝓞
     rw [← map_natCast (Ideal.Quotient.mk P), Ideal.Quotient.eq_zero_iff_mem]
     simpa [← Int.ofNat_dvd, ← mem_span_singleton (α := ℤ), ← hP_under] using hps
   have hκ_neg_one : Ideal.Quotient.mk P κ = -1 := by
-    rw [hκ, map_mul, map_sub, map_mul, map_natCast, map_one, map_pow, map_natCast,
-      Nat.cast_succ, hs_zero, zero_mul, zero_sub, zero_add, one_pow, mul_one]
+    simp_all
   have hκ_zero : Ideal.Quotient.mk P κ = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.dvd_span_singleton.mp hPκ)
-  exact neg_ne_zero.mpr one_ne_zero (hκ_neg_one.symm.trans hκ_zero)
+  simp_all
 
 section
 
@@ -450,8 +434,7 @@ private lemma map_dualOfIntegral_le_torsionBySet {n s r : ℕ} {ξ : E} {c m : �
       · subst h
         rw [Pi.single_eq_same]
         exact star_mem_Ô hu
-      · rw [Pi.single_eq_of_ne h]
-        exact Subring.zero_mem _
+      · simp_all
   simpa [smul_def, mul_left_comm, mul_assoc, xiForm] using hx _ h_int
 
 end
@@ -462,7 +445,7 @@ end
 CM type. -/
 private lemma re_Φ_eq_zero_of_star_eq_neg {E : Type} [Field E] [CMType E] {ξ : E}
     (hξ_star : star ξ = -ξ) (v : InfinitePlace E) : (Φ v ξ).re = 0 := by
-  have h_conj : (Φ v (star ξ)).re = (Φ v (-ξ)).re := by rw [hξ_star]
+  have h_conj : (Φ v (star ξ)).re = (Φ v (-ξ)).re := by simp_all
   exact self_eq_neg.mp (by simpa using h_conj)
 
 /-- If `Φ v` and `Φ v₀` restrict to different embeddings of `QuadField d`, the two restrictions
@@ -476,7 +459,7 @@ private lemma conjugate_comp_eq_of_comp_ne {d : ℕ} {E : Type} [Field E] [CMBas
   have h_mk : InfinitePlace.mk ((Φ v).comp (algebraMap (QuadField d) E)) =
       InfinitePlace.mk ((Φ v₀).comp (algebraMap (QuadField d) E)) := by
     subsingleton
-  exact (mk_eq_iff.mp h_mk).resolve_left h_ne
+  simp_all
 
 /-- A finite place `w` whose norm divides `s` does not contain a natural number `N` prime to `s`:
 otherwise `N` and the norm of `w`, which lies in `w`, would be coprime elements of `w`. -/
@@ -593,7 +576,7 @@ private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Ty
   have hs_large : r₀ + B.sup FinPlace.q + 2 ≤ s := self_le_factorial _
   let r : ℕ := s.succ
   obtain ⟨ξ, c, hξ_star, hξ_im, hξ_int, m, hm, hmξ⟩ :=
-    exists_star_eq_neg_and_im_pos (E := E) (s := s) (by omega)
+    exists_star_eq_neg_and_im_pos (E := E) (s := s) (by lia)
   -- The `r`-torsion is isotropic for the pairing `ψf (r ^ 2 ξ yᴴ x)`, and lies in a Lagrangian `Λ`.
   obtain ⟨Λ, hΛ_tors, hΛ⟩ := exists_lagrangian_xiForm (n := n) (r := r) hξ_star hξ_int
   have h_tors {x : Fin n → 𝔸f E} (hx : torsionClass x = 0) : torsionClass (r • x) = 0 := by
@@ -616,7 +599,7 @@ private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Ty
   · -- The norm of `w` lies in `w` and divides `s`, which is prime to `N`.
     have h_le : w.q ≤ r₀ + B.sup FinPlace.q + 2 := by
       have := Finset.le_sup (f := FinPlace.q) hw
-      omega
+      lia
     have h_dvd : w.q ∣ s := dvd_factorial w.one_lt_q.le h_le
     exact natCast_notMem_of_coprime w h_dvd
       (.mul_right (Coprime.pow_right _ (coprime_self_add_right.mpr (coprime_one_right s))) h_card)

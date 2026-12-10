@@ -126,8 +126,7 @@ lemma mu_sq_dvd_smul_mu_sub (g : Gp p) : mu ^ 2 ∣ g • mu - (cyclotomicGp g :
   obtain ⟨x, hx⟩ : mu ^ 2 ∣ (1 + mu) ^ a - mu * a - 1 := by
     simpa using sq_dvd_add_pow_sub_sub mu 1 a
   have h_eq : g • mu - (cyclotomicGp g : ℤ_[p]) • mu - mu ^ 2 * x =
-      (1 + g • mu - (1 + mu) ^ a) - ((cyclotomicGp g : ℤ_[p]) • mu - a * mu) := by
-    linear_combination hx
+      (1 + g • mu - (1 + mu) ^ a) - ((cyclotomicGp g : ℤ_[p]) • mu - a * mu) := by grind
   use x
   rw [h_eq]
   exact sub_mem h_pow (mem_of_dvd _ h_lin (pow_mem_pow (subset_span (by simp)) m))
@@ -162,9 +161,7 @@ lemma Amax.existsUnique_sub_mul_frobEnd_eq {u : Amax} (hp_dvd : (p : Amax) ∣ u
     simpa [f] using mem_range_of_approx f (map_zsmul f p) id h_step w
   refine ⟨c, hc, fun d hd ↦ eq_of_forall_pow_dvd_sub p ?_⟩
   -- The difference of two solutions is multiplied by `u` after Frobenius, gaining a factor of p.
-  have h_diff : d - c = u * frobEnd (d - c) := by
-    rw [map_sub]
-    linear_combination hd - hc
+  have h_diff : d - c = u * frobEnd (d - c) := by grind
   intro n
   induction n with
   | zero => simp
@@ -250,8 +247,7 @@ lemma exists_tPeriod : ∃ t : Amax,
     rw [hu, hμ, frobEnd_algebraMap, ← map_mul, ← frobEnd_tau, ← map_mul, xi_mul_tau, frobEnd_tau]
   let t : Amax := μ * (p + μ * c)
   -- expand `t` with `μ w = p u - p` and `c = w + p u² φ c`
-  have t_eq : μ * p * (u + μ * u ^ 2 * frobEnd c) = t := by
-    linear_combination μ * hw - μ ^ 2 * hc
+  have t_eq : μ * p * (u + μ * u ^ 2 * frobEnd c) = t := by grind
   -- `φ t = p u μ (p + p u μ φ c)` is `p` times the left side of `t_eq`
   have phi_t : frobEnd t = p * t := by
     rw [map_mul, map_add, map_mul, map_natCast, phi_μ, ← t_eq]
@@ -418,7 +414,7 @@ lemma BdR.smul_algebraMap_padicAlgCl (g : Gp p) (x : PadicAlgCl p) : g • (x : 
     smul_algebraMap_eq_algebraMap_smul g (x : BdRPlus)
   have hσ_plus : (σ x : BdRPlus) = g • (x : BdRPlus) := coe_inj.mp (hσ.trans h_tower)
   have hσ_eq : σ x = g x := by simpa using congrArg thetaBdR hσ_plus
-  rw [← hσ, hσ_eq]
+  simp_all
 
 /-- An element of `A_inf` that divides `μ` becomes a unit in `B = B⁺[1/μ]`. -/
 private lemma isUnit_coe_Bmax_of_dvd_mu {a : Ainf} (ha : a ∣ mu) : IsUnit (a : Bmax (p := p)) := by
@@ -476,10 +472,8 @@ lemma Bmax.fundamental_sequence_surjective (a : Bmax) (β : BdR) :
   obtain ⟨y₀, x₀, h₀⟩ := exists_coe_eq_sub β
   obtain ⟨y₁, x₁, h_phi, h₁⟩ := exists_frobEnd_sub_eq_and_coe_eq (a - (frobEnd y₀ - y₀))
   refine ⟨y₀ + y₁, x₀ + x₁, ?_, ?_⟩
-  · rw [map_add]
-    linear_combination h_phi
-  · rw [algebraMap.coe_add, algebraMap.coe_add]
-    linear_combination h₀ + h₁
+  · grind
+  · grind
 
 end BdR
 

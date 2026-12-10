@@ -220,7 +220,7 @@ private lemma weightMinors_neg_paramAddRho_eq_cexp {y X Z : Matrix n n ℂ} {k :
     simp [w, trace]
   rw [weightMinors_eq_det_zpow_mul_prod (h_det.trans_ne (exp_ne_zero _)) _ _ h_range, h_det,
     h_prod, ← exp_intCast_mul, ← exp_add, Int.cast_neg, h_neg]
-  exact congrArg cexp (by ring)
+  grind
 
 /-- Let `λ^ρ = paramAddRho l`, `μ = l.lowestKType`, and `Q_w = gapWeightedNormSq w`. If the entries
 of `-λ^ρ` lie in `[-M, M]`, `‖X‖ ≤ δ`, `‖Z‖ ≤ 2 * δ`, and each `r t` satisfies `hr_le`, then the

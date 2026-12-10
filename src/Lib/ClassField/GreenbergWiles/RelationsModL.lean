@@ -167,7 +167,7 @@ lemma pow_le_card_reductions_mul [Finite M] (ℓ : ℕ) {ι : Type} [Fintype ι]
     have h_range (x : f.ker) : (x : X).1 ∈ values.range := (QuotientAddGroup.eq_zero_iff _).1 x.2
     have h_torsion (x : f.ker) : ℓ • (x : X).val = 0 := (x : X).property
     exact Nat.card_le_card_of_injective (fun x ↦ ⟨⟨_, h_range x⟩, Subtype.ext (h_torsion x)⟩)
-      fun x x' h ↦ by simpa only [Subtype.ext_iff] using h
+      fun x x' h ↦ by grind
   calc Nat.card {a : M // ℓ • a = 0} ^ card ι
     _ = Nat.card X := by
       rw [← Nat.card_eq_fintype_card, ← Nat.card_fun]
@@ -199,8 +199,7 @@ lemma exists_add_two_primes [NeZero ℓ] [NeZero N]
     (fun j ↦ U.isOpen.preimage (continuous_const_mul (x j).val))
     (fun j ↦ ⟨(x j).val⁻¹, by simp⟩) ((finite_natCast_mem N).union (Set.finite_range s.v))
   choose hv hB hφU hφ using hv
-  have h_new (j : Bool) : ↑N ∉ (v j).asIdeal ∧ ∀ i, s.v i ≠ v j := by
-    simpa using hv j
+  have h_new (j : Bool) : ↑N ∉ (v j).asIdeal ∧ ∀ i, s.v i ≠ v j := by grind
   let s' : SplitPlaces (K := K) ℓ N _ O (ι ⊕ Bool) :=
     { cyclotomicCharMod_eq_one := hO
       dvd_level := hm.trans s.dvd_level
@@ -479,7 +478,7 @@ lemma card_torsionBy_cocycles_mul_pow_le (hm : ℓ ∣ m)
   calc t * ℓ ^ (k + 1) * ℓ ^ (k' + 3) = t * ℓ ^ (k + k' + 4) := by ring
     _ ≤ sel * ℓ ^ (#D.localPrimes + card (InfinitePlace K)) :=
       Nat.mul_le_mul (D.card_torsionBy_cocycles_le h_range (Set.finite_range _))
-        (Nat.pow_le_pow_right (NeZero.pos ℓ) (by omega))
+        (Nat.pow_le_pow_right (NeZero.pos ℓ) (by lia))
     _ ≤ ℓ ^ (card ι + 3) * ℓ ^ k' := by grw [h_selmer, h_prod]
     _ = ℓ ^ card ι * ℓ ^ (k' + 3) := by ring
 

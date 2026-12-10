@@ -184,11 +184,11 @@ lemma rowMainLength_add_rowSlack_le (τ : D.Φ) (i : ℕ) :
   -- Both the main length and the slack are at most `a`.
   have h_main_le : D.rowMainLength τ i ≤ D.a := by
     rw [rowMainLength, columnCount_one, firstRowExcess]
-    split_ifs <;> omega
+    grind
   have h_slack_le : D.rowSlack i ≤ D.a := by
     rw [rowSlack]
-    split_ifs <;> omega
-  omega
+    grind
+  lia
 
 /-- The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite
 places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. The diagram at

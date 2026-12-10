@@ -283,7 +283,7 @@ theorem exists_measurePreserving_freeEntries
         x.val.1 = a := of_not_not fun hne ↦ hx (by simp [gCol, hne])
     refine sum_bij_ne_zero (fun x _ _ ↦ x.val.2) (by simp) (fun x _ hx y _ hy hxy ↦ ?_)
       (fun i _ hi ↦ ?_) fun x _ hx ↦ by simp [gCol, h_fst hx, mul_comm, Matrix.one_apply]
-    · exact Subtype.ext (Prod.ext ((h_fst hx).trans (h_fst hy).symm) hxy)
+    · grind
     · obtain ⟨hui, hgi⟩ := mul_ne_zero_iff.1 hi
       exact ⟨⟨(a, i), h_free i hui hgi⟩, mem_univ _, by simpa [gCol, mul_comm] using hi, rfl⟩
   have key : linPart (freeEntries p (u - 1)) =
@@ -298,7 +298,7 @@ theorem exists_measurePreserving_freeEntries
       simp [linPart, ← h_row x (eStar x) le_rfl, -map_sub]
   simp only [← map_sub, key, ← map_add]
   congr 1
-  noncomm_ring
+  grind
 
 open scoped Classical in
 /-- Let S ≤ 𝖴 be a subgroup of G₁ that is normalised by the Bessel subgroup and is cut out by
@@ -482,7 +482,7 @@ lemma exists_freeEntries_unipotentOf_eq_shear :
         𝔰.isotropicCols * (skewOfReal q.2 * 𝔰.dualColsᴴ) := by
       simp [unipotentOf, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, sub_eq_neg_add,
         add_assoc]
-    rw [h_matrix, map_add, hE_apply, Matrix.zero_mul, zero_add]
+    simp_all
   rw [h_affine, ← h_shift, ← map_add]
   exact congrArg E (Prod.ext (by simp [h_fst]) (add_comm _ _))
 
@@ -497,10 +497,9 @@ theorem injective_freeEntries_besselU0 :
   -- Every element of 𝖴⁰ is some `unipotentOf q`, and `E` and the shear are injective.
   obtain ⟨p, rfl⟩ := mem_besselU0_iff_unipotentOf.1 hu
   obtain ⟨q, rfl⟩ := mem_besselU0_iff_unipotentOf.1 hv
-  have h_image : E (p.1, p.2 + c p.1) = E (q.1, q.2 + c q.1) := by simpa only [h_coord] using huv
+  have h_image : E (p.1, p.2 + c p.1) = E (q.1, q.2 + c q.1) := by grind
   obtain ⟨h_fst, h_snd⟩ := Prod.mk.inj (E.injective h_image)
-  obtain rfl : p = q := Prod.ext h_fst (by simpa [h_fst] using h_snd)
-  rfl
+  grind
 
 open scoped Classical in
 /-- The free-entry coordinates (`New.RealPlace.freeEntries` at `New.RealPlace.IsFreeEntry₀`: the
@@ -556,8 +555,7 @@ theorem injective_freeEntries_besselU :
     refine mem_besselU0_iff_apply.2 fun i j hij ↦ ?_
     obtain h_le | h_lt := le_or_gt (level j) (level i)
     · exact mem_besselU.1 (mul_mem u.property (inv_mem v.property)) i j h_le
-    · obtain ⟨a, rfl, h_free⟩ := h_frame i j h_lt (hij.resolve_left h_lt.not_ge)
-      exact hw_entry h_free
+    · grind
   -- On 𝖴⁰ the coordinates are injective, and its free positions are among those of 𝖴.
   have h_sub : ∀ x : Fin 𝔰.ϱ × 𝔰.BesselIndex, IsFreeEntry₀ x → IsFreeEntry x := by simp
   have hw_one₀ : freeEntries IsFreeEntry₀ w.val.val = freeEntries IsFreeEntry₀ 1 :=
@@ -677,7 +675,7 @@ lemma eichlerMatrix_mul (ω ω' : Matrix 𝔰.κ (Fin 𝔰.ϱ) ℂ) (μ μ' : Ma
   -- `1` that survives is that of the term with `ωᴴ` and the term with `ω'`.
   simp [eichlerMatrix, Matrix.mul_assoc, Matrix.mul_add, Matrix.mul_sub,
     Matrix.add_mul, Matrix.sub_mul, inclMatrix_gram_mul_eq_self, inclMatrix_gram_mul_eq_zero]
-  abel
+  grind
 
 /-- For q = (a, b), the element `New.RealPlace.unipotentOf q` is the Eichler map with ω = aᴴ and
 μ = ½ a aᴴ − sk b, where sk is `New.skewOfReal`. So b gives the skew-hermitian part of μ. -/

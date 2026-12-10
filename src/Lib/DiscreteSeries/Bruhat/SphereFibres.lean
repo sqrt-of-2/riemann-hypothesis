@@ -39,7 +39,7 @@ lemma re_star_dotProduct_self_le {κ 𝕜 : Type*} [Fintype κ] [RCLike 𝕜] {y
         simp [dotProduct, RCLike.star_def, RCLike.norm_sq_eq_def]
     _ ≤ ∑ _ : κ, R ^ 2 := by
         gcongr with i
-        exact h_le i
+        simp_all
     _ = card κ * R ^ 2 := by simp
 
 variable {κ : Type} [Fintype κ] [DecidableEq κ]

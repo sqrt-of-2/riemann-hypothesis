@@ -172,7 +172,7 @@ private lemma exists_hasLeftInv_projectionOff_mul_isotropic {Y : GL n E} {I : Fi
   obtain ⟨γ, hγ⟩ := exists_isometry_orthogonal P hA_inv hA_isotropic
   let γk : Matrix n p E := γ.val.val * P.k
   have fix : W.val * (D * (⅟W.val * γk)) = γk := by
-    suffices h : D * (⅟W.val * γk) = ⅟W.val * γk by rw [h, Matrix.mul_invOf_cancel_left]
+    suffices h : D * (⅟W.val * γk) = ⅟W.val * γk by simp_all
     ext i j
     simp only [D, projectionOff, diagonal_mul, ite_mul, zero_mul, one_mul, ite_eq_right_iff]
     exact fun hi ↦ (congrFun₂ hγ ⟨i, hi⟩ j).symm
@@ -182,7 +182,7 @@ private lemma exists_hasLeftInv_projectionOff_mul_isotropic {Y : GL n E} {I : Fi
       rw [Matrix.mul_assoc, fix, U.gram_invariant, P.gram_lk]⟩
   have isotropic : γkᴴ * S.J * γk = 0 := by rw [U.gram_invariant, P.gram_kk]
   rw [← fix, ← W.val.mul_assoc, gram_mul] at isotropic
-  exact ⟨_, left_inv, isotropic⟩
+  grind
 
 /-- Siegel sets for a hermitian space `S` with complete splitting `P`: there is a compact `Ω` such
 that every adelic point `g` of the unitary group is a rational point (embedded by `S.ratEmbed`)
@@ -552,7 +552,7 @@ lemma New.SiegelWeil.tendsto_integral_theta_zeroTerm_sub
         Φ a h ≤ B h * .ofReal (R + R) := mul_right_mono (modulus_le _)
     have h_pointwise : ∀ᵐ h ∂T.quotMeasure, Tendsto (Φ · h) (nhds 0) (nhds (Φ 0 h)) :=
       (ae_lt_top hB_meas hB_fin).mono fun _ _ ↦
-        Continuous.tendsto (by fun_prop (disch := order)) 0
+        Continuous.tendsto (by fun_prop (disch := grind)) 0
     simpa [Φ, modulus_zero] using tendsto_lintegral_filter_of_dominated_convergence _
       (.of_forall h_meas) (.of_forall fun a ↦ .of_forall (h_bound a)) h_integrable h_pointwise
   refine tendsto_zero_iff_eNorm_tendsto_zero.mpr (ENNReal.tendsto_nhds_zero.mpr fun ε hε ↦ ?_)
@@ -589,7 +589,7 @@ lemma New.SiegelWeil.tendsto_integral_theta_zeroTerm_sub
   have h_mem : ‖translate h y f - f‖ₑ ≤ modulus (Prod.swap (M * 1, z (x ι)), h) :=
     le_sSup ⟨(c + b, f), ⟨hcb, f.prop⟩, by simp only [hy]⟩
   calc edist (along q.out) (θ _ F)
-    _ = edist (along (M • c + q.out)) (θ _ F) := by rw [h_periodic]
+    _ = edist (along (M • c + q.out)) (θ _ F) := by simp_all
     _ = ‖θ _ (splitWeil S T (1, h) (normalisedTorus T P x (translate h y f - f)))‖ₑ := by
       -- Commute the translation past `h` and the torus element, using `h_torus`.
       simp only [along, F, translate, y]

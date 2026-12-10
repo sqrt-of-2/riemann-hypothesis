@@ -261,7 +261,7 @@ lemma tsum_discriminant_inv_le_of_out_eq [HasEnoughRootsOfUnity E 5040] {c : S.C
     obtain ⟨L, hL, h_le, h_small⟩ := L
     obtain ⟨h_rank, h_disc⟩ := hL.map_of_unitary hH
     obtain ⟨h_map_le, h_kills⟩ := map_le_and_rowVanishesModPiN_of_out_eq hc h_le
-    exact ⟨⟨h_rank, h_map_le, h_disc.trans_le h_small⟩, h_kills, h_disc⟩
+    grind
   let move (L : S.BoundedDiscSublattice r (S.classLatticeX₀ c)) :
     S.BoundedDiscSublattice r (unimodularLattice u) :=
     ⟨L.val.map P, (h_map L).1⟩
@@ -462,7 +462,7 @@ lemma exists_saturatedLattice_encard_rowVanishesModPiN_le (u : Gf E 𝔰.κ)
     (isPrimitiveMatrix_mul_sublatticeBasis u.val.val_inv V).hasLeftInv.of_mul
   have h_index : submoduleIndex (colLattice (Ô E) (m * A.val)) (saturatedLattice u.val.val_inv V) =
       genIndex A.val.det := submoduleIndex_colLattice_mul h_inv hA
-  refine ⟨V, rfl, colLattice_mul_le m hA, ?_, by rw [h_index, h_disc], ?_⟩
+  refine ⟨V, rfl, colLattice_mul_le m hA, ?_, by grind, ?_⟩
   · exact Nat.cast_ne_zero.1 (h_index.trans_ne (genIndex_pos A.det).ne')
   · rw [h_index]
     exact encard_rowVanishesModPiN_le u hy h_rank hA
@@ -635,15 +635,14 @@ lemma sum_tsum_discWeightIfRowVanishes_le [HasEnoughRootsOfUnity E 5040]
         ∑ φ : S.LatticeStabilizerCoset, S.discWeightIfRowVanishes u (y φ) r L.val ≤ C *
           (subspaceDiscWeight u l V * w V M) := by
     obtain ⟨V, h_sub, h_term⟩ := exists_sum_discWeightIfRowVanishes_le u hy h_rank (2 * 𝔰.ϱ + 4) L
-    exact ⟨V, ⟨L.val, h_sub⟩, rfl, h_term⟩
+    grind
   choose span M hM h_term using h_span
   let sort (L : S.BoundedDiscSublattice r (unimodularLattice u)) : Σ V : Submodule E (𝔰.κ → E),
     Sub V :=
     ⟨span L, M L⟩
   have h_sort : Function.Injective sort := by
     intro L L' h
-    have h_eq : (sort L).snd.val = (sort L').snd.val := by rw [h]
-    exact Subtype.ext (by rwa [← hM L, ← hM L'])
+    grind
   calc _ = ∑' L : S.BoundedDiscSublattice r (unimodularLattice u), ∑ φ : S.LatticeStabilizerCoset,
           S.discWeightIfRowVanishes u (y φ) r L.val :=
       (Summable.tsum_finsetSum fun _ _ ↦ CompleteLattice.summable).symm
@@ -682,14 +681,7 @@ lemma tailScale_nonneg (S : Filling E 𝔰) : 0 ≤ S.tailScale := by
 most `10 ^ 5 n ^ 9`. This bounds an exponent of the size parameter in
 `pow_mul_discriminantBound_pow_le`. -/
 lemma add_mul_succ_pow_three_le (ϱ : ℕ) :
-    1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := by
-  have h_one : 1 ≤ (ϱ + 1) ^ 9 := Nat.one_le_pow _ _ ϱ.succ_pos
-  have h_linear : 2 * ϱ + 4 + 2 ≤ 6 * (ϱ + 1) := by lia
-  have h_cube : (ϱ + 1) ^ 3 ≤ (ϱ + 1) ^ 8 := by gcongr; lia
-  calc 1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1
-    _ ≤ (ϱ + 1) ^ 9 + (ϱ + 1) ^ 8 * (6 * (ϱ + 1)) + (ϱ + 1) ^ 9 := by gcongr
-    _ = 8 * (ϱ + 1) ^ 9 := by ring
-    _ ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := Nat.mul_le_mul_right _ (by norm_num)
+    1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (ϱ + 1) ^ 9 := by grind
 
 /-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`. The product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter

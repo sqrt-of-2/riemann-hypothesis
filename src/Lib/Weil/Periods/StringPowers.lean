@@ -80,7 +80,7 @@ lemma stringPower_eq_zero {i : ℕ} (hi : s ≤ i) : Y.stringPower i = 0 := by
   funext k
   obtain ⟨a | b, rfl⟩ := Y.indexEquiv.surjective k
   · simp [stringPower]
-  · simp [stringPower, show b.val ≠ i by omega]
+  · simp [stringPower, show b.val ≠ i by lia]
 
 section StringMap
 
@@ -106,16 +106,16 @@ lemma stringMap_factor_mul_powerCoeff (i : ℕ) :
   -- The grade of `𝔢 ^ i` is positive, `0` or negative.
   obtain h | h | h := lt_trichotomy (2 * i + 1) s
   · have h_right : Y'.powerCoeff i = Y'.genericConst.val ^ (e + (i - s / 2) : ℤ) :=
-      Y'.powerCoeff_of_lt (by omega) (by omega)
-    rw [ite_eq_right h.ne, mul_one, h_nonneg (by omega), h_right, hc, zpow_add₀ hc_ne]
+      Y'.powerCoeff_of_lt (by lia) (by lia)
+    rw [ite_eq_right h.ne, mul_one, h_nonneg (by lia), h_right, hc, zpow_add₀ hc_ne]
   · have h_right : Y'.powerCoeff i = -N * Y'.genericConst.val ^ (e + (i - s / 2) : ℤ) :=
-      Y'.powerCoeff_of_le (by omega) (by omega)
-    rw [ite_eq_left h, h_nonneg (by omega), h_right, hc, zpow_add₀ hc_ne]
+      Y'.powerCoeff_of_le (by lia) (by lia)
+    rw [ite_eq_left h, h_nonneg (by lia), h_right, hc, zpow_add₀ hc_ne]
     ring
   · have h_left : Y.powerCoeff i = -N * Y.genericConst.val ^ (i - (s - 1) / 2 : ℤ) :=
-      Y.powerCoeff_of_le (by omega) rfl
+      Y.powerCoeff_of_le (by lia) rfl
     have h_right : Y'.powerCoeff i = -N * Y'.genericConst.val ^ (e + (i - (s - 1) / 2) : ℤ) :=
-      Y'.powerCoeff_of_le (by omega) (by omega)
+      Y'.powerCoeff_of_le (by lia) (by lia)
     rw [ite_eq_right h.ne', h_left, h_right, hc, zpow_add₀ hc_ne]
     ring
 
@@ -194,7 +194,7 @@ lemma stringMapFin_stringSum (t : ℕ → 𝔸f E) :
     _ = Y'.stringSum t := by
       -- The term for `i = s - 1` vanishes in `Y'`.
       refine (Finset.sum_subset (by simp) fun i _ hi ↦ ?_).symm
-      simp [Y'.stringPower_eq_zero (show s - 1 ≤ i by simpa using hi)]
+      simp [Y'.stringPower_eq_zero (show s - 1 ≤ i by grind)]
 
 end StringMapFin
 

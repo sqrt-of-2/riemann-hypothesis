@@ -206,11 +206,11 @@ lemma Gf.eq_of_supportedOn (hg : g ∈ supportedOn n S) (hk : k ∈ supportedOn 
     (h_eq : ∀ w ∈ S, g.atPlace w = k.atPlace w) : g = k := by
   ext1 u
   by_cases hu : u ∈ S
-  · exact h_eq u hu
+  · simp_all
   by_cases hu_star : star u ∈ S
   · -- the component at `u` is determined by the one at its conjugate
     exact Units.ext (by simp only [atPlace_star (star_star u), h_eq (star u) hu_star])
-  · rw [mem_supportedOn.1 hg u hu hu_star, mem_supportedOn.1 hk u hu hu_star]
+  · simp_all
 
 /-- If a finite adelic unitary matrix is integral outside `S ∪ S̄`, it is integral everywhere
 exactly when it is integral on `S`. Unitarity transfers integrality to the conjugate place. -/
@@ -288,7 +288,7 @@ lemma mem_of_stdLevel_le_of_supportedOn_le {H : Subgroup (Gf E n)} (h_std : stdL
     · simp [hb1]
     · have ha1 : a.atPlace w = 1 := (atPlace_eq_one_or ha hb w).resolve_right hb1
       have hwv : w ≠ v := fun h ↦ hb1 (mem_trivialOn.1 hb w h)
-      simpa [ha1] using hg w (by simp [hwv, hwS])
+      grind
 
 end Gf
 
@@ -311,7 +311,7 @@ lemma atPlace_ofSplitPlace_of_ne {u : FinPlace E} (hu : u ≠ w) (hu_star : star
 /-- The element `ofSplitPlace hw g` is supported on `{w} ∪ {w̄}`. -/
 @[simp]
 lemma ofSplitPlace_mem_supportedOn :
-    ofSplitPlace hw g ∈ supportedOn n ({w} : Set (FinPlace E)) := by aesop
+    ofSplitPlace hw g ∈ supportedOn n ({w} : Set (FinPlace E)) := by simp_all
 
 /-- For a finite place `w` of the CM field `E` with `w̄ ≠ w`, the image of the homomorphism
 `ofSplitPlace hw` from `GL_n(E_w)` to the finite adelic unitary group, which sends `g` to the

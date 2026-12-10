@@ -158,8 +158,7 @@ private lemma exists_isUnit_coord_of_mul_eq_zero :
   have h_ne : (j : k) - i ≠ 0 := sub_ne_zero.mpr fun h ↦ hij (Fin.ext (Nat.cast_injective h)).symm
   have h_unit : IsUnit ((j : A) - i) := by simpa using h_ne.isUnit.map (algebraMap k A)
   refine hu0.mul_right_eq_zero.mp (h_unit.mul_right_eq_zero.mp ?_)
-  rw [← h_mul_eq_zero i, ← hu1]
-  ring
+  grind
 
 /-- Let `v`, `u` be unimodular vectors over a local algebra over a field of characteristic `0`,
 of lengths `d + 1` and `2`, with `(u 1 - i * u 0) * v i = 0` for all `i`. Then the first
@@ -362,7 +361,7 @@ lemma New.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k
   have h_rel (x : rel) : κ (θ x) = κ 0 := by
     have hqx : q x.val = 0 := RingHom.mem_ker.mp (h_ker.le (subset_span x.prop))
     calc κ (θ x) = φ (q x.val) := AlgHom.congr_fun h_comm x.val
-      _ = 0 := by rw [hqx, map_zero]
+      _ = 0 := by simp_all
       _ = κ 0 := (map_zero κ).symm
   obtain ⟨a, ha, h_mul⟩ : ∃ a ∉ m, ∀ l : rel, a * θ l = a * 0 := h_near h_rel
   refine ⟨a, ha, θ ∘ surjInv h_surj, fun C ψ hψ ↦ ?_⟩
@@ -391,8 +390,7 @@ lemma New.Variety.CutsOutLocus.exists_point_of_isUnit_coord {k ι F : Type} [Fie
     ∃ y : PointsIn Y C, IsCoordsWithUnit L y u := by
   -- the point is the image of the universal point of `IsCoordsWithUnit.exists_universal_chart`
   obtain ⟨D, y, j, G, -, h_rep⟩ := hξ.exists_universal_chart hv hi
-  obtain ⟨φ, -, hφ⟩ := h_rep hu h_unit
-  exact ⟨y.map φ, hφ⟩
+  grind
 
 /-- The Galois cover of a Noether normalisation, as a functor on `k`-algebras. A point over `A` is
 a family `y` of points of `Y` indexed by `G` with a map `v : B → A` of `k`-algebras, such that
@@ -542,7 +540,7 @@ lemma New.Variety.injective_H_map_of_comp_eq_nsmul {C : Type 1} [Category C] (k 
   have h_fun : H.map F ν m ∘ H.map F α m = fun x ↦ n • H.map F l m x := by
     funext x
     rw [Function.comp_apply, ← H.map_comp]
-    have h_hom : H.mapHom F Q N m (ν ≫ α) = n • H.mapHom F Q N m l := by rw [h_comp, map_nsmul]
+    have h_hom : H.mapHom F Q N m (ν ≫ α) = n • H.mapHom F Q N m l := by simp_all
     exact DFunLike.congr_fun h_hom x
   have h_torsionFree : HasUniqueDiv (H Q F m) := .of_isTorsionFree k (H Q F m)
   refine Injective.of_comp (f := H.map F ν m) ?_

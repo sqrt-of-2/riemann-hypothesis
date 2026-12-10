@@ -522,7 +522,7 @@ lemma _root_.New.mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T 
     refine sum_congr rfl fun d _ ↦ ?_
     rw [MvPolynomial.eval_monomial, coeff_rescale, mul_comm]
   have h_trunc : S.truncFinset ℂ A = T.truncFinset ℂ A :=
-    MvPolynomial.funext fun v ↦ by rw [h_eval, h_eval, h_line]
+    MvPolynomial.funext fun v ↦ by simp_all
   rw [← coeff_truncFinset_of_mem S hα, ← coeff_truncFinset_of_mem T hα, h_trunc]
 
 lemma entireTheta_zero {ε : n → ℤˣ} {V : Space E n ε} (f : 𝒮 V) : entireTheta f 0 = V.θ f := by
@@ -591,7 +591,7 @@ variable {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n] {ε :
 /-- The period `cmPeriod` lies in the lattice `cmPeriod 𝓞_K` of the curve `cmCurve`. -/
 lemma cmPeriod_mem_cmCurve_lattice : (P.cmPeriod : ℂ) ∈ P.cmCurve.Λ :=
   latticeModule_cmCurve.ge (mem_scaledIdeal.2
-    ⟨1, (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩, by rw [OneMemClass.coe_one, mul_one]⟩)
+    ⟨1, (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩, by simp⟩)
 
 /-- The values of the character `selfDualAddChar` of the finite adeles have finite order, so their
 images under a multiplicative map `ι` to a normed field have norm one. -/
@@ -641,7 +641,7 @@ lemma resolutionLinearForm_realImage {P : Parameters} {s : ℕ} {n I : Type} (b 
   refine sum_congr rfl fun τ _ ↦ ?_
   rw [_root_.smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul, h_coord]
   have h_ne : (P.areaScale : ℂ) ≠ 0 := P.areaScale.ne_zero
-  field_simp
+  grind
 
 /-- Let `x`, `y` in `P.E s` have integral finite images `α⁻¹ x`, `α⁻¹ y` (`finiteImage id`). Then
 multiplying `a ∈ C.Λ` by `x† y = ∑ τ, Φ τ y * conj (Φ τ x)` gives an element of the CM lattice
@@ -704,7 +704,7 @@ lemma IsResolutionProduct.jetSeries_translate {F : 𝒮 V} [hV : V.IsStd]
       mul_sum]
     refine sum_congr rfl fun y _ ↦ ?_
     simp only [resolutionFormCoeff]
-    split_ifs <;> ring
+    grind
   have hf : ∀ i : I × n, Differentiable ℂ (f i) := hF.differentiable
   exact jetSeries_eq_prod_of_entireTheta_smul (rho_finVec_mem_finitePart _ hF.mem_finitePart)
     (fun i ↦ by fun_prop) h_prod
@@ -745,7 +745,7 @@ lemma IsResolutionProduct.norm_iota_apply_le_one {F : 𝒮 V} {x : I × n → �
     rw [show (N * L : ℕ) * resolutionShift b w γ i = δ * -(b * conj (δ : ℂ) * t) by
       simp only [t, resolutionShift, Nat.cast_mul, ← hN, map_mul, map_natCast]
       rw [mul_neg, mul_neg, mul_neg, mul_sum, mul_sum, mul_sum, mul_sum]
-      exact congrArg Neg.neg (sum_congr rfl fun τ _ ↦ by ring)]
+      grind]
     exact C.mul_mem_of_quadInt ⟨δ, rfl⟩ (neg_mem h_period)
   rw [← hx]
   exact C.hasIntegralValues_monomialSection (x i) _ ⟨N * L, mul_ne_zero hN_ne hL, h_torsion⟩
@@ -884,9 +884,7 @@ lemma normalizedShift_prod_comp_of_mem_lattice
     ext z
     rw [thetaShift_prod, Finset.prod_apply, Pi.smul_apply, smul_eq_mul, Finset.prod_apply, ← hχ,
       ← prod_mul_distrib]
-    refine prod_congr rfl fun i _ ↦ ?_
-    rw [Function.comp_apply, Function.comp_apply]
-    exact congrFun (hf i (A i u) (hu i)) (A i z)
+    simp_all
   change χ⁻¹ • B.thetaShift u (∏ i, f i ∘ A i) = _
   rw [h_shift, inv_smul_smul₀ (show χ ≠ 0 from exp_ne_zero _)]
 
@@ -995,9 +993,7 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
       exact resolutionLinearForm_realImage_smul_mem hw.finiteImage_mem ha hγ
   have hN_E : algebraMap P.K (P.E s) δ * star (algebraMap P.K (P.E s) δ) = N :=
     (Φ 1).injective <| by
-      rw [map_mul, ← map_star_CM, P.phi_algebraMap s 1, P.phi_algebraMap s 1, coe_star_eq_conj,
-        map_natCast]
-      exact hN
+      simp_all
   obtain ⟨F, hF, hΘ⟩ : ∃ F ∈ V.finitePart, entireTheta F = S :=
     V.exists_entireTheta_eq_of_isThetaFunction (coe_mem_Ô (algebraMap _ _ δ)) hN_ne hN_E hS_theta
   -- Translation by the finite image of `γ` shifts the factor `i` of `entireTheta F` by
@@ -1011,9 +1007,7 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
   have h_int (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)) :
       ‖ιₚ (F (finVec y))‖ ≤ 1 :=
     h_prod.norm_iota_apply_le_one hN_ne hN hw.finiteImage_mem hx ha y
-  refine ⟨F, h_prod, h_int, ?_⟩
-  rw [hΘ]
-  exact hS_theta
+  grind
 
 end New.Parameters
 

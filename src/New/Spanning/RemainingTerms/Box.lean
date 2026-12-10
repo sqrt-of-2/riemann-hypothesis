@@ -211,9 +211,7 @@ lemma ratTriangle_eq_one_apply_of_le (y : InfinitePlace E → 𝔰.G₁) {row co
     S.ratTriangle y row col v = (1 : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) ℂ) row col := by
   rw [ratTriangle, gramSchmidtMatrix, RealPlace.unitriangularMatrix, of_apply,
     dite_eq_right h_col_le_row.not_gt, Matrix.one_apply]
-  split_ifs with h_diagonal
-  · rw [h_diagonal, div_self (S.basisScale_ne_zero v _), mul_one]
-  · rw [zero_mul]
+  simp_all
 
 /-- If `D` is a set of representatives modulo `S.M 𝓞_E` as in `New.Filling.IsResidueDomain`, in
 particular measurable, then the set of points whose triangular matrix has its entries above the

@@ -99,11 +99,17 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] (σ : Perm n) {O
 to e_{σ(i)}. -/
 abbrev permGL : Perm n →* GL n R := permMatrixHom.toHomUnits
 
-lemma permGL_mem_intGL : permGL σ ∈ intGL n O := ⟨permGL σ, by aesop⟩
+lemma permGL_mem_intGL : permGL σ ∈ intGL n O := ⟨permGL σ, by
+  ext i j : 2
+  simp⟩
 
 lemma diagGL_mul_permGL (t : n → Rˣ) (σ : Perm n) :
     diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by
-  aesop
+  ext i j : 2
+  simp_all only [val_mul, coe_diagGL, MonoidHom.coe_toHomUnits, permMatrixHom_apply, diagonal_mul, toMatrix_apply,
+    toPEquiv_apply, Perm.coe_inv, Option.mem_def, Option.some.injEq, mul_ite, mul_one, mul_zero, Function.comp_apply,
+    mul_diagonal, ite_mul, one_mul, zero_mul]
+  grind
 
 /-- The diagonal matrices in the RH and Tau Ceti conventions agree. -/
 lemma diagGL_eq_tauCeti (t : n → Rˣ) : diagGL t = TauCeti.diagGL t :=
@@ -151,7 +157,13 @@ def residuePreimage (H : Subgroup (GL n (IsLocalRing.ResidueField 𝒪[F])))
     OpenSubgroup (GL n F) where
   toSubgroup :=
     ((H.comap (intGL.map (residue 𝒪[F]))).map (intGL n 𝒪[F]).subtype).copy {g ∈ intGL n 𝒪[F] | P g}
-      (by aesop)
+      (by
+        simp_all only [ne_eq, Subtype.forall, Subgroup.coe_map, Subgroup.subtype_apply, Subgroup.coe_subtype,
+          Subgroup.coe_comap]
+        ext x : 1
+        simp_all only [Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage, SetLike.mem_coe, Subtype.exists, exists_and_left,
+          exists_prop, exists_eq_right_right]
+        grind)
   isOpen' := by
     -- It contains the open subgroup of integral matrices congruent to `1`, whose residue `1`
     -- lies in `H`.
@@ -414,7 +426,7 @@ lemma diagGL_conj_mem_proIwahori (hg : g ∈ proIwahori)
     fun i j hji ↦ (h_v_le i j).trans_lt (hg_below i j hji), fun i ↦ ?_⟩
   -- the diagonal entries are unchanged
   rw [h_entry, mul_right_comm, mul_inv_cancel₀ (t i).ne_zero, one_mul]
-  exact hg_diag i
+  simp_all
 
 /-- For a dominant diagonal `t` (`New.dominantTorus`: `v (t i)` increases with `i`) and `g : GL n F`
 in the pro-`p` Iwahori subgroup `I₁`, some upper unitriangular `u` in `I₁` has
@@ -527,9 +539,9 @@ variable (ρ)
 /-- The smooth vectors of `ρ`: the `x` fixed by all `g` in some neighbourhood of `1`. -/
 def smoothVectors : Submodule ℂ V where
   carrier := {x : V | ∀ᶠ g : G in nhds 1, ρ g x = x}
-  add_mem' hx hy := (hx.and hy).mono fun g ⟨hgx, hgy⟩ ↦ by rw [map_add, hgx, hgy]
+  add_mem' hx hy := (hx.and hy).mono fun g ⟨hgx, hgy⟩ ↦ by simp_all
   zero_mem' := by simp
-  smul_mem' c x hx := hx.mono fun g hgx ↦ by rw [map_smul, hgx]
+  smul_mem' c x hx := hx.mono fun g hgx ↦ by simp_all
 
 /-- The subrepresentation of `ρ` on its smooth vectors `New.smoothVectors ρ`. -/
 def smoothVectorRep : Representation ℂ G (smoothVectors ρ) :=

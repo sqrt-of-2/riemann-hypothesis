@@ -110,7 +110,7 @@ lemma IsSmallTwist.mono {ε ε' : ℝ≥0} {Q : Finset (FinPlace E)} {ψ : Gal(�
     length_le i := (hψ.length_le i).mono (by gcongr)
     ellVal_value_le k := (hψ.ellVal_value_le k).trans (by gcongr)
     sum_le_of_isTameGenerator A hA γ hγ :=
-      (hψ.sum_le_of_isTameGenerator A hA γ hγ).trans (by gcongr) }
+      (hψ.sum_le_of_isTameGenerator A hA γ hγ).trans (by simp_all) }
 
 namespace IsSmallTwist
 
@@ -217,8 +217,7 @@ lemma exists_mem_inertiaAbove_twist_eq (v : X.auxPrimes) {w : FinPlace E}
   have h_other (u : X.auxPrimes) (hu : u ≠ v) : X.primeChar u g = 1 := by
     refine (X.isFromU1_primeChar u).eq_one_of_mem_inertiaAbove g ⟨v, ?_, A, hA, hg⟩
     obtain ⟨-, -, hv_star : star v.val ∉ X.auxPrimes, -⟩ := X.auxiliary v v.property
-    have h_star : star v.val ≠ u.val := (ne_of_mem_of_not_mem u.property hv_star).symm
-    simp [Set.conjClosure, Subtype.coe_ne_coe.2 hu.symm, h_star]
+    grind
   have h_value : X.twist hζ g = ζ v := by
     rw [twist_apply, Fintype.prod_eq_single v fun u hu ↦ by simp [h_other u hu], h_one, toAdd_ofAdd,
       ZMod.val_one_eq_one_mod, ← pow_eq_pow_mod 1 (hζ v), pow_one]
@@ -230,7 +229,7 @@ lemma exists_mem_inertiaAbove_twist_eq (v : X.auxPrimes) {w : FinPlace E}
       ⟨star v.val, rfl, conjPlace A, hA.conjPlace_star, inv_mem hg.conjPlace_conjGal⟩
     have h_conj : X.twist hζ (idOrConjInv false g) = X.twist hζ g :=
       (X.isFromU1_twist hζ).apply_idOrConjInv false g
-    exact ⟨idOrConjInv false g, h_mem, h_conj.trans h_value⟩
+    grind
 
 /-- Let `X` be twist polynomials, with auxiliary primes `X.auxPrimes` and homomorphisms `λ_u` from
 `Gal(Ω/E)` to `ℤ / ℓ ^ N`, one for each prime `u` of `X.auxPrimes`. Let `ζ u` be `ℓ ^ N`-th roots of
@@ -246,7 +245,7 @@ lemma ellVal_twist_tameGenerator_sub_one_le (v : X.auxPrimes) {w : FinPlace E}
   obtain ⟨g, hg, h_value⟩ : ∃ g ∈ inertiaAbove {w}, X.twist hζ g = ζ v :=
     X.exists_mem_inertiaAbove_twist_eq hζ v hw
   have hwℓ : w ∉ placesDividing E ℓ :=
-    (X.isFromU1_twist hζ).notMem_of_ramified ⟨g, hg, by simpa [h_value] using h_one⟩
+    (X.isFromU1_twist hζ).notMem_of_ramified ⟨g, hg, by simp_all⟩
   obtain ⟨a, ha⟩ : ∃ a : ℕ, X.twist hζ g = X.twist hζ γ ^ a :=
     exists_map_eq_map_pow_of_isTameGenerator (X.isFromU1_twist hζ).isLocallyConstant
       (X.twist_pow_eq_one hζ) hA (by simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]) hγ hg
@@ -254,8 +253,7 @@ lemma ellVal_twist_tameGenerator_sub_one_le (v : X.auxPrimes) {w : FinPlace E}
     ⟨ℓ ^ N, NeZero.pos _, DFunLike.congr_fun (X.twist_pow_eq_one hζ) _⟩
   refine ellVal_le_ellVal ?_
   calc
-    ‖(ζ v - 1).val‖ = ‖X.twist hζ γ ^ a - 1‖ := by
-      rw [← ha, h_value, AddSubgroupClass.coe_sub, OneMemClass.coe_one]
+    ‖(ζ v - 1).val‖ = ‖X.twist hζ γ ^ a - 1‖ := by simp_all
     _ ≤ ‖X.twist hζ γ - 1‖ :=
       TauCeti.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
 
@@ -277,10 +275,7 @@ lemma sum_ellVal_twist_tameGenerator_sub_one_le
       ellVal (X.twist hζ (γ w) - 1) ≤ (r : ℝ≥0) := by
     intro w hw
     obtain ⟨v, hv⟩ : ∃ v : X.auxPrimes, w = v ∨ w = star v.val := by
-      obtain hw | hw := mem_union.1 hw
-      · exact ⟨⟨w, hw⟩, .inl rfl⟩
-      · obtain ⟨v, hv, rfl⟩ := mem_image.1 hw
-        exact ⟨⟨v, hv⟩, .inr rfl⟩
+      obtain hw | hw := mem_union.1 hw <;> grind
     exact (X.ellVal_twist_tameGenerator_sub_one_le hζ v hv (hA w) (hγ w)).trans (h_far v)
   have h_card : #(X.auxPrimes ∪ X.auxPrimes.image star) ≤ s₀ := by
     grw [card_union_le, card_image_le, ← two_mul, X.two_mul_card_le]
@@ -410,7 +405,7 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
         ellVal (eval (x' p) (Ppow p)).val + ε :=
     h_roots σ (ι × Set.Icc 1 m) Ppow x' h_card hx'_val h_sum
   refine ⟨ζ, hζ, hζ_far, fun i j hj ↦ ?_⟩
-  simpa only [h_eq, eval_Ppow, add_sub_cancel] using hζ_val (i, ⟨j, hj⟩)
+  simp_all
 
 /-- For finitely many Selmer data `T i` (on lattices `O ^ n i`, indexed by `ι`) and Stickelberger
 systems `Y k` (indexed by `κ`) over a CM number field `E` inside the algebraic closure `Ω` of `ℚ`

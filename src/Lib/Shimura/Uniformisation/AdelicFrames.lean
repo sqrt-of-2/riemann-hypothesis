@@ -127,7 +127,7 @@ def GU : Subgroup (GL n (𝔸f E)) :=
     rintro g ⟨c, hc, hg⟩ g' ⟨c', hc', hg'⟩
     -- By `IsFrameFor.mul_iff`, `g g'⁻¹` is a frame of `c'⁻¹ • c • 1` if `g'⁻¹` is one of
     -- `c'⁻¹ • 1`, that is, if `g' g'⁻¹ = 1` is one of `c'⁻¹ • c' • 1 = 1`.
-    refine ⟨c'⁻¹ * c, by bound, ?_⟩
+    refine ⟨c'⁻¹ * c, by simp_all, ?_⟩
     simpa [mul_smul, hg.mul_iff, ← hg'.mul_iff, hc'.ne'] using ⟨1, by simp⟩
 
 /-- The monoid of similitudes `g` whose inverse has integral entries, that is, which enlarge the
@@ -240,7 +240,10 @@ variable {E n : Type} [Field E] [NumberField E] {x y : n → 𝔸f E} {h : Matri
 
 /-- Two adelic vectors have equal torsion class iff their difference has integral components. -/
 lemma torsionClass_eq_iff : torsionClass x = torsionClass y ↔ ∀ i : n, x i - y i ∈ Ô E :=
-  eq_iff_sub_mem.trans (by aesop)
+  eq_iff_sub_mem.trans (by
+    simp_all only [AddSubgroup.mem_mk, Submodule.mem_toAddSubmonoid, Submodule.mem_pi, Set.mem_univ, Pi.sub_apply,
+      Subalgebra.mem_toSubmodule, forall_const]
+    rfl)
 
 /-- An adelic vector has vanishing torsion class iff all of its components are integral. -/
 @[simp]

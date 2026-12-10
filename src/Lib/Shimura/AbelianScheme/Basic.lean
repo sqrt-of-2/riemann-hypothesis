@@ -136,11 +136,11 @@ lemma isAdditive_of_universal (h_univ : (fst A A + snd A A) ≫ f = fst A A ≫ 
         have h := lift x y ≫= h_univ
         rw [comp_add_assoc, comp_add, lift_fst, lift_snd, ← Category.assoc, lift_fst,
           ← Category.assoc, lift_snd] at h
-        exact h
+        simp_all
     have h0 : (0 : 𝟙_ (Over S) ⟶ A) ≫ f = 0 := onSections.map_zero
     have h_toUnit : toUnit (𝟙_ (Over S)) = 𝟙 (𝟙_ (Over S)) := toUnit_unique _ _
     rw [Hom.zero_def, Hom.zero_def, h_toUnit, Category.id_comp, Category.id_comp] at h0
-    exact h0
+    simp_all
   · -- The addition of `A` is `fst A A + snd A A`, so this is `h_univ`.
     rw [add_eq_add, add_eq_add, h_univ, comp_add, tensorHom_fst, tensorHom_snd]
 
@@ -186,7 +186,7 @@ instance [IsIso f] : IsIso f.left := map_isIso (forget S) f
 is the underlying morphism of schemes `f.left`. -/
 instance [IsProper X.hom] [IsSeparated Y.hom] : IsProper f.1 := by
   -- `f.left ≫ Y.hom` is the proper structure morphism `X.hom`
-  have h_comp : IsProper (f.left ≫ Y.hom) := by rw [f.w]; infer_instance
+  have h_comp : IsProper (f.left ≫ Y.hom) := by simp_all
   exact IsProper.of_comp f.left Y.hom
 
 /-- The spectrum of an R-algebra B, as a scheme over Spec R. -/
@@ -249,7 +249,7 @@ variable {R : CommRingCat} {A : Over (Spec R)} [IsLocalRing R] {c : Pic A.left}
 lemma atPoint_toUnit_comp_eq_zero {T : Over (Spec R)} (z : 𝟙_ (Over (Spec R)) ⟶ A) :
     c.atPoint (toUnit T ≫ z) = 0 := by
   rw [Pic.atPoint, Over.comp_left, Pic.pull_comp, eq_zero_of_isLocalRing (c.pull z.left)]
-  exact (Pic.pull (toUnit T).left).map_zero
+  simp
 
 variable [AddObj A]
 
@@ -312,9 +312,7 @@ lemma pointEquiv_pullSection (z : 𝟙_ (Over S) ⟶ A) :
 @[reassoc]
 lemma pullSection_comp (z : 𝟙_ (Over S) ⟶ A) : (h.pullSection z).left ≫ p.left = b ≫ z.left := by
   refine (h.isPullback.lift_fst _ _ _).trans ?_
-  dsimp only [LinearMap.coe_mk, AddHom.coe_mk]
-  rw [Over.comp_left, Over.toUnit_left, Over.map_obj_hom, Over.tensorUnit_hom]
-  exact congrArg (fun g : S' ⟶ S ↦ g ≫ z.left) (Category.id_comp b)
+  simp
 
 /-- The equivalence of points under base change commutes with precomposition. -/
 lemma pointEquiv_precomp {T U : Over S'} (t : T ⟶ U) (u : U ⟶ A') :
@@ -327,7 +325,7 @@ lemma atPoint_picClass_pull {T : Over S'} {ι : Type} {N : LineBundle A.left ι}
     Pic.atPoint (A := A') (T := T) (N.pull p.left).picClass x =
       (LineBundle.picClass (ι := ι) N).atPoint (h.pointEquiv x) := by
   rw [Pic.atPoint, Pic.atPoint, h.pointEquiv_apply, ← Pic.pull_picClass, ← Pic.pull_comp]
-  rfl
+  simp
 
 include h
 
@@ -439,7 +437,7 @@ lemma eq_zero_iff_factors_zero_section :
       rw [← Category.comp_id l]
       change l ≫ (𝟙_ (Over (Spec (CommRingCat.of R)))).hom = A.hom
       rw [← Over.w ζ[B], ← Category.assoc, hl, f.w]
-    rw [hl_eq]
+    simp_all
 
 /-- `ι : Spec S ⟶ A` is the kernel of `f : A ⟶ B` over `Spec R`, and `S` is finite over `R`: `ι` is
 a closed immersion killed by `f`, through which every point of `A` killed by `f` factors; `S` is
@@ -479,7 +477,7 @@ lemma exists_finite_kernel_ring (hf : IsFinite f.left) :
   -- the closed immersion `ι`, killed by `f`
   have h_over : i ≫ A.hom = Spec.map φ := by
     rw [← Over.w f, h_pb.w_assoc B.hom, Over.w ζ[B]]
-    exact Category.comp_id _
+    simp
   let ι : specOver R P ⟶ A := homMk i h_over
   have h_closed : IsClosedImmersion ι.left := of_isPullback h_pb.flip inferInstance
   have h_zero : ι ≫ f = 0 := eq_zero_iff_factors_zero_section.mpr ⟨Spec.map φ, h_pb.w.symm⟩
@@ -530,7 +528,7 @@ lemma New.Variety.hasConstFunctions_of_isPullback {k : Type} [Field k]
     infer_instance
   have : IsIso s.appTop := by
     rw [← h_pullback.flip.isoPullback_hom_fst, comp_appTop]
-    infer_instance
+    simp_all
   intro f B x y hxy
   obtain ⟨c, rfl⟩ := (ConcreteCategory.bijective_of_isIso s.appTop).surjective f
   simp only [ofSection_appTop, hxy]

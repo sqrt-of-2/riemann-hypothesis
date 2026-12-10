@@ -72,22 +72,16 @@ lemma New.isIntegral_sum_erase_div_four {X : Type*} [AddCommGroup X] [Fintype X]
   refine .sum _ (forall_mem_image.2 fun y hy ↦ ?_)
   have hy_ne : y ≠ 0 := ne_of_mem_erase hy
   -- The map `f` is odd and `orbit x` is the orbit `x`, `f x`, `f² x`, `f³ x` of `x` under `f`.
-  have h_odd (x : X) : f (-x) = -f x := by rw [← h_sq x, h_sq (f x)]
+  have h_odd (x : X) : f (-x) = -f x := by grind
   have orbit_map (x : X) : orbit (f x) = orbit x := by grind
-  have orbit_neg (x : X) : orbit (-x) = orbit x := by rw [← h_sq, orbit_map, orbit_map]
-  have f_zero : f 0 = 0 := h_tors _ (by rw [← h_odd, neg_zero])
-  have hfy_ne : f y ≠ 0 := fun h ↦ hy_ne (by simpa [h, f_zero] using h_sq y)
+  have orbit_neg (x : X) : orbit (-x) = orbit x := by grind
+  have : f 0 = 0 := h_tors _ (by grind)
+  have : f y ≠ 0 := fun h ↦ hy_ne (by grind)
   have fibre : {x ∈ univ.erase (0 : X) | orbit x = orbit y} = orbit y := by
-    refine Subset.antisymm (fun x hx ↦ ?_) fun x hx ↦ ?_
-    · simp [← (mem_filter.1 hx).2, orbit]
-    · simp only [orbit, mem_insert, mem_singleton] at hx
-      obtain rfl | rfl | rfl | rfl := hx <;> simp [hy_ne, hfy_ne, orbit_map, orbit_neg]
+    grind
   -- A coincidence among the four points would give `-y = y` or `-f y = f y`.
-  have h_card : (orbit y).card = 4 := by
-    have neg_ne : -y ≠ y := mt (h_tors y) hy_ne
-    have neg_map_ne : -f y ≠ f y := mt (h_tors (f y)) hfy_ne
-    exact card_eq_four.2 ⟨y, f y, -y, -f y, by grind⟩
-  have h_neg (x : X) : F (-x) = F x := by rw [← h_sq, h_inv, h_inv]
+  have h_card : (orbit y).card = 4 := by grind
+  have h_neg (x : X) : F (-x) = F x := by grind
   have h_const : ∀ x ∈ orbit y, F x = F y := by simp [orbit, h_inv, h_neg]
   have fibre_sum : ∑ x ∈ orbit y, F x / 4 = F y := by
     simp [← sum_div, sum_congr rfl h_const, h_card]
@@ -124,7 +118,7 @@ lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
   have rational : r ^ b • z = ((r ^ a + r ^ b) / -4 : ℚ) := by
     rw [sum_eq, c_neg] at h_eq
     push_cast [zsmul_eq_mul]
-    linear_combination (-1 / 4 : ℂ) * h_eq
+    grind
   -- Off zero the orbits have four elements and F is constant on them: z is a sum of values of F.
   have integral : IsIntegral ℤ z := New.isIntegral_sum_erase_div_four h_tors h_sq h_inv h_order
   -- A rational algebraic integer is an integer.
@@ -132,11 +126,9 @@ lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
     (integral.zsmul _).mem_range_ratCast_iff.1 ⟨_, rational.symm⟩
   have four_dvd : r ^ a + r ^ b = -4 * k := by
     apply Int.cast_injective (α := ℂ)
-    push_cast [← hk] at rational ⊢
-    linear_combination 4 * rational
+    grind
   -- But r ≡ 1 gives r^a + r^b ≡ 2 mod 4.
-  have two_mod : (r ^ a + r ^ b) % 4 = 2 := by simp [Int.add_emod, pow_mod]
-  omega
+  grind
 
 end GaussSumSign
 
@@ -832,9 +824,9 @@ lemma glMultiplier_mul_of_map_evalAt_eq_one
     simpa [← evalAt_apply, RingHom.map_det] using
       hx.v_det_eq ((saturatingElem y).property.map_evalAt w)
   obtain hb | hb' := h_supp w
-  · have h_comp : (b * b').map (evalAt w) = b'.map (evalAt w) := by rw [map_mul, hb, one_mul]
+  · have h_comp : (b * b').map (evalAt w) = b'.map (evalAt w) := by simp_all
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb]
-  · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by rw [map_mul, hb', mul_one]
+  · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by simp_all
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb']
 
 omit [WeilData E] in
@@ -924,7 +916,7 @@ lemma IsSaturating.setOf_mulVec_mem_stdLattice (h : IsSaturating (Ô E).matrix g
   · have h_gx : (g.val * u.val) *ᵥ u⁻¹.val *ᵥ x ∈ stdLattice E ι :=
       IsIntMatrix.mulVec h.mul_val_mem hx
     have h_x : u.val *ᵥ u⁻¹.val *ᵥ x ∈ stdLattice E ι := IsIntMatrix.mulVec h.val_mem hx
-    exact ⟨by simpa using h_gx, by simpa using h_x⟩
+    simp_all
 
 /-- For `g` in `GL_ι(𝔸_f)` with multiplier `Δ_f g` (`New.glMultiplier`), the set of `x` in `Ô^ι`
 with `g x` in `Ô^ι` has volume `(‖Δ_f g‖ ^ 2)⁻¹` for `New.latticeMeasure`, the Haar measure giving

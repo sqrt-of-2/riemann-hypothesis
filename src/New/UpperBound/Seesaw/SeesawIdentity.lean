@@ -172,7 +172,7 @@ lemma exists_integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
   simp only [Pi.mul_apply, Pi.star_apply, h_left]
   have hc : c ≠ 0 := by simp [c, Finset.prod_ne_zero_iff, zpow_ne_zero]
   have h_card : (card (WeylIndex (D.Y D.m) D.columnsY) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
-  field_simp
+  grind
 
 end New.Data
 
@@ -262,7 +262,7 @@ lemma twistedPairWeil_datumY_of_mem_levelY {j : ℕ} {u : Gf D.E (D.Y j)}
     _ = ((D.spaceY j).hom (D.spaceY (j + 1))).integrated (Fock.polyVector _ (D.harmonicY j))
         (twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1) (pointDatumY ϑ j).val) :=
       pairWeil_integrated_fin (k := u) (k' := 1) ..
-    _ = datumY ϑ j := by rw [h_fin]
+    _ = datumY ϑ j := by simp_all
 
 /-- Let `ϑ` be a tame character, `j < m` and `z` a conjugate form on `Y_(j+1)`. The descent
 `transposedLiftY ϑ j z` is fixed by right translation by the level `levelY ϑ j` (`HasLevel`),
@@ -281,7 +281,7 @@ lemma isRapid_conjFormY {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1)) :
   -- The rapid decrease does not depend on a twist, so it is read off from the arrow of the trivial
   -- twist, whose forms are rapidly decreasing on the source.
   obtain ⟨⟨-, h_rapid⟩, -⟩ := isArrow_swap_thetaKernelY_datumY (D := D) .one hj z
-  exact h_rapid
+  grind
 
 section UnfoldedPeriod
 
@@ -349,7 +349,7 @@ lemma sum_quotient_chosenLevel_eq_sum_cutPoints
   let J : Subgroup (Gf D.E (D.Y 0)) := levelY ϑ 0
   have h_out (x : Gf D.E (D.Y 0)) : f (x : Gf D.E (D.Y 0) ⧸ J).out = f x := by
     obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul J x
-    rw [hu, hf x u u.property]
+    simp_all
   -- A class of `J_M` modulo `J` goes to the class modulo `J` of its representative.
   refine sum_bij (fun q _ ↦ ↑(q.out : Gf D.E (D.Y 0)))
     (fun q _ ↦ (mk_mem_cutPoints_zero ϑ).2 q.out.property) (fun q _ q' _ h_eq ↦ ?_) (fun c hc ↦ ?_)
@@ -412,7 +412,7 @@ lemma integral_mul_liftY_poincareAt (t : (WeylIndex (D.X 0) D.columnCount → �
       sum_quotient_chosenLevel_eq_sum_cutPoints ϑ period_mul
     _ = _ := by
       rw [← mul_assoc, ← Nat.cast_mul, h_index, mul_sum]
-      exact sum_congr rfl fun c _ ↦ period_eq c.out
+      simp_all
 
 /-- Taking cosets modulo `levelY ϑ` commutes with updating one coordinate of a tuple of finite
 adelic points. -/
@@ -439,7 +439,7 @@ private lemma exists_unfoldedPeriod_transposedLiftY_eq
             unfoldedPeriod ϑ t φ ξ y (k + 1) hk Y z = a ξ * S fun i : ℕ ↦ y i)
         (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i)),
         y 0 ∈ D.chosenLevel → y (2 * D.ϱ + 2) = 1 →
-          unfoldedPeriod ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) hk)
+          unfoldedPeriod ϑ t φ ξ y k (by lia) (D.gradingY (k + 1) hk)
               (transposedLiftY ϑ (k + 1) z) =
             a' ξ * cutSumAt ϑ (k + 1) hk S fun i : ℕ ↦ y i := by
   let Y₀ : Grading (D.spaceY (k + 1)) D.N (D.X (k + 1)) (2 * D.ϱ + 1 - (k + 1)) :=
@@ -450,7 +450,7 @@ private lemma exists_unfoldedPeriod_transposedLiftY_eq
   refine ⟨a', fun ϑ φ z S h_period ξ y hy_zero _ ↦ ?_⟩
   let z' : D.ConjFormY (k + 1) := transposedLiftY ϑ (k + 1) z
   have hz' : (D.spaceY (k + 1)).IsAutomorphic z' := z'.property.toIsAutomorphic
-  let f : New.G D.E (D.signsY (k + 1)) → ℂ := unfoldStage ϑ t φ ξ y k (by omega) Y₀ * z'.val
+  let f : New.G D.E (D.signsY (k + 1)) → ℂ := unfoldStage ϑ t φ ξ y k (by lia) Y₀ * z'.val
   have h_cut : IsStageCut ϑ (k + 1) hk (cutPoints ϑ (k + 1) hk) := isStageCut_cutPoints ϑ k hk
   have h_fix : Y₀.ratBessel.FixesLeft f := fun γ hγ x ↦ by
     simp only [f, Pi.mul_apply, fixesLeft_ratBessel_unfoldStage ϑ t φ ξ y k _ Y₀ γ hγ,
@@ -467,7 +467,7 @@ private lemma exists_unfoldedPeriod_transposedLiftY_eq
         stdLevelIndex (levelY ϑ (k + 1)) *
           (a (update ξ (k + 1) x.1) * S (update (fun i : ℕ ↦ ↑(y i)) (k + 1) ↑x.2)) := by
     have h_next := h_period (update ξ (k + 1) x.1) (update y (k + 1) x.2)
-      (by rwa [update_of_ne (by omega)]) (by rwa [update_of_ne (by omega)])
+      (by simp_all) (by rwa [update_of_ne (by lia)])
     rw [← mk_update_levelY, ← h_next, ← integral_unfoldStageOn_mul_transposedLiftY]
     congr with r
     rw [unfoldStageOn_succ, unfoldStage_update (hkl := k.lt_succ_self), update_self, update_self]
@@ -518,11 +518,11 @@ lemma exists_integral_mul_lowerChainUpTo_eq_cutSum
       simp [cutMultiplicity]
     refine (integral_mul_liftY_poincareAt ϑ t φ g Y z).trans ?_
     rw [mul_assoc, cutSum, cutSum, cutSumAt, mul_sum _ _ (a _)]
-    exact congrArg _ (sum_congr rfl h_term)
+    simp_all
   | succ k ih =>
     -- Descend `z` by one step (`exists_unfoldedPeriod_transposedLiftY_eq`), then apply `ih`.
     obtain ⟨a', ha'⟩ := exists_unfoldedPeriod_transposedLiftY_eq t k hk Y a
-    obtain ⟨c, hc⟩ := ih (by omega) a' (D.gradingY (k + 1) hk)
+    obtain ⟨c, hc⟩ := ih (by lia) a' (D.gradingY (k + 1) hk)
     refine ⟨c, fun ϑ φ z S h_period ↦ (integral_mul_liftY ϑ (lt_m_of_le hk) z _).trans ?_⟩
     exact hc ϑ φ (transposedLiftY ϑ (k + 1) z) (cutSumAt ϑ (k + 1) hk S) (ha' ϑ φ z S h_period)
 
@@ -613,7 +613,7 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
   -- embedding of `exists_integral_eq_mul_inner_restrictToFormY`.
   choose l h_stage using exists_unfoldStage_lastGrading_eq_algFormCoeff (D := D) t
   obtain ⟨c₀, h_sum⟩ :=
-    exists_integral_mul_lowerChainUpTo_eq_cutSum t g _ le_rfl (D.lastGrading hm) (by omega) (c ∘ l)
+    exists_integral_mul_lowerChainUpTo_eq_cutSum t g _ le_rfl (D.lastGrading hm) (by lia) (c ∘ l)
   -- Pair both sides with an arbitrary form `x` on `Y_m`; equality of these pairings
   -- suffices for equality of the lifts.
   refine ⟨c₀, fun ϑ φ ↦ ext_inner_left ℂ fun x ↦ ?_⟩

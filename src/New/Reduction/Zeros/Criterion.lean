@@ -136,7 +136,7 @@ theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (h
   have counts := sum_entireL_orders_eq_twisted_of_primeRemainder_le hd_mod hd_cop
     (by linarith : 0 < β) hA (fun x hx _ ↦ by
       rw [twisted_order x hx.le (by simp)]
-      exact Nat.zero_le _) hρ_re
+      simp) hρ_re
   rw [twisted_order ρ hρ_re.le le_rfl] at counts
   have h_entire : entireL ψ ρ ≠ 0 := (analyticOrderNatAt_entireL_eq_zero_iff ψ ρ).1
     (Finset.sum_eq_zero_iff.1 counts ψ (Finset.mem_univ ψ))

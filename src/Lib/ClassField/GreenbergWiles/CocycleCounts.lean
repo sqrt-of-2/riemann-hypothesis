@@ -156,7 +156,7 @@ private lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Grou
   obtain ⟨w, rfl⟩ := y.exists_nsmul (ne l)
   -- The `l`-th root `w` is fixed by every `frob i`, as the symbols vanish.
   have h_frob (i : ι) : unitsRep (frob i) w = w :=
-    sub_eq_zero.mp (by simpa [hy i] using (hb ⟨l • w, hyE⟩ w rfl i).symm)
+    sub_eq_zero.mp (by grind)
   -- So `c = z w - n • w` is an `N`-unit of the field of `U`, and `z y - n • y = l • c`.
   have h_mul :
       l • (unitsRep z w - n • w) =
@@ -275,7 +275,7 @@ private lemma torsion_le_ker_of_map_act_eq {z : G} {n : ℕ}
   obtain ⟨a, ha, h_act⟩ := exists_act_torsion_eq_nsmul l z hy
   have h_na : (n : ZMod l) = a := h_cyc.symm.trans ha
   have h_eigen : V.ρ z (x y) = n • x y := calc
-    V.ρ z (x y) = x (a • y) := by rw [← hx, h_act]
+    V.ρ z (x y) = x (a • y) := by grind
     _ = n • x y := by rw [map_nsmul, ← cast_smul_eq_nsmul (ZMod l), ← h_na, cast_smul_eq_nsmul]
   exact (injective_iff_map_eq_zero _).mp h_inj_sub _ (by simp [h_eigen])
 
@@ -574,8 +574,7 @@ lemma New.IsLargeLevel.SplitPlaces.fixes_sub_of_frobeniiDetectRoots {K ι : Type
   have htors : l • (unitsRep g x - x) = 0 := by rw [smul_sub, ← map_nsmul, hg, sub_self]
   have hz_fix : unitsRep z (unitsRep g x - x) = unitsRep g x - x := by
     simpa using cyclotomicCharMod_eq_iff_unitsRep.mp hz htors
-  rw [map_sub] at hz_fix
-  linear_combination (norm := (simp; abel)) hswap + hz_fix
+  grind
 
 /-- The exact count over an open subgroup `B` of `G = Gal(Ω/K)` that contains `U` and `z`. Let `K`
 be totally complex, let `S` be split places for `l`, and let `z` fix the `l`-th roots of unity.
@@ -685,7 +684,7 @@ private lemma New.DiscreteModule.trivializedCocycles.map_range_eq_top_of_hasFewC
   have hW_max : Nat.card W ^ k ≤ Nat.card (W.trivializedCocycles X I) :=
     (h_squeeze (u := const) ⟨const_injective, const.toLinearMap.exact_map_mkQ_range, h_mkQ_surj⟩ hF
       (h_proj F hF hF_proj)).right
-  exact (h_squeeze hses hW hW_max).left
+  grind
 
 /-- Lifting by corestriction. Let `B` be an open subgroup of finite index prime to `l` that contains
 the conjugation-stable set `I`. Let `π : W → W₂` be onto, with `I` fixing `W` and `l` killing `W₂`,
@@ -824,7 +823,7 @@ private lemma New.IsLargeLevel.SplitPlaces.map_range_eq_top_of_central {K R ι :
     have h_card : Nat.card (F.trivializedCocycles (PlaceAboveLevel N) I') = Nat.card F ^ k :=
       (S.card_trivialized_restrict_of_isHigmanProjective hz hfix hUB hzB U' le_rfl
         (fun g ↦ S.cyclotomicCharMod_eq_one g) hF hhig).right
-    exact h_card.ge
+    simp_all
   have hWB : (W.restrictTo B).FiniteKilledFixedInj l U' z' 1 :=
     ⟨hW.finite, hW.nsmul_eq_zero, fun g hg ↦ hW.trivialOn g hg, hW.injective⟩
   have hI (g : Gal(Ω/K)) (hg : g ∈ I) : g ∈ B ∧ ∀ t : Gal(Ω/K), t⁻¹ * g * t ∈ I :=
@@ -877,7 +876,7 @@ theorem New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central {K R ι : Type} [
       dvd_level := hlr.trans s.dvd_level,
       cyclotomicCharMod_eq_one g hg := cyclotomicCharMod_eq_one_of_dvd hlr
         (s.cyclotomicCharMod_eq_one g hg) }
-  refine devissage_induction rfl U U (fun g hg ↦ ⟨0, by simpa⟩) (fun W hW hW' ↦ ?_)
+  refine devissage_induction rfl U U (fun g hg ↦ ⟨0, by simp_all⟩) (fun W hW hW' ↦ ?_)
     (fun hses _ h₁ h₂ ↦ (hasFewCocycles_of_isShortExact hses h₁ h₂).1) V hV
   have h_count : Nat.card (W.trivializedCocycles (PlaceAboveLevel N) I) =
       Nat.card W ^ (Fintype.card ι + 1) :=

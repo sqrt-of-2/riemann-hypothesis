@@ -45,4 +45,4 @@ lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine := by
   apply TauCeti.riemannHypothesis_iff_mem_Ioo.mpr
   intro s hz hs
   apply New.zeros_on_line h 1 1 s hs.1 hs.2
-  simpa only [LFunction_modOne_eq] using hz
+  simp_all

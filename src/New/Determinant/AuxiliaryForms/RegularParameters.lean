@@ -76,7 +76,7 @@ lemma exists_isHCParam_of_le {s : n → ℤˣ} (κ : Φ → ℕ → ℕ) {e : Φ
     have h_bound := he_le w i
     have h_even : (l w i + Fintype.card n - 1) % 2 = 0 :=
       Int.even_iff.mp ((hc w).parity i)
-    omega
+    lia
   choose f h_high hf using fun w ↦
     TauCeti.exists_isDoubledHCParameter_of_le (hc w).injective (hc w).parity (he w) (κ w)
   exact ⟨f, isHCParam_iff.mpr hf, h_high⟩

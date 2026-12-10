@@ -229,7 +229,7 @@ lemma zeroTerm_graphSplitting (b : AutChar E) (δ : U S.J) (f f' : 𝒮 (S.hom T
   have h_scale : (normNegOneIdele E)⁻¹ • matrixToVec (normNegOneIdele E • M) = P *ᵥ x :=
     inv_smul_smul (normNegOneIdele E) (P *ᵥ x)
   rw [mulVec_zero, zero_add, h_frame, doubleDatum_apply_fromCols, h_scale, ← h_rat]
-  rfl
+  simp
 
 /-- Let the isotropic frame of a complete splitting `D` of `S ⊕ S⁻` have blocks `K` (in `S`) and
 `K'` (in `S⁻`), and let `K' c = 0`, so that the columns of `K c` are vectors of `S` in the
@@ -494,7 +494,7 @@ lemma exists_doubling_le_height (a b : AutChar E) (f f' : 𝒮 (S.hom T)) :
   have h_moved := h_bound a b f f' (η g * g) (η g' * g')
   simp only [h_inv, ← h_shift] at h_moved
   grw [h_norm, h_norm, mul_mul_mul_comm, ← mul_assoc C] at h_moved
-  exact h_moved
+  simp_all
 
 end DoublingBounds
 
@@ -603,15 +603,13 @@ theorem inner_product_formula (h_rank : 2 * card n < card m) (a b : AutChar E)
   calc _ = ∫ x, ∫ p : G E s × G E s, conj (y' p.1) * y p.2 * Θ p.2 p.1 x
           ∂S.quotMeasure.prod S.quotMeasure ∂T.quotMeasure := by
         simp_rw [petersson, lift, ← integral_conj, ← integral_prod_mul]
-        congr! 4 with x p
-        simp only [Θ, map_mul]
-        ring
+        grind
     _ = ∫ p : G E s × G E s, T.quotMeasure.real Set.univ *
           ∑' γ : S.Γ, Φ (p.1, p.1⁻¹ * (γ * p.2)) ∂S.quotMeasure.prod S.quotMeasure := by
         rw [← integral_integral_swap h_swap]
         simp_rw [integral_const_mul (conj (y' _) * y _), Θ,
           integral_conj_theta_mul_theta h_rank a b hf, hΦ_unfold, tsum_mul_left]
-        exact integral_congr_ae (.of_forall fun p ↦ mul_left_comm ..)
+        grind
     _ = T.quotMeasure.real Set.univ * ∫ g, ∫ g', Φ (g', g) ∂S.quotMeasure := by
         rw [integral_const_mul, ← integral_prod_symm _ hΦ, ← (h_unfold.fubini hΦ).2]
         simp_rw [integral_count_eq_tsum]
@@ -634,8 +632,7 @@ lemma weilMatrixCoeff_mul {A : Set (FinPlace E)} (b : AutChar E) {f : 𝒮 (S.ho
   have h_char : pairChar (s' := t) 1 b ((γ : G E s), 1) = (b.val (detFin 1 γ) : ℂ)⁻¹ := by
     -- The determinant of a finite point does not depend on the signs.
     have h_det : detFin 1 γ = detFin s γ := by ext <;> simp
-    change _ = (Circle.coeHom (b.val (detFin 1 γ)))⁻¹
-    simp [pairChar, h_det]
+    simp_all
   have h_mult : finMultiplier (onHom (s' := t) ((γ : G E s), 1)).2⁻¹ =
       finMultiplier γ ^ card m := by simp [finMultiplier_inv, finMultiplier_onHom_left]
   have h_proj : projOn (S.hom T) A (pairWeil S T 1 b ((γ : G E s), 1) u) =
@@ -648,7 +645,7 @@ lemma weilMatrixCoeff_mul {A : Set (FinPlace E)} (b : AutChar E) {f : 𝒮 (S.ho
   calc _ = dataInner (S.hom T) (projOn (S.hom T) A f) (pairWeil S T 1 b ((γ : G E s), 1) u) := by
         rw [hf, hu, rep_apply_apply, Prod.mk_mul_mk (γ : G E s) g, one_mul (1 : G E t)]
     _ = dataInner (S.hom T) f (vacuumCoeff (card m) b γ • u) := by rw [dataInner_projOn, h_proj]
-    _ = vacuumCoeff (card m) b γ * weilMatrixCoeff b f f g := by rw [map_smul, smul_eq_mul]
+    _ = vacuumCoeff (card m) b γ * weilMatrixCoeff b f f g := by simp_all
 
 /-! ### An integral isotropic frame -/
 

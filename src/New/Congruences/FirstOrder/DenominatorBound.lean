@@ -209,10 +209,9 @@ lemma invAvatar_eq_one_of_mem_inertiaAbove {P : Parameters} {D : Data P} {ℓ : 
   have h_bad : v ∈ badPlaces D ℓ := placesDividing_union_subset_badPlaces D ℓ (.inr hv)
   have h_off : v ∉ Set.conjClosure (ϑ.Q : Set (FinPlace D.E)) := by
     rintro (h_mem | h_mem_star)
-    · obtain ⟨h_notMem : v ∉ badPlaces D ℓ, -⟩ := h_aux v h_mem
-      exact h_notMem h_bad
+    · grind
     · obtain ⟨-, -, -, h_notMem : star (star v) ∉ badPlaces D ℓ⟩ := h_aux (star v) h_mem_star
-      exact h_notMem (by rwa [star_star])
+      simp_all
   exact h_anti.eq_one_of_mem_inertiaAbove γ ⟨v, h_off, h_inertia⟩
 
 /-- Let `ϑ` be an auxiliary twist of ramification at most `ram` and `B` base data whose systems, the
@@ -379,20 +378,15 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
   have hx₀ (g : AbsGal D) : χ x₀ g = twisted g * chain g := by
     refine charpoly_eq_mul_of_trace_pow_add _ _ _ fun k ↦ ?_
     simpa [_root_.smul_pow, pow_right_comm] using h_trace (g ^ k)
-  have h_good (j : J) : Q.place j ∉ badPlaces D ℓ := by
-    obtain ⟨h_notMem, -⟩ := hQ j
-    exact h_notMem
-  have h_offLevel (j : J) : B.IsOffLevel (ℓ := ℓ) ![] (Q.place j) := by
-    obtain ⟨-, h_off, -⟩ := hQ j
-    exact h_off
+  have h_good (j : J) : Q.place j ∉ badPlaces D ℓ := by grind
+  have h_offLevel (j : J) : B.IsOffLevel (ℓ := ℓ) ![] (Q.place j) := by grind
   -- So the condition in `W` applies with `S` the polynomial of the twist.
   have h_shape (j : J) (x : Near) :
       ∃ e : EllAdicIntegers[X], HasShape x.val (Q.frobData j) e ∧ e.eval 1 = 1 := by
     obtain ⟨-, -, h_hecke, h_away⟩ := hQ j
     obtain ⟨h_congr, h_weak⟩ := x.prop
     refine h_hecke x h_weak (twisted (Q.frobData j).frob) h_away fun k ↦ ?_
-    rw [← hx₀]
-    exact h_congr _ k
+    simp_all
   choose e h_string he using h_shape
   let : Fintype Near := Fintype.ofFinite Near
   refine ⟨Q, h_triangle, h_good, h_offLevel, fun j ↦ ∏ x : Near, e j x,
@@ -422,8 +416,7 @@ lemma exists_det_one_sub_ne_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Type} [Fint
       ∀ x : Y, value x ≠ 0 := by
   have h_eval (M : Matrix n n (PadicAlgCl ℓ)) : (1 - M).det = M.charpoly.eval 1 := by
     rw [Matrix.eval_charpoly, map_one]
-  have h_exists (x : Y) : ∃ g : G, (1 - u x g).det ≠ 0 := by
-    simpa only [h_eval, Polynomial.IsRoot.def] using h_reg x
+  have h_exists (x : Y) : ∃ g : G, (1 - u x g).det ≠ 0 := by simp_all
   choose elt h_elt using h_exists
   have h_mem (x : Y) : (1 - u x (elt x)).det ∈ intQpBar ℓ := by
     rw [h_eval, Polynomial.eval_eq_sum_range]
@@ -433,7 +426,7 @@ lemma exists_det_one_sub_ne_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Type} [Fint
   have h_value (x : Y) :
       algebraMap EllAdicIntegers (PadicAlgCl ℓ) (value x) = (1 - u x (elt x)).det := rfl
   refine ⟨elt, value, h_value, fun x h_zero ↦ h_elt x ?_⟩
-  rw [← h_value, h_zero, map_zero]
+  grind
 
 /-- Let `u x g` be matrices over `ℚ̄_ℓ` with integral characteristic polynomials, `x` in a finite
 type. There are finitely many elements `elt k` and nonzero elements `value k` of the valuation ring
@@ -641,8 +634,7 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {r n : Type} [Fintype r] 
         (fun x ↦ h_isRepOfType J Q.place h_good x x.prop)
         (fun x ↦ h_quad J Q.place h_good x x.prop) x₁ h_lift h_sel_ne_top h𝒥 he
   refine ⟨J, inferInstance, Q.place, s, fun x hx ↦ ?_, fun l hl hl_int y hy h_supp h_agree ↦ ?_⟩
-  · obtain rfl : x = x₁ := Subtype.ext hx
-    exact h_val
+  · grind
   · refine h_op l hl D.chosenGroupOrder hl_int y hy h_supp fun s' hs' ↦ ?_
     exact h_agree s' fun x hx h_not_weak ↦ hs' x (h_factor ⟨x, hx⟩ h_not_weak)
 
@@ -681,7 +673,7 @@ lemma exists_heckePolyOnForms_eq_zero {r n : Type} [Fintype r] [DecidableEq r] [
   have h_eval : heckePolyEval n w t (O.liftHeckeRoot w) = 0 := by
     rw [h_poly, IsRoot.def, eval_heckePoly w t h_root_ne] at h_root
     rw [DescentPair.liftHeckeRoot]
-    exact (mul_eq_zero.1 h_root).resolve_left (pow_ne_zero _ h_root_ne)
+    simp_all
   rw [O.heckePolyOnForms_eq_smul hw hS (hasHeckePolynomial_of_heckeSplit h_fix ht), h_eval,
     zero_smul]
 
@@ -809,14 +801,12 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {ϑ : D.Twist} {r n : 
       apply h_ne
       rw [← typeProjection_eq_self_of_mem_range hc', ← mul_apply_eq_comp, h_orth,
         LinearMap.zero_apply]
-    exact hc'
+    simp_all
   · -- Otherwise the line of `v` has no nonzero isotypic form, so it lies in the kernel.
     by_contra h_none
     obtain ⟨z, hz, -⟩ := hv.exists_hasLiftHeckePolynomial
     have h_lifts : ∀ y ∈ ({v} : Set O.FormV), ∃ z : FinPlace D.E → ℕ → ℂ,
-      O.HasLiftHeckePolynomial y z := by
-      rintro y rfl
-      exact ⟨z, hz⟩
+      O.HasLiftHeckePolynomial y z := by grind
     have h_line : span ℂ {v} ≤ (typeProjection O c).ker := by
       refine le_of_isotypic_mem (fun w hw hS j ↦
         span_mem_invtSubmodule_heckePolyOnForms h_lifts w hw hS (j : ℕ)) ?_
@@ -825,7 +815,7 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {ϑ : D.Twist} {r n : 
       rw [map_smul] at hy_mem hy_ne
       obtain ⟨ha, hv_ne⟩ := smul_ne_zero_iff.1 hy_ne
       exact absurd ⟨x, (smul_mem_iff _ ha).1 hy_mem, hv_ne⟩ h_none
-    exact h_ne (h_line (mem_span_singleton_self v))
+    simp_all
 
 /-- Let `v` be a lift generator (`IsLiftGenerator`): a form in `Z`, of a type forming a lift setting
 for `ϑ` whose forms all lie in the image of `E`, that lifts Hecke eigenvalues with a main summand
@@ -849,8 +839,7 @@ lemma IsLiftGenerator.exists_isMainSummandLike {ϑ : D.Twist} {r n : Type} [Fint
   have h_lift : HasLiftTrace ϑ.invAvatar R O.rankDiff (normalizedRep O x.galRep) :=
     h_trace hμ hz (isEigenform hvx.mem hvx.ne_zero) (attached_galRep hvx.mem hvx.ne_zero)
   -- `V.rankDiff` and `O.rankDiff` are both `card n - card r` by definition.
-  have hR_O : IsMainSummandLike D O.rankDiff τ R := hR
-  exact ⟨τ, R, hR_O, h_lift, γ, h_sel⟩
+  grind
 
 /-- Let `w` be a split place such that neither `w` nor its conjugate lies in `O.places`, the places
 of the level of the pair `O`, and let `ξ` be any complex number. The Hecke polynomial operator at
@@ -866,7 +855,7 @@ lemma span_isLiftGenerator_mem_invtSubmodule_heckePolyOnForms {ϑ : D.Twist} {r 
       (O.heckePolyOnForms (w := w) hw hw_off ξ).invtSubmodule := by
   refine span_mem_invtSubmodule_heckePolyOnForms (fun y hy ↦ ?_) w hw hw_off ξ
   obtain ⟨z, hz, -⟩ := IsLiftGenerator.exists_hasLiftHeckePolynomial hy
-  exact ⟨z, hz⟩
+  grind
 
 /-- For every tuple `c` of types, the action `typeProjection O c` on forms of the idempotent of `c`
 preserves the span of the lift generators (`IsLiftGenerator`): the forms in `Z`, of a type
@@ -1053,7 +1042,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
     have h_ne : typeProjection O c v₀ ≠ 0 :=
       (typeProjection_eq_self_of_mem_range hv₀c).trans_ne hv₀_ne
     obtain ⟨-, h_system⟩ := (hv₀.typeProjection_eq_zero_or_mem_range c).resolve_left h_ne
-    exact h_system
+    grind
   choose x₀ hx₀ using h_system
   have : Nonempty n := card_pos_iff.1 O.rank_lt.pos
   choose _ B h_base h_int h_col h_quad using exists_baseLevel hc hϑ.1
@@ -1085,7 +1074,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
       refine smul_left_injective ℂ hx₀.ne_zero (hμ.symm.trans ?_)
       simp [G, diagOp_toSmoothForm_typeProjection s (sys hv₀c hx₀) hv₀c hx₀, smul_smul]
     rw [h_eq, map_mul, map_pow, map_natCast, RingEquiv.apply_symm_apply]
-    exact h_val (sys hv₀c hx₀) rfl
+    grind
   -- The component of type `c` of the projection of `y` is supported on `𝓧`.
   have h_supp (s' : B.Eigensystem L → PadicAlgCl ℓ)
       (hs' : ∀ x : B.Eigensystem L, x.val ∈ 𝓧 → s' x = 0) : G s' (Z.starProjection y) = 0 :=
@@ -1239,7 +1228,7 @@ theorem exists_operator_det_clearingBound {P : Parameters} {D : Data P} {ℓ : �
     have h_val (μ : ℂ) (hμ : Λ.HasEigenvalue μ) :
         ellVal ((D.chosenGroupOrder : PadicAlgCl ℓ) * ιℓ μ) ≤ card r * clearingBound D ℓ := by
       grw [ellVal_mul_le, ellVal_natCast (NeZero.ne _), h_eig μ hμ, add_comm]
-      exact h_budget
+      grind
     calc exp (-(finrank ℂ Z * (card r * (clearingBound D ℓ * log ℓ))))
         = exp (-(finrank ℂ Z * (((card r * clearingBound D ℓ : NNReal) : ℝ) * log ℓ))) := by
           push_cast
@@ -1284,7 +1273,7 @@ theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [T
     DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) := by
   obtain ⟨Λ, h_det, h_int, h_pair⟩ := exists_operator_det_clearingBound ϑ hϑ h_span
   refine ⟨Λ, h_det, fun y hy hy_test ↦ ⟨?_, fun y' hy' ↦ ?_⟩⟩
-  · exact h_int y hy hy_test
-  · exact h_pair y' y (hy' _) hy hy_test
+  · simp_all
+  · simp_all
 
 end New.Selmer

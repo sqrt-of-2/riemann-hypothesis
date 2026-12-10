@@ -175,7 +175,10 @@ variable (E : Type _) [Field E] [CMType E] {n : Type _} [Fintype n] [DecidableEq
 
 /-- The idele of `E` that is `2` at all infinite places and `1` at the finite places. -/
 def twoAtInfinity (E : Type _) [Field E] [NumberField E] : (𝔸 E)ˣ :=
-  Units.map ⟨⟨fun z : ℂ ↦ (fun _ ↦ z, 1), rfl⟩, by aesop⟩ (Units.mk0 2 (by simp))
+  Units.map ⟨⟨fun z : ℂ ↦ (fun _ ↦ z, 1), rfl⟩, by
+    intro x y
+    simp_all only [Prod.mk_mul_mk, mul_one, Prod.mk.injEq, and_true]
+    rfl⟩ (Units.mk0 2 (by simp))
 
 variable {E}
 
@@ -279,8 +282,7 @@ lemma frameLength_pos {ξ : n → E} (hξ : ξ ≠ 0) : 0 < frameLength z ξ := 
   have h_coord : evalInf w ∘ (z⁻¹.val *ᵥ toAdele ∘ ξ) = 0 :=
     funext fun j ↦ norm_le_zero_iff.1 ((norm_apply_le_frameLength z ξ w j).trans h_le)
   have h_frame := (evalInf w).map_mulVec z.val (z⁻¹.val *ᵥ toAdele ∘ ξ) i
-  rw [h_coord, mulVec_zero] at h_frame
-  simpa using h_frame
+  simp_all
 
 /-- The archimedean space `(E ⊗_ℚ ℝ) ^ n ≅ n → InfinitePlace E → ℂ`. -/
 private abbrev ArchSpace (E n : Type*) [Field E] := n → InfinitePlace E → ℂ
@@ -575,7 +577,7 @@ theorem _root_.New.exists_basis_frameLength_le_two_zpow (y : GL n (𝔸 E)) :
         simp only [mul_pow, prod_mul_distrib, prod_const, card_univ, len, ← e.prod_comp]
         rw [pow_mul 2, ← pow_mul]
         ring
-    _ ≤ 4 ^ (f * card n) * (2 * (f * card n) * rootDiscr E) ^ (f * card n) := by gcongr
+    _ ≤ 4 ^ (f * card n) * (2 * (f * card n) * rootDiscr E) ^ (f * card n) := by simp_all
     _ = (8 * (f * card n) * rootDiscr E) ^ (f * card n) := by rw [← mul_pow]; ring
 
 open MeasureTheory ENNReal Set
@@ -683,7 +685,7 @@ lemma New.Core.exists_eq_zero_of_zpow_mul_mem {E : Type*} [Field E] [CMType E] {
     gcongr
     exacts [mod_cast N.lt_two_pow_self.le, one_le_two]
   have h_one : (2 : ℝ) ^ e ≤ 1 := zpow_le_one_of_nonpos₀ one_le_two (by lia)
-  have ha_mem : a ∈ F := by simpa using h_multiple 1 (by simpa using h_one)
+  have ha_mem : a ∈ F := by simpa using h_multiple 1 (by grind)
   exact hN ⟨N * a, h_multiple N (by simpa using h_scale), a, ha_mem,
     mul_div_cancel_right₀ (N : E) ha_ne⟩
 

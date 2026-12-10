@@ -308,7 +308,7 @@ lemma one_add_logb_boxes_le (hj : j < D.m) :
     grw [max_le_add_of_nonneg (Nat.zero_le _) zero_le_one, cast_add_one,
       boxes_eq_aPlaces_add_low,
       h_low, card_le_univ]
-    simp [f, Core.numInfPlaces]
+    simp
   have h_log : 1 / 2 ≤ Real.log p := by
     grw [← q.out.two_le]
     linarith only [Real.log_two_gt_d9]
@@ -391,9 +391,9 @@ lemma min_longRow_add_lowColumns_add_min_lowBoxes_le (S : Finset D.Φ) (τ : D.�
     · exact min_le_of_right_le (by simpa [longRow, h_not] using h_columns τ')
   have h_min : min (D.lowBoxes j τ : ℝ) (D.lowBoxes j τ') ≤ u := by
     obtain h_not | h_not : τ ∉ D.bPlaces ∨ τ' ∉ D.bPlaces := by grind [placeClass_of_mem_bPlaces]
-    · exact min_le_of_left_le (h_boxes τ h_not)
-    · exact min_le_of_right_le (h_boxes τ' h_not)
-  linarith [h_columns τ]
+    · simp_all
+    · simp_all
+  grind
 
 omit q in
 /-- Let `p` be a natural number, `j < m` (the number of lifts) and `S` a set of infinite
@@ -472,8 +472,8 @@ lemma gain_term_le_partnerTerm_add (S : Finset D.Φ) (τ : D.Φ) (e : ℕ) :
       (D.placeOfInt (-p ^ e) * τ) (pow_pos (Nat.cast_pos.2 q.out.pos) e)]
   · -- Here `p ^ e ≥ x₁`, so the terms of the gain vanish, as every weight is at least `a / x₁`.
     have h_pow : D.x₁ ≤ p ^ e := (Nat.le_ceil D.x₁).trans <| mod_cast
-      (le_pow_clog q.out.one_lt _).trans (Nat.pow_le_pow_right q.out.pos (by simpa using h_small))
-    have h_ne : e ≠ 1 := fun h_one ↦ hp.1.not_ge (by simpa [h_one] using h_pow)
+      (le_pow_clog q.out.one_lt _).trans (Nat.pow_le_pow_right q.out.pos (by grind))
+    have h_ne : e ≠ 1 := fun h_one ↦ hp.1.not_ge (by simp_all)
     have h_weight : (D.weight τ : ℝ) ≤ D.a := D.le_of_hasLogBound
     simp only [D.posPart_div_sub_weight_eq_zero le_rfl h_pow,
       D.posPart_div_sub_weight_eq_zero h_weight h_pow, h_ne, h_small, false_and, ite_false,
@@ -514,9 +514,7 @@ lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (S : Finset D.Φ) (τ : D.Φ
           (∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) +
           clog p ⌈D.x₁⌉₊ * (2 * D.x ^ 60) by
     rw [← boole_mul (τ ∈ D.aPlaces)]
-    refine le_of_eq_of_le ?_ ((mul_le_mul_of_nonneg_left h_div hv_pos.le).trans_eq ?_)
-    · field
-    · field
+    refine le_of_eq_of_le ?_ ((mul_le_mul_of_nonneg_left h_div hv_pos.le).trans_eq ?_) <;> grind
   have h_gain (y : ℝ) : HasSum (fun e : ℕ ↦ if e ∈ positivePartnerExponents P.d p then
         (y / p ^ e - D.weight (D.placeOfInt (-p ^ e) * τ))⁺ else 0)
       (D.localPrimeSum p y τ / piPrimeValuation P.d p) := by

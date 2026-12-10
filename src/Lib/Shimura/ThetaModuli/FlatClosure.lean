@@ -151,11 +151,7 @@ lemma imageMod_homogeneousSubmodule_eq [Finite J] (o : MonomialOrder J) {W : Set
   -- so subtracting a combination of the `g m` from a form `f` removes all its monomials in `W`.
   let V : Set (J →₀ ℕ) := degree ⁻¹' {d} ∩ W
   have h_choice (m : V) : ∃ g ∈ T, (m : J →₀ ℕ) = o.degree (g.map φ) ∧ g.IsHomogeneous d ∧
-      (g.map φ).coeff (m : J →₀ ℕ) ≠ 0 := by
-    obtain ⟨hm_deg, hmW⟩ := m.prop
-    obtain ⟨g, hgT, hg_lead, hg_form, hg_supp⟩ := h_lead m hmW
-    rw [mem_singleton_iff.mp hm_deg] at hg_form
-    exact ⟨g, hgT, hg_lead, hg_form, MvPolynomial.mem_support_iff.mp hg_supp⟩
+      (g.map φ).coeff (m : J →₀ ℕ) ≠ 0 := by grind
   choose g hgT hg_lead hg_form hg_coeff using h_choice
   refine (map_mono restrictSupport_le_homogeneousSubmodule).antisymm' ?_
   rintro x ⟨f, hf, hfx⟩
@@ -298,7 +294,7 @@ def leadingExponents (o : MonomialOrder J) : AddSemigroupIdeal (J →₀ ℕ) wh
       rw [h_map, o.degree_mul hn_ne hg_ne, o.degree_monomial, ite_eq_right one_ne_zero, ← hm_lead]
     refine ⟨monomial n 1 * g, T.mul_mem_left _ hgT, h_lead, ?_, ?_⟩
     · simpa using (isHomogeneous_monomial 1 rfl).mul hg_form
-    · simpa [h_lead, h_map] using o.degree_mem_support (mul_ne_zero hn_ne hg_ne)
+    · simp_all
 
 /-- Let `φ : A →+* k` be a local homomorphism to a field, and let `I₀` be cut out in chart `c` by
 the points `φ ∘ P a` (`IsCutOut`: `X c - 1 ∈ I₀`, the forms of degree `r ^ j` have rank `σ j` modulo
@@ -376,7 +372,7 @@ private lemma flat_of_exists_restrictSupport_of_eq_zero {S : ℕ → Set (J →�
   choose s hs hsx using h_lift
   have h_sum_mem : ∑ l, b l • s l ∈ T := by
     rw [← eq_zero_iff_mem, ← mkₐ_eq_mk A]
-    simpa only [map_sum, map_smul, hsx] using hx
+    simp_all
   have h_rel : ∑ l, b l • s l = 0 := h_free _ _ (sum_smul_mem _ b fun l _ ↦ hs l) h_sum_mem
   obtain ⟨n, a, y, hy_s, hy_b⟩ := Flat.isTrivialRelation_of_sum_smul_eq_zero h_rel
   have hx_sum (l : Fin len) : x l = ∑ i, a l i • mk T (y i) := by simp [← hsx, hy_s]
@@ -671,7 +667,7 @@ lemma isDenseFamily_of_isChartPresentation {J W : Type} {X : Scheme} {L : LineBu
       simp [(hu c).ofSection_eq h_in, hx_over, h_ratio, hv, div_eq_mul_inv]
     have h_basic : LandsIn (x v) (X.basicOpen (u c f)) := by
       rw [landsIn_basicOpen h_in, h_value]
-      exact Ne.isUnit hf_v
+      simp_all
     exact hf_sub (landsIn_iff_mem.1 h_basic) (subset_closure ⟨v, rfl⟩)
   have hf_zero : u c f = 0 := h_ideal c (by simpa using hf_vanish)
   simp [hf_zero] at hf_y
@@ -778,13 +774,8 @@ lemma IsChartPresentation.mem_ker_stalk_iff {J W ι : Type} [Finite ι] {A S : S
   constructor
   · intro h_pts a ψ hψ v hv
     have hψ' : Spec.map ψ ≫ S.fromSpecStalk p = x (a, v) ≫ z := hψ.trans (h_over (a, v)).symm
-    have h_in := (h_in_iff (a, v) ψ hψ').mpr hv
-    rw [← h_value (a, v) ψ hψ' h_in hv]
-    exact h_pts (a, v) ψ hψ' h_in
-  · intro h_pts w ψ hψ h_in
-    have h_ne : θ w.1 w.2 c ≠ 0 := (h_in_iff w ψ hψ).mp h_in
-    rw [h_value w ψ hψ h_in h_ne]
-    exact h_pts w.1 ψ (hψ.trans (h_over w)) w.2 h_ne
+    grind
+  · grind
 
 /-- If the base change of `z` to the local ring at `p` is flat, then `z` is flat at every point
 whose image generalises `p`. -/
@@ -820,7 +811,7 @@ lemma exists_reduced_projective_closure {J Ω : Type} [Finite J] {S : Scheme}
   obtain ⟨A, ε, x, h_closed, h_fac, h_sep⟩ := exists_reduced_closure p
   refine ⟨A, ε ≫ Limits.prod.snd, ((ProjSpace.hyperplaneBundle J).pull Limits.prod.fst).pull ε, x,
     isProjEmbedding_projSpace.comp ε, h_sep, ?_, ?_⟩
-  · simpa [← h_fac] using hp_over
+  · grind
   · simpa [← h_fac, ← IsHomogeneousCoords.pull_iff] using hp_coords
 
 /-- The main step towards `exists_isFlatClosure`. Let `S` be reduced, with finitely many dense
@@ -973,7 +964,7 @@ lemma exists_isFlatClosure {J W ι I κ : Type} {S : Scheme} {r i : ℕ} {σ : �
     have h_lift : pullback.lift (x n v).left (𝟙 (Spec (CommRingCat.of ℂ))) (x n v).w ≫ fst z (η n) =
         (x n v).left := lift_fst _ _ _
     rw [IsHomogeneousCoords.pull_iff, h_lift]
-    exact hx n v
+    simp_all
   -- Every `s` specialises to a point where ideals are cut out, and there the fibre is reduced.
   have h_specialize : AllSpecializeTo S fun t ↦ IsReduced (pullback z t) := fun s ↦
     let ⟨k, hk, hk', t, h_spec, _, hZ⟩ := h_specialize_cut s

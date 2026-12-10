@@ -79,7 +79,7 @@ lemma eventually_exists_map_eq (H : (intQpBar ℓ)[X]) : ∀ᶠ O : CoeffRing �
   filter_upwards [(Finsupp.finite_range H.coeff).eventually_all.2 fun a _ ↦ eventually_mem a.2]
     with O hO
   rw [← mem_lifts, lifts_iff_coeff_lifts]
-  exact fun k ↦ ⟨⟨H.coeff k, hO _ ⟨k, rfl⟩⟩, by simp⟩
+  simp_all
 
 /-- Finitely many polynomials over the integers of `ℚ̄_ℓ` with value `1` at `1` come from such
 polynomials over every large coefficient ring. -/
@@ -392,7 +392,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
   let s' : Finset (AbsGal D) := insert g₀ s ∪ image (withConjInv τ) univ
   have hs'_card : #s' ≤ 2 * (card K + (#s + 1)) := by
     grw [card_union_le, card_insert_le, card_image_le, card_univ, card_prod, card_bool]
-    omega
+    lia
   -- the characters `χ e`, which `g₀` separates up to `ℓ ^ (halfGap h)`
   let χ (e : Fin V.rankDiff) : AbsGal D →* O := cyclotomicInv ℓ D.E O ^ e.val
   have h_sep (e : Fin V.rankDiff) : ∏ e' ∈ {e}ᶜ, (χ e g₀ - χ e' g₀) ∣ ℓ ^ (D.halfGap * h) := by

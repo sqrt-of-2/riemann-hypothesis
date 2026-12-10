@@ -166,7 +166,7 @@ lemma residue_mem_translatesIn [IsLocalRing O] {τ : Fin k → ℕ} {B : Set (Ex
   intro g hg β hβ
   have h_residue : ((T.map (residue O)).letterRep n g *ᵥ fun α ↦ residue O (v α)) β =
       residue O ((T.letterRep n g *ᵥ v) β) := by simp [letterRep_map, mulVec, dotProduct]
-  simpa only [h_residue, Submodule.mem_bot, residue_eq_zero_iff] using hv g hg β hβ
+  simp_all
 
 /-! ### One edge -/
 
@@ -229,7 +229,7 @@ lemma exists_depthScaling_mul_letterRep_eq {r : ℕ} {u : GL (Fin k) W}
   have h_letter (s : ZMod N) :
       (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) * T.letterMatrix s u =
         of (A s) * diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s) :=
-    Matrix.ext fun i j ↦ by rw [diagonal_mul, mul_diagonal, hA, of_apply]
+    Matrix.ext fun i j ↦ by simp_all
   refine ⟨kroneckerPi fun s : ZMod N ↦ symPowMatrix n (of (A s)), ?_⟩
   simp only [depthScaling_eq_kroneckerPi, letterRep_apply, ← kroneckerPi_mul, ← map_mul, h_letter]
 

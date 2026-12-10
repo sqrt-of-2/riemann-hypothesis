@@ -99,7 +99,7 @@ lemma exists_norm_sq_trivialLift_eq_mul_L :
   have h_places : (lValueData H ϑ).places = {w | D.IsChosen w} ∪ ϑ.Q := by
     simp [levelPlaces, range_chosenPlace]
   rw [← h_places, TameChar.normQ, ← ϑ.Q.prod_coe_sort]
-  exact (inner_self_eq_norm_sq_to_K _).symm.trans h_inner
+  simp_all
 
 variable (p) in
 /-- The factor `D.chosenGroupOrder * p.denomBound ^ 2` by which `integralAlgebraicPart` is a
@@ -378,7 +378,7 @@ lemma lValueProd_eq_mul_prod_ratio_sq :
     -- As the ratio is not zero, neither is its denominator.
     have h_ratio : (p.lowerPoint z).ratio ϑ s ≠ 0 := (p.lowerPoint z).ratio_ne_zero ϑ s
     rw [p.ratio_lowerPoint s ϑ hz] at h_ratio ⊢
-    rw [← mul_pow, mul_div_cancel₀ _ (div_ne_zero_iff.1 h_ratio).right]
+    grind
   rw [lValueProd, lValueProd, h_norm]
   push_cast [prod_congr rfl h_factor, prod_mul_distrib]
   ring

@@ -80,8 +80,7 @@ private lemma New.Variety.sum_moebius_sup_eq_zero {E n : Type} [Field E] [Number
     · have hfilt : (Finset.univ.filter fun A : Submodule (ResField w) (n → ResField w) ↦
           A ⊔ W ∈ Finset.Iic B) = Finset.univ.filter (· ≤ B) := by
         ext A
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_Iic, sup_le_iff, h,
-          and_true]
+        simp_all
       rw [hfilt, ← Int.cast_inj (α := ℂ), Int.cast_zero, Int.cast_sum]
       have hcast : (∑ A ∈ Finset.univ.filter (· ≤ B), (moebiusCoeff A : ℂ)) =
           ∑ A ∈ Finset.univ.filter (· ≤ B), heckePolyCoeff 1 A :=
@@ -177,15 +176,9 @@ lemma New.Variety.UniversalFamily.GraphClosure.congruenceRelation {E : Type} [Fi
         (U.family.fibrePower (NonzeroTorsion 1 D.Index ⊕ Fin ν)).hom) ≫
         U.base.hom ≫ specMap (algebraMap (𝓞 E) R) =
         (specMap ρ' ≫ C.scheme.left.fromSpecResidueField z ≫ C.scheme.hom) ≫
-        specMap (algebraMap (𝓞 E) R) := by
-      rw [assoc, assoc, assoc, ← assoc (specMap (residue V)), ← centre, assoc, assoc,
-        ← assoc (U.family.fibrePower _).hom, ← assoc c.left, hcw, assoc]
+        specMap (algebraMap (𝓞 E) R) := by grind
     rw [RingHom.mem_ker, ThetaObject.baseHom, hmap, preimage_comp, preimage_comp]
-    have h0 := hx _ (h𝔭 a ha)
-    rw [assoc, preimage_comp] at h0
-    simp only [specMap, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
-      Spec.preimage_map, CommRingCat.hom_ofHom, map_eq_zero] at h0 ⊢
-    exact h0
+    simp_all
   refine (cancels_moebius_of_factorsThrough_sup hW reduction).mono fun A B hAB ↦ ?_
   -- Frobenius commutes with `ρ` and `ρ'`, and `Spec` of a field embedding is an epimorphism: the
   -- equation descends from the residue field of `V` to that of `z` and goes up to `k`.
@@ -337,7 +330,7 @@ private lemma New.Variety.datumPoint_act_eq_of_level {E : Type} [Field E] [CMBas
   · simpa only [act, map_one, mul_one, mul_inv_rev, mul_assoc, inv_mul_cancel_left] using hg
   · rw [act, act, realVecAction, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _),
       Matrix.mulVecLin_apply, Matrix.one_mulVec, sub_self]
-    exact zero_mem _
+    simp
 
 /-- A map `f` from the closure `C` to the base that translates the complex points by `g` is
 determined by the coset of `g` modulo `levelGU D.Index D.level`: there is one map `u` on all cosets
@@ -437,7 +430,7 @@ private lemma UniversalFamily.GraphClosure.point_comp_proj_towerPairs
   have h_deep : (κ.val⁻¹ * (κ : TowerQuot D M).out) ∈ levelGU D.Index (M : 𝓞 E) := by
     have h := Subgroup.normalCore_le _ (QuotientGroup.eq.1 (κ : TowerQuot D M).out_eq.symm)
     rw [Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv] at h
-    exact h
+    grind
   rw [point_comp_proj]
   apply datumPoint_act_eq_of_level
   simpa only [towerPairs, Submonoid.coe_mul, mul_inv_rev, mul_assoc] using hM _ x.property _ h_deep
@@ -459,7 +452,7 @@ private lemma UniversalFamily.GraphClosure.exists_deck_towerPairs
     rw [← j.1.out_eq, ← QuotientGroup.mk_mul, C.point_comp_proj_towerPairs hM]
     refine congrArg (U.datumPoint j.2.val.1) ?_
     rw [act_mul, ← mul_assoc]
-    rfl
+    simp
 
 open scoped Classical in
 /-- The deck maps `p κ` act freely on complex points: if `p κ` and `p κ'` agree at the point of `x`,
@@ -492,7 +485,7 @@ private lemma UniversalFamily.GraphClosure.eq_of_point_comp_deck_eq
     have h2 := (mul_mem_cancel_left q.property).mp h1
     have h3 := (mul_mem_cancel_left (inv_mem κ.property)).mp h2
     have h4 := (mul_mem_cancel_left κ'.property).mp h3
-    rwa [mul_assoc]
+    grind
   obtain rfl : z = 1 := hN.eq_one_of_mem_levelGU x.isSignedFrame h_aut hz.reflection_eq
   simp only [map_one, one_mul, inv_mul_cancel_left] at h_level_M
   rw [Subgroup.mem_subgroupOf]

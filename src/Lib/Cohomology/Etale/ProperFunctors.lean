@@ -199,7 +199,7 @@ lemma forall_gt_of_chain_counterexample {α : Type*} [PartialOrder α] {a : α}
   obtain ⟨m, -, h_max⟩ : ∃ m : α, b ≤ m ∧ Maximal (· ∈ {b : α | ∃ h : a < b, ¬P b h}) m := by
     refine zorn_le_nonempty₀ _ (fun c hc_sub hc_chain z hz ↦ ?_) b ⟨hb, h_fail⟩
     obtain ⟨ub, ha_ub, hub_fail, h_le_ub⟩ := h_chain c hc_sub hc_chain ⟨z, hz⟩
-    exact ⟨ub, ⟨ha_ub, hub_fail⟩, h_le_ub⟩
+    grind
   obtain ⟨ha_m, hm_fail⟩ := h_max.prop
   refine hm_fail (h_step m ha_m fun d hd ↦ ?_)
   by_contra hd_fail
@@ -225,14 +225,11 @@ private lemma prop_of_cocone_descent {α : Type} [PartialOrder α] {F : α ⥤ A
     obtain ⟨t, ht⟩ := h_colim (c := c)
     have hc : ∀ b : c, a < b := fun b ↦ (hc_sub b b.property).1
     have h_le_vertex : ∀ b ∈ c, b ≤ t.pt := fun b hb ↦ leOfHom (t.ι.app ⟨b, hb⟩)
-    have hat : a < t.pt := (hc ⟨z, hz⟩).trans_le (h_le_vertex z hz)
-    refine ⟨t.pt, hat, fun h_pt ↦ ?_, h_le_vertex⟩
-    obtain ⟨d, hd⟩ := h_desc t ht hc ⟨z, hz⟩ hat h_pt
-    exact (hc_sub d d.property).2 hd
+    grind
   · -- if `P` holds strictly above `m`, it holds at `m`
     refine fun m ham hm ↦ h_step m (F.map ham.le.hom y) fun b hb ↦ ?_
     rw [← F.map_comp_apply]
-    exact hm b hb
+    simp_all
 
 /-- Downward induction, injective half. Let `π` be a natural map (`h_nat`) between functors `G`, `K`
 from a partial order `α` to abelian groups, such that every nonempty directed subset has a cocone
@@ -250,10 +247,10 @@ lemma injective_of_isFilteredColimit_of_map_eq_zero {α : Type} [PartialOrder α
     Injective (π a) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ prop_of_cocone_descent (F := G)
     (P := fun b u ↦ π b u = 0 → u = 0) (y := x) h_colim (fun t ⟨⟨hG_ker, _⟩, _⟩ hc z _ h_zero ↦ ?_)
-    (fun m u hm hu ↦ h_step m u hu fun b hb ↦ hm b hb (by rw [← h_nat, hu, map_zero])) hx
+    (fun m u hm hu ↦ h_step m u hu fun b hb ↦ hm b hb (by grind)) hx
   -- if `x` dies at the vertex, it dies at some member `b` of the chain
   have h_zero_vertex : (G.mapCocone t).ι.app z (G.map (hc z).le.hom x) = 0 :=
-    (G.map_comp_apply _ (t.ι.app z) x).symm.trans (h_zero (by rw [← h_nat, hx, map_zero]))
+    (G.map_comp_apply _ (t.ι.app z) x).symm.trans (h_zero (by grind))
   obtain ⟨b, f, hb⟩ := hG_ker z (G.map (hc z).le.hom x) h_zero_vertex
   exact ⟨b, fun _ ↦ (G.map_comp_apply (hc z).le.hom (homOfLE (leOfHom f)) x).trans hb⟩
 
@@ -282,7 +279,7 @@ lemma surjective_of_isFilteredColimit_of_exists_lift {α : Type} [PartialOrder �
   have h_eq {d} (h : b.1 ≤ d) (had : a < d) : K.map h.hom (π b x - K.map (hc b).le.hom y) = 0 ↔
       π d (G.map h.hom x) = K.map had.le.hom y := by
     rw [map_sub, ← K.map_comp_apply, sub_eq_zero, h_nat]
-    rfl
+    simp
   obtain ⟨d, f, hd⟩ := hK_ker b _ ((h_eq (leOfHom (t.ι.app b)) hat).2 hx₀)
   exact ⟨d, G.map (leOfHom f).hom x, (h_eq (leOfHom f) (hc d)).1 hd⟩
 
@@ -330,7 +327,7 @@ lemma subsingleton_of_mem_span_of_mem_span_one_sub (hU : IsZeroLocusFamily U) {e
     (sup_eq_top_iff_isCoprime e (1 - e)).2 ⟨1, 1, by simp⟩
   refine hU.subsingleton_of_mem_top (x := x) ?_
   rw [← h_top, hU.mem_sup_iff]
-  exact ⟨hx, hx'⟩
+  simp_all
 
 end IsZeroLocusFamily
 
@@ -345,7 +342,7 @@ lemma isZeroLocusFamily_zeroPoints {S : CommRingCat} (s : X ⟶ reprBy S) :
     sSup_le_iff (a := RingHom.ker (baseRingMap s x).hom)
   subsingleton_of_mem_top {A x} hx := by
     have h_one : baseRingMap s x 1 = 0 := hx 1 Submodule.mem_top
-    exact subsingleton_of_zero_eq_one (by simpa using h_one.symm)
+    exact subsingleton_of_zero_eq_one (by grind)
 
 /-- Mayer–Vietoris for the two pieces that an element `e` cuts out of a zero locus `U a`, pulled
 back along `p : Z ⟶ Y`. If `U (e) ⊔ U (1 - e)` is dense in `Y` on test rings, then the restriction
@@ -395,8 +392,7 @@ private lemma bijective_map_fromPreimage_or_exists_isIdempotentElem {U : Ideal R
       fun y ↦ ⟨0, (h_vanish u _).trans (h_vanish u y).symm⟩⟩
   · -- `a` is proper and no idempotent splits it
     refine h_conn a ha (fun e he ↦ ?_) n
-    by_contra h_not
-    exact h_no_split ⟨e, he, not_or.mp h_not⟩
+    grind
 
 /-- The canonical cocone over a set `c` of ideals with vertex `sSup c`. -/
 private def sSupCocone (c : Set (Ideal R)) :
@@ -723,14 +719,14 @@ lemma of_isPullback (h : IsProperOver s) {V W : PointFunctor} {b : W ⟶ reprBy 
     calc baseRingMap (p ≫ b) (v.app (of K) z)
       _ = baseRingMap (u ≫ b) (q.app (of K) z) := congr(baseRingMap b $(h_comm _ z)).symm
       _ = ψ ≫ baseRingMap (q ≫ s) z := by rw [hψ]; rfl
-  obtain ⟨l, hl⟩ := hc O (v.app (of K) z) fun d ↦ by simpa [h_base] using hz (ψ d)
+  obtain ⟨l, hl⟩ := hc O (v.app (of K) z) fun d ↦ by simp_all
   -- the lifts agree in `W` over the field, hence over `O`, so they come from one map `R ⟶ O`
   have h_generic : W.map (ofHom O.subtype) (W.map f (u.app P a)) =
       W.map (ofHom O.subtype) (W.map l (p.app Q c)) := by
     simpa only [← map_comp_apply, ← NatTrans.naturality_apply, hf, hl] using h_comm _ z
   obtain ⟨⟨k⟩, ⟨⟨⟩, ⟨⟩⟩, -⟩ :=
     hR_glue (of O) ⟨l⟩ ⟨f⟩ (hW.injective_map_valuationSubring O h_generic)
-  exact ⟨k, (h_ext _ _ _).2 ⟨by simpa [hx_snd] using hl, by simpa [hx_fst] using hf⟩⟩
+  exact ⟨k, (h_ext _ _ _).2 ⟨by simp_all, by simp_all⟩⟩
 
 /-- The functor represented by a ring `R` is proper over `R`, through the identity map. -/
 lemma _root_.New.Variety.isProperOver_id_reprBy {R : CommRingCat.{0}} :
@@ -776,7 +772,7 @@ lemma hasCohomDenseImage_of_surjective (h : IsProperOver s) (hY : IsProperOver (
       have h_base : baseRingMap (c ≫ s) x = baseRingMap s y ≫ ofHom O.subtype :=
         calc baseRingMap (c ≫ s) x
           _ = baseRingMap s (c.app (of K) x) := rfl
-          _ = baseRingMap s (Z.map (ofHom O.subtype) y) := by rw [hx]
+          _ = baseRingMap s (Z.map (ofHom O.subtype) y) := by simp_all
           _ = baseRingMap s y ≫ ofHom O.subtype := baseRingMap_map ..
       simp [h_base]
     obtain ⟨u, hu⟩ := ha O x hx_mem
@@ -860,7 +856,7 @@ lemma exists_valuativeLift_hasCohomDenseImage (h : IsProperOver s) :
     have h_mem (d : D) :
         baseRingMap s (Z.map (ofHom (algebraMap T j.PlaceField)) a) d ∈ j.valuationSubring := by
       simpa [ξ, IsScalarTower.algebraMap_apply T P j.PlaceField] using j.base_mem d
-    exact ha _ _ h_mem
+    simp_all
   choose u hu using h_lift
   let z : Z.obj (prodValuationRing (baseRingMap s ξ)) := Z.map (ofHom (.pi fun j ↦ (u j).hom)) a
   have hz : Z.map toFieldProd z = Z.map (ofHom (algebraMap P _)) ξ := by

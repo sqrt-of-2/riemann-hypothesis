@@ -93,7 +93,7 @@ theorem exists_besselU_of_extendedBesselChar_ne_zero {y : T.G}
 theorem norm_extendedBesselChar_le_one {y : T.G} :
     ‖extendedBesselChar g y‖ ≤ 1 := by
   fun_cases extendedBesselChar
-  · exact (P.norm_psi _).le
+  · simp
   · simp
 
 /-- If `y` lies in u K(g), with `u` in the Bessel unipotent group and K(g) the principal congruence
@@ -267,7 +267,7 @@ theorem PlaceData.exists_mem_congruenceSubgroup_of_inner_ne_zero (Z : F.Intermed
         extendedBesselChar F.levelUnit (y * c.out.val⁻¹)⟫_ℂ ≠ 0 :=
     exists_ne_zero_of_sum_ne_zero h_inner
   obtain ⟨u, hu, hux⟩ : ∃ u ∈ T.besselU, u⁻¹ * (x * c.out.val⁻¹) ∈ F.congruenceSubgroup :=
-    exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by rw [h_zero, inner_zero_left])
+    exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by simp_all)
   obtain ⟨v, hv, hvy⟩ : ∃ v ∈ T.besselU, v⁻¹ * (y * c.out.val⁻¹) ∈ F.congruenceSubgroup :=
     exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by rw [h_zero, inner_zero_right])
   -- The inverse of the coset representative belongs to `Z`, so it normalises K(g).
@@ -476,9 +476,7 @@ theorem unipotentMass_mul_inner_besselVector (y x : T.G) :
     ae_ascConv_mem_unipotentBelow.mono fun u hu ↦ h_integrand u (unipotentBelow_le_besselU hu)
   have h_fin (c : Z.Cosets) : ν (S c) ≠ ∞ := by
     simp only [S, ν, h.ascConv_congruenceSubgroup_coset]
-    split
-    · exact unipotentMass_ne_zero_and_ne_top.2
-    · exact ENNReal.zero_ne_top
+    split <;> simp
   rw [integral_congr_ae h_ae,
     integral_finsetSum _ fun c _ ↦ (integrableOn_const (h_fin c)).integrable_indicator (hS_meas c),
     PiLp.inner_apply, mul_sum]
@@ -563,7 +561,7 @@ theorem lintegral_enorm_sq_besselVector :
     _ = ∫⁻ y : T.G, ν {u : T.G | u * y ∈ Z.val} ∂F.quotientMeasureFrom 0 :=
       lintegral_congr (enorm_sq_besselVector_mul_unipotentMass Z)
     _ = (ν ∗ₘ F.quotientMeasureFrom 0) Z := (mconv_apply_eq_lintegral Z.isOpen.measurableSet).symm
-    _ = F.groupMeasure Z := by rw [h_conv]
+    _ = F.groupMeasure Z := by simp_all
 
 omit h Z in
 /-- The set of points `y` whose right translate `y * z⁻¹` meets `F.congruenceSubgroup` under left

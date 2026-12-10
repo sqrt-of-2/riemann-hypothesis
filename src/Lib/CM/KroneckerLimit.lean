@@ -59,8 +59,7 @@ lemma logPeriod_eq_of_eq_mul_tau :
   rw [UpperHalfPlane.logPeriod_eq_log_tprod, h_disc, h_area,
     Real.log_mul (by positivity) hy.ne', Real.log_pow, Real.log_mul (by norm_num) pi_ne_zero,
     show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
-  push_cast
-  ring
+  grind
 
 end LatticeScaling
 

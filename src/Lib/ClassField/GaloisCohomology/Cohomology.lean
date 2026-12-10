@@ -153,8 +153,8 @@ theorem Z2_toAddSubgroup : (Z2 A.ρ).toAddSubgroup = TauCeti.ContCohomology.Z2 �
   change f (g * h, k) = f (g, h * k) - f (g, h) + A.ρ g (f (h, k)) ↔
     f (g * h, k) + f (g, h) = A.ρ g (f (h, k)) + f (g, h * k)
   constructor <;> intro h_eq
-  · rw [h_eq]; abel
-  · rw [eq_sub_of_add_eq h_eq]; abel
+  · grind
+  · grind
 
 /-- The 2-coboundaries of `A` are Tau Ceti's 2-coboundaries. -/
 theorem B2_toAddSubgroup : (B2 A.ρ).toAddSubgroup = TauCeti.ContCohomology.B2 Γ A := by
@@ -189,7 +189,7 @@ lemma π₂_surjective : Function.Surjective A.π₂ := by
   refine (explicitH2AddEquivContinuousCohomology Γ A).surjective.comp <|
     (QuotientAddGroup.mk'_surjective _).comp fun z ↦ ⟨⟨z, ?_⟩, rfl⟩
   rw [← Submodule.mem_toAddSubgroup, A.Z2_toAddSubgroup]
-  exact z.property
+  simp
 
 /-- A continuous 2-cocycle has class `0` in `H²(Γ, A)` exactly when it is the coboundary of a
 continuous 1-cochain. -/
@@ -201,7 +201,7 @@ lemma ker_π₂ : LinearMap.ker A.π₂ = (B2 A.ρ).comap (Z2 A.ρ).subtype := b
   simp only [classMap₂, AddMonoidHom.coe_comp, Function.comp_apply, AddEquiv.coe_toAddMonoidHom,
     EmbeddingLike.map_eq_zero_iff, QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff,
     AddSubgroup.mem_addSubgroupOf]
-  rfl
+  simp
 
 /-- The explicit `H²(Γ, A)`, continuous 2-cocycles modulo coboundaries, is the cohomology
 `H²(Γ, A)`. -/

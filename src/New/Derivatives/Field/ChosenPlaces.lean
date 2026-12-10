@@ -104,7 +104,7 @@ lemma piM_ne_zero : D.piM ≠ 0 := by simp
 lemma exists_piM_mul_star_eq_levelPrime_mul_coprime {i : Fin 2} : ∃ c : ℕ,
     D.piM * star D.piM = D.levelPrime i * c ∧ (D.levelPrime i).Coprime c := by
   refine ⟨D.levelPrime i.rev, ?_, (coprime_primes (D.levelPrime_prime i)
-    (D.levelPrime_prime i.rev)).2 (D.levelPrime_injective.ne (by fin_cases i <;> decide))⟩
+    (D.levelPrime_prime i.rev)).2 (D.levelPrime_injective.ne (by grind))⟩
   rw [piM_mul_star]
   fin_cases i <;> simp [M, mul_comm]
 
@@ -332,8 +332,7 @@ instance New.Data.finite_criticalPair {P : Parameters} {D : Data P} : Finite D.C
     rintro q ⟨-, hq⟩ q' ⟨-, hq'⟩ _
     obtain ⟨hc, _, hψ⟩ := h_data (hq.trans hq'.symm)
     cases q
-    cases q'
-    congr
+    simp_all
 
 end FinitePairs
 
@@ -362,7 +361,7 @@ lemma exists_abs_log_le_and_apply_deltaE_eq (v : P.Φ s) :
       using hder
   refine ⟨A, hA, hlog.trans ?_, by rw [infinitePlace_apply_deltaE, h_relDiff]⟩
   rw [constantBound, ← add_assoc]
-  exact le_add_of_nonneg_left (by positivity)
+  grind
 
 end New.Parameters
 
@@ -402,7 +401,7 @@ lemma rootDisc_mem_Icc : D.rootDisc ∈ Set.Icc (D.x ^ 10) (D.x ^ 12) := by
 exponent `10 log x` (`u = false`), where `log x = D.logX`. -/
 instance hasLogBound_rootDisc (u : Bool) :
     D.HasLogBound u D.rootDisc ((if u then 12 else 10) * D.logX) :=
-  .of_mem_Icc (D.x ^ 10) (D.x ^ 12) D.rootDisc_mem_Icc (by cases u <;> simp)
+  .of_mem_Icc (D.x ^ 10) (D.x ^ 12) D.rootDisc_mem_Icc (by simp_all)
 
 end New.Data
 

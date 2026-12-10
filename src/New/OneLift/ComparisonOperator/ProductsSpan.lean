@@ -160,7 +160,7 @@ theorem exists_datum_norm_modKernel_sub_polyMatrixCoeff_le {n n' : Type} [Fintyp
         ((V.move g).hom (V'.move g')).firstMinimum := by
       grw [← firstMinimum_mul_le_hom _ P.conductor_mem_differentIdeal, Space.shortBasisConst,
         ← h_min, h_rank, h_rank', h_rank]
-      simp [Data.f]
+      simp
     grw [← h_hom, h_norm, P.phi_weilData_j]
     simpa using D.le_of_hasLogBound
   have h_dim : card (D.Φ × n' × n) < 2 * nStar D := by
@@ -403,7 +403,7 @@ lemma firstMinimum_paddedSpace (g : New.G D.E (D.signsW j)) :
   rw [Space.firstMinimum_move_eq_one (V := (stdSpace D.E (Fin j)).neg) (fun _ _ ↦ rfl),
     Space.firstMinimum_move_eq_one (V := stdSpace D.E (Fin (2 * D.m + (D.m - j))))
       (fun _ _ ↦ rfl), inf_idem]
-  exact inf_eq_left.2 Space.firstMinimum_le_one
+  simp
 
 /-- Step 1 of the proof that products span. Let `1 ≤ j ≤ m`, let `W_j` be the diagonal space with
 signs `D.signsW j`, let `W̃ = paddedSpace j` be its sum with a definite space of each sign, and let
@@ -439,9 +439,9 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
   let 𝔪 : Modulus D.E := D.untwistedModulus 2
   have h_card : 2 * card D.CarrierIndex < card D.FlatIndex := by
     simp only [card_sum, Fintype.card_fin]
-    omega
+    lia
   obtain ⟨e⟩ : Nonempty (D.CarrierIndex ↪ D.FlatIndex) :=
-    Function.Embedding.nonempty_of_card_le (by omega)
+    Function.Embedding.nonempty_of_card_le (by lia)
   let δ : Matrix D.FlatIndex D.CarrierIndex 𝔪.ResidueRing → ℂ :=
     Pi.single (inclMatrix 𝔪.ResidueRing e) 1
   let Q (r : D.RowChoice) : MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
@@ -921,7 +921,7 @@ lemma integral_mul_sum_choiceFn_eq_zero (F : D.goodForms (D.spaceW j))
     mul_choiceFn_mem_rapidOfLevel F i
   have rank_lt : 2 * card D.RowIndex < card D.SecondFactorIndex := by
     rw [D.card_rowIndex, card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
-    grind [D.hundred_mul_m_add_nine_lt_k, D.r_add_one]
+    grind
   -- Reproduction on `(W_j, V°)`, for the basis polynomials `Q` in the negative letters; their span
   -- holds the translates of the highest vector.
   let Q := fockLetters (D.signsW j) (untwistedDescentPair j).numbering (-1) ∘
@@ -1004,7 +1004,7 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (F : D.goodForms (D.spac
   have gap_one (τ : D.Φ) : HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) 1 := fun a b ha hb ↦
     by
     have h_one : 1 ≤ 300 * nStar D := by linarith [D.nStar_pos]
-    exact le_trans (by gcongr) (hasHolGap_conjHolomorphicWeight j τ a b ha hb)
+    exact le_trans (by grind) (hasHolGap_conjHolomorphicWeight j τ a b ha hb)
   have peak_min {g : New.G D.E (D.signsW j)} (hg : IsPeak (fun g ↦ star (F.val.val g)) g) :
       (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum :=
     hg.le_firstMinimum _ _ isPosFirstOrder_orderW gap_one (abs_conjHolomorphicWeight_le j)

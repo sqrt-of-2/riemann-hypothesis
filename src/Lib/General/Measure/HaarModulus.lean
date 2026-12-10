@@ -114,9 +114,7 @@ lemma map_restrict_apply_preimage_mul_mul {π : Z →* G} (hπ : Measurable π) 
   obtain ⟨g, rfl, hg_left, -⟩ := h_lift a
   obtain ⟨g', rfl, -, hg'_right⟩ := h_lift b
   have h_set : π ⁻¹' ((fun x : G ↦ π g * x * π g') ⁻¹' S) ∩ O =
-      (fun z : Z ↦ g * z) ⁻¹' ((fun z : Z ↦ z * g') ⁻¹' (π ⁻¹' S ∩ O)) := by
-    ext z
-    simp [hg_left, hg'_right]
+      (fun z : Z ↦ g * z) ⁻¹' ((fun z : Z ↦ z * g') ⁻¹' (π ⁻¹' S ∩ O)) := by grind
   rw [map_apply hπ (by measurability), restrict_apply' hO, h_set, measure_preimage_mul,
     measure_preimage_mul_right]
 
@@ -189,8 +187,7 @@ lemma inv_distribHaarChar_eq_relIndex_div (L : AddSubgroup A) (hL_open : IsOpen 
   have h_pos : 0 < (addHaar (L : Set A)).toReal :=
     toReal_pos (hL_open.measure_ne_zero addHaar ⟨0, L.zero_mem⟩) hL_compact.measure_ne_top
   -- Divide `h_L` by `h_gL`: the measures cancel.
-  rw [← mul_div_mul_right _ _ (right_ne_zero_of_mul (h_L.trans_ne h_pos.ne')), h_L, h_gL, mul_comm,
-    div_mul_cancel_left₀ h_pos.ne']
+  grind
 
 variable [MeasurableSpace B] [BorelSpace B] [MeasurableSpace A] [BorelSpace A]
 
@@ -395,7 +392,7 @@ lemma genIndex_star [hR : IsAdelic R] (a : A) : genIndex (star a) = genIndex a :
   have h_map (b : Aˣ) : σ • star b • L = b • L := AddSubgroup.ext fun x ↦ by
     simpa [L, σ, mem_smul_pointwise_iff_exists, Units.smul_def] using
       ⟨fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, h⟩,
-        fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, by rwa [star_star]⟩⟩
+        fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, by simp_all⟩⟩
   simp only [← coe_star, genIndex_eq_relIndex_div L hR.isOpen_isCompact.1 hR.isOpen_isCompact.2]
   rw [← relIndex_pointwise_smul σ (star a • L), ← relIndex_pointwise_smul σ L, h_map,
     show σ • L = L by simpa using h_map 1]

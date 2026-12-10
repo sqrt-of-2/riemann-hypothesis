@@ -225,15 +225,15 @@ lemma flenstedJensen_shift_eq_conj (hl : l.HasGap h) {u : Matrix n n ℂ}
     l.flenstedJensen 1 ((1 - u) * X)ᴴ = conj (l.flenstedJensen 1 X) := by
   have h_det : (1 - u).det ≠ 0 ∧ X.det ≠ 0 := by simpa [det_mul] using huX.det_ne_zero
   have hu_mem : 1 - u ∈ blockDiagAlg ε := mem_blockDiagAlg.2 fun i j hij ↦ by
-    simp [one_apply_ne (show i ≠ j by rintro rfl; exact hij rfl), hu i j (by tauto)]
+    simp [one_apply_ne (show i ≠ j by grind), hu i j (by simp_all)]
   have hu_borel : IsBorelMatrix l (1 - u) := ⟨fun i j hij ↦ by
-    simp [one_apply_ne (show i ≠ j by rintro rfl; exact lt_irrefl _ hij),
+    simp [one_apply_ne (show i ≠ j by grind),
       hu i j fun h' ↦ lt_asymm hij h'.1], h_det.1⟩
   rw [← conj_flenstedJensen_one]
   congr 1
   -- The triangular factor has diagonal entries 1, so its character is trivial.
   have h := flenstedJensen_triangular_mul_mul_triangular hl hu_mem hu_borel (b := 1)
-    (one_mem _) ⟨blockTriangular_one, by simp⟩ hX (by simpa using huX)
+    (one_mem _) ⟨blockTriangular_one, by simp⟩ hX (by grind)
   simpa [diagChar, show ∀ i, u i i = 0 from fun i ↦ hu i i (by simp)] using h
 
 /-- If `‖u‖ ≤ ‖X‖`, then `‖X - u - u * X‖ ≤ ‖X‖ + ‖X‖ + ‖X‖ * ‖X‖`. -/
@@ -250,10 +250,7 @@ private lemma norm_one_sub_mul_mul_one_sub_sub_one_le {g u v : Matrix n n ℂ}
   let m : Matrix n n ℂ := X - u - u * X
   have hX_nonneg : 0 ≤ ‖X‖ := norm_nonneg X
   have hm : ‖m‖ ≤ ‖X‖ + ‖X‖ + ‖X‖ * ‖X‖ := norm_sub_sub_mul_le hu
-  have h_eq : (1 - u) * g * (1 - v) - 1 = m - v - m * v := by
-    have hgX : g = 1 + X := by simp [X]
-    simp only [m, hgX]
-    noncomm_ring
+  have h_eq : (1 - u) * g * (1 - v) - 1 = m - v - m * v := by grind
   rw [h_eq]
   have := norm_sub_le_of_le (norm_sub_le_of_le hm hv) (norm_mul_le_of_le hm hv)
   linarith [mul_le_mul_of_nonneg_right hg hX_nonneg,
@@ -284,7 +281,7 @@ private lemma norm_lie_one_sub_mul_mul_one_sub_sub_le {P g u v : Matrix n n ℂ}
   have h_eq : ⁅P, (1 - u) * g * (1 - v) - 1⁆ - (A - B - C) = -(G + m * C - (G + B - A) * v) := by
     have hgX : g = 1 + X := by simp [X]
     simp only [G, m, A, B, C, hgX, lie_def]
-    noncomm_ring
+    grind
   rw [h_eq, norm_neg]
   have := norm_sub_le_of_le (norm_add_le_of_le hG (norm_mul_le_of_le hm hPv))
     (norm_mul_le_of_le (norm_sub_le_of_le (norm_add_le_of_le hG hPu) (le_refl ‖A‖)) hv)
@@ -373,7 +370,7 @@ private lemma exists_trace_lie_sq_sub_two_mul_offDiag (g : USign ε)
   · simp [V, s, hg_star, hP_star, blockDiagPart_eq, hsP.eq, trace_mul_comm P,
       ← ofReal_pow, A, X, trace_mul_comm s, signMatrix_mul_self, ← mul_assoc s s,
       mul_sub, sub_mul, ← trace_star_mul_self_eq_norm_sq]
-    ring_nf
+    grind
   · rw [norm_neg, smul_mul_assoc, trace_smul, norm_smul, Real.norm_of_nonneg (by norm_num)]
     have hV' : ‖V‖ ≤ 1 := hV.trans (by linarith)
     have h_inner : ‖((V * (A * V + A) + A * V) * (s * A * s)).trace‖ ≤
@@ -551,7 +548,7 @@ lemma exists_principalMinor_eq_exp (hl : l.HasGap h) (g : USign ε)
   have h_det : cexp (logOneAdd (y - 1)).trace = cexp (logOneAdd X).trace := by
     have h_det_y : (1 + (y - 1)).det = (1 + X).det := by
       have h : principalMinor y ⊤ = principalMinor (g : Matrix n n ℂ) ⊤ :=
-        principalMinor_one_sub_lowerMask_mul_mul hl X g ⊤ (by tauto)
+        principalMinor_one_sub_lowerMask_mul_mul hl X g ⊤ (by simp)
       simpa [principalMinor_of_forall, X] using h
     rw [← det_one_add_eq_exp_trace_logOneAdd (hy_near.trans hX_four), h_det_y,
       det_one_add_eq_exp_trace_logOneAdd hX_half]

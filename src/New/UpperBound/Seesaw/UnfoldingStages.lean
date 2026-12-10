@@ -456,7 +456,7 @@ lemma mul_constTermAtStringMap_unipotent_mul {Y' : Grading V' N X' (s - 1)} (h_o
     Y.hasDegreeGe_two_of_odd h_odd hn
   simp [constTermAtStringMap, homBicharacter_eq, hW.unipotent_mul_constTerm
     Y'.gradeOf_stringReversal (u := ⟨n, Y.unipotent_le_besselGroup hn⟩) h_deg
-    (Y.hasDegreeGe_neg_one_stringMap.mul h_deg (by omega))]
+    (Y.hasDegreeGe_neg_one_stringMap.mul h_deg (by lia))]
 
 /-- Let `D` be data for the two consecutive lifts `Y → Y' → Y''`. Let `n` be a unipotent element of
 U(V'), with matrix `V'.ratCoordMatrix n` in rational coordinates, and put `T = Y.stringMap Y'`,
@@ -638,7 +638,7 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
   have h_fix_levi (r : Y'.besselGroup) :
       (stdSpace E X).Γ.FixesLeft fun x ↦ F (ι₀ x) r := fun γ hγ x ↦ by
     have h := h_fix_left r (ι₀ γ) (Y.inclX_mem_ratBessel hγ) (ι₀ x)
-    rwa [← map_mul] at h
+    simp_all
   -- for odd `s` the characters of `W` and of the kernel cancel on unipotent elements
   have h_unip (r : Y'.besselGroup) (n : G E ε) (hn : n ∈ Y.unipotent) (x : G E 1) :
       F (⟨n, Y.unipotent_le_besselGroup hn⟩ * ι₀ x) r = F (ι₀ x) r := by
@@ -724,7 +724,7 @@ noncomputable def unfoldStageOn :
   | 0, _ => (D.gradingY 0).sourceFn t φ.val
   | k + 1, hk => fun γ ↦
     (D.gradingY k).unfoldStep (D.gradingY (k + 1) hk) (rankTwist (D.chainChar ϑ (k + 1)))
-      (movedDatum ϑ ξ y k) (unfoldStageOn k (by omega)) (γ.val * (ξ (k + 1), y (k + 1)))
+      (movedDatum ϑ ξ y k) (unfoldStageOn k (by lia)) (γ.val * (ξ (k + 1), y (k + 1)))
 
 /-- The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. -/
 noncomputable def unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ}
@@ -739,7 +739,7 @@ unfolding is `γ ↦ 𝒲_{k+1} (γ g_{k+1})`, where `𝒲_{k+1}` is `unfoldStag
 lemma unfoldStageOn_succ (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1)
     (γ : (D.gradingY (k + 1) hk).besselGroup) :
     unfoldStageOn ϑ t φ ξ y (k + 1) hk γ =
-      unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) hk) (γ.val * (ξ (k + 1), y (k + 1))) :=
+      unfoldStage ϑ t φ ξ y k (by lia) (D.gradingY (k + 1) hk) (γ.val * (ξ (k + 1), y (k + 1))) :=
   rfl
 
 /-- For `k < l`, the function `unfoldStageOn` on `R_k` does not change when the points `ξ l` and
@@ -750,8 +750,8 @@ lemma unfoldStageOn_update {l : ℕ} (a : GInf D.E (D.signsY l)) (b : Gf D.E (D.
   induction k with
   | zero => rfl
   | succ k ih =>
-    simp only [unfoldStageOn, movedDatum, ih _ (by omega), update_of_ne hkl.ne,
-      update_of_ne (by omega : k ≠ l)]
+    simp only [unfoldStageOn, movedDatum, ih _ (by lia), update_of_ne hkl.ne,
+      update_of_ne (by lia : k ≠ l)]
 
 /-- The function `𝒲_{k+1}` (`unfoldStage`) depends only on the outer variables `g_j = (ξ j, y j)`
 for `j ≤ k`: changing `ξ` and `y` at an index `l > k` does not change it. -/
@@ -768,7 +768,7 @@ lemma isEquivariant_unfoldStageOn (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     (D.gradingY k hk).IsEquivariant (unfoldStageOn ϑ t φ ξ y k hk) := by
   induction k with
   | zero => exact (D.gradingY 0).isEquivariant_sourceFn (by simp) t φ.val
-  | succ k ih => exact isEquivariant_unfoldStep (ih (by omega)) rfl (ξ (k + 1), y (k + 1))
+  | succ k ih => exact isEquivariant_unfoldStep (ih (by lia)) rfl (ξ (k + 1), y (k + 1))
 
 section
 
@@ -934,13 +934,13 @@ lemma exists_unfoldStageOn_even_eq_sourceFn (t : (WeylIndex (D.X 0) D.columnCoun
   induction i with
   | zero => exact ⟨t, fun _ _ _ ↦ rfl⟩
   | succ i ih =>
-    choose l hl using ih (by omega)
+    choose l hl using ih (by lia)
     choose l'' hl'' using exists_unfoldStage_eq_algFormCoeff_of_sourceFn ξ i
-      (show 2 * i < 2 * D.ϱ + 1 by omega) _ (dite_eq_left (by omega)) (ξ (2 * i + 2)) l
+      (show 2 * i < 2 * D.ϱ + 1 by lia) _ (dite_eq_left (by lia)) (ξ (2 * i + 2)) l
     -- The function is equivariant for the unipotent character (`IsEquivariant`), so it is
     -- determined by its values on the image of U(X_{2i+2}) under `inclX`.
     exact ⟨l'', fun ϑ φ y ↦ (isEquivariant_unfoldStageOn ϑ t φ ξ y _ hi).eq_sourceFn
-      ⟨D.ϱ - (i + 1), by omega⟩ (hl'' ϑ t φ y _ (hl ϑ φ y))⟩
+      ⟨D.ϱ - (i + 1), by lia⟩ (hl'' ϑ t φ y _ (hl ϑ φ y))⟩
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
 seal Finset.univ in
@@ -1002,7 +1002,7 @@ lemma doubleLiftEvalY_inclXFin (i : ℕ) (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) (
       (R : DoubleLiftData (D.X (2 * i + 1 + 1)) q
         (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY _ hi)),
       D.doubleLiftEvalY i = R.finEval ∧ R.embX (1, u) = (1, u) :=
-    ⟨_, _, _, _, dite_eq_left (by omega), rfl⟩
+    ⟨_, _, _, _, dite_eq_left (by lia), rfl⟩
   -- `using!`: the two index types `2 * i + 1 + 1` and `2 * i + 2` agree only after unfolding.
   simpa only [hR, MonoidHom.map_one, Prod.mk_one_one, one_apply_eq_self] using!
     R.finEval_arrowProduct_equivariant 1 b (g := 1) (g' := 1) h_emb Φ Φ'
@@ -1082,7 +1082,7 @@ lemma valued_twistIdele (w : FinPlace D.E) :
   have h_val : Valued.v ((twistIdele ϑ).val w) * Valued.v (D.chosenIdele.val w) =
       Valued.v (𝔪.generator.val w) := by
     rw [← h_mul, ← map_mul]
-    rfl
+    simp
   rw [valued_chosenIdele, valued_generator, h_mult, Nat.cast_add, neg_add, WithZero.exp_add,
     mul_comm, mul_right_inj' WithZero.exp_ne_zero] at h_val
   split_ifs at h_val ⊢ with hw <;> simp [h_val]
@@ -1135,16 +1135,16 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
     (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
     (hx : x⁻¹ * ((D.gradingY (2 * j + 1 + 1) hj).inclXFin
       (scalarFin (D.X (2 * j + 1 + 1)) (D.scalingGenerator w)) * x) ∈ levelY ϑ (2 * j + 1 + 1)) :
-    unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
+    unfoldStage ϑ t φ ξ y (2 * j + 1) (by lia) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
       0 := by
   -- Take `(a, x)` as the outer variable: the function is a coefficient of a chain of lifts of `φ`.
   let y' : ∀ k : ℕ, Gf D.E (D.Y k) := update y (2 * j + 1 + 1) x
   let ξ' : ∀ k : ℕ, GInf D.E (D.signsY k) := update ξ (2 * j + 1 + 1) a
   choose l hl using exists_unfoldStageOn_even_eq_sourceFn t ξ' (j + 1) hj
   have h_succ : unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj γ =
-      unfoldStage ϑ t φ ξ' y' (2 * j + 1) (by omega) (D.gradingY _ hj) (γ.val * (a, x)) := by
+      unfoldStage ϑ t φ ξ' y' (2 * j + 1) (by lia) (D.gradingY _ hj) (γ.val * (a, x)) := by
     simp only [unfoldStageOn_succ, ξ', y', update_self]
-  have value : unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY _ hj) (γ.val * (a, x)) =
+  have value : unfoldStage ϑ t φ ξ y (2 * j + 1) (by lia) (D.gradingY _ hj) (γ.val * (a, x)) =
       (D.gradingY _ hj).sourceFn l
         (doubleLiftChain (D.liftKernel ϑ) (evaluatedDatum ϑ y') (j + 1) φ.val) γ := by
     rw [← unfoldStage_update ϑ t φ ξ y a x _ _ (Nat.lt_add_one _), ← h_succ]
@@ -1164,7 +1164,7 @@ lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ +
       D.ideleA.val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
   have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).SpansLattice D.ideleA D.piNIdele
       (divStar D.ideleA ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
-    rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by have := D.m_eq_two_mul_varrho_add_two; omega]
+    rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by grind]
     exact D.spansLattice_gradingY j hj
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
     D.isSplitSquarefree_piNIdele rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
@@ -1191,7 +1191,7 @@ lemma unfoldStage_eq_zero_of_latticeSplitsAt (ϑ : D.TameChar)
     (γ : (D.gradingY (2 * j + 1 + 1) hj).besselGroup)
     (a : GInf D.E (D.signsY (2 * j + 1 + 1))) {x : Gf D.E (D.Y (2 * j + 1 + 1))}
     (hx : (D.gradingY (2 * j + 1 + 1) hj).LatticeSplitsAt w x) :
-    unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
+    unfoldStage ϑ t φ ξ y (2 * j + 1) (by lia) (D.gradingY (2 * j + 1 + 1) hj) (γ.val * (a, x)) =
       0 := by
   obtain ⟨hz_int, hz_off⟩ := D.isScalingAt_scalingGenerator w
   have hw_ne : star w.val ≠ w.val := fun h ↦
@@ -1263,7 +1263,7 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
     (hφ : φ ∈ D.ramifiedSourceForms)
     (hy₀ : y 0 ∈ D.chosenLevel) (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1)
     (a : GInf D.E (D.signsY (k + 1))) (x : Gf D.E (D.Y (k + 1)))
-    (h_ne : unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) hk) (a, x) ≠ 0)
+    (h_ne : unfoldStage ϑ t φ ξ y k (by lia) (D.gradingY (k + 1) hk) (a, x) ≠ 0)
     {r' : Gf D.E (D.Y (k + 1))} (hr' : r' ∈ (D.gradingY (k + 1) hk).besselFin)
     (h_graded' : (D.gradingY (k + 1) hk).IsGraded ((D.spaceY (k + 1)).lattice (r' * x))) :
     (D.gradingY (k + 1) hk).HasLatticeBounds (twistIdele ϑ).val (k + 1) (r' * x) := by
@@ -1271,7 +1271,7 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
   -- At some point `γ g_k` the function of the previous stage and the partial theta sum are both
   -- non-zero. The orbit of this point has a graded lattice with the bounds for `k`.
   obtain ⟨γ, hγ⟩ : ∃ γ : (D.gradingY k).besselGroup,
-      unfoldStageOn ϑ t φ ξ y k (by omega) γ *
+      unfoldStageOn ϑ t φ ξ y k (by lia) γ *
         (D.gradingY k).constTermAtStringMap (D.gradingY (k + 1) hk)
           (rankTwist (D.chainChar ϑ (k + 1))) (movedDatum ϑ ξ y k) γ.val (a, x) ≠ 0 :=
     exists_ne_zero_of_integral_ne_zero h_ne
@@ -1285,7 +1285,7 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
       -- `unfoldStageOn` at stage `k + 1` is a value of `𝒲_{k+1}`, so the induction hypothesis
       -- applies to every graded lattice in the orbit.
       let g : New.G D.E (D.signsY (k + 1)) := γ.val * (ξ (k + 1), y (k + 1))
-      have h_prev : unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) (by omega)) g ≠ 0 :=
+      have h_prev : unfoldStage ϑ t φ ξ y k (by lia) (D.gradingY (k + 1) (by lia)) g ≠ 0 :=
         left_ne_zero_of_mul hγ
       exact .of_forall fun r ↦ ih k .refl _ g.1 g.2 h_prev
   have term_ne : (D.gradingY k).constTermAtStringMap (D.gradingY (k + 1) hk)
@@ -1296,11 +1296,11 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
       (γ.val * (ξ k, y k)) a x h_orbit term_ne hr' h_graded'
   · exact h_bounds'
   -- Otherwise the lattice splits at a place above `π_N`, where ramification makes `𝒲_j` vanish.
-  obtain ⟨j, rfl⟩ : Odd k := ⟨k / 2, h_odd.elim (by omega)⟩
+  obtain ⟨j, rfl⟩ : Odd k := ⟨k / 2, h_odd.elim (by lia)⟩
   let r₀ : (D.gradingY (2 * j + 1 + 1) hk).besselGroup := ⟨(1, r'), hr'⟩
-  have h_zero : unfoldStage ϑ t φ ξ y (2 * j + 1) (by omega) (D.gradingY (2 * j + 1 + 1) hk)
+  have h_zero : unfoldStage ϑ t φ ξ y (2 * j + 1) (by lia) (D.gradingY (2 * j + 1 + 1) hk)
       (a, x) = 0 := by
     simpa [r₀] using unfoldStage_eq_zero_of_latticeSplitsAt ϑ t φ ξ y hφ j hk ⟨w, hw⟩ r₀⁻¹ a h_split
-  exact absurd h_zero h_ne
+  simp_all
 
 end New.Data

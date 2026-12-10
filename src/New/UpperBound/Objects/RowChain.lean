@@ -164,7 +164,7 @@ lemma mem_parabolic_of_mem_lastResidueLevel {g : LevelReductionsY ϑ D.m}
   | inl x =>
     rw [h_one x]
     exact one_mem _
-  | inr x => exact h_tri x
+  | inr x => simp_all
 
 /-- The level J_m on the last space Y_m of the chain: the elements of K₀ = `New.stdLevel` that are 1
 modulo the chosen places above p₀, p₁ and block upper triangular modulo each place of Q. -/
@@ -487,7 +487,7 @@ lemma lowerChain_principalRep (s : D.chosenGL) (y : D.principalForms (D.spaceY 0
       (g x).val.BlockTriangular (blockNumber D.m) := by
     -- An entry below the diagonal blocks lies off the diagonal, in a row outside block 0.
     intro a b hab
-    rw [h_row x a b (Fin.ne_zero_of_lt hab), ite_eq_right fun h_eq : a = b ↦ hab.ne (by rw [h_eq])]
+    grind
   have h_block (x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex)
       (l : Fin D.m) : (g x).val.toSquareBlock (blockNumber D.m) l.succ = 1 := by
     simp +contextual [← ext_iff, Matrix.one_apply, toSquareBlock_def, h_row]
@@ -498,7 +498,7 @@ lemma lowerChain_principalRep (s : D.chosenGL) (y : D.principalForms (D.spaceY 0
     simp [h_block]
   refine Eq.symm ((algFormRep_lowerChain ϑ s y (firstBlockLift ϑ s) g (reduceFamily_liftResidue g)
     h_tri h_first).trans ?_)
-  rw [h_scalar, one_smul]
+  simp_all
 
 end New.Data
 

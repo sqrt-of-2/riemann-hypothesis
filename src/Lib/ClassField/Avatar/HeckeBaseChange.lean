@@ -164,8 +164,7 @@ theorem L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν
     by_cases hv : v ∈ S.conjClosure
     · rw [Set.indicator_of_notMem (not_not.mpr hv),
         Set.indicator_of_notMem (not_not.mpr (hv_star.mpr hv))]
-    · obtain ⟨hv_out, hv_star_out⟩ : v ∉ S ∧ star v ∉ S := by
-        simpa [not_or] using hv
+    · obtain ⟨hv_out, hv_star_out⟩ : v ∉ S ∧ star v ∉ S := by simp_all
       rw [Set.indicator_of_mem hv, Set.indicator_of_mem (mt hv_star.mp hv)]
       simpa [HeckeChar.atUniformizer] using
         (h.atUniformizer_star (hS v hv_out) (hS (star v) hv_star_out)).symm
@@ -177,7 +176,7 @@ theorem L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν
       fun v : FinPlace E ↦ Complex.log (1 + -(c v * (v.q : ℂ) ^ (-s : ℂ)))
   unfold AutChar.L eulerProd
   simp only [h_coeff, h_sum]
-  rfl
+  grind
 
 include hψ_w hψ_star
 
@@ -448,7 +447,7 @@ lemma Variety.exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHecke
     ext
     rw [← map_pow, coeff_mul_C]
     simp +contextual [coeff_heckePoly, c, apply_ite, pow_sub₀, field]
-  · simpa [θ_val] using μ_frob s hs
+  · simp_all
 
 end HeckeTwist
 

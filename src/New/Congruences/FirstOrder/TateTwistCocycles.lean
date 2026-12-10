@@ -174,7 +174,7 @@ lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
       ⟨_, ⟨vℓ, rfl⟩, rel, fun y hy ↦ by simp [rel, h_zero y hy], rfl⟩
   -- Conjugating by s transports the cocycle value by a unit, so zero is detected on either side.
   exact ((Group.isUnit s).map (tateTwist ℓ E O e)).smul_eq_zero.mp <|
-    (cocycle_conj_eq_smul h_coc (γ := s) (g := g) (by rw [h_one, one_smul])).symm.trans h_conj
+    (cocycle_conj_eq_smul h_coc (γ := s) (g := g) (by simp_all)).symm.trans h_conj
 
 variable [Fintype J] [LinearOrder J] {ν : ℕ} {w : J → FinPlace E} {τ φ : J → Gal(Ω/E)} {t : ℕ}
   {g₀ : Gal(Ω/E)} {h c : ℕ} {e : Fin t} {ty : J →o {k : Fin t // 0 < k.val}}

@@ -385,7 +385,7 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
         (2 ^ (𝔰.k * numInfPlaces E) *
           (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
       grw [pairingBoundConst_le_mul]
-      exact le_of_eq (by ring)
+      grind
     _ ≤ 2 * S.tailScale ^ 2 * S.unipotentCovolume ^ 2 * S.mainSecondMoment := by
       grw [two_pow_mul_pairCountScale_mul_le, IsAdmissible.scaledSiegelConst_le, h_small]
       exact le_of_eq (by field)
@@ -411,8 +411,7 @@ lemma prod_pairingBoundSq_le [S.IsAdmissible] (h_one_le : 1 ≤ S.termDiscNorm �
   have h_const : 0 ≤ S.mainSecondMoment /
     (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) :=
     div_nonneg mainSecondMoment_nonneg (mul_nonneg pairCountScale_pos.le (by positivity))
-  have h_exponent : 𝔰.k ≤ 10 ^ 5 * 𝔰.n ^ 4 + (𝔰.k - 1) := by
-    grind [Nat.pow_pos (n := 4) 𝔰.ϱ.succ_pos]
+  have h_exponent : 𝔰.k ≤ 10 ^ 5 * 𝔰.n ^ 4 + (𝔰.k - 1) := by grind
   calc
     _ ≤ (S.unipotentCovolume * S.tailScale ^ 2 / 2) ^ 2 *
         (S.mainSecondMoment / (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) /

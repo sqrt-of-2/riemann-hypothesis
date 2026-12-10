@@ -109,7 +109,7 @@ lemma New.induction_on_double {V : Type*} [SeminormedAddCommGroup V] [NormedSpac
   induction z using (measure fun z : V ↦ ⌊‖z‖ / r⌋₊).wf.induction with
   | h z ih =>
     by_cases hz : ‖z‖ < r
-    · exact h_small z hz
+    · simp_all
     · have h := h_double _ (ih _ (floor_norm_half_div_lt hr hz))
       rwa [← two_smul ℝ, smul_smul, mul_inv_cancel₀ two_ne_zero, one_smul] at h
 
@@ -179,8 +179,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
   -- Near `0`, `σ` is `exp g / Φ 0`, with `g` solving the logarithm of the doubling equation.
   let f (z : V) : ℂ := log (c z * Φ 0 (z + z) / Φ 0 z ^ 4)
   have hf : AnalyticAt ℂ f 0 := by
-    have h_an : AnalyticAt ℂ (fun z : V ↦ c z * Φ 0 (z + z) / Φ 0 z ^ 4) 0 := by
-      simpa only [add_zero] using c_an 0
+    have h_an : AnalyticAt ℂ (fun z : V ↦ c z * Φ 0 (z + z) / Φ 0 z ^ 4) 0 := by grind
     exact h_an.clog (by simp [c_zero, Φ_zero])
   obtain ⟨g, q, hg, hg_double⟩ := exists_analyticAt_double_eq hf
   obtain ⟨r, hr, h_small⟩ : ∃ r > 0, ∀ ⦃z : V⦄, ‖z‖ < r →
@@ -196,8 +195,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
       div_ne_zero (mul_ne_zero (c_ne z) h_ne₂) (pow_ne_zero 4 h_ne)
     rw [h_double, exp_add, exp_add, show f z = log (c z * Φ 0 (z + z) / Φ 0 z ^ 4) from rfl,
       exp_log h_arg, div_pow, ← Nat.cast_ofNat (n := 4), exp_natCast_mul]
-    field_simp [h_ne, h_ne₂]
-    exact mul_comm _ _
+    grind
   suffices σ_spec : ∀ z : V, σ z ≠ 0 ∧ AnalyticAt ℂ (σ * Φ z) z from
     ⟨σ, q, fun z ↦ (σ_spec z).1, fun z ↦ (σ_spec z).2, σ_double⟩
   refine induction_on_double hr (fun z hz ↦ ?_) fun x ⟨h_ne, h_an⟩ ↦ ?_
@@ -205,7 +203,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
     obtain ⟨h_ne, hg_an, -⟩ := h_small hz
     have h_an : AnalyticAt ℂ (fun y : V ↦ exp (g y) / (Φ 0 y / Φ z y)) z :=
       hg_an.cexp.div (Φ_an z) (div_ne_zero h_ne (Φ_ne z).self_of_nhds)
-    refine ⟨by rw [hσ z hz]; exact div_ne_zero (exp_ne_zero _) h_ne, h_an.congr ?_⟩
+    refine ⟨by simp_all, h_an.congr ?_⟩
     filter_upwards [tendsto_norm (gt_mem_nhds hz)] with y (hy : ‖y‖ < r)
     rw [Pi.mul_apply, hσ y hy, div_div_eq_mul_div, div_mul_eq_mul_div]
   · exact ne_zero_and_analyticAt_mul_double (Φ_ne x) (c_ne x) (c_an x) σ_double h_ne h_an
@@ -290,7 +288,7 @@ private lemma exists_linear_logDeriv_of_periodic :
       (((W_an 0).differentiableAt.inv (W_ne 0)).smul
         ((W_an 0).fderiv.differentiableAt.clm_comp (differentiableAt_const _)))
       (a := (2 : ℂ)) (by simp) (fun x ↦ by simpa only [two_smul] using P_double x)
-  exact ⟨fderiv ℂ P 0, fun x y ↦ by simpa only [← P_lin] using hP x y⟩
+  exact ⟨fderiv ℂ P 0, fun x y ↦ by simp_all⟩
 
 end PeriodicDoubling
 
@@ -313,12 +311,12 @@ private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [Norm
   refine (hasFDerivAt_comp_add_left x).1 ?_
   have g_add (y : V) : g (x + y) = g x ^ 2 * (W (x, y) * (W (l + x, y) * g (x - y))⁻¹) := by
     field_simp [W_ne, g_ne]
-    linear_combination h_eq x y
+    grind
   have g_sub : HasFDerivAt (fun y : V ↦ g (x - y)) (-fderiv ℂ g 0) x := by
     have g_zero : HasFDerivAt g (fderiv ℂ g 0) (x - x) := by
       simpa only [sub_self] using g_diff.hasFDerivAt
     exact (g_zero.comp x ((hasFDerivAt_id x).const_sub x)).congr_fderiv
-      ((ContinuousLinearMap.comp_neg _ _).trans (by rw [ContinuousLinearMap.comp_id]))
+      ((ContinuousLinearMap.comp_neg _ _).trans (by simp))
   have T_add : T (l + x, x) = T (l, 0) + T (x, x) := by rw [← map_add, Prod.mk_add_mk, zero_add]
   have h_inv := (hasDerivAt_inv (mul_ne_zero (W_ne _) (g_ne _))).comp_hasFDerivAt x
     ((hT (l + x) x).mul g_sub)
@@ -379,8 +377,7 @@ private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {
   · have h_four : σ l ^ 4 = exp (B l l) ^ 2 * σ 0 ^ 4 :=
       New.pow_four_eq_mul_of_double_eq σ_ne σ_double σ_add hl
     refine norm_eq_one_of_pow_eq_one ?_ four_ne_zero
-    rw [div_pow, div_pow, h_four, exp_half (B l l)]
-    field_simp [σ_ne]
+    grind
   · have h_form : Real.pi * I * B.riemannForm m l = (B m l - B l m) / 2 := by
       apply Complex.ext
       · simp only [mul_re, ofReal_re, I_re, mul_zero, ofReal_im, I_im, mul_one, sub_self, zero_mul,
@@ -412,9 +409,7 @@ private lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
       ((h_theta.hasFieldCoords 0).smul (exp_ne_zero _).isUnit) (N.exists_landsIn _))
   exact ContinuousLinearMap.toSpanSingleton_inj.1
     (u.linear_ext fun t : ℂ ↦ by
-      rw [ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.toSpanSingleton_apply,
-        smul_zero]
-      exact h_line t)
+      simp_all)
 
 /-- If `σ` has no zero, `σ * Φ z` is analytic at every `z`, `Φ z z = 1` with `Φ z` nonzero near
 `z`, and `C x y * Φ (a - b) (x - y) * Φ (a + b) (x + y) / (Φ a x * Φ b y) ^ 2` is analytic at
@@ -604,7 +599,7 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
       AnalyticAt ℂ (fun w : V ↦ N.transition (J (e w)) j (.of ℂ) (e w).1 / Φ (e z) (e w)) z :=
     (h_hol z (hN.isLinearSystem.isRegularOn_transition ..) (hJ _)).2.congr
       ((Φ_ne z).mono fun _ h ↦ ((h_lifts _).2 j h.isUnit).trans
-        (by dsimp only [Φ]; rw [Ring.inverse_eq_inv', div_eq_mul_inv]))
+        (by grind))
   -- `C x y` is the value of the frame at `(x, y)`; in the fixed charts at `(a, b)` it is analytic.
   choose C hC using fun x y : ComplexPoint A ↦ hw.2 _ _ _ (h_in (x := x) (y := y))
   have h_inv {u v : ComplexPoint A} (hv : LandsIn v.1 (N.opens (J u))) :
@@ -637,13 +632,7 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
         w (fun _ ↦ (J (e z.1), J (e z.2)), J (e z.1 + e z.2), J (e z.1 - e z.2)) (.of ℂ)
           (lift (e z.1) (e z.2)).1) / C 0 0 = _
     rw [hp_comp, hs_comp, hadd_comp, hsub_comp, h_inv hz1, h_inv hz2, ← hC]
-    change (((Φ (e a) (e z.1))⁻¹ * (Φ (e b) (e z.2))⁻¹) *
-        ((Φ (e a) (e z.1))⁻¹ * (Φ (e b) (e z.2))⁻¹) *
-        (Φ (e a + e b) (e z.1 + e z.2) * Φ (e a - e b) (e z.1 - e z.2)) *
-        (C (e z.1) (e z.2) : ℂ)) / C 0 0 = _
-    rw [← map_add e a b, ← map_add e z.1 z.2, ← map_sub e a b, ← map_sub e z.1 z.2]
-    simp only [div_eq_mul_inv]
-    ring
+    grind
   -- This gives a trivialisation `σ` whose factor of automorphy comes from Appell–Humbert data.
   obtain ⟨σ, B, σ_ne, σ_an, σ_add, h_data⟩ :=
     exists_isAppellHumbert_of_analyticAt (C := fun x y ↦ C x y / C 0 0) hL Φ_self Φ_ne
@@ -656,7 +645,7 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
         (((σ_an z).mul (h_coord j z)).congr ((Φ_ne z).mono fun w hw ↦ ?_)).differentiableAt,
       fun l hl z ↦ ?_⟩
     · dsimp only [θ, Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
-      rw [mul_div_assoc', mul_right_comm, mul_div_cancel_right₀ _ hw]
+      grind
     · dsimp only [θ, χ, Pi.smul_apply, smul_eq_mul]
       rw [σ_add l hl z, map_add e z l, hL l hl, add_zero, exp_add, mul_comm (exp (B l z)),
         ← mul_assoc (σ l / σ 0 / _), div_mul_cancel₀ _ (exp_ne_zero (B l l / 2))]

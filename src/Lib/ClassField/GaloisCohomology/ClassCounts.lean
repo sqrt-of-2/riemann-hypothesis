@@ -141,7 +141,7 @@ theorem map_inf_vanishingAt_eq_map {H : Type*} [AddGroup H] (π : Z1 ρ →+ H)
   obtain ⟨b, hb, hzb⟩ := exists_sub_mem_B1_apply_eq_zero hγ hζ hρ z
   have hπb : π b = 0 := AddMonoidHom.mem_ker.1 (hπ ▸ hb)
   exact ⟨z - b, AddSubgroup.mem_inf.2 ⟨W.sub_mem hz (hBW hb), hzb⟩, by
-    rw [map_sub, hπb, sub_zero]⟩
+    simp_all⟩
 
 /-- Let `γ` act by a scalar `ζ` with `ζ - 1` a unit, and let `π` be an `R`-linear map on the
 cocycles with kernel `B¹`. For a submodule `W` of cocycles containing `B¹`, the members of `W` that
@@ -232,7 +232,7 @@ theorem classMap_surjective : Function.Surjective A.classMap := by
   refine (explicitH1AddEquivContinuousCohomology Γ A).surjective.comp <|
     (QuotientAddGroup.mk'_surjective _).comp fun z ↦ ⟨⟨z, ?_⟩, rfl⟩
   rw [← Submodule.mem_toAddSubgroup, A.Z1_toAddSubgroup]
-  exact z.property
+  simp
 
 /-- A continuous 1-cocycle has class `0` in `continuousCohomology 1` exactly when it is a
 coboundary. -/

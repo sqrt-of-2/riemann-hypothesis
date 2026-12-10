@@ -812,7 +812,7 @@ lemma exists_hasLocalBounds_of_isCutBessel :
     rw [integral_Φ]
     refine ⟨Φ_integrable, fun ξ_zero ↦ ?_, fun ξ_unit ↦ ?_⟩
     · have ω_eq : ω = 1 := funext fun x ↦ by simp [ω, ξ_zero, wave]
-      rw [ω_eq, J_floor hi]
+      simp_all
     · exact (le_mul_of_one_le_left (norm_nonneg _) one_le_card).trans
         (hF.norm_floorForm_wave_le hi p q ξ_unit.unit)
   · -- The top form is a Gram form, so it is positive semidefinite.

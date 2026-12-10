@@ -86,7 +86,7 @@ lemma norm_primeNorm (hp : chiK d p ≠ 1) : ‖(primeNorm d p : ℂ_[p])‖ = �
   obtain ⟨rfl, h_ram⟩ | ⟨hd, h_split | h_inert⟩ := chiK_cases d p
   · rw [← norm_pow, piPrime_sq_of_ramified rfl, norm_neg, primeNorm, h_ram,
       ite_eq_right (by norm_num)]
-  · exact absurd h_split hp
+  · simp_all
   · rw [piPrime, ite_eq_right hd, map_natCast, primeNorm, ite_eq_left h_inert, Nat.cast_pow,
       norm_pow]
 
@@ -125,7 +125,7 @@ lemma norm_piPrime_le_norm_natCast {n : ℕ} (hn_ne : n ≠ 0) (hn : n < primeNo
     rw [piPrime, ite_eq_right hd, map_natCast, norm_p_eq_inv,
       norm_natCast_eq_inv_pow_padicValNat hn_ne]
     exact (pow_one _).symm.trans_le (pow_le_pow_of_le_one (by positivity) p.cast_inv_le_one h_val)
-  · have hn_lt : n < p := by rwa [primeNorm, ite_eq_right h_inert] at hn
+  · have hn_lt : n < p := by grind
     rw [(Nat.coprime_of_lt_prime hn_ne hn_lt hp).norm_natCast_eq_one]
     exact (norm_piPrime_lt_one d).le
 
@@ -139,7 +139,7 @@ lemma norm_piPrime_le_norm_mul_succ {k : ℕ} (hk : k + 2 < primeNorm d p) :
   · have h_coprime : p.Coprime (k + 2) := hp.coprime_iff_not_dvd.2
       fun h_dvd_succ ↦ hp.not_dvd_one ((Nat.dvd_add_right h_dvd).1 h_dvd_succ)
     rw [h_coprime.norm_natCast_eq_one, one_mul]
-    exact norm_piPrime_le_norm_natCast k.succ_ne_zero (by omega)
+    exact norm_piPrime_le_norm_natCast k.succ_ne_zero (by lia)
   · rw [(hp.coprime_iff_not_dvd.2 h_dvd).norm_natCast_eq_one, mul_one]
     exact norm_piPrime_le_norm_natCast (k + 1).succ_ne_zero hk
 
@@ -366,7 +366,7 @@ lemma norm_coeff_pow_taylorVia_translatedX_recursion_lt_one (hp : chiK d p = -1)
   calc _ = ‖coeff (p - 1) (d⁄dX (x ^ n * d⁄dX x))‖ := by
         simp only [hx, C.derivative_pow_mul_derivative_taylorVia_translatedX ιₚ n, map_add,
           coeff_smul, smul_eq_mul]
-    _ = ‖coeff p (x ^ n * d⁄dX x)‖ * ‖(p : ℂ_[p])‖ := by rw [h_deriv, norm_mul]
+    _ = ‖coeff p (x ^ n * d⁄dX x)‖ * ‖(p : ℂ_[p])‖ := by simp_all
     _ < 1 := (mul_le_of_le_one_left (norm_nonneg _) h_int).trans_lt (PadicComplex.norm_p_lt_one p)
 
 omit [PrimeSevenModEight d] in
@@ -426,7 +426,7 @@ lemma norm_coeff_pow_taylorVia_translatedX_lt_one (hp : chiK d p = -1) {m : ℕ}
   have hp_prime : p.Prime := Fact.out
   induction n using Nat.twoStepInduction with
   | zero => simp [coeff_one, Nat.sub_ne_zero_of_lt hp_prime.one_lt]
-  | one => simpa only [pow_one] using h_lt
+  | one => simp_all
   | more n ih₀ ih₁ =>
     exact C.norm_coeff_pow_taylorVia_translatedX_step_lt_one hp hp_eq hn
       (ih₀ (by omega)) (ih₁ (by omega))
@@ -445,7 +445,7 @@ lemma norm_coeff_taylorVia_translatedX_eq_one (hp : chiK d p = -1) :
   refine h_le.eq_of_not_lt fun h_lt ↦ ?_
   have h_last : ‖coeff (p - 1) (taylorVia ιₚ C.translatedX ^ m)‖ < 1 :=
     C.norm_coeff_pow_taylorVia_translatedX_lt_one hp hp_eq h_lt le_rfl
-  simp [show p - 1 = 2 * m by omega, C.coeff_two_mul_taylorVia_translatedX_pow m] at h_last
+  simp [show p - 1 = 2 * m by lia, C.coeff_two_mul_taylorVia_translatedX_pow m] at h_last
 
 end New.CMLattice
 

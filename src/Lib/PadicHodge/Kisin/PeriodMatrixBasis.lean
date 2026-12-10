@@ -109,10 +109,7 @@ lemma lifting_the_exponent {R : Type*} [CommRing R] {f : Ainf →+* R} (hf : Sur
   have h_geom : (x - 1) * s = x ^ n.divMaxPow p - 1 := by rw [hs, mul_geom_sum]
   have h_pow : x ^ n = (1 + (x - 1) * s) ^ p ^ padicValNat p n := by
     simp [h_geom, ← pow_mul, Nat.divMaxPow_mul_pow_padicValNat]
-  have h_eq : f (x ^ n - 1) = p ^ padicValNat p n * f (x - 1) * f (s + v * y) := by
-    calc f (x ^ n - 1) = (1 + f (x - 1) * f s) ^ p ^ padicValNat p n - 1 := by simp [h_pow]
-      _ = p ^ padicValNat p n * f (x - 1) * f (s + v * y) := by
-          rw [hy, add_sub_cancel_left, map_add f, map_mul f]
+  have h_eq : f (x ^ n - 1) = p ^ padicValNat p n * f (x - 1) * f (s + v * y) := by grind
   rw [h_eq]
   exact (h_unit.map f).mul_right_dvd.mpr dvd_rfl
 
@@ -204,7 +201,7 @@ lemma exists_tau_mul_E_eq_mul_epsTilt_pow_sub_one {n : ℕ} (hn : n ≠ 0) :
     rw [← mk_span_eq_iff_dvd_sub, map_prod, map_pow]
     simp only [h_factor, Finset.prod_const, Finset.card_range]
   rw [Finset.prod_range_succ', show (c.frobE 0).val = c.E by simp [frobE]] at hα
-  exact ⟨α, β, by linear_combination hα - tau * c.E * hβ⟩
+  exact ⟨α, β, by grind⟩
 
 /-- `U` over `B⁺` is a period matrix of height `h`, with the unit `v` of `A_inf` as Frobenius
 factor: `U` divides `(E τ) ^ h`; `φ(U) = v U F` with `F` over `S_B` and invertible over `B⁺`; every
@@ -497,7 +494,7 @@ lemma exists_ainfToBPlus_eq_pow_mul :
   have h_lift (i : d) : ∃ a : Ainf, ainfToBPlus a = p ^ (h + 1) * (p ^ m * w i) :=
     exists_Ainf_eq_of_contraction V h _ hV_int hV_desc _ ⟨x, y, w, f, i, hy, hw, rfl⟩
   choose a ha using h_lift
-  exact ⟨a, fun i ↦ by rw [ha, pow_add _ _ m, mul_assoc]⟩
+  exact ⟨a, fun i ↦ by grind⟩
 
 omit [DecidableEq d] hU in
 /-- For a prime `p` (`ThePrime p`), a chart `c` (`Chart`), a finite index type `d`, a matrix
@@ -747,8 +744,7 @@ lemma exists_basis :
       rw [← map_pow]
       exact map_dvd ainfToBPlus (h_pow n)
   -- `ainfToBPlus` is injective and `τ ≠ 0`
-  have h_smul : l ⬝ᵥ tau ^ h • x = tau ^ h * l ⬝ᵥ x := by rw [dotProduct_smul, smul_eq_mul]
-  simpa [h_smul, tau_ne_zero] using h_zero
+  simp_all
 
 end IsPeriodMatrix
 
@@ -921,7 +917,7 @@ lemma IsChartOf.exists_mem_bicommutant_of_fixed (hc : IsChartOf c 𝒥.toGp) {b 
   obtain ⟨u, hu, hup⟩ := c.exists_bicommutant_mul_p_eq_one
   -- the witness is `u ^ m * w`
   refine ⟨_, mul_mem (pow_mem hu m) (ainfToBPlus_mem_bicommutant w), ?_⟩
-  have h_pow : (u * p) ^ m • b = b := by rw [hup, one_pow, one_smul]
+  have h_pow : (u * p) ^ m • b = b := by simp_all
   simpa [smul_def, mul_pow, hw, ← IsScalarTower.algebraMap_apply, mul_assoc] using h_pow
 
 /-- Let `c` be a chart for `toGp` (`hc`). The transition matrix of two invertible matrices with
@@ -938,9 +934,8 @@ lemma IsChartOf.exists_transition_matrix (hc : IsChartOf c 𝒥.toGp) {e : Basis
     have h_det : IsUnit M.val.det := isUnits_det_units M
     apply M.isUnit.mul_left_cancel
     calc
-      M.val * σ (M.val⁻¹ * N.val) = R * σ (M.val * (M.val⁻¹ * N.val)) := by
-        rw [map_mul σ M.val, ← mul_assoc, hMg]
-      _ = N.val := by rw [mul_nonsing_inv_cancel_left _ _ h_det, hNg]
+      M.val * σ (M.val⁻¹ * N.val) = R * σ (M.val * (M.val⁻¹ * N.val)) := by grind
+      _ = N.val := by simp_all
       _ = M.val * (M.val⁻¹ * N.val) := (mul_nonsing_inv_cancel_left _ _ h_det).symm
   choose X hX_mem hX using
     fun i l ↦ hc.exists_mem_bicommutant_of_fixed fun g ↦ congrFun₂ (h_fix g) i l
@@ -985,7 +980,7 @@ private lemma mulVec_extendToBPlus_eq_of_hodge_frame {M : GL ι Bmax}
   have h_diag : (diagonal fun j ↦ algebraMap BdRPlus BdR (s j) * (tUnit : BdR) ^ k j) =
       (diagonal fun j ↦ (tUnit : BdR) ^ k j) * diagonal fun j ↦ algebraMap BdRPlus BdR (s j) := by
     rw [diagonal_mul_diagonal]
-    exact congrArg diagonal (funext fun j ↦ mul_comm _ _)
+    grind
   rw [h_diag]
   simp only [← mulVec_mulVec, h_rows]
 

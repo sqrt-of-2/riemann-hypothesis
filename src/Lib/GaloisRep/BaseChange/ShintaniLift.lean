@@ -220,14 +220,10 @@ lemma exists_mk_reduceGL_pow_eq_mk_reduceGL_twistedNorm {σ : Gal(E'/E)} (hσ_u 
   induction m with
   | zero =>
     have h_one : (twistedNorm (galoisGf σ) 0 a).atPlace u = 1 := by simp [twistedNorm]
-    have h_int : (twistedNorm (galoisGf σ) 0 a).atPlace u ∈ intGL n Valued.v.integer := by
-      rw [h_one]
-      exact one_mem _
+    have h_int : (twistedNorm (galoisGf σ) 0 a).atPlace u ∈ intGL n Valued.v.integer := by simp_all
     have h_reduce : reduceGL ⟨(twistedNorm (galoisGf σ) 0 a).atPlace u, h_int⟩ = 1 :=
       (congrArg reduceGL (Subtype.ext h_one)).trans (map_one reduceGL)
-    refine ⟨h_int, ?_⟩
-    rw [pow_zero, pow_zero, h_reduce]
-    rfl
+    simp_all
   | succ m ih =>
     obtain ⟨hN_int, h_pow⟩ := ih
     set N : GL n (LocField u) := (twistedNorm (galoisGf σ) m a).atPlace u
@@ -243,7 +239,7 @@ lemma exists_mk_reduceGL_pow_eq_mk_reduceGL_twistedNorm {σ : Gal(E'/E)} (hσ_u 
     have h_reduce : reduceGL ⟨(twistedNorm (galoisGf σ) (m + 1) a).atPlace u, h_int⟩ =
         reduceGL ⟨a.atPlace u, ha⟩ * (reduceGL ⟨N, hN_int⟩).map φ := by
       rw [← hσN_reduce, ← map_mul]
-      exact congrArg reduceGL (Subtype.ext h_succ)
+      simp_all
     refine ⟨h_int, ?_⟩
     rw [pow_succ', h_pow, h_reduce, pow_succ', SemidirectProduct.mul_def]
     rfl

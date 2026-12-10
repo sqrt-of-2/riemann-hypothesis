@@ -115,7 +115,7 @@ lemma enorm_integral_prod_compProd_sq_le {Y E : Type*} [MeasurableSpace Y] [Norm
   have h_supp' (y : Y) (hy : ∫ w : W, ∫ z : Z, f ((y, w), z) ∂η (y, w) ∂ν ≠ 0) : y ∈ S := by
     obtain ⟨w, hw⟩ := exists_ne_zero_of_integral_ne_zero hy
     obtain ⟨z, hz⟩ := exists_ne_zero_of_integral_ne_zero hw
-    exact h_supp ((y, w), z) hz
+    grind
   rw [Measure.integral_compProd hf_int, integral_prod _ h_fibre]
   grw [enorm_integral_sq_le h_fibre.integral_prod_left.aestronglyMeasurable h_supp',
     setLIntegral_le_lintegral]
@@ -362,11 +362,10 @@ lemma exists_inl_inl_eq_of_injective {η : Type} (e : (η ⊕ ι) ⊕ B ≃ κ)
     (h_inj : Function.Injective ((e ∘ inl ∘ inr) ⊕ᵥ (blk' ⊕ᵥ (e ∘ inr)))) (i : B') :
     ∃ k : η, e (inl (inl k)) = blk' i := by
   obtain ⟨(k | k) | k, hk⟩ := e.surjective (blk' i)
-  · exact ⟨k, hk⟩
-  · have h_eq : (inl k : ι ⊕ (B' ⊕ B)) = inr (inl i) := h_inj hk
-    exact absurd h_eq inl_ne_inr
+  · grind
+  · simp_all
   · have h_eq : (inr (inr k) : ι ⊕ (B' ⊕ B)) = inr (inl i) := h_inj hk
-    exact absurd (inr_injective h_eq) inr_ne_inl
+    simp_all
 
 omit [TopologicalSpace A] [MeasureSpace A] P in
 /-- The product v* J y for v = `blockChart e' p'` and y = `blockChart e p`, two charts with the same
@@ -419,9 +418,9 @@ lemma IsSolvedIn.exists_blockChart (h : IsSolvedIn blk ρ R M)
   -- Each inner index is a free index `j i`, and `f` lists the free indices.
   have h_free (i : ι) : ∃ k : η₀, e₀ (inl k) = inner i := by
     obtain ⟨k | k, hk⟩ := e₀.surjective (inner i)
-    · exact ⟨k, hk⟩
+    · grind
     · have h_eq : (inr k : ι ⊕ B) = inl i := h_inj hk
-      exact absurd h_eq inr_ne_inl
+      simp_all
   choose j hj using h_free
   have hj_inj : Function.Injective j := .of_comp (f := e₀ ∘ inl) <| by
     simpa [Function.comp_def, hj] using h_inj.comp inl_injective
@@ -580,9 +579,7 @@ theorem IsSolvedIn.fourierSqNormLe [DecidableEq κ] (h' : IsSolvedIn blk' ρ' R'
       h_inj.comp (Sum.map_injective.2 ⟨Function.injective_id, inl_injective⟩)
   obtain ⟨η', _, e', ζ', _, h_inner', rfl, h_card', h_chart', h_mass'⟩ :=
     h'.exists_blockChart h_inj'
-  have h_inj_blk : Function.Injective (inner ⊕ᵥ blk) := by
-    simpa [Sum.elim_comp_map] using
-      h_inj.comp (Sum.map_injective.2 ⟨Function.injective_id, inr_injective⟩)
+  have h_inj_blk : Function.Injective (inner ⊕ᵥ blk) := by simp_all
   obtain ⟨η, _, e, ζ, _, rfl, rfl, h_card, h_chart, h_mass⟩ := h.exists_blockChart h_inj_blk
   -- The block of `v` consists of outer coordinates of `y`.
   have h_outer : ∀ i : B', ∃ k : η, e (inl (inl k)) = e' (inr i) :=

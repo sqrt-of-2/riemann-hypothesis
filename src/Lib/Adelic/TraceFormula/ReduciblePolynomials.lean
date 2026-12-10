@@ -55,13 +55,13 @@ lemma exists_isCoprime_mul_of_not_irreducible {F : Type} [Field F] {R : F[X]} (h
   obtain ⟨Q, hQ_monic, hQ_irred, hQ_dvd⟩ := R.exists_monic_irreducible_factor h_not_unit
   obtain ⟨i, A, h_not_dvd, rfl⟩ : ∃ (i : ℕ) (A : F[X]), ¬Q ∣ A ∧ R = Q ^ i * A :=
     WfDvdMonoid.max_power_factor h_monic.ne_zero hQ_irred
-  have hi : i ≠ 0 := fun hi ↦ h_not_dvd (by simpa [hi] using hQ_dvd)
+  have hi : i ≠ 0 := fun hi ↦ h_not_dvd (by simp_all)
   refine ⟨Q ^ i, A, (hQ_irred.coprime_iff_not_dvd.2 h_not_dvd).pow_left,
     mt (isUnit_pow_iff hi).1 hQ_irred.not_isUnit, fun h_unit ↦ ?_, rfl⟩
   obtain rfl : A = 1 := ((hQ_monic.pow i).of_mul_monic_left h_monic).isUnit_iff.1 h_unit
-  obtain rfl | hi_gt : i = 1 ∨ 1 < i := by omega
-  · exact h_red (by simpa using hQ_irred)
-  · exact h_pow Q i hi_gt (mul_one _)
+  obtain rfl | hi_gt : i = 1 ∨ 1 < i := by lia
+  · simp_all
+  · grind
 
 namespace Space
 
@@ -81,9 +81,7 @@ lemma charpoly_atPlace_conj_ratEmbed (w : FinPlace E) (γ : U V.J) (x : G E s) :
       z⁻¹ * GeneralLinearGroup.map (algebraMap E (𝔸f E)) γ.val * z := by
     simp [y, z, coe_embFin, mul_assoc]
   calc _ = (y : Matrix n n (𝔸f E)).charpoly.map (evalAt w) := charpoly_map _ _
-    _ = ((γ : Matrix n n E).map (algebraMap E (𝔸f E))).charpoly.map (evalAt w) := by
-      rw [h_conj, Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj']
-      rfl
+    _ = ((γ : Matrix n n E).map (algebraMap E (𝔸f E))).charpoly.map (evalAt w) := by simp_all
     _ = (γ : Matrix n n E).charpoly.map (algebraMap E (LocField w)) := by
       rw [charpoly_map, Polynomial.map_map]
       rfl
@@ -137,7 +135,7 @@ def geometricSide (S : Set E[X]) : TestFunction (Gf E n) →ₗ[ℂ] ℂ :=
           Integrable (fun x ↦ kernel x f) V.quotMeasure :=
         V.integrable_tsum_polyTerm hB he f S
       rw [← integral_add (h_int φ) (h_int ψ)]
-      exact integral_congr_ae (.of_forall fun x ↦ (kernel x).map_add φ ψ)
+      simp
     map_smul' c φ := by
       simp only [map_smul, smul_eq_mul, integral_const_mul, RingHom.id_apply] }
 

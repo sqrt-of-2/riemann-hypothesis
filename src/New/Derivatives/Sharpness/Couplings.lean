@@ -158,8 +158,7 @@ lemma exists_pderiv_mul_eq_smul {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPower
     simp [κInv, ← map_mul, norm_pos_iff.1 (one_pos.trans hκ)]
   refine ⟨g * A + C κInv * (pderiv y g + g * B), ?_, by simp [h_residue]⟩
   simp only [Derivation.leibniz, hG, smul_eq_mul, smul_eq_C_mul, map_add, map_mul, map_pderiv]
-  linear_combination
-    -(pderiv y (seriesToCp g) + seriesToCp g * seriesToCp B) * G * h_cancel
+  grind
 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`. If `∂_(t i) G = (κ A_i + B_i) G` with `A_i`, `B_i`
 integral, then `(∏_(i ∈ T) ∂_(t i)) G = κ ^ #T g G` with `g` integral and congruent to `∏ A_i`
@@ -180,7 +179,7 @@ lemma exists_jet_mul_prod_X {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeri
     obtain ⟨g, hg_res, hg_jet⟩ := ih
     obtain ⟨B, hB⟩ := hG i
     obtain ⟨g', hg'_deriv, hg'_res⟩ := exists_pderiv_mul_eq_smul hκ hB g
-    refine ⟨g', by rw [hg'_res, hg_res, prod_cons, mul_comm], fun f ↦ ?_⟩
+    refine ⟨g', by grind, fun f ↦ ?_⟩
     rw [prod_cons, ← mul_assoc, hg_jet, jetPairing_mul_X, hg'_deriv, map_smul, card_cons, pow_succ,
       smul_eq_mul, mul_assoc]
 
@@ -240,7 +239,7 @@ lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} 
   have hτ₁ : τ₁ ∈ Φ₀ := by_contra fun h ↦ by simp [h, (one_pos.trans hp).ne'] at h_ne
   obtain ⟨rfl, rfl⟩ : τ₁ = τ ∧ a = e τ :=
     he.eq_of_partner_eq τ hτ τ₁ hτ₁ a h_le ha_odd (congrArg Prod.fst h_pair)
-  exact hd_eq rfl
+  simp_all
 
 /-- Let `Ξ = ∑ l a b • Γ_a ^ p ^ b` be the coupling sum over odd `a`, where `Γ_a` is the sum of all
 `z_τ ^ p ^ a * z_(pr a τ)`, with units `l a 0`, and let `Ξ_τ = ∂Ξ / ∂z_(τ⁺)`, `τ⁺ = pr (e τ) τ`, for

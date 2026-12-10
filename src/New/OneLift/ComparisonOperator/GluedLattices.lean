@@ -409,7 +409,7 @@ lemma DividedLattice.exists_reducedInverse_eq (C G : Matrix n n (Ô E))
   have h_comm : Commute (star c) c := Units.ext <| by
     -- Since `e * star e = 0`, both products are the same combination of `C`, `Cᴴ` and `1`.
     simp [c, cutGL, mul_add, add_mul, smul_smul, h_disj, mul_comm, ← he]
-    ac_rfl
+    grind
   let γ : Gf E n := ⟨star c⁻¹ * c, mem_unitaryGroupOf_iff.2 <| val_inj.2 <|
     show star (star c⁻¹ * c) * 1 * (star c⁻¹ * c) = 1 by simp [h_comm.inv_right.eq]⟩
   -- `ϖ γ⁻¹` is `G` at the chosen places, `ϖ Cᴴ` at their conjugates and `ϖ` elsewhere.
@@ -679,7 +679,7 @@ lemma reducedInverse_mul_eq_iff {L : DividedLattice O} {G : Matrix (N ⊕ m) (N 
         V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing (inr ∘ z) := by
     ext i j
     simp [inclMatrix, ← hε', Matrix.one_apply]
-  rw [h_reindex_mul, h_reindex_incl]
+  simp_all
 
 omit [DecidableEq n] [DecidableEq N] [DecidableEq m] in
 /-- Right multiplication by an element of the congruence group, whose elements fix `ϖ • 1`, does not
@@ -847,7 +847,7 @@ lemma exists_isGlued [Fintype a] (s : Matrix a N O.chosenModulusSq.ResidueRing) 
       simpa only [sub_sub_cancel] using V.exists_congruenceGroup_inv_eq_one_sub h_one
     refine ⟨Y, (h_blockNormalised_iff x Y).2 ⟨hY.symm, hx⟩,
       fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩
-    rw [hY, ((h_blockNormalised_iff x Y').1 hY').1]
+    grind
   · -- The columns of `glueMatrix` in `V″` are `(D; 0)`, and `D` is a left multiple of the stacked
     -- rows.
     obtain ⟨K, hK⟩ := V.exists_genResidue_mul_stackOverGenScalar_eq_zero s

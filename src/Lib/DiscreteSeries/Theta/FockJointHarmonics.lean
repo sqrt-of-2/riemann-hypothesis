@@ -108,10 +108,7 @@ theorem hasLargeGap [Fintype ι] {A : ℕ} (hA : A ≤ Fintype.card ι) :
   have mul_le : card R * card C ≤ card R * card C ^ 2 :=
     Nat.mul_le_mul_left (card R) (Nat.le_self_pow two_ne_zero (card C))
   refine hm.hasGap_row.mono ?_
-  calc gapThreshold R A
-      ≤ 500 * card R ^ 3 + card R * card C ^ 2 :=
-        Nat.add_le_add_left ((hA.trans_eq card_eq).trans mul_le) _
-    _ ≤ 500 * (card R + card C) ^ 3 := by ring_nf; lia
+  grind
 
 /-- If `l` and `l'` match, a row is matched with at most one column. -/
 theorem col_eq_of_isMatchedPair {r : R} {c d : C}
@@ -139,9 +136,9 @@ theorem sum_cols_le_sum_rows (F : R → ℤ) (G : C → ℤ)
         obtain ⟨r, hr⟩ | h_free := hm.right c
         · rw [sum_eq_single_of_mem r (mem_univ r) fun a _ ha ↦
             ite_eq_right fun hac ↦ ha (hm.row_eq_of_isMatchedPair hac hr), ite_eq_left hr]
-          exact h_matched r c hr
+          grind
         · rw [sum_eq_zero fun r _ ↦ ite_eq_right (show ¬T.IsMatchedPair l l' r c by grind)]
-          exact h_cols c h_free
+          simp_all
     _ = ∑ r : R, ∑ c : C, if T.IsMatchedPair l l' r c then F r else 0 := sum_comm
     _ ≤ ∑ r : R, F r := by
         gcongr with r
@@ -149,7 +146,7 @@ theorem sum_cols_le_sum_rows (F : R → ℤ) (G : C → ℤ)
         · rw [sum_eq_single_of_mem c (mem_univ c) fun d _ hd ↦
             ite_eq_right fun hrd ↦ hd (hm.col_eq_of_isMatchedPair hrd hc), ite_eq_left hc]
         · rw [sum_eq_zero fun c _ ↦ ite_eq_right (show ¬T.IsMatchedPair l l' r c by grind)]
-          exact h_rows r h_free
+          simp_all
 
 /-- Let `l`, `l'` match. If row `r` is matched with column `c`, then Λ_r − v_r = −(Λ'_c − v'_c),
 where Λ, Λ' are the lowest `K`-types of `l`, `l'` and v, v' the weights of the vacuum `1` for the
@@ -244,7 +241,7 @@ theorem DiscreteSeries.polarization_one_eq_of_lt [DecidableEq R] [DecidableEq C]
       (if a = b then (T.vacuumWeight (ε a) : ℂ) else 0) • P :=
     oscRows_E_eq_polarization_sub hab
   rw [h_prim a b hab h_lt, ite_eq_right h_ne, zero_smul, add_zero] at h_E
-  exact sub_eq_zero.1 h_E.symm
+  grind
 
 omit [Fintype C] in
 /-- If `P` is harmonic for the columns, then the sum over rows of the same sign as `a` of
@@ -259,7 +256,7 @@ private theorem DiscreteSeries.sum_pderiv_pderiv_eq_zero
   have block (b : R) : T.swap.varSign (c, b) = -1 ↔ ε b = ε a := by
     have sign_a : T.globalSign * ε' c * ε a = 1 := (mul_right_comm ..).trans hc
     simp only [pairSign, neg_mul, neg_inj]
-    rw [← sign_a, _root_.mul_right_inj]
+    grind
   have laplacian : T.swap.fockLaplacian c d P =
       -∑ b with ε b = ε a, pderiv (T.varEquiv (b, c)) (pderiv (T.varEquiv (b, d)) P) := by
     simpa [filter_congr fun b _ ↦ block b] using T.swap.fockLaplacian_apply_eq_neg_sum_pderiv hcd P
@@ -311,12 +308,12 @@ private theorem DiscreteSeries.polarizationInnerSum_nonneg [DecidableEq R] [Deci
   -- by `polarization_one_eq_of_lt` otherwise.
   obtain h_lt | h_eq | h_gt := lt_trichotomy (l b) (l a)
   · rw [← inner_polarization_eq 1 hab, polarization_one_eq_of_lt h_prim hab h_lt]
-    exact CStarModule.inner_self_nonneg
+    simp
   · obtain rfl : b = a := hl h_eq
     exact sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ CStarModule.inner_self_nonneg
   · rw [← polarizationInnerSum_neg, ← inner_polarization_eq (-1) hab, neg_neg,
       polarization_one_eq_of_lt h_prim hab.symm h_gt]
-    exact CStarModule.inner_self_nonneg
+    simp
 
 /-- If the column Laplacians kill `P`, then the sum of `polarizationInnerSum T P 1 a b` over
 all rows `b` with `ε b = ε a` is `0`. -/
@@ -397,7 +394,7 @@ theorem DiscreteSeries.polarization_self_eq_smul_of_isCompactPrimitive {s : ℤ�
     exact inner_polarization_eq_zero hl h_prim h_harm s rfl
   have pol_zero : T.polarization P a a (-s) = 0 := inner_self_eq_zero.1
     ((add_eq_zero_iff_of_nonneg CStarModule.inner_self_nonneg inner_nonneg).1 orth).1
-  refine ⟨by rw [pol_diag, pol_zero, zero_add], fun c hc ↦ ?_⟩
+  refine ⟨by simp_all, fun c hc ↦ ?_⟩
   rw [pol_zero, inner_zero_left] at inner_eq
   exact inner_self_eq_zero.1
     ((sum_eq_zero_iff_of_nonneg fun c _ ↦ CStarModule.inner_self_nonneg).1 inner_eq.symm c
@@ -544,7 +541,7 @@ theorem lt_or_exists_isMatchedPair (r : R) (c : C) {s : ℤˣ} (hs : T.varSign (
       ∃ a : R, ε a = ε r ∧ s * l r < s * l a ∧ T.IsMatchedPair l l' a c := by
   refine or_iff_not_imp_left.2 fun _ ↦ ?_
   -- Row `r` is matched with a column `d`, and the variable `(r, d)` has the sign `s`.
-  have r_not_free : ¬|T.centeredParam l r| < card R - card C := by grind [Units.val_neg]
+  have r_not_free : ¬|T.centeredParam l r| < card R - card C := by grind
   obtain ⟨d, hrd⟩ : ∃ d : C, T.IsMatchedPair l l' r d := (hm.left r).resolve_right r_not_free
   have sign_rd : T.varSign (r, d) = s := by grind [Units.val_neg, Units.ext_iff]
   have block_d : ε' d = ε' c := mul_left_cancel (sign_rd.trans hs.symm)
@@ -560,7 +557,7 @@ theorem lt_or_exists_isMatchedPair (r : R) (c : C) {s : ℤˣ} (hs : T.varSign (
     have a_above : s * l r < s * l a := by grind
     have sign_ac : T.varSign (a, c) = s := by grind [Units.ext_iff]
     have block_a : ε a = ε r := mul_left_cancel (mul_right_cancel (sign_ac.trans hs.symm))
-    exact .inr (.inr ⟨a, block_a, a_above, hac⟩)
+    grind
 
 /-- Let `l`, `l'` match and let row `a` be matched with column `c`. If `F` is an eigenvector of the
 polarisation `∑ X_ad ∂_rd` from row `r` to row `a`, summed over the columns `d` where `(r, d)` has

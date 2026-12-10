@@ -377,7 +377,7 @@ lemma norm_detCharAt_diagN_anti {F : Type*} [FunLike F ℂ ℂ_[N]]
   rw [h_norm, h_norm]
   gcongr with w
   · simp
-  · exact hd_one_le w
+  · simp_all
 
 open scoped Classical in
 omit h in
@@ -507,7 +507,8 @@ lemma sum_translate_eq_gluedDatum [hP : IsSplitLevel P N] (hS : IsSplitLevel S N
     generalize hc : hP.reduction _ = c
     have h_prod : ∑ i, j * (T (i, .inr ()) - residueOverN (b i)) *
         (j * (R (.inr (), i) - star (residueOverN (b i)))) ∈ Ô E :=
-      sum_mem fun i _ ↦ ((hb i).2 (by aesop)).elim mul_mem
+      sum_mem fun i _ ↦ ((hb i).2 (by
+        grind)).elim mul_mem
     have h_red : j * (∑ i, R (.inr (), i) * T (i, .inr ()) - residueOverN c) ∈ Ô E := by
       refine (reduction_eq_iff_idem_mul_mem ?_).1 hc
       simp [-map_mul, mul_sum]
@@ -731,10 +732,6 @@ lemma exists_sum_columnsY_le_and_pow_le_exp :
     -- large numerals of `scale_inequalities'`: derive bounds with small numerals for `grind`.
     exact D.le_of_hasLogBound (by
       obtain ⟨⟨h64, -, -, -⟩, hc, hL, hX, hX₁, -⟩ := New.Data.scale_inequalities' D
-      have hcL : P.constantBound ≤ Real.log D.logB := by linarith
-      have hXB : D.logX ≤ D.logB := by linarith
-      clear hc hX hX₁
-      simp only [Bool.false_eq_true, ↓reduceIte, Nat.cast_ofNat]
       grind)
 
 /-- There is an integer matrix `br` from the Weyl module on `X_m` to that on `Y_m` that is a

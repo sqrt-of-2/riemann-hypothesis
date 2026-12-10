@@ -485,7 +485,7 @@ lemma IsLift.exists_conjTranspose_framePartX₀_mul_eq_neg [HasEnoughRootsOfUnit
         simp [h_moved, Matrix.sub_mul, Matrix.mul_assoc]
     _ = -((S.M : E) • ((isotropicRows (S.frameProducts γ))ᴴ * w')) := by
         rw [h_orth, h_product, Matrix.mul_sub, smul_sub]
-        abel
+        grind
 
 /-! ## The lattice orthogonal to `L` -/
 
@@ -628,7 +628,7 @@ lemma exists_framePartX₀_mul_eq_of_sub_mem [HasEnoughRootsOfUnity E 5040] :
   obtain ⟨u, hu, h_moved⟩ : ∃ u ∈ S.classUnipotent₀ c, ∀ γ : S.G E,
       framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) :=
     exists_framePartX₀_mul_eq_sub_smul c hη
-  exact ⟨u, hu, by rw [h_moved, hZ, ← h_diff, _root_.sub_sub_cancel]⟩
+  grind
 
 end FramePartX₀
 
@@ -654,7 +654,7 @@ private lemma genIndex_le_of_norm_le_frame_bound {x : E}
       rw [← pow_add, ← pow_mul]
       apply pow_le_pow_right₀ S.one_le_b
       have h_cube : 300 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
-      linarith [pow_pos 𝔰.ϱ.succ_pos 2]
+      grind
 
 /-- Let `S` be admissible, with size parameter `b = S.b` and `M = S.M`, the product of the two level
 primes. Let `ϱ = 𝔰.ϱ` and `n = 𝔰.n = ϱ + 1`, and let `f` be the number of infinite places. Let `γ`

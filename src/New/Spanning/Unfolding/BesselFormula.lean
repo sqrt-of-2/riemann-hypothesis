@@ -142,7 +142,7 @@ lemma mem_unipotent_of_snd_eq_one {g : New.G E ε} (h_fin : g.2 = 1)
       simpa only [S.adelicToInf_apply] using mem_besselU.1 (h_inf v) a b hab
     rcases eq_or_ne a b with rfl | h_ne
     · simpa using h_entry
-    · simpa [Matrix.one_apply, h_ne] using h_entry
+    · simp_all
   · -- The entries at the finite places.
     have h_matrix : ((h.adelicEquiv g).val a b).2 = V.ratCoordMatrixFin g.2 a b :=
       (congrFun₂ (V.ratCoordMatrixFin_snd g) a b).symm

@@ -595,8 +595,7 @@ instance (y : n → 𝔸f E) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := by
     simp only [smul_add, smul_smul, idem_mul_self]
   · simp only [schrodingerAct_apply]
     -- Where the product is not zero, `Ψ (x + y)` is not zero.
-    obtain ⟨C, hC, h_supp⟩ := h_add.compact_support
-    exact ⟨C, hC, fun x hx ↦ h_supp x (right_ne_zero_of_mul hx)⟩
+    grind
 
 /-! ### Translates of the box function span -/
 
@@ -681,9 +680,7 @@ lemma _root_.New.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
     have h_lhs : cosetIndicator S t z (x + z) =
         if idem S • t⁻¹.val • x ∈ stdLattice E n then 1 else 0 := by
       simp [cosetIndicator, integralBox]
-    have h_box : boxIndicator n S x = 1 := by simp [hx]
-    simp only [h_lhs, h_integral_eq_sum, Pi.smul_apply, Finset.sum_apply, h_term, h_box, mul_one,
-      Complex.real_smul, smul_eq_mul]
+    simp_all
   · -- Off the box both sides vanish, because `t` is integral.
     have h_not : t⁻¹.val • x ∉ integralBox n S := by
       refine fun h_mem ↦ hx ?_

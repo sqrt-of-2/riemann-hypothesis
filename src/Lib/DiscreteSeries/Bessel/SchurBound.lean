@@ -291,8 +291,7 @@ private lemma IsIdempotentKernel.eq_div_mul_apply_one (hψ : IsIdempotentKernel 
       (integral_conv (fun s ↦ s⁻¹ * g) hψ.integrable hψ.integrable.comp_inv k_bdd).2
   _ = ψ g / d * ∫ t : G, ψ t⁻¹ * k t := by
     simp only [hψ.convolution_eq, hψ_one, ← integral_const_mul]
-    congr with t
-    ring
+    grind
   _ = ψ g / d * k 1 := by simp only [right 1, one_mul]
 
 /-- Let `F * ψ = F` for an idempotent kernel `ψ` with `ψ 1 = d`, where `F` is bounded, transforms
@@ -354,7 +353,7 @@ theorem continuous_of_inner_eq {w : G → E} {k : G → ℂ} (hk : Continuous k)
   have h_norm (b : G) : ‖w b - w a‖ = √(2 * (k 1).re - 2 * (k (b⁻¹ * a)).re) := by
     rw [← Real.sqrt_sq (norm_nonneg (w b - w a)), norm_sub_sq (𝕜 := ℂ)]
     simp only [← inner_self_eq_norm_sq (𝕜 := ℂ), hw, inv_mul_cancel, RCLike.re_to_complex]
-    ring_nf
+    grind
   have h_cont : Continuous fun b : G ↦ √(2 * (k 1).re - 2 * (k (b⁻¹ * a)).re) := by fun_prop
   simpa [h_norm] using h_cont.tendsto a
 
@@ -415,7 +414,7 @@ theorem inner_convolve_eq (a g : G) :
       (hψ.isBoundedMeasurable_of_inner_eq hψ_one hw).inner_convolve hx _ g
     _ = q / d * convolve ψ x (a⁻¹ * g) := by
       simp [hw, convolve, ← integral_const_mul, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
-    _ = q / d * x (a⁻¹ * g) := by rw [hx_conv]
+    _ = q / d * x (a⁻¹ * g) := by simp_all
 
 /-- For an idempotent kernel `ψ` with `ψ 1 = d`, an integrable `x` with `ψ * x = x` and vectors
 with `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`, the squared norm of `convolve w x 1` is
@@ -448,7 +447,7 @@ theorem integrable_inner_convolve {u : E} (hu : u ∈ Submodule.span ℂ (Set.ra
     obtain ⟨a, rfl⟩ := hu
     simpa only [hψ.inner_convolve_eq hx hψ_one hx_conv hw] using (hx.comp_mul_left a⁻¹).const_mul _
   | zero => simp
-  | add u u' _ _ h h' => simpa only [inner_add_left] using h.fun_add h'
+  | add u u' _ _ h h' => simp_all
   | smul t u _ h => simpa only [inner_smul_left] using h.const_mul _
 
 end IsIdempotentKernel

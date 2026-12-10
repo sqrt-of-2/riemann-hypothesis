@@ -171,7 +171,7 @@ lemma New.Variety.ThetaNull.exists_isLinearSystem {Z : Scheme} {J X : Type} {Q :
   -- the unit `m a k.fst`.
   obtain ⟨k, hk⟩ := L.exists_landsIn (ξ a)
   have h_div : ((ProjSpace.hyperplaneBundle J).pull f).IsHomogeneousCoords (ξ a)
-      fun j : J ↦ w a j / m a k.fst := by simpa only [σ_val _ k a hk] using h_coords k _ _ hk
+      fun j : J ↦ w a j / m a k.fst := by grind
   have h_scale : w a = m a k.fst • fun j : J ↦ w a j / m a k.fst :=
     funext fun j ↦ (mul_div_cancel₀ (w a j) (m_ne k a hk)).symm
   rw [h_scale]
@@ -448,7 +448,7 @@ lemma ThetaTori.ThetaTorus.exists_eigenline (b : ℤ) {ρ : 𝓞 E →+* ℂ}
   -- The line is the first coordinate axis; on the other coordinates `star β` acts by `Φ v₀ β`.
   refine ⟨ε.symm ((1, 0), 0), ?_, fun d ↦ ?_,
     Φ v₀ (star D.β.val - D.β) • .fst .. ∘ₗ .fst .. ∘ₗ ε.toLinearMap, fun w ↦ ?_⟩
-  · simp [← ε.injective.eq_iff]
+  · simp
   · simp [hρ, ← ε.injective.eq_iff, h_std, map_smul, funext_iff]
   · simp +contextual [hρ, ← ε.injective.eq_iff, D.emb_beta_eq_of_ne, h_std, Prod.ext_iff, sub_mul,
       map_smul, funext_iff]
@@ -529,13 +529,13 @@ lemma PEL.hasClassLaws_of_riemann_relation {S : Scheme} {A : Over S} [AddObj A]
         c.atPoint (0 : T ⟶ A) + c.atPoint (0 : T ⟶ A) + c.atPoint y + (D.paddedNorm - 3) • c.atPoint
           y := by
       simpa only [add_zero, smul_zero, sub_zero, neg_zero] using h_riemann a d' ha T y 0
-    linear_combination (norm := abel) h_riemann a d (by rw [hd, ha]) T y z - h_at_zero
+    linear_combination (norm := abel) h_riemann a d (by simp_all) T y z - h_at_zero
   refine ⟨fun T y z ↦ ?_, fun T y z ↦ ⟨?_, ?_⟩⟩
   · -- The parallelogram law is the case `d = -1`, `d' = 1` at the point `(z, y)`.
     have h_par : c.atPoint (y - z) + c.atPoint (y + z) + 2 • c.atPoint (0 : T ⟶ A) =
         c.atPoint z + c.atPoint z + c.atPoint y + c.atPoint y := by
       simpa [neg_add_eq_sub, add_comm z y] using h_diff ha (-1) (by simp) z y
-    linear_combination (norm := abel) h_par
+    grind
   · -- Take `d = β` at `(y, z)` and `d = 1` at `(y, z - β • z)`. As `star β = 1 - β`, both
     -- relations contain the point `y - (z - β • z)`.
     have h_β : c.atPoint (D.β • y + z) + c.atPoint (y - (z - D.β • z)) +
@@ -547,14 +547,14 @@ lemma PEL.hasClassLaws_of_riemann_relation {S : Scheme} {A : Over S} [AddObj A]
         c.atPoint y + c.atPoint y + c.atPoint (z - D.β • z) + c.atPoint (-(z - D.β • z)) := by
       simpa using h_diff ha 1 rfl y (z - D.β • z)
     simp only [Pic.pairing, sub_smul, one_smul]
-    linear_combination (norm := abel) h_β - h_one
+    grind
   · -- Take `d = -star β` at `(z, z)`: as `star β = 1 - β`, `-star β • z + z = β • z`.
     have h_ev : c.atPoint (D.β • z) + c.atPoint (z + D.β • z) + 2 • c.atPoint (0 : T ⟶ A) =
         c.atPoint (D.β • z) + c.atPoint z + c.atPoint z + c.atPoint (D.β • z) := by
       simpa [D.star_beta, sub_smul, add_comm z] using
         h_diff hb (-star D.β) (by simp [mul_comm]) z z
     rw [Pic.pairing, add_comm (D.β • z) z]
-    linear_combination (norm := abel) -h_ev
+    grind
 
 variable {S : Scheme} {η : κ → (Spec (CommRingCat.of ℂ) ⟶ S)} {R : CommRingCat}
   {g : κ → GL D.Index (𝔸f E)} {ℓ : κ → Matrix D.Index D.Index ℂ}
@@ -717,7 +717,7 @@ lemma Variety.exists_maps_of_riemann_relation
         fun k : D.dualTorsion ↦ (x s.1.1).thetaCoord k
           (comb s.1.1 (doubledCoeffs q p l) s.2 s.1.2) := by
     rw [IsHomogeneousCoords.pull_iff, ← comp_left, hψ]
-    exact he_coords s.1.1 _
+    grind
   -- Each side is locally a regular combination of the other, so the side of `G` gives a linear
   -- system `M` as well.
   let w (a b : Bool ⊕ K → 𝓞 E × 𝓞 E) (s : (κ × V) × V) (μ : (Bool ⊕ K) ⊕ Bool ⊕ K → D.dualTorsion) :
@@ -857,7 +857,7 @@ lemma Variety.hasClassLaws_picClass
       g (d, 1) + g (1, -star d) + ∑ l : Fin (D.paddedNorm - 3), g (a l, 0) + g (0, 0) =
         g (0, 1) + g (0, -star d) + g (1, 0) + (D.paddedNorm - 3) • g (1, 0) := by
     simp [doubledCoeffs, paddingTuple] at h
-    linear_combination (norm := abel) h
+    grind
   simpa only [f, one_smul, zero_smul, add_zero, zero_add, neg_smul, ← sub_eq_add_neg,
     zero_sub] using
     h_cancel f h_sum
@@ -1131,7 +1131,7 @@ theorem Variety.exists_thetaFamily_of_points [IsLocallyNoetherian S] (j : ι →
   have h_dim : SmoothOfRelativeDimension (abelianDim E D.Index) A.hom := by
     refine smoothOfRelativeDimension_of_fibres he_sep.2 fun s d h_smooth ↦ ?_
     obtain ⟨-, -, -, -, hd⟩ := h_unif s.1 d h_smooth
-    exact hd
+    simp_all
   -- The fibre over `η i` is the base change of `A` along `η i`, so it has the same dimension.
   choose u hu_theta hu_e hu_L _ using fun i : κ ↦
     h_unif i _ ((smoothOfRelativeDimension_isStableUnderBaseChange _).of_isPullback

@@ -170,7 +170,7 @@ def besselGroup : Subgroup (G E ε) :=
       -- `(k, j)` if the weight of `k` is at most that of `j`, and `(i, k)` otherwise.
       intro i k j ⟨hj_string, hj_nonneg, hij⟩
       obtain hkj | hjk := le_or_gt (Y.gradeOf k) (Y.gradeOf j)
-      · exact .inr ⟨hj_string, hj_nonneg, hkj⟩
+      · simp_all
       · refine .inl ⟨?_, hj_nonneg.trans hjk.le, hij.trans hjk.le⟩
         -- The weight of `k` is positive, while the vectors of `X` have weight `0`.
         have hk_pos : 0 < Y.gradeOf k := hj_nonneg.trans_lt hjk
@@ -257,7 +257,7 @@ lemma ratCoordMatrix_stdSpace (g : G E (1 : X → ℤˣ)) :
     (stdSpace E X).ratCoordMatrix g = g.adeleMatrix := by
   -- The point of the standard space is the identity.
   change (1 : Matrix X X (𝔸 E)) * g.adeleMatrix * 1 = g.adeleMatrix
-  rw [one_mul, mul_one]
+  simp
 
 namespace Grading
 
@@ -531,7 +531,7 @@ lemma hasDegreeGe_zero_of_mem_besselGroup {g : G E ε} (hg : g ∈ Y.besselGroup
   -- Indices of `X` have weight `0`, so they cannot both occur.
   have h_string : (Y.indexEquiv.symm i).isRight ∨ (Y.indexEquiv.symm k).isRight := by
     cases hi : Y.indexEquiv.symm i <;> cases hk : Y.indexEquiv.symm k <;> simp_all [gradeOf]
-  rw [Y.mem_besselGroup_iff.1 hg i k (by omega) h_string, Matrix.one_apply_ne (by grind)]
+  rw [Y.mem_besselGroup_iff.1 hg i k (by lia) h_string, Matrix.one_apply_ne (by grind)]
 
 omit [Fintype X] in
 /-- The X-block of the Gram matrix of `V` over the adeles is the standard form of the definite
@@ -544,7 +544,7 @@ lemma submatrix_inl_map_J :
 private lemma ratCoordMatrix_inr_inl_eq_zero {g : G E ε} (hg : g ∈ Y.besselGroup)
     (a : Fin s) (x : X) (ha : Y.gradeOf (Y.indexEquiv (Sum.inr a)) ≤ 0) :
     V.ratCoordMatrix g (Y.indexEquiv (Sum.inr a)) (Y.indexEquiv (Sum.inl x)) = 0 := by
-  rw [Y.mem_besselGroup_iff.1 hg _ _ (by rwa [gradeOf_inl]) (by simp),
+  rw [Y.mem_besselGroup_iff.1 hg _ _ (by simp_all) (by simp),
     Matrix.one_apply_ne (by simp)]
 
 /-- For g in `New.Grading.besselGroup`, the X-block B of its matrix in rational coordinates
@@ -556,7 +556,7 @@ lemma submatrix_inl_ratCoordMatrix_unitary {g : G E ε} (hg : g ∈ Y.besselGrou
       stdForm E (1 : X → ℤˣ) := by
   have h_zero (a : Fin s) (x : X) (ha : s ≤ 2 * a.val + 1) :
       V.ratCoordMatrix g (Y.indexEquiv (Sum.inr a)) (Y.indexEquiv (Sum.inl x)) = 0 := by
-    exact ratCoordMatrix_inr_inl_eq_zero Y hg a x (by simp; omega)
+    exact ratCoordMatrix_inr_inl_eq_zero Y hg a x (by simp; lia)
   calc
     _ = ((V.ratCoordMatrix g)ᴴ * V.J.map toAdele * V.ratCoordMatrix g).submatrix
           (Y.indexEquiv ∘ Sum.inl) (Y.indexEquiv ∘ Sum.inl) := by
@@ -582,7 +582,7 @@ lemma submatrix_inl_ratCoordMatrix_mul {g h : G E ε} (hg : g ∈ Y.besselGroup)
       V.ratCoordMatrix g (Y.indexEquiv (Sum.inl x)) (Y.indexEquiv (Sum.inr a)) *
         V.ratCoordMatrix h (Y.indexEquiv (Sum.inr a)) (Y.indexEquiv (Sum.inl y)) = 0 := by
     obtain h_nonneg | h_nonpos := le_total 0 (Y.gradeOf (Y.indexEquiv (Sum.inr a)))
-    · rw [Y.mem_besselGroup_iff.1 hg _ _ (by rwa [gradeOf_inl]) (by simp),
+    · rw [Y.mem_besselGroup_iff.1 hg _ _ (by simp_all) (by simp),
         Matrix.one_apply_ne (by simp), zero_mul]
     · rw [ratCoordMatrix_inr_inl_eq_zero Y hh a y h_nonpos, mul_zero]
   exact Matrix.ext fun x y ↦ by simp [Matrix.mul_apply, reindex_equiv Y.indexEquiv, h_string]
@@ -710,7 +710,7 @@ lemma ratCoordMatrix_inr (g : Gf E ι) (a b : ι) :
     V.ratCoordMatrix (1, g) a b =
       ((1 : Matrix ι ι (NumberField.InfinitePlace E → ℂ)) a b, V.ratCoordMatrixFin g a b) := by
   -- The finite part is `ratCoordMatrixFin_snd`; the infinite part is that of `V.x * V.x⁻¹ = 1`.
-  have h_inf : ((V.x.val * V.x⁻¹.val) a b).1 = ((1 : Matrix ι ι (𝔸 E)) a b).1 := by rw [V.x.mul_inv]
+  have h_inf : ((V.x.val * V.x⁻¹.val) a b).1 = ((1 : Matrix ι ι (𝔸 E)) a b).1 := by simp
   refine Prod.ext ?_ (by simp [ratCoordMatrixFin_snd (1, g)])
   simpa [ratCoordMatrix_eq, Matrix.mul_apply, Prod.fst_sum, funext_iff, apply_ite,
     Matrix.one_apply] using h_inf
@@ -759,7 +759,38 @@ lemma inclX_inr (h : Gf E X) : Y.inclX (1, h) = (1, Y.inclXFin h) := by
   refine V.isEmbedding_ratCoordMatrix.injective (ext ?_)
   simp [reindex_equiv Y.indexEquiv, ratCoordMatrix_inclX, inclXFin, ratCoordMatrix_inr,
     Matrix.one_apply, ratCoordMatrixFin_snd]
-  aesop
+  apply And.intro
+  · intro a
+    apply And.intro
+    · intro a_1
+      split
+      next h_1 =>
+        subst h_1
+        ext : 1
+        · ext x : 1
+          simp_all only [G.adeleMatrix_fst, Pi.one_apply, OneMemClass.coe_one, Units.val_one, one_apply_eq]
+        · simp
+      next h_1 =>
+        ext : 1
+        · ext x : 1
+          simp_all only [G.adeleMatrix_fst, Pi.one_apply, OneMemClass.coe_one, Units.val_one, ne_eq, not_false_eq_true,
+            one_apply_ne, Pi.zero_apply]
+        · simp
+    · intro b
+      rfl
+  · intro b
+    apply And.intro
+    · intro a
+      rfl
+    · intro b_1
+      split
+      next h_1 =>
+        subst h_1
+        simp_all only [Prod.snd_one]
+        rfl
+      next h_1 =>
+        simp_all only [Prod.snd_zero]
+        rfl
 
 omit [Fintype X] in
 /-- The finite component of an element of the Bessel group lies in `Y.besselFin`. -/
@@ -904,10 +935,8 @@ lemma degreePart_ratCoordMatrix_mul {d : ℤ} (hd : 0 < d) {u u' : G E ε}
       ((V.ratCoordMatrix u - 1) * (V.ratCoordMatrix u' - 1)) := hu.mul hu' le_rfl
   have h_expand : V.ratCoordMatrix (u * u') =
       (V.ratCoordMatrix u - 1) * (V.ratCoordMatrix u' - 1) +
-        (V.ratCoordMatrix u + V.ratCoordMatrix u') - 1 := by
-    rw [map_mul]
-    noncomm_ring
-  rw [h_expand, map_sub, map_add, map_add, Y.degreePart_eq_zero h_high (by omega),
+        (V.ratCoordMatrix u + V.ratCoordMatrix u') - 1 := by grind
+  rw [h_expand, map_sub, map_add, map_add, Y.degreePart_eq_zero h_high (by lia),
     Y.degreePart_one hd.ne', zero_add, sub_zero]
 
 omit [Fintype X] [Fintype X'] in
@@ -990,8 +1019,8 @@ lemma formAdjoint_stringMap_mul_stringMap_eq_shift :
   · rw [Matrix.mul_apply, Fintype.sum_eq_single ⟨b, hb⟩ (by simp +contextual [Fin.ext_iff])]
     by_cases hab : a.val = b + 1 <;> simp [hab]
     grind
-  · simp [Matrix.mul_apply, show ∀ k : Fin (s - 1), k.val ≠ b by omega,
-      show a.val ≠ b + 1 by omega]
+  · simp [Matrix.mul_apply, show ∀ k : Fin (s - 1), k.val ≠ b by lia,
+      show a.val ≠ b + 1 by lia]
 
 /-- Let `s' = s - 1`, `T = Y.stringMap Y'` and let `T†` be its adjoint for the two forms. If `Y` and
 `Y'` have the same constant of the generic character, `Y'.genericConst = Y.genericConst`, then
@@ -1005,7 +1034,7 @@ lemma stringMap_mul_formAdjoint_stringMap_eq_shift (hc : Y'.genericConst = Y.gen
   congr 3
   ext a b
   rw [Matrix.mul_apply,
-    Fintype.sum_eq_single ⟨b + 1, by omega⟩ (by simp +contextual [Fin.ext_iff])]
+    Fintype.sum_eq_single ⟨b + 1, by lia⟩ (by simp +contextual [Fin.ext_iff])]
   by_cases hab : a.val = b + 1 <;> simp [hab]
   grind [a.isLt, b.isLt]
 

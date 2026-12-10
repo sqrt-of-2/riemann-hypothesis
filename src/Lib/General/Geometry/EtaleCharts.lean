@@ -116,7 +116,7 @@ def fieldLocus : Subfunctor X where
   map := by
     intro A B f x hx K φ hK
     rw [← X.map_comp_apply]
-    exact hx K (f ≫ φ) hK
+    grind
 
 /-- A point `x` of `X(K)` comes from `s` if it is the image of some `k`-point `z` in `s` under the
 structure map `k → K`. -/
@@ -318,7 +318,7 @@ lemma IsOpenSubfunctor.preimage (hV : IsOpenSubfunctor V) (u : Y ⟶ X) :
     IsOpenSubfunctor (V.preimage u) := by
   intro A y
   obtain ⟨I, hI⟩ := hV A (u.app A y)
-  exact ⟨I, fun (B : CommAlg k) φ ↦ by simpa [NatTrans.naturality_apply] using hI B φ⟩
+  exact ⟨I, fun (B : CommAlg k) φ ↦ by simp_all⟩
 
 /-- An open subfunctor stays open after base change to a `k`-algebra `E`. -/
 lemma IsOpenSubfunctor.whisker_restrictAlg {E : Type} [CommRing E] [Algebra k E]
@@ -451,7 +451,10 @@ lemma CommAlg.exists_toAway_comp_iff (g : A) (φ : A ⟶ B) :
   · rintro ⟨χ, rfl⟩
     exact (algebraMap_isUnit g).map χ.hom
   · -- The factorization is the lift of `φ` to the localization.
-    exact fun h_unit ↦ ⟨ofHom (liftAlgHom _ h_unit), by aesop⟩
+    exact fun h_unit ↦ ⟨ofHom (liftAlgHom _ h_unit), by
+      ext x : 2
+      simp_all only [CommAlgCat.hom_comp, ConcreteCategory.hom_ofHom, coe_comp, coe_liftAlgHom, toRingHom_eq_coe,
+        IsScalarTower.coe_toAlgHom', Function.comp_apply, lift_eq, RingHom.coe_coe]⟩
 
 lemma EtaleChart.point_mem_locus : a.point ∈ a.locus a.coordRing :=
   a.mem_locus_iff.2 ⟨𝟙 a.coordRing, X.map_id_apply a.coordRing a.point⟩
@@ -491,11 +494,9 @@ lemma EtaleChart.isOpenSubfunctor_of_le_locus {V : Subfunctor X} (h_le : V ≤ a
   obtain ⟨r, m, hr⟩ : ∃ (r : A) (m : ℕ), A.toAway f r = g * A.toAway f f ^ m :=
     ⟨(sec f g).1, (sec f g).2, by simpa using (sec_spec f g).symm⟩
   have hf' : χ (A.toAway f f) ≠ 0 := hf
-  have h_ne : χ (A.toAway f (f * r)) ≠ 0 := by
-    simp only [map_mul, map_pow, hr]
-    exact mul_ne_zero hf' (mul_ne_zero hg (pow_ne_zero m hf'))
+  have h_ne : χ (A.toAway f (f * r)) ≠ 0 := by simp_all
   refine ⟨f * r, fun B ψ hψ ↦ ?_, h_ne⟩
-  obtain ⟨hψf, hψr⟩ : IsUnit (ψ f) ∧ IsUnit (ψ r) := by simpa using hψ
+  obtain ⟨hψf, hψr⟩ : IsUnit (ψ f) ∧ IsUnit (ψ r) := by grind
   obtain ⟨ω, rfl⟩ : ∃ ω : Af ⟶ B, A.toAway f ≫ ω = ψ := (A.exists_toAway_comp_iff f ψ).2 hψf
   -- `ω g` divides the image of `r` in `B`, which is a unit.
   replace hψr : IsUnit (ω (A.toAway f r)) := hψr
@@ -585,7 +586,7 @@ lemma etale_polyEval_of_existsUnique_lift [FiniteType k R]
   -- Apply `h_lift` to `B → B ⧸ I`, with the images of the variables in `B` as prescribed lifts.
   algebraize [(algebraMap (MvPolynomial (Fin d) k) B).comp C]
   have h_sq : IsSquareZero (ofHom (mkₐ k I)) :=
-    ⟨Quot.mk_surjective, show RingHom.ker (Ideal.Quotient.mk I) ^ 2 = ⊥ by rw [mk_ker, hI]⟩
+    ⟨Quot.mk_surjective, show RingHom.ker (Ideal.Quotient.mk I) ^ 2 = ⊥ by simp_all⟩
   have h_var (i : Fin d) : mkₐ k I (algebraMap (MvPolynomial (Fin d) k) B (X i)) = ζ (x i) := by
     simpa [RingHom.algebraMap_toAlgebra] using (ζ.commutes (X i)).symm
   obtain ⟨s, ⟨hs, _⟩, h_uniq⟩ : ∃! s : R ⟶ CommAlgCat.of k B,
@@ -593,13 +594,22 @@ lemma etale_polyEval_of_existsUnique_lift [FiniteType k R]
         ∀ i : Fin d, s (x i) = algebraMap (MvPolynomial (Fin d) k) B (X i) :=
     h_lift _ h_sq _ _ h_var
   -- `s` is linear over the polynomial ring, since it sends each `x i` to the image of `X i`.
-  have h_comm : s.hom.comp (aeval x) = algHom k (MvPolynomial (Fin d) k) B := by aesop
+  have h_comm : s.hom.comp (aeval x) = algHom k (MvPolynomial (Fin d) k) B := by
+    rename_i algInst scalarTowerInst
+    simp_all only [mkₐ_eq_mk, mk_algebraMap, toRingHom_eq_coe, and_imp, implies_true, this, algInst]
+    ext i : 1
+    simp_all only [implies_true, coe_comp, Function.comp_apply, aeval_X]
+    rfl
   let s' : R →ₐ[MvPolynomial (Fin d) k] B := ⟨s.hom, AlgHom.congr_fun h_comm⟩
   refine ⟨s', ext fun r ↦ ConcreteCategory.congr_hom hs r, fun t ht ↦ ?_⟩
   have ht_var (i : Fin d) : t (x i) = algebraMap (MvPolynomial (Fin d) k) B (X i) := by
     simpa [RingHom.algebraMap_toAlgebra] using t.commutes (X i)
   have ht_lift : ofHom (t.restrictScalars k) ≫ ofHom (mkₐ k I) = ofHom (ζ.restrictScalars k) := by
-    aesop
+    rename_i algInst scalarTowerInst
+    subst ht
+    simp_all only [mkₐ_eq_mk, mk_algebraMap, coe_comp, Function.comp_apply, implies_true, toRingHom_eq_coe, and_imp, this,
+      algInst]
+    rfl
   have h_eq : ofHom (t.restrictScalars k) = s := h_uniq _ ⟨ht_lift, ht_var⟩
   exact ext fun r ↦ ConcreteCategory.congr_hom h_eq r
 
@@ -652,8 +662,7 @@ def EtaleChart.restrict [FiniteType k R] {φ : a.coordRing ⟶ R} {y : X.obj R}
     -- `φ` can be cancelled on the left, so `t` is the unique lift of `ζ`.
     refine ⟨t, ?_⟩
     simp_rw [← (i _).eq_iff, ← map_comp_apply, (a.injective _).eq_iff]
-    exact ⟨⟨(Category.assoc φ t π).symm.trans hs.1, hs.2⟩,
-      fun t' ⟨ht', ht'_coord⟩ ↦ h_unique (φ ≫ t') ⟨(Category.assoc φ t' π).trans ht', ht'_coord⟩⟩
+    simp_all
   injective := i
   isOpenSubfunctor := h
 
@@ -723,7 +732,26 @@ omit [IsNoetherianRing k] in
 A ⊗_k B → R. -/
 lemma existsUnique_tensor_desc (φ : A ⟶ R) (ψ : B ⟶ R) :
     ∃! χ : CommAlgCat.of k (A ⊗[k] B) ⟶ R, tensorInl ≫ χ = φ ∧ tensorInr ≫ χ = ψ :=
-  ⟨ofHom (productMap φ.hom' ψ.hom'), by aesop⟩
+  ⟨ofHom (productMap φ.hom' ψ.hom'), by
+    simp_all only [and_imp]
+    apply And.intro
+    · apply And.intro
+      · ext x : 2
+        simp_all only [CommAlgCat.hom_comp, ConcreteCategory.hom_ofHom, productMap_left]
+        rfl
+      · ext x : 2
+        simp_all only [CommAlgCat.hom_comp, ConcreteCategory.hom_ofHom, productMap_right]
+        rfl
+    · intro y a a_1
+      subst a a_1
+      ext : 2
+      · ext x : 1
+        simp_all only [coe_comp, Function.comp_apply, includeLeft_apply, ConcreteCategory.hom_ofHom, productMap_left]
+        rfl
+      · ext x : 1
+        simp_all only [coe_comp, coe_restrictScalars', Function.comp_apply, includeRight_apply,
+          ConcreteCategory.hom_ofHom, productMap_apply_tmul, map_one, one_mul]
+        rfl⟩
 
 omit [IsNoetherianRing k] in
 /-- Let `a` be a chart of `X` and `b` a chart of `Y`. Their points give a point of `X × Y` over
@@ -767,8 +795,7 @@ def EtaleChart.prod : EtaleChart (d + n) (X ⊗ Y) :=
       refine ⟨χ, ⟨(existsUnique_tensor_desc (tensorInl ≫ ζ) (tensorInr ≫ ζ)).unique ⟨hs, ht⟩
         ⟨rfl, rfl⟩, hs_coord, ht_coord⟩, ?_⟩
       -- Another lift restricts to lifts on both factors, which are unique.
-      rintro χ' ⟨rfl, h_left, h_right⟩
-      exact hχ_unique χ' ⟨hs_unique _ ⟨rfl, h_left⟩, ht_unique _ ⟨rfl, h_right⟩⟩)
+      simp_all)
     (injective :=
       fun A φ ψ e ↦ by
         -- The two components of `e` say that `φ` and `ψ` agree on `a.coordRing` and on
@@ -832,8 +859,7 @@ lemma EtaleChart.exists_locus_eq_inf (a : EtaleChart d X) [IsSeparatedFunctor X]
       Function.Injective fun χ : .of k ((a.prod b).coordRing ⧸ J) ⟶ B ↦ X.map χ y := by
     intro χ χ' h_eq
     have h_pair : (X ⊗ X).map (π ≫ χ) p = (X ⊗ X).map (π ≫ χ') p := by
-      rw [h_diag, h_diag]
-      exact Prod.ext h_eq h_eq
+      simp_all
     have h_comp : π ≫ χ = π ≫ χ' := (a.prod b).injective B h_pair
     exact hom_ext (algHom_ext _ (congrArg Hom.hom h_comp))
   have h_range : Subfunctor.range (pointMap y) = a.locus ⊓ b.locus := by
@@ -841,7 +867,7 @@ lemma EtaleChart.exists_locus_eq_inf (a : EtaleChart d X) [IsSeparatedFunctor X]
     refine Iff.trans ?_ (mem_locus_prod_iff a b)
     constructor
     · rintro ⟨⟨χ⟩, hχ : X.map χ y = x⟩
-      exact ⟨⟨π ≫ χ⟩, (h_diag χ).trans (by rw [hχ])⟩
+      exact ⟨⟨π ≫ χ⟩, (h_diag χ).trans (by simp_all)⟩
     · -- A map `ψ` that sends `p` to the diagonal kills `J`, so it factors through `π`.
       rintro ⟨⟨ψ⟩, hψ : (X ⊗ X).map ψ p = (x, x)⟩
       obtain ⟨h_fst, h_snd⟩ : X.map ψ p.1 = x ∧ X.map ψ p.2 = x := Prod.ext_iff.1 hψ
@@ -895,7 +921,7 @@ lemma EtaleChart.exists_eq_iff_coordinate_eq (a : EtaleChart d X) :
   · -- For `p = q` the sum is the image of the product of `elem`, which is 1.
     have h_elem : IsUnit (p (lmul' _ (∑ j ∈ T, j.1 ⊗ₜ[MvPolynomial (Fin d) k] j.2))) := by
       simp [← hT, lmul_elem]
-    simpa [← h_eq] using h_elem
+    simp_all
   · -- Equal coordinates make `p` and `q` maps of `P`-algebras, so `p ⊗ q` is defined on
     -- `a.coordRing ⊗[P] a.coordRing`; it turns the property of `elem` into `q s * ∑ = p s * ∑`.
     let : Algebra (MvPolynomial (Fin d) k) C := (polyEval (p ∘ a.coordinate)).toAlgebra
@@ -972,8 +998,7 @@ lemma EtaleChart.etale_polyEval_coordinate_add_ite (a : EtaleChart d X) (S : Set
   refine etale_polyEval_iff.2 fun A B π hπ ζ v hv ↦ ?_
   -- Lifting the shifted coordinates is lifting the old ones, with the values shifted back.
   let v' (j : Fin d) : B := v j - if j ∈ S then 1 else 0
-  have hv' (j : Fin d) : π (v' j) = ζ (a.coordinate j) := by
-    by_cases hj : j ∈ S <;> simpa [v', hj, sub_eq_iff_eq_add] using hv j
+  have hv' (j : Fin d) : π (v' j) = ζ (a.coordinate j) := by grind
   simpa [v', eq_sub_iff_add_eq] using etale_polyEval_iff.1 a.etale π hπ ζ v' hv'
 
 /-- Let k be Noetherian, `X` separated and `u` a finite family of charts of `X` whose coordinates

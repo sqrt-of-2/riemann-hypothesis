@@ -126,7 +126,7 @@ lemma ProjSpace.coordRatio_mul (i j k : ι) (t : Spec A ⟶ Proj (homogeneousSub
     ← ofSection_map (coordSection j k) (homOfLE inf_le_right).op ht,
     ← ofSection_map (coordSection i k) (homOfLE inf_le_left).op ht,
     ← map_coordSection_mul i j k inf_le_left inf_le_right]
-  simp only [ofSection_eq ht, map_mul]
+  simp
 
 /-- The line bundle O(1) on projective space, with the standard cover D₊(X_i) and transition
 functions X_j/X_i. -/
@@ -238,8 +238,8 @@ lemma IsLinearSystem.ext_of_transition_eq_mul (hL : L.IsLinearSystem) (hM : M.Is
   refine LineBundle.ext hU ?_
   funext i k A t
   by_cases hMt : LandsIn t (M.opens i)
-  · rw [h_mul i i k A t (by rwa [← hU]) hMt, M.transition_self i A t hMt, one_mul]
-  · rw [hM.transition_eq_zero k hMt, hL.transition_eq_zero k (by rwa [← hU])]
+  · grind
+  · rw [hM.transition_eq_zero k hMt, hL.transition_eq_zero k (by simp_all)]
 
 /-- For a linear system L with transition functions g_ij and a fixed j, the family (g_ij)_i is a
 global section of L: each g_ij is regular on U_i, and g_ij = g_ik g_kj on U_i ∩ U_k. -/
@@ -291,9 +291,9 @@ lemma pull_iff {t : Spec A ⟶ Y} :
 lemma smul (hv : L.IsHomogeneousCoords t v) {u : A} (hu : IsUnit u) :
     L.IsHomogeneousCoords t (u • v) := by
   refine .intro (fun j ↦ by simp [hu, hv.landsIn_iff_isUnit]) fun j k h_unit ↦ ?_
-  have hj : IsUnit (v j) := by simpa [hu] using h_unit
+  have hj : IsUnit (v j) := by simp_all
   simp only [Pi.smul_apply, smul_eq_mul, hv.transition_eq_mul_inverse hj, mul_inverse_rev]
-  linear_combination (-(v k * (v j)⁻¹ʳ)) * Ring.mul_inverse_cancel u hu
+  grind
 
 /-- Let v be homogeneous coordinates of the point t for a linear system L, with a unit entry v_i.
 For a ring map φ from A to R, the vector φ(v) gives homogeneous coordinates of the induced
@@ -349,7 +349,7 @@ lemma _root_.New.ProjSpace.exists_isHomogeneousCoords (b : Spec A ⟶ S) (hi : I
     ofSection_map_fromSpec (isAffineOpen_chart i) (coordSection i j) φ
   -- The `transition i j` are coordinates of `x`; scale them by `v i`.
   have h_v : v = v i • fun j : ι ↦ (hyperplaneBundle ι).transition i j A x :=
-    funext fun j ↦ by rw [Pi.smul_apply, smul_eq_mul, h_coord, hφ]
+    funext fun j ↦ by simp_all
   refine ⟨lift x b, lift_snd x b, ?_⟩
   rw [IsHomogeneousCoords.pull_iff, lift_fst, h_v]
   exact (isLinearSystem_hyperplaneBundle.isHomogeneousCoords_transition hx).smul hi
@@ -637,7 +637,7 @@ lemma ext (h : L.IsProjEmbedding s) {a b : Y ⟶ X} (h_pull : L.pull a = L.pull 
     (h_base : a ≫ s = b ≫ s) : a = b := by
   -- Test on ring-valued points `t` of a chart: `t ≫ a` and `t ≫ b` have the same coordinates.
   refine hom_ext_of_isOpenCover (L.pull a).isOpenCover fun i A t ha ↦ ?_
-  refine h.eq_of_transition_eq ha (by rwa [h_pull] at ha) (fun j ↦ ?_) (by simp [h_base])
+  refine h.eq_of_transition_eq ha (by simp_all) (fun j ↦ ?_) (by simp [h_base])
   exact congrArg (fun M : LineBundle Y ι ↦ M.transition i j A t) h_pull
 
 /-- If `L` embeds `X` projectively over `S` along `s` and `p : Y ⟶ X` is a closed immersion, then
@@ -645,7 +645,7 @@ the pull-back of `L` along `p` embeds `Y` projectively over `S` along `p ≫ s`.
 lemma comp (h : L.IsProjEmbedding s) (p : Y ⟶ X) [IsClosedImmersion p] :
     (L.pull p).IsProjEmbedding (p ≫ s) :=
   ⟨h.isLinearSystem.pull p, comp_mem _ p s inferInstance h.isProper, fun ha hb h_coord h_base ↦
-    (cancel_mono p).1 (h.eq_of_transition_eq ha hb h_coord (by simpa using h_base))⟩
+    (cancel_mono p).1 (h.eq_of_transition_eq ha hb h_coord (by grind))⟩
 
 /-- Segre embedding of a tower: if `L` embeds `X` over `S` along `s`, and `N` embeds `S` over `Y`
 along `b`, then the tensor product of `L` with the pull-back of `N` along `s` embeds `X` over `Y`
@@ -662,7 +662,7 @@ lemma mul {N : LineBundle S κ} {b : S ⟶ Y} (hL : L.IsProjEmbedding s) (hN : N
     simpa [transition_self, hxL, hyL] using h_coord (i, j)
   have hL_coord (j : ι) : L.transition i j A x = L.transition i j A y := by
     simpa [transition_self, hxN, hyN] using h_coord (j, k)
-  exact hL.eq_of_transition_eq hxL hyL hL_coord (hN.eq_of_transition_eq hxN hyN hN_coord (by simpa))
+  exact hL.eq_of_transition_eq hxL hyL hL_coord (hN.eq_of_transition_eq hxN hyN hN_coord (by simp_all))
 
 variable [Finite ι]
 
@@ -678,7 +678,7 @@ lemma exists_isClosedImmersion (h : L.IsProjEmbedding s) :
   have h_snd : IsProper (snd : ProjSpace ι ⨯ S ⟶ S) := isProjEmbedding_projSpace.isProper
   -- If `a ≫ j = b ≫ j`, then `a` and `b` pull `L` back alike and agree over `S`.
   have h_mono : Mono j := ⟨fun a b hab ↦
-    h.ext (by simp only [← hj_pull, ← pull_comp _ j, hab]) (by rw [← hj_snd, reassoc_of% hab])⟩
+    h.ext (by simp only [← hj_pull, ← pull_comp _ j, hab]) (by grind)⟩
   exact ⟨j, (IsClosedImmersion.iff_isProper_and_mono j).2 ⟨.of_comp j snd, h_mono⟩, hj_snd, hj_pull⟩
 
 /-- The pull-back of the hyperplane bundle on `ProjSpace ι` to `ProjSpace ι ⨯ Spec R`. -/

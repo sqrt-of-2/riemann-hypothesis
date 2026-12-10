@@ -129,15 +129,14 @@ lemma mulVec_mem_lattice_mul :
 /-- The lattice of `x'` is contained in that of `x` if and only if the change of frame `x⁻¹ * x'`
 is integral, that is, lies in `stdLevel E ι`. -/
 lemma lattice_le_iff : V.lattice x' ≤ V.lattice x ↔ x⁻¹ * x' ∈ stdLevel E ι := by
-  have h_frame : (V.xFin * x.val)⁻¹ = (x⁻¹ * x').val * (V.xFin * x'.val)⁻¹ := by
-    simp [Gf.coe_mul, Gf.coe_inv, mul_assoc]
+  have h_frame : (V.xFin * x.val)⁻¹ = (x⁻¹ * x').val * (V.xFin * x'.val)⁻¹ := by simp
   refine ⟨fun h ↦ mem_stdLevel.2 fun i j ↦ ?_, fun h y hy ↦ ?_⟩
   · -- The column `j` of the frame of `x'` lies in the lattice of `x`.
     have h_column : (V.xFin * x'.val).val *ᵥ Pi.single j 1 ∈ V.lattice x :=
       h (mulVec_mem_lattice.2 (single_mem_intVectors j))
     rw [mem_lattice, mulVec_mulVec, ← Units.val_mul, h_frame, inv_mul_cancel_right,
       mulVec_single_one] at h_column
-    exact h_column i
+    simp_all
   · rw [mem_lattice, h_frame, Units.val_mul, ← mulVec_mulVec]
     exact IsIntMatrix.mulVec (mem_stdLevel.1 h) hy
 
@@ -341,7 +340,7 @@ lemma mem_latticePlus_iff_formFin (hz : Y.stringProj z = z) :
   have h_adj : Bᴴ * J * g.val * Lᴴ = 1 :=
     calc _ = Bᴴ * (g⁻¹.valᴴ * (g⁻¹.val * g.val * Lᴴ)) := by simp only [← h_gram, Matrix.mul_assoc]
       _ = (L * (g⁻¹.val * B))ᴴ := by simp [Matrix.mul_assoc]
-      _ = 1 := by rw [hLB, conjTranspose_one]
+      _ = 1 := by simp_all
   have h_products (y : ι → 𝔸f E) (hy : Y.stringProj y = y) : V.formFin y w = V.formFin y z := by
     obtain ⟨c, rfl⟩ := (hB_span y).1 hy
     rw [h_basis, h_basis, mulVec_mulVec, mulVec_mulVec, h_adj, one_mulVec]
@@ -436,8 +435,7 @@ lemma exists_lattice_inclXFin_mul_eq [HasEnoughRootsOfUnity E 5040]
     have h_inv : HasLeftInv (T x') := ⟨L * (V.xFin * x.val)⁻¹.val * (V.xFin * x'.val).val,
       by simpa [T, Matrix.mul_assoc] using hLB⟩
     refine isValuationPair_Ô.isPrimitiveMatrix_iff_mulVec_mem_intVectors.2 ⟨h_inv, fun c ↦ ?_⟩
-    rw [← h_mem, ← h_minus, h_mem]
-    exact h_int c
+    grind
   have h_gram (u : Gf E ι) : (T u)ᴴ * T u = Bᴴ * V.J.map (algebraMap E (𝔸f E)) * B := by
     simp only [T, ← Space.gram_frame_inv u, conjTranspose_mul, Matrix.mul_assoc]
   obtain ⟨k, _, hkB⟩ : ∃ k ∈ stdLevel E ι, k.val.val * T x = T x' :=
@@ -449,9 +447,9 @@ lemma exists_lattice_inclXFin_mul_eq [HasEnoughRootsOfUnity E 5040]
   obtain ⟨a, ha⟩ : ∃ a : Gf E X, Y.inclXFin a = x' * k * x⁻¹ := by
     refine exists_inclXFin_eq_of_mulVec_eq fun y hy ↦ ?_
     obtain ⟨c, rfl⟩ := (hB_span y).1 hy
-    rw [mulVec_mulVec, h_fix]
+    simp_all
   refine ⟨a, (Space.lattice_eq_iff.2 ?_).symm⟩
-  rwa [ha, inv_mul_cancel_right, inv_mul_cancel_left]
+  simp_all
 
 end Grading
 

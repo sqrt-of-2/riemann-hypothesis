@@ -162,7 +162,7 @@ lemma triangleRep_weightedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ}
     have h_datum := D.pairWeil_gridChar_modDatum_eq_self z ϑ i (u := 1) (map_one _) hu
     simpa using! h_arrow.formRep_formLift_of_eq_smul (c := 1)
       ((h_datum _ _).trans (one_smul ℂ _).symm) x
-  rw [weightedChain_succ_apply, map_smul, h_lift]
+  simp_all
 
 /-- For a node `i ≤ m`, let `U` be the image of `y` under the weighted chain of the `i` theta lifts
 `triangleLift`, the one from the node `b` multiplied by `triangleGLCard z ϑ b`, the index at `b` of
@@ -303,7 +303,7 @@ lemma exists_forall_diagonalPeriodForm_ne_zero :
         diagonalPeriodForm 1 zero_le g₀ (conjForm D.gridKernel_zero_true_eq_star y) F := by
     simp [petersson, periodPairing]
     rfl
-  exact (h_period _).trans (h_zero φ hφ)
+  simp_all
 
 variable {D} in
 /-- `r` is a restriction map `res^♭` at the real point `g` of the unitary group of `Ỹ^0_0`, the sum
@@ -355,7 +355,7 @@ lemma exists_isFlatRestriction_range_eq_top :
       diagonalPeriodForm 1 zero_le g (conjForm D.gridKernel_zero_true_eq_star y.val)
         (D.transposedChain 1 true 0 φ) :=
     hr ⟨φ, hφ⟩ 1 _ (levelSpace_anti (levelY_le_chosenLevel ..) y.property)
-  exact h_ne (h_pairing.symm.trans h_orthogonal)
+  simp_all
 
 /-- The conjugate of the transposed lift `transposedChain ϑ false 0 y'` of a conjugate form `y'`
 on `Y_m` has level `levelY ϑ 0` on `Y₀`. -/

@@ -76,7 +76,9 @@ abbrev permModule (A : DiscreteModule R G) {Δ : Type} [Group Δ] [TopologicalSp
     [DiscreteTopology Δ] (Y : Type) [Finite Y] [MulAction Δ Y] : DiscreteModule R (G × Δ) :=
   of (V := Y → A)
     { toFun g := LinearMap.pi fun x : Y ↦ A.ρ g.1 ∘ₗ LinearMap.proj (g.2⁻¹ • x)
-      map_one' := by aesop
+      map_one' := by
+        simp_all only [Prod.fst_one, map_one, Prod.snd_one, inv_one, one_smul]
+        rfl
       map_mul' := by aesop (add simp mul_smul) }
 
 /-- The discrete `G`-module `A` is finite and killed by `n`, the subgroup `Q` acts trivially on it,
@@ -136,7 +138,7 @@ lemma isHigmanProjective_of_coprime_index {n : ℕ} {Q : Subgroup G} [Finite (G 
   -- with `a * n + b * [G : Q] = 1`, take `b` times the identity; `n` kills `A`
   obtain ⟨a, b, bezout⟩ : ∃ a b : ℤ, a * n + b * Q.index = 1 := h_coprime.isCoprime
   refine ⟨b • AddMonoidHom.id A, fun x ↦ ?_⟩
-  have h_smul : (a * n + b * Q.index) • x = x := by rw [bezout, one_smul]
+  have h_smul : (a * n + b * Q.index) • x = x := by simp_all
   simpa [add_smul, mul_smul, h_killed, mul_comm b, Subgroup.index] using h_smul
 
 /-- Let `Q` have finite index in `G`, and let `A` be finite, killed by `n` and fixed by `Q`, with
@@ -258,7 +260,7 @@ lemma exists_normal_pow_mem_not_dvd_card (l : ℕ) [hl : Fact l.Prime] (U : Open
     simp [S, Fintype.card_zpowers, orderOf_pow, h_order, hl.out.pos]
   have central (g : G) : Commute (z : G ⧸ (U : Subgroup G)) g :=
     commutatorElement_eq_one_iff_commute.1 ((eq_one_iff _).2 (hz_central g))
-  refine ⟨S, j, ⟨?_⟩, mem_zpowers _, by rwa [hS_card]⟩
+  refine ⟨S, j, ⟨?_⟩, mem_zpowers _, by simp_all⟩
   rintro _ ⟨i, rfl⟩ ⟨g⟩
   exact ⟨i, eq_mul_inv_of_mul_eq (((central g).pow_left _).zpow_left i)⟩
 
@@ -285,7 +287,7 @@ lemma FiniteKilledFixedInj.diagonalPermModule [IsTopologicalGroup G] {l : ℕ} [
     have frobenius (x : A) : (A.ρ z ^ l ^ j) x = ((A.ρ z - 1) ^ l ^ j) x + x := by
       simpa [h_killed] using LinearMap.congr_fun
         ((Commute.one_right (A.ρ z - 1)).add_pow_prime_pow_eq hl.out j) x
-    exact iterate_injective h_inj (l ^ j) (a₂ := 0) (by simpa [frobenius] using h_value)
+    exact iterate_injective h_inj (l ^ j) (a₂ := 0) (by simp_all)
 
 open scoped Classical in
 /-- Let the prime `l` kill `A` and not divide the order of `S`. The functions `Y → A` on a finite
@@ -364,7 +366,7 @@ lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type u} [Group �
       ⟨fun y' ↦ p y', by simp⟩) ?_
     obtain h_eq | h_lt := stab_le.eq_or_lt
     · rw [h_eq]
-      exact Submonoid.mem_powers _
+      simp
     · simp [ih _ h_lt]
   -- The orbit of `y = (x, 1)` in `X × Δ ⧸ K` is a copy of `Δ ⧸ K`, and its complement lies over
   -- `Δ ⧸ K`. So `1 = f (Δ ⧸ K) ^ (n + 1)` for some `n`.
@@ -375,7 +377,7 @@ lemma eq_one_of_prod_quotient.{u, v} (Δ : Type (max u v)) {X : Type u} [Group �
     mem_powers _ ⟨fun y' ↦ y'.val.2, by simp⟩
   have h_pow : f (Δ ⧸ K) ^ (n + 1) = 1 := by
     rw [pow_succ, hn, ← h_prod K, h_orbit (X × Δ ⧸ K) y, h_stab]
-  exact (pow_eq_one_iff_of_nonneg zero_le n.succ_ne_zero).1 h_pow
+  simp_all
 
 /-- Let `A` be a discrete `G`-module, let `Δ` be a finite group acting on a finite set `Y`, and let
 the discrete group `Γ` act through `q : Γ →* Δ`. For a `Γ`-set `X`, `A.permModule X` is the
@@ -463,7 +465,7 @@ lemma hyperplaneAction_toPerm_sub {Δ M : Type} [Group Δ] [Fintype Δ] [AddComm
       (hyperplaneAction 0).toPerm g (x - y) := by
   ext d
   simp only [AddSubgroupClass.coe_sub, Pi.sub_apply, hyperplaneAction_toPerm_apply, Pi.zero_apply]
-  abel
+  simp
 
 /-- On the hyperplane through `e`, where `y` stands for `e + y`, the sum over `Δ` of the translates
 of evaluation at `1` is constant, equal to the sum of the values of `e`. -/

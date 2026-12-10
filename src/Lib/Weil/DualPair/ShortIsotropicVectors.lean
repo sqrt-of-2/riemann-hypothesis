@@ -237,7 +237,7 @@ lemma map_schrodingerOp_eq_zero_of_invariant {P : Set (FinPlace E)} (hP : Set.Is
       Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm] using h_supp y hy
   have h_col : (fun x : n' × n ↦ ((shiftMatrix s X Y *ᵥ Pi.single (i, j) 1) x).2) = K i j :=
     funext fun x ↦ by simp [K, shiftMatrix, stdForm]
-  exact ⟨shiftMatrix s X Y *ᵥ Pi.single (i, j) 1, ⟨Pi.single (i, j) 1, rfl⟩, by rwa [h_col]⟩
+  exact ⟨shiftMatrix s X Y *ᵥ Pi.single (i, j) 1, ⟨Pi.single (i, j) 1, rfl⟩, by simp_all⟩
 
 end Supports
 
@@ -270,7 +270,7 @@ lemma Space.mem_adelicPoints_span_range_iff (z : ι → n → E) (x : n → 𝔸
     le_antisymm (Submodule.span_le.2 (Submodule.image_span_subset_span _ _))
       (Submodule.span_mono (Set.image_mono Submodule.subset_span))
   rw [h_span, ← Set.range_comp, Submodule.mem_span_range_iff_exists_fun]
-  rfl
+  simp
 
 /-- There is `R > 0` such that, for every nonzero natural number `M`, every adele is congruent
 modulo `E` to `M` times an adele with integral finite part and infinite components of modulus at
@@ -377,7 +377,7 @@ lemma Space.isContPeriodic_ratPoints {V : Space E n s} {Z : Submodule E (n → E
   refine ⟨by fun_prop, ?_⟩
   rintro y ⟨γ, hγ, hy⟩ x
   simp only [Submodule.coe_add, rho_add_of_mem_adelicPoints h_iso y.prop x.prop]
-  rw [← hy, h_inv γ hγ]
+  grind
 
 /-- Let `V` be a hermitian space over the CM field `E` with Weil data. Let `Z` be a subspace of
 `E^n` that is isotropic for the form `J` of `V`. Let `Λ` be a bounded (continuous linear) functional
@@ -521,8 +521,7 @@ lemma Space.exists_norm_le_of_differences {V : Space E n s} {f₀ : 𝒮 V} (hf�
         Λ (V.ω g (V.integrated (realHeisenbergOp y v) f₀))
       rw [← h_eq, ← rho_omega,
         rho_add_of_mem_adelicPoints h_iso (Submodule.subset_span ⟨γ, hγ, rfl⟩) hx, h_inv γ hγ]
-    rw [h_value]
-    exact hB y hy
+    grind
   have h_enorm : ‖(L ∘L J) v‖ₑ ≤ ENNReal.ofReal (C * ‖L ∘L J‖ * (C₀ * δ) ^ l) * fockMoment l v :=
     h_fock _ (L ∘L J) (by positivity) fun _ ↦ h_diff
   calc ‖(L ∘L J) v‖

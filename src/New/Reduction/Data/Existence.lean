@@ -204,7 +204,7 @@ lemma Parameters.exists_mul_star_eq_prime (P : Parameters) (s : ℕ) {N : ℕ} (
     HasEnoughRootsOfUnity.exists_mul_self_eq_neg_one
   refine ⟨a + b * i, ?_⟩
   simp only [← hab, star_add, star_mul, hi_star, star_natCast, Nat.cast_add, Nat.cast_pow]
-  linear_combination -(b : 𝓞 (P.E s)) ^ 2 * hi_sq
+  grind
 
 /-- For `1 < q` and `1 < z`, the least power of `q` that is at least `z` is some `q ^ (e + 1)` with
 `q ^ e < z`. -/
@@ -213,8 +213,8 @@ lemma exists_isLeast_pow {q : ℕ} {z : ℝ} (hq : 1 < q) (hz : 1 < z) :
   have h_exists : ∃ j : ℕ, z ≤ (q : ℝ) ^ j :=
     (pow_unbounded_of_one_lt z (mod_cast hq)).imp fun _ ↦ le_of_lt
   obtain ⟨e, he⟩ := Nat.exists_eq_succ_of_ne_zero (n := Nat.find h_exists) (by simpa using hz)
-  have h_le : z ≤ (q : ℝ) ^ (e + 1) := by simpa [he] using Nat.find_spec h_exists
-  refine ⟨e, ⟨⟨⟨_, rfl⟩, mod_cast h_le⟩, ?_⟩, not_le.1 (Nat.find_min h_exists (by omega))⟩
+  have h_le : z ≤ (q : ℝ) ^ (e + 1) := by grind
+  refine ⟨e, ⟨⟨⟨_, rfl⟩, mod_cast h_le⟩, ?_⟩, not_le.1 (Nat.find_min h_exists (by lia))⟩
   rintro _ ⟨⟨j, rfl⟩, hj⟩
   exact Nat.pow_le_pow_right hq.le (he.ge.trans (Nat.find_min' h_exists (mod_cast hj)))
 
@@ -250,7 +250,7 @@ lemma mul_rank_lt_two_pow {y : ℝ} {m r s : ℕ} (hy : 0 < y) (h_large : 1e6 * 
     (hl : l₀ s ≤ 2592 * y) : 2 * l₀ s * ((r + 1 - m) * (5 * r) + 1) < 2 ^ s := by
   have h_rank : (((r + 1 - m) * (5 * r) + 1 : ℕ) : ℝ) ≤ 46 * exp (5 * y) ^ 2 := by
     have hm_pos : 0 < m := mod_cast (exp_pos _).trans_le hm
-    grw [show r + 1 - m ≤ r by omega]
+    grw [show r + 1 - m ≤ r by lia]
     push_cast
     grw [hr, hr]
     linarith only [one_le_pow₀ (n := 2) (one_le_exp (x := 5 * y) (by positivity))]
@@ -260,7 +260,7 @@ lemma mul_rank_lt_two_pow {y : ℝ} {m r s : ℕ} (hy : 0 < y) (h_large : 1e6 * 
     _ ≤ exp y * exp (5 * y) ^ 2 := by gcongr
     _ = exp (y / 2) ^ 22 := by
       rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
-      ring_nf
+      grind
     _ ≤ m ^ 22 := by gcongr
 
 /-- The modulus `q₂² = P.q₂ s ^ 2` is at most `W ^ n` if `2 ≤ y`, `0 < W`, `s ≤ 32 y` and
@@ -292,7 +292,7 @@ lemma exists_isLeast_dvd_and_exp_lt {q : ℕ} {U : ℝ} (hq : 0 < q) (h_le : q �
   have h_lt : exp U < (q * (⌊exp U / q⌋₊ + 1) : ℕ) := (h_lt_iff _).2 (Nat.lt_succ_self _)
   refine ⟨_, ⟨⟨dvd_mul_right .., h_lt⟩, ?_⟩, (le_log_iff_exp_le (by positivity)).2 h_lt.le, ?_⟩
   · rintro _ ⟨⟨c, rfl⟩, hc⟩
-    exact Nat.mul_le_mul_left q ((h_lt_iff c).1 hc)
+    simp_all
   · have h_floor : q * ⌊exp U / q⌋₊ ≤ exp U := (le_div_iff₀' hq').1 (Nat.floor_le (by positivity))
     rw [log_le_iff_le_exp (by positivity), exp_add, Nat.cast_mul, Nat.cast_succ]
     nlinarith [add_one_le_exp 1, exp_pos U]
@@ -378,7 +378,7 @@ in `[1, b]` if `1 ≤ x ≤ x₁ ≤ b`. -/
 lemma ite_mul_div_mem_Icc {x x₁ b : ℕ} (hx : 1 ≤ x) (hx₁ : x ≤ x₁) (hb : x₁ ≤ b) (p : Prop)
     [Decidable p] : (if p then b else x * b / x₁) ∈ Set.Icc 1 b := by
   split_ifs
-  exacts [⟨by omega, le_rfl⟩, ⟨Nat.div_pos (hb.trans (Nat.le_mul_of_pos_left b hx)) (by omega),
+  exacts [⟨by lia, le_rfl⟩, ⟨Nat.div_pos (hb.trans (Nat.le_mul_of_pos_left b hx)) (by lia),
     Nat.div_le_of_le_mul (Nat.mul_le_mul_right b hx₁)⟩]
 
 lemma exp_five_mul_log {x : ℝ} (hx : 0 < x) : exp (5 * log x) = x ^ 5 := by
@@ -502,7 +502,7 @@ lemma Parameters.exists_eventually_isLargeScale (P : Parameters) {ε : ℝ} (hε
   exact
     { log_W_le := by linarith only [h_log, (div_le_iff₀ (by linarith)).1 h_small]
       const_le := (le_log_iff_exp_le (by positivity)).2 h_const
-      mul_y_le_W := by simpa only [pow_one] using h_large
+      mul_y_le_W := by simp_all
       classNumber_le := h_classNumber, n_pos := hn_pos, add_one_le := hn_le
       le_mul_log_W := by grw [h_log, hn, mul_assoc]
       pow_le := by rwa [mul_pow] }
@@ -627,7 +627,7 @@ lemma Parameters.IsAdmissibleData.exists_hasFields {P : Parameters} {x n m r s b
       levelPrime_mem i := by simpa only [hb_eq] using h_adm.levelPrime_mem i
       piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
   have h_fields : D.HasFields x W m r s b := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-  exact ⟨D, h_fields, hx₁_lower, h_log_b⟩
+  grind
 
 /-- Given a large scale `W` for `y` with exponent `n`, a prime-window hypothesis on `[W, W^(n+7)]`,
 ranks `2 ≤ m ≤ W ^ n` and `s` with `s ≤ 32 y`, a log-scale `L ∈ [W^6, W^6 + 1]`, and weights

@@ -74,7 +74,7 @@ private lemma gradedLatticeBasis_eq_scaled_filling :
   simp [h_unit, ← ext_iff, filling, besselLatticeBasis, fromBlocks_multiply, scalarFin,
     ← Unitary.star_eq_inv, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
     fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
-  and_intros <;> grind
+  grind
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
 `New.Filling.Fits`. -/
@@ -565,7 +565,7 @@ lemma filling_reduction_surjective : Function.Surjective D.filling.reduction := 
   let lift : stdLevel D.E D.shape.BesselIndex := liftResidue (w := D.chosenPlace) (Sigma.uncurry x)
   obtain ⟨h_mem, h_reduction⟩ := (D.filling_fits.reduction_finiteEquiv_iff lift.val x).mpr
     ⟨lift.property, reduceFamily_liftResidue (w := D.chosenPlace) (Sigma.uncurry x)⟩
-  exact ⟨⟨D.filling_fits.finiteEquiv lift.val, h_mem⟩, h_reduction⟩
+  grind
 
 /-- The main second moment of the filling data, divided by their identity second moment, is
 `d (N ^ k - 1) ^ f mass_k / (deg mass_r |Ū|)`. Here `d` and `deg` are the number of coordinates and
@@ -585,11 +585,11 @@ lemma mainSecondMoment_div_identitySecondMoment_eq :
     _ = D.filling.sourceDim / (Nat.card (D.filling.reducedImage besselS) *
         (D.filling.besselDegree * mass D.E D.r)) := by
       rw [mainSecondMoment, identitySecondMoment, h_rank]
-      field_simp
+      grind
     _ = _ := by
       rw [sourceDim, card_reducedImage_besselS, Nat.cast_mul, Nat.cast_mul,
         card_classes_eq_card_mul_pow_mul_mass]
-      field_simp
+      grind
 
 /-- Up to a factor `b ^ (± k f / 4)`, the ratio of the main second moment to the identity second
 moment is `(M b ^ (-15 / 2)) ^ (k f) d ((k - 1)!) ^ f`. Here `b` is the weight at the `b`-places of
@@ -632,7 +632,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
       D.f * ((i + 1 / 2) * log D.rootDisc + log i.factorial - (i + 1) * log (2 * π)))| ≤
         log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := D.abs_sum_log_mass_ratio_sub_le
   have first_factorial : D.f * ∑ i ∈ Ico (D.k - 1) D.k, log i.factorial =
-      D.f * ∑ i ∈ {D.k - 1}, log i.factorial := by rw [D.k.Ico_pred_singleton k_pos]
+      D.f * ∑ i ∈ {D.k - 1}, log i.factorial := by simp
   -- The remaining terms are small against `f k log b`.
   have rest_small :
       |D.f * (D.m - 1) * (D.ϱ * log (D.M * D.rootDisc / 2 / π) + log (√D.rootDisc / 2 / π)) -
@@ -648,14 +648,14 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
   -- Expand the logarithms and the sums: `sum_range_sub` telescopes the mass terms, and
   -- `sum_range_id` evaluates the sums of the indices. What is left is linear in the logarithms, in
   -- the sums of `log i!` and in `log b`.
-  simp (disch := intros; first | positivity | omega) only [log_div, log_mul, log_pow, log_sqrt,
+  simp (disch := intros; first | positivity | lia) only [log_div, log_mul, log_pow, log_sqrt,
     sum_add_distrib, sum_const, Finset.card_range, nsmul_eq_mul, sum_range_id,
     ← Nat.choose_two_right, card_univ, logLevelTarget, New.Parameters.logLevelMin,
     abs_le, ↓sum_Ico_eq_sub, Set.mem_Icc, sum_sub_distrib, ← mul_sum,
     sum_singleton, ← sum_mul, ← Nat.cast_sum _ (·), ↓sum_range_sub (log <| mass D.E ·)] at *
   push_cast (disch := apply D.nat_le_of_hasLogBound) [Nat.cast_choose_two, ← add_assoc,
     m_eq_two_mul_varrho_add_two] at *
-  constructor <;> linarith
+  grind
 
 /-- For admissible data `D`, the ratio of the main second moment to the identity second moment lies
 between `b ^ (11 k f)` and `(M / b ^ 6) ^ (k f)`. Here `b = D.b` is the weight at the `b`-places,
@@ -683,20 +683,17 @@ theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
   obtain ⟨_, _⟩ := abs_le.1 D.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le
   constructor
   · rw [← log_le_log_iff (by positivity) ratio_pos, log_pow, log_exp]
-    push_cast
-    linarith
+    grind
   · rw [← log_le_log_iff ratio_pos (by positivity), log_pow, log_div M_pos.ne' (by positivity),
       log_pow, log_exp]
-    push_cast
-    linarith
+    grind
 
 /-- The prime level `N` is at most `b ^ (60 n)`, where `n` is `D.shape.n`. -/
 lemma N_le_pow : (D.N : ℝ) ≤ D.b ^ (60 * D.shape.n) := by
   have h_log : log D.N ≤ 30 * (2 * D.ϱ + 2) * D.logB := by
     simpa [D.m_eq_two_mul_varrho_add_two] using D.log_N_mem_Icc.2
   rw [← log_le_log_iff (Nat.cast_pos.2 D.N_prime.pos) (by positivity), log_pow, log_exp]
-  push_cast
-  linarith
+  grind
 
 /-- Replacing `N ^ k` by `N ^ k - 1` loses at most the factor `b`, as both `b` and `N ^ k` are at
 least `2`. -/

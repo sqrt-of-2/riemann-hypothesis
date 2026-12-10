@@ -136,9 +136,7 @@ private lemma mul_heckeChar_locIdele_uniformizer_mul {S : Set (FinPlace K)} {f :
     have h_lt : v ((locIdele w (uniformizer w) * x).val w) < 1 := by
       -- `↓` applies the lemma before simp computes `v (uniformizer w * _)` as a product.
       simpa [↓← v_uniformizer_inv_mul_le_one_iff] using mem_Ô.mp hx w
-    have h_zero : f (locIdele w (uniformizer w) * x) = 0 := by
-      by_contra h_ne
-      exact h_lt.ne ((h_supp _ h_ne).right w hw)
+    have h_zero : f (locIdele w (uniformizer w) * x) = 0 := by grind
     simp [h_zero, hχ_prime, heckeCoeff, hw]
   · -- At `w ∉ S` the value of `f` does not change.
     have h_same : f (locIdele w (uniformizer w) * x) = f x :=
@@ -271,7 +269,7 @@ lemma ne_one [IsCMField K] (hn : n ≠ 0) : ψ ≠ 1 := by
     F y₀ = (y₀ w / ‖y₀ w‖ : ℂ) ^ n w := Fintype.prod_eq_single w fun u hu ↦ by simp [y₀, hu]
     -- The factor at `w` is `exp (π i / n w) ^ n w = exp (π i) = -1`.
     _ = -1 := by simp [y₀, log, norm_exp, ← exp_intCast_mul, mul_div_cancel₀, hw]
-  norm_num [h_val_one] at h_val_neg
+  grind
 
 open HeightOneSpectrum UniqueFactorizationMonoid in
 /-- Let `ψ` satisfy `IsHeckeOfType ψ n`. The values `heckeCoeff ψ S` at the primes extend to a
@@ -524,7 +522,7 @@ lemma exists_radius_tent_integral_ne_zero {χ : (mixedEmbedding.mixedSpace K)ˣ 
   have hr_one : r < 1 := by
     by_contra! h_le
     obtain ⟨u, -, hu⟩ := h_ball (a := 0) (by simpa using h_le)
-    exact u.ne_zero hu
+    simp_all
   refine ⟨r, hr, hr_one, fun ρ hρ ↦ ?_⟩
   -- The tent of radius `ρ` is supported in the ball, which is compact in the units.
   have h_compact : IsCompact (val ⁻¹' Metric.closedBall (1 : mixedEmbedding.mixedSpace K) r) :=
@@ -609,13 +607,8 @@ lemma exists_level_tate_integral (h : IsHeckeOfType ψ n) :
     -- Outside `T` the condition `v (d w) * v (x w - 1) ≤ 1` holds for every integral `x`.
     have h_off {z : 𝔸f K} (hz : z ∈ Ô K) {w : FinPlace K} (hw : w ∉ T) :
         v (d.val w) * v (z w - 1) ≤ 1 :=
-      Valued.v.mul_map_sub_one_le_one_of_map_le_one (by simpa [hT] using hw) (mem_Ô.mp hz w)
-    have h_cond : d.val * (y.val - 1) ∈ Ô K ↔ d.val * (x.val - 1) ∈ Ô K := by
-      rw [h_mem, h_mem]
-      refine forall_congr' fun w ↦ ?_
-      by_cases hw : w ∈ T
-      · rw [h_eq w hw]
-      · exact iff_of_true (h_off hy hw) (h_off hx hw)
+      Valued.v.mul_map_sub_one_le_one_of_map_le_one (by simp_all) (mem_Ô.mp hz w)
+    have h_cond : d.val * (y.val - 1) ∈ Ô K ↔ d.val * (x.val - 1) ∈ Ô K := by grind
     simp [f, h_cond]
   -- `κ` is the volume of the unit ideles in `1 + d⁻¹ Ô`.
   obtain ⟨h_vol, h_tate⟩ := h.tate_integral T f {y | d * (y.val - 1) ∈ Ô K} .haar
@@ -741,10 +734,7 @@ private theorem _root_.abs_sub_le_mul_rpow_of_forall_exists_abs_sub_le {G : Type
     {N θ φ : G → ℝ} {C δ : ℝ}
     (h_approx : ∀ l > (0 : ℝ), ∃ i : ℝ, ∀ b : G, N b = l → |i - θ b| ≤ C * l ^ δ * |φ b|)
     {a b : G} (ha_pos : 0 < N a) (h_eq : N b = N a) :
-    |θ a - θ b| ≤ C * N a ^ δ * (|φ a| + |φ b|) := by
-  obtain ⟨i, hi⟩ := h_approx (N a) ha_pos
-  exact (dist_triangle_left (θ a) (θ b) i).trans
-    ((add_le_add (hi a rfl) (hi b h_eq)).trans_eq (mul_add _ _ _).symm)
+    |θ a - θ b| ≤ C * N a ^ δ * (|φ a| + |φ b|) := by grind
 
 omit [PlaceEmbedding K] in
 open Units Real ZetaIntegral in
@@ -899,11 +889,10 @@ lemma continuousOn_eulerProd (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : 
     exact h_log.cexp
   have hE_lim : Filter.Tendsto E (nhdsWithin 1 (Set.Ioi 1)) (nhds (F 1)) := by
     refine hF.continuousAt.continuousWithinAt.congr' (eventually_nhdsWithin_iff.mpr ?_)
-    filter_upwards [hF_eq] with s h_eq hs
-    rw [h_eq hs, hE_eq hs]
+    simp_all
   refine continuousOn_extendFrom (by simp) fun s hs ↦ ?_
   obtain rfl | hs := (Set.mem_Ici.mp hs).eq_or_lt
-  · exact ⟨F 1, hE_lim⟩
+  · grind
   · exact ⟨E s, (hE_cont hs).continuousWithinAt⟩
 
 /-- Let `ψ ≠ 1` be the finite part of a Hecke character of type `n` (`IsHeckeOfType ψ n`), and let
@@ -923,12 +912,12 @@ lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite
   -- For `s > 1` the Euler product is an exponential, so `F` does not vanish identically near `1`.
   have h_ne_zero {s : ℝ} (hs : 1 < s) : eulerProd (heckeCoeff ψ S) s ≠ 0 := by
     rw [(eulerProd_eq_exp h.norm_heckeCoeff_le hs).1]
-    exact exp_ne_zero _
+    simp
   have hF_ne : ¬∀ᶠ s in nhds 1, F s = 0 := by
     intro h_zero
     obtain ⟨s, hs, h_eq, hs_zero⟩ :=
       ((frequently_gt_nhds (1 : ℝ)).and_eventually (hF_eq.and h_zero)).exists
-    exact h_ne_zero hs ((h_eq hs).symm.trans hs_zero)
+    grind
   obtain ⟨m, f, hf, hf_ne, hF_fac⟩ : ∃ (m : ℕ) (f : ℝ → ℂ), AnalyticAt ℝ f 1 ∧ f 1 ≠ 0 ∧
       ∀ᶠ s : ℝ in nhds 1, F s = (s - 1) ^ m • f s :=
     hF.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr hF_ne
@@ -942,8 +931,8 @@ lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite
           ((h.continuousOn_eulerProd hS hψ_ne 1 Set.self_mem_Ici).mono Set.Ioi_subset_Ici_self)
           (eventually_nhdsWithin_iff.mpr hF_eq)
       have hF_one : F 1 = f 1 := by simpa using hF_fac.self_of_nhds
-      rwa [← h_one, hF_one]
-    · exact h_ne_zero hs
+      simp_all
+    · simp_all
   · -- Just to the right of `1` that product is `f`.
     refine hf.continuousAt.continuousWithinAt.congr' (eventually_nhdsWithin_iff.mpr ?_)
     filter_upwards [hF_eq, hF_fac] with s h_eq h_fac hs
@@ -984,7 +973,7 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
       (.mono hS.compl_mem_cofinite fun v hv _ ↦ h_re_sum_ge v hv)
   have h_mean : (m₂ + 4 * m₁ : ℝ) ≤ 3 := by simpa using h_mean_re
   norm_cast at h_mean
-  exact h_nonvanishing (by lia) s hs
+  grind
 
 end IsHeckeOfType
 

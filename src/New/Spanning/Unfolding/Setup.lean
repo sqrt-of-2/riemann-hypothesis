@@ -166,7 +166,7 @@ attribute [scoped simp] N_prime levelPrime_prime_and_ne
 
 /-- 1000 (2ϱ + 2) ≤ k. -/
 lemma thousand_mul_le_k (S : Filling E 𝔰) : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k :=
-  Nat.le_trans (Nat.mul_le_mul_left 1000 (Nat.le_self_pow (by decide : 9 ≠ 0) _)) S.pow_le_k
+  Nat.le_trans (Nat.mul_le_mul_left 1000 (Nat.le_self_pow (by simp : 9 ≠ 0) _)) S.pow_le_k
 
 /-- 0 < k. -/
 lemma k_pos (S : Filling E 𝔰) : 0 < 𝔰.k := by grind [S.thousand_mul_le_k]
@@ -180,12 +180,12 @@ lemma pow_chain (S : Filling E 𝔰) :
           Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hn 2)
         _ = 𝔰.n ^ 6 := (Nat.pow_add 𝔰.n 2 4).symm
   · have hpos : 1 ≤ 𝔰.n ^ 6 := Nat.one_le_pow _ _ 𝔰.ϱ.succ_pos
-    calc 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 6 * 15 := by omega
-         _ ≤ 𝔰.n ^ 6 * 𝔰.n := Nat.mul_le_mul_left _ (by omega)
+    calc 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 6 * 15 := by lia
+         _ ≤ 𝔰.n ^ 6 * 𝔰.n := Nat.mul_le_mul_left _ (by lia)
          _ = 𝔰.n ^ 7 := (Nat.pow_succ 𝔰.n 6).symm
-  · calc 𝔰.n ^ 7 ≤ 𝔰.n ^ 9 := Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by decide)
-         _ ≤ (2 * 𝔰.ϱ + 2) ^ 9 := Nat.pow_le_pow_left (by unfold Shape.n; omega) _
-         _ ≤ 𝔰.k := by have := S.pow_le_k; omega
+  · calc 𝔰.n ^ 7 ≤ 𝔰.n ^ 9 := Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by simp)
+         _ ≤ (2 * 𝔰.ϱ + 2) ^ 9 := Nat.pow_le_pow_left (by grind) _
+         _ ≤ 𝔰.k := by have := S.pow_le_k; lia
 
 /-! ### Groups, classes and reduction -/
 

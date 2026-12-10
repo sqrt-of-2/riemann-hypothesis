@@ -113,7 +113,7 @@ lemma IsSeriesGenerator.norm_coeff_two_le_one {p : ℕ} [Fact p.Prime] {B : Subr
 /-- For a series `g` without constant term, `exp g * exp (-g) = 1`. -/
 lemma expSubst_mul_expSubst_neg_eq_one {p : ℕ} [Fact p.Prime] {g : ℂ_[p]⟦X⟧}
     (hg₀ : constantCoeff g = 0) : expSubst g * expSubst (-g) = 1 := by
-  have h_neg : constantCoeff (-g) = 0 := by rw [map_neg, hg₀, neg_zero]
+  have h_neg : constantCoeff (-g) = 0 := by simp_all
   rw [← expSubst_add _ hg₀ h_neg, add_neg_cancel, expSubst, subst_zero_eq_C_constantCoeff,
     constantCoeff_exp, map_one, map_one]
 
@@ -146,7 +146,7 @@ lemma deriv_theta_sq {z : ℂ} (hz : z + C.t ∉ C.Λ) : deriv C.θ z ^ 2 =
       C.θ z ^ 2 * (2 * deriv (deriv C.θ) 0 - C.translatedX z * 2) := by
     simp (disch := fun_prop) [C.deriv_theta_zero, C.theta_zero, sigma_apply_zero, deriv_sigma_zero]
   rw [funext (C.theta_add_mul_theta_sub hz), h_right] at h_left
-  linear_combination (1 / 2 : ℂ) * h_left
+  grind
 
 variable {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
@@ -155,8 +155,7 @@ variable {p : ℕ} [Fact p.Prime] [PadicPlace p]
 noncomputable def negLogTheta : ℂ_[p]⟦X⟧ := -logOf (taylorVia ιₚ C.θ)
 
 /-- The constant coefficient of the Taylor expansion of the theta series `C.θ` is 1. -/
-lemma constantCoeff_taylorVia_theta : constantCoeff (taylorVia ιₚ C.θ) = 1 := by
-  rw [constantCoeff_taylorVia, C.theta_zero, map_one]
+lemma constantCoeff_taylorVia_theta : constantCoeff (taylorVia ιₚ C.θ) = 1 := by simp
 
 /-- The constant coefficient of the Taylor expansion of `translatedX` is zero. -/
 lemma constantCoeff_taylorVia_translatedX : constantCoeff (taylorVia ιₚ C.translatedX) = 0 := by
@@ -169,7 +168,7 @@ lemma constantCoeff_negLogTheta : constantCoeff C.negLogTheta = 0 := by
 /-- The Taylor expansion of `θ` is the formal exponential of `-C.negLogTheta`. -/
 lemma taylorVia_theta_eq_expSubst : taylorVia ιₚ C.θ = expSubst (-C.negLogTheta) := by
   rw [negLogTheta, neg_neg]
-  exact (subst_exp_logOf C.constantCoeff_taylorVia_theta).symm
+  simp
 
 /-- Logarithmic derivative identity for `θ` in `ℂ_p[[X]]`, expressing the derivative of
 `taylorVia ιₚ C.θ` via `-log θ`. -/
@@ -213,20 +212,18 @@ lemma derivative_derivative_negLogTheta : d⁄dX (d⁄dX C.negLogTheta) =
     C.derivative_taylorVia_theta_sq
   have h_first : d⁄dX θ = -(θ * d⁄dX C.negLogTheta) := C.derivative_taylorVia_theta
   have h_second : d⁄dX (d⁄dX θ) = -(θ * d⁄dX (d⁄dX C.negLogTheta) +
-      d⁄dX C.negLogTheta * d⁄dX θ) := by
-    conv_lhs => rw [h_first, map_neg, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+      d⁄dX C.negLogTheta * d⁄dX θ) := by simp_all
   have hθ_ne : θ ≠ 0 := fun h_zero ↦ by
     have h_one : constantCoeff θ = 1 := C.constantCoeff_taylorVia_theta
     simp [h_zero] at h_one
   have h_eq : d⁄dX (d⁄dX C.negLogTheta) = .C c + taylorVia ιₚ C.translatedX := by
     refine mul_right_cancel₀ (pow_ne_zero 2 hθ_ne) ?_
-    rw [h_second, h_first] at h_ser
-    linear_combination h_ser
+    grind
   -- The constant is read off at `z = 0`, where `x` vanishes.
   have h_const : 2 * coeff 2 C.negLogTheta = c := by
     simpa [coeff_derivative, translatedX, one_add_one_eq_two, mul_comm] using
       congrArg (coeff 0) h_eq
-  rw [h_const, h_eq]
+  simp_all
 
 /-- If `g = -log θ` and `x` is the Taylor series of `translatedX`, then
 `x_{k+1} = (k+3)(k+2) g_{k+3}`, since the constant in `g'' = g''(0) + x` drops out. -/
@@ -245,10 +242,9 @@ lemma expSubst_sub_rescale_eq (δ s : ℂ_[p]) :
     expSubst (s • C.negLogTheta - rescale δ C.negLogTheta) =
       expSubst (s • C.negLogTheta) * rescale δ (taylorVia ιₚ C.θ) := by
   have h0 : constantCoeff C.negLogTheta = 0 := C.constantCoeff_negLogTheta
-  have h_neg : constantCoeff (-C.negLogTheta) = 0 := by rw [map_neg, h0, neg_zero]
-  have h_smul : constantCoeff (s • C.negLogTheta) = 0 := by rw [constantCoeff_smul, h0, smul_zero]
-  have h_rescale : constantCoeff (rescale δ (-C.negLogTheta)) = 0 := by
-    rw [constantCoeff_rescale, h_neg]
+  have h_neg : constantCoeff (-C.negLogTheta) = 0 := by simp_all
+  have h_smul : constantCoeff (s • C.negLogTheta) = 0 := by simp_all
+  have h_rescale : constantCoeff (rescale δ (-C.negLogTheta)) = 0 := by simp_all
   rw [C.taylorVia_theta_eq_expSubst, rescale_subst h_neg, sub_eq_add_neg, ← map_neg]
   exact expSubst_add _ h_smul h_rescale
 
@@ -284,7 +280,7 @@ lemma coeff_two_taylorVia_translatedX : coeff 2 (taylorVia ιₚ C.translatedX) 
     simpa only [coeff_derivative, Nat.cast_one, one_add_one_eq_two, two_mul, map_add, coeff_C_mul,
       h1, C.isSeriesGenerator_translatedY.coeff_one, mul_zero, add_zero, one_mul] using
       congrArg (coeff 1) (C.derivative_taylorVia_translatedX ιₚ)
-  exact mul_right_cancel₀ two_ne_zero h_two
+  simp_all
 
 /-- For an integer `a` of `K = ℚ(√-d)` and `g = -log θ`, the series
 `exp (a ā g(z) - g(a z)) = θ(a z) / θ(z) ^ (a ā)` lies in `integralSeriesRing`, the ring `𝒪[[y]]` of
@@ -309,7 +305,7 @@ lemma mem_integralSeriesRing_of_mem_normPairClosure {F : ℂ_[p] → ℂ_[p] →
   refine C.isSeriesGenerator_translatedY.isClosed.closure_subset
     (map_mem_closure (f := F.uncurry) hF h_pair ?_)
   rintro x ⟨a, ha, rfl⟩
-  exact h_base a ha
+  simp_all
 
 variable [PrimeSevenModEight d]
 
@@ -362,7 +358,7 @@ lemma mul_coeff_two_negLogTheta_mem_valRingCp {a : ℂ} (ha : a ∈ quadInt d) :
     C.isSeriesGenerator_translatedY.norm_coeff_two_le_one
       (C.expSubst_sub_rescale_mem_of_mem_quadInt ha) h_exp_one
   -- An element of `valRingCp p` is by definition one of norm at most `1`.
-  rwa [h_exp_two, h_two] at h_norm
+  simp_all
 
 /-- Let `d` be a prime congruent to `7` modulo `8` and `g = -log θ`. At every `p`-adic place,
 the product of `√-d` with the quadratic coefficient `g''(0) / 2` is integral. -/
@@ -475,7 +471,7 @@ variable {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 lemma constantCoeff_translatedY_subst_linearSeries (c : X → ℂ_[p]) :
     constantCoeff ((taylorVia ιₚ C.translatedY).subst (linearSeries c)) = 0 :=
   PowerSeries.constantCoeff_subst_eq_zero (constantCoeff_linearSeries c) _
-    (by rw [constantCoeff_taylorVia, translatedY_zero, map_zero])
+    (by simp)
 
 /-- The family of series `y(μ_i z)` can be substituted into a power series in the variables indexed
 by `I`; here `y` is the Taylor series of `translatedY` at the origin, read in `ℂ_[p]` through
@@ -504,7 +500,7 @@ lemma mem_multiSeriesRing_iff : H ∈ C.multiSeriesRing μ ↔ ∃ G : MvPowerSe
 /-- Constant series `C c` with `‖c‖ ≤ 1` belong to `C.multiSeriesRing μ`. -/
 lemma C_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) : MvPowerSeries.C c ∈ C.multiSeriesRing μ :=
   C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by
-    rw [map_C, subst_C, Subring.subtype_apply]⟩
+    simp⟩
 
 lemma smul_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) :
     c • H ∈ C.multiSeriesRing μ := by

@@ -140,7 +140,7 @@ lemma selfDualAddChar_traceOne_dot_congr (g s : Gf E ι) {x₁ x₂ y₁ y₂ : 
   refine selfDualAddChar_congr 0 (mul_mem (star_mem_Ô traceOneAdele_mem)
     (add_mem (sub_mem (star_dotProduct_mem hd₁ hy) h_fst')
       (sub_mem (star_dotProduct_mem hx hd₂) h_snd'))) ?_
-  rw [h_diff, mul_add, star_zero, add_zero, add_zero]
+  grind
 
 /-- The pairs `(x, y)` of finite adelic vectors such that `x + y`, `s x` and `g s y` lie in the
 lattice `Ô^ι`, as an `Ô E`-submodule. The integrand of the cocycle at `(g, s)` lives on it
@@ -362,8 +362,7 @@ lemma norm_cocycle_eq_one (g s : Gf E ι) : ‖finProjAction.1 g s‖ = 1 := by
       weilOp A (g * s)⁻¹ (weilOp A g (weilOp A s v)) = finProjAction.1 g s • v :=
     DFunLike.congr_fun (weilOp_inv_mul_weilOp_mul_weilOp A g s) v
   have h_unit : modelInner v v = 1 := (modelInner_vacElem ..).trans isVacuum_finVac.apply_zero
-  have h_inner : modelInner (finProjAction.1 g s • v) (finProjAction.1 g s • v) = 1 := by
-    rw [← h_triple, h_isometry, h_isometry, h_isometry, h_unit]
+  have h_inner : modelInner (finProjAction.1 g s • v) (finProjAction.1 g s • v) = 1 := by grind
   have h_sq : ((‖finProjAction.1 g s‖ : ℝ) : ℂ) ^ 2 = 1 := by
     simpa [h_unit, ← Complex.mul_conj', mul_comm] using h_inner
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (mod_cast h_sq)
@@ -424,7 +423,7 @@ lemma eq_one_of_gauss_sum_of_inert {w : FinPlace E} (hw : star w = w) {Q : Type*
   -- `Q` has no `2`-torsion: `t - 2` is `-2` at `w`, `-1` elsewhere, and `w.q = r ^ 2` is odd.
   let t : Ô E := ⟨idem (star {w})ᶜ, idem_mem_Ô _⟩
   have h_unit : IsUnit (t - 1 - 1) := by
-    have h_odd : Odd w.q := hr_sq.subst (Odd.pow (Nat.odd_iff.2 (by omega)))
+    have h_odd : Odd w.q := hr_sq.subst (Odd.pow (Nat.odd_iff.2 (by lia)))
     have h_two : (2 : 𝓞 E) ∉ w.asIdeal :=
       w.isPrime.notMem_of_isCoprime_of_mem h_odd.coprime_two_right.cast w.asIdeal.absNorm_mem
     refine isUnit_Ô.2 fun u ↦ ?_
@@ -471,8 +470,8 @@ lemma mem_cocycleRadical ⦃s : Gf E ι⦄ :
         IsSaturating (LocInt w).matrix (s⁻¹.atPlace w) u :=
       ⟨_, (saturatingElem s⁻¹.val).property.map_evalAt w⟩
     have hb : ofSplitPlace hw u⁻¹ ∈ supportedOn ι {w} := ofSplitPlace_mem_supportedOn hw u⁻¹
-    exact (mul_mem_cancel_left (h_gen _ hb fun _ ↦ by simpa [hw] using hu)).1
-      (h_gen _ (mul_mem hb hs) fun _ ↦ by simpa [hw] using hsu)
+    exact (mul_mem_cancel_left (h_gen _ hb fun _ ↦ by simp_all)).1
+      (h_gen _ (mul_mem hb hs) fun _ ↦ by simp_all)
   intro g
   obtain ⟨Q, _, γ, h_sum, h_smul⟩ := exists_gauss_sum_finProjAction g s
   -- Write `g = a * b` with `a` on `w`, `star w` and `b` off them; the factor `finMultiplier b`

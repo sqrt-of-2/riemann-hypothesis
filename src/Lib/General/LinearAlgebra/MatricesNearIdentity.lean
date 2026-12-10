@@ -97,7 +97,7 @@ lemma frobenius_norm_mul_of_unitary (hX : Xᴴ * X = 1) (Y : Matrix n n ℂ) : �
 
 /-- If `‖X‖ < 1`, then the determinant of `1 + X` is nonzero. -/
 lemma det_one_add_ne_zero (hX : ‖X‖ < 1) : (1 + X).det ≠ 0 := by
-  have h_unit : IsUnit (1 - -X) := isUnit_one_sub_of_norm_lt_one (by rwa [norm_neg])
+  have h_unit : IsUnit (1 - -X) := isUnit_one_sub_of_norm_lt_one (by simp_all)
   simpa [isUnit_iff_isUnit_det] using h_unit
 
 /-- If `‖X‖ < 1`, then `(1 + X)⁻¹` is a right inverse of `1 + X`. -/
@@ -234,8 +234,7 @@ lemma exp_logOneAdd : NormedSpace.exp (logOneAdd X) = 1 + X := by
   have h_const : NormedSpace.exp (-L 1) * (1 + (1 : ℝ) • X) =
       NormedSpace.exp (-L 0) * (1 + (0 : ℝ) • X) :=
     eq_of_norm_sub_le_zero (norm_image_sub_le_of_norm_deriv_le_segment_01' h_deriv (by simp))
-  have h_exp_inv : NormedSpace.exp (logOneAdd X) * NormedSpace.exp (-logOneAdd X) = 1 := by
-    simp [← Matrix.exp_add_of_commute _ _ (Commute.refl (logOneAdd X)).neg_right]
+  have h_exp_inv : NormedSpace.exp (logOneAdd X) * NormedSpace.exp (-logOneAdd X) = 1 := by simp
   exact left_inv_eq_right_inv h_exp_inv (by simpa [L, G, logOneAdd] using h_const)
 
 /-- If `‖X‖ ≤ 1 / 2`, then `det (1 + X) = exp (tr (logOneAdd X))`. -/
@@ -295,15 +294,15 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
   -- Subtract the scalar matrix `2` from `X + star X` and bound its spectrum by its norm.
   have hshift : x - 2 ∈ spectrum ℝ ((X - 1) + star (X - 1)) := by
     have h := (spectrum.add_mem_iff (r := x - 2) (s := 2) (a := X + star X)).mp
-      (by simpa using hx)
+      (by grind)
     convert h using 2
     simp only [← one_add_one_eq_two, map_add, map_one, star_sub, star_one]
-    abel
+    grind
   have hnorm := spectrum.norm_le_norm_of_mem hshift
   have hlt : ‖(X - 1) + star (X - 1)‖ < 2 :=
     (norm_add_le ..).trans_lt (by rw [norm_star]; linarith)
   rw [Real.norm_eq_abs] at hnorm
-  linarith [neg_le_abs (x - 2)]
+  grind
 
 /-- A matrix `X` at Hilbert–Schmidt distance less than `1` from the identity is accretive, that is,
 `X + Xᴴ` is positive definite. -/

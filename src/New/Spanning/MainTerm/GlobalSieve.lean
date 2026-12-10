@@ -165,12 +165,12 @@ lemma frequency_term_le {B : ℝ} (k : ℕ) {c : InfinitePlace E → ℂ} {x : I
     have h_min : min 1 (‖c v‖⁻¹ * ‖Φ v y‖⁻¹) ≤ B * (max 1 ‖Φ v y‖)⁻¹ := by
       rcases le_total 1 ‖Φ v y‖ with h_ge | h_le
       · grw [min_le_right, h_lower v, h_upper v, max_eq_right h_ge]
-      · grw [min_le_left, max_eq_left h_le, inv_one, mul_one, hB]
+      · simp_all
     have h_cancel : (‖c v‖⁻¹ * ‖Φ v y‖⁻¹) ^ k * ‖Φ v y‖ ^ k = ‖c v‖⁻¹ ^ k := by
       rw [← mul_pow, inv_mul_cancel_right₀ (by simpa using hy₀)]
     rw [dampedPower, norm_mul, mul_inv, mul_right_comm, h_cancel, mul_assoc, ← mul_pow]
     gcongr
-    exact h_lower v
+    simp_all
   set d : ℝ := (Ideal.absNorm (Algebra.denIdeal (R := 𝓞 E) E y) : ℝ)
   have h_one_le : 1 ≤ d := by
     simpa [d, Nat.one_le_iff_ne_zero, Ideal.absNorm_eq_zero_iff] using
@@ -198,7 +198,7 @@ theorem sum_frequencies_le (B : ℝ) (k : ℕ) (X : Finset E) (c : InfinitePlace
       ∏ v : InfinitePlace E, |x v| ^ k * (S.b * B ^ 2) ^ 3 := by
   -- The inverse cubes of the heights have sum at most `64 * 38 * exp 4` per infinite place.
   have h_const : 64 * 38 * Real.exp 4 ≤ S.b ^ 3 := by
-    have h_exp : Real.exp 4 = Real.exp 1 ^ 4 := by simp [← Real.exp_natCast_mul]
+    have h_exp : Real.exp 4 = Real.exp 1 ^ 4 := by simp
     grw [h_exp, Real.exp_one_lt_three.le, ← S.thousand_le_b]
     norm_num
   calc
@@ -267,8 +267,7 @@ lemma stdAddChar_div_deltaE {y : E} (hy : y ∈ ratIntegralOff T) {z : 𝔸 E}
     have h_wave (v : InfinitePlace E) :
         2 * π * .I / Φ v S.deltaE * Φ v y * z.1 v = 2 * π * .I * w v := by ring
     calc
-      _ = (fourierChar (∑ v, 2 * (w v).re) : ℂ) := by
-        simp_rw [h_arg, neg_re, mul_neg, sum_neg_distrib, neg_neg]
+      _ = (fourierChar (∑ v, 2 * (w v).re) : ℂ) := by simp_all
       _ = ∏ v, (fourierChar (2 * (w v).re) : ℂ) := by
         simp only [fourierChar_apply, mul_sum, ofReal_sum, sum_mul, Complex.exp_sum]
       _ = _ := by simp only [h_wave, wave_two_pi_I_mul]
@@ -715,8 +714,7 @@ lemma re_le_of_last_entries_ne [S.IsAdmissible]
         IsUnit.map, (S.frameScaleSq_pos _ i).ne', ↓map_sub, ↓map_mul, ↓map_units_inv]
       intro v
       field [Nat.Prime.ne_zero]
-    rw [hξ] at h_raw
-    exact h_raw ξ_unit
+    simp_all
   grw [re_le_norm, h_off, hβ_le]
   exact mul_nonneg (hΛ _ _) (hΛ _ _)
 
@@ -905,7 +903,7 @@ lemma headProduct_injective {A : Finset Eˣ} {i : ℕ} :
   -- `p j` is the quotient of two consecutive products.
   funext j
   have h_quot : headProduct p (j + 1) / headProduct p j =
-      headProduct q (j + 1) / headProduct q j := by rw [h_all (j + 1) j.isLt, h_all j j.isLt.le]
+      headProduct q (j + 1) / headProduct q j := by simp_all
   simpa [headProduct, prod_range_succ, padTuple, prod_eq_zero_iff, Units.val_inj] using h_quot
 
 /-- The product formula for the weights. Let `δ ≠ 0` be integral off `T`, and let `r` bound
@@ -920,7 +918,7 @@ lemma prod_max_inv_norm_mul_sqrt_genIndex_le {δ : E} (hδ₀ : δ ≠ 0) (hδT 
   have h_place (v : InfinitePlace E) : max 1 ‖c v * Φ v δ‖⁻¹ * ‖Φ v δ‖ ≤ r := by
     rw [max_mul_of_nonneg _ _ (norm_nonneg _), one_mul, norm_mul, mul_inv,
       inv_mul_cancel_right₀ (by simpa using hδ₀)]
-    exact max_le (hδ v) (hc v)
+    simp_all
   grw [sqrt_genIndex_le_prod_norm T hδ₀ hδT, ← prod_mul_distrib, h_place, prod_const, card_univ]
 
 /-- Let `S` satisfy the standing hypotheses (`IsAdmissible`), among them `1 ≤ |κ_v|` and

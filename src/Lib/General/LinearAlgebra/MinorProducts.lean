@@ -76,9 +76,7 @@ theorem weightMinors_neg (hx : x.det ≠ 0) (w : n → ℤ) :
   -- the minor of `x⁻¹` on a set is the minor of `x` on the complement, divided by `x.det`.
   rw [weightMinors, weightMinors, ← finprod_comp_equiv (.subLeft (1 : ℤ))]
   refine finprod_congr fun t ↦ ?_
-  have h_compl : principalMinor x (1 - t ≤ (-w) ·) = principalMinor x (¬t ≤ w ·) := by
-    congr
-    grind [Pi.neg_apply]
+  have h_compl : principalMinor x (1 - t ≤ (-w) ·) = principalMinor x (¬t ≤ w ·) := by simp
   rw [Equiv.subLeft_apply, h_compl, jacobi_complementary_minor hx, det_nonsing_inv,
     Ring.inverse_eq_inv']
   grind
@@ -98,9 +96,7 @@ theorem weightMinors_eq_det_zpow_mul_prod (hx : x.det ≠ 0) (a b : ℤ)
   have h_high (t : ℤ) (ht : b < t) : principalMinor x (t ≤ w ·) = 1 := by
     grind [principalMinor_of_forall_not]
   have h_supp : (fun t : ℤ ↦ principalMinor x (t ≤ w ·) / ite (t ≤ 0) x.det 1).mulSupport ⊆
-      Icc (-|a|) (|a| ⊔ b) := by
-    refine Function.mulSupport_subset_iff'.2 fun t ht ↦ ?_
-    grind
+      Icc (-|a|) (|a| ⊔ b) := by grind
   -- The factor at `t` is `x.det` if `0 < t ≤ a`; otherwise it is the minor if `a < t ≤ b`
   -- (else `1`), divided by `x.det` if `a < t ≤ 0`.
   have h_factor (t : ℤ) : principalMinor x (t ≤ w ·) / ite (t ≤ 0) x.det 1 =

@@ -77,7 +77,7 @@ lemma New.exists_root_near_one {Ω : Type*} [Field Ω] [IsAlgClosed Ω] (A : Val
   have h_lt : A.valuation (l : Ω) * r < A.valuation (a - 1) := by
     simpa [P, derivative_pow, field, ha_ne, lt_div_iff₀ (pos_iff_ne_zero.mpr hr), pos_iff,
       sub_eq_zero] using small
-  exact ha.not_gt h_lt
+  grind
 
 /-- Hensel's lemma for `l`-th roots in a local field `L` with absolute Galois group `Γ`
 (`New.IsLocalGalois Γ L A`), where `|x| = A.valuation x`: if `0 < r < |l|` and `|a - 1| ≤ |l| r`,
@@ -142,12 +142,11 @@ lemma New.IsLocalGalois.exists_surjective_ord (hLocal : IsLocalGalois Γ L A) {�
   have ord_add (a b : Y) : ord (a + b) = ord a + ord b :=
     ord_eq <| by
       rw [zpow_add₀ hπ_pos.ne', ← h_ord, ← h_ord]
-      simp [w]
+      simp
   refine ⟨AddMonoidHom.mk' ord ord_add, fun n ↦ ?_, fun a n ↦ ⟨ord_eq, ?_⟩⟩
   · -- `f` is onto: `n` is the order of `π ^ n`.
     exact ⟨y.symm (n • .ofMul π), ord_eq (by simp)⟩
-  · rintro rfl
-    exact h_ord a
+  · simp_all
 
 /-- Let `w` be the restriction to `L` of the valuation of `A` on the characteristic-zero field `Ω`.
 Then `x / (l * π) ∈ valRingBelow L A` iff `w x ≤ w (l * π)`. -/
@@ -220,7 +219,7 @@ private lemma New.exists_exact_localUnitSubgroup_quotient
     have h_val1 : w (1 + x) = 1 := w.map_one_add_of_lt ((hx.trans_lt lπ_lt).trans_le (by simp))
     have h_ne : 1 + x ≠ 0 := fun h_zero ↦ by simp [h_zero] at h_val1
     have h_f : f (y.symm (.ofMul (.mk0 (1 + x) h_ne))) = 0 :=
-      (h_ker _).mp (by simpa [w] using h_val1)
+      (h_ker _).mp (by simp_all)
     ⟨⟨y.symm (.ofMul (.mk0 (1 + x) h_ne)), h_f⟩, div_mem.mpr (by simp_all)⟩
   -- An `l`-th root of unity closer to `1` than `|l|` is `1`.
   have ker_pow : LinearMap.ker (l : End ℤ V) = ⊥ := by
@@ -232,7 +231,7 @@ private lemma New.exists_exact_localUnitSubgroup_quotient
     simpa using eq_one_of_pow_eq_one_of_valuation_sub_lt h_pow h_close
   -- `red a` is the class of `(a - 1) / (l π)` in `O / l`; it is additive by `h_defect`.
   have h_defect (s t : L) : (s * t - 1) / (l * π) - ((s - 1) / (l * π) + (t - 1) / (l * π)) =
-      l * ((s - 1) / (l * π) * ((t - 1) / (l * π)) * π) := by field
+      l * ((s - 1) / (l * π) * ((t - 1) / (l * π)) * π) := by grind
   let red : V →ₗ[ℤ] valRingBelow L A ⧸ span {(l : valRingBelow L A)} :=
     (AddMonoidHom.mk' (fun a : V ↦ mk (span {(l : valRingBelow L A)}) ⟨_, a.property⟩) fun a b ↦ by
       refine mk_span_eq_iff_dvd_sub.mpr
@@ -349,7 +348,14 @@ lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] 
   -- multiplication by `n` is multiplicative in it. On `kˣ`, the group `K` of invariants of `Ωˣ`,
   -- it is `n · #(O / n)`.
   have h_surj : Surjective (unitsModule Γ).coboundary :=
-    fun f ↦ (hilbert90_unitsRep f).imp (by aesop)
+    fun f ↦ (hilbert90_unitsRep f).imp (by
+      intro a a_1
+      simp_all only
+      obtain ⟨val, property⟩ := f
+      simp_all only
+      ext x : 3
+      simp_all only [codRestrict_apply, pi_apply, LinearMap.sub_apply, id_coe, id_eq, toMul_sub, Units.val_div_eq_div_val,
+        DiscreteUnits.val_unitsRep])
   let K : Submodule ℤ (DiscreteUnits Ω) := (unitsRep (Γ := Γ) (Ω := Ω)).invariants
   obtain ⟨h_ne, h_units⟩ : cokerKerIndex (n : Module.End ℤ K) ≠ 0 ∧
       cokerKerIndex (n : Module.End ℤ K) =
@@ -436,7 +442,7 @@ lemma finite_Z1 [IsLocalGalois Γ k A] ⦃R : Type⦄ [CommRing R] (M : Discrete
     exact congrArg (fun c ↦ c.val.val u) (congrFun h_res_eq f.toAdditiveRight)
   -- On the representative `g * u` of the class of `g`, the two cocycles agree.
   have h_rep : y.val (g : Γ ⧸ U.1).out = z.val (g : Γ ⧸ U.1).out := congrFun h_out_eq g
-  simpa [hz_mul y, hz_mul z, hu, h_res] using h_rep
+  simp_all
 
 end New.IsLocalGalois
 

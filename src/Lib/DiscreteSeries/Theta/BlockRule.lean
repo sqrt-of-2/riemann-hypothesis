@@ -134,7 +134,7 @@ lemma isMatch_std_iff :
       fun c ↦ by simpa only [isMatchedPair_std_iff, centeredParam_swap_std, abs_neg]
           using h.right c⟩
   · intro ⟨hgap, hgap', hrows, hcols⟩
-    exact ⟨by simpa [add_comm] using hgap', by simpa [add_comm] using hgap.neg,
+    exact ⟨by grind, by simpa [add_comm] using hgap.neg,
       fun r ↦ by simpa only [isMatchedPair_std_iff, hrow] using hrows r,
       fun c ↦ by simpa only [isMatchedPair_std_iff, centeredParam_swap_std, abs_neg] using hcols c⟩
 
@@ -168,7 +168,7 @@ lemma IsMatch.exists_row_of_le (h : IsMatch (.std t s γ (-γ')) l' (-l)) (hle :
     ∃ r : n', shiftedEntry γ (card n) l' r = shiftedEntry γ' (card n') l c ∧
       |(card n' : ℤ) - card n| < (t r * s c : ℤˣ) * shiftedEntry γ (card n) l' r := by
   obtain ⟨-, -, -, hcols⟩ := isMatch_std_iff.1 h
-  have hdiff : (card n : ℤ) - card n' ≤ 0 := by omega
+  have hdiff : (card n : ℤ) - card n' ≤ 0 := by lia
   exact (hcols c).resolve_right (hdiff.trans (abs_nonneg _)).not_gt
 
 /-- Parameters λ, λ' on (S, T) satisfy the block rule for γ, γ' if and only if λ', −λ match for the
@@ -237,7 +237,7 @@ theorem isBlockRule_iff_of_character {e : ℤ} (hle : card n ≤ card n')
           centeredBlock e (card n' - card n) ∧
       ∀ (c : n) (r : n'), l c + (card n' : ℤ) % 2 = l' r + (card n : ℤ) % 2 →
         (s c ≠ t r ↔ l c + (card n' : ℤ) % 2 < 2 * e) :=
-  isBlockRule_iff_of_offsets hle (by omega) (by omega)
+  isBlockRule_iff_of_offsets hle (by lia) (by lia)
 
 /-- The block rule for n ≤ n' when γ = e + ⌈n/2⌉ and γ' = e + ⌈n'/2⌉, as for characters whose
 weights for spaces of ranks n, n' are e plus the fractional parts of n/2, n'/2. It holds iff three
@@ -255,8 +255,8 @@ theorem isBlockRule_iff_of_character_conj {e : ℤ} (hle : card n ≤ card n')
           centeredBlock e (card n' - card n) ∧
       ∀ (c : n) (r : n'), l c - (card n' : ℤ) % 2 = l' r - (card n : ℤ) % 2 →
         (s c ≠ t r ↔ l c - (card n' : ℤ) % 2 < 2 * e) := by
-  have hp : (card n : ℤ) - 2 * γ = -((card n : ℤ) % 2) - 2 * e := by omega
-  have hp' : (card n' : ℤ) - 2 * γ' = -((card n' : ℤ) % 2) - 2 * e := by omega
+  have hp : (card n : ℤ) - 2 * γ = -((card n : ℤ) % 2) - 2 * e := by lia
+  have hp' : (card n' : ℤ) - 2 * γ' = -((card n' : ℤ) % 2) - 2 * e := by lia
   simpa only [sub_eq_add_neg] using isBlockRule_iff_of_offsets (l := l) (l' := l') hle hp hp'
 
 end BlockRule

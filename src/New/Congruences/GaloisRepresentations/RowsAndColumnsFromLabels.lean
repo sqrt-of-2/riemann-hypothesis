@@ -146,7 +146,7 @@ lemma not_q₂_dvd_mul_pow_mul {j t : ℕ} (hj : j ∈ Set.Icc 1 D.m)
   -- one of the primes `2` and `5`, which divide `18480` and hence `q₀`
   obtain ⟨p, hpℓ, hp_prime, hp_dvd⟩ : ∃ p : ℕ, p ≠ ℓ ∧ p.Prime ∧ p ∣ P.q₀ := by
     by_cases h_two : 2 = ℓ
-    · exact ⟨5, by omega, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
+    · exact ⟨5, by lia, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
     · exact ⟨2, h_two, Nat.prime_two, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
   have h_lt : j * t < p ^ D.towerExp :=
     calc j * t ≤ D.m * (4 * D.r + 2) := Nat.mul_le_mul hj.2 ht.2
@@ -405,27 +405,25 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
     simp only [← C_1, card_map, card_aroots_eq_natDegree,
       h_monic.natDegree_mul ((monic_X_sub_C 1).pow t), h_deg, natDegree_pow, natDegree_sub_C,
       natDegree_X, mul_one, μ, roots]
-  · obtain ⟨-, d, hd, h_pow_d⟩ := h_order x hx
-    exact ⟨d, hd, h_image x _ h_pow_d⟩
+  · grind
   · -- duality carries the relation to the conjugate place
     have h_above : O.chosenPlace i ∈ placesAboveM D := ⟨l, hv⟩
     obtain ⟨h_fin, -⟩ := hR.local_conditions _ (by
-      simp only [Set.mem_sdiff, Set.mem_union, h_above, or_true, not_true_eq_false, and_false,
-        not_false_eq_true]) hA
+      simp_all) hA
     obtain ⟨-, -, h_dual⟩ := isFiniteTypeAt_and_hasJumpsAt_of_conjPlace hR.toIsConjSelfDual
-      (A := conjPlace A) (by simpa only [conjPlace_conjPlace] using h_fin)
-    exact h_dual s (by simpa) _ (by simpa only [conjPlace_conjPlace] using h_kill hR)
+      (A := conjPlace A) (by simp_all)
+    exact h_dual s (by simp_all) _ (by simpa only [conjPlace_conjPlace] using h_kill hR)
   · -- For the tame generator `a` is prime to the order of a root `x`, so `T x ^ a = 1` forces
     -- `x = 1`, which is not a root of the scaled type polynomial.
     obtain ⟨x, hx, hx_image⟩ : ∃ x ∈ roots, ιℓ ((T ^ a) x) = 1 := mem_map.1 h_one
     have hxa : x ^ a = 1 := by
       obtain rfl | ha := eq_or_ne a 0
-      · exact pow_zero x
+      · simp
       · apply IsFaithfulMulChar.injective (T := T)
         simpa only [map_pow, ← T.pow_apply' ha, map_one] using ιℓ.map_eq_one_iff.1 hx_image
     obtain rfl : x = 1 :=
       (pow_eq_one_iff_of_coprime (h_coprime hs_gen)).1 ⟨hxa, by
-        simpa only [hq] using (h_order x hx).1⟩
+        simp_all⟩
     exact hc.not_isRoot_scaledTypePoly i (by
       simpa only [IsRoot.def, aeval_def, eval₂_at_one, _root_.map_eq_zero, ht, ne_eq,
         not_true_eq_false, and_false, or_false] using h_roots 1 hx)
@@ -449,7 +447,7 @@ lemma exists_inertiaGroup_isInertiaSpectrum (m : Type) [Fintype m] [DecidableEq 
   -- The places above `D.levelPrime l` that are not chosen are the conjugates of chosen ones.
   wlog h_chosen : D.IsChosen v generalizing v A with at_chosen
   · obtain ⟨γ, -, hγ⟩ :=
-      at_chosen (by simpa) hA.conjPlace_star ((D.isChosen_star_iff hv).2 h_chosen)
+      at_chosen (by simp_all) hA.conjPlace_star ((D.isChosen_star_iff hv).2 h_chosen)
     use ⟨conjGal γ.val⁻¹, conjGal_mem_inertiaGroup_iff.1 (by simp)⟩, h_chosen.elim
     intro s hs
     obtain ⟨μ, hμ, h_one⟩ := hγ (conjGal s⁻¹) (inv_mem hs).conjPlace_conjGal
@@ -485,8 +483,7 @@ lemma IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le (hc : IsLiftSetting O 
   have h_val : A.valuation ℓ = 1 := hA.valuation_natCast_eq_one_iff.mpr hℓ
   let N : ℕ := D.levelPrime l ^ (card r).factorial - 1
   have hR_zero : IsRepOfType (m := r) O k J
-      (fun j ↦ Selmer.scaledTypePoly O c j * (X - 1) ^ 0) ∅ R := by
-        simpa only [pow_zero, mul_one] using hR
+      (fun j ↦ Selmer.scaledTypePoly O c j * (X - 1) ^ 0) ∅ R := by simp_all
   -- `h_eigen s` gives a multiset `μ` containing the eigenvalues of `s` and of `(conjGal s)⁻¹`
   obtain ⟨γ, hγ, h_eigen⟩ := exists_inertiaGroup_isInertiaSpectrum (ℓ := ℓ) r hc hl hA 0
   refine ⟨γ, N, hγ, ?_, fun s hs ↦ ?_, ?_⟩
@@ -583,13 +580,13 @@ lemma eventually_span_eq_top_and_exists_scalar_of_tame_pair {R : GalRep ℓ D.E 
   -- conjugation by a Frobenius `φ` raises `R s` to the `q`-th power
   obtain ⟨φ, hφ⟩ := hA.exists_isFrob (AbsGal D)
   have h_frob : R s ^ w.q = R (φ * s * φ⁻¹) :=
-    ((hA.tame_inertia R (h_fin.1 h_val) hN (by simpa only [map_pow] using hRN) s).2 w.q φ hφ).symm
+    ((hA.tame_inertia R (h_fin.1 h_val) hN (by simp_all) s).2 w.q φ hφ).symm
   filter_upwards [CoeffRing.eventually_mem h_ord.norm_eq_one.le] with 𝒪 h_mem u hu
   -- the image of the lattice `u` spans all matrices over `𝒪`, and `φ ^ card r` acts by a scalar
   obtain ⟨h_span, α, hα⟩ :=
     hu.span_range_eq_top_of_map_pow_eq_map_conj (ζ := ⟨ζ, h_mem⟩) (φ := φ⁻¹) h_frob h_dist
       h_eigen h_fix
-  refine ⟨h_span, φ ^ card r, l, α, ?_, by rwa [inv_inv] at hα⟩
+  refine ⟨h_span, φ ^ card r, l, α, ?_, by simp_all⟩
   simp only [map_pow, Units.val_pow_eq_pow_val, hφ.cyclotomicChar_eq ℓ h_val, D.q_eq_levelPrime hlw]
 
 /-- Let `c` be a lift setting for the descent pair `O` and the twist `ϑ`, and let
@@ -638,7 +635,7 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
   have h_dist (a : ℕ) (ha : a < card r) (b : ℕ) (hb : b < card r) (hab : a ≠ b) :
       ‖τ ξ ^ w.q ^ a - τ ξ ^ w.q ^ b‖ = 1 :=
     norm_pow_sub_pow_eq_one h_ord _ _ fun u hu ↦
-      hab (hy.injOn_pow ξ hξ u ha hb (hτ (by simpa only [map_pow] using hu)))
+      hab (hy.injOn_pow ξ hξ u ha hb (hτ (by grind)))
   obtain ⟨-, N, -, hN, hRN, -⟩ := hR.exists_map_pow_eq_one_and_ellVal_det_le hc hwM hwℓ hA
   have h_large := eventually_span_eq_top_and_exists_scalar_of_tame_pair hli hA h_val h_fin hN hRN
     h_ord h_eigen h_fix h_dist
@@ -653,7 +650,7 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
   -- `y ^ (ℓ ^ a * t)` does not have `ℓ`-power order, as `q₂` does not divide `j * ℓ ^ b * t`
   have h_unit (a t : ℕ) (ht : t ∈ Set.Icc 1 (4 * card r + 2)) :
       ‖τ y ^ (ℓ ^ a * t) - 1‖ = 1 := by
-    have ht_le : t ∈ Set.Icc 1 (4 * D.r + 2) := ⟨ht.1, by grw [ht.2, hc.rank_le.1]⟩
+    have ht_le : t ∈ Set.Icc 1 (4 * D.r + 2) := ⟨ht.1, by grind⟩
     have h_ne (u : ℕ) : y ^ (ℓ ^ (a + u) * t) ≠ 1 :=
       fun hu ↦ not_q₂_dvd_mul_pow_mul hj ht_le (a + u) (hy.dvd_of_pow_eq_one _ hu)
     have hτy : τ y = τ ξ ^ e := by rw [← map_pow, hy.pow_eq ξ hξ]
@@ -836,16 +833,13 @@ lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure {w : FinPlace D.E}
     obtain ⟨h_fin, -, h_dual⟩ :=
       isFiniteTypeAt_and_hasJumpsAt_of_conjPlace (isConjSelfDual_of_attached he hR) h_fin_conj
     refine ⟨h_fin, fun s hs ↦ ?_⟩
-    have hs_conj : conjGal s⁻¹ ∈ inertiaGroup (AbsGal D) (conjPlace A) := by
-      simpa only [map_inv, inv_mem_iff, conjGal_mem_inertiaGroup_iff] using hs
+    have hs_conj : conjGal s⁻¹ ∈ inertiaGroup (AbsGal D) (conjPlace A) := by simp_all
     have h_av : ϑ.invAvatar (ℓ := ℓ) (conjGal s⁻¹) = ϑ.invAvatar s := by
       simp only [Data.TameChar.invAvatar, neg_zero, map_inv, MonoidHom.coe_comp,
         Function.comp_apply, eq_inv_of_mul_eq_one_left (avatar_conjGal_mul_avatar _ 0 0 s), inv_inv,
         Units.coeHom_apply]
     have h_kill : PolyKillsAt R (conjPlace A) (conjGal s⁻¹)
-        ((X - C (ϑ.invAvatar s)) * (X - 1)) := by
-      rw [← h_av]
-      exact h_poly _ hs_conj
+        ((X - C (ϑ.invAvatar s)) * (X - 1)) := by grind
     simpa only [map_inv, inv_inv, conjGal_conjGal] using h_dual _ hs_conj _ h_kill
 
 /-- Let `c` be a lift setting (`IsLiftSetting`) for the descent pair `O` and the twist `ϑ`: the

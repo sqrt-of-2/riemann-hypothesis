@@ -94,12 +94,7 @@ lemma cokerKerIndex_comp :
     -- `↑g` and `g.toAddMonoidHom` are the same additive map only by unfolding the coercion.
     rfl
   simp only [cokerKerIndex, ← cardQuot_apply, ker_g, ker_comp, coker_f, coker_comp, Nat.cast_mul]
-  constructor
-  · ring
-  · intro h_ne
-    -- If `t = 0`, the formulas for `coker f` and `ker g` make both indices vanish.
-    have t_ne : (t : ℚ) ≠ 0 := fun ht0 ↦ by simp [ht0] at h_ne
-    field_simp
+  grind
 
 open scoped Pointwise in
 /-- The index of multiplication by `l` is the Euler quotient of `l`-torsion. -/
@@ -251,7 +246,7 @@ private lemma charpoly_sum_kronecker_eq_of_perm {ι κ L : Type} [Fintype ι] [D
     simp [e_γ, Φ, mul_comm, hγ, basis, Finsupp.single_apply, eq_inv_smul_iff, eq_comm,
       Matrix.sum_apply, toMatrix_apply]
   have : Module.Finite ℝ (L →ₗ[ℤ] ℝ) := Module.Finite.of_basis γ
-  rw [h_mat_b, h_mat_γ, Φ.charpoly_toMatrix, Φ.charpoly_toMatrix]
+  simp_all
 
 omit [NeZero l] in
 /-- Let the finite `𝔽_l[Δ]`-module `V` be projective in Higman's sense: some additive `τ` has

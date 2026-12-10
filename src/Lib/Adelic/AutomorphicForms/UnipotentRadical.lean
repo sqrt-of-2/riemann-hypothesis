@@ -66,7 +66,7 @@ theorem mk_one_mem_dilationGroup_iff {n m R : Type*} [Fintype n] [DecidableEq n]
       ∀ v w : Matrix n n R, Aᴴ * (J * v) = 0 → Aᴴ * (J * w) = 0 →
         wᴴ * (J * (x * v)) = wᴴ * (J * v) := by
   change (x : Matrix n n R) * A = (1 : Rˣ) • A ∧ _ ↔ _
-  exact and_congr_left' (by rw [one_smul])
+  simp
 
 /-- The points `g` of the adelic unitary group that fix the span `A` of the columns of `a` pointwise
 and satisfy `uᴴ J (g v) = uᴴ J v` for all `u`, `v` in `A^⊥`, where `J = stdForm E s`. For isotropic
@@ -116,7 +116,7 @@ theorem mk_one_mem_unipotentRadical {r : GInf E s}
   choose h_fixes h_trivial using fun w ↦ mk_one_mem_dilationGroup_iff.1 (hr w)
   refine mem_unipotentRadical_iff.2 ⟨matrix_ext_𝔸 (fun w ↦ ?_) (h_fin a),
     fun v u hv hu ↦ matrix_ext_𝔸 (fun w ↦ ?_) ?_⟩
-  · rw [h_inf, h_fixes]
+  · simp_all
   · rw [← conjTranspose_map_evalInf_mul_signMatrix_mul,
     ← conjTranspose_map_evalInf_mul_signMatrix_mul, h_inf]
     exact h_trivial w _ _ (by simp [conjTranspose_map_evalInf_mul_signMatrix_mul, hv])
@@ -137,7 +137,7 @@ and `C y⁻¹ = C y`, its logarithm changes by at most `log (C y)`. -/
 lemma abs_log_sub_le_of_mul_le {G : Type*} [Group G] {N C : G → ℝ}
     (h_pos : ∀ x, 0 < N x) (h_mul : ∀ x y, N (x * y) ≤ N x * C y)
     (h_inv : ∀ y, C y⁻¹ = C y) (a b : G) : |log (N (a * b)) - log (N a)| ≤ log (C b) := by
-  refine Real.abs_log_sub_log_le_log (h_pos _) (h_pos _) (by simpa [mul_comm] using h_mul a b) ?_
+  refine Real.abs_log_sub_log_le_log (h_pos _) (h_pos _) (by grind) ?_
   simpa [h_inv, mul_comm] using h_mul (a * b) b⁻¹
 
 /-- For a matrix `A ≠ 0`, the function `x ↦ log ‖x⁻¹ A‖` on the unitary group of signature `s`
@@ -207,7 +207,7 @@ theorem IsCuspKernel.integral_mul_eq_zero {E n : Type} {s : n → ℤˣ} [Field 
   · exact log_norm_inv_mul_of_mem_dilationGroup (hA_ne w₀) (mem_P.1 hr w₀) (x w₀)
   · -- Dilations by 1 + δ exist in every conjugate of the ball of radius δ, place by place.
     obtain ⟨δ, hδ, hδW⟩ := nhds_basis_closedBall.mem_iff.1 hW
-    have h_norm : 1 < ‖(1 + δ : ℂ)‖ := (Complex.re_le_norm _).trans_lt' (by simpa)
+    have h_norm : 1 < ‖(1 + δ : ℂ)‖ := (Complex.re_le_norm _).trans_lt' (by simp_all)
     let c : ℂˣ := .mk0 (1 + δ) (mod_cast by positivity)
     refine ⟨c, (log_pos h_norm).ne', fun x ↦ ?_⟩
     have h_place (w : InfinitePlace E) : ∃ z : USign s,
@@ -405,7 +405,7 @@ lemma gram_radicalElem {w : Matrix n n R} (hw : aᴴ * (J * w) = 0) :
   -- Expand; the terms containing `aᴴ J a`, `aᴴ J w` or `wᴴ J a` vanish and the others cancel.
   simp [radicalElem, hJ, form_mul_eq_zero hJ ha, form_mul_eq_zero hJ hw, mul_assoc, sub_mul,
     mul_sub, two_mul, add_mul, mul_add]
-  abel
+  grind
 
 /-- If `J` is hermitian and `aᴴ J a = aᴴ J w = 0`, then an element of `U J` with matrix
 `radicalElem J (w aᴴ)` fixes `a` and acts trivially on `a^⊥ / a`. -/
@@ -424,7 +424,7 @@ lemma radicalElem_mul {w z : Matrix n n R} (hw : aᴴ * (J * w) = 0) (hz : aᴴ 
   -- Expand; the terms containing `aᴴ J a`, `aᴴ J w`, `aᴴ J z` or their adjoints vanish.
   simp [radicalElem, hJ, form_mul_eq_zero hJ ha, form_mul_eq_zero hJ hw, form_mul_eq_zero hJ hz,
     mul_assoc, sub_mul, mul_sub, two_mul, mul_add, add_mul]
-  abel
+  grind
 
 end IsotropicRadical
 
@@ -448,8 +448,7 @@ lemma eq_radicalElem_of_mem_dilationGroup {u : U J} (hu : (u, 1) ∈ dilationGro
     rw [← mul_assoc, ← mul_assoc,
         show (u : Matrix n n R)ᴴ * J * u = J from mem_unitaryGroupOf_iff.1 u.property]
   -- `u` preserves `J` and fixes `a`, hence so does its adjoint for `J`.
-  have adj_fixes (z : Matrix n n R) : (u : Matrix n n R)ᴴ * (J * (a * z)) = J * (a * z) := by
-    simpa only [← mul_assoc (u : Matrix n n R), hu_fixes] using preserves_mul (a * z)
+  have adj_fixes (z : Matrix n n R) : (u : Matrix n n R)ᴴ * (J * (a * z)) = J * (a * z) := by grind
   have fixes_adj (z : Matrix n n R) : aᴴ * (J * (u * z)) = aᴴ * (J * z) := by
     conv_lhs => rw [← hu_fixes, conjTranspose_mul, mul_assoc, preserves_mul]
   -- The candidate `x` has the parameter `y c aᴴ`. Both `y (e - 2 c aᴴ J)` and `y` are orthogonal to
@@ -460,7 +459,7 @@ lemma eq_radicalElem_of_mem_dilationGroup {u : U J} (hu : (u, 1) ∈ dilationGro
       (e - 2 * c * aᴴ * J)ᴴ * (yᴴ * (J * ((u - 1 : Matrix n n R) * y))) * e * J := by
     simp [radicalElem, hc, form_mul_eq_zero hJ ha, ye_mul, ye_adj_mul, preserves_mul, adj_fixes,
       fixes_adj, hJ, mul_assoc, mul_sub, sub_mul, two_mul, add_mul, mul_add]
-    abel
+    grind
   have h_trivial : yᴴ * (J * ((u - 1 : Matrix n n R) * y)) = 0 := by
     simp [sub_mul, mul_sub, hu_trivial y y hy hy]
   rw [h_trivial, mul_zero, zero_mul, zero_mul, sub_eq_zero] at h_sandwich
@@ -487,13 +486,12 @@ lemma exists_radicalElem_mul_eq {u : U J} (hu : (u, 1) ∈ dilationGroup a) (hJ 
   let w : Matrix n n R := (a * r d - y * r c) * s
   have hu_eq : (u : Matrix n n R) = radicalElem J (y * c * s * aᴴ) := by
     simpa only [c, mul_assoc] using eq_radicalElem_of_mem_dilationGroup hu hJ hJ_unit ha hy
-      (b := b * s) (by simpa only [mul_assoc] using h_split)
+      (b := b * s) (by grind)
   have hw : aᴴ * (J * w) = 0 := by simp [w, ← mul_assoc, ha, hy, sub_mul, mul_sub]
   have hz : aᴴ * (J * (y * c * s)) = 0 := by simp [form_mul_eq_zero hJ hy, mul_assoc]
   have hd : wᴴ * J * (y * c * s) = d * s := by
     simp [w, d, form_mul_eq_zero hJ hy, sub_mul, mul_assoc]
-  have h_param : w + y * c * s - a * (d * s) = (y * (c - r c) - a * (d - r d)) * s := by
-    noncomm_ring [w]
+  have h_param : w + y * c * s - a * (d * s) = (y * (c - r c) - a * (d - r d)) * s := by grind
   let x : U J := U.of hJ_unit (radicalElem J (w * aᴴ)) (gram_radicalElem hJ ha hw)
   have hx : (x : Matrix n n R) = radicalElem J (w * aᴴ) := rfl
   refine ⟨c, d, x, hx, mem_dilationGroup_of_eq_radicalElem hJ ha hw hx, ?_⟩

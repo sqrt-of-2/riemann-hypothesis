@@ -207,7 +207,7 @@ lemma exp_ratRiemannForm (γ γ' : n → E) :
     simp only [β, Fock.realHeisenberg, ← exp_add, ratRiemannForm, h_sign, Matrix.one_mulVec]
     rw [← exp_zero]
     congr 1
-    linear_combination (-1 / 2 : ℂ) * h_sub
+    grind
   exact left_inv_eq_right_inv h_real (realHeisenberg_beta_mul_selfDualAddChar_eq_one γ γ')
 
 /-- The commutator of `T_γ` and `T_γ'` is `ψ₀ (x'* x)` for the finite images `x`, `x'`. -/
@@ -290,11 +290,11 @@ lemma semichar_finiteImage_add {γ γ' : n → E}
     (exp_ratRiemannForm γ γ').symm
   calc semichar (finiteImage (γ + γ'))
       = selfDualAddChar E (star traceOneAdele * star (finiteImage γ') ⬝ᵥ finiteImage γ) *
-          semichar (finiteImage γ + finiteImage γ') := by rw [h_one, one_mul, map_add]
+          semichar (finiteImage γ + finiteImage γ') := by simp_all
     _ = semichar (finiteImage γ) * semichar (finiteImage γ') *
           (finHeisenberg E n).β (finiteImage γ) (finiteImage γ') := (semichar_add _ _).symm
     _ = semichar (finiteImage γ) * semichar (finiteImage γ') *
-          exp (Real.pi * I * ratRiemannForm γ γ') := by rw [h_cocycle]
+          exp (Real.pi * I * ratRiemannForm γ γ') := by simp_all
 
 /-- The signed translations are a homomorphism on `𝔞₀ⁿ`. -/
 lemma signedShift_add {γ γ' : n → E} (hγ : γ ∈ idealLattice E n) (hγ' : γ' ∈ idealLattice E n) :
@@ -438,8 +438,7 @@ lemma Space.range_apply_finVec_eq_range_ratShift_entireTheta {φ : 𝒮 V} (hφ 
       exists_finiteImage_approx hφ x
     have h_at : φ (finVec (finiteImage γ)) = φ (finVec x) := by rw [← theta_rho, hγ, theta_rho]
     exact ⟨-γ, by simp only [h_value, neg_neg, h_at]⟩
-  · rintro _ ⟨γ, rfl⟩
-    exact ⟨finiteImage (-γ), (h_value γ).symm⟩
+  · grind
 
 /-- Let `V` be a standard space (all signs `+1`, point the identity matrix), `φ` a vector of its
 Weil representation `𝒮 V`, and `γ` any vector of `Eⁿ` with finite image `x = α⁻¹ γ`, where `α` is

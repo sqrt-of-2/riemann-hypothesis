@@ -138,7 +138,7 @@ def rootExponent (side : PairingSide) (e : ℕ) : ℕ :=
 
 lemma sum_univ {M : Type*} [AddCommMonoid M] (f : PairingSide → M) :
     ∑ side : PairingSide, f side = f source + f partner :=
-  sum_pair (by decide : source ≠ partner)
+  sum_pair (by simp : source ≠ partner)
 
 end New.PairingSide
 
@@ -278,7 +278,7 @@ lemma New.exists_congruenceChoice_cost_eq_and_covers {Φ : Type*} [DecidableEq �
     simp only [decide_eq_true_eq]
     push_cast
     -- In each case of the two minima, both sides are the same sum.
-    split_ifs <;> ring
+    grind
   · -- A height `h = 1` is covered by the first minimum, since the places concerned are not marked;
     -- otherwise `h' = 1` is covered by the pairing at `σ`, and `h' ≠ 1` by the second minimum.
     simp only [CongruenceChoice.ofSides, CongruenceChoice.Covers, Bool.and_eq_true, Bool.or_eq_true,
@@ -450,7 +450,7 @@ lemma New.dvd_sum_pow_mul_newDirection_of_covers {p : ℕ} [Fact p.Prime] {O Φ 
   have partner_dvd (form : Option (Fin h')) (h_imposed : (c e τ).imposes h' .partner form) :
       π ∣ g (pr e τ) h' k' ⬝ᵥ
         congruenceForm p pr S root y (pr e τ) h' (⟨e, he⟩, τ, .partner, form) := by
-    have h_root_zero : root 0 π = π := by simpa using h_root 0 π
+    have h_root_zero : root 0 π = π := by grind
     simpa [congruenceModulus, PairingSide.place, PairingSide.rootExponent, h_imposed, h_root_zero,
       mulVec] using h_dvd (pr e τ) h' (⟨e, he⟩, τ, .partner, form) k'
   obtain ⟨h_imposed, rfl⟩ | h_imposed | ⟨h_imposed, rfl⟩ | h_imposed := h_cov

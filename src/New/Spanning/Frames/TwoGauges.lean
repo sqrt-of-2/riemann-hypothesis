@@ -204,15 +204,13 @@ lemma on_whole_space_of_hasShortDual (hj : j ≤ 𝔰.ϱ)
     (h_dual : ∀ a : Fin 𝔰.ϱ, a.val < j → S.HasShortDual r g g' a c)
     (h : S.GaugesDifferLe r g g' j t) : S.GaugesDifferLe r g g' 0 (t + (4 * c + 12) * j) := by
   induction j generalizing t with
-  | zero => simpa using h
+  | zero => grind
   | succ j ih =>
     lift j to Fin 𝔰.ϱ using hj
     have hj_lt : j.val < j.val + 1 := j.val.lt_succ_self
     have h_step : S.GaugesDifferLe r g g' j (t + (4 * c + 12)) :=
       h.of_succ hr_star hr_size (hg j hj_lt) (hg' j hj_lt) (h_dual j hj_lt)
-    rw [show t + (4 * c + 12) * (j.val + 1) = t + (4 * c + 12) + (4 * c + 12) * j.val by ring]
-    exact ih j.is_lt.le (fun a ha ↦ hg a (ha.trans hj_lt)) (fun a ha ↦ hg' a (ha.trans hj_lt))
-      (fun a ha ↦ h_dual a (ha.trans hj_lt)) h_step
+    grind
 
 end GaugesDifferLe
 

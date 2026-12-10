@@ -68,7 +68,7 @@ lemma IsTargetBounded.pairWeil_one_left {W : Space E n s} {V : Space E a t} {f :
   have h_norm : ‖pairTheta W V α' β' (pairWeil W V α β (1, k) f) (g, h)‖ =
       ‖pairTheta W V α' β' f (g, h * k)‖ := by
     simp [pairTheta, pairWeil, rep_apply_apply, ← map_mul, Circle.norm_coe]
-  exact h_norm.trans_le (h_bound α' β' g (h * k))
+  simp_all
 
 /-- The theta integral is homogeneous in the datum. -/
 lemma thetaIntegral_smul (α β : AutChar E) (c : ℂ) (f : 𝒮 (W.hom V)) (x : G E s) :

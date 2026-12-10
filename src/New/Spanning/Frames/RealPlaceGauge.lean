@@ -126,7 +126,7 @@ lemma dualColumnGaussian_succ_mul_heisenbergElem {a : Fin 𝔰.ϱ} {ν : 𝔰.G�
       Pi.single (eStar a) 1
   have col_free (i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}) : col i = v i := by
     have h_ne (j : 𝔰.BesselIndex) (hj : floorOf j = a) : i.val ≠ j :=
-      fun h ↦ by simpa [h, hj] using i.property
+      fun h ↦ by grind
     simp only [col, heisenbergElem_mulVec_single_eStar]
     simp [inclMatrix_val_mulVec, i.property, h_ne (.inl a) rfl, h_ne (eStar a) rfl]
   have col_im : (col (.inl a)).im = (β : ℂ).im := by
@@ -148,10 +148,10 @@ lemma dualColumnGaussian_succ_mul_heisenbergElem {a : Fin 𝔰.ϱ} {ν : 𝔰.G�
     ← sum_subtype_eq_sum_filter, subtype_univ]
   congr 4
   · congr 1
-    · exact sum_congr rfl fun i _ ↦ by rw [col_kept i i.property.le, col_free]
+    · grind
     · rw [col_kept (.inl a) le_rfl, col_im]
   · exact sum_congr rfl fun b hb ↦ by
-      rw [heisenbergElem_mulVec_single_eStar_of_lt (by simpa using hb)]
+      rw [heisenbergElem_mulVec_single_eStar_of_lt (by grind)]
 
 /-- At the place `ℂ` the measure `heisenbergMeasure a` on the Heisenberg group of floor `a < ϱ` is
 the image of Lebesgue measure in `(v, r)` under the map to the Heisenberg element with vector `v`
@@ -399,16 +399,12 @@ lemma apply_of_mem_floorUnipotent {a : Fin 𝔰.ϱ} {g : 𝔰.G₁} (hg : g ∈ 
     g.val.val i k = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) i k := by
   obtain ⟨h_floor, h_unip⟩ : g ∈ floorGroup a ∧ g ∈ unipotentBelow (a + 1) := hg
   obtain hk | rfl := hk
-  · exact mem_floorGroup.1 h_floor i k hk
+  · grind
   by_cases hi : floorOf i < a
-  · exact apply_eq_one_apply_of_mem_floorGroup h_floor i _ (.inl ⟨hi, hi.trans a.is_lt⟩)
+  · grind
   · -- `g` is unitriangular for `BesselIndex.level`, and `i` has level at least that of `e_a`.
     have h_level : BesselIndex.level (.inl a : 𝔰.BesselIndex) = a := rfl
-    have h_le : BesselIndex.level (.inl a : 𝔰.BesselIndex) ≤ BesselIndex.level i := by
-      grind [floorOf_level_cases i]
-    have h_mem : g ∈ partialUnitriangularGroup (a + 1) :=
-      unipotentBelow_le_partialUnitriangularGroup h_unip
-    exact mem_partialUnitriangularGroup.1 h_mem i _ h_le (by simp [h_level])
+    grind
 
 /-- Assume the numerical hypotheses `hF` on the ranks and the box radius, and let `l ≤ ϱ`. For the
 place datum `complexData` at `ℂ`, the measure `partialGroupMeasure 0 l` is the product
@@ -464,7 +460,7 @@ lemma RealPlaceSizes.inv_groupMeasure_le :
       i.val ≠ 𝔰.indexX₀ j := fun h ↦ by simpa [h] using i.property
   have h_bij : Function.Bijective (Sum.elim Subtype.val 𝔰.indexX₀ :
       {i : 𝔰.BesselIndex // floorOf i < 𝔰.n} ⊕ 𝔰.κ → 𝔰.BesselIndex) :=
-    ⟨Subtype.val_injective.sumElim (fun _ _ h ↦ by simpa using h) h_disjoint,
+    ⟨Subtype.val_injective.sumElim (fun _ _ h ↦ by grind) h_disjoint,
       by rintro (i | (i | i) | i) <;> simp⟩
   let e : {i : 𝔰.BesselIndex // floorOf i < 𝔰.n} ⊕ 𝔰.κ ≃ 𝔰.BesselIndex := .ofBijective _ h_bij
   have h_index (i : 𝔰.BesselIndex) :
@@ -600,7 +596,7 @@ lemma exists_unitary_mul_submatrix_eq_zero {m ι : Type} [Fintype m] [Fintype ι
   refine ⟨H.eigenvectorUnitary, D, D_card, ?_⟩
   rw [← conjTranspose_mul_self_mul_eq_zero]
   ext a i
-  have h_eig : H.eigenvalues i = 0 := by simpa using hD i.property
+  have h_eig : H.eigenvalues i = 0 := by grind
   have h_ker : (Cᴴ * C) *ᵥ ⇑(H.eigenvectorBasis i) = 0 := by
     rw [H.mulVec_eigenvectorBasis, h_eig, zero_smul]
   exact congrFun h_ker a
@@ -823,7 +819,7 @@ lemma RealPlaceSizes.norm_sq_mulVec_of_fixed (g : 𝔰.G₁)
   calc ‖toLp 2 (g.val.val *ᵥ e *ᵥ w)‖ ^ 2
       = ‖star (g.val.val *ᵥ e *ᵥ w) ⬝ᵥ g.val.val *ᵥ e *ᵥ w‖ := by
         rw [star_dotProduct_self_eq_norm_sq, norm_pow, norm_real, norm_norm]
-    _ = ‖star (g.val.val *ᵥ e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ g.val.val *ᵥ e *ᵥ w‖ := by rw [h_fix]
+    _ = ‖star (g.val.val *ᵥ e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ g.val.val *ᵥ e *ᵥ w‖ := by simp_all
     _ = ‖star (e *ᵥ w) ⬝ᵥ 𝔰.J₁ *ᵥ e *ᵥ w‖ := by rw [U.form_mulVec_mulVec]
     _ = ‖star w ⬝ᵥ w‖ := by simp [he]
 
@@ -868,8 +864,7 @@ lemma RealPlaceSizes.closedBall_subset_image_commonVectors
   -- The multiple `w` of `O Oᴴ u` with `⟨u, w⟩ = t` has length at most `1 / 2`.
   let w : hF.complexData.FreeIndex → ℂ := O *ᵥ (t / r) • Oᴴ *ᵥ u
   have h_adj (z : hF.complexData.FreeIndex → ℂ) (z' : D → ℂ) :
-      star z ⬝ᵥ O *ᵥ z' = star (Oᴴ *ᵥ z) ⬝ᵥ z' := by
-    rw [star_mulVec, conjTranspose_conjTranspose, dotProduct_mulVec]
+      star z ⬝ᵥ O *ᵥ z' = star (Oᴴ *ᵥ z) ⬝ᵥ z' := by simp
   have h_prod : star u ⬝ᵥ w = t := by
     rw [h_adj, dotProduct_smul, hr, smul_eq_mul, div_mul_cancel₀ t hr_ne]
   have h_len : ‖star w ⬝ᵥ w‖ ≤ 4⁻¹ := by
@@ -882,9 +877,7 @@ lemma RealPlaceSizes.closedBall_subset_image_commonVectors
           rw [div_mul_cancel₀ t hr_ne, norm_mul, norm_star, norm_div]
           ring
       _ ≤ (|√‖r‖| / 2) ^ 2 / ‖r‖ := by gcongr
-      _ = 4⁻¹ := by
-          rw [div_pow, sq_abs, sq_sqrt hr_pos.le]
-          field
+      _ = 4⁻¹ := by grind
   refine ⟨w, ⟨by simp [w, hv], ?_⟩, h_prod⟩
   change ‖toLp 2 (x⁻¹.val.val *ᵥ e *ᵥ w)‖ ^ 2 + ‖toLp 2 ((x * y)⁻¹.val.val *ᵥ e *ᵥ w)‖ ^ 2 < 1
   rw [hF.norm_sq_mulVec_of_fixed _ w (h_fix _ (.inl rfl) _),
@@ -979,9 +972,7 @@ lemma RealPlaceSizes.exists_rank_le_and_fixed_of_mulVec_eq_zero
         N *ᵥ (x * y)⁻¹.val.val *ᵥ e *ᵥ w = 0 := by
       simpa only [fromRows_mulVec, ← mulVec_mulVec, funext_iff, Sum.forall, elim_inl, elim_inr,
         Pi.zero_apply] using hw
-    refine ⟨hv, ?_⟩
-    rintro g (rfl | rfl)
-    exacts [hN _ hx, hN _ hxy]
+    grind
 
 /-- For `t > 0` and any set `W` of vectors whose image under `w ↦ star u ⬝ᵥ w` contains the closed
 disc of radius `√t / 2`, the set of scalars `c` such that `star (c • u) ⬝ᵥ w` lies in
@@ -1062,7 +1053,7 @@ lemma norm_toLp_sq_le {R : ℝ} {ω : 𝔰.BesselIndex → ℂ} (hω : ∀ k : �
   calc ‖toLp 2 ω‖ ^ 2 = ∑ k : 𝔰.BesselIndex, ‖ω k‖ ^ 2 := norm_sq_eq _
     _ ≤ ∑ _k : 𝔰.BesselIndex, R ^ 2 := by
         gcongr with k
-        exact hω k
+        grind
     _ = 𝔰.r * R ^ 2 := by simp
 
 /-- Assume the numerical hypotheses `hF` and `ρ ≤ L`. Take two vectors `ω₁`, `ω₂` indexed by
@@ -1250,8 +1241,7 @@ lemma RealPlaceSizes.stableProducts_eq (x y : 𝔰.G₁) :
   · rintro ⟨ω, ω', h_orth, h_val, h_congr, h_lt⟩
     refine ⟨c⁻¹ • ω, c⁻¹ • ω', h_orth.smul _, by simp [h_val, hc], h_congr.smul _, ?_⟩
     rw [lengthAt_smul, lengthAt_smul, lt_div_iff₀' hc_pos, norm_inv]
-    field_simp
-    exact h_lt
+    grind
   · rintro ⟨ζ, ζ', h_orth, h_val, h_congr, h_lt⟩
     refine ⟨c • ζ, c • ζ', h_orth.smul _, by simp [h_val], h_congr.smul _, ?_⟩
     rwa [lengthAt_smul, lengthAt_smul, mul_pow, mul_pow, ← mul_add, ← lt_div_iff₀' hc_pos]

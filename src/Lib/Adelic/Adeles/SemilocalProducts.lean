@@ -118,13 +118,13 @@ open scoped Classical in
 noncomputable def adeleOfLocal : LocProd P →ₙ+* 𝔸f E where
   toFun y :=
     inclusion _ _ (𝓖 := Filter.principal Pᶜ) (by simp)
-      (RestrictedProduct.mk (fun w ↦ if h : w ∈ P then y ⟨w, h⟩ else 0) (by aesop))
+      (RestrictedProduct.mk (fun w ↦ if h : w ∈ P then y ⟨w, h⟩ else 0) (by simp_all))
   map_mul' x y := by
     congrm ⟨fun w ↦ ?_, _⟩
     by_cases h : w ∈ P <;> simp [h]
   map_zero' := by
     congrm ⟨fun w ↦ ?_, _⟩
-    by_cases h : w ∈ P <;> simp [h]
+    simp
   map_add' x y := by
     congrm ⟨fun w ↦ ?_, _⟩
     by_cases h : w ∈ P <;> simp [h]
@@ -442,7 +442,7 @@ instance [HasEnoughRootsOfUnity E 5040] : IsAdelic (O : Subring (LocProd S)) whe
   exists_skew_unit := by
     obtain ⟨i, hi, τ, hτ, hi_sq, hi_star, hτ_trace⟩ := (isAdelic_Ô (E := E)).exists_skew_unit
     exact ⟨evalPlaces S i, ((mem_Ô_iff S).1 hi).left, evalPlaces S τ, ((mem_Ô_iff S).1 hτ).left,
-      by rw [← map_neg, ← map_mul, hi_sq, map_one], by rw [star_evalPlaces, hi_star, map_neg],
+      by rw [← map_neg, ← map_mul, hi_sq, map_one], by simp_all,
       by rw [star_evalPlaces, ← map_add, hτ_trace, map_one]⟩
   exists_norm_neg_one := by
     obtain ⟨c, hc, hc_norm⟩ := (isAdelic_Ô (E := E)).exists_norm_neg_one

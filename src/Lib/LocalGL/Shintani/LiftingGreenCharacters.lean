@@ -100,7 +100,11 @@ lemma sum_evalGL_prod_eq_zero_iff [Finite k]
   let L : MonoidAlgebra ℂ (GL n k) →ₗ[ℂ] V :=
     Finsupp.linearCombination ℂ (fun g ↦ A g v) ∘ₗ (coeffLinearEquiv ℂ).toLinearMap
   have h_ker (g : GL n k) : L.ker ≤ L.ker.comap (leftRegular ℂ (GL n k) g) := by
-    have h_comm : A g ∘ₗ L = L ∘ₗ leftRegular ℂ (GL n k) g := by aesop
+    have h_comm : A g ∘ₗ L = L ∘ₗ leftRegular ℂ (GL n k) g := by
+      simp_all only [L]
+      ext x : 2
+      simp_all only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, lsingle_apply, coeffLinearEquiv_apply,
+        coeff_single, Finsupp.linearCombination_single, one_smul, ofMulAction_single, smul_eq_mul]
     grw [← LinearMap.ker_comp, ← h_comm, ← L.ker_le_ker_comp (A g)]
   let ρ : Representation ℂ (GL n k) (MonoidAlgebra ℂ (GL n k) ⧸ L.ker) :=
     (leftRegular ℂ (GL n k)).quotient L.ker h_ker
@@ -474,7 +478,7 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hP_lab
     _ = (-1) ^ P.natDegree *
         rankInner P.natDegree (labelChar T (P.map (algebraMap k k'))) (mulMoebius B) := by
       simp [rankInner, mulMoebius, ← finMean_const_mul]
-      ac_rfl
+      grind
     _ = finMean fun u : Fin g → k'⟮x⟯ˣ ↦
           (∏ j : Fin g, conj (thetaChar T (Nat.card k'⟮x⟯) (x ^ Nat.card k ^ a j) (u j))) *
             B (simClassOf (LinearMap.mulLeft k' fun j : Fin g ↦ (u j).val)) := h_avg B
@@ -753,8 +757,7 @@ private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} (hL : IsLabe
         h_up, mul_one] using hJ_down.card_mul_classInner hp hJ.isClassFunction
           (isClassFunction_of_mem_virtualChars hβ) hβ_down
     rw [hΦ_res, classInner_evalGL, Fintype.card_fin]
-    push_cast
-    linear_combination -h_split
+    grind
   have h_self : Nat.card Gal(k'/k) * classInner Φ Φ =
       classInner (Φ ∘ inl) (Φ ∘ inl) + (Nat.card Gal(k'/k) - 1) := by
     have hY_norm : rankInner m Y Y = 1 := by simpa using rankInner_labelChar T hL _ hL

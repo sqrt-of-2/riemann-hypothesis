@@ -153,7 +153,7 @@ lemma betaKInE_mul_one_sub (P : Parameters) (s : ℕ) :
 lemma star_betaKInE (P : Parameters) (s : ℕ) : star (betaKInE P s) = 1 - P.betaKInE s := by
   have h_star : 2 * star (P.betaKInE s) - 1 = -(2 * P.betaKInE s - 1) := by
     simpa [sqrtNegDInE, map_ofNat] using star_sqrtNegDInE (P := P) (s := s)
-  exact mul_left_cancel₀ two_ne_zero (by linear_combination h_star)
+  grind
 
 /-- The field `E` contains a primitive root of unity of order `5040`. -/
 instance : HasEnoughRootsOfUnity (P.E s) 5040 where
@@ -294,7 +294,7 @@ lemma exists_unit_mul_zetaInt_sub_real {a : 𝓞 (P.E s)} (ha : IsPrimitiveRoot 
     linear_combination star ξ ^ e * h_unit 1 - ξ ^ e * h_unit (e + 1)
   refine ⟨i * star ξ ^ (e + 1), ?_, ?_⟩
   · rw [star_mul', hi_star, star_pow, star_star]
-    linear_combination -(star ξ ^ (e + 1) * ξ ^ (e + 1)) * hi_sq + h_unit (e + 1)
+    grind
   · rw [mul_assoc, h_factor, star_mul', hi_star, star_sub, star_pow, star_pow, star_star]
     ring
 
@@ -513,7 +513,7 @@ lemma forall_map_galOfPlaceInt_eq_pow_iff (hp_not_dvd : ¬p ∣ P.q₁ s) (φ : 
 lemma chiK_pow_eq_one_or_neg_one (hp_not_dvd : ¬p ∣ P.d) (n : ℕ) :
     chiK P.d p ^ n = 1 ∨ chiK P.d p ^ n = -1 := by
   rcases chiK_cases P.d p with ⟨h_eq, -⟩ | ⟨-, h_chi | h_chi⟩
-  · exact absurd h_eq.dvd hp_not_dvd
+  · simp_all
   · simp [h_chi]
   · simpa [h_chi] using neg_one_pow_eq_or ℤ n
 
@@ -534,7 +534,7 @@ lemma map_galOfPlaceInt_zetaInt_inj (φ : 𝓞 (P.E s) →+* R) (hp_not_dvd : ¬
   have gal_zeta (t : P.Φ s) : galOfPlaceInt t (P.zetaInt s) = P.zetaInt s ^ (residue t).val :=
     RingOfIntegers.ext (galOfPlace_zeta t)
   rw [gal_zeta, gal_zeta, map_pow, map_pow]
-  refine ⟨fun h_eq ↦ ?_, fun h_eq ↦ by rw [h_eq]⟩
+  refine ⟨fun h_eq ↦ ?_, fun h_eq ↦ by simp_all⟩
   simpa [residue, Units.val_inj] using
     val_injective _ (primitive.pow_inj (val_lt _) (val_lt _) h_eq)
 
@@ -549,7 +549,7 @@ lemma map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow [IsDomain R] (φ : 𝓞 (P.E 
       (v, e) = P.frobElem s p ^ n := by
   -- The first condition of `forall_map_galOfPlaceInt_eq_pow_iff` determines `v`; as
   -- `φ sqrtNegDInE ≠ 0`, the second one determines `e`.
-  obtain ⟨hq₁, hd⟩ : ¬p ∣ P.q₁ s ∧ ¬p ∣ P.d := by rwa [hp.out.dvd_mul, not_or] at hp_not_dvd
+  obtain ⟨hq₁, hd⟩ : ¬p ∣ P.q₁ s ∧ ¬p ∣ P.d := by grind
   have hsq : φ (P.sqrtNegDInE s) ^ 2 = -P.d := map_sqrtNegDInt_sq (φ.comp (algebraMap _ _))
   have hsqrt : φ (P.sqrtNegDInE s) ≠ 0 := fun h ↦ by
     simp [h, CharP.cast_eq_zero_iff R p, hd] at hsq
@@ -637,7 +637,7 @@ lemma q_eq_pow_orderOf_frobElem : w.q = p ^ orderOf (P.frobElem s p) := by
       map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow (v := 1) π n isIdOrConjWithSign_refl hp_not_dvd
   have order_eq : orderOf (P.frobElem s p) = f :=
     Nat.dvd_right_iff_eq.1 fun n ↦ by rw [orderOf_dvd_iff_pow_eq_one, hf, frob_iff]
-  rw [hq, order_eq]
+  simp_all
 
 /-- Let `p ∤ q₁ d` be prime and `w` a place above `p`. Then `p` does not lie in the square of the
 prime ideal `w`. -/
@@ -682,15 +682,15 @@ lemma exists_smul_eq_or_star (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal)
     rw [coe_galOfPlaceInt, ← phi_mul, one_mul]
   refine ⟨v, (Φ_mk_eq_or_star_eq φ).imp (fun hφ : Φ v = φ ↦ ?_) (fun hφ : star (Φ v) = φ ↦ ?_)⟩
   · have gal_eq (x : 𝓞 (P.E s)) : galOfPlaceInt v x = σ • x :=
-      RingOfIntegers.ext ((Φ 1).injective (by rw [← Φ_apply, ← φ_apply, hφ]))
+      RingOfIntegers.ext ((Φ 1).injective (by simp_all))
     ext x
-    rw [mem_asIdeal_smul_iff, gal_eq, hσ]
+    simp_all
   · have gal_eq (x : 𝓞 (P.E s)) : galOfPlaceInt v (star x) = σ • x :=
       RingOfIntegers.ext <| (Φ 1).injective <| by
         rw [← Φ_apply, ← φ_apply, ← hφ]
         simp
     ext x
-    rw [mem_star_place, mem_asIdeal_smul_iff, gal_eq, hσ]
+    simp_all
 
 /-! ### Inert primes and self-conjugate places -/
 
@@ -738,7 +738,7 @@ lemma natCast_dvd_pow_sub_galOfPlaceInt_star (hp_inert : chiK P.d p = -1) {n : �
   have h_frob : π (galOfPlaceInt (P.placeOfInt s (-p ^ n)) (star y)) =
       π (starRingAut (star y)) ^ p ^ n :=
     (forall_map_galOfPlaceInt_eq_pow_iff hp_not_dvd_q₁ π n isIdOrConjWithSign_star).2
-      ⟨by rw [neg_one_mul], by simp [hp_inert, hn.neg_one_pow]⟩ (star y)
+      ⟨by simp, by simp [hp_inert, hn.neg_one_pow]⟩ (star y)
   rw [starRingAut_apply, star_star, ← map_pow] at h_frob
   exact Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 h_frob.symm)
 

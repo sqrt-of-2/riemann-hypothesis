@@ -58,20 +58,13 @@ theorem exists_card_classes_le {ℓ r : ℕ} [Fact ℓ.Prime] [IsTotallyComplex 
   have h_inv : Nat.card M.ρ.invariants = 1 := by
     have h_bot : M.ρ.invariants = ⊥ :=
       (Submodule.eq_bot_iff _).2 fun a ha ↦ hσ_fix a (ha σ)
-    rw [h_bot]
-    exact Nat.card_unique
+    simp_all
   have h := selmerH1.mul_pow_le_of_le D.localPrimes
     (card_B1_mul_card_invariants M.continuous_orbit)
     (fun v _ ↦ card_B1_mul_card_invariants (M.restrictTo _).continuous_orbit)
     h_cocycles
   rw [h_inv, mul_one] at h
   refine Nat.le_of_mul_le_mul_left ?_ (Nat.card_pos (α := M))
-  calc Nat.card M * (Nat.card (selmerH1 M D.localPrimes D.place D.allowed ∅) *
-          Nat.card M ^ card (InfinitePlace K) *
-          ∏ v ∈ D.localPrimes,
-            Nat.card (M.restrictTo (decompGroup Gal(Ω/K) (D.place v))).ρ.invariants)
-      = _ := by ring
-    _ ≤ _ := h
-    _ = _ := by ring
+  grind
 
 end New.RelationSetting

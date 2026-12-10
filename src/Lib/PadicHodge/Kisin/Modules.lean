@@ -245,7 +245,13 @@ into the A_inf-span of the 1 ⊗ y, y in L) with μ(φ^n x) in B_dR^+ for all n 
 def kisinAinf : Submodule Ainf L.Ambient :=
   saturateBy (Submonoid.powers tau) L.ainfLattice ⊓
     { carrier := {x : Ambient | ∀ n : ℕ, ∀ μ ∈ L.forms, μ (φ ^ (n + 1) • x) ∈ hodgeFil 0}
-      add_mem' := by aesop
+      add_mem' := by
+        intro a_1 b a_2 a_3
+        simp_all only [mem_ofPred_eq, smul_add, map_add]
+        intro n μ a_4
+        apply AddMemClass.add_mem
+        · simp_all only
+        · simp_all only
       zero_mem' := by simp
       smul_mem' := by simp_all [frobGroup_smul_smul, smul_of_tower_mem] }
 
@@ -260,7 +266,19 @@ def crysForms : Set L.Functional :=
 of B_dR that contains the image of S. -/
 def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient where
   carrier := {x ∈ Q | ∀ μ ∈ L.forms, μ x ∈ valueField 0}
-  add_mem' := by aesop
+  add_mem' := by
+    intro a_1 b a_2 a_3
+    simp_all only [mem_ofPred_eq, map_add]
+    obtain ⟨left, right⟩ := a_2
+    obtain ⟨left_1, right_1⟩ := a_3
+    apply And.intro
+    · apply AddMemClass.add_mem
+      · simp_all only
+      · simp_all only
+    · intro μ a_2
+      apply AddMemClass.add_mem
+      · simp_all only
+      · simp_all only
   zero_mem' := by simp
   smul_mem' s x hx := by
     obtain ⟨hx_mem, hx_val⟩ := hx
@@ -298,7 +316,10 @@ abbrev Hom.wittMap {L' : JumpLattice O} (F : L.Hom L') : L.Ambient →ₗ[WittCF
 
 /-- Scalar multiplication on L by the root of unity ζ of the coefficient ring O, as an
 equivariant map from L to itself. -/
-def mulZeta : L.Hom L := ⟨LinearMap.lsmul O L.Carrier O.ζ, by aesop⟩
+def mulZeta : L.Hom L := ⟨LinearMap.lsmul O L.Carrier O.ζ, by
+  intro g
+  ext x : 1
+  simp_all only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lsmul_apply, map_smul]⟩
 
 /-- The endomorphism ω(i)⁻¹ζ of W(C^♭) ⊗ L, with ζ acting through L and ω(i), the Teichmüller
 lift of the letter i, as a scalar. -/
@@ -465,7 +486,7 @@ lemma phi_pow_smul_letterTeich :
   have h_teich : (k.letterTeich i⁻¹).val =
       teichmuller p (algebraMap (flatFq k.f) OFlat a) := by
     exact map_teichmuller _ _ _
-  rw [h_teich, iterate_frobEnd_teichmuller]
+  simp_all
 
 /-- The projector to the letter i takes values in the part at the letter i. -/
 lemma letterProj_mem_letterPart : L.letterProj i x ∈ letterPart i := by
@@ -552,7 +573,7 @@ lemma apply_eq_of_mem_fracSpan (f f' : L.Functional) (h_values : basisValues f =
       (Set.range (DiagTensor.mk 1 ∘ finBasis ℤ_[p] (Rep.of (overZp L.ρ)))) := by
     simpa [basisValues, funext_iff] using h_values
   have h_smul : f (r • x) = f' (r • x) := f.eqOn_span h_eqOn (ainfLattice_eq_span_basis.le hrx)
-  simpa [smul_right_inj, show r ≠ 0 by simpa using hr] using h_smul
+  simp_all
 
 /-- An element g of Γ, embedded in ℤ × Γ, acts on A_inf through `toGp g`. -/
 @[simp]
@@ -688,7 +709,7 @@ private lemma thetaBdR_formsOfTypeCoeff_eq {μ : L.formsOfType i u} {t : Rep.of 
     thetaBdR (L.formsOfTypeCoeff i u μ t) = z := by
   have hy : L.formsOfTypeCoeff i u μ t = y :=
     (smul_left_inj (Units.ne_zero _)).1 ((L.formsOfTypeCoeff_smul i u μ t).trans h)
-  rw [hy, hz]
+  simp_all
 
 /-- The leading symbol of a functional `μ` of type `u` at the letter `i`: the `ℤ_p`-semilinear
 map `L → ℂ_p` sending `t` to `θ (formsOfTypeCoeff i u μ t)`, the residue in `ℂ_p` of the
@@ -808,7 +829,7 @@ lemma formsOfType_subset_pred_of_notMem (h : n ∉ L.jumpSet i) :
   have no_jump : L.jumpMultiplicity i n = 0 := by
     refine sum_eq_zero fun γ hγ ↦ ?_
     by_contra h_jump
-    have h_over : γ O.ζ = (theta (letterTeich i) : ℂ_[p]) := by simpa using hγ
+    have h_over : γ O.ζ = (theta (letterTeich i) : ℂ_[p]) := by grind
     exact h (L.embJumps_subset h_over (L.inClass.mem_of_jump_ne_zero h_jump))
   obtain rfl : r = 0 := Nat.le_zero.1 (hr.trans_eq no_jump)
   intro μ hμ

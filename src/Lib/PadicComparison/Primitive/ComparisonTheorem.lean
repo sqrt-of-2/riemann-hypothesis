@@ -206,7 +206,7 @@ lemma ComparedTheory.isFiniteLerayHirsch_freeAb_iff_relFreeAb {ℓ : ℕ} {Ω : 
     simp only [IdealFamily.ofMaximalIdeal, IsLocalRing.maximalIdeal_eq_bot]
     exact Ideal.map_le_iff_le_comap.2 bot_le
   obtain ⟨w, h_exact⟩ := relFreeAb.shortExact (offClosedFiber X)
-  exact h_ses ⟨_, _, w⟩ h_exact h_sub
+  grind
 
 omit [ThePrime p] [Algebra Ω ℂ_[p]] in
 /-- The points of a proper `Y` over `R` on tests over `Ω` have flat base change: the functor is

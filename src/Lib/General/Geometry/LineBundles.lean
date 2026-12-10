@@ -108,9 +108,20 @@ open scoped Classical in
 `s` along `t` if `t` lands in `U`, and `0` otherwise. -/
 def PointFn.ofSection : Γ(X, U) →ₙ+* PointFn X where
   toFun s _ t := if h : LandsIn t U then evalSection t h s else 0
-  map_mul' := by aesop
-  map_zero' := by aesop
-  map_add' := by aesop
+  map_mul' := by
+    intro x y
+    simp_all only [map_mul]
+    ext x_1 x_2 : 2
+    simp_all
+  map_zero' := by
+    simp_all only [map_zero, dite_eq_ite, ite_self]
+    rfl
+  map_add' := by
+    intro x y
+    simp_all only [map_add]
+    ext x_1 x_2 : 2
+    simp_all only [Pi.add_apply]
+    grind
 
 variable (X ι) in
 /-- A line bundle on X as an open cover U_i with transition functions g_ij regular on U_i ∩ U_j,
@@ -340,15 +351,13 @@ lemma exists_hom_of_cover {V : κ → Y.Opens} (hV : IsOpenCover V)
   have h_nat (i : κ) {A B : CommRingCat} (φ : Spec B ⟶ Spec A) (t : Spec A ⟶ (V i).toScheme) :
       F₀ i (φ ≫ t) = φ ≫ F₀ i t := by
     obtain ⟨ψ, rfl⟩ := Spec.map_surjective φ
-    simpa only [F₀, assoc] using
-      h i i A B ψ (t ≫ (V i).ι) landsIn_comp_incl (landsIn_comp_incl.comp _)
+    grind
   let G (i : κ) : (V i).toScheme ⟶ X := Scheme.homOfAffinePoints (F₀ i) (h_nat i)
   have h_eval (i : κ) {A : CommRingCat} (t : Spec A ⟶ (V i).toScheme) :
       t ≫ G i = F₀ i t := Scheme.comp_homOfAffinePoints (F₀ i) (h_nat i) t
   have h_same (i j : κ) {A : CommRingCat} (x : Spec A ⟶ (V i).toScheme)
       (y : Spec A ⟶ (V j).toScheme) (h_point : x ≫ (V i).ι = y ≫ (V j).ι) : F₀ i x = F₀ j y := by
-    have hj : LandsIn (Spec.map (𝟙 A) ≫ (x ≫ (V i).ι)) (V j) := by
-      simpa [h_point] using (landsIn_comp_incl (t := y))
+    have hj : LandsIn (Spec.map (𝟙 A) ≫ (x ≫ (V i).ι)) (V j) := by grind
     simpa [F₀, h_point] using (h i j A A (𝟙 A) (x ≫ (V i).ι) landsIn_comp_incl hj).symm
   -- The two local maps agree on the overlap because its points have the same image in `Y`.
   have hG (i j : κ) : fst (V i).ι (V j).ι ≫ G i = snd (V i).ι (V j).ι ≫ G j := by
@@ -539,7 +548,7 @@ lemma exists_ofSection_glue (p : Y ⟶ X) [Flat p] [Surjective p] [QuasiCompact 
   obtain ⟨tU, htU⟩ := ht.exists_lift
   have value : tU ≫ d = specMap (FreeCommRing.lift ![f a A t]) := by
     rw [← lift_snd t tU htU.symm, assoc, fac,
-      hq a A (Limits.pullback.lift t tU htU.symm) (by rwa [landsIn_preimage, lift_fst]), lift_fst]
+      hq a A (Limits.pullback.lift t tU htU.symm) (by simp_all), lift_fst]
   -- The value of `d^* T` at `tU` is the value of `T` at `tU ≫ d`, which is `f a A t` by `value`.
   rw [← htU, ofSection_topIso_hom, ofSection_appTop, value, ofSection_ΓSpecIso_inv]
   simp
@@ -557,7 +566,7 @@ lemma exists_ofSection :
     ∃ s : Γ(X, U), ∀ (A : CommRingCat) (t : Spec A ⟶ X), LandsIn t U → ofSection s A t = f A t := by
   -- this is descent along the identity of `X`, with the cover of `X` by one open
   simpa using exists_ofSection_glue (𝟙 X) isOpenCover_top (fun _ ↦ f)
-    (fun _ ↦ by simpa [IsRegularOn] using hf) (by simp +contextual)
+    (fun _ ↦ by simpa [IsRegularOn] using hf) (by simp)
 
 /-- If `f` is regular on `U`, its pull-back along `p : Y ⟶ X` is regular on the preimage of `U`. -/
 lemma pull : (f.pull p).IsRegularOn (p ⁻¹ᵁ U) := by aesop_cat
@@ -596,7 +605,7 @@ lemma ext_of_dominant_of_isOpenCover [IsSchemeTheoreticallyDominant p]
       ofSection_appLE p le_rfl s in_U, ofSection_appLE p le_rfl s' in_U,
       hs _ (Y.fromSpecStalk x ≫ p) in_U, hs' _ (Y.fromSpecStalk x ≫ p) in_U]
     exact h a _ _ in_U ha
-  rw [← hs A t ht, ← hs' A t ht, sections_eq]
+  simp_all
 
 /-- Let `p : Y ⟶ X` be quasi-compact and scheme-theoretically dominant, and let `M` be a line
 bundle on `Y`. Functions `f`, `g` regular on `U` agree at the points of `U` if their pull-backs
@@ -765,7 +774,7 @@ lemma IsSection.isFrame_of_eq_mul [Surjective p] {r : κ → PointFn X}
     have hxa : LandsIn (x ≫ p) (L.opens a) := by simpa using ha
     have hxi : LandsIn (x ≫ p) (M.opens i) := by simpa using hx
     rw [landsIn_preimage, landsIn_basicOpen hxi, hc B _ hxi, h_eq i a B x hxi hxa]
-    exact (u_unit (i, a) B x (by simp [hxi, hxa])).mul (s_unit a B (x ≫ p) hxa)
+    simp_all
   have h_le : M.opens i ≤ X.basicOpen c := p.surjective.forall.2 h_preimage
   rw [← hc A t ht]
   exact (landsIn_basicOpen ht c).1 (ht.mono h_le)
@@ -890,13 +899,12 @@ lemma exists_eq_mul (hs : L.IsSection s) :
       inverse (u a A t) * s a A t = inverse (u b A t) * s b A t := by
     have h_inv : inverse (u a A t) = L.transition b a A t * inverse (u b A t) :=
       inv_eq a b A t ha hb
-    rw [h_inv, s_eq a b A t ha hb]
-    linear_combination (inverse (u b A t) * s b A t) * transition_mul_transition L hb ha
+    grind
   obtain ⟨c, hc⟩ : ∃ c : Γ(X, ⊤), ∀ (a : ι) (A : CommRingCat) (t : Spec A ⟶ X),
       LandsIn t (L.opens a) → ofSection c A t = inverse (u a A t) * s a A t := by
     simpa using exists_ofSection_glue (𝟙 X) (U := ⊤) L.isOpenCover
       (fun a A t ↦ inverse (u a A t) * s a A t)
-      (fun a ↦ ((inv_regular a).mul (s_regular a)).mono (by simp)) (by simpa using h_agree)
+      (fun a ↦ ((inv_regular a).mul (s_regular a)).mono (by simp)) (by grind)
   refine ⟨c, fun i A t hi ↦ ?_⟩
   rw [Pi.mul_apply, Pi.mul_apply, hc i A t hi, mul_right_comm,
     inverse_mul_cancel _ (hu.2 i A t hi), one_mul]
@@ -963,8 +971,7 @@ lemma LineBundle.picClass_eq_of_le (e : κ → ι) (h_le : ∀ a : κ, M.opens a
   obtain ⟨u, hu⟩ : ∃ u : ι × ι → PointFn X, (L.mul L.inv).IsFrame u := IsIsomorphic.refl L
   have h_frame : (L.mul M.inv).IsFrame (u ∘ Prod.map id e) := by
     refine hu.comp_of_le (Prod.map id e) (fun i ↦ inf_le_inf le_rfl (h_le i.2)) ?_
-    rintro ⟨i, a⟩ ⟨j, b⟩ A t - hj
-    simp [h_transition b a A t (landsIn_inf.1 hj).2]
+    simp_all
   exact picClass_eq_iff.2 ⟨_, h_frame⟩
 
 /-- The tensor product of line bundles is associative up to isomorphism. -/

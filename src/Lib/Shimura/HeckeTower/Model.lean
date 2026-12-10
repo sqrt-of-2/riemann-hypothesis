@@ -217,7 +217,7 @@ lemma conjAtSplit_mem_GU : conjAtSplit w g ∈ GU E n := ⟨1, rfl, 1, by simp�
 @[simp]
 lemma evalAt_conjAtSplit : (conjAtSplit w g).map (evalAt w.val) = invTransposeGL g := by
   change invTransposeGL ((ofSplitPlace w.property g).atPlace w.val) = invTransposeGL g
-  rw [atPlace_ofSplitPlace]
+  simp
 
 /-- At a place `u` other than `w` and its conjugate, the component of `conjAtSplit w g` is `1`. -/
 lemma evalAt_conjAtSplit_of_ne {u : FinPlace E} (hu : u ≠ w.val) (hu' : star u ≠ w) :
@@ -287,7 +287,7 @@ lemma mem_levelGU_of_map_evalAt_eq {g : GL n (𝔸f E)} (hGU : g ∈ GU E n) (hi
       (Subgroup.mem_inf.mp hκ).right.right
     obtain ⟨-, hκ_le⟩ := mem_span_iff_valuation_le.mp (hκ_entries i j)
     have h_entry_u : g.1 i j u = κ.1 i j u := congrArg (fun M : GL n (LocField u) ↦ M.1 i j) h_loc
-    simpa [h_entry_u] using hκ_le u hu
+    simp_all
   exact ⟨hGU, hint, h_entry⟩
 
 /-- For `𝔑 ≠ 0`, the preimage of the principal level K(𝔑) under `conjAtSplit w` is open in
@@ -363,10 +363,8 @@ lemma mem_heckeAlgebra_of_mem_fixedToEigen (h_notMem : 𝔑 ∉ (star w.val).asI
     obtain ⟨-, hg_comm⟩ := hD_GUPlus_comm g hg
     exact (hg_comm _ (commute_inv_conjAtSplit_dualComponent_mul hκ_GU)).map _
   have h_comm_y : π c (π.asAlgebraHom (MonoidAlgebra.of k _ (c⁻¹ * κ.val) * b) y) =
-      π c (π.asAlgebraHom (b * MonoidAlgebra.of k _ (c⁻¹ * κ.val)) y) := by
-    rw [hb_comm.eq]
-  calc π κ.val (π.asAlgebraHom b y) = π c (π.asAlgebraHom b y) := by
-        simpa [hy κ, hy ⟨c⁻¹, inv_mem hc⟩] using h_comm_y
+      π c (π.asAlgebraHom (b * MonoidAlgebra.of k _ (c⁻¹ * κ.val)) y) := by grind
+  calc π κ.val (π.asAlgebraHom b y) = π c (π.asAlgebraHom b y) := by simp_all
     _ = (1 : k) • π.asAlgebraHom b y := h_fixed hy ⟨dualComponent w κ, hc⟩
 
 /-! ### The Hecke elements -/
@@ -869,11 +867,11 @@ lemma ThetaObject.exists_apply_eq_of_torsion
   have := finite_of_card_ne_zero ((u.card_torsion hm).trans_ne (pow_ne_zero _ hm))
   exact (((Subtype.map_injective (q := (m • · = 0))
     (p := (· ∈ torsionBySet (𝓞 E) _ (span {(m : 𝓞 E)} : Ideal (𝓞 E))))
-    (fun l hl => by simp_all [← map_nsmul, cast_smul_eq_nsmul]) hf).bijective_of_nat_card_le <|
+    (fun l hl ↦ by simp_all [← map_nsmul, cast_smul_eq_nsmul]) hf).bijective_of_nat_card_le <|
     le_of_eq <| by
-      rw [u.card_torsion hm, card_torsionBySet_adelicTorsion (by simpa), absNorm_span_natCast,
+      rw [u.card_torsion hm, card_torsionBySet_adelicTorsion (by simp_all), absNorm_span_natCast,
         finrank_fin_fun, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace, abelianDim]
-      ring).surjective ⟨y, hy⟩).elim fun l hl => ⟨l, congrArg Subtype.val hl⟩
+      ring).surjective ⟨y, hy⟩).elim fun l hl ↦ ⟨l, congrArg Subtype.val hl⟩
 
 end New
 
@@ -907,7 +905,7 @@ lemma exists_level_conj_mem (h𝔑 : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUP
     ContinuousAt.preimage_mem_nhds (f := fun k : GL n (𝔸f E) ↦ (x.2 : GL n (𝔸f E))⁻¹ * k * x.2)
       (by fun_prop) <| ((isOpen_congruenceGL_span h𝔑).inter
         (isOpen_congruenceGL_span (show (x.1 : 𝓞 E) ≠ 0 by simp))).mem_nhds (by simp)
-  refine ⟨⟨M, by simpa⟩, (Finset.forall_mem_insert ..).mpr ⟨fun k hk ↦ ?_, fun x hx k hk ↦ ?_⟩⟩
+  refine ⟨⟨M, by simp_all⟩, (Finset.forall_mem_insert ..).mpr ⟨fun k hk ↦ ?_, fun x hx k hk ↦ ?_⟩⟩
   · exact ⟨⟨by simpa using hk.1, by simpa using (hL k (by simpa using hk.2) 1 (by simp)).1⟩,
       by simpa using hk⟩
   · exact and_and_left.mp ⟨(GU E n).mul_mem (mul_mem (inv_mem x.2.property.1) hk.1) x.2.property.1,

@@ -164,9 +164,7 @@ theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
   obtain ⟨θ, hθ⟩ := exists_isRegularFamily D
   refine ⟨θ, hθ.toHasSmallRatios, fun j hj ↦ ?_⟩
   have hk : (D.k : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
-  have h_budget : D.k * (D.logB * D.denominatorBudget) = D.f * D.a * D.logB ^ 4 / D.m := by
-    rw [denominatorBudget, errorUnit]
-    field_simp
+  have h_budget : D.k * (D.logB * D.denominatorBudget) = D.f * D.a * D.logB ^ 4 / D.m := by grind
   rw [← h_budget, ← mul_sub]
   exact heightLe_liftDeterminant_ratio hθ ⟨j, mem_Icc.1 hj⟩
 
@@ -189,7 +187,7 @@ lemma exists_chainDeterminant_one_div_eq :
   refine ⟨e, fun ϑ ↦ ?_⟩
   obtain ⟨-, -, h_ratio⟩ := h_factor ϑ
   rw [← inv_div, h_ratio, mul_inv, inv_pow, ← prod_inv_distrib]
-  simp only [inv_div]
+  simp
 
 /-- Multiplying the `m` single-lift Gram determinant ratios
 `D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j` over `1 ≤ j ≤ m` adds their height bounds,

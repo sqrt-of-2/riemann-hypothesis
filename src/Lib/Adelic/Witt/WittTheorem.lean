@@ -81,11 +81,11 @@ noncomputable def quasiReflection (hJ : Jᴴ = J) (hJ' : IsUnit J) (v : n → R)
       have hτ : τ * σ = 1 := σ.inv_mul
       have hτ_star : star τ * star (σ : R) = 1 := by rw [← star_mul', hτ, star_one]
       rw [← dotProduct_mulVec, ← h]
-      linear_combination star τ * hτ + τ * hτ_star
+      grind
     ext i j
     simp [sub_mul, mul_sub, vecMulVec_mul, mul_vecMulVec, star_vecMul, vecMulVec_mulVec,
       vecMulVec_apply, hJ]
-    linear_combination (J *ᵥ v) i * (star v ᵥ* J) j * h_coeff
+    grind
 
 /-- The quasi-reflection along `v` with parameter `σ` sends `x` to `x − σ⁻¹ h(v, x) v`. -/
 lemma quasiReflection_mulVec (hJ : Jᴴ = J) (hJ' : IsUnit J) (v : n → R) (σ : Rˣ)
@@ -122,14 +122,17 @@ lemma HasLeftInv.of_ker_le_bot (h_ker : X.mulVecLin.ker ≤ ⊥) : HasLeftInv X 
   classical
   obtain ⟨g, hg⟩ := X.toLin'.exists_leftInverse_of_injective (le_bot_iff.1 h_ker)
   refine ⟨g.toMatrix', toLin'.injective ?_⟩
-  rw [toLin'_mul, toLin'_toMatrix', hg, toLin'_one]
+  simp_all
 
 omit [DecidableEq n] in
 /-- A nonzero vector over a field, read as a matrix with one column, has a left inverse. -/
 lemma HasLeftInv.of_ne_zero {x : n → R} (h_ne : x ≠ 0) : HasLeftInv (replicateCol Unit x) := by
   classical
   obtain ⟨i, hi⟩ : ∃ i : n, x i ≠ 0 := Function.ne_iff.1 h_ne
-  exact ⟨single () i (x i)⁻¹, by aesop⟩
+  exact ⟨single () i (x i)⁻¹, by
+    simp_all only [ne_eq]
+    ext i_1 j : 1
+    simp_all only [single_mul_apply_same, replicateCol_apply, ne_eq, not_false_eq_true, inv_mul_cancel₀, one_apply_eq]⟩
 
 omit [DecidableEq n] in
 /-- A subspace `L` of `n → R` has a basis written as the columns of an `n × d` matrix `x`, where `d`
@@ -141,7 +144,7 @@ lemma Filling.exists_hasLeftInv_colSpan_eq (L : Submodule R (n → R)) :
   have h_lin : f.toMatrix'.mulVecLin = f := by rw [← toLin'_apply', toLin'_toMatrix']
   have h_ker : f.ker = ⊥ := by simp [f, LinearMap.ker_comp]
   have h_range : f.range = L := by simp [f]
-  exact ⟨f.toMatrix', .of_ker_le_bot (by rw [h_lin, h_ker]), by rw [colSpan, h_lin, h_range]⟩
+  exact ⟨f.toMatrix', .of_ker_le_bot (by simp_all), by grind⟩
 
 variable [StarRing R] {J : Matrix n n R}
 
@@ -314,7 +317,7 @@ lemma isUnit_of_forall_isUnit_reduceAt {M : Matrix n n (Ô E)}
   intro w
   have h_ne : reduceAt w M.det ≠ 0 := by
     simpa [RingHom.map_det] using ((isUnit_iff_isUnit_det _).1 (hM w)).ne_zero
-  exact (mem_Ô.1 M.det.property w).eq_of_not_lt (by rwa [← reduceAt_eq_zero])
+  exact (mem_Ô.1 M.det.property w).eq_of_not_lt (by simp_all)
 
 /-- For square matrices `a`, `x`, `y` over the ring `Ô E` of integral finite adeles of a number
 field `E`, there is a matrix `c` such that `a + (1 - a * x) * c * (1 - y * a)` is invertible. -/
@@ -472,7 +475,7 @@ lemma le_level_inr (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) : 𝔰.ϱ ≤ level (i
   | inl i => simp [level]
   | inr a =>
     change 𝔰.ϱ ≤ 2 * 𝔰.ϱ - a
-    omega
+    lia
 
 /-- An element `x` of the block unitriangular group `New.Shape.Form.besselU` acts on the frame
 (e₁, …, e_ϱ, z) by an upper unitriangular matrix: `frameMatrix x`, the submatrix of `x` on the
@@ -533,7 +536,7 @@ lemma eq_one_of_mem_besselU_of_fix (hx' : x' ∈ T.besselU) {B : Matrix 𝔰.Bes
       (hi : ∀ j : 𝔰.BesselIndex, (∀ a : Fin 𝔰.ϱ, j ≠ eStar a) → g i j = if i = j then 1 else 0)
       (j : 𝔰.BesselIndex) : g i j = if i = j then 1 else 0 := by
     by_cases! hj : ∀ a : Fin 𝔰.ϱ, j ≠ eStar a
-    · exact hi j hj
+    · grind
     obtain ⟨b, rfl⟩ := hj
     have h_zero : (g - 1) * B = 0 := by simp [Matrix.sub_mul, h_fix]
     simpa [Matrix.mul_apply, Matrix.one_apply, hi, hB_star, sub_eq_zero] using congrFun₂ h_zero i b
@@ -545,7 +548,7 @@ lemma eq_one_of_mem_besselU_of_fix (hx' : x' ∈ T.besselU) {B : Matrix 𝔰.Bes
     have h_isometry : (gᴴ * T.splitGram * g) (eStar a) l = T.splitGram (eStar a) l :=
       congrFun₂ (mem_unitaryGroupOf_iff.1 x'.property) (eStar a) l
     obtain b | c | b := l
-    case inr.inr => exact absurd rfl (hl b)
+    case inr.inr => simp_all
     all_goals
       simpa [splitGram, Matrix.mul_apply, Matrix.one_apply, apply_ite star, h_inr] using h_isometry
   refine Subtype.ext (Units.ext ?_)

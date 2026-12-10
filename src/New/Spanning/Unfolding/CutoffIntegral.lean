@@ -224,7 +224,7 @@ lemma besselU_mul_apply_eq_add {𝔰 : Shape} (x u : (𝔰.middleGram (1 : ℂ))
   let J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := (𝔰.middleGram (1 : ℂ)).splitGram
   have h_inv : U' * (J * U'ᴴ * J) = 1 := by
     rw [← U.coe_inv IsHermitianInvolution.mul_self u.val]
-    exact u.val.val.mul_inv
+    simp_all
   have h_unitary : ∑ d, U' k (inl d) * starRingEnd ℂ (U' (inl c) (eStar d)) + U' k (eStar c) =
       if k = eStar c then 1 else 0 := by
     simpa [Matrix.one_apply, J, Shape.Form.splitGram, h_row (inl c), Matrix.mul_apply] using
@@ -237,7 +237,7 @@ lemma besselU_mul_apply_eq_add {𝔰 : Shape} (x u : (𝔰.middleGram (1 : ℂ))
       simpa [h_col] using h_unitary
     suffices U' (inl d) (eStar c) = 0 by simpa
     grind [conj_eq_iff_im, IsFreeEntry]
-  · simpa [h_col] using h_unitary
+  · simp_all
   · simpa [h_col, Matrix.one_apply] using h_unitary
 
 /-- The generalised index of `S.piN` is `N ^ f`, where `N = π π̄` and `f` is the number of
@@ -306,7 +306,7 @@ private lemma freeEntry_cross_eq_zero
     (hb : b = fromBlocks 1 0 0 (fromBlocks M 0 0 1)) (a : Fin 𝔰.ϱ) :
     ∀ i, ¬IsFreeEntry (a, i) → ∀ j, IsFreeEntry (a, j) → b i j = 0 := by
   simp [Matrix.one_apply, hb]
-  omega
+  lia
 
 open scoped Classical in
 /-- If `b` differs from the identity only in its middle block, then its square block on the free
@@ -340,7 +340,15 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
 infinite places of the Bessel unipotent group of G₁. -/
 noncomputable def classUnipotentToInf (c : S.Classes) :
     S.classUnipotent c →* InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU :=
-  .mk' (fun γ v ↦ ⟨S.ratToInf γ v, γ.property.1.ratToInf_mem_agreeWithOneOn v⟩) (by aesop)
+  .mk' (fun γ v ↦ ⟨S.ratToInf γ v, γ.property.1.ratToInf_mem_agreeWithOneOn v⟩) (by
+    intro a b
+    simp_all only [Subgroup.coe_mul, map_mul, Pi.mul_apply]
+    obtain ⟨val, property⟩ := a
+    obtain ⟨val_1, property_1⟩ := b
+    obtain ⟨val, property⟩ := val
+    obtain ⟨val_1, property_1⟩ := val_1
+    simp_all only
+    rfl)
 
 /-- The component at `v` of `classUnipotentToInf c γ`, seen in `G₁`, is
 `S.ratToInf γ v`. -/
@@ -533,7 +541,7 @@ lemma rowCoords_mul_fst (x : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).bes
   refine besselU_mul_apply_eq_add (x v) (u v) (.inr j.property) (fun d hd ↦ congrFun (h_im d hd) v)
     fun d k hd hk ↦ congrFun₂ (h_free d ?_) ⟨k, hk⟩ v
   -- If the free column `j` is e*_d, then d > a.
-  aesop
+  grind
 
 omit [CMType E] in
 /-- If the free entries of `u` vanish in the rows e_d with d ≥ a and the imaginary parts at
@@ -548,7 +556,7 @@ lemma mul_apply_eStar_of_rowCoords {u : InfinitePlace E → (𝔰.middleGram (1 
         (x : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) (inl a) (eStar a) := by
   refine besselU_mul_apply_eq_add x (u v) (.inl rfl) (fun d hd ↦ congrFun (h_im d hd) v)
     fun d k hd hk ↦ congrFun₂ (h_free d ?_) ⟨k, hk⟩ v
-  simpa [le_iff_lt_or_eq] using hd
+  grind
 
 section Lattices
 
@@ -826,7 +834,7 @@ lemma lintegral_classCutoff_eq_unipotentCovolume {E : Type} [Field E] [CMType E]
     measurePreserving_rowCoords.measure_preimage h_box.nullMeasurableSet, Measure.prod_prod,
     volume_pi_pi, volume_pi_pi, ← h_real, ofReal_toReal]
   -- An infinite measure would have real value 0, but `S.unipotentCovolume` is positive.
-  exact fun h_top ↦ S.unipotentCovolume_pos.ne (by simpa [h_top] using h_real)
+  exact fun h_top ↦ S.unipotentCovolume_pos.ne (by simp_all)
 
 end New.Filling
 

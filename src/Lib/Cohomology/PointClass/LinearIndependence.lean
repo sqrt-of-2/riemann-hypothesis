@@ -254,7 +254,7 @@ lemma EtaleChart.apply_mem_of_coords_mem [Field k] [Algebra R.carrier k] [Finite
     simp only [Functor.map_comp_apply]
     exact (hφ.comp (ofHom M.val)).ext hg
   rw [← hφκ]
-  exact (φ.hom' r).prop
+  simp
 
 variable (L) in
 /-- `U` is an étale projection chart for `Λ` on the cone of `g`: its étale coordinates are the
@@ -453,7 +453,7 @@ lemma isOpenSubfunctor_fieldLocus_eq_imp_mem [CommRing k] {W X : CommAlg k ⥤ T
   have h_mem : W.map φ x ∈ V.obj K ↔ ¬I ≤ ker φ.hom :=
     (hI K φ).trans (map_eq_top_iff_not_le_ker_of_isField I φ hK)
   rw [hJ K φ, h_mem, sup_le_iff, not_and]
-  exact imp_not_comm
+  grind
 
 /-- A point `x` with coordinates `v` on the cone of `g`, the coordinates of a field point `η`,
 avoids the `k`-points of `T` whose class differs from that of `z₀`, if `z₀` has coordinates `v₀` on
@@ -540,7 +540,7 @@ lemma hodgeTateMap_ne_zero_of_isCoincidenceSet {p : ℕ} [Field k] [EmbeddedInQp
     refine h_inj (IsChartCovered.pairRestrictBijective.injective_restrictToPairs ?_)
     rw [restrictToPairs_map, ← hη, ← hodgeTateMap_map,
       map_pointClass_eq_sum_of_isCoincidenceSet proj t ht, h_sum, map_zero, map_zero]
-  exact hodgeTateMap_pointClass_ne_zero Q (by rw [hη, hη₀, map_zero])
+  exact hodgeTateMap_pointClass_ne_zero Q (by simp_all)
 
 /-- A functor with a map `j` to a separated functor `X` that is injective on points is separated. -/
 lemma isSeparatedFunctor_of_injective [CommRing k] {W X : CommAlg k ⥤ Type 1}
@@ -643,7 +643,7 @@ lemma exists_map_separating_class {p : ℕ} [Field k] [EmbeddedInQpBar p k] [IsA
     (U.range_pointMap_eq_preimage_locus j rfl).ge _ <|
       U.isOpenSubfunctor.fieldLocus_le _ fun K φ hK ↦
       y.prop.2 K φ hK (show (projSpace k n).map structureMap Q = (projSpace k n).map φ y.val.val.2
-        by rw [hy, map_map_structureMap])
+        by simp_all)
   -- The fibre over `Q` is finite and reduced: a tangent vector in it fixes the coordinates of `U`.
   let proj : O.toFunctor ⟶ projSpace k n :=
     O.ι ≫ Γ.ι ≫ SemiCartesianMonoidalCategory.snd (algPointsOf k R Y) (projSpace k n)

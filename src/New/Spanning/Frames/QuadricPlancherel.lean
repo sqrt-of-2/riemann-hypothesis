@@ -89,7 +89,7 @@ lemma floorMassLe_of_chart {f : T.G → ℝ≥0∞} {C : ℝ≥0∞}
     rw [mul_assoc]
     refine indicator_apply_le' (fun h_near ↦ ?_) fun _ ↦ zero_le
     rw [indicator_of_mem (orbitPoint_mem_vecsOfSize hσ (Γ.hasMatrixSize_boxSet h_box) h_near)]
-    exact hΨ_le σ hσ
+    simp_all
   calc ∫⁻ σ, Φ (σ * g) ∂F.floorMeasure b
     _ = ∫⁻ σ, Φ (σ * ξ * g) ∂F.floorMeasure b :=
       (lintegral_floorMeasure_mul_right le_top hΦ_inv ⟨hξ, Subgroup.mem_top ξ⟩).symm
@@ -407,7 +407,7 @@ lemma parseval_heisenbergMeasure_le {S : Set T.G} {i : ℕ} {Φ : T.G → ℝ≥
   -- substitute `n = r⁻¹ t⁻¹ n(v) t r n₀`. The correlation at `n` is a Fourier transform read at a
   -- translate of `v.1 / u`, and `h_close` bounds the size of a lift of `(n(v)⁻¹ - 1) e*_a / u`.
   obtain h_zero | h_int := eq_or_ne (∫⁻ n, Φ n ∂heisenbergMeasure a) 0
-  · exact h_zero.trans_le zero_le
+  · simp_all
   obtain ⟨n₀, hn₀, hn₀_ne⟩ : ∃ n₀ ∈ floorUnipotent a, Φ n₀ ≠ 0 :=
     exists_ne_zero_of_ae ae_mem_floorUnipotent h_int
   obtain ⟨hn₀_mem, -⟩ := hΦ n₀ hn₀ hn₀_ne

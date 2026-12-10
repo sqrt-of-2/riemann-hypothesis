@@ -161,7 +161,7 @@ theorem isConjKernelPair_kernelPair {d : Bool} [Nonempty n]
   -- kernels are conjugate.
   have h_gap (w : InfinitePlace E) : (toHCParam s (l w)).HasLargeGap 0 := by
     cases d
-    · exact h_gap_d w
+    · simp_all
     · simpa [HCParam.HasLargeGap] using (h_gap_d w).neg
   have h_conj : typeKernel l s = star (typeKernel (-l) s) :=
     funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)]
@@ -460,8 +460,7 @@ lemma Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
         (S.x⁻¹.val *ᵥ (toAdele ∘ ξ)) ∘ e.symm
       rw [← map_inv (reindexGL e)]
       exact h_sub S.x⁻¹.val (toAdele ∘ ξ)
-    rw [hx]
-    exact h_sub g⁻¹.adeleMatrix (S.vecAtPoint ξ)
+    simp_all
   have h_mem (ξ : n → E) : ξ ∘ e.symm ∈ V'.baseLattice ↔ ξ ∈ V.baseLattice := by
     change (∀ j : m, (V'.vecAtPoint (ξ ∘ e.symm) j).2 ∈ Ô E) ↔
       ∀ i : n, (V.vecAtPoint ξ i).2 ∈ Ô E
@@ -482,14 +481,10 @@ lemma Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
   refine ((e.piCongrLeft' fun _ ↦ E).exists_congr fun ξ ↦ ?_).symm
   have h_eq : e.piCongrLeft' (fun _ ↦ E) ξ = ξ ∘ e.symm := rfl
   have h_ne : ξ ∘ e.symm ≠ 0 ↔ ξ ≠ 0 := by
-    refine not_congr ⟨fun h ↦ funext fun i ↦ ?_, fun h ↦ by rw [h]; rfl⟩
+    refine not_congr ⟨fun h ↦ funext fun i ↦ ?_, fun h ↦ by simp_all⟩
     have hi := congrFun h (e i)
-    simp only [Function.comp_apply, Equiv.symm_apply_apply, Pi.zero_apply] at hi
-    exact hi
-  change (ξ ∈ V.baseLattice ∧ ξ ≠ 0) ∧ ‖V.archCoords ξ‖ = r ↔
-    (e.piCongrLeft' (fun _ ↦ E) ξ ∈ V'.baseLattice ∧ e.piCongrLeft' (fun _ ↦ E) ξ ≠ 0) ∧
-      ‖V'.archCoords (e.piCongrLeft' (fun _ ↦ E) ξ)‖ = r
-  rw [h_eq, h_mem, h_ne, h_norm]
+    simp_all
+  simp_all
 
 /-- A moderate weight times a rapidly decreasing cuspidal form is integrable on the quotient. -/
 private lemma Space.ModerateWeight.integrable_mul_form (w : S.ModerateWeight T)
@@ -523,24 +518,24 @@ noncomputable def Space.periodPairing {k : Bool → GInf E s → ℂ} {d : Bool}
         (integrable_moderate_mul_forms h w f' y)]
       refine integral_congr_ae (.of_forall fun z ↦ ?_)
       change w.weightFn z * (f z + f' z) * y (w.comparisonMap z * (r, 1)) = _
-      rw [mul_add, add_mul])
+      grind)
     (fun c f y ↦ by
       rw [smul_eq_mul, ← integral_const_mul]
       refine integral_congr_ae (.of_forall fun z ↦ ?_)
       change w.weightFn z * (c * f z) * y (w.comparisonMap z * (r, 1)) = _
-      rw [mul_left_comm (w.weightFn z) c, mul_assoc])
+      grind)
     (fun f y y' ↦ by
       rw [← integral_add (integrable_moderate_mul_forms h w f y)
         (integrable_moderate_mul_forms h w f y')]
       refine integral_congr_ae (.of_forall fun z ↦ ?_)
       change w.weightFn z * f z *
         (y (w.comparisonMap z * (r, 1)) + y' (w.comparisonMap z * (r, 1))) = _
-      exact mul_add _ _ _)
+      grind)
     (fun c f y ↦ by
       rw [smul_eq_mul, ← integral_const_mul]
       refine integral_congr_ae (.of_forall fun z ↦ ?_)
       change w.weightFn z * f z * (c * y (w.comparisonMap z * (r, 1))) = _
-      exact mul_left_comm _ c _)
+      grind)
 
 /-- The types `k` on the source of an edge family form a pair of conjugate cuspidal types. -/
 lemma Exchange.IsEdgeFamily.isConjKernelPair_source {I : Type*}
@@ -676,11 +671,11 @@ lemma Exchange.integral_kernel_mul_forms_eq_integral_periodPairing
       ∫ r : GInf E t, α r * (M.weightFn x * f x * U (M.comparisonMap x * (r, 1))) =
         M.weightFn x * f x * realConv α U (M.comparisonMap x) := by
     rw [realConv, ← integral_const_mul]
-    exact integral_congr_ae (.of_forall fun r ↦ mul_left_comm (α r) (M.weightFn x * f x) _)
+    grind
   rw [h_inner, ← h_lift, lift, ← integral_const_mul]
   refine integral_congr_ae (.of_forall fun g ↦ ?_)
   dsimp only [modKernel, pairTheta] at h_kernel ⊢
-  linear_combination (y.val g * f.val x) * h_kernel g x
+  grind
 
 end
 
@@ -852,7 +847,7 @@ lemma Exchange.seesaw_periods (J : Type*) {X : J → Type}
   obtain ⟨β, hβ⟩ := mem_span_singleton.1 (h_line (realPairWeil γ γ' (r, 1) (polyVector _ Φ')))
   refine ⟨β, fun o ↦ ?_⟩
   rw [← smul_eq_mul, ← Pi.smul_apply, hβ, L_apply]
-  exact Finset.sum_congr rfl fun i _ ↦ by rw [h_descent]
+  simp_all
 
 end New
 

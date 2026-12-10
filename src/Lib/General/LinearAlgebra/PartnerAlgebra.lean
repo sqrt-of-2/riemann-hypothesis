@@ -241,7 +241,7 @@ lemma Exchange.exists_firstCols_eq_mul_of_invLastRows_eq {R a b n : Type} [Finty
     rw [det_fromRows_invLastRows, invFirstRows_mul_firstCols, det_one]
   have h_mixed : d * γ'.val.det = h.val.det := by
     simp only [d, h, h_eq, det_fromRows_invLastRows, GeneralLinearGroup.val_mk'']
-  linear_combination γ.val.det * h_mixed - γ'.val.det * h_one
+  grind
 
 variable [DecidableEq a] [DecidableEq b]
 
@@ -271,7 +271,7 @@ lemma exists_mul_eq_firstCols_iff {g : GL b R} (hg : g ∈ intGL b O) :
     exact ⟨j, hj, by simp [hj_cols, ← hy]⟩
   · rintro ⟨k, hk, rfl⟩
     obtain ⟨j, hj, hj_cols, -⟩ := exists_firstCols_eq_mul e k O g hg 1 (one_mem _) hk
-    exact ⟨j, hj, hj_cols.symm⟩
+    grind
 
 omit [Fintype b] [DecidableEq b] in
 /-- The set of the matrices `invLastRows e k` (rows `a` of `k⁻¹`) with `k ∈ GL n O` is stable under
@@ -302,7 +302,7 @@ lemma _root_.New.IsValuationPair.exists_firstCols_iff
   -- The square factor `D` is primitive, so it is an element `g` of `GL b O`.
   obtain ⟨g, hg, rfl⟩ := isPrimitiveMatrix_iff.1 ((isPrimitiveMatrix_firstCols e hk).mul_iff.1 hy)
   -- The factor `g` is absorbed into the basis.
-  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
+  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp⟩
 
 end Blocks
 

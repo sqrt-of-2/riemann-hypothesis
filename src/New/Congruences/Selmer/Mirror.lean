@@ -69,7 +69,7 @@ lemma isTameGeneratorFor_conjGal_inv {E : Type} [Field E]
       simp [DiscreteUnits.ext_iff, conjGal]
     have h_inv : unitsRep cmConj ((rootPowHom Ω m).val 1) = -(rootPowHom Ω m).val 1 := by
       simp [← map_cyclotomicCharMod_mul, isComplexConj_cmConj.cyclotomicCharMod_eq_neg_one]
-    rw [h_back, ← neg_sub, ← map_sub, hδr, h_inv, neg_neg]
+    grind
 
 /-- The sum of two characters `f`, `f'` of `X` is evaluated pointwise: `(f + f') u = f u + f' u`. -/
 lemma characterModule_add_apply {X : Type*} [AddCommGroup X] (f f' : CharacterModule X) (u : X) :
@@ -383,7 +383,7 @@ lemma eq_zero_of_mem_dualSelmer_of_forall_sahGroup (hH : ∀ h ∈ T.sahGroup, y
       simpa only [h_mul, hH _ h_comm, zero_add] using
         hy.map_mul _ (T.mem_reductionKer_of_mem_sahGroup h_comm) _ h_conj
     have h_val (m : n → QuotSpan a) : y g (T.ρ T.γ • m) = y g m :=
-      calc y g (T.ρ T.γ • m) = y (T.γ * g * T.γ⁻¹) (T.ρ T.γ • m) := by rw [← h_same]
+      calc y g (T.ρ T.γ • m) = y (T.γ * g * T.γ⁻¹) (T.ρ T.γ • m) := by simp_all
         _ = y g ((cyclotomicCharIn O Ω ℓ T.γ : O) • T.ρ T.γ⁻¹ • T.ρ T.γ • m) :=
           apply_conj_of_mem_dualSelmer hy T.γ hg _
         _ = y g m := by
@@ -563,7 +563,7 @@ lemma mirrorForm_add_swap_eq_zero (t : O) {h h' : Gal(Ω/E)} (hh : h ∈ T.sahGr
         (mirrorForm z y t h h' + mirrorForm z y t h' h) := by
     simp only [mirrorForm, map_mul, hz_mul hU, hz_mul hU_conj, hy.map_mul _ hU _ hU',
       hy.map_mul _ hU_conj _ hU'_conj, smul_add, map_add, characterModule_add_apply]
-    abel
+    grind
   simpa [mirrorForm_self_eq_zero hy hz hz_frobInTameImage t, hh, hh', mul_mem] using h_expand.symm
 
 /-- Let `y` lie in the dual Selmer group, let `z` be a cocycle with values in `T / a`, and let
@@ -635,8 +635,8 @@ lemma mirrorForm_eq_zero (t : O) {h h' : Gal(Ω/E)} (hh : h ∈ T.sahGroup) (hh'
   calc mirrorForm z y ((T.ζ ^ 2 - 1) * s) h h'
       = mirrorForm z y (T.ζ * (T.ζ * s)) h h' - mirrorForm z y s h h' := by
         simp only [mirrorForm, sub_mul, one_mul, sub_smul, map_sub, sq, mul_assoc]
-        abel
-    _ = 0 := by linear_combination (norm := abel) h_swap_conj - h_swap
+        grind
+    _ = 0 := by grind
 
 /-! ### Third step: the map `η` -/
 

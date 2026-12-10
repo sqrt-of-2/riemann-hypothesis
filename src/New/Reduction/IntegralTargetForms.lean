@@ -120,7 +120,7 @@ lemma normSqAt_targetLattice (y : D.targetForms) (σ : ℂ ≃+* ℂ) :
 lemma injective_lift_targetLattice (ϑ : D.MFoldTwist) :
     Function.Injective (D.targetLattice.lift ϑ) := by
   change Function.Injective (D.lowerChainAtLevel ϑ ∘ D.targetForms.subtype)
-  exact (D.lowerChainAtLevel_injective ϑ).comp D.targetForms.injective_subtype
+  simp
 
 end New.Data
 

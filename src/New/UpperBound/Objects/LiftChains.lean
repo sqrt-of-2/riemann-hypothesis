@@ -505,7 +505,7 @@ lemma card_GL_dvd_chosenGroupOrder (hn : Fintype.card n ≤ D.r * D.t) :
     Nat.card (∀ x : (i : Fin 2) × D.ChosenPlace i, GL n (ResField (D.chosenPlace x))) ∣
       D.chosenGroupOrder := by
   -- `g ↦ diag (g, 1)` embeds `GL n` in `GL (Fin (r * t))` at every chosen place.
-  obtain ⟨u⟩ : Nonempty (n ↪ Fin (D.r * D.t)) := nonempty_of_card_le (by simpa)
+  obtain ⟨u⟩ : Nonempty (n ↪ Fin (D.r * D.t)) := nonempty_of_card_le (by simp_all)
   exact card_dvd_of_injective (.piMap fun _ ↦ u.extendGL _) (.piMap fun _ ↦ u.extendGL_injective _)
 
 /-- The chosen places, indexed by the pairs (i, w) with w a chosen place above p_i, are pairwise
@@ -516,7 +516,7 @@ instance isConjApart_chosenPlace : IsConjApart D.chosenPlace where
     rintro ⟨i, w, hw, hw_mem⟩ ⟨i', w', hw', hw'_mem⟩ (rfl : w = w')
     obtain rfl : i = i' :=
       D.levelPrime_injective ((D.q_eq_levelPrime hw_mem).symm.trans (D.q_eq_levelPrime hw'_mem))
-    rfl
+    simp
   star_ne := by
     -- The conjugate of a chosen place is not chosen.
     rintro ⟨i, w, hw, hw_mem⟩ ⟨i', w', hw', hw'_mem⟩ (rfl : star w = w')
@@ -611,7 +611,7 @@ lemma chiMLocal_zpow_ne_one_iff_isChosen (n : ℤ) (hn_ne : n ≠ 0) (hn_le : n.
         (q₁_mul_d_dvd_q₂.trans h_dvd)
     have h_ne : D.chiMLocal w ^ n ≠ 1 := by
       rwa [Ne, ← orderOf_dvd_iff_zpow_eq_one, D.orderOf_chiMLocal hw, Int.natCast_dvd]
-    exact iff_of_true h_ne hw
+    simp_all
   · simp [hw]
 
 /-- The number `q₂ = (q₀ d) ^ (s + 6)` with `s = D.towerExp`, which is the order of the residue

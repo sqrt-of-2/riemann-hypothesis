@@ -98,8 +98,14 @@ def GlModule.restrictTo (p : Submodule ℂ M) (h : ∀ X : Matrix n n ℂ, p ∈
     GlModule n p where
   ρ :=
     { toFun X := (ρ X).restrict (h X)
-      map_add' := by aesop
-      map_smul' := by aesop }
+      map_add' := by
+        intro x y
+        simp_all only [map_add]
+        rfl
+      map_smul' := by
+        intro m x
+        simp_all only [map_smul, RingHom.id_apply]
+        rfl }
   map_bracket := by aesop (add simp map_bracket)
 
 /-- The gl_n-module ρ on M is the derivative of π along ι: d/dt π(exp tY)ιv at t = 0 equals
@@ -274,7 +280,7 @@ theorem casimirK_one_adTwist (g : GL n ℂ) : (ρ.adTwist g).casimirK 1 = ρ.cas
   have h_delta (c d e f : n) : ∑ a : n, ∑ b : n, g.val c a * g⁻¹.val b d * (g.val e b * g⁻¹.val a f)
       = (g.val * g⁻¹.val) c f * (g.val * g⁻¹.val) e d := by
     simp only [Matrix.mul_apply, sum_mul_sum]
-    ac_rfl
+    grind
   calc (ρ.adTwist g).casimirK 1
     _ = ∑ a : n, ∑ b : n, ∑ c : n, ∑ e : n, ∑ d : n, ∑ f : n,
         (g.val c a * g⁻¹.val b d * (g.val e b * g⁻¹.val a f)) • (ρ.E c d * ρ.E e f) := by

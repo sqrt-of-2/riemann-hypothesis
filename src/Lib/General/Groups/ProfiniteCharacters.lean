@@ -221,7 +221,7 @@ lemma exists_apply_ne_zero_of_notMem_ker [NonarchimedeanGroup G] (f : G →* C) 
   have h_cont : Continuous ψ := ψ.continuous_of_isOpen_ker (isOpen_mono h_le V.isOpen)
   let χ : QZChar G := ⟨fun g ↦ (ψ g).toAdd, continuous_toAdd.comp h_cont, by simp⟩
   have χ_apply (g : G) : χ.val g = u (.ofMul (π (f g))) := rfl
-  exact ⟨χ, fun g hg ↦ by simp [χ_apply, mem_ker.1 hg], by rwa [χ_apply]⟩
+  exact ⟨χ, fun g hg ↦ by simp [χ_apply, mem_ker.1 hg], by simp_all⟩
 
 variable [IsTopologicalGroup G]
 
@@ -289,7 +289,7 @@ lemma exists_eval_eq (t : QZChar G →+ QZ) : ∃ g : G, ∀ χ : QZChar G, χ.v
   have h_nonempty : (⋂ χ : QZChar G, {g : G | χ.val g = t χ}).Nonempty :=
     CompactSpace.iInter_nonempty (fun χ ↦ isClosed_eq (continuous_val χ) continuous_const)
       fun S ↦ by simpa [Set.Nonempty] using exists_eval_eq_on_finset t S
-  simpa [Set.Nonempty] using h_nonempty
+  simp_all
 
 variable [TotallyDisconnectedSpace G]
 
@@ -320,8 +320,8 @@ lemma mem_of_forall_abelianLift {H : Subgroup (TopologicalAbelianization G)}
   obtain ⟨χ, hχ, h_ne⟩ : ∃ χ : QZChar G, (∀ g ∈ π.ker, χ.val g = 0) ∧ χ.val τ ≠ 0 :=
     exists_apply_ne_zero_of_notMem_ker π τ h_closed (mt (mem_ker_π τ).1 h_notMem)
   have h_kills : ∀ g ∈ H, abelianLift χ g = 1 := forall_mk.2 fun g hg ↦ by
-    rw [abelianLift_mk, hχ g ((mem_ker_π g).2 hg), ofAdd_zero]
-  exact h_ne (by simpa using hσ χ h_kills)
+    simp_all
+  simp_all
 
 /-- For a profinite group `G`, two elements of the topological abelianisation are equal if the
 map `abelianLift χ` induced by each character `χ : G → ℚ/ℤ` takes the same value on them. -/
@@ -332,7 +332,7 @@ lemma abelianization_ext {g g' : TopologicalAbelianization G}
   -- The abelianisation is the quotient by a closed subgroup, so its trivial subgroup is closed.
   refine eq_of_div_eq_one (mem_bot.1
     (mem_of_forall_abelianLift isClosed_singleton (g / g') fun χ _ ↦ ?_))
-  rw [map_div, h_lift χ, div_self']
+  simp_all
 
 /-- The existence part of Pontryagin duality for a profinite group `G`: if `s` maps a group `X`
 homomorphically to the additive maps from the characters of `G` to `ℚ/ℤ`, then some homomorphism
@@ -342,12 +342,10 @@ lemma exists_hom_abelianLift_eq {X : Type*} [Group X] (s : Additive X →+ QZCha
     ∃ f : X →* TopologicalAbelianization G, ∀ (χ : QZChar G) (x : X),
       abelianLift χ (f x) = Multiplicative.ofAdd (s (Additive.ofMul x) χ) := by
   choose g hg using fun x : X ↦ exists_eval_eq (s (.ofMul x))
-  have h_ab (χ : QZChar G) (x : X) : abelianLift χ (g x) = .ofAdd (s (.ofMul x) χ) := by
-    rw [abelianLift_mk, hg]
+  have h_ab (χ : QZChar G) (x : X) : abelianLift χ (g x) = .ofAdd (s (.ofMul x) χ) := by simp_all
   -- The class of `g x` is multiplicative in `x`, because characters separate the points.
   have h_mul (x y : X) : (g (x * y) : TopologicalAbelianization G) = g x * g y :=
-    abelianization_ext fun χ ↦ by rw [map_mul, h_ab, h_ab, h_ab, ofMul_mul, map_add,
-      AddMonoidHom.add_apply, ofAdd_add]
+    abelianization_ext fun χ ↦ by simp_all
   exact ⟨.mk' (fun x ↦ g x) h_mul, h_ab⟩
 
 /-- Let `G` be a profinite group and `C` a commutative group with continuous multiplication. A

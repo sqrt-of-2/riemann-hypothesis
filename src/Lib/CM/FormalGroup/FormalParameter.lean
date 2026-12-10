@@ -96,7 +96,7 @@ lemma expSubst_rescale_sub_mem_of_pow_eq_one :
   have hζ₀ : ζ ≠ 0 := ne_zero_pow (NeZero.ne _) (hζ.trans_ne one_ne_zero)
   set f : ℂ_[p]⟦X⟧ := ζ⁻¹ ^ (p + 1) • C.negLogTheta - rescale ζ⁻¹ C.negLogTheta with hf
   have h_inv : expSubst f ∈ C.integralSeriesRing :=
-    C.expSubst_sub_rescale_mem (mem_normPairClosure_of_pow_eq_one (by rw [inv_pow, hζ, inv_one]))
+    C.expSubst_sub_rescale_mem (mem_normPairClosure_of_pow_eq_one (by simp_all))
   have h_rescale : rescale ζ (expSubst f) ∈ C.integralSeriesRing :=
     C.isSeriesGenerator_translatedY.rescale_mem
       (C.rescale_translatedY_mem_of_pow_eq_one hζ) h_inv
@@ -183,9 +183,8 @@ lemma isUnit_coeff_primeNorm_of_rescale_formalParam_eq {g : (valRingCp p)⟦X⟧
   intro h_unit
   obtain ⟨_ | _ | i, rfl⟩ := h_degree n h_unit.ne_zero
   · exact not_isUnit_piPrimeInt (by simpa [hg₁] using h_unit)
-  · exact hb₁ (by simpa [Nat.add_sub_cancel' hq.le] using h_unit)
-  · rw [add_mul, add_mul] at hn
-    omega
+  · grind
+  · grind
 
 /-- Let `d` be a prime `≡ 7 mod 8`, `p` a prime with fixed `p`-adic place `ιₚ`, `q = primeNorm d p`
 (`p²` if `(p/d) = -1`, else `p`), `π = piPrime d p` (`√-d` if `p = d`, else `p`; `piPrimeInt d` is
@@ -221,7 +220,7 @@ lemma exists_rescale_piPrime_formalParam_eq : ∃ g : (valRingCp p)⟦X⟧,
       refine hn ?_
       rw [← ZeroMemClass.coe_eq_zero, ← coeff_seriesToCp, ← h_part, coeff_congruencePart,
         ite_eq_right h_mod]
-    have h_pos : 1 ≤ n := Nat.pos_of_ne_zero fun hn₀ ↦ hn (by rw [hn₀, hg₀])
+    have h_pos : 1 ≤ n := Nat.pos_of_ne_zero fun hn₀ ↦ hn (by simp_all)
     exact ((Nat.modEq_iff_exists_eq_add h_pos).1 h_mod.symm).imp fun i hi ↦ by simp [hi, mul_comm]
   exact ⟨g, hg, h_degree, hg₁, C.isUnit_coeff_primeNorm_of_rescale_formalParam_eq hg h_degree hg₁⟩
 
@@ -287,7 +286,7 @@ lemma exists_scaled_formalParam : ∃ (ϖ : ℂ_[p]) (Y : (valRingCp p)⟦X⟧),
     norm_pos_iff.1 (hϖ_norm.trans_gt (Real.rpow_pos_of_pos (mod_cast NeZero.pos p) _))
   obtain ⟨E, hE, h_scaled⟩ : ∃ E : (valRingCp p)⟦X⟧, X ^ 2 ∣ E ∧ rescale ϖ (seriesToCp g) =
       (ϖ * π) • seriesToCp (X - X ^ (1 + (primeNorm d p - 1)) + .C π * E) :=
-    exists_rescale_eq_smul_X_sub_X_pow (NeZero.ne _) hπ₀ h_degree hg₁ (by rw [hq, hb₁]) hϖ
+    exists_rescale_eq_smul_X_sub_X_pow (NeZero.ne _) hπ₀ h_degree hg₁ (by simp_all) hϖ
   rw [hq] at h_scaled
   obtain ⟨Y, hTY, hY₀, h_dvd⟩ := exists_integral_rescaled_of_rescale_eq C.constantCoeff_formalParam
     C.coeff_one_formalParam (one_lt_primeNorm d p) hπ₀ hπ_norm hϖ₀ hE (by rwa [hπ]) h_scaled
@@ -331,8 +330,8 @@ lemma norm_coeff_le_one_of_lt {g : ℂ_[p]⟦X⟧} (hg : g ∈ C.integralSeriesR
     · simp [constantCoeff_formalParam]
     · simp [coeff_one_formalParam]
     · have h_mod : ¬k + 2 ≡ 1 [MOD primeNorm d p - 1] := fun h_mod ↦ by
-        have := Nat.le_of_dvd (by omega) ((Nat.modEq_iff_dvd' (by omega)).1 h_mod.symm)
-        omega
+        have := Nat.le_of_dvd (by lia) ((Nat.modEq_iff_dvd' (by lia)).1 h_mod.symm)
+        lia
       simp [formalParam, coeff_congruencePart, h_mod]
   exact mem_integralBelow.1
     (subst_seriesToCp_mem_integralBelow C.constantCoeff_formalParam h_mem f) n hn

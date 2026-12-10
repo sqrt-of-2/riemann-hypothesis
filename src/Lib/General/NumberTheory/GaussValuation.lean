@@ -207,7 +207,7 @@ lemma exists_eq_C_mul_map_residue_ne_zero (g : (intQpBar ℓ)[X]) :
     · simp [notMem_support_iff.1 hi]
   obtain ⟨q, hq⟩ : C (g.coeff k) ∣ g := (C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd
   have h_one : q.coeff k = 1 :=
-    mul_left_cancel₀ (mem_support_iff.1 hk) (by rw [← coeff_C_mul, ← hq, mul_one])
+    mul_left_cancel₀ (mem_support_iff.1 hk) (by grind)
   refine ⟨g.coeff k, q, hq, support_nonempty.1 ⟨k, by simp [h_one]⟩, le_antisymm ?_ ?_⟩
   · exact le_iInf fun i ↦ (dvd_iff_ellVal_le.1 (h_dvd i)).trans le_self_add
   · simpa using gaussVal_le_coeff (ρ := 0) g k
@@ -240,7 +240,7 @@ lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι �
   refine ⟨π * y', by simp only [ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
   have h_eval : (g i).eval (π * y') = c i * (q i).eval y' :=
     calc (g i).eval (π * y') = ((g i).comp (C π * X)).eval y' := by simp
-      _ = c i * (q i).eval y' := by rw [h_eq, eval_mul, eval_C]
+      _ = c i * (q i).eval y' := by simp_all
   rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 (hy' i), add_zero, hc,
     gaussVal_zero_comp_C_mul_X hπ]
 
@@ -284,7 +284,7 @@ lemma gaussVal_X_sub_C (α : intQpBar ℓ) :
     calc min (ellVal α.val) (ρ : ℝ≥0) ≤ min (ellVal y.val) (ellVal α.val) :=
           (min_comm _ _).trans_le (min_le_min_right _ hy)
       _ ≤ ellVal (y - α).val := min_ellVal_le_ellVal_sub y α
-      _ = gaussVal ρ (X - C α) := by rw [← h_eq, eval_sub, eval_X, eval_C]
+      _ = gaussVal ρ (X - C α) := by simp_all
 
 /-- For a prime `ℓ`, a radius `ρ ≥ 0` and a multiset `R` of integral elements (elements of the
 valuation ring `intQpBar ℓ` of ℚ̄_ℓ), the Gauss valuation `gaussVal ρ` of `∏ (Y - α)` is
@@ -338,7 +338,7 @@ lemma exists_eq_mul_prod_roots :
       g = q * (g.roots.map fun α : intQpBar ℓ ↦ X - C α).prod ∧
       ∀ y : intQpBar ℓ, ellVal (q.eval y).val = gaussVal 0 g := by
   obtain ⟨q, h_eq, -, hq⟩ := g.exists_prod_multiset_X_sub_C_mul
-  refine ⟨q, by rw [mul_comm, h_eq], fun y ↦ ?_⟩
+  refine ⟨q, by grind, fun y ↦ ?_⟩
   obtain ⟨z, -, hz⟩ := exists_ellVal_eval_eq_gaussVal 0 q
   have h_prod : gaussVal 0 (g.roots.map fun α ↦ X - C α).prod = 0 := by
     simp [gaussVal_prod_X_sub_C, min_eq_right zero_le]
@@ -368,7 +368,7 @@ lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar �
   obtain ⟨hj_pos, hj_le⟩ := hj
   let g : (intQpBar ℓ)[X] := (X + C 1) ^ j - C (1 + x)
   have hg : g.IsMonicOfDegree j := by
-    simpa [g] using ((isMonicOfDegree_X_add_one 1).pow j).sub (q := C (1 + x)) (by simpa)
+    simpa [g] using ((isMonicOfDegree_X_add_one 1).pow j).sub (q := C (1 + x)) (by grind)
   have h_splits : g.Splits := TauCeti.IsAbsolutelyIntegrallyClosed.splits hg.monic
   have h_card : g.roots.card = j := h_splits.natDegree_eq_card_roots.symm.trans hg.natDegree_eq
   have h_prod : -x = (g.roots.map fun α ↦ -α).prod := by
@@ -386,7 +386,7 @@ lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar �
       _ ≤ ellVal x'.val * m := by grw [mul_comm, hj_le]
   refine ⟨x', ?_, ?_⟩
   · simpa [g, sub_eq_zero, sub_eq_iff_eq_add', add_comm] using isRoot_of_mem_roots hx'
-  · rw [NNRat.cast_div, NNRat.cast_natCast, ENNReal.coe_div (Nat.cast_ne_zero.2 (by omega))]
+  · rw [NNRat.cast_div, NNRat.cast_natCast, ENNReal.coe_div (Nat.cast_ne_zero.2 (by lia))]
     exact ENNReal.div_le_of_le_mul h_le
 
 /-- If `v(α - 1) ≥ ρ` with `ρ ≤ 1`, where `v` is the valuation `ellVal`, then `∑_{i < ℓ ^ n} α ^ i`
@@ -398,7 +398,7 @@ lemma le_ellVal_geom_sum (hρ : ρ ≤ 1) {α : intQpBar ℓ} (hα : (ρ : ℝ�
     set β : intQpBar ℓ := α ^ ℓ ^ h
     have h_dvd : α - 1 ∣ ∑ i ∈ range ℓ, (β ^ i - 1) :=
       dvd_sum fun i _ ↦ (sub_one_dvd_pow_sub_one α _).trans (sub_one_dvd_pow_sub_one β i)
-    have hℓ : (ρ : ℝ≥0) ≤ ellVal (ℓ : intQpBar ℓ).val := by simpa [ellVal_ell] using hρ
+    have hℓ : (ρ : ℝ≥0) ≤ ellVal (ℓ : intQpBar ℓ).val := by simp_all
     rw [show ∑ i ∈ range ℓ, β ^ i = ∑ i ∈ range ℓ, (β ^ i - 1) + ℓ by simp]
     exact (le_min (hα.trans (dvd_iff_ellVal_le.1 h_dvd)) hℓ).trans (min_ellVal_le_ellVal_add _ _)
   induction n with
@@ -457,7 +457,7 @@ lemma ellVal_pow_sub_one_le (hρ : ρ < 1) {m j h : ℕ} (hj : j ∈ Set.Icc 1 m
   have h_order : IsPrimitiveRoot ζ (ℓ ^ (k + 1)) := by simpa [hk] using IsPrimitiveRoot.orderOf ζ
   have h_ratio : m * (Nat.totient (ℓ ^ (k + 1)) : ℝ≥0∞)⁻¹ ≤ (ρ : ℝ≥0) := by
     rw [ellVal_sub_one_of_isPrimitiveRoot h_order, NNRat.cast_div, NNRat.cast_natCast,
-      ENNReal.coe_div (Nat.cast_ne_zero.2 (by omega))] at hζρ
+      ENNReal.coe_div (Nat.cast_ne_zero.2 (by lia))] at hζρ
     exact (mul_le_mul_right hζρ _).trans ENNReal.mul_div_le
   have h_lt : m < Nat.totient (ℓ ^ (k + 1)) := by
     have h_lt_one : m / (Nat.totient (ℓ ^ (k + 1)) : ℝ≥0∞) < 1 := h_ratio.trans_lt (mod_cast hρ)

@@ -185,11 +185,7 @@ lemma mem_decompGroup_iff_nnnorm_eq (ι : Ω →+* PadicAlgCl p) {σ : Γ} :
   refine ⟨fun hσ x ↦ ?_, fun hσ ↦ mem_decompGroup_iff.mpr fun x ↦ ?_⟩
   · exact ((PadicAlgCl.valued p).v.comap ι).isEquiv_valuation_valuationSubring.eq_iff.mpr
       (decompGroup.val_smul hσ x)
-  · have h_mem (y : Ω) : y ∈ (intQpBar p).comap ι ↔ ‖ι y‖ ≤ 1 := by
-      rw [ValuationSubring.mem_comap, ← ValuationSubring.valuation_le_one_iff,
-        ← map_one (intQpBar p).valuation, valuation_intQpBar_le_iff, norm_one]
-    have h_norm : ‖ι (σ • x)‖ = ‖ι x‖ := congrArg (fun r : NNReal ↦ (r : ℝ)) (hσ x)
-    rw [h_mem, h_mem, h_norm]
+  · simp_all
 
 /-- Let `Γ` act on `Ω` as the Galois group over `K`, let `ι : Ω → ℚ̄_p`, and let `σ` lie in the
 decomposition group of the place that `ι` induces on `Ω`. If `ι x` lies in the closure of `ι(K)`,
@@ -221,7 +217,7 @@ private lemma injective_of_emb_smul_eq {H : Subgroup (Gp p)} {f : H → Γ}
   intro g g' h_eq
   have h_agree (x : Ω) : (g : Gp p) • ι x = (g' : Gp p) • ι x :=
     calc (g : Gp p) • ι x = ι (f g • x) := (hf g x).symm
-      _ = ι (f g' • x) := by rw [h_eq]
+      _ = ι (f g' • x) := by simp_all
       _ = (g' : Gp p) • ι x := hf g' x
   have h_agree_all : ∀ y : PadicAlgCl p, (g : Gp p) • y = (g' : Gp p) • y :=
     (denseRange_emb_padicAlgCl ι).eq h_agree
@@ -290,10 +286,7 @@ lemma exists_inducesPlace [NumberField K] {ι : Ω →+* PadicAlgCl p} {A : Valu
   · -- Write `g` as `res u`: it acts on `Ω` as `f u`, which matches `u` along `ι`.
     intro g x
     obtain ⟨u, rfl⟩ := res.surjective g
-    calc ((U : Subgroup (Gp p)).subtype.comp res.symm) (res u) (ι x) = (u : Gp p) • ι x := by
-          change ((U : Subgroup (Gp p)).subtype (res.symm (res u))) (ι x) = (u : Gp p) • ι x
-          rw [res.symm_apply_apply]
-          rfl
+    calc ((U : Subgroup (Gp p)).subtype.comp res.symm) (res u) (ι x) = (u : Gp p) • ι x := by simp
       _ = ι (f u • x) := (hf u x).symm
   · -- a continuous bijection from a compact space to a Hausdorff space is a homeomorphism
     exact U.isOpen.isOpenEmbedding_subtypeVal.comp
@@ -310,7 +303,7 @@ lemma exists_inducesPlace [NumberField K] {ι : Ω →+* PadicAlgCl p} {A : Valu
       change g ∈ (adjoin ℚ_[p] (range k)).fixingSubgroup ↔ _
       simp only [IntermediateField.mem_fixingSubgroup_iff, ← AlgEquiv.smul_def,
         forall_mem_adjoin_smul_eq_self_iff, Set.forall_mem_range, k, RingHom.comp_apply]
-    exact h_range.trans h_fix
+    simp_all
 
 end PadicDecomposition
 
@@ -649,7 +642,7 @@ lemma isLocalGalois_decompGroup (h : IsPlaceOver A v) :
 lemma residueCard_fixedFieldOf_decompGroup (h : IsPlaceOver A v) :
     residueCard (fixedFieldOf (decompGroup Γ A)) A = v.q := by
   obtain ⟨-, h_card, -⟩ := h.isLocalGalois_and_residueCard_eq_and_isUniformizer Γ
-  exact h_card
+  simp_all
 
 /-- If A lies over v, an element of K that is a uniformiser for A is still a uniformiser in the
 field fixed by the decomposition group of A. -/
@@ -657,7 +650,7 @@ lemma isUniformizer_map_fixedFieldOf_decompGroup (h : IsPlaceOver A v) {π : Kˣ
     (hπ : IsUniformizer A π.val) :
     IsUniformizer A (π.map (algebraMap K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := by
   obtain ⟨-, -, h_unif⟩ := h.isLocalGalois_and_residueCard_eq_and_isUniformizer Γ
-  exact h_unif hπ
+  simp_all
 
 /-- If A lies over v, some π in Kˣ has v-adic valuation `exp (-1)` and is a uniformiser for A in
 the field fixed by the decomposition group of A. -/
@@ -666,7 +659,7 @@ lemma exists_uniformizer (h : IsPlaceOver A v) :
       v.valuation K π = exp (-1) ∧
       IsUniformizer A (π.map (algebraMap K (fixedFieldOf (decompGroup Γ A))).toMonoidHom).val := by
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer K
-  have hπ_ne : π ≠ 0 := fun h0 ↦ WithZero.exp_ne_zero (hπ.symm.trans (by rw [h0, map_zero]))
+  have hπ_ne : π ≠ 0 := fun h0 ↦ WithZero.exp_ne_zero (hπ.symm.trans (by simp_all))
   exact ⟨mk0 π hπ_ne, hπ,
     h.isUniformizer_map_fixedFieldOf_decompGroup Γ (h.isUniformizer_iff.mpr hπ)⟩
 
@@ -729,7 +722,7 @@ lemma ordRat_nonneg_iff (h : IsPlaceOver A v) (x : DiscreteUnits Ω) :
     exact zpow_le_one_iff_right_of_lt_one₀ (by simp [pos_iff]) h_unif.valuationVia_lt_one
   -- Finally `0 ≤ r ↔ 0 ≤ r.num`, and `A x ^ r.den ≤ 1 ↔ A x ≤ 1`, which says `x ∈ A`.
   rw [← Rat.num_nonneg, ← h_le, pow_le_one_iff r.den_nz]
-  exact A.valuation_le_one_iff _
+  simp
 
 variable {Γ}
 
@@ -751,7 +744,7 @@ lemma ordRat_ofBase (h : IsPlaceOver A v) (x : Kˣ) :
     apply (h.valuation_pow_eq_zpow_iff_ordRat Γ hπ 1 a).1
     have h_image : ((ofBase Γ Ω (.ofMul x) : DiscreteUnits Ω).toMul : Ω) = algebraMap K Ω x := rfl
     simpa [h_image, valuationVia] using h.isEquiv.eq_iff.mpr h_val
-  simpa [a] using h_ord_eq
+  simp_all
 
 /-- Let A lie over v. For g ∈ Γ and x ∈ Ωˣ, the order (normalised on K) of gx (`unitsRep g x`) at
 the place gA equals the order of x at A. -/

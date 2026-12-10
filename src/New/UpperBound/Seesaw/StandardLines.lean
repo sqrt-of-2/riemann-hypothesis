@@ -74,7 +74,7 @@ def powerIdele (a : (𝔸f E)ˣ) (s i : ℕ) : (𝔸f E)ˣ := a ^ (s - i : ℤ) 
 
 /-- For `0 < s`, `powerIdele a s i = a * powerIdele a (s - 1) i`. -/
 lemma powerIdele_eq_mul (hs : 0 < s) (i : ℕ) : powerIdele a s i = a * powerIdele a (s - 1) i := by
-  rw [powerIdele, powerIdele, show (s - i : ℤ) = 1 + ((s - 1 : ℕ) - i : ℤ) by omega,
+  rw [powerIdele, powerIdele, show (s - i : ℤ) = 1 + ((s - 1 : ℕ) - i : ℤ) by lia,
     _root_.zpow_one_add, mul_assoc]
 
 /-- Multiplying `powerIdele a s i = a ^ (s - i) ā ^ (-1 - i)` by `(a ā) ^ n` adds `n` to both
@@ -101,29 +101,23 @@ lemma lineIdele_divStar_pow (b : Fin s) :
   -- Both sides are a power of `a` times a power of `ā`; compare the exponents in each case.
   rw [lineIdele, toUnits_divStar_pow, powerIdele_mul_zpow]
   by_cases hs : Odd s
-  · have hs_mod : s % 2 = 1 := Nat.odd_iff.1 hs
-    obtain ⟨h_left, h_right⟩ : (s - b + n : ℤ) = k ∧ (-1 - b + n : ℤ) = -k := by omega
-    rw [ite_eq_left hs, h_left, h_right, mul_one]
+  · grind
   have hs_mod : s % 2 = 0 := Nat.not_odd_iff.1 hs
   by_cases hb : 2 * b.val < s
-  · obtain ⟨h_left, h_right⟩ : (s - b + n : ℤ) = k - 1 ∧ (-1 - b + n : ℤ) = -k := by omega
+  · obtain ⟨h_left, h_right⟩ : (s - b + n : ℤ) = k - 1 ∧ (-1 - b + n : ℤ) = -k := by lia
     simp [hs, hb, h_left, h_right, _root_.zpow_sub_one, mul_right_comm]
-  · obtain ⟨h_left, h_right⟩ : (s - b + n : ℤ) = k ∧ (-1 - b + n : ℤ) = -k + 1 := by omega
+  · obtain ⟨h_left, h_right⟩ : (s - b + n : ℤ) = k ∧ (-1 - b + n : ℤ) = -k + 1 := by lia
     simp [hs, hb, h_left, h_right, _root_.zpow_add_one, mul_assoc]
 
 /-- Characterize fixed points `b = b.rev` of `Fin.rev` on `Fin s` by `2 * b.val + 1 = s`. -/
-lemma eq_rev_iff {b : Fin s} : b = b.rev ↔ 2 * b.val + 1 = s := by
-  rw [Fin.ext_iff, Fin.val_rev]
-  omega
+lemma eq_rev_iff {b : Fin s} : b = b.rev ↔ 2 * b.val + 1 = s := by grind
 
 /-- Show `s` is odd when some element `b : Fin s` equals `b.rev`. -/
 lemma odd_of_eq_rev {b : Fin s} (hb : b = b.rev) : Odd s :=
   ⟨b.val, (eq_rev_iff.1 hb).symm⟩
 
 /-- Show two elements `b, b' : Fin s` equal to their own reverses are equal. -/
-lemma eq_of_eq_rev {b b' : Fin s} (hb : b = b.rev) (hb' : b' = b'.rev) : b = b' := by
-  rw [eq_rev_iff] at hb hb'
-  exact Fin.ext (by omega)
+lemma eq_of_eq_rev {b b' : Fin s} (hb : b = b.rev) (hb' : b' = b'.rev) : b = b' := by grind
 
 open scoped Classical in
 /-- Let `N = π π̄`, with `π` a uniformiser at the places of `P` and a unit elsewhere, and no place
@@ -298,7 +292,7 @@ lemma isGraded : Y.IsGraded (V.lattice 1) := by
   · specialize h_line b
     by_cases hb : b = b.rev
     · have hb_val : 2 * b.val + 1 = s := eq_rev_iff.1 hb
-      have h_grade : (s - 1 - 2 * b.val : ℤ) = 0 := by omega
+      have h_grade : (s - 1 - 2 * b.val : ℤ) = 0 := by lia
       rw [ite_eq_left hb] at h_line ⊢
       by_cases hd : 0 = d <;> simp [h_grade, hd, h_line]
     · rw [ite_eq_right hb, sub_zero] at h_line ⊢
@@ -375,7 +369,7 @@ lemma mem_latticePlus_iff {y : ι → 𝔸f E} (hπ : IsSplitSquarefree P N π) 
       rw [h_star_eq, mul_assoc] at h_last
       simpa only [mul_sub, sub_add_cancel] using
         add_mem (mul_mem hπ.algebraMap_mem_Ô h_line) h_last
-    · simpa [hb] using h_line
+    · simp_all
   · rintro ⟨hy, h_line⟩
     exact hL.mem_latticePlus_of_forall_mul_mem hπ hy h_line
 
@@ -421,8 +415,7 @@ lemma stringSum_mem_latticePlus_iff (hL : Y.SpansLattice a π (divStar a ^ ((s +
   refine forall_congr' fun b ↦ ?_
   have h_factor : ((if b = b.rev then algebraMap E (𝔸f E) N else 1) *
       if 2 * b.val < s then 1 else algebraMap E (𝔸f E) N) =
-        if 2 * b.val + 1 < s then 1 else algebraMap E (𝔸f E) N := by
-    grind [eq_rev_iff]
+        if 2 * b.val + 1 < s then 1 else algebraMap E (𝔸f E) N := by grind
   rw [lineIdele_inv_mul_stringSum_mem_iff hc, h_factor]
 
 /-- `sh Λ⁺ = a Λ'⁻`: let `Y`, `Y'` be gradings of the hermitian spaces `V`, `V'` with strings of
@@ -447,10 +440,9 @@ lemma map_stringMapFin_latticePlus (hL : Y.SpansLattice a π (divStar a ^ ((s + 
           ((powerIdele a s i)⁻¹.val * (a.val * x)) =
         (if 2 * i < s - 1 then 1 else algebraMap E (𝔸f E) N) *
           ((powerIdele a (s - 1) i)⁻¹.val * x) := by
-    simp [powerIdele_eq_mul (show 0 < s by omega), Nat.lt_sub_iff_add_lt, mul_assoc]
+    simp [powerIdele_eq_mul (show 0 < s by lia), Nat.lt_sub_iff_add_lt, mul_assoc]
   have hc' : ∀ w : FinPlace E, v (algebraMap E (𝔸f E) Y'.genericConst.val w) = v
-    ((a.val * star a.val) w) := by
-    rwa [hconst_eq]
+    ((a.val * star a.val) w) := by simp_all
   have h_smul (t : ℕ → 𝔸f E) : a.val • Y'.stringSum t = Y'.stringSum fun i ↦ a.val * t i := by
     simp only [stringSum, Finset.smul_sum, smul_smul]
   refine le_antisymm ?_ ?_
@@ -460,7 +452,7 @@ lemma map_stringMapFin_latticePlus (hL : Y.SpansLattice a π (divStar a ^ ((s + 
       by simp [h_smul, stringMapFin_stringSum hconst_eq]⟩
     refine (hL'.stringSum_mem_latticeMinus_iff hc').2 fun i hi ↦ ?_
     rw [← h_line i hi, Units.mul_inv_cancel_left]
-    exact (hL.stringSum_mem_latticePlus_iff hπ hc).1 hy i (by omega)
+    exact (hL.stringSum_mem_latticePlus_iff hπ hc).1 hy i (by lia)
   · rintro _ ⟨z, hz, rfl⟩
     obtain ⟨t, rfl⟩ := exists_stringSum_eq (mem_latticeMinus.1 hz).right
     let t' (i : ℕ) : 𝔸f E := if i < s - 1 then a.val * t i else 0
@@ -493,7 +485,7 @@ lemma exists_pole_of_notMem_latticeMinus :
   simp only [hL.mem_latticeMinus_iff, hy_string, true_and, mem_Ô, not_forall, not_le] at hy_notMem
   obtain ⟨m, w, h_pole⟩ := hy_notMem
   have h_mem := mem_Ô.1 (hy_line m) w
-  have hm : m = m.rev := by_contra fun hm ↦ h_pole.not_ge (by simpa [hm] using h_mem)
+  have hm : m = m.rev := by_contra fun hm ↦ h_pole.not_ge (by grind)
   refine ⟨m, w, hm, by_contra fun hw ↦ h_pole.not_ge ?_, h_pole⟩
   simpa only [ite_eq_left hm, FiniteAdeleRing.mul_apply (algebraMap E (𝔸f E) N), map_mul,
     hπ.v_algebraMap, ite_eq_right hw, one_mul] using h_mem
@@ -504,7 +496,7 @@ projection to the span of the string of the lattice with basis `New.gradedLattic
 of the string is odd. -/
 lemma odd_of_notMem_latticeMinus : Odd s := by
   obtain ⟨m, -, hm, -⟩ := hL.exists_pole_of_notMem_latticeMinus hπ hy hy_notMem
-  exact odd_of_eq_rev hm
+  grind
 
 omit hL hy hy_notMem in
 /-- If `w` lies above the squarefree split element `N = π π̄`, `α` has a pole at `w`
@@ -556,8 +548,8 @@ lemma exists_place_generates_of_notMem_latticeMinus :
   · -- The middle index is unique.
     obtain rfl : b = m := eq_of_eq_rev hb hm
     simp [mul_comm c, ← h_quot, mul_sub, ← mul_assoc, idem_mul_self]
-  · exact mul_mem (idem_mem_Ô _) (sub_mem (by simpa [hb] using hz_line b)
-      (mul_mem hc (by simpa [hb] using hy_line b)))
+  · exact mul_mem (idem_mem_Ô _) (sub_mem (by grind)
+      (mul_mem hc (by grind)))
 
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
 projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`. If `y` is

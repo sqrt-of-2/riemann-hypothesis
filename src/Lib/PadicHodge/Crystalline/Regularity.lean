@@ -186,7 +186,7 @@ lemma fontaine_regularity (hF : nearOne Γ ≤ F) {b : Bmax} (w : ι →₀ Bmax
   have hgb : toGp g • b ≠ 0 := (smul_ne_zero_iff_ne _).mpr hb
   have hg_i : b * (toGp g • b * toGp g • a i) = b * (toGp g • b * a i) := by
     simpa [mul_left_comm b] using DFunLike.congr_fun hg i
-  simpa [hb, hgb] using hg_i
+  simp_all
 
 include hF in
 /-- Let `hF : nearOne Γ ≤ F`. Let `W` be a submodule of the free `Bmax`-module `ι →₀ Bmax` that is
@@ -206,11 +206,10 @@ lemma le_of_fixed_mem_of_saturated {W W' : Submodule Bmax (ι →₀ Bmax)}
   -- `toGp g • v` lies in `W` and vanishes where `v` does, so it is proportional to `v`.
   have h_smul : ∀ᶠ g : Γ in F, v k • toGp g • v = (toGp g • v k) • v := by
     filter_upwards [h_stable v hv] with g hg
-    have h_supp : ∀ i : ι, v i = 0 → (toGp g • v) i = 0 := fun i hi ↦ by simp [hi]
-    exact h_prop (toGp g • v) hg h_supp k
+    simp_all
   -- Regularity gives `v = v k • u` with `u` fixed; `u ∈ W` by saturation and `u k = 1`.
   obtain ⟨u, hv_eq, h_fix⟩ := fontaine_regularity hF v hk h_smul
-  have u_mem : u ∈ W := h_sat (v k) hk u (by rwa [← hv_eq])
+  have u_mem : u ∈ W := h_sat (v k) hk u (by grind)
   have hv_coord (i : ι) : v i = v k * u i := DFunLike.congr_fun hv_eq i
   have hu_k : u k = 1 := (left_eq_mul₀ hk).mp (hv_coord k)
   have hu_supp (i : ι) (hi : v i = 0) : u i = 0 :=
@@ -333,8 +332,7 @@ lemma IsWeilPair.smul_eq_of_fixed_nearOne (hs : IsWeilPair (toGp s) m) {b : Bmax
   have h_red : toWittResidue (algebraMap _ _ w') = toWittResidue (algebraMap _ _ w) := by
     rw [← hw', toWittResidue_smul_of_isFrob hs]
   obtain rfl : w' = w := wittFq_map_residue_injective h_red
-  have h_fix : (ofAdd m, toGp s) • (p ^ n * b) = p ^ n * b := by
-    rw [hw, mul_one, smul_algebraMap_eq_algebraMap_smul, hw']
+  have h_fix : (ofAdd m, toGp s) • (p ^ n * b) = p ^ n * b := by simp_all
   -- Cancel `p ^ n`, which is fixed and not zero.
   simpa [(NeZero.of_faithfulSMul ℚ_[p] Bmax p).out] using h_fix
 
@@ -365,7 +363,7 @@ include h hs in
     simpa [y_fix] using h_repr.symm
   calc β y = tensorAction Bmax (ofAdd m, toGp s) (ρ s) (linearCombination Bmax v (v.repr y)) := by
         simp [β, linearCombination, Finsupp.sum, h_coef, v.constr_apply, tensorAction_smul]
-    _ = tensorAction Bmax (ofAdd m, toGp s) (ρ s) y := by rw [v.linearCombination_repr]
+    _ = tensorAction Bmax (ofAdd m, toGp s) (ρ s) y := by simp
 
 /-- Let `ρ` be potentially crystalline and `toGp s` in inertia (`(toGp s, 0)` a Weil pair). On
 `Dpcris ρ`, the elements fixed by all `g` near `1`, the map `linearFrob ρ s 0` is the action of
@@ -570,8 +568,7 @@ lemma IsPotentiallyCrystalline.eventually_linearFrob_eq_one [Module.Finite R T] 
   ext x
   have h_expand : (1 : Bmax) ⊗ₜ[ℤ_[p]] x = ∑ l, coeffEnd R T (v.repr x l) (1 ⊗ₜ v l) := by
     simp [← tmul_sum, v.sum_repr]
-  change linearFrob ρ g 0 ((1 : Bmax) ⊗ₜ[ℤ_[p]] x) = (1 : Bmax) ⊗ₜ[ℤ_[p]] x
-  simp only [h_expand, map_sum, h_term]
+  simp_all
 
 include hB_equiv
 
@@ -588,7 +585,7 @@ lemma baseChangePairing_mem_fixedPeriods {x : Bmax ⊗[ℤ_[p]] T''} {y : Bmax �
       (tensorAction Bmax (toGp g) (ρ g) y) =
       tensorAction Bmax (toGp g) (ρ' g) (baseChangePairing B x y) :=
     baseChangePairing_map B (hB_equiv g) x y (smul_mul' (toGp g))
-  rw [← h_map, x_fix, y_fix]
+  grind
 
 /-- Let `B : T'' → T → T'` be a `ℤ_[p]`-bilinear map, equivariant for `σ`, `ρ`, `ρ'` (`hB_equiv`),
 whose values span `T'` over `ℤ_[p]` (`h_surj`). If `σ` and `ρ` are admissible along `F` (the
@@ -726,7 +723,7 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
           tensorAction Bmax (toGp g) (charRep R (χ ^ c) g)
             (baseChangePairing B x (d i.fst i.snd)) :=
         baseChangePairing_map B (h_equiv g) x (d i.fst i.snd) (smul_mul' (toGp g))
-      rwa [hg] at h_map
+      simp_all
     · simpa [← hd, LinearMap.pi, ↓h_coef] using hΨ (coeffEnd R _ 1 x)
   exact ⟨hσ, fun _ _ hs h_killed ↦
     isKilledBy_inv_of_pairing c (hσ.mono hF) b h_equiv v hΨ h_coef adm_char hs h_killed⟩

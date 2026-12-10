@@ -404,8 +404,8 @@ lemma exists_norm_pairWeil_schrodingerVacuum_le {S : Space E n s} {T : Space E n
   obtain ⟨C, h_decay⟩ := exists_norm_pairWeil_schrodingerOp_mul_pow_le (p := p) (q := q)
     (S := S) (T := T) (Ψ := Ψ) a b hP vacElem_mem_finitePart 0 A Y Z
   refine ⟨C * (fockMoment A v).toReal, fun g h ℓ H hH h_growth h_short ↦ ?_⟩
-  simpa using h_decay v g h ℓ 1 H (by simpa using hv) le_rfl hH
-    (by simpa using h_growth) (by simpa using h_short)
+  simpa using h_decay v g h ℓ 1 H (by grind) le_rfl hH
+    (by grind) (by grind)
 
 /-- The adelic coordinate matrix of a rational basis at `g`, as an invertible matrix. -/
 private noncomputable def basisCoordMatrix (S : Space E n s) (g : G E s) (c : GL n E) :

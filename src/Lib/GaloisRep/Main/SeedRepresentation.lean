@@ -264,7 +264,7 @@ lemma New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm {E : Type} [Field E] 
   have h_sq : (2 * QuadField.betaK d - 1) ^ 2 = -(d : 𝓞 (QuadField d)) := QuadField.sqrtNegDInt_sq d
   simp only [star_sub, QuadField.star_betaK, QuadField.sqrtNegDInt, Int.cast_mul, Int.cast_natCast,
     star_mul', star_intCast, star_natCast]
-  linear_combination (-2 * (c : 𝓞 (QuadField d))) * h_sq
+  grind
 
 /-- If `r` satisfies `JumpsRelAt r A OccursIn J` and the Hodge–Tate jumps of `decompRep r A` are
 counted by `k`, then every integer `m` in `J` at the embedding induced by `L.e` lies in
@@ -408,9 +408,7 @@ lemma New.GaloisRep.disjoint_iInf_primeCompl_iff {E : Type} [Field E] [NumberFie
     exact ⟨y, by simpa [Ideal.one_notMem] using hy_mem⟩
   simp only [Set.disjoint_left, Submonoid.mem_carrier, SetLike.mem_coe, Submonoid.mem_iInf,
     Ideal.mem_primeCompl_iff]
-  refine ⟨fun h_disj ↦ ?_, fun hG_w z hz ↦ hz w hG_w⟩
-  by_contra hG_w
-  exact h_disj (fun u hu hyu ↦ hG_w ((hy u).1 hyu ▸ hu)) ((hy w).2 rfl)
+  grind
 
 /-- Let `ψ ≠ 0` lie in `definiteForms 𝔑 ξ`, with `𝔑 ≠ 0`, and let the ideles `x` of `QuadField d`
 act on `ψ` through the central scalars by `ω x` (`hψ_cen`). Let the scalar matrix of `x̄`, for `x`
@@ -453,7 +451,7 @@ lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type
       simp [z, Units.ext_iff, starRingEnd_apply]
     calc ψ (y * centralScalar (principalIdele x))
         = ψ (centralScalar (principalIdele x) * y) := congrArg ψ (commute_scalar_GL ..)
-      _ = ξ z (ψ y) := by rw [hz, hψ_rat z y]
+      _ = ξ z (ψ y) := by simp_all
       _ = _ := by simp [z, hξ_centre]
   · -- The norm of a local unit at `w` gives an integral scalar, trivial at the places of `𝔑`.
     obtain ⟨-, -, hw_conj⟩ := hw
@@ -695,7 +693,7 @@ private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [
     simpa [hL_f, π] using (hL _ hw g).symm
   -- `L` intertwines the local actions on `f` and `ψ`, hence the Hecke operators.
   have h_eig : heckeGL π j ψ = t w j • ψ :=
-    calc heckeGL π j ψ = heckeGL π j (L _ hw f) := by rw [hL_f]
+    calc heckeGL π j ψ = heckeGL π j (L _ hw f) := by simp_all
       _ = L _ hw (heckeSplit (rightRegular ℂ (Gf E n) W) w.val.prop j f) :=
         (map_heckeFun _ (isHeckeFunction_basicDoubleCoset j).1 h_equiv).symm
       _ = t w j • ψ := by rw [ht_eig, map_smul, hL_f]
@@ -831,8 +829,7 @@ private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ :
     mem_and_notMem_of_isSafe h𝔑_mem h_cover hS ⟨h𝔑_star_w₀, h𝔑_w₁, h𝔑_star_w₁⟩ w
   -- `t w j` is the eigenvalue of the `j`-th Hecke operator at `w` on `f`.
   have h_eig_safe (w : SafePlace 𝔑) : HasHeckePolyAt f w.val.val w.val.prop (P w.val.val) := by
-    obtain ⟨-, hw_S, hw_S'⟩ := h_good w.val.val w.prop
-    exact h_eig w.val.val w.val.prop hw_S hw_S'
+    grind
   choose t ht_poly ht_eig using fun w : SafePlace 𝔑 ↦ (h_eig_safe w).right
   specialize h_neat 𝔑 (fun h ↦ by simp [h] at h𝔑_star_w₀) h𝔑_w₁
   choose h_level_fix h_level_w₀ h_level_w₁ using h_level
@@ -861,7 +858,7 @@ private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ :
         fixed := fun g ↦ ?_ }
     have h_fix : rightRegular ℂ _ _ (ofSplitPlace hw₁ g.val) f = f := by
       simpa using (mem_sphericalAt_iff hw₁).mp (h_eig _ hw₁ hw₁S hw₁S').left g
-    exact (hL _ h𝔑_star_w₁ _).trans (by simp only [h_fix, hL_f, MonoidHom.one_apply, one_smul])
+    simp_all
   -- `ω` is an algebraic Hecke character, and its base change is unramified at the safe places.
   obtain ⟨hω, h_unr⟩ := centralChar_mem_algHeckeChars_and_charUnramifiedAt h_neat.1 hψ_mem hψ_ne
     hψ_cen hξ_centre

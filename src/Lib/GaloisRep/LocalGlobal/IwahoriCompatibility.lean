@@ -311,10 +311,10 @@ lemma IsIwahoriEigen.order_eq_one_and_unramified [EmbeddedNumberField E] {x : (L
       coe_normAbsChar_locField, norm_locField_eq_q_zpow, funext_iff] using hgen y
   obtain rfl : k = 1 := by
     obtain ⟨a, ha, -⟩ := hpow (uniformizer w)
-    exact_mod_cast eq_one_of_dvd_one k.cast_nonneg ⟨a, by simpa [eq_comm] using ha⟩
+    exact_mod_cast eq_one_of_dvd_one k.cast_nonneg ⟨a, by simp_all⟩
   refine ⟨rfl, fun y hy i ↦ ?_⟩
   obtain ⟨a, ha, hξa⟩ := hpow y
-  obtain rfl : a = 0 := by simpa [hy] using ha
+  obtain rfl : a = 0 := by simp_all
   simp [← hξa]
 
 variable [Nonempty n] [WeilData E]
@@ -498,7 +498,7 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter
     hA.exists_isFrob_localArtin_eq_inv (Γ := Gal(Ω/E)) (v_uniformizer w)
   obtain ⟨hfin, hjump, hφ_kill⟩ : IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (card n)) ∧
       PolyKillsAt r A (φ⁻¹).val (∏ i : Fin (card n), (X - C (ιℓ (ξ i (uniformizer w))))) :=
-    hr.local_global_of_eigencharacter_of_pos hf_iwahori he hA φ⁻¹ (uniformizer w) 1 (by simpa) hϖ
+    hr.local_global_of_eigencharacter_of_pos hf_iwahori he hA φ⁻¹ (uniformizer w) 1 (by simp_all) hϖ
       one_pos hξ_antitone
   refine ⟨hfin, hjump, .of_mul_frob_pow hA hφ (by simp) hφ_kill fun m hm ↦ ?_⟩
   have h_frob : IsFrob A (w.q ^ m) (s * φ⁻¹ ^ m).val⁻¹ := by

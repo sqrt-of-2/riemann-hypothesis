@@ -417,7 +417,7 @@ lemma IsLatticeOfRank.exists_eq_colLattice_sublatticeBasis_mul [DecidableEq κ]
     rw [← hW, ← hx.card_eq_finrank_colSpan, Fintype.card_fin]
   obtain ⟨A, hA_int, hA⟩ := exists_integral_sublatticeBasis_factor h_left_inv hW.le
     (det_gram_ne_zero hx) a (colLattice_le_preimageLattice_iff.1 h_le)
-  refine ⟨W, A, rfl, hA_int, by rw [← hA], ?_⟩
+  refine ⟨W, A, rfl, hA_int, by simp_all, ?_⟩
   rw [discriminant_colLattice hx, hA, sqrt_genIndex_det_gram_mul, sublatticeDiscriminant]
 
 end

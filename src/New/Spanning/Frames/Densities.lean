@@ -288,7 +288,7 @@ theorem Gauge.hasMatrixSize_of_ne_zero {p : ℕ → Aˣ} {W : T.G → EuclideanS
     mem_partialUnitriangularGroup_of_mem_besselU hu
   obtain ⟨hy_size, -⟩ :=
     Size.hasMatrixSize_of_isHead Γ.hasMatrixSize_boxSet .refl h_near ⟨hu_unitri, hu_box⟩ hp hu_below
-  exact hy_size
+  grind
 
 /-- The inner product of two orbital integrals as an integral over two copies of the group. Let Γ be
 a gauge for the place datum F and μ a Haar measure. Let W be a continuous cut Bessel function, that
@@ -317,8 +317,8 @@ theorem Gauge.inner_besselOrbitalIntegral {p q : ℕ → Aˣ} {W : T.G → Eucli
       obtain ⟨h_left, h_right⟩ :
           W y i.1 ≠ 0 ∧ conj (W ((weylElem 𝔰.ϱ r * x)⁻¹ * y) i.2) ≠ 0 := mul_ne_zero_iff.1 h_ne
       refine hy (Γ.hasMatrixSize_of_ne_zero hk hr hx_top (fun h_zero ↦ ?_) fun h_zero ↦ ?_)
-      · exact h_left (by rw [h_zero, PiLp.zero_apply])
-      · exact h_right (by rw [h_zero, PiLp.zero_apply, map_zero])
+      · simp_all
+      · simp_all
     exact h_support.integrable
   have h_integrable_prod (i : I × I) :
       Integrable (fun z : T.G × T.G ↦ conj (f p i z.1) * f q i z.2) (μ.prod μ) :=
@@ -336,7 +336,7 @@ theorem Gauge.inner_besselOrbitalIntegral {p q : ℕ → Aˣ} {W : T.G → Eucli
       refine integral_congr_ae (.of_forall fun z : T.G × T.G ↦ ?_)
       simp only [f, PiLp.inner_apply, inner_apply', sum_prod_type, Finset.sum_mul_sum,
         _root_.map_sum, map_mul, conj_conj]
-      exact sum_congr rfl fun i _ ↦ sum_congr rfl fun i' _ ↦ by ring
+      grind
 
 /-- Let `W` be a cut Bessel function for the place datum `F`, which has a gauge, and `p`, `q` two
 sequences of units. The kernel `⟪W g, W (w y)⟫`, with `w` = `weylRatio j p q`, satisfies the rules

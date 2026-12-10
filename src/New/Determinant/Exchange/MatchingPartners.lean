@@ -339,8 +339,7 @@ lemma sameSectionPairs.translate_mem (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
     calc localSection χ (invLastRows e k)ᵀ (χ g.val.det • fun y ↦ Φ (yᵀ * g.val))
       _ = χ g.val.det * localSection χ (invLastRows e (g⁻¹ * k))ᵀ (fun y ↦ Φ yᵀ) := by
         simp [← invLastRows_mul, localSection, Pi.mul_def, Matrix.mul_assoc]
-      _ = χ k.val.det * localSection χ (firstCols e (g⁻¹ * k)) Ψ := by
-        rw [h_match, ← mul_assoc, h_det]
+      _ = χ k.val.det * localSection χ (firstCols e (g⁻¹ * k)) Ψ := by grind
       _ = χ k.val.det * localSection χ (firstCols e k) fun y ↦ Ψ (g⁻¹.val * y) := by
         simp [← mul_firstCols, localSection, Pi.mul_def, Matrix.mul_assoc]
 
@@ -602,7 +601,7 @@ lemma isLocallyConstant_comp_transpose (hχ : TameLocalChar χ) (hΦΨ : AreMatc
       exact ⟨(exists_eq_invLastRows_iff_isPrimitiveMatrix e _).1 ⟨k, hk, rfl⟩,
         by rwa [transpose_transpose, hΦG hk]⟩
     · obtain ⟨k, hk, hyk⟩ := (exists_eq_invLastRows_iff_isPrimitiveMatrix e yᵀ).2 hy
-      exact ⟨k, ⟨hk, by rwa [hyk, hΦG hk] at hys⟩, by simp [← hyk]⟩
+      exact ⟨k, ⟨hk, by simp_all⟩, by simp [← hyk]⟩
   convert (isClopen_setOf_isPrimitiveMatrix.isOpen.union (IsLocallyConstant.zero s)).sdiff hC
     using 1
   ext y
@@ -633,9 +632,9 @@ lemma mem_sameSectionPairs (hχ : TameLocalChar χ) (hΦΨ : AreMatched (O : Sub
     (transposeGL g) (by simp [mem_intGL]) (by simp [mem_intGL])
   have hj_rowsT : (invLastRows e j)ᵀ = (invLastRows e k)ᵀ * g.val := by simp [hj_rows]
   obtain ⟨i, hi, hji⟩ :=
-    (exists_eq_invLastRows_iff_isPrimitiveMatrix e (invLastRows e j)).2 (by rwa [hj_rowsT])
+    (exists_eq_invLastRows_iff_isPrimitiveMatrix e (invLastRows e j)).2 (by simp_all)
   rw [section_left _ hΦ_prim, section_right Ψ hΨ_prim, ← hj_rowsT, transpose_transpose,
-    hΦΨ.apply_invLastRows_eq_of_isPrimitiveMatrix hi hji (by rwa [hj_cols]), ← hj_cols]
+    hΦΨ.apply_invLastRows_eq_of_isPrimitiveMatrix hi hji (by simp_all), ← hj_cols]
   have hdet : χ g.val.det * χ j.val.det = χ k.val.det * χ u.val.det := by
     simpa [mul_comm] using congrArg χ hj_det
   rw [← mul_assoc, hdet, mul_assoc]

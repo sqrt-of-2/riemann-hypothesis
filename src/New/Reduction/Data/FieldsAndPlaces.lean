@@ -324,7 +324,7 @@ lemma expand_pow_cyclotomic {p N : ℕ} (hp : p.Prime) (hpN : p ∣ N) (k : ℕ)
     -- One more factor `p`: substituting `X ^ p` in `cyclotomic M` gives `cyclotomic (M p)` for
     -- `p ∣ M = N p ^ k`.
     rw [pow_succ', expand_mul, ih, cyclotomic_expand_eq_cyclotomic hp (hpN.mul_right _)]
-    ring_nf
+    grind
 
 /-- Substitution identity `cyclotomic q₁ = (cyclotomic q₀)(X ^ towerDeg s)` for
 `q₁ = q₀ * towerDeg s`, proved by factoring `towerDeg s` into powers of `2` and `3`
@@ -458,7 +458,7 @@ lemma exists_zeta_pow_eq {y : P.E s} (hy : IsOfFinOrder y) : ∃ k < P.q₁ s, �
 /-- The norm of `ζ` from `E` to `K` is `1`, as `q₁ ≠ 2`. -/
 lemma norm_zeta_eq_one : Algebra.norm P.K (ζ P s) = 1 := by
   have h_le : 18480 ≤ P.q₁ s := Nat.le_of_dvd (NeZero.pos _) (P.dvd_q₀.mul_right _)
-  exact isPrimitiveRoot_zeta.norm_eq_one (by omega) (P.irreducible_cyclotomic s)
+  exact isPrimitiveRoot_zeta.norm_eq_one (by lia) (P.irreducible_cyclotomic s)
 
 /-- Let `Φ v` be the embedding of `E` in `ℂ` chosen at the infinite place `v`: it induces `v` and
 fixes `K = ℚ(√-d)`, and each `K`-embedding of `E` is `Φ v` for exactly one place `v`. The product

@@ -48,7 +48,7 @@ variable {F n : Type} [Field F] [Fintype n] [DecidableEq n] {i : n} {g h : GL n 
 /-- In the order of propositions by implication, `p < q` says that `q` holds and `p` does not. -/
 lemma prop_lt_iff_not_and {p q : Prop} : p < q ↔ ¬p ∧ q := by
   simp only [lt_iff_le_not_ge, le_Prop_eq]
-  tauto
+  grind
 
 /-- An element lies in `parabolic lev` exactly when its matrix is block triangular for `lev`. -/
 lemma mem_parabolic_iff_blockTriangular {α : Type} [LinearOrder α] {lev : n → α} :
@@ -74,8 +74,7 @@ omit [Fintype n] in
 lemma exists_eq_smul_single_iff {z : n → F} :
     (∃ c : F, z = c • Pi.single i 1) ↔ ∀ j ≠ i, z j = 0 := by
   refine ⟨?_, fun hz ↦ ⟨z i, by ext j; by_cases hj : j = i <;> simp [hj, hz]⟩⟩
-  rintro ⟨c, rfl⟩ j hj
-  simp [hj]
+  simp_all
 
 /-- The elements `g` and `h` have the same left coset of `parabolic (· ≠ i)`, the stabiliser of
 the line of `e_i`, exactly when `h e_i` lies on the line of `g e_i`. -/
@@ -173,7 +172,7 @@ private lemma sum_incidence_of_vanishing_on_line {W : Type*} [AddCommMonoid W] [
   refine sum_congr rfl fun z hz ↦ ?_
   by_cases h : ∀ j ≠ i, z j = 0
   · simp [hg z (ne_of_mem_erase hz) h]
-  · obtain ⟨j, hj, hzj⟩ : ∃ j ≠ i, z j ≠ 0 := by simpa using h
+  · obtain ⟨j, hj, hzj⟩ : ∃ j ≠ i, z j ≠ 0 := by grind
     rw [← Nat.cast_smul_eq_nsmul ℂ, card_normalized_forms_through hj hzj]
 
 /-- Over a field of `q` elements and in dimension `n`, let `f` have the value `y` at the non-zero
@@ -242,7 +241,7 @@ lemma det_eq_mul_det_block {R : Type} [CommRing R] {M : Matrix n n R} (hM : ∀ 
     rw [det_eq_elem_of_subsingleton _ ⟨i, rfl⟩, toSquareBlockProp_def, of_apply]
   rw [← h_corner]
   -- `convert` matches the two `Fintype` instances on the indices equal to `i`.
-  convert twoBlockTriangular_det M (· = i) fun a ha b hb ↦ by simpa [hb] using hM a ha
+  convert twoBlockTriangular_det M (· = i) fun a ha b hb ↦ by simp_all
 
 /-- An element of `parabolic (· ≠ i)`, the stabiliser of the line of `e_i`, has the block shape
 `KeepsLine i`: its column `i` vanishes off the diagonal and the block on the other indices is

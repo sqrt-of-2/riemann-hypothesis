@@ -85,18 +85,14 @@ private lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Fie
         change δ ∈ S (e γ * g) ↔ γ⁻¹ * δ ∈ S g
         rw [h_mem_S, h_mem_S, map_mul, map_inv, mul_inv_rev, mul_assoc, mul_assoc])
       (fun δ _ ↦ by
-        change ρ δ v = ρ γ (ρ (γ⁻¹ * δ) v)
-        rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left])
+        simp)
   have invariant (k : K) (g : G) : S (g * k) = S g := by
     ext γ
     rw [h_mem_S, h_mem_S, mul_inv_rev, mul_assoc, mul_mem_cancel_left (inv_mem k.property)]
   refine ⟨⟨fun γ g ↦ ?_, fun g hg ↦ ?_⟩, fun k ↦ funext fun g ↦ ?_⟩
-  · rw [LinearMap.pi_apply, LinearMap.pi_apply, LinearMap.sum_apply, LinearMap.sum_apply, map_sum,
-      equivariant γ g]
-  · change (LinearMap.pi fun g ↦ ∑ γ ∈ S g, ρ γ) v g = 0
-    rw [LinearMap.pi_apply, h_empty g hg, Finset.sum_empty, LinearMap.zero_apply]
-  · rw [rightRegular_apply_apply, MonoidHom.one_apply, one_smul, LinearMap.pi_apply,
-      LinearMap.pi_apply, invariant]
+  · simp_all
+  · simp_all
+  · simp_all
 
 /-- The trace of one term of the trace formula `New.trace_eq_weighted_sum`. Let `J : W → M` be
 linear with `ι (J v) g = ∑ γ ∈ S g, ρ γ v`, where `γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K`; let `σ` be an
@@ -139,9 +135,7 @@ private lemma New.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*
       trace_comp_comm' _ _
     _ = ∑ x ∈ a.coeff.support.sigma S', a.coeff x.fst * trace A W (s * ρ x.snd) := by
       rw [on_W, map_sum, sum_sigma]
-      refine sum_congr rfl fun g _ ↦ ?_
-      rw [map_sum]
-      exact sum_congr rfl fun γ _ ↦ by rw [map_smul, smul_eq_mul]
+      simp
     _ = ∑ᶠ γ : Γ, cosetFn K a (r⁻¹ * σ (e γ) * σ r) * trace A W (s * ρ γ) := by
       -- group the pairs `(g, γ)` by `γ`
       rw [← finsum_sum_filter fun x ↦ x.snd]
@@ -226,8 +220,7 @@ lemma New.trace_eq_weighted_sum {A G Γ W M I : Type*} [Field A] [Group G] [Grou
   have h_finite : Module.Finite A M :=
     .of_surjective (lsum A (fun _ : I ↦ W) A J) fun ψ ↦
       ⟨fun i ↦ w i • ι ψ (r i), by
-        simpa only [lsum_apply, LinearMap.sum_apply, LinearMap.comp_apply, proj_apply, map_smul]
-          using sum_J ψ⟩
+        simp_all⟩
   have T_eq : T = ∑ i, w i • (T * J i ∘ₗ proj (r i) ∘ₗ ι) := by
     ext ψ
     rw [LinearMap.sum_apply]
@@ -235,8 +228,7 @@ lemma New.trace_eq_weighted_sum {A G Γ W M I : Type*} [Field A] [Group G] [Grou
       map_sum, map_smul] using congrArg T (sum_J ψ).symm
   have trace_T : trace A M T = ∑ i, w i * trace A M (T * J i ∘ₗ proj (r i) ∘ₗ ι) := by
     conv_lhs => rw [T_eq]
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, smul_eq_mul]
+    simp
   refine ⟨h_finite, trace_T.trans (sum_congr rfl fun i _ ↦ ?_)⟩
   rw [trace_mul_comp_proj_comp_eq_finsum_cosetFn ι (r i) (S i) (h_mem_S i) σ hσ hT (J i) (ι_J i)]
 
@@ -351,7 +343,7 @@ private lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E]
       DoubleCoset.mk toFinGL.range (GU E n ⊓ V) (toFinGL Y * y) := by
   have h_GU : r⁻¹ * y ∈ GU E n := ⟨1, one_pos, hr.mul_iff.mp (by simpa using hy)⟩
   have h_V : r⁻¹ * y ∈ V := QuotientGroup.eq.mp h_coset
-  exact (DoubleCoset.eq ..).mpr ⟨toFinGL Y, ⟨Y, rfl⟩, r⁻¹ * y, ⟨h_GU, h_V⟩, by simp [mul_assoc]⟩
+  exact (DoubleCoset.eq ..).mpr ⟨toFinGL Y, ⟨Y, rfl⟩, r⁻¹ * y, ⟨h_GU, h_V⟩, by simp⟩
 
 /-- There are a finite set `F` of rational forms and a compact set `Cf` of finite adelic matrices
 such that every signed frame `x` is a left `GL_n(E)`-translate of a frame `y ∈ Cf` for some
@@ -484,20 +476,18 @@ def definiteForms.rep : Representation ℂ (heckeAlgebra n ℂ 𝔑) (definiteFo
         have h_act (x : GL n (𝔸f E)) :
             ((rightRegular ℂ (GL n (𝔸f E)) W).asAlgebraHom.toLinearMap.flip φ)
               (MonoidAlgebra.of ℂ _ g) x = φ (x * g) := by
-          change (rightRegular ℂ (GL n (𝔸f E)) W).asAlgebraHom (MonoidAlgebra.single g 1) φ x = _
-          rw [Representation.asAlgebraHom_single_one]
-          rfl
+          simp
         refine ⟨fun γ x ↦ ?_, fun x hx ↦ ?_⟩
         · rw [h_act, h_act, mul_assoc]
-          exact hφ_equivariant_support.1 γ (x * g)
+          simp_all
         · rw [h_act]
           have h_not : ¬IsSignedFrame (x * g) 1 := by
             rw [isSignedFrame_mul_iff (x := x) (ℓ := 1) 1 hg.1, map_one, one_mul, ratConj, map_one,
               map_one, one_smul]
-            exact hx
-          exact hφ_equivariant_support.2 (x * g) h_not
+            simp_all
+          simp_all
       · have h_lev := ha_fixed hφ_level
-        rwa [MonoidHom.comp_id] at h_lev
+        simp_all
 
 variable (n) in
 /-- The definite classes: the double cosets `GL n E \ GL n (𝔸f E) / K`, with `K = levelGU n 𝔑`,
@@ -590,8 +580,7 @@ lemma orbit_injective (hN : IsNeat n 𝔑) : (orbit (n := n) (𝔑 := 𝔑)).Inj
   have h_coset : j.coset γ = i.coset 1 := (congrArg Prod.fst hγ).trans (by simp [coset])
   obtain ⟨rfl, rfl⟩ := eq_and_eq_of_coset_eq hN h_coset
   have h_marks : (1 * z⁻¹ * 1⁻¹, ν) = (y⁻¹, μ) := congrArg Prod.snd hγ
-  obtain ⟨rfl, rfl⟩ : z = y ∧ ν = μ := by simpa using h_marks
-  rfl
+  simp_all
 
 variable (a : heckeAlgebra n ℂ 𝔑) (w : Polynomial E → n → ℂ)
 
@@ -640,7 +629,7 @@ lemma finite_support_countTerm_definite (a : heckeAlgebra n ℂ 𝔑)
     refine (finite_iUnion fun j ↦ ((h_fibre j).prod finite_univ).image (Prod.mk j)).subset ?_
     rintro ⟨j, y, μ⟩ h_ne
     rw [mem_preimage, Function.mem_support, countTerm_orbit] at h_ne
-    exact mem_iUnion.mpr ⟨j, (y, μ), ⟨left_ne_zero_of_mul h_ne, mem_univ μ⟩, rfl⟩
+    simp_all
   exact finite_of_finite_preimage h_triples (support_countTerm_subset_range_orbit a w)
 
 /-- Let the level `𝔑` be neat. A definite frame `g` lies in exactly one coset `y x_j K`, where
@@ -757,12 +746,12 @@ lemma trace_definiteForms_eq_finsum_countTerm {a : heckeAlgebra n ℂ 𝔑}
       exact Finset.sum_congr rfl fun μ _ ↦ countTerm_orbit a w j y μ
     rw [h_sum]
     by_cases h_coeff : heckeCosetFn a (j.frame⁻¹ * toFinGL y * j.frame) = 0
-    · rw [h_coeff, zero_mul, zero_mul]
+    · simp_all
     · have h_separable : (y⁻¹).val.charpoly.Separable :=
         ha (x := j.frame) (by simpa only [invAutInFrame, inv_inv] using h_coeff)
       rw [← hw y⁻¹ h_separable, inv_inv]
   rw [trace_definiteForms_eq_finsum_definiteClass ξ hN a, h_orbits]
-  simp_rw [h_term]
+  simp_all
 
 end New.Variety
 

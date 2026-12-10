@@ -88,11 +88,11 @@ lemma New.Selmer.mul_prod_pow_sub_pow_dvd {ℓ : ℕ} [ThePrime ℓ] {t y h : �
     n * ∏ k ∈ {a}ᶜ, ((u ^ a.val).val - (u ^ k.val).val) ∣ ℓ ^ (y * h) := by
   have h_lt (b k : Fin t) (hkb : k < b) : (u ^ b.val).val - (u ^ k.val).val ∣ ℓ ^ h := by
     rw [← Nat.sub_add_cancel hkb.le, pow_add, Units.val_mul, ← sub_one_mul, Units.mul_right_dvd]
-    exact hu _ ⟨Nat.sub_pos_of_lt hkb, by omega⟩
+    grind
   have h_ne (k : Fin t) (hk : k ∈ ({a}ᶜ : Finset (Fin t))) :
       (u ^ a.val).val - (u ^ k.val).val ∣ ℓ ^ h := by
     rcases (show k ≠ a by simpa using hk).lt_or_gt with hlt | hgt
-    · exact h_lt a k hlt
+    · simp_all
     · simpa using (h_lt k a hgt).neg_left
   calc
     n * ∏ k ∈ {a}ᶜ, ((u ^ a.val).val - (u ^ k.val).val) ∣
@@ -206,7 +206,7 @@ lemma exists_apply_eq_prod_mul {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
           (cyclotomicCharMod Ω (ℓ ^ ν) γ).val ^ a.val)) * ψ g := by
   set c : (ZMod (ℓ ^ ν))ˣ := cyclotomicCharMod Ω (ℓ ^ ν) γ with hc
   induction s using Finset.induction with
-  | empty => exact ⟨g, hg, by simp⟩
+  | empty => grind
   | insert a s ha ih =>
     -- Conjugation by `γ` followed by the power `c⁻¹` multiplies a map of exponent `d` by `c ^ d`.
     obtain ⟨b, hb, hbψ⟩ := ih
@@ -218,8 +218,7 @@ lemma exists_apply_eq_prod_mul {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
             hψ.map_conj γ hb, ← hc, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
       _ = (c.val ^ d - c.val ^ a.val) * ψ b := by
           linear_combination (c.val ^ d * ψ b) * c.inv_mul
-      _ = (∏ a' ∈ insert a s, (c.val ^ d - c.val ^ a'.val)) * ψ g := by
-          rw [hbψ hψ, prod_insert ha, mul_assoc]
+      _ = (∏ a' ∈ insert a s, (c.val ^ d - c.val ^ a'.val)) * ψ g := by grind
 
 /-- The separating element for the auxiliary places. Let `ν > 0`, let `ψ i` be maps of exponent
 `ty i` and `ψ₀` a map of exponent `e`. Suppose the reductions modulo `ℓ` (`reductionModL`) of the
@@ -256,9 +255,9 @@ lemma exists_separating_element {ν t : ℕ} (hν : 0 < ν) (γ : Gal(Ω/E)) (e 
   refine ⟨u, hu, fun i ↦ ?_, ?_⟩
   · rw [huψ (hψ i)]
     by_cases hi : ty i = e
-    · exact mul_eq_zero_of_right _ (hg_zero i hi)
+    · simp_all
     · exact mul_eq_zero_of_left (prod_eq_zero (i := ty i) (by simpa using hi) (sub_self _)) _
-  · rw [huψ hψ₀, hg₀, mul_one]
+  · grind
 
 /-- Let `δ, g` have trivial cyclotomic character, let `u` fix `μ_{ℓ^ν}`, and let `f`, with values in
 `ℤ/ℓ^ν`, satisfy `f (a * b) = f a + f b` whenever `a` has trivial cyclotomic character and `b` fixes
@@ -509,7 +508,7 @@ lemma TriangleEntry.exists_mayFollow {ν t y h : ℕ} {γ g : Gal(Ω/E)} (hν : 
   exact ⟨⟨x₀, hx₀, T₀, ψ₀⟩,
     { isKummerMap := hψ₀, familyPrimes_subset := hT₀, notMem_span := h_notMem
       two_mul_dvd := h_dvd
-      apply_eq_zero := fun i ↦ by rw [hψx i, hψu i, mul_zero]
+      apply_eq_zero := fun i ↦ by simp_all
       even_apply := h_even
       primeBelowPlus_ne := fun i ↦ (h_avoid i).1, notMem_earlier := fun i ↦ (h_avoid i).2
       notMem := h_notMem₀, mem := hW₀ }⟩
@@ -556,8 +555,7 @@ lemma TriangleEntry.exists_forall_mayFollow {ν t y h : ℕ} {γ : Gal(Ω/E)} (h
       fun i : {i : Set.Iio j | ty i = ty j} ↦ reductionModL (f i.val).kummerCandidate := by
     refine linearIndependent_of_notMem_span_Iio fun i h_mem ↦
       (h_prev i i.val.property).notMem_span (Submodule.span_mono ?_ h_mem)
-    rintro _ ⟨k, hk, rfl⟩
-    exact ⟨⟨⟨k, hk⟩, k.property.trans i.property.symm⟩, rfl⟩
+    grind
   exact exists_mayFollow hν h_inf_places hty hγ_dvd (ty j) (h_four ⟨j⟩) (hg j) hW _ h_inj h_type
     h_indep
 

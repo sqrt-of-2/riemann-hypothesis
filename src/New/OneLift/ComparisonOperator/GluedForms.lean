@@ -113,8 +113,7 @@ lemma letterPoly_schur_inclMatrix_mulVec {Φ : Type} [Fintype Φ] [DecidableEq �
   let : DecidableEq N := Classical.decEq N
   -- The Schur matrix acts on polynomials by substituting the transpose, with no determinant factor.
   have h_toPoly : toPoly (fun _ : Φ ↦ n) κ (schur κ (fun _ : Φ ↦ inclMatrix ℂ f) *ᵥ y) =
-      rowSubst (fun _ : Φ ↦ (inclMatrix ℂ f)ᵀ) (toPoly (fun _ : Φ ↦ N) κ y) := by
-    rw [toPoly_schur hκ.fitsRanks, hκ.schurDetExp_eq_zero, detPow_zero, mul_one]
+      rowSubst (fun _ : Φ ↦ (inclMatrix ℂ f)ᵀ) (toPoly (fun _ : Φ ↦ N) κ y) := by simp_all
   -- This substitution sends the variable in row `i` to that in row `f i`.
   rw [letterPoly, letterPoly, LinearMap.comp_apply, LinearMap.comp_apply, h_toPoly]
   simp [rowSubst, fockLetters, inclMatrix, comp_aeval_apply, Matrix.one_apply]
@@ -213,7 +212,7 @@ private lemma coe_integralInverse_mul_eq (x : n × r → 𝔸f E)
   change ((O.genIdele.val • L.point⁻¹.val.val) *
     (idem (O.levelModulus 2).places • vecToMatrix x)) i j = _
   rw [Matrix.smul_mul, Matrix.mul_smul]
-  rfl
+  simp
 
 /-- Because `L.point` is `1` at every twist place `l`, the residue of `L.point⁻¹ * x` at `inr l`
 agrees with the residue of `x` at `inr l`. -/
@@ -233,8 +232,7 @@ private lemma levelResidueAt_twistPlace_inv_mul (x : n × r → 𝔸f E)
   have h_one : L.point⁻¹.val.val.map (evalAt (O.twistPlace l)) = 1 :=
     congrArg Units.val (atPlace_twistPlace_eq_one (inv_mem L.mem_supportedOn) l)
   have h_comp : (L.point⁻¹.val.val * vecToMatrix x).map (evalAt (O.twistPlace l)) =
-      (vecToMatrix x).map (evalAt (O.twistPlace l)) := by
-    rw [Matrix.map_mul, h_one, Matrix.one_mul]
+      (vecToMatrix x).map (evalAt (O.twistPlace l)) := by simp_all
   exact congrFun₂ h_comp i j
 
 /-- If `idem * x` is integral and its reduction `T` satisfies
@@ -255,7 +253,7 @@ private lemma idem_mul_inv_mul_mem_of_reducedInverse_mul_eq (x : n × r → 𝔸
     rw [← RingHom.map_mul, reduction_levelModulus_eq_zero_iff]
     change O.genIdele⁻¹.val ^ 2 * (O.genIdele.val * O.genIdele.val) ∈ Ô E
     rw [sq, mul_mul_mul_comm, Units.inv_mul, mul_one]
-    exact one_mem _
+    simp
   have h_mul : O.chosenModulusSq.reduction (O.genIntAdele *
       (L.integralInverse * levelIntMatrix x hx) i j) = 0 := by
     rw [RingHom.map_mul, ← reducedInverse_mul_reduction_eq (L := L) (levelIntMatrix x hx) i j,
@@ -399,8 +397,7 @@ lemma normalizedDescent_classForm_mul [WeilData E]
   refine congrArg conj ?_
   -- Write the point as `(g, h) * (1, γ)`, so that `γ` acts on the datum.
   have h_pt : (g, ((1 : GInf E (fun _ : n ↦ 1)), h * L.point)) =
-      (g, (1, h)) * (((1 : GInf E O.signs), (1 : Gf E r)), (1, L.point)) := by
-    simp only [Prod.mk_mul_mk, mul_one, Prod.mk_one_one]
+      (g, (1, h)) * (((1 : GInf E O.signs), (1 : Gf E r)), (1, L.point)) := by simp
   have h_scalar :
       ((O.charW.spaceChar (Fintype.card r)).val (detOn (O.levelModulus 2).places L.point.val) /
           (O.charV.spaceChar (Fintype.card n)).val
@@ -685,7 +682,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
   have hM_red : (O.levelModulus 1 false).reduction (M : Ô E) = 0 := by
     rw [← map_natCast (algebraMap (NumberField.RingOfIntegers E) (Ô E)), reduction_algebraMap,
       Ideal.Quotient.eq_zero_iff_mem]
-    exact hM
+    grind
   -- `A` is integral because `ϖ A` vanishes modulo `ϖ` (on `S`, via `M`) and `ϖ² A` vanishes
   -- modulo `ϖ²` (off `S`, via `hk`).
   have hA (i : n) (j : l) : A i j ∈ Ô E := by
@@ -696,11 +693,9 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
       change ((L.integralInverse.submatrix id f * K).map (Ô E).subtype) i j = _
       rw [Matrix.map_mul]
       change ((O.genIdele.val • L.point⁻¹.val.val.submatrix id f) * k.val.val.val) i j = _
-      rw [Matrix.smul_mul]
-      rfl
+      simp
     by_cases hj : j ∈ S
-    · have h_red : (O.levelModulus 1 false).reduction (X * (M : Ô E)) = 0 := by
-        rw [RingHom.map_mul, hM_red, mul_zero]
+    · have h_red : (O.levelModulus 1 false).reduction (X * (M : Ô E)) = 0 := by simp_all
       have h_mem := reduction_levelModulus_eq_zero_iff.1 h_red
       rw [pow_one, Subring.coe_mul, Subring.coe_natCast, hX_val, ← mul_assoc, ← mul_assoc,
         Units.inv_mul, one_mul] at h_mem
@@ -709,9 +704,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
           (L.reducedInverse.submatrix id f * (O.chosenModulusSq.reductionGL k).val) i j := by
         exact congrFun₂ (Matrix.map_mul (L := L.integralInverse.submatrix id f) (M := K)
           (f := O.chosenModulusSq.reduction)) i j
-      have h_red : O.chosenModulusSq.reduction (O.genIntAdele * X) = 0 := by
-        rw [RingHom.map_mul, hX_red]
-        exact hk i j hj
+      have h_red : O.chosenModulusSq.reduction (O.genIntAdele * X) = 0 := by simp_all
       simpa only [A, of_apply, hj, ↓reduceIte, mul_one] using
         (reduction_genIntAdele_mul_eq_zero_iff hX_val).1 h_red
   let φ (τ : NumberField.InfinitePlace E) := adeleExtension (E := E) (weightEmbedding ιₚ τ)
@@ -732,8 +725,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
         if j ∈ S then (M : 𝔸f E) else 1) * S.piecewise (M : l → ℂ_[p])⁻¹ 1 j
     rw [RingHom.map_mul, mul_assoc]
     by_cases hj : j ∈ S
-    · simp only [hj, ↓reduceIte, Finset.piecewise, Pi.inv_apply, Pi.natCast_apply, map_natCast,
-        mul_inv_cancel₀ (Nat.cast_ne_zero (R := ℂ_[p]).2 (NeZero.ne M)), mul_one]
+    · simp_all
     · simp only [hj, ↓reduceIte, Finset.piecewise, Pi.one_apply, map_one, mul_one]
   -- the vector whose norm is the gauge of `v` at `h`
   let w : WeylIndex l κ → ℂ_[p] :=

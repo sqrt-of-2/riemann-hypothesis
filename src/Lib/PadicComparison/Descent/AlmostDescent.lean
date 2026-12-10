@@ -315,7 +315,10 @@ def tensorPush :
     AddMonoidHom.mk'
       (fun f ↦ coeffMap (Φ.whiskerLeft ((curriedTensor (ModuleCat S)).map (↟f)) :
         Φ ⋙ tensorWith S M ⟶ Φ ⋙ tensorWith S M'))
-      (by aesop)
+      (by
+        intro a_1 b_1
+        simp_all only [ofHom_add, Functor.map_add]
+        rfl)
 
 /-- The coefficient map of a composite of natural maps is the composite of the coefficient maps. -/
 private lemma coeffMap_comp {Ψ Θ : C ⥤ ModuleCat S} (β : Φ ⟶ Ψ) (β' : Ψ ⟶ Θ) :
@@ -498,7 +501,7 @@ private lemma exists_tensorPush_ne_zero_of_isChain {c : Set (a.obj → a.obj →
       simp only [Ψ, LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgHom.pi_apply,
         LinearMap.mulLeft_apply, LinearMap.proj_apply, Pi.mul_apply, ht, one_mul]
     apply h_ne t
-    rw [h_factor, tensorPush_comp, tensorPush_comp, hs, map_zero]
+    simp_all
   · -- As `ψ t f ∣ ψ t g` for `t ≥ s`, the indicator `e` of the `t` where this holds lies in `M`.
     have h_large (t : c) (ht : s ≤ t) : ψ t f ∣ ψ t g := by
       rw [h_eq t] at ht
@@ -549,7 +552,7 @@ private lemma isPrime_ker_of_dvd_total {S₀ R B : Type*} [CommRing S₀] [CommR
   have eq_zero_of_dvd {a b : B} (h_dvd : a ∣ b) (h_mul : a * b = 0) : b = 0 := by
     have h_square : a * b ∣ b * b := mul_dvd_mul_right h_dvd b
     rw [h_mul, zero_dvd_iff] at h_square
-    exact IsReduced.eq_zero b ⟨2, by rwa [pow_two]⟩
+    exact IsReduced.eq_zero b ⟨2, by grind⟩
   have h_mul : k x * k y = 0 := (map_mul k x y).symm.trans hxy
   exact (h_total x y).elim (fun h ↦ .inr (eq_zero_of_dvd h h_mul))
     (fun h ↦ .inl (eq_zero_of_dvd h ((mul_comm _ _).trans h_mul)))
@@ -636,7 +639,7 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : d.ob
     refine perfectRing_of_pow_surjective natCast_eq_zero_of_algebra_oFlat fun y ↦ ?_
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
     obtain ⟨x, rfl⟩ := d.property.bijective_frobenius.surjective y
-    exact ⟨mkₐ S _ x, rfl⟩
+    simp
   let f : a.obj →ₐ[S] d.obj ⧸ RingHom.ker k := (mkₐ S (RingHom.ker k)).comp ψ
   let V : Subalgebra S (d.obj ⧸ RingHom.ker k) :=
     f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors _) inf_le_left
@@ -819,7 +822,7 @@ lemma exists_tensorPush_ne_zero_and_dvd_total [PerfectRing S p]
         inr S B₁.obj B₂.obj ∘ₗ (i₂.comp ψ).toLinearMap := by ext <;> simp [k]
     rw [← tensorPush_comp, hk]
     simp [h₁_zero, h₂_zero, -comp_toLinearMap]
-  exact h_chart.imp (fun h ↦ h_max i₂ h h₂) fun h ↦ h_max i₁ h h₁
+  grind
 
 /-- Restrict scalars along `OFlat → b` on perfect algebras. -/
 private def restrictPerfectAlg (b : PerfectAlg p OFlat) :

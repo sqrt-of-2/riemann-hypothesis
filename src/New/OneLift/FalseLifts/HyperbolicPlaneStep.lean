@@ -98,7 +98,7 @@ lemma eq_zero_of_heckePolyOp_eq_zero {F : G E t → ℂ} {w : FinPlace E} {X : �
     calc _ = ∏ j ∈ range (card m), (1 + w.q ^ j * ‖X‖) := by
           simpa [← Complex.ofReal_inj, heckePolyCoeff, card_ResField] using
             q_binomial_submodule m (ResField w) ⊤ (-‖X‖)
-      _ ≤ exp (∑ j ∈ range (card m), w.q ^ j * ‖X‖) := prod_one_add_le_exp_sum _ (by bound)
+      _ ≤ exp (∑ j ∈ range (card m), w.q ^ j * ‖X‖) := prod_one_add_le_exp_sum _ (by simp)
       _ ≤ exp (1 / 2) := by grw [← sum_mul, h_geom, h_half]
       _ < 2 := (lt_log_iff_exp_lt two_pos).1 (by linarith [log_two_gt_d9])
   -- Isolate the term `U = ⊥` of the relation at `g / cosetRep ⊥`.
@@ -341,7 +341,7 @@ lemma exists_norm_theta_sub_zeroTerm_le (D : W'.Splitting W Unit) (χ : AutChar 
   obtain ⟨d, hd⟩ := h_basis h
   have h_pair (h_high : 2 < W'.height g) : IsShortPair g' h ℓ Ψ d.val D.k c
       (2 / W'.height g) (c * (2 / W'.height g)) :=
-    { short_target := by simpa [h_height] using hd
+    { short_target := by simp_all
       short_source := h_frame h_high
       mul_le := le_rfl
       isotropic := .inr D.gram_kk
@@ -444,9 +444,8 @@ lemma lift_eq_zero_of_heckePolyOp_eq_zero (hY : V.IsAutomorphic Y) {w : FinPlace
       field
     simp [hX', norm_frobValue, h_sqrt, hk, h_ratio]
   have h_factor : qPochhammer w.q k X₀ ≠ 0 := qPochhammer_ne_zero w.one_lt_q <| by
-    rwa [h_norm₀, h_sqrt, ← mul_assoc, ← pow_add, add_comm]
-  have h_small : w.q ^ (card m + 1) * ‖X'‖ ≤ 1 := by
-    rwa [h_norm', h_sqrt, ← mul_assoc, ← pow_add]
+    grind
+  have h_small : w.q ^ (card m + 1) * ‖X'‖ ≤ 1 := by grind
   exact eq_zero_of_heckePolyOp_eq_zero hw hF_sph
     ((smul_eq_zero.1 h_hecke).resolve_left h_factor) h_small h_bdd
 
@@ -497,7 +496,7 @@ lemma descentsVanish_add_planes {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
     simp [hχ_eq, ha u hu, charUnramifiedAt_upsilon _ u hu]
   have hφ : projOn (W'.hom V) {star w} φ = φ := by
     rw [projOn_integrated,
-      projOn_schrodingerOp_vacElem _ (by simpa [or_comm, and_comm] using hw_off)]
+      projOn_schrodingerOp_vacElem _ (by simp_all)]
   have h_card : card m = card r + 2 * (l + 1) := by rw [D.card_eq, hl]
   -- Here `|X|⁻¹ = √q ^ d` with `d = r' + 2 (t' - 1)`, and both exponents needed are at most `d`.
   have h_one_le : 1 ≤ √(w.q : ℝ) := one_le_sqrt.2 (mod_cast w.one_lt_q.le)
@@ -506,9 +505,9 @@ lemma descentsVanish_add_planes {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
       rw [hX, pow_add, pow_mul, sq_sqrt (Nat.cast_nonneg _)]
     rw [h_norm, mul_inv_le_iff₀ (by positivity), one_mul]
     exact pow_le_pow_right₀ h_one_le hj
-  obtain ⟨k, hk⟩ : ∃ k : ℕ, card n = card m + k := Nat.exists_eq_add_of_le (by omega)
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, card n = card m + k := Nat.exists_eq_add_of_le (by lia)
   -- So both size conditions of `lift_eq_zero_of_heckePolyOp_eq_zero` hold.
-  exact lift_eq_zero_of_heckePolyOp_eq_zero hY hw hχ hY_sph hY_hecke hφ hk (h_size (by omega))
-    (h_size (by omega)) h_bdd
+  exact lift_eq_zero_of_heckePolyOp_eq_zero hY hw hχ hY_sph hY_hecke hφ hk (h_size (by lia))
+    (h_size (by lia)) h_bdd
 
 end New.SiegelWeil

@@ -410,7 +410,7 @@ lemma evalAt_neighbourLift_eq_zero (hP : IsSplitLevel P N) (hκ : IsScalingAtM N
   rw [neighbourLift, transpose_apply, of_apply, mulVec, dotProduct, map_sum]
   refine sum_eq_zero fun l _ ↦ ?_
   by_cases hl : D.zeroPart.incl l (Sum.inr j) = 0
-  · rw [map_mul, D.evalAt_liftVector_eq_zero hw_star (by rwa [star_star]) hl, mul_zero]
+  · rw [map_mul, D.evalAt_liftVector_eq_zero hw_star (by simp_all) hl, mul_zero]
   · -- Here `i` and `l` lie in different blocks, and the point of `V⁻ ⊕ V''` is block diagonal.
     have h_val : v (selfOrConj β l w) = v ((selfOrConj β j * κ j) w) := h_match l j hl w
     rw [inv_xFin_flipSum]
@@ -470,7 +470,7 @@ lemma latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec (hP : IsSplitLevel 
     conjTranspose_mul,
     add_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, h_isotropic, add_zero,
     ← U.inv_val_eq_conjTranspose]
-  exact smul_inv_smul (latticeUnitary (X' ⊕ Unit) hπ hκ) _
+  simp
 
 /-- Let `P` contain one place of each conjugate pair above `N` (`hP`), let `N = π π̄` with
 `π` a uniformiser at the places of `P` and a unit elsewhere (`hπ`), and let `κ` be scaling factors
@@ -769,7 +769,7 @@ lemma liftsNeighbours_lastDoubleLift {V : Space E ι ε} {V' : Space E ι' ε'}
         linear_combination η * h_scale + δ * star_normNegOne_mul_self (E := E)
       have h_coord : (↑(flipScale E)⁻¹ : 𝔸f E) * (↑π⁻¹ * (δ * x lastTarget)) =
           u * (↑π⁻¹ * x lastSource + (-(↑π⁻¹ * x lastSource) - η * (↑π⁻¹ * x lastTarget))) := by
-        linear_combination ↑π⁻¹ * x lastTarget * h_δ
+        grind
       simpa [hy_string, show 2 * b.val + 1 = m by lia] using h_coord
   · -- The point of `V''` is the identity and its string is empty, so the coordinates are entries
     -- of `x` other than those at `e` and `e''`.

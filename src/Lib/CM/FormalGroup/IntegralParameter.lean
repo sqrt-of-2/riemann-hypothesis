@@ -326,7 +326,7 @@ def integralBelow (n : ℕ) : Subring ℂ_[p]⟦X⟧ where
     rw [coeff_mul]
     refine sum_mem fun ⟨i, j⟩ hij ↦ ?_
     rw [HasAntidiagonal.mem_antidiagonal] at hij
-    exact mul_mem (hf i (by omega)) (hg j (by omega))
+    exact mul_mem (hf i (by lia)) (hg j (by lia))
 
 /-- A series lies in `integralBelow p n` if and only if its coefficients in degrees below `n` have
 norm at most one. -/
@@ -378,8 +378,8 @@ private lemma coeff_rescale_eq_rescaleRemainder {m : ℕ} (hm : m ≠ 0) {π : v
         (π * coeff n (rescaleRemainder m π b₁ g) : valRingCp p)) := by
   rw [rescaleRemainder, coeff_mk]
   by_cases hn : coeff n g = 0
-  · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by rw [← hg₁, ← h, hn])
-    have hn₂ : n ≠ 1 + m := fun h ↦ b₁.ne_zero (by rw [← hb₁, ← h, hn])
+  · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by simp_all)
+    have hn₂ : n ≠ 1 + m := fun h ↦ b₁.ne_zero (by simp_all)
     simp [hn, hn₁, hn₂]
   obtain ⟨i, rfl⟩ := h_degree n hn
   rw [pow_add, pow_mul', hϖ, Nat.add_sub_cancel_left, Nat.mul_div_cancel i hm.bot_lt]
@@ -390,7 +390,7 @@ private lemma coeff_rescale_eq_rescaleRemainder {m : ℕ} (hm : m ≠ 0) {π : v
     have h_inv : ((b₁⁻¹ : (valRingCp p)ˣ) : ℂ_[p]) * b₁ = 1 := mod_cast b₁.inv_mul
     simp [hb₁, hm, mul_assoc, h_inv]
   · -- Degree `1 + (i + 2) m`, the only degrees in which `E` can be nonzero.
-    have h_lt : 1 + m < 1 + (i + 1 + 1) * m := by nlinarith [hm.bot_lt]
+    have h_lt : 1 + m < 1 + (i + 1 + 1) * m := by grind
     simp [h_lt, hm]
     ring
 

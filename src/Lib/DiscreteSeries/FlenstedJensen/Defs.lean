@@ -123,7 +123,7 @@ theorem twoRho_lt_twoRho {l : n → ℤ} {a b : n} (hab : l a < l b) : twoRho l 
       ∑ j : n, ((if l j < l i then 1 else 0) - (if l i < l j then 1 else 0)) := by
     simp [twoRho, ← sum_boole, sum_sub_distrib]
   rw [h_sum, h_sum]
-  exact sum_lt_sum (fun j _ ↦ by split_ifs <;> lia) ⟨a, mem_univ a, by split_ifs <;> lia⟩
+  exact sum_lt_sum (fun j _ ↦ by grind) ⟨a, mem_univ a, by grind⟩
 
 /-- The integer vector with entries (l_i + 2ρ_i)/2 rounded down, ρ the half sum of roots
 positive for l; it is λ+ρ for a parameter l = 2λ. -/
@@ -271,9 +271,7 @@ lemma _root_.New.exists_equiv_comp_eq_of_negCount_eq {a : α → ℤˣ}
   -- The fibres over `-1` have equal size by `h_neg`; by `h_card`, so have their complements.
   have h_pos : negCount (-a) = negCount (-b) := by grind [negCount_neg_add]
   have h_fiber (c : ℤˣ) : card {x // a x = c} = card {x // b x = c} := by
-    rcases Int.units_eq_one_or c with rfl | rfl
-    · simpa [negCount] using h_pos
-    · simpa [negCount] using h_neg
+    rcases Int.units_eq_one_or c with rfl | rfl <;> simp_all
   exact ⟨ofFiberEquiv fun c ↦ equivOfCardEq (h_fiber c), funext (ofFiberEquiv_map _)⟩
 
 end Exchange
@@ -356,7 +354,7 @@ theorem abs_lowestKType_le {L : ℕ} (hL : ∀ a : n, |l a| ≤ L) (a : n) :
       twoRho l (fun a b : n ↦ ε a = ε b) a := two_mul_lowestKType hg a
   have h_ne : |twoRho l (fun a b : n ↦ ε a ≠ ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
   have h_eq : |twoRho l (fun a b : n ↦ ε a = ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
-  grind [hL a]
+  grind
 
 /-- A parameter of gap `h` is also a parameter of every smaller gap `h'`. -/
 theorem HCParam.HasGap.mono (h_le : h' ≤ h) : l.HasGap h' :=

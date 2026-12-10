@@ -226,7 +226,7 @@ lemma indexLe_of_colengthDvd {n : ℕ} {y : Fin n → V} {δ : ℝ} {e : ℕ →
   refine ⟨u, ?_, hu_mem⟩
   calc (l : ℝ) ^ (-e l) ≤ (l : ℝ) ^ (-(j : ℝ)) :=
         rpow_le_rpow_of_exponent_le (mod_cast ι.fact_prime.out.one_le) (neg_le_neg hj)
-    _ = ((l : ℝ) ^ j)⁻¹ := by rw [rpow_neg l.cast_nonneg, rpow_natCast]
+    _ = ((l : ℝ) ^ j)⁻¹ := by simp
     _ ≤ ‖ι.iso (u.det : ℂ)‖ := ι.inv_pow_le_norm_of_dvd hu_dvd
 
 /-- Let `L` be a twisted lattice on `V`. If two families have index at most `δ` and `δ'`, then their

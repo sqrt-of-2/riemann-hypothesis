@@ -215,11 +215,11 @@ lemma exists_detecting_points_cocycles :
   obtain ⟨k, hk⟩ : ∃ k : ℕ, l ^ k • z = 0 :=
     ⟨n, funext₂ fun g i ↦ nsmul_quot_eq_zero dvd_rfl (z g i)⟩
   induction k generalizing z with
-  | zero => simpa using hk
+  | zero => grind
   | succ k ih =>
     -- `M • z` is killed by `l ^ k` and vanishes at the points, so it is `0`
     have h_eq : l ^ k * M = N * l * l ^ (k + 1) := by ring
-    have h_kill : l ^ k • M • z = 0 := by rw [smul_smul, h_eq, mul_smul, hk, smul_zero]
+    have h_kill : l ^ k • M • z = 0 := by grind
     have hMz : M • z = 0 := ih _ (nsmul_mem hz M) (fun g hg ↦ by simp [h_zero g hg]) h_kill
     obtain ⟨h_coc, h_unr, -, h_lc⟩ := mem_selmerModule_iff.mp hz
     -- on `G_K` the twist acts trivially on elements killed by `M`
@@ -255,7 +255,7 @@ lemma exists_detecting_points_cocycles :
     have hz_c : z c = 0 := h_zero c (by simp [c])
     calc z g = z (r x * c) := congrArg z (div_mul_cancel g c).symm
       _ = z (r x) + z c := h_add x c
-      _ = 0 := by rw [hz_x, hz_c, add_zero]
+      _ = 0 := by simp_all
 
 open Matrix.Module in
 /-- Few points in the kernel of the cyclotomic character detect. Let `E ⊆ ℚ(μ_N)` be a number
@@ -343,7 +343,7 @@ lemma New.length_shaOdd_zero_le_addVal_classNumber (E : Type) [Field E] [NumberF
       length_le_of_detecting_points (LinearEquiv.funUnique Unit O _)
         (fun z hz ↦ (h_pts z hz).left) fun z hz ↦ (h_pts z hz).right
     _ ≤ addVal O (classNumber E) :=
-      addVal_le_iff_dvd.mpr (Nat.cast_dvd_cast (by simpa [iInf_of_isEmpty] using h_dvd))
+      addVal_le_iff_dvd.mpr (Nat.cast_dvd_cast (by simp_all))
 
 /-- The last step of splitting by characters. Let `x` be odd: `x (conjGal g) = -x g`, where
 `conjGal g = c g c` for the complex conjugation `c`. Let finitely many maps `z ψ` satisfy
@@ -360,13 +360,12 @@ private lemma four_mul_totient_smul_eq_zero_of_sum_eq {E : Type} [Field E] [Numb
     (4 * φ N) • x = 0 := by
   ext g u
   -- Compare `g` with `c = conjGal g`: `φ(N) (x c - x g) = φ(N) (x g - x c)`, and `x c = -x g`.
-  have hx_sum : x g () + x (conjGal g) () = 0 := by rw [hx_odd g, Pi.neg_apply, add_neg_cancel]
+  have hx_sum : x g () + x (conjGal g) () = 0 := by simp_all
   have h_even_sum : ∑ ψ : Ψ, z ψ (ι (conjGal g)) = ∑ ψ : Ψ, z ψ (ι g) :=
     Fintype.sum_congr _ _ fun ψ ↦ h_even ψ g
   rw [h_sum, h_sum, conjGal_conjGal] at h_even_sum
   change (4 * φ N) • x g () = 0
-  simp only [nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat]
-  linear_combination h_even_sum + 2 * ((φ N : ℕ) : QuotSpan (l ^ n : O)) * hx_sum
+  grind
 
 /-- Let `x` on `Gal(Ω/E)` vanish on the inertia groups at places of `E` prime to `l` and on
 `shaLocalSet l E e`, where `e ≠ 0`. Let `g` lie in an inertia group at a place prime to `l`, or in
@@ -441,7 +440,7 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
   have h_lift_comm (u g : Gal(Ω/ℚ)) : ∃ w : Gal(Ω/E), ι w = conj u (conj cmConj g * g⁻¹) := by
     have h_mem : conj u (conj cmConj g * g⁻¹) ∈ cycloGalGroup N := by
       simp [mul_left_comm, mul_assoc]
-    exact h_lift _ h_mem
+    simp_all
   choose b hb using h_lift_comm
   refine ⟨σ, b, fun x hx ↦ ?_⟩
   obtain ⟨h_above, h_minus, h_selmer⟩ := mem_shaOdd.mp hx
@@ -580,7 +579,7 @@ lemma New.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Fie
   refine length_shaOdd_le_addVal_pow h_kill (fun g : s ↦ (g : Gal(Ω/E))) h_card_le
     fun z hz h_van ↦ ?_
   obtain ⟨-, -, h_selmer⟩ := mem_shaOdd.mp hz
-  exact h_detect z h_selmer fun g hg ↦ h_van ⟨g, hg⟩
+  grind
 
 /-- Let `E ⊆ ℚ(μ_N)` be a CM field, `e ≠ 0`, `N + e + 3 ≤ y`, and `l` a prime with `y ^ 2 < l`; let
 `O`, the integers of a finite extension of `ℚ_l`, have enough roots of unity for the characters mod

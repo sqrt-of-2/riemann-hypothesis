@@ -84,8 +84,7 @@ variable {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
 theorem _root_.Fin.rev_val_eq_rev_val_add_one_of_covBy {n : ℕ} {i j : Fin n} (h : i ⋖ j) :
     i.rev.val = j.rev.val + 1 := by
   have h_succ : i.val + 1 = j.val := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp h)
-  rw [Fin.val_rev, Fin.val_rev]
-  omega
+  grind
 
 /-- Exchanging two neighbouring components of `θ` in `torusChar θ` amounts to exchanging the entries
 of the argument, up to the factor `normAbsChar (t i / t j)`. Here `normAbsChar` is the absolute
@@ -144,7 +143,7 @@ from `j - 1` to `j` and nowhere else. -/
 private lemma stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) (j : Fin N) :
     stepTorus ϖ j ∈ dominantTorus := by
   simp +decide [dominantTorus, stepTorus, apply_ite, ite_apply, hϖ, Monotone]
-  omega
+  lia
 
 /-- Let `ϖ` be a uniformiser, `j = i + 1`, and `t` dominant with `v (t i) < v (t j)`. Then
 `t / stepTorus ϖ j` is still dominant. -/
@@ -271,19 +270,19 @@ private lemma IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero
     -- Split off one factor `w`: `t / w` is still dominant, and the order drops by one.
     have h_log : log (v (t j).val) - log (v (t i).val) = m + 1 := by
       rw [← log_div (by simp) (by simp), ← map_div₀, ← val_div_eq_div_val]
-      omega
+      lia
     have htw : t / w ∈ dominantTorus := div_stepTorus_mem_dominantTorus hϖ hcov ht <|
-      (log_lt_log (by simp) (by simp)).mp (by omega)
+      (log_lt_log (by simp) (by simp)).mp (by lia)
     have h_gap' : (v ((t / w) j / (t / w) i).val).log.toNat = m := by
       simp [w, stepTorus, hϖ, hij]
-      omega
+      lia
     have hl_Uw : l (U w z) = 0 := by simp [U, hl hw, hz]
     have h_eig_w : l_mean (U w z) = torusChar (θ ∘ Equiv.swap i j) w * l_mean z := by
       -- the quadratic relation with `κ = 0`: `l` vanishes at the diagonal translates of `U_w z`
       have h_quad : Nat.card 𝓀[F] • l_mean (U w z) =
           torusChar θ (w ∘ Equiv.swap i j) * l_mean z + (Nat.card 𝓀[F] - 1) • 0 :=
         hl.quadratic_relation_stepTorus hϖ hcov z 0 fun u _ hd ↦
-          (hl.apply_diagGL_unit hd (U w z)).trans (by rw [hl_Uw, mul_zero])
+          (hl.apply_diagGL_unit hd (U w z)).trans (by simp_all)
       simpa [torusChar_comp_swap θ hcov w, w, stepTorus, field, hϖ, hij, eq_div_iff, NeZero.ne,
         mul_comm, normAbsChar] using h_quad
     -- `U_t` is `U_{t / w}` after `U_w`
@@ -329,9 +328,7 @@ private lemma IsExponent.apply_permGL_swap_compactMean_ne_zero {ξ : (Fin N → 
     have h_quad : Nat.card 𝓀[F] • l (ρ (permGL (Equiv.swap i j)) (compactMean ρ.ρ proIwahori y)) =
         l (ρ (permGL (Equiv.swap i j)) y) + (Nat.card 𝓀[F] - 1) • (0 : ℂ) :=
       quadratic_relation hcov 0 hl.apply_proIwahori (transvectionGL_apply_permGL_inv hx h_gt) h_diag
-    have h_rhs_ne : l (ρ (permGL (Equiv.swap i j)) y) + (Nat.card 𝓀[F] - 1) • (0 : ℂ) ≠ 0 := by
-      simpa using hl_swap_y
-    exact right_ne_zero_of_smul (h_quad.trans_ne h_rhs_ne)
+    grind
 
 attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
@@ -389,7 +386,7 @@ lemma IsExponent.exists_sorted (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpac
   -- `j = i + 1` whose roots are out of order. Let `s` be `l` after the exchange and `S` its mean.
   -- On the kernel of `l`, `S` is an eigenform for the exchanged character, so `S ∘ (U w - ξ w)`
   -- is an exponent for it; were it zero at the permuted vector `y`, the roots would be in order.
-  refine exists_antitone_of_swap _ _ ⟨1, l, hl, by simpa⟩ ?_
+  refine exists_antitone_of_swap _ _ ⟨1, l, hl, by simp_all⟩ ?_
   rintro σ i j hcov hf ⟨l, hl, hl_ne⟩
   have hij : i < j := hcov.lt
   have hne : i ≠ j := hcov.ne
@@ -476,8 +473,8 @@ private lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ
   induction hz using span_induction with
   | zero => simp
   | add z₁ z₂ _ _ h₁ h₂ =>
-    filter_upwards [h₁, h₂] with n h₁n h₂n using by rw [map_add, map_add, h₁n, h₂n, add_zero]
-  | smul a z _ h => filter_upwards [h] with n hn using by rw [map_smul, map_smul, hn, smul_zero]
+    filter_upwards [h₁, h₂] with n h₁n h₂n using by simp_all
+  | smul a z _ h => filter_upwards [h] with n hn using by simp_all
   | mem z hz_mem =>
     -- Write `g = u t σ k` with `u` unitriangular and `k ∈ proIwahori`. For large `n`, `s ^ n`
     -- conjugates `u` into `proIwahori` and `s ^ n * t` is dominant.
@@ -498,7 +495,7 @@ private lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ
       _ = torusChar θ (s ^ n * t) * l (ρ (permGL σ) x) :=
         hl.apply_monomial_translate hϖ hx mem_proIwahori_iff_blockParahoric.2 σ
           fun a b hab ↦ .inl (h_dom hab.le)
-      _ = 0 := by rw [h_perm, mul_zero]
+      _ = 0 := by simp_all
 
 /-- Let `F` be a field with valuation `v`, `N : ℕ`, `ρ` a smooth representation of `GL_N(F)`, `ϖ` a
 uniformiser with `v ϖ = exp (-1)`, and `θ : Fin N → Fˣ →* ℂˣ` a family of characters. Let `x` be
@@ -784,7 +781,7 @@ private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [
     simpa [finsum_eq_sum_of_fintype] using
       (sum_evalGL_prod_eq_zero_iff b (fun a ↦ lift_detChar (χ := χ a) (faithfulChar 𝓀[F]) rfl)
         (fun g ↦ ρ (reindexGL e (s g).val))
-        fun g z ↦ h_act (s g) (s z) (g * z) (by rw [h_lift, h_lift])).not.mp h_sum_ne
+        fun g z ↦ h_act (s g) (s z) (g * z) (by simp_all)).not.mp h_sum_ne
   set y : ρ := ∑ p : parabolic b, (∏ a : Fin r, star ((detChar (χ a)).evalGL (blockHom b a p))) •
     ρ (reindexGL e (s (p * g₀)).val) x
   refine ⟨y, ?_, hy_ne, fun g hg ↦ ?_⟩
@@ -876,7 +873,7 @@ private lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [
     ρ g y = (∏ i : Fin N, χ (b (e.symm i)) (R (g i i))) • y := by
   -- Read as a matrix indexed by `n`, `g` is upper triangular modulo the maximal ideal for the order
   -- `e`.
-  have h_low_e : ∀ i j : Fin N, e (e.symm j) < e (e.symm i) → v (g i j) < 1 := by simpa using h_low
+  have h_low_e : ∀ i j : Fin N, e (e.symm j) < e (e.symm i) → v (g i j) < 1 := by grind
   have h_act :=
     reindexGL_apply_eq_prod_smul_of_blockTriangular e hb h_block _
       (blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one e e g hg h_low_e)
@@ -894,7 +891,7 @@ private lemma New.eq_of_forall_mulChar_residue_eq {F : Type*} [Field F] [Valued 
   -- Every unit of the residue field is the residue of a unit of the valuation ring.
   obtain ⟨u, rfl⟩ : ∃ u : 𝒪[F]ˣ, Units.map (residue 𝒪[F] : 𝒪[F] →* 𝓀[F]) u = w :=
     surjective_units_map_of_local_ringHom _ residue_surjective inferInstance w
-  exact h_eq u
+  simp_all
 
 /-- If `f i = g (c i)` for every `i` and the fibre of `c` over `a` has `m a` elements, then the
 monic polynomial with the roots `f i` is `∏ a, (X - g a) ^ m a`. -/
@@ -988,7 +985,6 @@ lemma New.exists_sorted_of_detChar {F : Type*} [Field F] [Valued F ℤᵐ⁰] [C
     θ ∘ σ, b ∘ e.symm ∘ σ, hz_eig, h_anti, fun a ↦ ?_, fun t ht i ↦ ?_⟩
   · -- `σ` followed by `e⁻¹` carries the fibres of `b ∘ e.symm ∘ σ` onto those of `b`
     exact card_congr ((σ.trans e.symm).subtypeEquiv fun _ ↦ Iff.rfl)
-  · rw [← hR_apply ⟨t, ht.le⟩]
-    simp [hθ _ t ht, hτ_single]
+  · grind
 
 end ExponentOfLabel

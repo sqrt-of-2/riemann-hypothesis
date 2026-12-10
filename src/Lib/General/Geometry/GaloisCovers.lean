@@ -137,7 +137,7 @@ lemma exists_mem_forall_ne_zero_of_analyticOnNhd {P : Type} [FinComplexSpace P] 
   -- The identity theorem makes the nonvanishing set dense in `N`.
   have hb_closure : b ∈ closure (Z i) := hN_open.inter_closure
     ⟨hbN, (hg i).subset_closure_setOf_ne_zero hN_conn he hne hbN⟩
-  exact ((hb_gen i).mp hb_closure).2
+  grind
 
 /-- Let `X` be locally of finite type over a countable ring and `φ` a family of complex points of
 `X`, parametrised by a finite-dimensional complex space and holomorphic on the open set `U`
@@ -417,7 +417,7 @@ lemma exists_algHom_specMap_comp_eq {W Z : Scheme} {c : W ⟶ Z} {A B : Type} [C
   let l : specOver A K ⟶ specOver A B := homMk (hp.lift y _ hy) (hp.lift_snd y _ hy)
   obtain ⟨χ, hχ⟩ := specOver.map_bijective.surjective l
   have h_left : specMap (χ : B →+* K) = hp.lift y _ hy := congrArg Hom.left hχ
-  exact ⟨χ, by rw [h_left, hp.lift_fst]⟩
+  exact ⟨χ, by simp_all⟩
 
 /-- Let `c : W ⟶ Z` be a Galois covering with group `Δ` acting through `s`, and let `Spec B` be its
 pull-back along `u : Spec A ⟶ Z`, where the field-valued points of `A` have characteristic zero.
@@ -445,7 +445,7 @@ lemma IsGaloisCovering.exists_simply_transitive_action {R : CommRingCat} {W Z : 
     simp [← Spec.map_comp, ← ofHom_comp]
   have h_cancel {K : Type} [CommRing K] [Algebra A K] (x y : B →ₐ[A] K) :
       specMap (x : B →+* K) ≫ p = specMap (y : B →+* K) ≫ p ↔ x = y := by
-    refine ⟨fun h ↦ ?_, fun h ↦ by rw [h]⟩
+    refine ⟨fun h ↦ ?_, fun h ↦ by simp_all⟩
     have h_spec := hp.hom_ext h ((h_base x).trans (h_base y).symm)
     simpa [Spec.map_inj, ConcreteCategory.hom_ext_iff, AlgHom.ext_iff] using h_spec
   have h_comp {K : Type} [CommRing K] [Algebra A K] (x : B →ₐ[A] K) (g : Δ) :

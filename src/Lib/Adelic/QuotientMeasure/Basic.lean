@@ -408,8 +408,10 @@ noncomputable abbrev cosetProdEquiv : (G ⧸ N) × N ≃ G where
   invFun γ :=
     -- with `q` the coset of `γ⁻¹`, the element `γ * q.out` lies in `N`
     (↑γ⁻¹, ⟨γ⁻¹⁻¹ * (↑γ⁻¹ : G ⧸ N).out, QuotientGroup.eq.1 (↑γ⁻¹ : G ⧸ N).out_eq.symm⟩)
-  left_inv x := by aesop
-  right_inv x := by aesop
+  left_inv x := by
+    simp_all only [mul_inv_rev, inv_inv, inv_mem_iff, SetLike.coe_mem, QuotientGroup.mk_mul_of_mem, Quotient.out_eq,
+        inv_mul_cancel_right, Subtype.coe_eta, Prod.mk.eta]
+  right_inv x := by simp_all only [inv_inv, mul_inv_cancel_right]
 
 instance : DiscreteTopology ↥(Γ ⊓ N) :=
   .of_subset (s := (Γ : Set G)) (inferInstanceAs (DiscreteTopology Γ)) (by simp)
@@ -744,7 +746,7 @@ lemma quotMean_quotMean [SecondCountableTopology A] {A' : Type*}
   -- preserves the Haar probability measures; then Fubini.
   have h_le : A₀.prod A₁ ≤ B₀.comap φ := by
     rintro ⟨a, b⟩ ⟨ha, hb⟩
-    exact h₀ a ha b hb
+    simp_all
   let ψ : (A ⧸ A₀) × (A' ⧸ A₁) →+ B ⧸ B₀ :=
     (map (A₀.prod A₁) B₀ φ h_le).comp (prodAddEquiv A₀ A₁).symm.toAddMonoidHom
   have hψ_mk (x : A × A') : (φ x : B ⧸ B₀) = ψ (x.1, x.2) := rfl
@@ -754,7 +756,7 @@ lemma quotMean_quotMean [SecondCountableTopology A] {A' : Type*}
       (continuous_mk.comp hφ)
   have hψ_surj : Surjective ψ := fun q ↦ by
     obtain ⟨x, hx⟩ := (mk_surjective.comp hs) q
-    exact ⟨(x.1, x.2), (hψ_mk x).symm.trans hx⟩
+    grind
   have hψ_preserving : MeasurePreserving ψ
       ((Measure.addHaarMeasure ⊤).prod (.addHaarMeasure ⊤)) (.addHaarMeasure ⊤) :=
     ψ.measurePreserving hψ_cont hψ_surj (by simp)
@@ -781,7 +783,7 @@ lemma quotMean_comp (h₀ : ∀ a ∈ A₀, φ a ∈ B₀) (hs : Surjective φ)
     quotMean_quotMean (A := Unit) ⊤ h A₀ (φ.comp (AddMonoidHom.snd Unit A)) hφ.snd'
       (fun _ _ ↦ h₀) h_surj
   -- the mean over the trivial quotient is evaluation of the constant
-  rwa [quotMean_const] at h_two
+  simp_all
 
 end PeriodicMean
 

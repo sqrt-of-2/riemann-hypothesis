@@ -219,7 +219,7 @@ lemma card_subtype_succ_le_floorOf_eq :
   have h_blocks : Fintype.card {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} =
       (𝔰.ϱ - 1 - a) + (𝔰.k + 1 + (𝔰.ϱ - 1 - a)) := by
     simp [card_congr .subtypeSum, Fintype.card_subtype, filter_lt_eq_Ioi]
-  omega
+  lia
 
 /-! ### Quotients along the frame
 
@@ -243,7 +243,7 @@ def CongrBelow (l : ℕ) (ω ω' : 𝔰.BesselIndex → A) : Prop :=
 /-- The index e*_b has level 2ϱ - b, which is at least ϱ. -/
 lemma le_level_eStar (b : Fin 𝔰.ϱ) : 𝔰.ϱ ≤ level (eStar b : 𝔰.BesselIndex) := by
   change 𝔰.ϱ ≤ 2 * 𝔰.ϱ - b
-  omega
+  lia
 
 /-- For l ≤ ϱ, a basis index of level below l is the index of some e_b, b < l. -/
 lemma exists_eq_inl_of_level_lt {k : 𝔰.BesselIndex} (hk : level k < l) (hl : l ≤ 𝔰.ϱ) :
@@ -339,8 +339,7 @@ lemma IsOrthogonalBelow.congrBelow_mulVec (hω : IsOrthogonalBelow l ω) (hu : u
     CongrBelow l ω ((u : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) *ᵥ ω) := by
   intro k _
   -- An index of level at least l is some e*_b, or its floor is at least its level.
-  have hk_kept : l ≤ floorOf k ∨ 𝔰.ϱ < level k := by
-    rcases floorOf_level_cases k with ⟨h1 | h1, h2⟩ | ⟨h1, h2, _⟩ <;> omega
+  have hk_kept : l ≤ floorOf k ∨ 𝔰.ϱ < level k := by grind
   exact unipotentBelow_mulVec_apply hu hω k hk_kept
 
 namespace CongrBelow
@@ -379,14 +378,13 @@ lemma sub_smul {f : 𝔰.BesselIndex → A} (h : CongrBelow (a + 1) ω ω')
   intro k hk
   obtain rfl | h_ne := eq_or_ne k (inl a)
   · have hf_one : f (inl a) = 1 := (hf (inl a) hk).trans (Pi.single_eq_same _ _)
-    rw [Pi.sub_apply, Pi.smul_apply, hf_one, smul_eq_mul, mul_one, sub_sub_cancel]
+    simp_all
   · have h_level : a + 1 ≤ level k := by
       by_contra! h_lt
       obtain ⟨b, _, rfl⟩ : ∃ b : Fin 𝔰.ϱ, b.val < a + 1 ∧ k = inl b :=
         exists_eq_inl_of_level_lt h_lt a.is_lt
       have h_le : a.val ≤ b.val := hk
-      have h_eq : b = a := Fin.ext (by omega)
-      exact h_ne (congrArg inl h_eq)
+      grind
     have hf_zero : f k = 0 := (hf k hk).trans (Pi.single_eq_of_ne h_ne _)
     rw [Pi.sub_apply, Pi.smul_apply, hf_zero, smul_zero, sub_zero, h k h_level]
 
@@ -414,7 +412,7 @@ lemma form_sub_form {ζ ζ' : 𝔰.BesselIndex → A} (h : CongrBelow (a + 1) ω
         rw [mulVec_sub, mulVec_smul, dotProduct_sub, dotProduct_smul, h_one, smul_eq_mul, mul_one]
       _ = star ζ' ⬝ᵥ T.splitGram *ᵥ ω := h_congr.form_eq_right (hζ.of_congrBelow hζ' ha) ha
       _ = star ζ ⬝ᵥ T.splitGram *ᵥ ω := hζ'.form_eq_left hω_orth ha
-  rw [← h_lift, sub_sub_cancel]
+  grind
 
 end CongrBelow
 
@@ -492,7 +490,7 @@ lemma star_mem_ofSize (h : α ∈ S.ofSize i) : star α ∈ S.ofSize i :=
 /-- A sign does not change the size. -/
 lemma neg_one_pow_mul_mem_ofSize (h : α ∈ S.ofSize i) (k : ℕ) : (-1) ^ k * α ∈ S.ofSize i := by
   obtain h_pow | h_pow := neg_one_pow_eq_or A k
-  · rwa [h_pow, one_mul]
+  · simp_all
   · rw [h_pow, neg_one_mul]
     exact neg_mem_ofSize h
 
@@ -502,7 +500,7 @@ lemma sum_fin_mem_ofSize {f : Fin j → A} (hj : j ≤ 𝔰.ϱ + 1) (hf : ∀ a 
   -- the rank `𝔰.r` is the number of basis indices
   have h_card : Fintype.card (Fin j) ≤ 𝔰.r + 1 := by
     simp only [Fintype.card_sum, Fintype.card_fin]
-    omega
+    lia
   exact S.sum_mem_ofSize h_card hf
 
 /-- The difference of two numbers of size i has size i + 1. -/
@@ -575,16 +573,12 @@ lemma single_mem_vecsOfSize (k : 𝔰.BesselIndex) :
 /-- At the point 1, having length at most L^i means having size i. -/
 lemma lengthLeAt_one_iff : S.LengthLeAt 1 i v ↔ v ∈ S.vecsOfSize i := by
   rw [LengthLeAt, inv_one]
-  change (1 : Matrix _ _ _) *ᵥ v ∈ S.vecsOfSize i ↔ _
-  rw [one_mulVec]
+  simp
 
 /-- The vector g v has length at most L^i at g if and only if v has size i. -/
 lemma lengthLeAt_mulVec_iff : S.LengthLeAt g i (g.val.val *ᵥ v) ↔ v ∈ S.vecsOfSize i := by
   rw [LengthLeAt, mulVec_mulVec]
-  change (g⁻¹ * g : T.G).val.val *ᵥ v ∈ S.vecsOfSize i ↔ _
-  rw [inv_mul_cancel]
-  change (1 : Matrix _ _ _) *ᵥ v ∈ S.vecsOfSize i ↔ _
-  rw [one_mulVec]
+  simp
 
 /-- If v has size i and w has size j, then the product ⟨v, w⟩ for the form `T.splitGram` has size
 i + j + 3. -/
@@ -642,10 +636,9 @@ lemma det_mem_ofSize_of_last_row (Z : Matrix (Fin (j + 1)) (Fin (j + 1)) A) (hj 
       (det_mem_ofSize _ hj (h_minor b))
   -- For j = 0 there is one term and the bound has no room for a sum.
   obtain _ | j := j
-  · rw [det_eq_elem_of_card_eq_one (Fintype.card_fin _) (last 0)]
-    exact h_last (last 0)
+  · simp_all
   · rw [det_succ_row Z (last (j + 1))]
-    exact mem_ofSize_mono (sum_fin_mem_ofSize (Nat.succ_le_succ hj) h_term) (by omega)
+    exact mem_ofSize_mono (sum_fin_mem_ofSize (Nat.succ_le_succ hj) h_term) (by lia)
 
 /-- Let the Gram matrix J = `T.splitGram` be hermitian and invertible (`IsHermitianUnit`), and let X
 be the adjoint of Y for J, that is, J X = Yᴴ J. Sizes are those of `S`, and a vector has size i if
@@ -666,7 +659,7 @@ lemma adjoint_apply_mem_ofSize {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] {
       fun n ↦ hasMatrixSize_splitGram n b
   have h_gram_inv : S.HasMatrixSize 1 T.splitGram⁻¹ := S.splitGram_and_inv_mem.right
   rw [hX, mul_apply']
-  exact mem_ofSize_mono (dotProduct_mem_ofSize (fun n _ ↦ h_gram_inv a n) h_col) (by omega)
+  exact mem_ofSize_mono (dotProduct_mem_ofSize (fun n _ ↦ h_gram_inv a n) h_col) (by lia)
 
 /-- If the matrix of x, an element of the unitary group of J = `T.splitGram`, has size i, then the
 matrix of x⁻¹ has size i + 4, since J x⁻¹ = xᴴ J. -/

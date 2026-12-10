@@ -127,8 +127,7 @@ lemma sigmaSign_neg (w : ℂ) : sigmaSign L (-w) = sigmaSign L w := by
 
 /-- Scalar scaling by 2 on the lattice hermitian form evaluates to twice its value. -/
 lemma two_nsmul_hermitianForm_apply (l z : ℂ) :
-    (2 • L.hermitianForm) l z = 2 * L.hermitianForm l z := by
-  simp [-hermitianForm_apply]
+    (2 • L.hermitianForm) l z = 2 * L.hermitianForm l z := by simp
 
 /-- The Riemann form of the hermitian form (π/A)·l̄z of a period lattice of area A takes (u, v)
 to Im(ūv)/A. -/
@@ -137,7 +136,7 @@ lemma riemannForm_hermitianForm (u v : ℂ) :
   have im_sub : (L.hermitianForm u v - L.hermitianForm v u).im =
       2 * Real.pi * ((conj u * v).im / L.area) := by simp; ring
   simp only [riemannForm, AddMonoidHom.mk'_apply, LinearMap.mk₂_apply, im_sub]
-  field
+  simp
 
 /-- For some `k = ±1` the Riemann form of `L.hermitianForm` takes the value `k` at the two
 periods. -/
@@ -174,7 +173,7 @@ instance isAppellHumbert_hermitianForm : IsAppellHumbert L.hermitianForm (sigmaS
     have h_parity : ((if Even (a + c) ∧ Even (b + d) then 1 else -1) : ℂ) =
         (if Even a ∧ Even b then 1 else -1) * (if Even c ∧ Even d then 1 else -1) *
           (if Even ((c * b - d * a) * k) then 1 else -1) := by
-      grind [Int.even_add, Int.even_sub]
+      grind
     rw [h_det, ofReal_intCast, mul_comm (_ * I), exp_intCast_mul, exp_pi_mul_I]
     simpa only [sigmaSign, h_sum, L.div_two_mem_lattice_iff, neg_one_zpow_eq_ite] using h_parity
 
@@ -338,7 +337,7 @@ lemma weierstrassPMulSq_mem_thetaSpace (hf : f ∈ L.hermitianForm.thetaSpace χ
   have factor_sq : exp (L.hermitianForm l z + L.hermitianForm l l / 2) ^ 2 =
       exp ((2 • L.hermitianForm) l z + (2 • L.hermitianForm) l l / 2) := by
     simp only [two_nsmul_hermitianForm_apply, ← exp_natCast_mul]
-    ring_nf
+    grind
   rw [weierstrassPMulSq_of_notMem (by rwa [add_mem_cancel_right hl]), periodic, hf.2 l hl z,
     weierstrassPMulSq_of_notMem hz, Pi.pow_apply, ← factor_sq]
   ring
@@ -353,7 +352,7 @@ lemma linearIndependent_sq_weierstrassPMulSq (f_diff : Differentiable ℂ f) (hf
   intro c hc
   have vanishes (z : ℂ) (hz_ne : ℘[L] z ≠ c) : f z = 0 := by
     by_cases hz : z ∈ L.lattice
-    · exact f_lattice z hz
+    · simp_all
     · simpa [weierstrassPMulSq_of_notMem hz, hz_ne.symm] using congrFun hc z
   have pole : Filter.Tendsto ℘[L] (nhdsWithin 0 {0}ᶜ) (Bornology.cobounded ℂ) :=
     tendsto_cobounded_of_meromorphicOrderAt_neg (by simp +decide [order_weierstrassP])
@@ -371,7 +370,7 @@ lemma IsAppellHumbert.thetaSpace_two_eq_span_pair [IsAppellHumbert L.hermitianFo
   -- `f²` and `℘ f²` are independent elements of a space `V` of dimension two.
   let V : Submodule ℂ (ℂ → ℂ) := (2 • L.hermitianForm).thetaSpace (χ ^ 2)
   have dimension : finrank ℂ V = 2 := finrank_thetaSpace_nsmul
-  have : FiniteDimensional ℂ V := FiniteDimensional.of_finrank_pos (by omega)
+  have : FiniteDimensional ℂ V := FiniteDimensional.of_finrank_pos (by lia)
   have h_span : span ℂ {L.weierstrassPMulSq f, f ^ 2} ≤ V := span_le.2 <| pair_subset
     (weierstrassPMulSq_mem_thetaSpace hf hf_zero) (thetaSpace.pow hf 2)
   have independent : LinearIndependent ℂ ![f ^ 2, L.weierstrassPMulSq f] :=
@@ -380,7 +379,7 @@ lemma IsAppellHumbert.thetaSpace_two_eq_span_pair [IsAppellHumbert L.hermitianFo
   have span_finrank : finrank ℂ (span ℂ {L.weierstrassPMulSq f, f ^ 2}) = 2 := by
     rw [pair_comm, ← Matrix.range_cons_cons_empty (f ^ 2) (L.weierstrassPMulSq f) ![],
       finrank_span_eq_card independent, Fintype.card_fin]
-  exact (eq_of_le_of_finrank_le h_span (by omega)).symm
+  exact (eq_of_le_of_finrank_le h_span (by lia)).symm
 
 /-- For Appell–Humbert data `(L.hermitianForm, χ)` and a theta function `f ≠ 0` with `f 0 = 0`,
 the functions `℘ f²` and `f` have no common zero. -/
@@ -391,7 +390,7 @@ lemma IsAppellHumbert.weierstrassPMulSq_ne_zero [h : IsAppellHumbert L.hermitian
   obtain ⟨g, hg, hg_ne⟩ : ∃ g ∈ (2 • L.hermitianForm).thetaSpace (χ ^ 2), g z ≠ 0 :=
     h.exists_mem_thetaSpace_nsmul_apply_ne_zero z 2 (by lia)
   obtain ⟨a, b, rfl⟩ := mem_span_pair.1 ((thetaSpace_two_eq_span_pair hf hf_ne hf_zero).le hg)
-  exact fun h_zero ↦ hg_ne (by simp [h_zero, hz])
+  simp_all
 
 /-- For Appell–Humbert data `(L.hermitianForm, χ)`, the zeros of a theta function `f ≠ 0` with
 `f 0 = 0` are the lattice points. -/
@@ -431,7 +430,7 @@ lemma theta_half_period_eq_neg (hf : f ∈ L.hermitianForm.thetaSpace (sigmaSign
       exp (L.hermitianForm l (-(l / 2)) + L.hermitianForm l l / 2) * f (-(l / 2)) := by
     simpa [neg_add_eq_sub, sub_half, -hermitianForm_apply] using hf.2 l l_mem (-(l / 2))
   rw [exponent_eq, exp_zero, sigmaSign, ite_eq_right half_notMem] at functional_eq
-  simpa using functional_eq
+  grind
 
 /-- A theta function `f ≠ 0` for `L.hermitianForm` and the multiplier `sigmaSign L` is not even. -/
 lemma not_even_of_mem_thetaSpace (hf : f ∈ L.hermitianForm.thetaSpace (sigmaSign L))
@@ -564,8 +563,8 @@ lemma sigma_add_mul_sigma_sub {u v : ℂ} (hu : u ∉ L.lattice) (hv : v ∉ L.l
   have at_u : a * (℘[L] u * L.σ u ^ 2) + b * L.σ u ^ 2 = L.σ (u + v) * L.σ (u - v) := by
     simpa [weierstrassPMulSq_of_notMem hu] using congrFun hab u
   have b_eq : b = -a * ℘[L] v :=
-    mul_right_cancel₀ (pow_ne_zero 2 (mt sigma_eq_zero_iff.1 hv)) (by linear_combination at_v)
-  linear_combination -at_u + L.σ u ^ 2 * b_eq + L.σ u ^ 2 * (℘[L] u - ℘[L] v) * at_zero
+    mul_right_cancel₀ (pow_ne_zero 2 (mt sigma_eq_zero_iff.1 hv)) (by grind)
+  grind
 
 end New
 
@@ -592,8 +591,8 @@ lemma PeriodPair.exists_weierstrassP_eq_of_cubic (L : PeriodPair) (x y : ℂ)
   obtain ⟨z, hz, h_wp⟩ := L.exists_weierstrassP_eq x
   have h_sq : ℘'[L] z ^ 2 = y ^ 2 := by rw [L.derivWeierstrassP_sq z hz, h_wp, h_cubic]
   rcases sq_eq_sq_iff_eq_or_eq_neg.1 h_sq with h_pos | h_neg
-  · exact ⟨z, hz, h_wp, h_pos⟩
-  · exact ⟨-z, by simpa, by simpa, by simp [h_neg]⟩
+  · grind
+  · exact ⟨-z, by simp_all, by simp_all, by simp [h_neg]⟩
 
 @[fun_prop]
 lemma New.analyticAt_weierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
@@ -616,8 +615,7 @@ lemma New.sigma_two_mul (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     EqOn.deriv (fun v hv ↦ sigma_add_mul_sigma_sub hz hv) L.isClosed_lattice.isOpen_compl hz
   have key : -L.σ (z + z) = ℘'[L] z * (L.σ z ^ 2 * L.σ z ^ 2) := by
     simpa (disch := fun_prop) [deriv_comp_const_sub] using h_deriv
-  rw [two_mul]
-  linear_combination -key
+  grind
 
 /-! The zeros of the Weierstrass derivative are the points whose double lies in the lattice,
 by `PeriodPair.derivWeierstrassP_eq_zero_iff`. -/
@@ -740,7 +738,7 @@ lemma area_eq_norm_sq_mul_abs_im (L : PeriodPair) :
   have hω₂ : normSq L.ω₂ ≠ 0 := normSq_eq_zero.not.2 (L.indep.ne_zero 1)
   have h_im : -((starRingEnd ℂ) L.ω₁ * L.ω₂).im = normSq L.ω₂ * (L.ω₁ * L.ω₂⁻¹).im := by
     simp only [mul_im, conj_re, conj_im, inv_re, inv_im]
-    field
+    grind
   rw [area, ← abs_neg, h_im, abs_mul, abs_of_nonneg (normSq_nonneg L.ω₂), normSq_eq_norm_sq]
 
 /-- Every period lattice is a(ℤτ + ℤ) with a ≠ 0 and τ in the upper half plane: e enumerates it by
@@ -755,7 +753,7 @@ lemma exists_lattice_eq_mul_tau (L : PeriodPair) :
   obtain ⟨k, hk⟩ : ∃ k : ℤˣ, |(L.ω₁ * L.ω₂⁻¹).im| = ((k : ℤˣ) * L.ω₁ * L.ω₂⁻¹).im := by
     obtain h_pos | h_neg := abs_choice (L.ω₁ * L.ω₂⁻¹).im
     · exact ⟨1, by simpa using h_pos⟩
-    · exact ⟨-1, by simpa [add_comm] using h_neg⟩
+    · exact ⟨-1, by simp_all⟩
   let ratio : ℂ := (k : ℤˣ) * L.ω₁ * L.ω₂⁻¹
   have h_area : L.area = ‖L.ω₂‖ ^ 2 * ratio.im := by rw [area_eq_norm_sq_mul_abs_im, hk]
   have h_im : 0 < ratio.im :=

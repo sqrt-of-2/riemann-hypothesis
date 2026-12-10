@@ -576,7 +576,7 @@ theorem besselLength_le_of_dual (hM : 1 ≤ M) (V : ℕ → EuclideanSpace ℂ �
       -- expand in the frame at `y`: terms after `a` vanish by unitriangularity, earlier by `h_dual`
       rw [← h_frame, frameVector_eq_sum a (inv_mem hu), inv_mul_cancel_left, map_sum, inner_sum,
         sum_eq_single a]
-      · simp (disch := omega) [frameMatrix_unitriangular (inv_mem hu) a a le_rfl, hV_frame, h_dual]
+      · simp (disch := lia) [frameMatrix_unitriangular (inv_mem hu) a a le_rfl, hV_frame, h_dual]
       · intro b _ hb
         obtain _ | hab := hb.lt_or_gt
         · simp (disch := omega) [inner_smul_right, hV_frame, h_dual, ite_eq_right]
@@ -642,11 +642,7 @@ lemma fromBlocks_scaleAt_mul_eq_one {a a' c c' : R} (ha : a * a' = 1) (hc : c * 
   rw [fromBlocks_multiply, ← fromBlocks_one]
   simp only [Matrix.mul_zero, Matrix.zero_mul, zero_add, add_zero, mul_one]
   congr 1
-  · ext i j
-    by_cases hij : i = j
-    · subst j
-      by_cases hi : i = 𝔰.k₀ <;> simp [scaleAt, hi, ha]
-    · simp [scaleAt, hij]
+  · simp_all
   · ext i j
     by_cases hj : j = 𝔰.k₀ <;> simp [scaleAt, hj, hc]
 

@@ -302,7 +302,7 @@ lemma exists_map_extClass_comp {S T : ShortComplex (AbFunctor C)} (hS : S.ShortE
   refine ⟨z₁ ≫ β, fun A s w ⟨t, ht, hw⟩ ↦ ?_, ?_⟩
   · obtain rfl : t = z₁.app A s := ConcreteCategory.injective_of_mono_of_preservesPullback _
       (ht.trans (ConcreteCategory.congr_hom (NatTrans.congr_app hz₁ A) s).symm)
-    exact hw.symm
+    simp_all
   · simp [← comp_assoc_of_third_deg_zero,
       ← hS.extClass_naturality hT ⟨z₁, γ, y, hz₁, h_comm.symm⟩, H.push]
 
@@ -597,7 +597,10 @@ def IsCover : Prop := IsCohomEquiv F (freeAb.map (Subfunctor.range p).ι)
 lemma IsPointwiseSurjective.isCover {F : AbFunctor D} (hp : IsPointwiseSurjective p) :
     IsCover F p := by
   -- `range p` is all of `Y`, so its inclusion is an isomorphism
-  have : IsIso (range p).ι := (range p).eq_top_iff_isIso.1 (by aesop : range p = ⊤)
+  have : IsIso (range p).ι := (range p).eq_top_iff_isIso.1 (by
+    ext x x_1 : 3
+    simp_all only [range_obj, Set.mem_range, top_obj, Set.mem_univ, iff_true]
+    apply hp : range p = ⊤)
   exact .of_isIso _
 
 end CechDescent
@@ -645,9 +648,9 @@ lemma isPullback_iff :
   · obtain ⟨z, hv, hq⟩ := (h B).2.2 x w hx
     exact ⟨z, ⟨hq, hv⟩, fun z' ⟨hq', hv'⟩ ↦ (h B).2.1 z' z (hv'.trans hv.symm) (hq'.trans hq.symm)⟩
   · obtain ⟨z, _, huniq⟩ := hu B (q B z₁) (v B z₁) (hc B z₁)
-    exact (huniq z₁ ⟨rfl, rfl⟩).trans (huniq z₂ ⟨hq.symm, hv.symm⟩).symm
+    simp_all
   · obtain ⟨z, ⟨hq, hv⟩, _⟩ := hu B w x hx
-    exact ⟨z, hv, hq⟩
+    grind
 
 /-- The preimage of a subfunctor, with its two natural maps, is a pullback of the inclusion. -/
 lemma isPullback_subfunctor_preimage.{w} {D : Type*} [Category D] {X Z : D ⥤ Type w}

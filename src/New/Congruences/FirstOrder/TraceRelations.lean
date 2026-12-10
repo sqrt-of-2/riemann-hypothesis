@@ -193,21 +193,17 @@ lemma mul_padicValNat_add_le_add_denominatorError {t' h k nTest nDetect : ℕ} (
     _ ≤ D.t * (2 * (2 * (k + nTest)) * (D.halfGap * h)) +
         (k + nTest + 1) * (D.halfGap * h) := by
       gcongr
-      exact k.le_add_right nTest
+      simp
     _ = (4 * D.t + 1) * ((k + nTest) * (D.halfGap * h)) + D.halfGap * h := by ring
     _ ≤ (4 * D.t + 1) * (D.halfGap ^ 22 * v) + D.halfGap * v := by grw [h_points, h_le]
     _ = _ := by ring
   calc
     _ = t' * odd + t' * tame + 2 * v +
-        (t' * (2 * nDetect * (D.halfGap * h)) + (k + 1) * (D.halfGap * h) : ℕ) := by
-      push_cast
-      ring
+        (t' * (2 * nDetect * (D.halfGap * h)) + (k + 1) * (D.halfGap * h) : ℕ) := by grind
     _ ≤ t' * odd + t' * (2 * ram + 8 * D.f * v) + 2 * v +
         (((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * v : ℕ) := by gcongr
     _ = 2 * t' * ram + (t' * odd + 8 * D.f * t' * v + 2 * v +
-        ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * v) := by
-      push_cast
-      ring
+        ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * v) := by grind
     _ ≤ _ := by gcongr
 
 end Constants
@@ -242,7 +238,7 @@ lemma ribetCocycles.mem_selmerModule [Fintype Y] {u : Y → AbsGal D →* Matrix
     have h_pair : ((fun x ↦ u x g' - 1) + b ^ k • 0, z g') =
         ((fun x ↦ u x g - 1) + b ^ k • v, z g) :=
       congrArg Subtype.val (h_inj (a₁ := ⟨_, hW g' 0⟩) (a₂ := ⟨_, hW g v⟩) h_eq)
-    exact congrArg Prod.snd h_pair
+    simp_all
   have h_coc : ∀ g g' : AbsGal D, z (g * g') = z g + ρ g • z g' :=
     mem_obeying_cocycleRelations.1 hz.1
   refine mem_selmerModule_iff.2 ⟨h_coc, fun g hg ↦ apply_eq_zero hz (h_unr g hg), hzL, ?_⟩
@@ -533,10 +529,8 @@ lemma exists_blockDiagonal_lattices {u : Y → GalRep ℓ D.E n} {𝓧 : Set Y}
     exists_blockDiagonal_lattice (hu x) (h_trace x) (hR₀ x) (hψ' x) (h_span x) ϵ
   choose v' hv' using h_lat
   refine ⟨fun x ↦ if hx : x ∈ 𝓧 then v ⟨x, hx⟩ else v' ⟨x, hx⟩, fun x ↦ ?_,
-    by simpa using hv_block⟩
-  by_cases hx : x ∈ 𝓧
-  · simpa [hx] using hv ⟨x, hx⟩
-  · simpa [hx] using hv' ⟨x, hx⟩
+    by grind⟩
+  grind
 
 section Model
 
@@ -567,7 +561,7 @@ lemma IsTwistedLattice.twistRep_eq_one_of_mem_inertiaAbove [PadicIso ℓ]
   obtain ⟨v, hv, hg⟩ := hg
   rw [h_model.twistRep_apply_eq_of_eq_one (hψ.eq_one_of_mem_inertiaAbove g ⟨v, mt .inr hv, hg⟩)]
   exact h_model.isLatticeIn.eq_one
-    (h_summand.eq_one_of_mem_inertiaAbove g ⟨v, by simpa using mt .inl hv, hg⟩)
+    (h_summand.eq_one_of_mem_inertiaAbove g ⟨v, by grind, hg⟩)
 
 end Model
 
@@ -647,14 +641,14 @@ lemma hasTriangleCost_of_isCharacterCocycle [Fintype Y] [Fintype K] [LinearOrder
       (.conjClosure Q ∪ (Set.range w).conjClosure) ⊆
       placesDividing D.E ℓ ∪ (Set.range w).conjClosure ∪ (Set.range q).conjClosure := by
     rintro v ((hv | hv) | hv | hv)
-    · exact .inl (.inl hv)
+    · simp_all
     · exact (hq_cover (.inl hv)).imp_left .inl
     · exact (hq_cover (.inr hv)).imp_left .inl
-    · exact .inl (.inr hv)
+    · simp_all
   have h_obey : Z ≤ ribetCocycles u (tateTwist ℓ D.E O e) (ℓ ^ ν) := fun z hz ↦ (hZ z hz).1
   have h_tame : ∀ z ∈ Z, ∀ k : W × Bool, z (withConjInv δ k) = 0 := fun z hz ↦ by
     obtain ⟨-, h_vanish, -⟩ := hZ z hz
-    exact h_vanish
+    simp_all
   -- A member of `Z` that is unramified off `ℓ` vanishes at `γ`, so `(χ g₀ - 1) z(g₀) = 0`.
   have h_g₀ : ∀ z ∈ Z,
       z ∈ selmerModule (tateTwist ℓ D.E O e) (placesDividing D.E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)) →
@@ -885,7 +879,7 @@ lemma eventually_exists_inClass_sum_dualDefect_le
   have h_jump_from (v : placesDividing D.E ℓ) (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (a : ℤ) (ha : a ∈ U v γ) :
       ∃ i : Option (Fin t), jump (L v i).ρ γ a ≠ 0 := by
     obtain ⟨g, rfl, ha'⟩ : ∃ g : Gp ℓ, coefficientEmbedding O g = γ ∧ a ∈ J' (σ v g) :=
-      ⟨_, surjInv_eq coefficientEmbedding_surjective γ, by simpa [U] using ha⟩
+      ⟨_, surjInv_eq coefficientEmbedding_surjective γ, by grind⟩
     have h_jump : jump (localLattice (u π) v).ρ (coefficientEmbedding O g) a ≠ 0 :=
       ((hu v π).1 g a).trans_ne (by simpa using ha')
     exact exists_jump_of_jointly_injective (fun i ↦ (hL v i).isPotentiallyCrystalline)
@@ -985,13 +979,7 @@ lemma exists_tame_relations {ψ : AbsGal D →* PadicAlgCl ℓ}
   refine ⟨Q ⊕ M, inferInstance, q, δ, o, hq, ?_, fun k x ↦ ?_, ?_⟩
   · have h_range : Set.range q = ↑Q ∪ placesAboveM D \ placesDividing D.E ℓ :=
       Set.ext (by simp [q, M])
-    rw [h_range]
-    rintro v (hv | hv | hv)
-    · by_cases hvℓ : v ∈ placesDividing D.E ℓ
-      · exact .inl hvℓ
-      · exact .inr (.inl (.inr ⟨hv, hvℓ⟩))
-    · exact .inr (.inl (.inl hv))
-    · exact .inr (.inr (.inl hv))
+    grind
   · -- it suffices to check the relation on `u x`, which is the image of `u' x` under `F`
     obtain ⟨F, hF_inj : Function.Injective F, hF : ∀ g : AbsGal D, F (u' x g) = u x g, -⟩ :=
       (hu' x).exists_algHom
@@ -1007,7 +995,7 @@ lemma exists_tame_relations {ψ : AbsGal D →* PadicAlgCl ℓ}
     · -- above `p₀ p₁` the order divides `N`
       have h_pow : (u x (withConjInv δ (.inr j, b))).val ^ D.chosenGroupOrder = 1 :=
         pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove hc (h_type x)
-          (h_inertia _ (by simpa [q] using hM j))
+          (h_inertia _ (by grind))
       simpa [o, hF, geom_sum_mul, sub_eq_zero] using h_pow
   · have h_card : (#M : ℝ≥0∞) ≤ 4 * D.f :=
       mod_cast card_le_of_subset_placesAboveM D (T := M) (by simp [M])

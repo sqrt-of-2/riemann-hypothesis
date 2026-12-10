@@ -210,7 +210,7 @@ lemma mem_levelSpace_proIwahori (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (
       (D.lineRep Q j k).val y = y) :
     y.val ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori := by
   rintro ⟨g, hg_iw⟩
-  have hg : g ∈ blockParahoric (min 1) := proIwahori_le_blockParahoric (by omega) hg_iw
+  have hg : g ∈ blockParahoric (min 1) := proIwahori_le_blockParahoric (by lia) hg_iw
   obtain ⟨det_one, entry_one⟩ :=
     det_firstEntry_reduceGL_eq_one_of_mem_proIwahori (g := ⟨g, hg.1⟩) hg_iw
   have fixed : localFormRep V κ (Q.apart.star_ne j j) g y = y :=
@@ -256,8 +256,7 @@ lemma mem_parahoricEigenspace_det (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![]
     (residueRep_mulSingle hQ ⟨k, hk.1⟩ y).symm
   have det_eq : Matrix.GeneralLinearGroup.det (reduceGL ⟨k, hk.1⟩) = residueUnit k.val.det :=
     det_reduceGL ⟨k, hk.1⟩
-  rw [h_red, hy, MonoidHom.comp_apply, det_eq]
-  simp
+  simp_all
 
 end Parahoric
 

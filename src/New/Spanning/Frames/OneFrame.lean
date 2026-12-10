@@ -215,7 +215,7 @@ lemma weightedSquareIntegral_le_weightedSquareIntegral_zero (hk : F.IsPairingKer
     (hl : l ≤ 𝔰.n) :
     F.weightedSquareIntegral l k x ≤ F.weightedSquareIntegral 0 k x := by
   induction l with
-  | zero => rfl
+  | zero => simp
   | succ l ih => grw [← ih (by lia), hk.weightedSquareIntegral_eq_add_succ (l := l) (by lia),
     ← le_add_self]
 
@@ -340,8 +340,7 @@ theorem lintegral_weightedSquareIntegral_le_of_lintegral_le {k : T.G → T.G →
           ≤ l * c + (c + ∫⁻ x, F.weightedSquareIntegral (l + 1) k x ∂μ) := by
             simp only [hK.weightedSquareIntegral_eq_add_succ hl']
             grw [lintegral_add_left (by fun_prop), h_term hjl hl']
-        _ = (l + 1 : ℕ) * c + ∫⁻ x, F.weightedSquareIntegral (l + 1) k x ∂μ := by
-            rw [Nat.cast_succ, add_one_mul, add_assoc]
+        _ = (l + 1 : ℕ) * c + ∫⁻ x, F.weightedSquareIntegral (l + 1) k x ∂μ := by grind
         _ ≤ 𝔰.n * c := ih (by lia)
   exact le_add_self.trans (h_partial j le_rfl hj.step)
 
@@ -474,7 +473,7 @@ lemma Gauge.lintegral_cutSquare_le {k : T.G → T.G → ℂ} {d : T.G} {l : ℕ}
     calc ∫⁻ n : T.G, Γ.cutSquare k l g (n * y) ∂heisenbergMeasure l
         ≤ ∫⁻ n : T.G, ∞ * Γ.closeMass l g (n * y) ∂heisenbergMeasure l :=
           lintegral_mono fun n ↦ inf_le_left
-      _ = 0 := by rw [lintegral_const_mul _ h_meas, h_zero, mul_zero]
+      _ = 0 := by simp_all
       _ ≤ _ := zero_le
   -- Otherwise the truncation on the right does nothing: by `closeMass_mul_mul` the mass of the
   -- position ball is the same at `σ g`, `σ y`.
@@ -643,7 +642,7 @@ theorem Gauge.lintegral_weightedSquare_le [F.groupMeasure.IsHaarMeasure]
     by_cases h_closeMass : Γ.closeMass l g y = 0
     · -- Almost no `ν` has `g⁻¹ ν y` in `Γ.positionsOfSize`, so the integral of the weight vanishes.
       rw [lintegral_congr_of_ae_imp ((lintegral_eq_zero_iff (by fun_prop)).1 h_closeMass)
-        (g := fun _ ↦ 0) (by simp +contextual)]
+        (g := fun _ ↦ 0) (by simp)]
       simp
     · have h_near : F.IsNear l g := (hK.isNear_of_partialCorrelation_ne_zero h_up).anti l.le_succ
       rw [cutSquare, top_mul h_closeMass, top_inf_eq]
@@ -690,7 +689,7 @@ lemma PlaceData.headDensity_sq_mul_eq_modulus (F : PlaceData ι T m) (p q : ℕ 
     simp only [ofMul_mul, ofMul_pow, ofMul_inv, ofMul_div]
     module
   rw [h_exp, pow_right_comm, h_sqrt, mul_pow, h_sqrt, ← h_units]
-  simp only [Units.val_mul, Units.val_pow_eq_pow_val, map_mul, map_pow]
+  simp
 
 /-- Let `T` be a form over a coefficient ring `A` with group `T.G`, let `Γ`, `Γ'` be gauges for
 the place datum `F`, let `j : ℕ`, let `p`, `q : ℕ → Aˣ` be sequences of units of `A`, and let `W`

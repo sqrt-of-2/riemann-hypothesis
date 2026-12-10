@@ -80,7 +80,7 @@ lemma New.Exchange.exists_unitary_mulVec_eq_single {i : n} (hs_pos : s i = 1) {x
     simp [signMatrix, hs_pos]
   obtain ⟨u, hu⟩ := witt_vec ⟨.I, by simp⟩ hs_herm IsHermitianInvolution.isUnit
     (fun h ↦ by simp [h] at x_length) ((basisFun ℂ n).ne_zero i) (x_length.trans i_length.symm)
-  exact ⟨u, v, by simpa [mulVec_mulVec] using hu⟩
+  exact ⟨u, v, by simp_all⟩
 
 /-- Let `s` have `card b` more negative signs than `t`, and let the positive basis vector `i` be in
 the span of the columns of `x`. There is a unit vector `r`, supported on the negative signs of `s`,
@@ -280,7 +280,7 @@ lemma New.Exchange.eq_zero_of_stabilizer_fixes_polyVector {τ : InfinitePlace E}
   have hz (j : a) (hj : t j = -1) : ∑ k : n, conj (r k) * z (τ, k, j) = 0 := by
     simpa [dotProduct] using congrArg conj (r_z j hj)
   refine eval_eq_zero_of_rotation_fixed hμ r_supp r_unit (fun c c_mem δ hc ↦ ?_) hz
-  exact h_fixed c c_mem (by rw [hc, rotation_fixes])
+  simp_all
 
 /-- An element `c` of the maximal compact subgroup, placed at `τ`, maps the Fock vector of a
 homogeneous polynomial of degree `d` to the Fock vector of another such polynomial. -/
@@ -399,7 +399,7 @@ lemma New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero {s : n → ℤˣ} 
         · simp [p, h_ne]
       · have hp_fin : (G.adeleMatrix p).map Prod.snd = 1 := by ext; simp [p, w, mul_assoc]
         exact (congrArg (· * x'.map Prod.snd) hp_fin).trans (Matrix.one_mul _)
-    have hpC : (⟨p, hpS⟩ : S) ∈ C := ⟨(mulSingle τ c, 1), ⟨by simpa, by simp⟩, rfl⟩
+    have hpC : (⟨p, hpS⟩ : S) ∈ C := ⟨(mulSingle τ c, 1), ⟨by simp_all, by simp⟩, rfl⟩
     -- the integral is unchanged when `c'` is replaced by `c' * p`
     have h_translate (f' : 𝒮 (Z.hom Y)) :
         ∫ c' : C, A (c' * ⟨⟨p, hpS⟩, hpC⟩) f' ∂κ = ∫ c' : C, A c' f' ∂κ :=
@@ -410,7 +410,7 @@ lemma New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero {s : n → ℤˣ} 
     Space.map_eq_zero_of_map_integrated_eq_zero (Z.hom Y) (Space.projOn_empty _ φ) fun P y _ ↦
       DFunLike.congr_fun (h_fock_zero ((Z.hom Y).finHeisenbergOp y (Z.hom Y).vacElem))
         (polyVector _ P)
-  simpa [h_apply, A] using h_zero
+  grind
 
 variable [DecidableEq b]
 

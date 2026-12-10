@@ -144,7 +144,14 @@ lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
   -- `diagGL c₀` and `diagGL c₁` are the matrices of `partialHecke_dual` for `m = 0` and `m = 1`
   let c₀ (_ : Fin N) : (LocField w)ˣ := ϖ⁻¹
   let c₁ (i : Fin N) : (LocField w)ˣ := if i = 0 then 1 else ϖ⁻¹
-  have single_eq : mulSingle 0 ϖ = c₀⁻¹ * c₁ := by aesop
+  have single_eq : mulSingle 0 ϖ = c₀⁻¹ * c₁ := by
+    subst h_sum
+    simp_all only [Int.reduceNeg, mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall,
+      MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
+      invTransposeGL_mem_intGL, SetLike.coe_mem, implies_true, ρ', c₀, c₁]
+    ext x_1 : 3
+    simp_all only [Int.reduceNeg, Pi.mul_apply, Pi.inv_apply, inv_inv, mul_ite, mul_one, mul_inv_cancel]
+    grind
   have dual₀ (i : ℕ) {j : ℕ} (h_sum : 0 + (i + j) = N) :
       partialHecke ρ' 0 j x = ρ.ρ (diagGL c₀) (partialHecke ρ.ρ 0 i x) := by
     simpa [ρ', c₀] using partialHecke_dual hϖ hx i h_sum
@@ -183,7 +190,7 @@ lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
     Units.ext (Matrix.diagonal_transpose _)
   -- `partialHecke ρ.ρ 1 i x` is fixed by `proIwahori`, so the mean leaves it unchanged
   have h_fixed : compactMean ρ.ρ proIwahori (partialHecke ρ.ρ 1 i x) = partialHecke ρ.ρ 1 i x :=
-    compactMean_eq_self _ (levelSpace_anti (proIwahori_le_blockParahoric fun _ _ h ↦ by omega)
+    compactMean_eq_self _ (levelSpace_anti (proIwahori_le_blockParahoric fun _ _ h ↦ by lia)
       (partialHecke_mem_levelSpace hx))
   simpa [φ, ρ', single_eq, inv_diag, h_fixed] using h_count
 
@@ -303,10 +310,10 @@ lemma New.Patching.chain_lemma (hB : IsUnitary ρ.ρ B)
   let T (j : ℕ) : ρ := partialHecke ρ.ρ 1 j x
   have avg_T (j : ℕ) : compactMean ρ.ρ proIwahori (T j) = T j :=
     compactMean_eq_self _
-      (levelSpace_anti (proIwahori_le_blockParahoric fun _ _ h ↦ by omega)
+      (levelSpace_anti (proIwahori_le_blockParahoric fun _ _ h ↦ by lia)
         (partialHecke_mem_levelSpace hx))
   have T_zero : T 0 = x := partialHecke_zero_right hx
-  have avg_x : compactMean ρ.ρ proIwahori x = x := by simpa only [T_zero] using avg_T 0
+  have avg_x : compactMean ρ.ρ proIwahori x = x := by grind
   have adj (g : (LocField w)ˣ) (y z : ρ) : B (u g⁻¹ y) z = B y (u g z) := by
     simp [u, mulSingle_inv, hB.adjoint_eq_inv, hB.compactMean_adjoint]
   -- The count of hyperplanes (row `0`, tested by the mean) is the recursion for `U`.
@@ -364,7 +371,7 @@ lemma le_norm_sq_of_isRoot_of_not_isRoot_mul (hx_ne : x ≠ 0) (hP_eq : P = heck
     (hqc : ¬P.IsRoot (w.q * c)) :
     (w.q : ℝ) ^ N / w.q ^ 2 ≤ ‖c‖ ^ 2 := by
   obtain ⟨h_bound, -⟩ := chain_lemma hB hx hx_ne hP_eq ht (v_uniformizer w)
-  exact h_bound c hc hqc
+  simp_all
 
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Let x be a spherical Hecke eigenvector, with eigenvalues t_j, in a unitary representation of

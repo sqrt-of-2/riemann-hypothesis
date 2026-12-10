@@ -69,7 +69,7 @@ lemma norm_jet_le_one_of_pderiv_mem {p : ℕ} [Fact p.Prime] {X : Type*}
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hQ hF) (hQ' hF))
   | mul_X Q x hQ =>
     rw [map_mul, MvPolynomial.map_X, jetPairing_mul_X]
-    exact hQ (h_deriv F hF x)
+    simp_all
 
 namespace CMLattice
 

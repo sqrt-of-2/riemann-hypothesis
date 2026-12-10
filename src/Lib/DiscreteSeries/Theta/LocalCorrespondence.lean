@@ -160,7 +160,7 @@ theorem IsLayering.polarization_prod_det (H : IsLayering T l ν ρ κ) {P : MvPo
     · -- row `a` is missing, so by `H.closed` row `b` is missing too or has the wrong sign
       have h_wrong_sign : ρ t i = b → T.globalSign * ε b * ε' (κ t i) ≠ s := fun hb hs ↦ hab.elim
         (fun h_eq ↦ ha ⟨i, hb.trans h_eq.symm⟩) fun h_out ↦
-          ha (H.closed t i a (by rw [hb, hε]) (by simpa [hb, hs, pairSign, mul_sub] using h_out))
+          ha (H.closed t i a (by simp_all) (by simpa [hb, hs, pairSign, mul_sub] using h_out))
       simp +contextual [D, pairSign, Pi.single_apply, ite_and, not_exists.1 ha, h_col_sign,
         h_wrong_sign]
   simpa [D, hP, FockDualPair.polarization, -sum_boole] using
@@ -197,7 +197,7 @@ theorem IsLayering.isKHighest_and_isTermwiseHarmonic (H : IsLayering T l ν ρ �
     simp [← sum_sub_distrib, sum_filter, h_sign, ite_and, -sum_boole, H.weight_eq, ← C_mul',
       ← add_mul, add_comm]
   · -- raising operators: `a ≠ b`, so both counts vanish
-    have hne : a ≠ b := fun h ↦ hl.ne (by rw [h])
+    have hne : a ≠ b := fun h ↦ hl.ne (by simp_all)
     simp +contextual [oscRows_E_eq_polarization_sub hε, hne, hne.symm, ite_and,
       H.polarization_prod_det hP a b 1 hε (.inr (by simpa using hl)),
       H.polarization_prod_det hP b a (-1) hε.symm (.inr (by simpa using hl))]
@@ -210,7 +210,7 @@ theorem IsLayering.isKHighest_and_isTermwiseHarmonic (H : IsLayering T l ν ρ �
     · obtain ⟨t, i, j, h_eq⟩ := h_occurs
       rw [pderiv_comm, h_absent (c, a) fun u k m h_eq' ↦ hε (by grind [H.sign_eq u t k i m j]),
         map_zero]
-    · rw [h_absent (c, b) fun t i j h_eq ↦ h_occurs ⟨t, i, j, h_eq⟩, map_zero]
+    · grind
 
 /-- Let `(ρ, κ)` be layers of weight `ν` for the rows and `(κ, ρ)` layers of weight `ν'` for the
 columns. Then the product over `t` of the minors of the variables with rows `ρ t` and columns `κ t`
@@ -261,12 +261,12 @@ theorem IsMatch.exists_isMatchedPair_of_relWeight_ne_zero (hm : IsMatch T l l') 
     ∃ c : C, T.IsMatchedPair l l' r c ∧ T.varSign (r, c) = (T.relWeight l r).sign := by
   obtain ⟨c, h_pair⟩ | h_free := hm.left r
   · have h_sign := hm.sign_mul_relWeight_nonneg r (T.varSign (r, c))
-      (by linarith [h_pair.right, neg_le_abs (Fintype.card R - Fintype.card C : ℤ)])
+      (by grind)
     refine ⟨c, h_pair, ?_⟩
     rcases Int.units_eq_one_or (T.varSign (r, c)) with h | h <;> grind [Units.val_neg, val_one]
   · -- an unmatched row has weight both `≥ 0` and `≤ 0`
     have hf := abs_lt.1 h_free
-    have h1 := hm.sign_mul_relWeight_nonneg r 1 (by grind [val_one])
+    have := hm.sign_mul_relWeight_nonneg r 1 (by simp_all)
     have h2 := hm.sign_mul_relWeight_nonneg r (-1) (by grind [Units.val_neg, val_one])
     grind [Units.val_neg, val_one]
 
@@ -286,7 +286,7 @@ theorem IsMatch.exists_isMatchedPair_of_outer (hm : IsMatch T l l') {r r' : R} {
   obtain rfl : c₀ = c := hm.col_eq_of_isMatchedPair h_pair₀ h_pair
   -- By `h_dom` the weight moves in the direction of its sign.
   have h_mono : T.varSign (r, c₀) * T.relWeight l r ≤ T.varSign (r, c₀) * T.relWeight l r' := by
-    grind [h_dom r r', h_dom r' r]
+    grind
   have h_same_sign : (T.relWeight l r').sign = (T.relWeight l r).sign := by grind
   obtain ⟨c', h_pair', h_sign'⟩ :=
     hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r') (by grind)
@@ -507,9 +507,9 @@ theorem New.IsMatch.centeredParam_lt_or_lt (hm : IsMatch T l l') {a b : R} (h_le
   · -- Row `a` is matched: its centred parameter, times the sign of the variable, is large.
     rcases int_unit_val_eq_one_or_neg_one (T.varSign (a, c)) with h_sign | h_sign <;>
       rw [h_sign] at h_large
-    · exact .inr (by linarith)
-    · exact .inl (by linarith)
-  · exact .inr (by linarith [(abs_lt.1 h_free).1])
+    · grind
+    · grind
+  · grind
 
 /-- If `G` does not contain all polynomials of degree at most `j`, then some nonzero one of them is
 orthogonal to those in `G` for the Fischer inner product. -/
@@ -518,7 +518,7 @@ theorem New.Fischer.perpInDegree_ne_bot [Fintype ι] {j : ℤ} {G : Submodule �
   intro h_bot
   have h_split : polyDegreeLE j ⊓ G ⊔ perpInDegree j G = polyDegreeLE j :=
     sup_orthogonal_inf_of_hasOrthogonalProjection inf_le_left
-  exact hj (by simpa [h_bot] using h_split)
+  simp_all
 
 /-- Let `Q` be highest of the weight `Λ` of the lowest `K`-type for the rows and harmonic for the
 columns (each `T.swap.fockLaplacian c d` with `ε' c ≠ ε' d` kills `Q`). If `s` times the centred
@@ -743,7 +743,7 @@ theorem integratedRep_integratedRep_eq_self (hp : OscillatorPair T π π') [None
   have h_casimir' : proj (T.swap.oscRows.casimirK 1 Φ) = (l'.casimirValue : ℂ) • proj Φ := by
     rw [centeredCasimir_apply _ _ highest'.1, map_add, map_sub, map_smul, map_smul,
       ← hΦ.hasGap_column.casimirValue_sub_center, add_smul, sub_smul] at h_second
-    exact sub_left_injective (add_right_cancel h_second)
+    simp_all
   exact integratedRep_fix_of_isKHighest (ι := proj) (hΦ.swap.hasLargeGap le_rfl)
     hp.column_rep.unitary_rep (hp.isDerivedAction_integratedRep hΦ) hf highest' h_casimir' le_rfl
     h_repro

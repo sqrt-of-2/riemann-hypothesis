@@ -201,9 +201,7 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_plane {k : ℕ} {W : Space E n s} 
     ThetaLargeVanishesOnDetVectors 𝔠 k W V σ := by
   classical
   intro c F y hy g
-  have hμ (w : InfinitePlace E) : μ w = k + ((μ w - k).toNat : ℕ) := by
-    have h_le := hk_le w
-    omega
+  have hμ (w : InfinitePlace E) : μ w = k + ((μ w - k).toNat : ℕ) := by grind
   -- The sign of `rk V - rk W / 2` decides on which side of the summation formula on the line the
   -- cone is formed.
   obtain ⟨β, z, hz⟩ : ∃ (β : Bool) (z : ℕ),
@@ -227,7 +225,7 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_plane {k : ℕ} {W : Space E n s} 
     simp only [planeConstantTerm, h_zero c' (liftFrame A X F) _ h_int, integral_zero]
   have hγ_ne : γ ≠ 0 :=
     norm_pos_iff.1 ((mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm)
-  exact (mul_eq_zero.1 (h_const.symm.trans h_left)).resolve_left hγ_ne
+  grind
 
 /-- Descent along any positive number `j` of hyperbolic planes `H`. Let the hermitian space `W'`
 have the rank and number of negative signs of `W ⊕ H ^ j`, and let `V'` have the number of negative
@@ -252,10 +250,10 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_planes {k : ℕ} {W' : Space E n' 
     have h_card_W : card b + card r = card n := card_sum.symm.trans (card_congr σ)
     have h_card_W' : card b + card r' = card n' := card_sum.symm.trans (card_congr σ')
     obtain ⟨W₁, A, _⟩ := exists_isBaseAdapted Unit W s' (by simp [h_rank]) (by simp [h_negCount_W])
-    have h_rank_V : card r' = card r + 2 := by omega
+    have h_rank_V : card r' = card r + 2 := by lia
     obtain ⟨V₁, X, _⟩ :=
       exists_isBaseAdapted Unit V t' (by simp [h_rank_V]) (by simp [h_negCount_V])
-    exact (h_zero.congr_spaces W₁ V₁).of_add_plane A X σ ⟨_, h_card⟩ hk_le (by omega)
+    exact (h_zero.congr_spaces W₁ V₁).of_add_plane A X σ ⟨_, h_card⟩ hk_le (by lia)
   | succ j _ ih =>
     -- Descend to `(H ⊕ W, H ⊕ V)`, then remove the last plane.
     have h_card_σ : card (b ⊕ r) = card n := card_congr σ

@@ -239,8 +239,8 @@ lemma exists_theta_flipCoords_map_eq_mul
   obtain ⟨z, hz, hθ⟩ :=
     (flipCoords hc ht).exists_theta_omega_map (V.hom W) (W.hom V') 1 h_ratVectors
   have hz_ne : z ≠ 0 := fun hz_zero ↦ by simp [hz_zero] at hz
-  refine ⟨z⁻¹, by rw [norm_inv, hz, inv_one], fun f ↦ ?_⟩
-  simpa [eq_inv_mul_iff_mul_eq₀ hz_ne] using (hθ f).symm
+  refine ⟨z⁻¹, by simp_all, fun f ↦ ?_⟩
+  simp_all
 
 /-- The adjoint moves a datum to the conjugate places. Let `A` be a set of finite places disjoint
 from its conjugate and `Ψ` a Schwartz–Bruhat function above `A`. Transport by `New.flipCoords`
@@ -254,9 +254,7 @@ lemma flipCoords_map_schrodingerOp {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
           (W.hom V').vacElem := by
   have h_apply (y : a × n → 𝔸f E) :
       (flipCoords (s := s) hc ht).finEquiv y = matrixToVec ((c : 𝔸f E) • (vecToMatrix y)ᴴ) := rfl
-  have hA_star : (star ⁻¹' A).IsConjDisjoint := by
-    open scoped Pointwise in
-    simpa [Set.IsConjDisjoint, Set.preimage_preimage] using Disjoint.symm hA
+  have hA_star : (star ⁻¹' A).IsConjDisjoint := by grind
   -- The finite part carries the part at the conjugate of a set of places to the part at that set.
   have h_idem (B : Set (FinPlace E)) (y : a × n → 𝔸f E) :
       (flipCoords (s := s) hc ht).finEquiv (idem (star ⁻¹' B) • y) =
@@ -266,7 +264,7 @@ lemma flipCoords_map_schrodingerOp {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   have h_conjClosure : (star ⁻¹' A).conjClosure = star ⁻¹' A.conjClosure := by
     simp [Set.conjClosure]
   refine map_schrodingerOp _ (h_idem A) (fun y ↦ ?_) hA hA_star
-  rw [h_conjClosure, h_idem]
+  grind
 
 /-- The adjoint followed by a change of point. Let V, W be spaces of ranks |a| and |n|, let V' be a
 space with the signs t′ = −t opposite to those of V, and let l in the group of V' satisfy
@@ -463,7 +461,7 @@ private lemma Modulus.exists_pairWeil_vacTranslate (V : Space E m (-t)) (a b : A
   split_ifs with hw
   · rw [𝔪.generator_apply_of_notMem (𝔪.not_le_star _ hw), map_one]
     ring
-  · rfl
+  · simp
 
 /-- Let c be a unit of Ô such that −c satisfies c̄c = −1 (the form in which the flip takes it), V a
 space of rank m with signs −t, and v an integral n × m matrix. The flip φ = `New.flipCoords` for
@@ -487,8 +485,7 @@ private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
       (flipCoords (s := s) hc_neg (neg_neg t).symm).finEquiv
         (star (idem 𝔪.places • (↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ y)) := by
     simp [y, flipCoords, starCoordEquiv, funext_iff, matrixToVec]
-    intro i j
-    linear_combination (-(idem 𝔪.places * ((↑𝔪.generator⁻¹ : 𝔸f E) * (v i j : 𝔸f E)))) * hc
+    grind
   rw [vacTranslate, h_vec, ← apply_finVec, map_rho, map_vacElem, ← projOn_vacElem (S := 𝔪.places),
     ← 𝔪.schrodingerOp_char_eq_translate_projOn, projOn_vacElem]
   congr with x
@@ -602,14 +599,12 @@ lemma Modulus.exists_modKernel_flip (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c 
   have h_point : (T.x : Matrix m m (𝔸 E)) * l.adeleMatrix = star (flipIdele (-c) 1 : 𝔸 E) •
     V.x := by
     simp [l, ← hV, val_flipIdele, smul_smul, Prod.star_def, adeleMatrix_scalarFin, coe_divStar]
-    congr 2
-    linear_combination (star ((α : (𝔸f E)ˣ) : 𝔸f E) * ↑(α : (𝔸f E)ˣ)⁻¹) * hc
+    grind
   have hc_neg : star ((-c : (Ô E)ˣ) : 𝔸f E) * ((-c : (Ô E)ˣ) : 𝔸f E) = -1 := by simpa using hc
   -- `exists_pairTheta_flip`: a number `z` of modulus one relates the theta function of `(V, S)` at
   -- `(g, h)` to that of `(S, T)` at `(h, l g)`, for the datum moved by `flipCoords`.
   obtain ⟨z, hz, h_flip⟩ := exists_pairTheta_flip hc_neg (neg_neg t).symm V S T l h_point b
-  have h_norm : ‖(z * C)⁻¹‖ ^ 2 * card 𝔪.ResidueRing ^ (card m * card n) = 1 := by
-    rw [norm_inv, norm_mul, hz, one_mul, inv_pow, hC_norm, inv_mul_cancel₀ (by positivity)]
+  have h_norm : ‖(z * C)⁻¹‖ ^ 2 * card 𝔪.ResidueRing ^ (card m * card n) = 1 := by simp_all
   refine ⟨(z * C)⁻¹, h_norm, fun D P g h ↦ ?_⟩
   let ψ : AddChar 𝔪.ResidueRing ℂ := 𝔪.primAddChar.mulShift (𝔪.reduction (-star c))
   have h_single (v : Matrix n m 𝔪.ResidueRing) :

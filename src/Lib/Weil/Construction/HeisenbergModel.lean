@@ -204,7 +204,7 @@ lemma IsVacuum.integral_norm_sq_eq_one (he : H.IsVacuum μ e) : ∫ x : W, ‖e 
     simpa [he.apply_zero, he.apply_neg] using he.twisted_conv 0 0
   have h_sq (z : W) : e z * e z = (‖e z‖ : ℂ) ^ 2 := by rw [← mul_conj', he.conj_apply]
   rw [← ofReal_inj, ← integral_complex_ofReal]
-  simpa [← h_sq] using h_conv
+  simp_all
 
 /-- A vacuum is bounded by one in absolute value. -/
 lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 := by
@@ -397,7 +397,7 @@ lemma continuous : Continuous v := by
     (integrable_mul_kernel H x v.integrable).aestronglyMeasurable
   have h_integral : Continuous fun x : W ↦ ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ :=
     continuous_of_dominated h_meas h_bound v.integrable.norm (.of_forall fun y ↦ by fun_prop)
-  exact h_integral.congr h_repr
+  simp_all
 
 /-! ### The representation, the vacuum vector and the inner product -/
 
@@ -414,7 +414,7 @@ def heisenbergRep : H.Rep he.Model :=
             rw [← integral_add_right_eq_self _ y]
             simp only [↓← v.property.2 (x - _), ← integral_const_mul, sub_eq_add_neg, add_right,
               self_eq_one, add_left, mul_one, add_neg_cancel_right, neg_add_rev, beta_neg_right]
-            ac_nf⟩
+            grind⟩
       map_add' v w := ext fun x ↦ mul_add (H.β y x) (v (x - y)) (w (x - y))
       map_smul' c v := ext fun x ↦ mul_left_comm (H.β y x) c (v (x - y))
       norm_map' v := by simp [↓norm_eq_integral_norm, coe, integral_sub_right_eq_self (‖v.val ·‖),
@@ -615,7 +615,7 @@ lemma Rep.integrated_heisenbergOp :
       he.heisenbergOp x v (x + y) • R.ρ (x + y) f = v y • R.ρ x (R.ρ y f) := by
     simp [H.add_right, H.self_eq_one, R.mul, smul_smul, mul_comm (H.β x y)]
   rw [map_integrated_eq_integral, integrated_apply, ← integral_add_left_eq_self _ x]
-  exact integral_congr_ae (.of_forall h_point)
+  simp_all
 
 omit [μ.IsAddHaarMeasure] in
 /-- A bounded operator T from X to Y that intertwines the representations R and R' commutes with
@@ -672,8 +672,7 @@ lemma integrated_eq_smul : he.heisenbergRep.integrated v w = w 0 • v := by
     refine hom_ext fun y ↦ hom_ext fun z ↦ ext fun x ↦ ?_
     -- The value at `x` is `H.β y x` times the integral in the vacuum identity at `z`, `x - y`.
     simp [integrated_apply_eq_integral, he.apply_neg, he.twisted_conv, field, Rep.mul]
-  rw [h_integrated]
-  simp
+  simp_all
 
 /-- Schur's lemma for the model: a bounded operator that commutes with the Heisenberg operators is a
 scalar, namely the value at `0` of the image of the vacuum. -/
@@ -699,9 +698,9 @@ lemma exists_lift {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y : W, �
   refine ⟨strongIntegral μ fun y ↦ (valueAt y).smulRight (K y), fun M N hMN v ↦ ?_⟩
   -- `M` passes under the integral, and `N v = ∫ v y • N (heisenbergOp y vacElem)`.
   have h_point (y : W) : M ((valueAt y).smulRight (K y) v) = v y • N (heisenbergOp y vacElem) := by
-    rw [ContinuousLinearMap.smulRight_apply, valueAt_apply, map_smul, hMN y]
+    simp_all
   rw [strongIntegral_apply _ _ h_int, ← M.integral_comp_comm (h_int v), map_eq_integral]
-  exact integral_congr_ae (.of_forall h_point)
+  simp_all
 
 /-- Uniqueness of the invariant form, a form of Schur's lemma for the Heisenberg representation. Let
 W be a locally compact, second countable abelian group with Haar measure μ, and let e be a vacuum

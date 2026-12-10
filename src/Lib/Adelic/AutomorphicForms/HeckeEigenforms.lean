@@ -237,11 +237,11 @@ lemma sum_deltaForm_apply_rep (h_free : ∀ g : G, classAut e.range K g = ⊥)
   -- The value is a sum over the classes `c` and the `γ` with `(r c)⁻¹ * e γ * r d ∈ K`. Only the
   -- term `c = d`, `γ = 1` is there.
   have h_off (c : DoubleCosets e.range K) (hc : c ≠ d) : transporter K e (r c) (r d) = ∅ := by
-    rw [← card_eq_zero, card_transporter, ite_eq_right (by rwa [hr, hr])]
+    rw [← card_eq_zero, card_transporter, ite_eq_right (by grind)]
   have h_diag : transporter K e (r d) (r d) = {1} := (eq_of_subset_of_card_le
     (by simp [mem_transporter]) (by rw [card_transporter, ite_eq_left rfl]; simp [h_free])).symm
   simp only [Submodule.coe_sum, Finset.sum_apply, deltaForm_apply]
-  rw [Fintype.sum_eq_single d fun c hc ↦ by rw [h_off c hc, sum_empty], h_diag]
+  rw [Fintype.sum_eq_single d fun c hc ↦ by simp_all, h_diag]
   simp [← K.one_def]
 
 /-- If every stabiliser `classAut e.range K g` is trivial, evaluation at representatives `r c` of
@@ -434,7 +434,7 @@ lemma le_span_isSphericalOff (M : Submodule ℂ (V.forms κ))
   -- A nonzero joint eigenvector has at `w` the Hecke polynomial formed from its eigenvalues.
   rintro f ⟨hf, t, h_eigen⟩
   obtain rfl | hf_ne := eq_or_ne f 0
-  · exact zero_mem _
+  · simp
   have h_fixed : ∀ k ∈ stdLevel E n ⊓ trivialOn n S, rightRegular ℂ (Gf E n) _ k f.val = f.val :=
     fun k hk ↦ by simpa using congrArg Subtype.val (h_level hf ⟨k, hk⟩)
   have h_poly (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ S) (hS_star : star w ∉ S) :

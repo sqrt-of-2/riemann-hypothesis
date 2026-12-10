@@ -112,8 +112,7 @@ lemma isSMulRegular_integralEnd {k : ℕ} (hk : k ≠ 0) :
   intro s s' h
   refine Subtype.ext (FormEnd.ext fun y ↦ ?_)
   have h_apply : k • s.val y = k • s'.val y := congr(($h).val y)
-  simp only [← cast_smul_eq_nsmul ℂ] at h_apply
-  exact smul_right_injective _ (cast_ne_zero.2 hk) h_apply
+  simp_all
 
 open Algebra in
 /-- Integral operators made of translates at two different auxiliary places (`localOperators`)
@@ -316,7 +315,7 @@ theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) !
       h₂, add_zero]
   | smul G₁ G₂ _ h =>
     rw [smul_eq_mul, ← mul_assoc]
-    exact h _
+    simp_all
   | mem z hz =>
     obtain ⟨g, rfl | ⟨j, rfl⟩⟩ := hz
     · -- The multiples of `ℓ ^ ν` are killed by `σ`.
@@ -347,8 +346,7 @@ lemma exists_norm_apply_eq_smul (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (
     mem_formsOfLevel_empty_iff_residueRep_fixed.1 hy g
   rw [← Equiv.sum_comp (.inv _) (D.residueRep Q)]
   calc _ = (∑ g, D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g).val y := by simp [fixed]
-    _ = c • y := by
-        rw [hΨ, SubringClass.coe_natCast, FormEnd.natCast_apply]
+    _ = c • y := by simp_all
 
 /-! ### From the top coefficient to the denominator -/
 
@@ -445,13 +443,11 @@ lemma sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel (�
     rw [Y_empty, _root_.pow_succ A, mul_assoc, ← heckeAction_pow_apply Q h_lift,
       map_mul _ (δ ^ i), map_pow, integralEnd_mul_apply]
   have lower_zero (S : Finset J) (_ : S ∈ univ) (hS : S ≠ univ) :
-      (Y Sᶜ * ((∑ g, D.residueRep Q g) * heckeAction (δ * coef S))).val u = 0 := by
-    rw [term, map_mul, integralEnd_mul_apply, h_low S hS]
-    simp only [map_zero, smul_zero]
+      (Y Sᶜ * ((∑ g, D.residueRep Q g) * heckeAction (δ * coef S))).val u = 0 := by simp_all
   rw [AddSubmonoidClass.coe_finsetSum, FormEnd.sum_apply,
     sum_eq_single_of_mem univ (mem_univ _) lower_zero]
   calc _ = n₁ • d • c • (Y ∅).val ((heckeAction (A * coef univ)).val y) := by rw [term, compl_univ]
-    _ = n₁ • d • c • n₁ ^ i • (heckeAction (A ^ (i + 1) * coef univ)).val y := by rw [on_y]
+    _ = n₁ • d • c • n₁ ^ i • (heckeAction (A ^ (i + 1) * coef univ)).val y := by simp_all
     _ = n₁ ^ (i + 1) • d • c • (heckeAction (A ^ (i + 1) * coef univ)).val y := by
       rw [smul_comm c, smul_comm d, smul_smul, ← _root_.pow_succ']
 

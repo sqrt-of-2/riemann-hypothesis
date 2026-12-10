@@ -210,7 +210,7 @@ lemma exists_tsum_enorm_classTerm_le :
     _ ≤ ∑' w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d, ‖classTerm α Φ W w (δ * h) (γ * r)‖ₑ :=
         tsum_comp_le_tsum_of_injective (MulAction.injective (γ₀, δ)).injOn.injective
           fun w ↦ ‖classTerm α Φ W w (δ * h) (γ * r)‖ₑ
-    _ ≤ b * ‖ρ Ψ‖ₑ := by simpa only [term_eq] using hb (ρ Ψ)
+    _ ≤ b * ‖ρ Ψ‖ₑ := by simp_all
     _ ≤ b * (‖ρ‖ₑ * a) := by grw [ρ.le_opENorm, Ψ_le]
     _ = ‖ρ‖ₑ * (b * a : NNReal) := by rw [ENNReal.coe_mul, mul_left_comm]
 
@@ -245,8 +245,7 @@ lemma exists_classTerm_mul_eq_of_not_survives (hd : ∀ b : ι', d (Y'.stringRev
       (HasDegreeGe Y.gradeOf Y.gradeOf 2 (V.ratCoordMatrix u - 1) ∧
         HasDegreeGe d Y.gradeOf 1 (w.out.val * (V.ratCoordMatrix u - 1))) ∧
       V.homBicharacter V' (Y.stringMap Y' * V.ratCoordMatrix u) (Y.stringMap Y') ≠
-        V.homBicharacter V' (w.out.val * V.ratCoordMatrix u) w.out := by
-    simpa only [not_forall, exists_prop] using h_killed
+        V.homBicharacter V' (w.out.val * V.ratCoordMatrix u) w.out := by grind
   -- The constant is the quotient of the two phases (`IsEquivariant.unipotent_mul_constTerm`).
   let u' : Y.besselGroup := ⟨u, Y.unipotent_le_besselGroup hu⟩
   exact ⟨u', _, by simp [Heisenberg.norm_eq_one], div_ne_one_of_ne phase_ne,

@@ -46,7 +46,7 @@ lemma New.addHaar_eq_of_integral_eq_one {G : Type*} [AddGroup G] [TopologicalSpa
   -- By uniqueness `μ = c • ν` for a constant `c`, and the two integrals give `c = 1`.
   obtain ⟨c, rfl⟩ : ∃ c : NNReal, μ = c • ν := ⟨_, μ.isAddLeftInvariant_eq_smul ν⟩
   obtain rfl : c = 1 := by simpa [integral_smul_nnreal_measure, hν, NNReal.smul_def] using hμ
-  exact one_smul _ ν
+  simp
 
 end HaarUnique
 
@@ -83,10 +83,10 @@ lemma setIntegral_char (hM : IsOpen (M : Set V)) {χ : V → ℂ}
   · simp [setIntegral_congr_fun hM.measurableSet h_triv, Set.univ_inter]
   · -- Translating by `m ∈ M` multiplies the integral by `χ m` and leaves it unchanged,
     -- and some `χ m` is not `1`.
-    obtain ⟨m, hm, hm_ne⟩ : ∃ m ∈ M, χ m ≠ 1 := by simpa using h_triv
+    obtain ⟨m, hm, hm_ne⟩ : ∃ m ∈ M, χ m ≠ 1 := by grind
     have h_mul : χ m * ∫ x : V in M, χ x ∂ν = ∫ x : V in M, χ x ∂ν := by
       simp only [← integral_const_mul, ← h_add, setIntegral_add_left_eq_self_of_mem χ hm]
-    exact eq_zero_of_mul_eq_self_left hm_ne h_mul
+    grind
 
 /-- Let `M` be a compact and `L` an open subgroup of `V`, and `ν` a left-invariant measure that is
 finite on compact sets. If `F` is constant on the cosets of `L ∩ M` in `M`, its integral over `M` is

@@ -223,8 +223,7 @@ lemma mem_obeying_cocycleRelations [Mul Γ] {ρ : Γ → Matrix n n O} :
     c ∈ obeying (cocycleRelations ρ) B ↔ ∀ g h : Γ, c (g * h) = c g + ρ g • c h := by
   simp only [mem_obeying, cocycleRelations, Set.mem_ofPred_eq, forall_exists_index]
   refine ⟨fun h g k ↦ by simpa [sub_eq_iff_eq_add'] using h _ g k rfl, ?_⟩
-  rintro h f g k rfl
-  simp [h g k]
+  simp_all
 
 /-! ### Maps and monotonicity of relative lengths -/
 
@@ -402,7 +401,7 @@ lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠
   let b : (n → O) ≃ₗ[O] L :=
     ofFinrankEq _ _ (L.finrank_le.antisymm' (g.finrank_le_finrank_of_injective hg))
   obtain ⟨M, N, rfl, hNM⟩ : ∃ M N : Matrix n n O, L = M.toLin'.range ∧ N * M = a • 1 := by
-    refine ⟨(L.subtype ∘ₗ b).toMatrix', (b.symm ∘ₗ g).toMatrix', by simp [LinearMap.range_comp],
+    refine ⟨(L.subtype ∘ₗ b).toMatrix', (b.symm ∘ₗ g).toMatrix', by simp,
       ext_iff_mulVec.2 fun v ↦ ?_⟩
     -- `g` is multiplication by `a`, with values in `L`.
     have hgb : g (b v : n → O) = a • b v := rfl

@@ -259,7 +259,7 @@ theorem exists_tsum_enorm_kernelTerm_le {B : ℕ} {k : GInf E s → ℂ} {j : �
         ENNReal.tsum_mul_left.trans_le (mul_le_mul_right (h_crude g x) _)
     _ = .ofReal (C * D * r ^ j * V.height x ^ heightExp E n) := by
         rw [← ENNReal.ofReal_mul (by positivity)]
-        ring_nf
+        grind
 
 section
 variable {B : ℕ} {k : GInf E s → ℂ} (hB : 8 * card n ^ 2 < B) (φ : TestFunction (Gf E n))
@@ -443,7 +443,8 @@ theorem exists_norm_partialKernel_spanStabilizer_le (he : IsCuspKernel B k) {J :
     rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq,
       mul_mem_cancel_left (mem_spanStabilizer_of_mem_dilationGroup hν)]
     exact and_congr_right fun hγ ↦ by
-        rw [A.isIsotropicFrame.charpoly_radical_mul hν hγ]; exact Iff.rfl
+        rw [A.isIsotropicFrame.charpoly_radical_mul hν hγ]
+        simp
   -- As a function of `g`, the partial kernel is bounded, of level `J` and fixed by `k`, hence
   -- continuous.
   let F (g : G E s) : ℂ := V.partialKernel k φ Z g x

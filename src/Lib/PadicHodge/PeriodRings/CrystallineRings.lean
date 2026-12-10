@@ -125,7 +125,7 @@ abbrev OC.toPadicIntAlgHom [Algebra ℤ_[p] R] (f : R →+* OC) : R →ₐ[ℤ_[
     have h_mem (b : ℤ_[p]) : algebraMap ℤ_[p] ℂ_[p] b ∈ valRingCp p := by
       have h_norm : ‖algebraMap ℤ_[p] ℂ_[p] b‖ ≤ 1 :=
         (norm_algebraMap' ℂ_[p] (b : ℚ_[p])).trans_le b.property
-      exact mem_valRingCp.mpr h_norm
+      simp_all
     -- It agrees with `f` on the natural numbers, which approximate any `b` modulo `p ^ n`.
     have h_eq :
         f.comp (algebraMap ℤ_[p] R) =
@@ -202,7 +202,7 @@ lemma Amax.exists_algebraMap_eq_p_pow_mul_sub (y : Amax) (n : ℕ) :
     -- `eval₂` of `f.scaleRoots p` at `p X = ξ` is `p ^ deg f * f(X)`
     have h_eval := scaleRoots_eval₂_mul (p := f) (algebraMap Ainf Amax) xiDivP (p : Ainf)
     rwa [map_natCast, p_mul_X, eval₂_at_apply, ← aeval_def] at h_eval
-  exact ⟨f.natDegree, (f.scaleRoots p).eval xi, c, by rwa [← hc, sub_sub_cancel]⟩
+  exact ⟨f.natDegree, (f.scaleRoots p).eval xi, c, by grind⟩
 
 /-! ### The action of Frobenius and of the Galois group -/
 
@@ -443,7 +443,7 @@ private lemma exists_eq_add_sub_mul (b : Ainf) (z : Amax) :
           (P /ₘ (.X - C b)) := by
       simpa [modByMonic_X_sub_C_eq_C_eval] using
         congrArg (aeval xiDivP) (P.modByMonic_add_div (.X - C b)).symm
-    have hx : x = aeval xiDivP P + p * y := by linear_combination hP
+    have hx : x = aeval xiDivP P + p * y := by grind
     refine ⟨(P.eval b, aeval xiDivP (P /ₘ (.X - C b))), y, ?_⟩
     simp [hx, h_divmod, f]
   exact ⟨c, w, rfl⟩
@@ -487,17 +487,15 @@ lemma mem_span_pow_of_p_pow_dvd {a : Ainf} {m : ℕ} (h_dvd : (p : Amax) ^ m ∣
     obtain ⟨c, hc⟩ :
         ∃ c : Ainf, thetaAmax (a : Amax) = thetaAmax ((p : Amax) ^ (m + 1)) * theta c :=
       theta_surjective.exists.mp (map_dvd thetaAmax h_dvd)
-    have h_theta : theta (a - p ^ (m + 1) * c) = 0 := by
-      simpa only [map_sub, map_mul, map_pow, map_natCast, sub_eq_zero, thetaAmax_algebraMap]
-          using hc
+    have h_theta : theta (a - p ^ (m + 1) * c) = 0 := by simp_all
     obtain ⟨w, hw⟩ : xi ∣ a - p ^ (m + 1) * c := theta_eq_zero_iff_xi_dvd.mp h_theta
-    obtain rfl : a = xi * w + p * (p ^ m * c) := by linear_combination hw
+    obtain rfl : a = xi * w + p * (p ^ m * c) := by grind
     -- as `ξ = p X` and `p` is regular, `p ^ m` divides `X w`, hence `w`
     have h_Xw : (p : Amax) ^ m ∣ xiDivP * w := by
       simpa [pow_succ', mul_assoc, dvd_add_left,
         dvd_cancel_left_mem_nonZeroDivisors p_mem_nonZeroDivisors, -isUnit_map_iff] using h_dvd
     have hw_mem : w ∈ span {↑p, xi} ^ m :=
-      ih (p_pow_dvd_of_dvd_aeval_mul monic_X w m (by rwa [aeval_X]))
+      ih (p_pow_dvd_of_dvd_aeval_mul monic_X w m (by simp_all))
     have hc_mem : p ^ m * c ∈ span {↑p, xi} ^ m := ih (by simp)
     rw [pow_succ']
     exact add_mem (mul_mem_mul (subset_span (by simp)) hw_mem)
@@ -540,7 +538,7 @@ lemma BPlus.exists_p_pow_mul_eq_amax : ∃ (m : ℕ) (b : Amax), p ^ m * y = (b 
     surj (p : Amax) y
   refine ⟨m, b, ?_⟩
   rw [mul_comm, ← map_natCast (algebraMap Amax BPlus) p]
-  exact hb
+  simp_all
 
 /-- `τ = [ε^(1/p)] - 1` divides `ξ - p`: each of the `p` terms `[ε^(1/p)] ^ i` of `ξ` is congruent
 to `1` modulo `τ`. -/
@@ -585,7 +583,7 @@ then `y` divides `a`. -/
 lemma dvd_of_dvd_prime_pow_mul {q y a : Ainf} {k : ℕ} (hq : Prime q) (hy : ¬q ∣ y)
     (h_dvd : y ∣ q ^ k * a) : y ∣ a := by
   induction k with
-  | zero => simpa using h_dvd
+  | zero => grind
   | succ k ih =>
     rw [pow_succ', mul_assoc] at h_dvd
     exact ih ((hq.left_dvd_or_dvd_right_of_dvd_mul h_dvd).resolve_left hy)
@@ -652,14 +650,12 @@ private lemma amaxImage.mem_of_aeval_mul_mem {f : Ainf[X]} (hf : f.Monic)
   have h_mul : aeval xiDivP f * b = (p : Amax) ^ m * c := by
     apply injective_Amax_BPlus
     calc ((aeval xiDivP f * b : Amax) : BPlus)
-          = algebraMap Amax BPlus (aeval xiDivP f) * (p ^ m * y) := by rw [algebraMap.coe_mul, hb]
-      _ = p ^ m * c := by rw [hc]; ring
-      _ = ((p ^ m * c : Amax) : BPlus) := by push_cast; rfl
+          = algebraMap Amax BPlus (aeval xiDivP f) * (p ^ m * y) := by simp_all
+      _ = p ^ m * c := by grind
+      _ = ((p ^ m * c : Amax) : BPlus) := by simp
   obtain ⟨d, hd⟩ := b.p_pow_dvd_of_dvd_aeval_mul hf m ⟨c, h_mul⟩
   refine ⟨d, (BPlus.isUnit_p.pow m).mul_left_cancel ?_⟩
-  rw [hb, hd]
-  push_cast
-  rfl
+  simp_all
 
 /-- Let `p` be a prime (`ThePrime p`), let `e` in `A_inf` divide `μ = [ε] - 1`, and let `y` be in
 `B⁺ = A[1/p]`, where `A` is the period ring `Amax`. If `e ^ n • y` lies in the image `amaxImage` of
@@ -670,13 +666,13 @@ lemma amaxImage.p_pow_mul_mem_of_dvd_mu {e : Ainf} {n : ℕ} (he_dvd_mu : e ∣ 
   -- `e` divides `μ = ξ τ`, and `τ` divides `ξ - p`.
   obtain ⟨t, ht⟩ : e ∣ xi * (xi - p) := by
     grw [← xi_mul_tau, tau_dvd_xi_sub_p] at he_dvd_mu
-    exact he_dvd_mu
+    grind
   -- With `X = ξ / p` and `g = X (X - 1)` we have `p² g = ξ (ξ - p) = e t`.
   let g : Amax := xiDivP * (xiDivP - 1)
   have h_g : (p : Amax) ^ 2 * g = e * t :=
     calc (p : Amax) ^ 2 * g = p * xiDivP * (p * xiDivP - p) := by ring
       _ = ((xi * (xi - p) : Ainf) : Amax) := by simp
-      _ = e * t := by rw [ht, algebraMap.coe_mul]
+      _ = e * t := by simp_all
   have h_g_bplus : (p : BPlus) ^ 2 * g = e * t := by
     simpa [← IsScalarTower.algebraMap_apply] using congrArg (algebraMap Amax BPlus) h_g
   let F : Ainf[X] := (X * (X - C 1)) ^ n
@@ -709,16 +705,13 @@ lemma BPlus.exists_Ainf_approx (y : BPlus) (k n : ℕ) :
   have h_mu : (mu : Amax) = xi * tau := by rw [← xi_mul_tau, algebraMap.coe_mul]
   have h_w : p ^ (n + n) * w = p ^ n * a + tau ^ n * a' + mu ^ n * z' :=
     calc p ^ (n + n) * w = p ^ n * (p ^ n * w) := by ring
-      _ = p ^ n * a + tau ^ n * (p ^ n * z) := by
-        rw [hz]
-        ring
+      _ = p ^ n * a + tau ^ n * (p ^ n * z) := by grind
       _ = p ^ n * a + tau ^ n * a' + mu ^ n * z' := by
         rw [hz', h_mu]
         ring
   -- Substitute this into `pᵈ b = c + p ^ (d + m + k) * (p²ⁿ w)` and map to `BPlus`.
   have h_b : p ^ d * b =
-      c + p ^ (d + m + k) * (p ^ n * a + tau ^ n * a') + p ^ (d + m + k) * mu ^ n * z' := by
-    linear_combination -hw + (p : Amax) ^ (d + m + k) * h_w
+      c + p ^ (d + m + k) * (p ^ n * a + tau ^ n * a') + p ^ (d + m + k) * mu ^ n * z' := by grind
   refine ⟨d + m, c + p ^ (d + m + k) * (p ^ n * a + tau ^ n * a'), (z' : BPlus), ⟨z', rfl⟩, ?_⟩
   rw [pow_add, mul_assoc, hb]
   simpa [← IsScalarTower.algebraMap_apply] using congrArg (algebraMap Amax BPlus) h_b
@@ -730,7 +723,7 @@ of `a` in the period ring `B⁺ = Amax[1/p]` gives the image of `φ^j a`. Here `
 lemma BPlus.iterate_frobEnd_algebraMap (j : ℕ) : frobEnd^[j] (a : BPlus) = frobEnd^[j] a := by
   induction j generalizing a with
   | zero => simp
-  | succ j ih => rw [iterate_succ_apply, iterate_succ_apply, frobEnd_algebraMap, ih]
+  | succ j ih => simp_all
 
 /-- Let `ν` be in `A_inf` and `s : ℕ → ℕ`, and suppose `ν` divides every `a` in `A_inf` with
 `θ (φ^[s j] a) = 0` for all `j`, where `φ` is the Frobenius. Then `ν` divides in `B⁺` every `y`
@@ -748,8 +741,7 @@ lemma BPlus.dvd_of_thetaBPlus_frobEnd_eq_zero (y : BPlus) {ν : Ainf} {s : ℕ �
   have ha : ν ∣ a := by
     refine hν fun j ↦ ?_
     have h_eq : thetaBPlus (frobEnd^[s j] (a + p ^ n * mu * z : BPlus)) =
-        thetaBPlus (frobEnd^[s j] (p ^ n * y)) := by
-      rw [hy]
+        thetaBPlus (frobEnd^[s j] (p ^ n * y)) := by simp_all
     simpa [hθ, iterate_frobEnd_algebraMap] using h_eq
   have h_dvd_p_pow_mul : (ν : BPlus) ∣ p ^ n * y := by
     rw [hy]
@@ -784,7 +776,7 @@ lemma BPlus.eq_zero_of_forall_pow_dvd (a : Ainf)
   obtain ⟨n, b, hb⟩ := y.exists_p_pow_mul_eq_amax
   have hb_ne : b ≠ 0 := by
     rintro rfl
-    have h_zero : (p : BPlus) ^ n * y = 0 := by rwa [algebraMap.coe_zero] at hb
+    have h_zero : (p : BPlus) ^ n * y = 0 := by simp_all
     exact hy ((BPlus.isUnit_p.pow n).mul_right_eq_zero.mp h_zero)
   have h_not_dvd : ¬∀ m : ℕ, (p : Amax) ^ m ∣ b := mt Adic.eq_zero_of_forall_pow_dvd hb_ne
   obtain ⟨k, c, rfl, hc⟩ := exists_eq_pow_mul_of_not_forall_dvd _ b h_not_dvd
@@ -800,9 +792,9 @@ lemma BPlus.eq_zero_of_forall_pow_dvd (a : Ainf)
     -- `hw : c = (X - a) ^ m * w` in `B⁺`
     obtain ⟨w, hw⟩ := h_loc m
     obtain ⟨e, he⟩ : ∃ e : Amax, (e : BPlus) = w :=
-      amaxImage.mem_of_aeval_mul_mem ((monic_X_sub_C a).pow m) ⟨c, by exact hw⟩
+      amaxImage.mem_of_aeval_mul_mem ((monic_X_sub_C a).pow m) ⟨c, by simp_all⟩
     refine ⟨e, injective_Amax_BPlus ?_⟩
-    rw [hw, ← he, algebraMap.coe_mul]
+    simp_all
   -- a nonzero polynomial is not divisible by `X - a` to its root multiplicity plus one
   have hFc_ne : F c ≠ 0 := fun h_zero ↦ hc ((hF_ker c).mpr h_zero)
   set r : ℕ := rootMultiplicity (Ideal.Quotient.mk (span {(p : Ainf), xi}) a) (F c) + 1
@@ -875,10 +867,8 @@ lemma BdRPlus.exists_Ainf_approx (x : BdRPlus) (n : ℕ) :
     simpa [← xi_mul_tau, mul_pow, ← IsScalarTower.algebraMap_apply] using
       congrArg (algebraMap BPlus BdRPlus) ha
   -- so `p ^ m x - a = p ^ m (x - z) + p ^ m μ ^ n v`, and `ξ ^ n` divides `x - z`
-  have h_eq : (p : BdRPlus) ^ m * x - a = xi ^ n * (p ^ m * c + p ^ m * tau ^ n * v) := by
-    linear_combination (p : BdRPlus) ^ m * hz + h_z
-  rw [h_eq]
-  exact dvd_mul_right _ _
+  have : (p : BdRPlus) ^ m * x - a = xi ^ n * (p ^ m * c + p ^ m * tau ^ n * v) := by grind
+  simp_all
 
 /-- For `x` in `B_dR⁺`, `θ x = 0` if and only if `ξ` divides `x`: the kernel of
 `θ : B_dR⁺ → ℂ_p` is `ξ B_dR⁺`. -/
@@ -888,13 +878,13 @@ lemma thetaBdR_eq_zero_iff : thetaBdR x = 0 ↔ ↑xi ∣ x := by
   -- the statement is `thetaBPlus_eq_zero_iff`
   -- `hc : x - y = ξ ^ 1 * c`
   obtain ⟨y, c, hc⟩ := x.exists_xi_pow_dvd_sub 1
-  have hx : x = y + xi * c := by linear_combination hc
+  have hx : x = y + xi * c := by grind
   have h_theta : thetaBdR x = thetaBPlus y := by simp [hx, theta_xi]
   have h_dvd_y : (xi : BdRPlus) ∣ y ↔ (xi : BPlus) ∣ y := by
     simpa only [pow_one] using xi_pow_dvd_iff (y := y) (n := 1)
   have h_dvd : (xi : BdRPlus) ∣ x ↔ (xi : BPlus) ∣ y := by
     rw [hx, dvd_add_left (dvd_mul_right _ _), h_dvd_y]
-  rw [h_theta, h_dvd, thetaBPlus_eq_zero_iff]
+  simp_all
 
 local instance : (span {(xi : BPlus)}).IsMaximal :=
   Ideal.Quotient.maximal_of_isField _

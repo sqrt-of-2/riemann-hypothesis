@@ -158,7 +158,11 @@ private lemma gluing_ofPoint (ψ : CommAlg OFlat ⥤ CommAlg OFlat) (A : PadicTe
 /-- Evaluation at `T = 0` into `b`, followed by an `O^♭`-algebra map `g : b → b'`, is evaluation at
 `T = 0` into `b'`. -/
 @[simp]
-lemma evalZero_comp (g : b ⟶ b') : evalZero b ≫ g = evalZero b' := by aesop
+lemma evalZero_comp (g : b ⟶ b') : evalZero b ≫ g = evalZero b' := by
+  ext m : 2
+  ·
+    simp
+  · ext : 1
 
 variable {B : ULift.{1} Bool → CommAlg OFlat} (Δ : ∀ b : ULift.{1, 0} Bool, B b ⟶ B b)
   {N : ModuleCat OFlat}
@@ -251,7 +255,7 @@ private lemma oneSub_ofPoint (A : PadicTest) (t : CommAlgCat.of OFlat OFlat ⟶ 
       ofPoint (ψ := 𝟭 _) t - ofPoint (ψ := 𝟭 _) t :=
   (freeAb.desc_of (Y := tiltPointsSum pointOrTorus) _ _ A ⟨⟨false⟩, ⟨t⟩⟩).trans (by
     change ofPoint (ψ := 𝟭 _) t - ofPoint (ψ := 𝟭 _) (𝟙 _ ≫ t) = _
-    rw [Category.id_comp])
+    simp)
 
 /-- The operator `1 - Δ` for the twist `discTwist χ` sends the generator of a point `t` of the disc
 `b` to the generator of `t` minus that of `discTwist χ b ≫ t`. -/
@@ -290,7 +294,7 @@ lemma oneSub_comp_gluing :
       freeAb.desc_of (Y := tiltPointsSum pointOrTorus) _ _ A ⟨⟨true⟩, ⟨t'⟩⟩
     simp [gluing_ofTorus, h_torus, oneSub_ofDisc, discTwist,
       charTwist_comp_discToTorus_assoc]
-    exact sub_sub_sub_comm ..
+    grind
 
 /-- The gluing map is a monomorphism: on each test it has a retraction. -/
 instance : Mono gluing := by

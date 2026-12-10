@@ -127,7 +127,7 @@ lemma ψf_adelicFrequency_mul (hψ : P.ψ = S.charOnPlaces T) (b : skewAdjoint (
   have h_local : P.element * b * evalPlaces T y - star (P.element * b * evalPlaces T y) =
       evalPlaces T y * b := by
     rw [star_mul', star_mul', star_evalPlaces, hy, skewAdjoint.star_val_eq]
-    linear_combination (evalPlaces T y * b) * P.element_add_star
+    grind
   have h_trace : x + star x = S.adelicFrequency T b * y := by
     rw [star_mul', star_neg_inv_deltaE, ← adeleOfLocal_star, neg_mul, ← sub_eq_add_neg, ← mul_sub,
       ← map_sub, h_local, adeleOfLocal_evalPlaces_mul, adelicFrequency, mul_assoc, mul_comm y]
@@ -228,7 +228,7 @@ lemma normDensity_indicator_eq_mul (hψ : P.ψ = S.charOnPlaces T) {κ : Type} [
   by_cases hw' : w ∈ L
   · rw [Set.indicator_of_mem (mem_L.2 hw'), Set.indicator_of_mem hw', h_section, NNReal.smul_def,
       real_smul, mul_left_comm]
-  · rw [Set.indicator_of_notMem (mem_L.not.2 hw'), Set.indicator_of_notMem hw', zero_smul, zero_mul]
+  · simp_all
 
 end Factorisation
 
@@ -271,8 +271,7 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
   -- S.unipotentOrder = card (reducedImage besselH) * S.unipotentOrder ^ 2`.
   refine ⟨Nat.card (S.reducedImage besselS) * S.unipotentOrder, ?_, rfl, div_le_of_le_mul ?_⟩
   · have hM : 0 < S.M := two_pos.trans_le two_le_M
-    have h_card : 0 < Nat.card (S.reducedImage besselS) := Nat.card_pos
-    positivity
+    simp_all
   -- for `F.measureH`, the group `F.congruenceSubgroup` has index `card (reducedImage besselH)` in
   -- the integral points
   obtain ⟨h_carried : ∀ᵐ z ∂F.measureH, z ∈ besselH,
@@ -283,7 +282,7 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
   have h_lift : ∀ᵐ z ∂F.measureH, ∃ x ∈ besselH, S.toPlaces T x = z ∧ S.IsIntegralOff T x := by
     filter_upwards [h_carried] with z hz
     obtain ⟨x, h_eq, h_off, -, h_mem⟩ := exists_isIntegralOff_toPlaces_eq z
-    exact ⟨x, h_mem hz, h_eq, h_off⟩
+    grind
   have index : Nat.card (S.reducedImage besselH) * F.measureH F.congruenceSubgroup = 1 := by
     rw [← h_box_mass, h_box]
     exact hF.card_reducedImage_mul_measure_congruenceSubgroup_eq h_lift fun x hx ↦
@@ -309,8 +308,7 @@ lemma IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le
         ENNReal.ofReal (Nat.card (S.reducedImage besselS) * S.unipotentOrder) *
         F.unipotentMass ^ 2 := by
       rw [← Nat.cast_mul, ENNReal.ofReal_natCast, card_reducedImage_besselS]
-      push_cast
-      ring
+      grind
 
 /-- Let `N⁻¹` be integral off `T`, for the prime `N = S.N`. Let `β = (t t̄ - N²) / N` be positive
 under the embeddings `Φ v` of the CM type, and let `C` be the constant of Siegel's formula in rank
@@ -437,12 +435,11 @@ lemma IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure
   have h_rank : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
   -- the exponent of the ideal zeta sum is `μ = 3ϱ + 4`, and `2 (μ + 1) ≤ k`
   have h_degree : 1 * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ) :=
-    S.mul_finrank_le_pow.trans' (by gcongr; lia)
+    S.mul_finrank_le_pow.trans' (by grind)
   have h_zeta : idealZeta (Ô E) (𝔰.ϱ + 2 * 𝔰.ϱ + 4) ≤ .ofReal (1 + S.b⁻¹ ^ 6) := by
     grw [← S.half_pow_le_inv_pow_six]
     simpa using idealZeta_intAdeles_pow_le 𝔰.ϱ h_degree
-  have h_card : 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ card 𝔰.κ := by
-    simpa using show 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ 𝔰.k by omega
+  have h_card : 2 * (𝔰.ϱ + 2 * 𝔰.ϱ + 4 + 1) ≤ card 𝔰.κ := by grind
   rw [normDensity_indicator_eq_mul hF.psi_eq hΨ hβ, eNorm_mul]
   gcongr
   · -- the integral of Gauss sums off `T`
@@ -503,7 +500,7 @@ lemma IsFillingData.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup [S.IsAdm
         (S.translateByClassReps c₁ c₁' γ₁)⁻¹ * S.translateByClassReps c₂ c₂' γ₂ := by
       simp [translateByClassReps, h_leftClass, mul_assoc]
     rw [h_quotient]
-    exact hF.mem_principalLevel_iff.mpr ⟨mul_mem (inv_mem h_off₁) h_off₂, by simpa using h_coset⟩
+    exact hF.mem_principalLevel_iff.mpr ⟨mul_mem (inv_mem h_off₁) h_off₂, by grind⟩
   obtain ⟨hc', hU : γ₁⁻¹ * γ₂ ∈ besselU, -⟩ :=
     eq_and_mem_classUnipotent_of_besselS (mem_partialUnitriangularGroup_of_mem_floorGroup fixes)
       level
@@ -845,7 +842,7 @@ theorem IsFillingData.siegel_sum_le_lintegral_sphere [S.IsAdmissible]
       exact hF.enorm_normDensity_le_mul_lintegral_normFiberMeasure
         (Ψ_lc.continuous.comp isClosedEmbedding_vectorOfLastEntry.continuous)
         (Ψ_supp.comp_isClosedEmbedding isClosedEmbedding_vectorOfLastEntry)
-        (by rw [star_algebraMap_finAdele, hβ]) h_level
+        (by simp_all) h_level
     _ = ‖C‖ₑ * (.ofReal (1 + S.b⁻¹ ^ 6) * volÔ E ^ 𝔰.k) * P.modulus π * ((P.modulus π)⁻¹ * I) := by
       rw [mul_assoc _ (P.modulus π), ENNReal.mul_inv_cancel_left (by simp) (by simp), ← mul_assoc]
     _ = _ := by rw [siegel_constant_eq hT_N piNAt_mul_star hβ_pos (C := C) rfl]

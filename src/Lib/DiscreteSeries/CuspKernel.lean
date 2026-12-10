@@ -115,7 +115,7 @@ lemma norm_integral_mul_phase_sub_le {e : G → ℂ} {H ℓ : G → ℝ}
     grw [(lipschitzWith_circleMap 0 1).norm_sub_le, ← hH_lip y g]
     simp [mul_comm _ θ, ← mul_sub]
   grw [norm_mul, norm_mul, φ.norm_coe_le_norm, h_phase]
-  exact le_of_eq (by ring)
+  grind
 
 /-- Integrating the right translates of `φ` against an integrable function `e` is a bounded
 operator on the bounded continuous functions. -/

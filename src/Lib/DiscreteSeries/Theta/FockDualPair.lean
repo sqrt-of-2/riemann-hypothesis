@@ -500,8 +500,8 @@ theorem FockDualPair.IsMatchedPair.swap {l' : HCParam ε'} {l : HCParam ε} {r :
   -- Both the sign of the variable and the centred parameter change sign.
   have h_sign : (T.swap.varSign (c, r) : ℤ) = -T.varSign (r, c) := by
     simp [pairSign, mul_right_comm]
-  have h_neg : T.swap.centeredParam l' c = -T.centeredParam l r := by rw [h_param, neg_neg]
-  exact ⟨by rwa [T.swap_swap], by rwa [abs_sub_comm, h_sign, h_neg, neg_mul_neg]⟩
+  have h_neg : T.swap.centeredParam l' c = -T.centeredParam l r := by simp_all
+  exact ⟨by assumption, by rwa [abs_sub_comm, h_sign, h_neg, neg_mul_neg]⟩
 
 /-- The matching of parameters is symmetric: if `l` and `l'` match for `T`, then `l'` and `l` match
 for `T.swap`, the data with rows and columns exchanged and the sign `σ` negated. -/
@@ -605,7 +605,7 @@ instance {j : ℤ} : Module.Finite ℂ (polyDegreeLE (ι := ι) j) :=
 theorem X_mul_mem_polyDegreeLE {c : ι} {k m : ℤ} {Q : MvPolynomial ι ℂ} (hQ : Q ∈ polyDegreeLE k)
     (h_le : k + 1 ≤ m) : X c * Q ∈ polyDegreeLE m := by
   simp_all [polyDegreeLE, mem_restrictSupport_iff, Set.subset_def]
-  grind [Finsupp.degree_single]
+  grind
 
 /-- A partial derivative lowers the bound on the degree by one. -/
 theorem pderiv_mem_polyDegreeLE {c : ι} {k m : ℤ} {Q : MvPolynomial ι ℂ} (hQ : Q ∈ polyDegreeLE k)
@@ -712,7 +712,7 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
   rw [← inner_self_eq_zero (𝕜 := ℂ)]
   calc ⟪Q, Q⟫_ℂ
       = ⟪Q, ∑ c with T.varSign (a, c) = -1,
-          glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P⟫_ℂ := by rw [← hQ_sum]
+          glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P⟫_ℂ := by simp_all
     _ = ∑ c, -⟪A c, P⟫_ℂ := by rw [inner_sum, sum_filter, sum_congr rfl fun c _ ↦ h_term c]
     _ = 0 := by
         rw [sum_neg_distrib, ← sum_inner, hP_perp _ ⟨sum_mem fun c _ ↦ hA_deg c, hA_sum⟩, neg_zero]

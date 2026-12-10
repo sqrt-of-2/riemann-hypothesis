@@ -194,8 +194,7 @@ lemma exists_local_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E))
   have h_term (j : J) :
       f j • T (π z⁻¹ (π (r j) x)) = (Fintype.card (J ⧸ U) : ℂ)⁻¹ • y := by
     have h_cancel : z⁻¹ * r j = conjAtSplit w (j.val * t) := by simp [r, (hz _).left_comm]
-    have h_act : π z⁻¹ (π (r j) x) = π (conjAtSplit w (j.val * t)) x := by
-      rw [← h_cancel, map_mul π z⁻¹ (r j), mul_apply_eq_comp]
+    have h_act : π z⁻¹ (π (r j) x) = π (conjAtSplit w (j.val * t)) x := by grind
     have h_coeff : f j * χ j = (Fintype.card (J ⧸ U) : ℂ)⁻¹ := by simp [f, hχ_ne]
     rw [h_act, hT j, smul_smul, h_coeff]
   calc (T * π z⁻¹) (π.asAlgebraHom (⟨b, h_hecke⟩ : heckeAlgebra (Fin a) ℂ 𝔑) x)
@@ -283,7 +282,7 @@ lemma isRegularHecke_pow_succ_of_strictlyDominantAt {w : SplitFinPlace E}
   refine isRegularHecke_of_strictlyDominantAt hw h_lev ?_
   rw [SubmonoidClass.coe_pow]
   induction m with
-  | zero => rwa [zero_add, pow_one]
+  | zero => simp_all
   | succ m ih => exact spanOn.mul ih hf fun _ hg _ hg' ↦ mul_mem_strictlyDominantAt hg hg'
 
 /-- A vector `x : W` fixed by `proIwahori` under `π ∘ conjAtSplit w` is smooth and therefore lifts
@@ -343,7 +342,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
   have z_central (g : GL (Fin a) (𝔸f E)) : Commute g z := (commute_scalar_GL _ g).inv_right
   -- `z` is a similitude, since its inverse, the scalar `N`, scales the standard form by `N * N`
   have hz : z ∈ GU E (Fin a) := by
-    refine ⟨N * N, by simpa, 1, gram_inv_of_gram_eq ?_⟩
+    refine ⟨N * N, by simp_all, 1, gram_inv_of_gram_eq ?_⟩
     simp [smul_one_eq_diagonal, ← Matrix.diagonal_natCast, Matrix.diagonal_mul_diagonal]
   have h_int_ij (i j : Fin a) : (N : 𝔸f E) * (conjAtSplit w (diagGL t))⁻¹ i j ∈ Ô E := h_int (i, j)
   have hzt : z * conjAtSplit w (diagGL t) ∈ GUPlus E (Fin a) :=
@@ -358,7 +357,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
     have h_eq : (T * π z⁻¹) (π.asAlgebraHom b x) =
         ((iwahoriHeckeHom ρ ⟨t, ht.monotone⟩ x' : ρ) : W) := hb T _ hT
     have hU : iwahoriHeckeHom ρ ⟨t, ht.monotone⟩ x' = 0 :=
-      Subtype.ext (Subtype.ext (by simpa [h_zero] using h_eq.symm))
+      Subtype.ext (Subtype.ext (by simp_all))
     have hx'_zero : x' = 0 := (injective_iff_map_eq_zero _).mp hU_inj x' hU
     -- `x` is the vector underlying `x'`
     exact hx_ne (hx'_val ▸ congrArg (fun u : levelSpace ρ.ρ proIwahori ↦ ((u : ρ) : W)) hx'_zero)
@@ -366,7 +365,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
     rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
     have h_comm : Commute g (conjAtSplit w j * (z * conjAtSplit w (diagGL t))) := by
       simp [commute_conjAtSplit hg, z_central]
-    exact h_comm.map _
+    simp_all
   · refine spanOn.mul hb_supp hc (forall_mem_range.mpr fun j g hg ↦ ?_)
     have hg_one : dualComponent w g = 1 := MonoidHom.mem_ker.mp hg.2
     -- `dualComponent w (j z t g)` is `j · N t`, since `dualComponent` inverts the scalar `z`; `N t`

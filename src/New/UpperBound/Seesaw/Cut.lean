@@ -39,8 +39,7 @@ open Gf Seesaw IsTopologicalGroup
 variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
 
 /-- Since the number `D.m` of lifts equals `2 ϱ + 2`, an index `j ≤ 2 ϱ + 1` satisfies `j < D.m`. -/
-lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by
-  grind [D.m_eq_two_mul_varrho_add_two]
+lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by grind
 
 /-! ### The cuts -/
 
@@ -261,7 +260,7 @@ def cutSumAt (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (S : (∀ i : ℕ, Gf D.E (D.Y 
 multiplicities of its coordinates; the coordinates from `k` on are the class of `1`. -/
 def cutSum : ∀ k : ℕ, k ≤ 2 * D.ϱ + 2 → ((∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) → M
   | 0, _, S => S fun i ↦ (1 : Gf D.E (D.Y i))
-  | k + 1, hk, S => cutSum k (by omega) (cutSumAt ϑ k (by omega) S)
+  | k + 1, hk, S => cutSum k (by lia) (cutSumAt ϑ k (by lia) S)
 
 /-- A ℂ-linear map `L : M → M'` commutes with `cutSum ϑ k`: the sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`,
 `Ω_i = cutPoints ϑ i`, with each term divided by the multiplicities of its coordinates. -/
@@ -304,7 +303,7 @@ of `S` by a tuple `h` of group elements such that `h i` is the image of an eleme
 lemma cutSum_comp_smul (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) {h : ∀ i : ℕ, Gf D.E (D.Y i)}
     (h_low : ∀ (i : ℕ) (hi : i < k),
-      ∃ b ∈ D.levelX i, h i = (D.gradingY i (by omega)).inclXFin b)
+      ∃ b ∈ D.levelX i, h i = (D.gradingY i (by lia)).inclXFin b)
     (h_high : ∀ i : ℕ, k ≤ i → h i = 1) :
     (cutSum ϑ k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c i) =
       cutSum ϑ k hk S := by
@@ -313,12 +312,12 @@ lemma cutSum_comp_smul (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
   | succ k ih =>
     obtain ⟨b, hb, h_eq⟩ := h_low k k.lt_succ_self
     -- `h k` drops out of the last sum; the induction hypothesis applies to `update h k 1`.
-    rw [cutSum, cutSum, funext (cutSumAt_smul ϑ (by omega) S hb h_eq)]
+    rw [cutSum, cutSum, funext (cutSumAt_smul ϑ (by lia) S hb h_eq)]
     have h_high' (i : ℕ) (hi : k ≤ i) : update h k 1 i = 1 := by
       obtain rfl | hi' := hi.eq_or_lt
       · simp
       · simpa [hi'.ne'] using h_high i hi'
-    exact ih _ _ (fun i hi ↦ by simpa [hi.ne] using h_low i (by omega)) h_high'
+    exact ih _ _ (fun i hi ↦ by simpa [hi.ne] using h_low i (by lia)) h_high'
 
 /-- Let `k ≤ 2 ϱ + 1`, let `S` be a function from tuples of classes modulo the levels `levelY ϑ i`
 to a complex vector space `M`, and let `y` be a tuple of points integral at the places that do not
@@ -372,8 +371,8 @@ lemma isAdmissibleCombination_cutSum (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
   induction k generalizing S with
   | zero => simpa only [pow_zero, cutSum] using .single 1 (Set.mem_univ 1)
   | succ k ih =>
-    exact (ih (by omega) (cutSumAt ϑ k (by omega) S)).bind 1 D.residueMatrixCount
-      (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ (by omega) S y) (one_mul 1).dvd
+    exact (ih (by lia) (cutSumAt ϑ k (by lia) S)).bind 1 D.residueMatrixCount
+      (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ (by lia) S y) (one_mul 1).dvd
       fun _ ↦ by rw [Nat.abs_cast, pow_succ]
 
 end CutSum

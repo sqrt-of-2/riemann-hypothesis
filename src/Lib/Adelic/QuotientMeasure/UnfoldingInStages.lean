@@ -71,7 +71,7 @@ lemma New.exists_integral_comp_quotMeasure_eq_smul [T2Space H]
   rw [← (identDistrib_cutoffMeasure_quotMeasure (F := fun r ↦ F (π r)) (hF.comp hπ.measurable)
     hF_inv_Λ).integral_eq,
     ← (identDistrib_cutoffMeasure_quotMeasure hF hF_inv).integral_eq]
-  exact hc F hF hF_inv
+  simp_all
 
 /-- Unfolding in stages. Let `i : H → G` be an injective homomorphism with `i Λ = Γ` (both
 discrete), `ν` a Haar measure on `H`, and let `(z, h) ↦ i h * T z` carry `m ⊗ ν` to `μ`. Let `F`
@@ -179,7 +179,7 @@ lemma dense_re_eq_zero_of_integral_cosetMeasure_eq_zero {ρ : G → ℂ}
     (hρ_int : Integrable ρ (cosetMeasure μ ν i)) (h_zero : ∫ g : G, ρ g ∂cosetMeasure μ ν i = 0) :
     Dense {g : G | (ρ g).re = 0} :=
   dense_eq_zero_of_integral_cosetMeasure_eq_zero μ ν hi (ρ := fun g ↦ (ρ g).re) hρ_nonneg
-    (fun a g ↦ by rw [hρ_inv]) hρ_int.re ((integral_re hρ_int).trans (congrArg Complex.re h_zero))
+    (fun a g ↦ by simp_all) hρ_int.re ((integral_re hρ_int).trans (congrArg Complex.re h_zero))
 
 end ZeroIntegral
 
@@ -281,13 +281,13 @@ lemma New.Exchange.exists_integral_stages_eq_mul (i : L × H →* G) (hi : IsClo
     integral_quotMeasure_eq_integral_cosetMeasure_prod Λ μ ν κ hi hF hF_inv hF_int
   rw [h_inner_eq, integral_mul_const] at h_stages
   obtain rfl | hc := eq_or_ne c 0
-  · simpa using h_stages
-  suffices h_ne : ρ_integral ≠ 0 by rwa [hR_eq h_ne]
+  · grind
+  suffices h_ne : ρ_integral ≠ 0 by grind
   intro h_zero
   have hρ_int : Integrable ρ (cosetMeasure μ (κ.prod ν) i) := by
     simpa [h_inner_eq, hc] using h_int.div_const c
   have hρ_inv (k : L × H) (g : G) : ρ (i k * g) = ρ g :=
-    mul_right_cancel₀ hc (by simpa only [h_inner_eq] using h_translate k g)
+    mul_right_cancel₀ hc (by simp_all)
   exact mem_closure_iff_frequently.1 (dense_re_eq_zero_of_integral_cosetMeasure_eq_zero μ
     (κ.prod ν) hi hρ_nonneg hρ_inv hρ_int h_zero g₀) hρ_ne
 

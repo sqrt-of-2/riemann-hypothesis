@@ -262,9 +262,8 @@ as a natural number: `(TauCeti.bernoulliGroupDet N (e + 1)).natAbs ≤ (2 ^ 5 * 
 private lemma natAbs_bernoulliGroupDet_le (N : ℕ) [NeZero N] (e : ℕ) (he : e ≠ 0) :
     (TauCeti.bernoulliGroupDet N (e + 1)).natAbs ≤ (2 ^ 5 * N ^ (e + 2) * (e + 1)!) ^ φ N := by
   -- `TauCeti.abs_bernoulliGroupDet_le` bounds the norm, which on `ℤ` is the absolute value.
-  have h := TauCeti.abs_bernoulliGroupDet_le (M := N) (k := e + 1) (by omega)
-  exact_mod_cast (show (TauCeti.bernoulliGroupDet N (e + 1)).natAbs =
-    |TauCeti.bernoulliGroupDet N (e + 1)| from Int.natCast_natAbs _).symm ▸ h
+  have h := TauCeti.abs_bernoulliGroupDet_le (M := N) (k := e + 1) (by lia)
+  grind
 
 /-- The core factor `2 * (e + 2) * (TauCeti.bernoulliGroupDet N (e + 1)).natAbs` of the
 Stickelberger witness for `N` and `e`. -/

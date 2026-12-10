@@ -97,7 +97,9 @@ integers of ℚ(√−d) is stable under complex conjugation. -/
 lemma conj_mem_quadInt {x : ℂ} (hx : x ∈ quadInt d) : starRingEnd ℂ x ∈ quadInt d := by
   obtain ⟨a, rfl⟩ := hx
   -- the embedding into ℂ takes `star` to complex conjugation
-  exact ⟨star a, by aesop⟩
+  exact ⟨star a, by
+    simp_all only [RingHom.coe_comp, Function.comp_apply, coe_star_ringOfIntegers, map_star_complex,
+        IntermediateField.algebraMap_apply, Complex.star_def]⟩
 
 end New
 

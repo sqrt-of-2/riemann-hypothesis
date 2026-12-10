@@ -128,7 +128,7 @@ lemma New.Selmer.sum_count_neg_sub_one_le {h : ℕ} (hh : 2 ≤ h ^ 2) (J : Mult
   | empty => simp
   | cons a J ih =>
     -- The new member `a` is counted on the left at `u = -a - 1` only.
-    have h_iff (u : ℤ) : -u - 1 = a ↔ u = -a - 1 := by omega
+    have h_iff (u : ℤ) : -u - 1 = a ↔ u = -a - 1 := by lia
     simp only [Multiset.count_cons, Multiset.countP_cons, sum_add_distrib, h_iff, sum_ite_eq',
       mem_Icc]
     lia
@@ -215,9 +215,7 @@ lemma New.Selmer.notMem_bPlaces_of_coefficientEmbedding_eq_pow [PadicIso ℓ] [T
     simpa [← pow_mul 2] using log_mono .refl hp.out.one_lt h_size
   have hg₂₁ : coefficientEmbedding O g₂ ζ = coefficientEmbedding O g₁ ζ ^ ℓ ^ b := by
     rw [hg₂, hg₁, pow_add, pow_mul]
-  obtain ⟨hb_pos, hb_lt, h_short⟩ : 0 < b ∧ b < a + b ∧ a + b ≤ 27 * D.towerExp := by
-    rw [mem_Icc] at ha hb
-    omega
+  obtain ⟨hb_pos, hb_lt, h_short⟩ : 0 < b ∧ b < a + b ∧ a + b ≤ 27 * D.towerExp := by grind
   exact notMem_bPlaces_of_short_arc h_mem₀ h_mem₂
     (smul_eq_pow_of_coefficientEmbedding_eq_pow hζ hg₂ ξ hξ)
     (smul_eq_pow_of_coefficientEmbedding_eq_pow hζ hg₂₁ ξ hξ) hℓ hb_pos hb_lt
@@ -370,8 +368,8 @@ lemma New.Selmer.IsMainSummandWeights.le_two_mul_natAbs {r t : ℕ}
   obtain ⟨_, -⟩ | h_high := h_mem σ u hu
   · grind [Data.gap]
   · have ht_pos : 0 < D.t := D.t_odd.pos
-    have h_lt : D.halfGap / 2 < u.natAbs := lt_natAbs_of_abs_add_liftWeight_le (by omega) h_high
-    omega
+    have h_lt : D.halfGap / 2 < u.natAbs := lt_natAbs_of_abs_add_liftWeight_le (by lia) h_high
+    lia
 
 variable (D) in
 /-- Let `ℓ = D.levelPrime n` be one of the two level primes of the data `D`, let `r = D.r` be the
@@ -495,10 +493,10 @@ lemma New.Selmer.hasFewLowJumps_tateDual_of_isMainSummandWeights [OverGp Γ ℓ]
     · -- A negative member of `U γ` is a jump of the main summand.
       have h_main : u ∈ J (σ γ) := (hU γ u hu).resolve_right fun ⟨_, _, _⟩ ↦ by omega
       have h_size : D.halfGap ≤ 2 * u.natAbs := hJ.le_two_mul_natAbs h_main
-      omega
+      lia
     · have h_main : -u - 1 ∈ J (σ γ) := by simpa [jump_tateDual hL, h_jumps] using hU' γ u hu
       have h_size : D.halfGap ≤ 2 * (-u - 1).natAbs := hJ.le_two_mul_natAbs h_main
-      omega
+      lia
   · have ht_small : 3 * D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
     have h_sq : 2 ≤ D.halfGap ^ 2 := by nlinarith [D.t_odd.pos]
     suffices (∑ u ∈ Finset.Icc (-1 + -(D.halfGap : ℤ) ^ 2) ((D.halfGap : ℤ) ^ 2 + 1),
@@ -516,7 +514,7 @@ lemma New.Selmer.subset_Icc_of_jump_eq_single [OverGp Γ ℓ] {L : GalLattice O 
   intro u hu
   have hu_eq : -u - 1 = c := by simpa [jump_tateDual hL, h_jumps] using hU u hu
   have ht_small : 3 * D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
-  exact mem_Icc.2 ⟨by push_cast; nlinarith, by omega⟩
+  exact mem_Icc.2 ⟨by push_cast; nlinarith, by lia⟩
 
 end OnePlaceDefect
 
@@ -569,10 +567,10 @@ lemma New.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {P : Paramet
     split_ifs <;> exact D.nat_lt_of_hasLogBound (by scale_grind D)
   exact normLength_dualDefect_le_of_hasCupExponent hL.isPotentiallyCrystalline
     (by grw [show 8 * (D.halfGap ^ 2 + 1) + 2 * (4 * D.t) ≤
-        150 * (D.halfGap ^ 2 + 1 + 4 * D.t + 1) by omega,
+        150 * (D.halfGap ^ 2 + 1 + 4 * D.t + 1) by lia,
       two_mul_tame_exponent_le_defectBound D n hx_pos hx_le])
     (hasCupExponent_of_isTameType (Γ := ⟨Γ⟩) h_group.1
-      (mem_range_of_modEq_one h_group (D.levelPrime_modEq_one n)) hL h_tame hU hU' (by omega))
+      (mem_range_of_modEq_one h_group (D.levelPrime_modEq_one n)) hL h_tame hU hU' (by lia))
 
 section OnePlaceDefect
 
@@ -653,7 +651,7 @@ private lemma New.Selmer.normLength_dualDefect_le_defectBound_of_crystalline
   · rw [finrank_linearMap_self]
     refine le_trans ?_ (crystalline_bound_le_defectBound D ℓ (finrank O (L c)) hx_pos hx_le)
     norm_cast
-    omega
+    lia
 
 /-- The defect bound at one place above `ℓ`. Let `𝒥.toGp : Γ → G_ℓ` be an open embedding onto the
 elements of `G_ℓ = Gal(ℚ̄_ℓ / ℚ_ℓ)` that fix `e E`, where `E = D.E`; each `g` in `G_ℓ` gives a
@@ -713,7 +711,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass :
           ((U γ).image fun u : ℤ ↦ -u - 1) :=
     fitsWindows_and_image_neg_sub_one hJ.t_le (h_mem (σ γ)) (hU γ)
   set x : ℕ := if c = none then 1 else D.t
-  obtain ⟨hx_le, hx_pos⟩ : x ≤ D.t ∧ 0 < x := by have := D.t_odd.pos; lia
+  obtain ⟨hx_le, hx_pos⟩ : x ≤ D.t ∧ 0 < x := by grind
   obtain ⟨n, rfl, h_tame⟩ | ⟨rfl, rfl⟩ := h_type
   · -- Tame case, `ℓ = D.levelPrime n`. As `ℓ ≡ 1` modulo the conductor, all `g` read the same
     -- embedding.

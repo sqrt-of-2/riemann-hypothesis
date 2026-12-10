@@ -140,7 +140,7 @@ lemma mem_U_one_iff_gram_eq {y : GL n (𝔸f E)} {z : GL n E} {β : Matrix n n E
           (gram_inv_of_gram_eq hy)
   · -- The factors of `V.xFin⁻¹ * toFinGL z * y` carry `1` to `V.J`, to `β`, then to `1`.
     exact mem_unitaryGroupOf_iff.2 <| gram_mul_of_gram_eq
-      (gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_xFin) (by rw [← h_map, hz])) hy
+      (gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_xFin) (by simp_all)) hy
 
 /-- For a space `V = (J, x)`, let `V.xFin` be the finite part of `x`. Pairs of a finite adelic frame
 and a rational matrix are identified under `(x, y) ~ (z x, z y z⁻¹)` for rational `z`, with frames
@@ -295,7 +295,7 @@ theorem partialKernel_convIndicator_eq_sum {ι : Type*} [Fintype ι]
     simp only [map_add, LinearMap.add_apply, h_add, add_mul, sum_add_distrib, mul_add, ha, ha']
   | smul c a ha =>
     simp only [map_smul, LinearMap.smul_apply, h_smul, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
-    rw [ha, mul_left_comm]
+    grind
 
 /-- Let `e` be a cusp kernel of order `B ≥ 13 n ^ 3`, `K` a level, and `T` an operator that acts as
 the element `a` of the group algebra on the forms of type `e` and level `K`. Then `vol K` times the
@@ -415,7 +415,7 @@ lemma row_mul_eq_smul_of_commute {A t : Matrix n n ℂ} {k : (Matrix n n ℂ)ˣ}
     by_cases hji : j = i <;> simp [hji]
   calc diagonal (Pi.single i 1) * k.val * t = diagonal (Pi.single i 1) * M * k.val := by
         simp only [M, mul_assoc, Units.inv_mul, mul_one]
-    _ = M i i • (diagonal (Pi.single i 1) * k.val) := by rw [h_row, smul_mul_assoc]
+    _ = M i i • (diagonal (Pi.single i 1) * k.val) := by simp_all
 
 omit [CMType E] in
 /-- For a nonzero matrix `Q` and points `a`, `b` of the real group, multiplying `a` by `b` on the

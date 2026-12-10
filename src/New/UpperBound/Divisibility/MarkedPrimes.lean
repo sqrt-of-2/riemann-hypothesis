@@ -185,7 +185,7 @@ lemma IsSmallNonsplit.not_dvd_M_mul_N (h : D.IsSmallNonsplit p) :
     ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N := by
   have hN : D.x₁ ≤ D.N := D.le_of_hasLogBound
   have hg (i : Fin 2) : D.x₁ ≤ D.levelPrime i := D.le_of_hasLogBound
-  have h_ne : p ≠ D.levelPrime 0 ∧ p ≠ D.levelPrime 1 ∧ p ≠ D.N := by grind [h.1]
+  have : p ≠ D.levelPrime 0 ∧ p ≠ D.levelPrime 1 ∧ p ≠ D.N := by grind
   grind [M, hq.out, levelPrime_prime, N_prime, Nat.Prime.dvd_mul, Nat.prime_dvd_prime_iff_eq]
 
 variable (D) [PadicPlace p]
@@ -345,7 +345,7 @@ lemma sum_placesInducing_eq_sum_placesInducingConj {B : Type*} [AddCommMonoid B]
   · intro τ
     simpa using (h.neg_pow_mul_mem_placesInducingConj_iff odd_one).symm
   · intro τ hτ
-    have hmem : inducedPlace τ ∈ Λ := by simpa [placesInducing] using hτ
+    have hmem : inducedPlace τ ∈ Λ := by simp_all
     have hw : (D.weight τ : ℝ) = D.weight (D.placeOfInt (-(p : ℤ))*τ) := by
       simp [h.cast_weight_eq, h.inducedPlace_placeOfInt_neg_mul, hmem]
     simp [liftWeight_eq, Nat.cast_injective hw, h.inducedPlace_placeOfInt_neg_mul]
@@ -443,7 +443,7 @@ lemma IsFullMark.collisionSum_placesInducing_eq_zero (h : D.IsFullMark Λ) :
     obtain ⟨-, hτ, h_partner⟩ := hc
     obtain ⟨h_aPlace, h_notMem⟩ : τ ∈ D.aPlaces ∧ τ ∉ placesInducing Λ := mem_sdiff.1 hτ
     have h_conj : τ ∈ placesInducingConj Λ := by
-      simpa using (h.mem_or_star_mem τ h_aPlace).resolve_left (by simpa using h_notMem)
+      simpa using (h.mem_or_star_mem τ h_aPlace).resolve_left (by grind)
     exact notMem_sdiff_of_mem_right
       ((h.toIsMarked.neg_pow_mul_mem_placesInducing_iff h_odd).2 h_conj) h_partner
   simp [collisionSum, h_none]

@@ -117,8 +117,7 @@ lemma add_diagramWeight_mem_Icc_of_interlace {n n' : Type} [Fintype n]
     have h_many : q + 1 < #{k : n' | l w i < l' w k} := hj'_count _ h_lt
     linarith [(mem_Icc.1 (h_interlace w (l w i))).2]
   simp only [hi_val, hj_val, hj'_val, hcParameter] at h_upper h_lower
-  rw [mem_Icc]
-  lia
+  grind
 
 /-- Suppose that at each place `w : Φ` the highest weight of `(κ₀, e₀)` for `GL n` interlaces that
 of `(κ, e)` for `GL n'`, where `#n' = #n + 1`. Here `boxes κ N` is the total over all places of the
@@ -161,25 +160,14 @@ lemma exists_add_eq_of_interlace {N : ℕ} (hN : 0 < N)
   -- many of the `κ τ (q + 1)` columns of height `q + 1` keep their box.
   let d (τ : Φ) (q : ℕ) : ℤ :=
     e₀ τ + diagramWeight (fun _ ↦ N) κ₀ (τ, q) - (e τ + diagramWeight (fun _ ↦ N + 1) κ (τ, q + 1))
-  have hd (τ : Φ) (q : ℕ) (hq : q < N) : 0 ≤ d τ q ∧ d τ q ≤ κ τ (q + 1) := by
-    simpa [d, diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq), sub_le_iff_le_add,
-      add_left_comm] using h_interlace τ q hq
+  have hd (τ : Φ) (q : ℕ) (hq : q < N) : 0 ≤ d τ q ∧ d τ q ≤ κ τ (q + 1) := by grind
   let γ (τ : Φ) (q : ℕ) : ℕ := κ τ q - (d τ (q - 1)).toNat
   let κ₁ (τ : Φ) (q : ℕ) : ℕ := min (κ τ q) (d τ (q - 1)).toNat
   refine ⟨γ, κ₁, funext₂ fun τ q ↦ Nat.sub_add_min_cancel (κ τ q) _, fun τ q hq ↦ ?_, fun τ ↦ ?_⟩
-  · obtain _ | q := q
-    · simp at hq
-    have hq_lt : q + 1 < N := (mem_Ioo.1 hq).2
-    have h_diff : d τ q - d τ (q + 1) = κ₀ τ (q + 1) - κ τ (q + 2) := by
-      simp only [d, diagramWeight_eq_add_succ τ hq_lt,
-        diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq_lt)]
-      lia
-    simp only [γ, κ₁, add_tsub_cancel_right]
-    grind [hd τ q, hd τ (q + 1)]
+  · grind
   · have h_diff : d τ (N - 1) = e₀ τ - e τ := by
       simp (disch := lia) [d, diagramWeight_eq_zero_of_le_succ]
-    simp only [κ₁]
-    grind [hd τ (N - 1)]
+    grind
 
 end Interlacing
 
@@ -295,8 +283,8 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
       simp [← h_split, diagramWeight_add]
     have h_term : diagramWeight (rankAt fun _ ↦ n') κ (τ, 0) ≤ boxes κ (card n') := by
       grw [← FitsRanks.refl.sum_diagramWeight_eq_boxes,
-        ← single_le_sum (by simp) (mem_univ (τ, ⟨0, by omega⟩))]
-    grw [Int.natAbs_add_le, Int.natAbs_natCast, h_row, h_term]
+        ← single_le_sum (by simp) (mem_univ (τ, ⟨0, by lia⟩))]
+    grind
   · calc ‖v' ⬝ᵥ (A * b).map (↑) *ᵥ v‖
         ≤ √(weylNormSq v' * weylNormSq (b.map (↑) *ᵥ v)) := by
           simpa only [map_intCast_mul_mulVec] using
@@ -418,7 +406,7 @@ theorem exists_isLiftWeight_isHCParam :
     cases z <;> grind
   refine ⟨κ, e, h_up, h_next, fun j hj ↦ ?_⟩
   induction j with
-  | zero => exact h_param
+  | zero => grind
   | succ j ih =>
     rw [← h_next j]
     exact ((ih (by lia)).paramsCorrespond_iff (h_up j)).1 (h_edge j hj)
@@ -714,7 +702,7 @@ lemma edges_last : (TwoGridPath.last D.m).edges =
 characters of the edges of the last path splits into one factor for each of these edges. -/
 lemma edgeCharProd_last (g : NodeFamily ϑ) : edgeCharProd g (TwoGridPath.last D.m).edges =
     ∏ z : Bool, ∏ j ∈ range D.m, edgeCharProd g {rowEdge z j D.m} := by
-  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp [Set.InjOn]
+  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp
   simp only [edgeCharProd, prod_singleton]
   rw [edges_last, prod_union (by simp [disjoint_left]), prod_image (h_inj false),
     prod_image (h_inj true), Fintype.prod_bool, mul_comm]
@@ -1165,8 +1153,7 @@ theorem exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Boo
       have hs : s ≠ 0 := by simp [s]
       have h_index (ϑ' : D.MFoldTwist) (i : ℕ) : levelIndex ϑ' z i D.m ≠ 0 :=
         Nat.cast_ne_zero.2 Subgroup.index_ne_zero_of_finite
-      rw [h_upper]
-      field_simp [h_index]
+      grind
     calc ((GridPath.row D.m (j + 1)).formMap S z F).val
         = (liftMove (S (rowEdge z j D.m)) ((GridPath.row D.m j).formMap S z F)).val := rfl
       _ = (β / stdLevelIndex (lastPathLevel ϑ z j)) •
@@ -1223,8 +1210,7 @@ theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
   -- The index of the level on `Y_m` and `triangleGLCard` differ by the constant `κ`.
   have h_index : γ / levelIndex ϑ false 0 D.m = γ * κ / triangleGLCard false ϑ D.m := by
     have h_order_ne : (triangleGLCard false ϑ D.m : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
-    have hκ_ne : κ ≠ 0 := left_ne_zero_of_mul (by rwa [← hκ ϑ])
-    rw [hκ ϑ, mul_comm γ κ, mul_div_mul_left _ _ hκ_ne]
+    grind
   change gridPeriod (.last D.m) Ψ g (ϑ, y, φ) =
     γ * κ * (lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m)
   rw [mul_div_assoc', ← div_mul_eq_mul_div, ← h_index, gridPeriod, lastPathPeriod, Finset.mul_sum]

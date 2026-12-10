@@ -222,8 +222,7 @@ lemma QZChar.sup_le_ker_abelianLift_artinMap (n : ℕ) (χ : QZChar Γ)
       obtain ⟨g, hg_decomp, hgb⟩ : ∃ g ∈ decompGroup Γ (placeOver v),
           toHom χ g = abelianLift χ (artinAt Γ v b) :=
         (v.isPlaceOver_placeOver.range_abelianLift_comp_artinAt χ).le ⟨b, rfl⟩
-      calc abelianLift χ (artinAt Γ v (ideleAt v a)) = toHom χ g ^ n := by
-            rw [← hb, map_pow, map_pow, hgb]
+      calc abelianLift χ (artinAt Γ v (ideleAt v a)) = toHom χ g ^ n := by grind
         _ = 1 := by rw [QZChar.toHom_apply, ← ofAdd_nsmul, h_decomp v hvS g hg_decomp, ofAdd_zero]
     · -- Off `S`, `a_v` is a unit and `χ` is unramified.
       exact (v.isPlaceOver_placeOver.artinAt_units_trivial_iff_inertiaGroup_le χ).2
@@ -309,7 +308,7 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ : QZChar Γ} (hχ_tors : n • χ 
   have h_off (v : FinPlace K) (hv : v ∉ range w) :
       abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 := by
     rcases h_rest v hv with h_triv | ⟨⟨r, h_unit, hr_fixed⟩, h_unram⟩
-    · exact h_triv
+    · simp_all
     · exact abelianLift_artinAt_principalIdele_eq_one hχ_tors h_unit hr_fixed h_unram
   have h_support : mulSupport (fun v ↦ abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))))
       ⊆ ↑(Finset.univ.map ⟨w, hw⟩) :=
@@ -322,8 +321,7 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ : QZChar Γ} (hχ_tors : n • χ 
         Multiplicative.ofAdd (((w j).valuation K x).log • χ.val (s j)) :=
     (hA j).abelianLift_artinAt_of_inertiaGroup_le_ker χ (hχ_unram j) (hs j) x
   have h_prod :
-      ∏ j : J, Multiplicative.ofAdd (((w j).valuation K x).log • χ.val (s j)) = 1 := by
-    simpa [h_factor] using h_art
+      ∏ j : J, Multiplicative.ofAdd (((w j).valuation K x).log • χ.val (s j)) = 1 := by simp_all
   simpa only [neg_smul, Finset.sum_neg_distrib, neg_eq_zero, ← ofAdd_sum, ofAdd_eq_one] using h_prod
 
 /-- Let `x ∈ Kˣ` be an `n`-th power in `K_v`. An element of the decomposition group at a place above
@@ -350,7 +348,7 @@ lemma IsPlaceOver.smul_root_eq_of_local_pow {A : ClosurePlace} {v : FinPlace K}
   have h_root : (j r / algebraMap (LocField v) (PadicAlgCl p) z) ^ n = 1 := by
     rw [div_pow, ← map_pow j, hr, ← map_pow (algebraMap (LocField v) (PadicAlgCl p)), hz_val,
       ← hj.map_algebraMap]
-    exact div_self (by simp)
+    simp
   have h_jr : j (g • r) = j r := by
     simpa [smul_div₀', ← hj.equivariant] using h_fix_roots _ h_root
   exact j.injective h_jr
@@ -396,13 +394,12 @@ lemma index_sup_idelesPowAt_le [IsTotallyComplex K] {S : Set (FinPlace K)} (hS_f
     calc N.index ≤ n ^ (2 * S.ncard + finrank ℚ K) := hN_le
       _ = (n ^ finrank ℤ (Additive (S.unit K)) * n) ^ 2 := by
         rw [← pow_succ, ← pow_mul, h_deg]
-        congr 1
-        omega
+        grind
       _ ≤ (n ^ finrank ℤ (Additive (S.unit K)) *
           Nat.card (powMonoidHom n : S.unit K →* S.unit K).ker) ^ 2 := by
         gcongr
         exact Nat.le_of_dvd (by lia) h_tors
-      _ = En.index ^ 2 := by rw [hEn_eq]
+      _ = En.index ^ 2 := by simp_all
   -- Cancel `En.index` in `En.index * G₀.index ≤ N.index ≤ En.index ^ 2`.
   have h_mul_le : En.index * G₀.index ≤ En.index * En.index :=
     (Nat.le_of_dvd (Nat.pos_of_ne_zero hN) h_dvd).trans (h_sq.trans_eq (sq En.index))
@@ -744,7 +741,7 @@ lemma QZChar.apply_eq_zero_of_artinMap_eq_one [IsTotallyComplex K] (ψ : QZChar 
     forall_mem_range.mpr fun x ↦ (QZChar.mem_ker_iff_val_eq_zero ψ _).mpr (hψ_rat x)
   -- `a` is killed by all Kummer characters, so it is such an idele times a principal one.
   have ha_mem : a ∈ principalIdele.range ⊔ idelesPowAt S n ⊓ idelesUnitOff S :=
-    mem_sup_of_kummerChar_artinMap_eq_one h_fix hS_fin h_gen hS_n a fun u ↦ by rw [ha, map_one]
+    mem_sup_of_kummerChar_artinMap_eq_one h_fix hS_fin h_gen hS_n a fun u ↦ by simp_all
   exact (QZChar.mem_ker_iff_val_eq_zero ψ a).mp (sup_le h_principal h_kills ha_mem)
 
 end FixedRoots
@@ -907,7 +904,7 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
     have hU_fin : Finite (Γ ⧸ U) := U.quotient_finite_of_isOpen (isOpen_ker χ)
     obtain ⟨x, y, hx_pos, rfl⟩ : ∃ (x : Kˣ) (y : (𝔸f L)ˣ),
         IsTotallyPositive x.val ∧ a = principalIdele x * Units.map (adeleNorm K L) y :=
-      (abelianLift_artinMap_eq_one_iff (L := L) χ a).mp (by rw [ha, map_one])
+      (abelianLift_artinMap_eq_one_iff (L := L) χ a).mp (by simp_all)
     -- By induction `ρ = ψ ∘ N`, with `N` the norm from `L`, kills the kernel of the Artin map of
     -- `L`, so `ρ = μ ∘ artinMap`.
     let ρ : QZChar (𝔸f L)ˣ :=
@@ -925,7 +922,7 @@ private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyCo
       calc ρ.val (principalIdele z) = ψ.val ((principalIdele z).map (adeleNorm K L)) := rfl
         _ = ψ.val (principalIdele (z.map (Algebra.norm K))) := by rw [map_adeleNorm_principalIdele]
         _ = 0 := hψ_rat _
-    have hρ_pow (b : (𝔸f L)ˣ) : toHom ρ b ^ n = 1 := by rw [hρ_apply, hψ_pow]
+    have hρ_pow (b : (𝔸f L)ˣ) : toHom ρ b ^ n = 1 := by simp_all
     have h_ker_ρ : (artinMap U).ker ≤ (toHom ρ).ker := fun b hb ↦
       (mem_ker_iff_val_eq_zero ρ b).mpr (ih _ h_lt U ρ hρ_rat hρ_pow hb rfl)
     obtain ⟨μ, hμ_cont, hμ⟩ : ∃ μ : U →* Multiplicative QZ, Continuous μ ∧
@@ -958,7 +955,7 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : (𝔸f K)ˣ �
       have h_closed : IsClosed (θ.ker : Set (𝔸f K)ˣ) := isClosed_singleton.preimage hθ
       rw [← ker_mk' θ.ker] at h_closed h_not ⊢
       exact exists_apply_ne_zero_of_notMem_ker (mk' θ.ker) a h_closed h_not
-    exact hψa (key ψ fun x ↦ hψ _ (hθ_rat x))
+    simp_all
   intro ψ hψ_rat
   -- `ker ψ` is open and contains `Kˣ`, so it has a finite index `n`, and `n` kills `ψ`.
   have hψ_fin : (ker ψ).FiniteIndex := finiteIndex_idele_subgroup_of_isOpen (ker ψ) (isOpen_ker ψ)
@@ -1067,7 +1064,7 @@ lemma OddPart.exists_detecting_points_hom [IsTotallyComplex K] (m : ℕ)
   have h_card : H.index = ∏ i : ι, n i :=
     calc H.index = Nat.card ((i : ι) → Multiplicative (ZMod (n i))) := Nat.card_congr ε.toEquiv
       _ = ∏ i : ι, n i := by simp
-  refine ⟨ι, hι, p, n, hn, by rwa [← h_card], fun {B} hB x hx ↦ ?_⟩
+  refine ⟨ι, hι, p, n, hn, by simp_all, fun {B} hB x hx ↦ ?_⟩
   -- The character `f ∘ x` kills `H`: by Artin reciprocity, `χ ∘ artinMap` kills `A` as soon as `χ`
   -- kills complex conjugations (`K` has none), is killed by `m` and is unramified off `S`.
   let χ (f : B →+ QZ) : QZChar Γ :=

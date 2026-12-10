@@ -258,7 +258,7 @@ lemma HodgeTest.hom_ext {f g : P ⟶ Q} (h_ring : f.1 = g.1)
   obtain ⟨a', m'⟩ := g
   obtain rfl : a = a' := h_ring
   obtain rfl : m = m' := (basisFun P.baseAlg P.Index).ext fun i ↦ by simpa using h_basis i
-  rfl
+  simp
 
 /-! ### Hodge cohomology, scaling, localisation and base change -/
 
@@ -370,7 +370,9 @@ lemma HodgeH.baseChange_map (α : N' ⟶ N) (x : HodgeH N q) :
     baseChange (k := k) (map α x) = map (whiskerLeft (restrictAlg E k) α) x.baseChange :=
   -- Both paths restrict `α` along `sqZeroExt` and the restriction of scalars; the square of
   -- whiskerings that `map_pull_eq_pull_map` needs commutes, its other sides being identities.
-  (map_pull_eq_pull_map (by aesop) q x).symm
+  (map_pull_eq_pull_map (by
+    simp_all only [whiskerLeft_twice, whiskerRight_id']
+    rfl) q x).symm
 
 variable {k : Type} [Field k] {d : ℕ} {X : CommAlg k ⥤ Type 1} (a : EtaleChart (k := k) d X)
 

@@ -180,15 +180,14 @@ lemma orbitPoint_mem_lastVectorQuadric {A : Type} [SemilocalField A] [StarRing A
     orbitPoint 𝔰.top l ∈ lastVectorQuadric T := by
   have hz : Pi.single (𝔰.besselFrame 𝔰.top) 1 ∈ lastVectorQuadric T := by
     refine ⟨fun i hi ↦ Pi.single_eq_of_ne ?_ 1, by simp⟩
-    rintro rfl
-    simp at hi
+    grind
   exact mulVec_mem_lastVectorQuadric (inv_mem hl) hz
 
 /-- For a place datum `F`, the index set `𝔰.κ` of the basis vectors outside the hyperbolic pairs
 and the last frame vector has at least two elements. -/
 lemma PlaceData.two_le_card (F : PlaceData ι T (m + 1)) : 2 ≤ Fintype.card 𝔰.κ := by
   have h_rank : Fintype.card 𝔰.κ + 1 = Fintype.card ι + 2 * (m + 1) + 2 := F.card_eq
-  omega
+  lia
 
 namespace IntegralPlace.IsLargeLatticeData
 
@@ -248,7 +247,7 @@ lemma _root_.New.Floors.sum_indicator_mul_le_of_inv_mul_mem {G i α : Type*} [Gr
       hθ' (h_sep θ' θ (by simpa [mul_assoc] using mul_mem (inv_mem h_mem') hθ))
     rw [Fintype.sum_eq_single θ fun θ' hθ' ↦ indicator_of_notMem (h_other θ' hθ') _,
       indicator_of_mem hθ]
-    exact h_le θ hθ
+    simp_all
   · simp [indicator_of_notMem (not_exists.1 h_mem _)]
 
 /-- Let `F` be a large lattice datum and `R` a positive semidefinite matrix. Let the elements `l θ`
@@ -266,7 +265,7 @@ lemma sum_headSumNormSq_le_fiberPairing [h : P.IsLargeLatticeData F] {R : Matrix
   -- on which the integrand is the term of `θ`, and these cosets are disjoint.
   obtain _ | ⟨⟨θ₀⟩⟩ := isEmpty_or_nonempty i
   · rw [univ_eq_empty, sum_empty, mul_zero]
-    exact zero_le
+    simp
   obtain ⟨l₀, hl₀, rfl⟩ : ∃ l₀ ∈ T.floorGroup 𝔰.ϱ, orbitPoint 𝔰.top l₀ = e := ⟨l θ₀, hl θ₀⟩
   -- `l₀ = β θ * l θ` with `β θ` in `besselH`. For `g` in `besselH` with `g * β θ` in
   -- `F.congruenceSubgroup`, the scaled orbital integrals at `g * l₀` are those at `l θ`.
@@ -661,7 +660,7 @@ lemma continuous_lastEntryDensity [h : P.IsLargeLatticeData F] [IsOpenUnits A]
       ∂P.normFiberMeasure 𝔰.κ (lastEntrySphereIndex π (z.1 𝔰.ϱ : A)) = lastEntryDensity π Z z.1 z.2
   refine congrArg _ (integral_congr_ae ?_)
   filter_upwards [ae_vectorOfLastEntry_mem_lastVectorQuadric hN F.two_le_card _] with x hx
-  rw [h_pairing, ← Φ_eq _ hx, ← h_add, hΦ]
+  grind
 
 /-- Let `π * star π = N`, and let `F` be a large lattice datum of `latticeMiddleGram 𝔰 N`. The fiber
 pairing at `vectorOfLastEntry π t x = x - N⁻¹ t z` is integrable in `x` for

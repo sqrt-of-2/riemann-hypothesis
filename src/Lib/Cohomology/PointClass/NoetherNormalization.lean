@@ -253,11 +253,11 @@ private lemma ker_aeval_le_ker_aeval_smul_of_transcendental {κ B K Ω : Type} [
     .smul _ t .refl
   rw [hw] at h_tw
   have hwb : IsHomogeneousSolution k w b :=
-    .of_ker j (AlgHom.id k B) (fun r hr ↦ by rw [hj_ker r hr, map_zero]) h_tw
+    .of_ker j (AlgHom.id k B) (fun r hr ↦ by simp_all) h_tw
   refine fun F hF ↦ (hwb.smul φ u).aeval_eq_zero_of_transcendental ht.integralClosure ?_
   change aeval (t • toAlgHom k (integralClosure L Ω) Ω ∘ w) F = 0
   rw [hw]
-  exact (comp_aeval_apply b j F).symm.trans (by rw [RingHom.mem_ker.mp hF, map_zero])
+  exact (comp_aeval_apply b j F).symm.trans (by simp_all)
 
 /-- Let `f : k[X₀, …, X_d] → B` be finite and `b` a family of tuples over `B` such that `Λ` takes
 the tuple `b σ₀` to `f ∘ X`. Then `aeval b` is integral: composed with the substitution of the
@@ -409,7 +409,7 @@ lemma IsNoetherNormalization.nonempty_galoisClosure (hΛ : IsNoetherNormalizatio
   have h_jx : j ∘ x = t • inc ∘ g := h_incA_x
   have hj_ker : ∀ r : B, j r = 0 → r = 0 := fun r hr ↦ h_incA_inj (hr.trans (map_zero incA).symm)
   have hb (σ : Gal(B/A)) : IsHomogeneousSolution k g (b σ) :=
-    .of_ker j _ (fun r hr ↦ by rw [hj_ker r hr, map_zero]) (by rwa [h_jx])
+    .of_ker j _ (fun r hr ↦ by rw [hj_ker r hr, map_zero]) (by grind)
   have hx_forms : evalForms Λ x = f ∘ X := by
     apply h_incA_inj.comp_left
     calc incA ∘ evalForms Λ x = evalForms Λ (j ∘ x) := (evalForms_map Λ j x).symm
@@ -517,7 +517,7 @@ lemma IsCoordsWithUnit.exists_unit_smul_eq {w : ι → A} (hv : IsCoordsWithUnit
   have h_chart : v j * Ring.inverse (v i) = w j * Ring.inverse (w i) :=
     (hv_transition j hvi).symm.trans (hw_transition j hwi)
   calc Ring.inverse (v i) * w i * v j = v j * Ring.inverse (v i) * w i := by ring
-    _ = w j := by rw [h_chart, Ring.inverse_mul_cancel_right _ _ hwi]
+    _ = w j := by grind
 
 /-- If `v` is a vector of coordinates with a unit entry of `x`, `φ : A ⟶ B` is a map of
 `k`-algebras and `u` is a unit of `B`, then `u • φ ∘ v` is a vector of coordinates with a unit entry
@@ -594,7 +594,7 @@ lemma IsCoordsWithUnit.exists_descend_of_injective (hξ : IsCoordsWithUnit L ξ 
   obtain ⟨l, hgl_unit⟩ : ∃ l : ι, IsUnit (g l) := hξ.right
   have hgi_unit : IsUnit (g i) := by
     rw [← congrFun h_coord l] at hgl_unit
-    exact isUnit_of_mul_isUnit_left hgl_unit
+    simp_all
   have hvi : v i = 1 :=
     (map_eq_one_iff _ φ_inj).mp (hgi_unit.mul_eq_left.mp (congrFun h_coord i))
   have hv : IsUnit (v i) := by simp [hvi]
@@ -612,9 +612,7 @@ lemma IsCoordsWithUnit.exists_descend_of_injective (hξ : IsCoordsWithUnit L ξ 
   obtain ⟨x, rfl⟩ : ∃ x : Spec (CommRingCat.of A) ⟶ Y.left, x ≫ j = t :=
     ⟨IsClosedImmersion.lift j t h_ker, IsClosedImmersion.lift_fac j t h_ker⟩
   -- `x` lies over `Spec R`, since `x ≫ j` does
-  have h_x_over : x ≫ Y.hom = (Opposite.unop ((specAlg k R).obj A)).hom := by
-    rw [← hj, ← Category.assoc]
-    exact ht_over
+  have h_x_over : x ≫ Y.hom = (Opposite.unop ((specAlg k R).obj A)).hom := by grind
   let y : PointsIn Y A := ⟨homMk x h_x_over⟩
   refine ⟨y, ⟨ht, i, hv⟩, ULift.down_injective (OverMorphism.ext ?_)⟩
   -- The two points have the same image under the closed immersion.
@@ -712,7 +710,7 @@ lemma IsCoordsWithUnit.exists_app_eq_algebraMap_of_isHomogeneousSolution
   have h_f_y : (f.app D y).down 0 = algebraMap k D c :=
     j_inj ((h_f_map j y).symm.trans <| hc.symm.trans (j.hom.commutes c).symm)
   rw [hx.ext hφ, h_f_map, h_f_y]
-  exact φ.hom.commutes c
+  simp
 
 /-- Let ξ be a point over a field F with coordinates g, lying in an open subfunctor V. Some
 polynomial b with b(g) ≠ 0 has the property: every w that satisfies the homogeneous relations
@@ -732,7 +730,7 @@ lemma IsCoordsWithUnit.exists_mem_open_of_isUnit (hξ : IsCoordsWithUnit L ξ g)
   -- `z` specialises to `ξ` itself along `φ₀`, so this specialisation lies in `V`
   obtain ⟨φ₀, hφ₀, h_gen⟩ := h_spec .refl hi
   have h_eq : z.map φ₀ = ξ := h_gen.ext hξ
-  have hz : z.map φ₀ ∈ V.obj _ := by rwa [h_eq]
+  have hz : z.map φ₀ ∈ V.obj _ := by simp_all
   obtain ⟨b, hb, h_open⟩ := hV.exists_basicOpen φ₀ z (Field.toIsField _) hz
   refine ⟨G b * X i, ?_, fun hw h_unit ↦ ?_⟩
   · have h_Gb : aeval g (G b) ≠ 0 := (hφ₀ b).ne_zero_iff.mpr hb

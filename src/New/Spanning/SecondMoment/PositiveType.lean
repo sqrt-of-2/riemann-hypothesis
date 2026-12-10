@@ -55,6 +55,6 @@ lemma card_mul_sum_det_eq_zero_le [DecidableEq m] [Fintype k] [DecidableEq k] (�
       GeneralLinearGroup.vecMul_eq_iff_eq_vecMul_inv g x x
   simpa only [Nat.cast_pow] using TauCeti.PositiveType.card_mul_sum_det_eq_zero_le π A₀ A₁ hΘ hu hY
     (fun v hv ↦ by simpa only [Units.smul_def, Matrix.smul_eq_mulVec, eq_comm] using h_fix₀ v hv)
-    (fun v hv ↦ by simpa only [h_row] using h_fix₁ v hv)
+    (fun v hv ↦ by simp_all)
 
 end New

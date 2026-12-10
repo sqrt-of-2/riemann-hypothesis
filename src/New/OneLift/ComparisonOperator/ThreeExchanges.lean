@@ -118,8 +118,7 @@ lemma mainPairPoint_mem_Icc : D.mainPairPoint ∈ Set.Icc 1 D.t := by
 /-- The weight `w j v = D.liftWeight j v` of the character of the `j`-th lift at an infinite
 place `v` is at least `k + t + 1`, with `k` the rank of the source and `t = 5 r`. This holds for
 every natural number `j`. -/
-lemma k_add_t_add_one_le_liftWeight (j : ℕ) (v : D.Φ) : D.k + D.t + 1 ≤ D.liftWeight j v := by
-  grind [D.liftWeight_eq, D.k_add_t_add_one_le_halfGap]
+lemma k_add_t_add_one_le_liftWeight (j : ℕ) (v : D.Φ) : D.k + D.t + 1 ≤ D.liftWeight j v := by grind
 
 variable {D} (j : D.LiftIndex)
 
@@ -140,8 +139,7 @@ lemma exponent_add_mainPairPoint_le_liftWeight (v : D.Φ) :
 /-- If `w` is not a chosen place, raising `D.chiMLocal` to any integer power `n`
 evaluates to `1` at `w`. -/
 lemma chiMLocal_zpow_eq_one_of_not_isChosen (n : ℤ) (w : New.FinPlace D.E) (hw : ¬D.IsChosen w) :
-    (D.chiMLocal ^ n) w = 1 := by
-  rw [Pi.pow_apply, D.chiMLocal_eq_one_of_not_isChosen hw, one_zpow]
+    (D.chiMLocal ^ n) w = 1 := by simp_all
 
 /-- The pairs of the three exchanges, indexed by `Option ℤˣ`: the sign `-1` belongs to the first,
 the sign `1` to the second and `none` to the third exchange. Here `j` is a lift index
@@ -163,8 +161,7 @@ noncomputable def exchangePair : Option ℤˣ → D.CriticalPair
       -- `n ≤ w j v`, so the subtraction in `negWeight` is not truncated
       hasWeight := ((D.untwistedLiftChar_hasWeight j).mul_upsilonU1_pow n).of_weight_eq <|
         funext fun v ↦ by
-        have hn_le : n ≤ D.liftWeight j v := le_self_add.trans (h_le v)
-        omega
+        grind
       tamePart_eq_one := chiMLocal_zpow_eq_one_of_not_isChosen j
       z_mem := D.mainPairPoint_mem_Icc
       le_negWeight v := Nat.le_sub_of_add_le' (h_le v)
@@ -317,7 +314,7 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
     exists_mul_stdClassSum_eq_integral_modKernel (J.sum H) (.emptySum Empty _) J.neg 1
       (.trans (.emptySum ..) (.sumComm ..))
       (.sumAssoc ..) (by ext1 (_ | (_ | _)) <;> rfl) (d := m) (by simp +arith)
-      (by simp [Fintype.card_sum, Fintype.card_fin]; have := NeZero.pos m; omega)
+      (by simp [Fintype.card_sum, Fintype.card_fin]; have := NeZero.pos m; lia)
       fun _ : InfinitePlace E ↦ Empty
   obtain ⟨n, hn_norm, h_conj⟩ := exists_stdClassSum_modKernelStdSpace_neg_eq_one E (m := m)
   refine ⟨C₁ * C₂, fun {𝔪 c χ} h_tame ↦ ?_⟩
@@ -376,7 +373,7 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
       cx * modKernel H (stdSpace E (Fin (2 * m) ⊕ Fin m)) (upsilonU1 ^ m) c 𝔪 (χ ·.det) 1 x (1, h)
     rw [ht]
     have h1 : (((1 : AutChar E).val (G.det (s := 1) (1, h)) : Circle) : ℂ) = 1 := rfl
-    rw [h1, one_div, mul_inv_cancel_left₀ hcx_ne]
+    grind
   have h_mod3 (y : G E (-1)) :
       modKernel J.neg H (c * upsilonU1 ^ m) 1 𝔪 1
           (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x =
@@ -400,15 +397,15 @@ lemma exists_mul_stdClassSum_eq_carrierForm {m : ℕ} [NeZero m] (hm_even : Even
           (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x * 1) ∂J.neg.quotMeasure =
         ∫ y : G E (-1), modKernel J.neg H (c * upsilonU1 ^ m) 1 𝔪 1
           (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x ∂J.neg.quotMeasure :=
-      MeasureTheory.integral_congr_ae (.of_forall fun y ↦ by dsimp only; rw [mul_one, h_mod3 y])
+      MeasureTheory.integral_congr_ae (.of_forall fun y ↦ by simp_all)
     change _ = ∫ y : G E (-1), cx * (modKernel J.neg H (upsilonU1 ^ m) 1 (unitModulus E) 1
           (∏ τ, variableMinor τ Sum.inr id ^ (2 * m)) y x * 1) ∂J.neg.quotMeasure
     rw [h_rhs, ← h_split]
     simp_rw [h_mod1, h_mod2, carrierCoeff, div_eq_mul_inv, mul_classSum, classSum_mul]
     congr 1; funext h
     rw [mul_classSum, mul_classSum]
-    congr 1; funext g; ring
-  exact mul_left_cancel₀ hcx_ne h_factor
+    grind
+  grind
 
 end Carrier
 
@@ -784,7 +781,7 @@ lemma matchedPoly_constantRows (i : D.RowChoice) :
   -- What is left: the exponent of the negative minor, the positive minors of `paddedMinorProd`, and
   -- the determinants on `W♭`. The last two agree entry by entry.
   congr! 4
-  · omega
+  · lia
   · rw [← Fin.prod_const]
     congr! 3 with τ _ h _
     refine Matrix.ext fun r c ↦ ?_

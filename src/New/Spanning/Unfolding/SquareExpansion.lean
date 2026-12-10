@@ -72,7 +72,7 @@ lemma leadingMinor_frameGram_eq_zero {R : Type} [CommRing R] {𝔰 : Shape} (T :
   have h_col (b : Fin (𝔰.ϱ + 1)) : T.frameGram g b 0 = 0 := by
     rw [Shape.Form.frameGram, submatrix_apply, Matrix.mul_apply,
       Fintype.sum_eq_single (𝔰.besselFrame 0)
-      fun j hj ↦ by rw [hg j hj, mul_zero], h_orth, zero_mul]
+      fun j hj ↦ by grind, h_orth, zero_mul]
   exact det_eq_zero_of_column_eq_zero ⟨0, hl⟩ fun a ↦ h_col (Fin.castLE l.is_le a)
 
 /-- A real function `β` of positive type on a group, that is, with `β (a⁻¹ b) = ⟪u a, u b⟫` for
@@ -368,7 +368,7 @@ lemma normOnePairOccursFrom_zero_of_mem_besselS {γ : S.G E} (hγ : γ ∈ besse
   let x (b : Fin (𝔰.ϱ + 1)) : E := F (𝔰.besselFrame b) a
   have hx (b : Fin (𝔰.ϱ + 1)) (hb : a ≤ b) : x b = if b = a then 1 else 0 := by
     simpa [x, Matrix.one_apply, besselFrame_injective.eq_iff] using
-      h_col (𝔰.besselFrame b) (by rwa [level_besselFrame])
+      h_col (𝔰.besselFrame b) (by grind)
   -- It has no part in `X₀` or along the dual vectors.
   have h_off (i : 𝔰.BesselIndex) (hi : 𝔰.ϱ ≤ BesselIndex.level i) (h_ne : i ≠ 𝔰.z) :
       F i a = 0 := by
@@ -617,7 +617,7 @@ lemma prod_levelPrime_le_meetNorm_of_eq
     ∏ _ : S.chosenPlaces i × Bool, S.levelPrime i ≤ S.meetNorm s := by
   classical
   let φ (p : S.chosenPlaces i × Bool) : (Σ j, S.chosenPlaces j) × Bool := (⟨i, p.1⟩, p.2)
-  have hφ : φ.Injective := fun p p' h ↦ by simpa [φ, Prod.ext_iff] using h
+  have hφ : φ.Injective := fun p p' h ↦ by grind
   have h_meet : ∀ p ∈ univ.image φ, S.MeetsAt s p :=
     forall_mem_image.2 fun p _ ↦ meetsAt_of_eq_of_mem_reducedImage ht hs p.1 p.2
   exact (prod_image hφ.injOn).symm.trans_le (prod_le_meetNorm h_meet)
@@ -635,7 +635,7 @@ lemma avoidsScalarCosets_setOf_exists_apply_eq
     rw [h_coset i w, Matrix.smul_apply, smul_eq_mul]
   rw [hs, apply_besselFrame_zero_of_mem_reducedImage ht,
     apply_besselFrame_zero_of_mem_reducedImage ht', one_apply_eq, mul_one] at h_entry
-  exact h_entry.symm
+  simp_all
 
 /-- Each level prime `levelPrime i` is at most `b` times the other, so `M / b ≤ p_i ^ 2`, with
 `p_i = levelPrime i`, for the level `M = p₀ p₁`. -/
@@ -644,7 +644,7 @@ lemma M_div_b_le_levelPrime_sq (i : Fin 2) : S.M / S.b ≤ (S.levelPrime i : ℝ
   have h_le (j : Fin 2) : (S.levelPrime j : ℝ) ≤ S.levelPrime i * S.b := by
     grw [S.levelPrime_le j, ← S.le_levelPrime i, ← pow_succ]
   rw [div_le_iff₀ hb, M, Nat.cast_mul, sq, mul_assoc]
-  obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by lia
   · grw [h_le 1]
   · grw [mul_comm, h_le 0]
 

@@ -102,7 +102,7 @@ lemma stringMap_eq_zero_of_gradeOf_ne {p : ι'} {q : ι} (h_grade : Y'.gradeOf p
   · simp [stringMap]
   have h_ne : b.val ≠ a.val := by
     simp only [gradeOf, Equiv.symm_apply_apply, Sum.elim_inr] at h_grade
-    omega
+    lia
   simp [stringMap, h_ne]
 
 /-- The grade-zero block is finite since it embeds into the full basis. -/
@@ -208,8 +208,7 @@ lemma zeroTermFin_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fintyp
   intro h_zero
   have h_zeroTerm :
       D.zeroTerm ((V.hom V').ϱ y ((V.hom V').ω (G.onHom (x, x')) ((V.hom V').integrated t f))) =
-        0 := by
-    rw [h_omega, ht₀, h_zero, map_zero]
+        0 := by grind
   -- The characters only contribute a scalar factor, and the theta value of `0` is `0`.
   apply h_ne
   simp [h_theta, pairWeil_apply, h_zeroTerm, y]
@@ -226,8 +225,7 @@ lemma xFin_mulVec_finCoord_homAtPoint_sub {x : G E ε} {x' : G E ε'} (M : Matri
       matrixToVec ((α : (𝔸f E)ˣ)⁻¹.val • M.map Prod.snd -
         c • ((V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val)) := by
   have h_xFin : (V.hom V').xFin.val = V'.xFin.val ⊗ₖ V.xFin⁻¹.valᵀ := rfl
-  have h_cancel (A : Matrix ι' ι (𝔸f E)) : V'.xFin.val * (V'.xFin⁻¹.val * A) = A := by
-    rw [← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
+  have h_cancel (A : Matrix ι' ι (𝔸f E)) : V'.xFin.val * (V'.xFin⁻¹.val * A) = A := by simp
   rw [h_xFin, finCoord_homAtPoint, G.onHom_snd, smul_mulVec, mulVec_sub, mulVec_smul]
   simp only [kronecker_mulVec_eq_matrixToVec, vecToMatrix_matrixToVec]
   funext pq
@@ -374,7 +372,7 @@ lemma smul_map_stringMapFin_latticePlus_le {r : Gf E ι} (hr : r ∈ Y.besselFin
   have hW₀_mem : ∀ y ∈ V.lattice (r * x.2), W₀ *ᵥ y ∈ V'.lattice (r' * x'.2) := fun y hy ↦ by
     rw [← mulVec_mem_lattice_mul (g := r⁻¹), inv_mul_cancel_left] at hy
     rw [← mulVec_mulVec, ← mulVec_mulVec, mulVec_mem_lattice_mul]
-    exact hW_mem _ hy
+    grind
   have hW₀_deg : HasDegreeGe Y'.gradeOf Y.gradeOf 0 (W₀ - c • (Y.stringMap Y').map Prod.snd) :=
     hasDegreeGe_zero_mul_mul_sub hW_deg (inv_mem hr) hr'
   have h_part (p : ι') (q : ι) : (c • (Y.stringMap Y').map Prod.snd) p q =

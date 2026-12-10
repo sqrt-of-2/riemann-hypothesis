@@ -118,7 +118,7 @@ lemma isCompact_setOf_le_ideleAbs {C : Set (𝔸 E)} (hC : IsCompact C) {c : ℝ
     exists_mul_twoAtInfinity_pow_mul_eq_toAdele (by grw [← h_abs, ← div_lt_iff₀' hc, hN])
   have h_inv : a⁻¹.val = t * (b * toAdele ξ⁻¹) :=
     Units.inv_eq_of_mul_eq_one_right
-      (by rw [← mul_assoc, ← mul_assoc, h_eq, ← map_mul, mul_inv_cancel₀ hξ, map_one])
+      (by grind)
   exact ⟨ha, ⟨b * toAdele ξ⁻¹,
     mul_mem_mul hb (mem_image_of_mem _ ⟨_, mem_image_of_mem _ ha, b, hb, h_eq⟩),
     congrArg MulOpposite.op h_inv.symm⟩⟩
@@ -216,7 +216,7 @@ lemma exists_isCompact_profileBases :
     exact inv_anti₀ (mul_pos (by simp) (by positivity)) hvol
   · have h_pow : ((2 ^ (2 * numInfPlaces E) : ℕ) : ℝ) ^ ∑ i, x i ≤ C :=
       hvol.trans' (by simpa [field] using hy)
-    exact (Int.zpow_le_iff_le_log (by simp [one_lt_pow₀]) (by positivity)).1 h_pow
+    exact (Int.zpow_le_iff_le_log (by simp) (by positivity)).1 h_pow
 
 end New.Core
 
@@ -292,7 +292,7 @@ lemma star_dyadicDiag_inv_mul_projectionOff (x : n → ℤ) (s : Finset n) :
     simp [dyadicDiag, twoAtInfinity, star_eq_conjTranspose, ← map_zpow, ← map_inv, funext_iff,
       Prod.ext_iff]
   rw [h_star, projectionOff, diagonal_map (map_zero _), diagonal_mul_diagonal]
-  simp [apply_ite toAdele]
+  simp
 
 /-- For any rational `J, Y : GL n E`, adelic `y : GL n (𝔸 E)`, profile `x : n → ℤ`, and index
 set `s` containing every `j` with `x j < c / 2`, setting
@@ -368,7 +368,7 @@ lemma exists_isBoundedDualBasis {K : Set (GL n (𝔸 E))} (hK : IsCompact K) :
   have h_isotropic (i : n) (hi : i ∈ s) (j : n) (hj : j ∈ s) :
       (Y.valᴴ * J.val * Y.val) i j = 0 := by
     simp only [s, Finset.mem_filter_univ] at hi hj
-    exact hc _ (by omega) (h_entry (mem_image_of_mem val hy) hY i j)
+    exact hc _ (by lia) (h_entry (mem_image_of_mem val hy) hY i j)
   -- `B = mᴴ S` for `m = y⁻¹ Y (dyadicDiag x)⁻¹ ∈ M` and `S = yᴴ J y ∈ K`.
   have h_props := dualBasis_frame_properties J Y y x c (s := s) fun j hj ↦ by simpa [s] using hj
   extract_lets B A at h_props
@@ -437,8 +437,7 @@ lemma Core.eq_of_add_smul_eq_of_hermitian {θ : E} (hθ : IsUnit (θ - star θ))
     simpa [hS, hT, hS', hT'] using congrArg conjTranspose h_eq
   have h_sub : (θ - star θ) • T = (θ - star θ) • T' := by
     linear_combination (norm := module) h_eq - h_star
-  obtain rfl : T = T' := hθ.smul_left_cancel.1 h_sub
-  rw [add_right_cancel h_eq]
+  simp_all
 
 variable [Fintype n] [DecidableEq n] (V : Space E n s)
 
@@ -536,7 +535,7 @@ lemma Core.two_pow_sq_le_encard_profileBases {x : n → ℤ}
   let Z : GL n E := .mk'' (1 + (of u.curry)ᵀ) (by simp [h_det, -transpose_of])
   -- The conjugate of `Z` by the diagonal matrix of `x` has its entries in the unit box.
   have h_conj : dyadicDiag x * Z.map toAdele * (dyadicDiag x)⁻¹ ∈ unitBoxGL E n := by
-    refine ⟨fun i j ↦ ?_, by simp [Z, field]⟩
+    refine ⟨fun i j ↦ ?_, by simp⟩
     have h_box : (D⁻¹.val *ᵥ toAdele ∘ u) (j, i) ∈ Metric.closedBall 0 1 ×ˢ Ô E :=
       prod_mono_left Metric.ball_subset_closedBall (hu (j, i))
     -- The `(i, j)` entry is `1` if `i = j`, is `0` if `x j ≤ x i`, else is the entry of `h_box`.
@@ -583,7 +582,7 @@ lemma Space.exists_perm_natAbs_add_le (hM : IsCompact M) (c : ℤ) :
   refine ⟨σ, fun i ↦ ?_⟩
   have h_le : x (σ i) + x i ≤ ∑ j, x j + ∑ j, x j - card n * d + d := by
     simpa [sum_add_distrib, σ.sum_comp] using single_le_sum (fun j _ ↦ pair_ge j) (mem_univ i)
-  grind [pair_ge i]
+  grind
 
 end ProfileBases
 
@@ -601,9 +600,7 @@ lemma Core.sum_toNat_neg_add_le {m B : ℕ} (h_rank : Nonempty n → 2 * m < car
   have h_sum : ∑ i, ((x i).natAbs + ∑ j, 2 * ((-x (σ i)).toNat + (x i + x j).toNat)) ≤
       ∑ i, ((-x i).toNat + (-x (σ i)).toNat + B +
         ∑ j, ((x i - x j).toNat + 3 * (x i - x (σ j)).toNat + 5 * B)) := by
-    gcongr with i _ j _
-    · grind [h_pair i]
-    · grind [h_pair i, h_pair j]
+    gcongr with i _ j _ <;> grind
   -- The rank condition gives `(2 m + 1) ν ≤ N ν`.
   have h_mul : (2 * m + 1) * ∑ i, (-x i).toNat ≤ card n * ∑ i, (-x i).toNat := by
     simp only [mul_sum]

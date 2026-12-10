@@ -127,7 +127,7 @@ lemma norm_sq_add_re_trace_le (g : USign ε) (a C : ℝ) (v w : n → ℤ)
   refine sum_le_sum fun i _ ↦ ?_
   have h_weight : a * v i ^ 2 * ∑ j : n, ‖x i j‖ ^ 2 ≤ w i * ∑ j : n, ‖x i j‖ ^ 2 :=
     mul_le_mul_of_nonneg_right (h_lower i) (by positivity)
-  linarith [h_noncompact i]
+  grind
 
 /-- Let `g` be in `U(ε) = USign ε`, the unitary group of the diagonal matrix of the signs
 `ε : n → ℤˣ`. Then `‖g - 1‖² = 2 ‖y‖² - 2 re tr (g - 1)` in Frobenius norms, where
@@ -175,7 +175,7 @@ lemma norm_sub_one_le_norm_mul_self_sub_one {z : Matrix X X ℂ} (hz : z.PosSemi
   have h_diff : (z - 1)ᴴ * (zᴴ * z + (z + z)) * (z - 1) =
       (z * z - 1)ᴴ * (z * z - 1) - (z - 1)ᴴ * (z - 1) := by
     simp only [conjTranspose_sub, conjTranspose_mul, conjTranspose_one, hz.isHermitian.eq]
-    noncomm_ring
+    grind
   have h_trace : (0 : ℂ) ≤ (‖z * z - 1‖ ^ 2 : ℝ) - (‖z - 1‖ ^ 2 : ℝ) := by
     rw [← trace_star_mul_self_eq_norm_sq, ← trace_star_mul_self_eq_norm_sq, ← trace_sub, ← h_diff]
     exact h_pos.trace_nonneg
@@ -192,7 +192,7 @@ private lemma exists_unitary_mul_norm_sub_one_le {a : Matrix X X ℂ} {r : ℝ} 
   have ha_unit : IsUnit a := by
     have h_small : ‖1 - aᴴ * a‖ < 1 := by linarith [norm_sub_rev (1 : Matrix X X ℂ) (aᴴ * a)]
     have h_unit : IsUnit (aᴴ * a) := by simpa using isUnit_one_sub_of_norm_lt_one h_small
-    exact isUnit_of_mul_isUnit_right h_unit
+    simp_all
   obtain ⟨k₁, hk₁, z₁, hz₁, h_polar⟩ := exists_unitary_mul_posSemidef ha_unit
   refine ⟨k₁, hk₁, z₁, h_polar, ?_⟩
   have hk₁_inv : k₁ᴴ * k₁ = 1 := mem_unitaryGroup_iff'.1 hk₁
@@ -290,7 +290,7 @@ lemma exists_unitary_sub_one_eq_inclMatrix {u : Matrix X X ℂ} {Y : Type}
       = signMatrix ε + Q * (uᴴ - 1) * (Qᴴ * signMatrix ε) + signMatrix ε * Q * (u - 1) * Qᴴ +
           Q * (uᴴ - 1) * (Qᴴ * (signMatrix ε * Q)) * (u - 1) * Qᴴ := by
         simp [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc]
-        abel
+        grind
     _ = signMatrix ε + Q * ((uᴴ - 1) + (u - 1) + (uᴴ - 1) * (u - 1)) * Qᴴ := by
         simp [hQ_sgn, hQ_sgn', hQ_iso, Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, add_assoc]
     _ = signMatrix ε := by simp [h_expand, hu]
@@ -401,7 +401,7 @@ lemma weightMinors_mul_eq_of_zero_weight_block {w : n → ℤ} {x : Matrix n n �
   rw [h_mul, principalMinor_eq_ite_det hx_row]
   split_ifs
   · rw [det_mul, mul_div_mul_left _ _ hx_det]
-  · rw [one_mul]
+  · simp
 
 omit [Fintype n] [DecidableEq X] in
 /-- A matrix `u` on `X`, placed by `inclMatrix` in the rows and columns in the image of `σ`,
@@ -739,7 +739,7 @@ lemma IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le
   have h_on : onBlock e (subOnePair j t).1 = z₁ - 1 := by
     calc onBlock e (subOnePair j t).1 = onBlock e (j t).1 - 1 := by ext x y; simp [Matrix.one_apply]
       _ = k₁ᴴ * (k₁ * z₁) - 1 := by rw [h_block, ← h_polar, star_eq_conjTranspose]
-      _ = z₁ - 1 := by rw [← mul_assoc, hk₁_inv, one_mul]
+      _ = z₁ - 1 := by grind
   rw [← hy, ← hy'] at hs
   exact ⟨t, h_value, hj.norm_subOnePair_le_four_mul hB hr_pos.le t hs (by rwa [h_on])⟩
 

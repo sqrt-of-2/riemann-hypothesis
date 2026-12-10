@@ -77,7 +77,7 @@ lemma norm_mul_sub_mul_le {a c t : ℝ} {u v : ℂ} (ha : a ∈ Set.Icc 0 1) (hc
     (ht : t ∈ Set.Icc 0 1) (hu : ‖u - a‖ ≤ a / 10 + t) (hv : ‖v - c‖ ≤ c / 10 + t) :
     ‖u * v - ↑(a * c)‖ ≤ 0.21 * (a * c) + 4 * t := by
   calc ‖u * v - ↑(a * c)‖
-      = ‖a * (v - c) + (u - a) * c + (u - a) * (v - c)‖ := by rw [ofReal_mul]; ring_nf
+      = ‖a * (v - c) + (u - a) * c + (u - a) * (v - c)‖ := by rw [ofReal_mul]; grind
     _ ≤ ‖a * (v - c)‖ + ‖(u - a) * c‖ + ‖(u - a) * (v - c)‖ := norm_add₃_le
     _ ≤ a * (c / 10 + t) + (a / 10 + t) * c + (a / 10 + t) * (c / 10 + t) := by
         simp only [norm_mul, Complex.norm_of_nonneg ha.1, Complex.norm_of_nonneg hc.1]
@@ -104,7 +104,7 @@ lemma inv_one_add_sq_pow_le_exp_pow_four {T ρ : ℝ} {h : ℕ} (hT : 1 ≤ T) (
     (hh : 10 ^ 30 * T ^ 3 ≤ h) : (1 + ρ ^ 2)⁻¹ ^ h ≤ rexp (-100 * T) ^ 4 := by
   -- Take logarithms: `log (1 + ρ²) ≥ 2 ρ² / (ρ² + 2)`, `h ≥ 10³⁰ T³` and `ρ² T² = 10⁻²⁶`.
   have h_gap : 400 * T ≤ 10 ^ 30 * T ^ 3 * (2 * ρ ^ 2 / (ρ ^ 2 + 2)) := by
-    have h_sq : T ^ 2 * ρ ^ 2 = 1e-13 ^ 2 := by rw [← mul_pow, hρ]
+    have : T ^ 2 * ρ ^ 2 = 1e-13 ^ 2 := by grind
     field_simp
     nlinarith
   have h_logs : 400 * T ≤ h * (1 + ρ ^ 2).log :=
@@ -127,14 +127,14 @@ lemma le_pow_mul_of_le {β : ℝ} {N : ℕ} {V W I : ℝ} (hβ : 16 ≤ β) (hN 
     calc 16 * β ^ (16 * N) ≤ β * β ^ (16 * N) := by gcongr
       _ ≤ β ^ (20 * N) := by
           rw [← pow_succ']
-          exact pow_le_pow_right₀ hβ_one (by omega)
+          exact pow_le_pow_right₀ hβ_one (by lia)
   have h_error : 48 * β ^ (16 * N) * 16 ^ (9 * N) ≤ β ^ (50 * N) :=
     calc 48 * β ^ (16 * N) * 16 ^ (9 * N) ≤ β ^ 2 * β ^ (16 * N) * β ^ (9 * N) := by
           gcongr
           nlinarith only [hβ]
       _ ≤ β ^ (50 * N) := by
           rw [← pow_add, ← pow_add]
-          exact pow_le_pow_right₀ hβ_one (by omega)
+          exact pow_le_pow_right₀ hβ_one (by lia)
   have h_half : β ^ (16 * N) * (24 * β⁻¹ ^ (50 * N) * 16 ^ (9 * N)) ≤ 1 / 2 := by
     rw [inv_pow]
     field_simp
@@ -376,7 +376,7 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add (h_datum : IsLaplaceDat
     (hT : T = (card n + card m : ℝ) ^ 2 * β.log) (hh : 10 ^ 30 * T ^ 3 ≤ h) (s : S) :
     ‖l.laplaceIntegrand k j φ s‖ ≤ 2 * (l.laplaceIntegrand k j φ s).re + 12 * rexp (-100 * T) := by
   have hT_one : 1 ≤ T := one_le_laplace_scale h_log_β hT
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, T * ρ = 1e-13 := ⟨1e-13 / T, by field_simp⟩
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, T * ρ = 1e-13 := ⟨1e-13 / T, by grind⟩
   rcases le_total (‖noncompactPart ε (j s).1‖ ^ 2 + ‖noncompactPart η (j s).2‖ ^ 2) (ρ ^ 2) with
     h_near | h_far
   · -- By localization the value at `s` is also taken at a `t` with `j t` within `4 ρ` of `1`.
@@ -453,11 +453,10 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_two_mul_re_add
   have hN_cast : (N : ℝ) = (card n + card m) ^ 2 := by simp [hN]
   have hβ_pos : 0 < β := lt_of_lt_of_le (by positivity) hβ_le
   have h_gap : 18 * N ≤ h := eighteen_mul_le_of_mul_pow_three_le
-    (Nat.one_le_pow _ _ (Nat.add_pos_left card_pos _)) hβ (by rwa [hN_cast])
+    (Nat.one_le_pow _ _ (Nat.add_pos_left card_pos _)) hβ (by simp_all)
   have h_err : rexp (-100 * ((card n + card m : ℝ) ^ 2 * β.log)) = (β⁻¹ ^ (50 * N)) ^ 2 := by
     rw [← hN_cast, ← pow_mul, ← exp_log (inv_pos.2 hβ_pos), ← Real.exp_natCast_mul, Real.log_inv]
-    push_cast
-    ring_nf
+    grind
   have h_cone : ‖l.laplaceIntegrand k j φ s‖ ≤
       2 * (l.laplaceIntegrand k j φ s).re + 12 * (β⁻¹ ^ (50 * N)) ^ 2 :=
     (h_datum.norm_laplaceIntegrand_le_mul_re_add hl hk hB hl_le hk_le hβ_le hβ rfl hh s).trans_eq

@@ -188,7 +188,7 @@ theorem measurePreserving_mul_mul_add_mul {E : Matrix ι n₁ ℂ} {R : Matrix �
     (hR : Rᴴ * R = 1) (h_orth : Eᴴ * J * R = 0) (h_card : card n₁ + card n₂ = card ι) :
     MeasurePreserving fun p : Matrix n₁ n ℂ × Matrix n₂ n ℂ ↦ J * E * p.1 + R * p.2 := by
   have h_adj : (J * E)ᴴ = Eᴴ * J := by rw [conjTranspose_mul, IsHermitianInvolution.isHermitian.eq]
-  refine measurePreserving_mul_add_mul ?_ hR (by rwa [h_adj]) h_card
+  refine measurePreserving_mul_add_mul ?_ hR (by simp_all) h_card
   simp [h_adj, Matrix.mul_assoc, ← Matrix.mul_assoc J, IsHermitianInvolution.mul_self, hE]
 
 omit [DecidableEq n] in
@@ -392,7 +392,7 @@ theorem LeGramFiber.insert {p q : ι → Prop} [DecidablePred p] [DecidablePred 
   refine h_first.append_vector _ ?_ (h_fix.mono fun g hg ↦
     (mul_inclMatrix g.val.val _).trans (Matrix.ext fun i k ↦ hg i k k.property))
   -- `mulVec_mulVec` would merge `Eᴴ` and `J` before `h_products` applies.
-  simpa [h_products, -mulVec_mulVec] using h_next
+  simp_all
 
 end New
 

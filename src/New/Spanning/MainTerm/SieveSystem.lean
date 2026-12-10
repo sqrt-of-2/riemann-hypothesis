@@ -139,7 +139,7 @@ lemma SieveSystem.norm_integral_mul_update_le (hi : i ≤ n) (p q : ℕ → U) {
     ‖∫ c : C, ψ (ξ * c) * J (i + 1) (update p i (u c)) (update q i (u c))‖ ≤
       β ξ * (Λ i p * Λ i q) := by
   obtain ⟨-, -, h_unit⟩ := K.integrable_and_integral_update i p q ξ hi
-  exact h_unit hξ
+  simp_all
 
 /-- Fubini step for `SieveSystem.pi`: for a product of sieve systems, the twisted kernel at step
 `i + 1` is integrable, integrates to the product of the step-`i` forms at `ξ = 0`, and satisfies

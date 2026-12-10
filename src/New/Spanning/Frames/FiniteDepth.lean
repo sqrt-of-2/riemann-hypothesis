@@ -163,9 +163,7 @@ theorem exists_stableProducts_eq_unit_mul_integers (a : Fin 𝔰.ϱ) (x y : T.G)
   constructor
   · rintro ⟨w, ⟨h_orth, w', h_congr, _⟩, rfl⟩
     have h_add : w + (w' - w) = w' := add_sub_cancel w w'
-    refine ⟨w ⊕ᵥ (w' - w), (h_close w (w' - w)).2 ?_, (h_zero w (w' - w)).2 ⟨h_orth, ?_⟩, rfl⟩
-    · rwa [h_add]
-    · rwa [h_add]
+    grind
   · rintro ⟨v, hv_int, hv_zero, rfl⟩
     rw [← Sum.elim_comp_inl_inr v] at hv_int hv_zero
     obtain ⟨h_orth, h_congr⟩ :
@@ -202,8 +200,7 @@ theorem exists_unit_mem_stableProducts (a : Fin 𝔰.ϱ) {z : T.G} (y : T.G)
   have h_near : F.IsNear (a + 1) x :=
     (isCut_besselVector Z).isNear_of_ne_zero fun hx ↦ h_inner (by rw [hx, inner_zero_left])
   have hc_mem : c.val ∈ F.stableProducts a x y := hc.ge (by simp)
-  have h_volume : volume (F.stableProducts a x y) = P.modulus c := by
-    rw [hc, volume_setOf_mul_mem, modulus_inv, inv_inv]
+  have h_volume : volume (F.stableProducts a x y) = P.modulus c := by simp_all
   exact ⟨c, stableProducts_subset h_near hc_mem, hc_mem, h_volume.le⟩
 
 /-- Let `F` be a large lattice datum with level unit `F.levelUnit`. Let `Z` be a group between the
@@ -265,7 +262,7 @@ theorem prod_mem_of_formMajorant_ne_zero {j : ℕ} (hj : j ≤ 𝔰.ϱ) {p q : �
     simpa using head_products_mem_ofSize (h.gauge 1 (one_mem integers)
       (star_one A)).hasMatrixSize_boxSet hj hrz
       hξ l hl
-  exact ⟨h_minor h_y h_py, h_minor h_yx h_qyx⟩
+  grind
 
 /-- Let `r` be a sequence of units of `A` all of whose products `r 0 ⋯ r (l - 1)`, `l ≤ j`, are
 integral. Then some unit `β` of `A` lying in `integers` is an integral multiple of each of them and
@@ -398,7 +395,7 @@ theorem exists_gauge_of_formMajorant_ne_zero (hj : j ≤ 𝔰.ϱ) (K : ℕ) (p q
   -- and `γ` of those of `q`, the scale `α = g * star (β * γ) * β * γ` has all the properties.
   have hg : F.levelUnit.val ∈ integers := by
     obtain ⟨-, -, hg, -⟩ := h.integral_data
-    exact hg
+    grind
   obtain ⟨x, hx⟩ : ∃ x : T.G, F.formMajorant j p q Z.besselVector x ≠ 0 := h_ne
   have h_minors (l : ℕ) (hl : l ≤ j) :
       (∏ a ∈ Finset.range l, p a).val ∈ integers ∧ (∏ a ∈ Finset.range l, q a).val ∈ integers :=
@@ -484,7 +481,7 @@ theorem exists_star_eq_common_multiple {d : Fin 𝔰.ϱ → Aˣ}
     _ ≤ ∏ i : Fin 𝔰.ϱ with j ≤ i.val, (σ ^ 2) ^ 2 := by
       simpa [← pow_mul] using pow_le_pow_right_of_le_one' hσ_le h_card
     _ ≤ ∏ i : Fin 𝔰.ϱ with j ≤ i.val, P.modulus (d i) ^ 2 :=
-      prod_le_prod fun i hi ↦ pow_le_pow_left' (hd_modulus i (by simpa using hi)) 2
+      prod_le_prod fun i hi ↦ pow_le_pow_left' (hd_modulus i (by grind)) 2
     _ = P.modulus C := by simp [C, sq]
 
 end FloorMajorant
@@ -535,7 +532,7 @@ private lemma modulus_inv_mul_pow_le_loss_pow {j : ℕ} {p q : ℕ → Aˣ} {Γ 
     h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star])
   have h_subset : Γ.ofSize (10 * 𝔰.n) ⊆ Γ'.ofSize 1 := by
     intro b hb
-    have hb_int : α.val ^ (10 * 𝔰.n) * b ∈ integers := by simpa [hΓ] using hb
+    have hb_int : α.val ^ (10 * 𝔰.n) * b ∈ integers := by simp_all
     simpa [Γ', mul_left_comm C.val, mul_assoc] using mul_mem hC hb_int
   have hd_inv (i : Fin 𝔰.ϱ) (hi : j ≤ i) : (d i)⁻¹.val ∈ Γ'.ofSize 1 := by
     simpa [Γ', mul_assoc, div_eq_mul_inv] using mul_mem (pow_mem hα_mem _) (hC_div i hi)

@@ -143,7 +143,7 @@ lemma exists_atPlace_eq_of_convIndicator_ne_zero (hv : v.IsSplit) {S : Set (GL n
       hg x hx _ h_mem (mul_inv_cancel_left x _).symm
     simp only [of_apply, mapDomain_single, convIndicator_single_mul, one_mul]
     refine convIndicator_mapDomain_eq_zero hK'_open hK'_compact b fun y _ h_mem ↦ ?_
-    exact h_notMem (by simpa using h_mem.2)
+    simp_all
   | zero => simp
   | add u u' _ _ hu hu' => simp [mapDomain_add, add_mul, hu, hu']
   | smul c u _ hu => simp [mapDomain_smul, hu]

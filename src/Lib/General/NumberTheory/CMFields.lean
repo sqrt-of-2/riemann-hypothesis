@@ -50,12 +50,10 @@ lemma New.isCMField_intermediateField {E L : Type*} [Field E] [NumberField E] [I
     [Field L] [NumberField L] [IsCMField L] [Algebra E L] (K : IntermediateField E L) :
     IsCMField K := by
   have h_complex : IsTotallyComplex K := isTotallyComplex_of_algebra E K
-  have h_le : K.toSubfield ≤ TauCeti.NumberField.maximalRealOrCMSubfield L := by
-    rw [TauCeti.NumberField.maximalRealOrCMSubfield_eq_top_of_isCMField]
-    exact le_top
+  have h_le : K.toSubfield ≤ TauCeti.NumberField.maximalRealOrCMSubfield L := by simp
   obtain h_real | h_cm := TauCeti.NumberField.le_maximalRealOrCMSubfield_iff.mp h_le
   · exact (IsTotallyComplex.not_isTotallyReal (K := K) h_real).elim
-  · exact h_cm
+  · simp_all
 
 /-! ## A CM criterion via a conjugation on the field -/
 

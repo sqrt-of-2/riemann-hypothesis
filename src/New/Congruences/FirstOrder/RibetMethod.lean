@@ -69,18 +69,13 @@ lemma exists_family_algHom_charpoly_mem {A : Type*} [CommRing A] [Algebra A (Y �
   refine ⟨ρ, fun x r i j ↦ ?_, amitsur_charpoly_mem_of_span ρ ?_⟩
   · induction r using induction_on with
     | of g =>
-      change ρ (mapRingHom G κ (.single g 1)) i j x = algebraMap O L (u x (.single g 1) i j)
-      rw [mapRingHom_single, κ.map_one]
-      exact hρ x g i j
+      simp_all
     | add r r' hr hr' =>
-      rw [map_add (mapRingHom G κ), map_add ρ, map_add (u x),
-        Matrix.add_apply, Matrix.add_apply, Pi.add_apply, map_add (algebraMap O L),
-        hr, hr']
+      simp_all
     | smul c r hr =>
       have h_smul : mapRingHom G κ (c • r) = κ c • mapRingHom G κ r := by
         rw [Algebra.smul_def, map_mul (mapRingHom G κ), Algebra.smul_def]
-        congr 1
-        exact RingHom.congr_fun (mapRingHom_comp_algebraMap (M := G) κ) c
+        simp
       rw [h_smul, map_smul ρ, Matrix.smul_apply, Algebra.smul_def, Pi.mul_apply, hκ_apply,
         hr, map_smul (u x), Matrix.smul_apply, smul_eq_mul,
         map_mul (algebraMap O L)]
@@ -92,7 +87,7 @@ lemma exists_family_algHom_charpoly_mem {A : Type*} [CommRing A] [Algebra A (Y �
     have h_eval : (u x (.single g 1)).map (algebraMap O L) =
         (ρ (.single g 1)).map (Pi.evalRingHom (fun _ ↦ L) x) := by
       ext i j
-      exact (hρ x g i j).symm
+      simp_all
     change ((u x (.single g 1)).map (algebraMap O L)).charpoly.coeff k =
       (ρ (.single g 1)).charpoly.coeff k x
     rw [h_eval, charpoly_map, Polynomial.coeff_map, Pi.evalRingHom_apply]
@@ -116,7 +111,7 @@ lemma Selmer.exists_mul_eq_algebraMap_det {A Λ : Type*} [CommRing A] [Ring Λ]
     rw [← hD, RingHom.map_det, RingHom.map_det, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply]
     congr 1
     ext i j
-    exact hρw x i j
+    simp_all
   · rw [map_mul ρ, hv, Algebra.algebraMap_eq_smul_one]
 
 private lemma Selmer.det_mem_of_coeff_mem_aux {A : Type*} [CommRing A] [Algebra A (Y → L)]
@@ -145,7 +140,7 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
   obtain ⟨D, hD⟩ :=
     Selmer.det_mem_of_coeff_mem_aux u κ hκ (fun g k ↦ ⟨⟨_, h_coeff g k⟩, rfl⟩) w
   rw [← hD]
-  exact D.property
+  simp
 
 /-- Ribet's element for a matrix of tied rows. Let `u x` (`x : Y`) be representations of `O[G]`, and
 let `S` be an algebra of functions `Y → L` that contains the constants from `O` and, as functions of

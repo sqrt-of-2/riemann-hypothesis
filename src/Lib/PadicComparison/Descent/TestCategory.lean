@@ -453,7 +453,7 @@ lemma comapAddMonoidHom_surjective_of_isComparableRing (h_comparable : IsCompara
   -- Multiply `h₁` by `1 - y` and `h₂` by `y`: both `f e (1 - y)` and `(1 - f e) y` vanish.
   have h_fe_mul : f e * (1 - y) = 0 := by grind [dvd_def, IsIdempotentElem]
   have h_mul_y : (1 - f e) * y = 0 := by grind [dvd_def, IsIdempotentElem]
-  obtain rfl : f e = y := by linear_combination h_fe_mul - h_mul_y
+  obtain rfl : f e = y := by grind
   exact ⟨indicator (LocallyConstant.const _ a) (isClopen_iff.2 ⟨e, he, rfl⟩), rfl⟩
 
 /-- The functor sending a commutative ring S to the ℤ/p-algebra of locally constant functions Spec
@@ -585,8 +585,8 @@ lemma tmul_ext {P F : Type*} [AddMonoid P] [FunLike F (M ⊗[S] L) P]
     (h_tmul : ∀ (m : M) (x : L), f (m ⊗ₜ x) = g (m ⊗ₜ x)) : f = g := by
   refine DFunLike.ext f g fun y ↦ ?_
   induction y with
-  | tmul m x => exact h_tmul m x
-  | add y z hy hz => rw [map_add, map_add, hy, hz]
+  | tmul m x => simp_all
+  | add y z hy hz => simp_all
 
 /-- Over a Bézout domain, a torsion-free module is flat. -/
 instance [IsDomain S] [IsBezout S] [IsTorsionFree S L] : Flat S L := by

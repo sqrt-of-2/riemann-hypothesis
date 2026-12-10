@@ -258,7 +258,7 @@ lemma New.Adic.ringHom_ext_of_approx {p : ℕ} {A R : Type*} [CommRing A] [CommR
   obtain ⟨b, hb, c, hc⟩ := h_approx a n
   have h_diff : F a - G a = (p : R) ^ n * (F c - G c) := by
     simp [sub_eq_iff_eq_add.mp hc, hb, mul_sub]
-  exact ⟨F c - G c, h_diff⟩
+  simp_all
 
 namespace New
 
@@ -302,7 +302,7 @@ def adicMap (h : I ≤ comap f J) : AdicCompletion I R →+* AdicCompletion J S 
 lemma evalₐ_adicMap (h : I ≤ comap f J) (n : ℕ) (x : AdicCompletion I R) :
     evalₐ J n (adicMap f h x) = quotientMap (J ^ n) f (by grw [h, le_comap_pow]) (evalₐ I n x) := by
   rw [adicMap, evalₐ_liftRingHom]
-  rfl
+  simp
 
 /-- For a ring map `f : R → S` carrying `I` into `J`, the induced map `adicMap f h` of adic
 completions sends the image of `x : R` to the image of `f x`. -/
@@ -346,7 +346,9 @@ abbrev locAction (x : R) [Algebra R B] [Away x B]
 element acts by mapping Witt vector coordinates through its ring endomorphism of `R`. -/
 instance (priority := 50) wittAction (p : ℕ) [Fact p.Prime] :
     MulSemiringAction M (WittVector p R) :=
-  actionOfHoms M (WittVector.map <| toRingHom M R ·) (by aesop) (by aesop (add simp mul_smul))
+  actionOfHoms M (WittVector.map <| toRingHom M R ·) (by
+    ext x n : 2
+    simp_all only [WittVector.map_coeff, toRingHom_apply, one_smul, RingHom.coe_one, id_eq]) (by aesop (add simp mul_smul))
 
 variable {M} [SMul M A]
 
@@ -499,7 +501,7 @@ lemma comap_span_pow_smul_le (β : F →ₗ[S] M) {a : S} (t : S)
       grind [smul_sub, map_smul, pow_succ', mul_smul]
     -- By `h_div`, either `t = 0`, and `x = a • u'`, or `β c - t ^ n • v` is a multiple of `a`.
     obtain rfl | ⟨w, hw⟩ := h_div _ _ hrel
-    · exact ⟨0, u', by simp⟩
+    · simp
     -- Now `β c = t ^ n • v + a • w`, so `c = t ^ n • m + a • m'` by induction.
     obtain ⟨m, m', rfl⟩ := ih (x := c) ⟨v, w, by simp [hw]⟩
     exact ⟨m, u' + t • m', by module⟩
@@ -596,7 +598,7 @@ lemma Lift.exists_adicBasis {I : Ideal S} {p z : S} (hI : I = Ideal.span {p, z})
       comap β (I ^ (n + n) • ⊤) ≤ Submodule.comap (lapply i) (I ^ n • (⊤ : Submodule S S)) :=
     fun _ hf ↦ smul_top_le_comap_smul_top _ _ (comap_pow_add_smul_le hI β hz hp coef₁ n hf)
   choose coord h_coord using fun i : s ↦ exists_adic_extension I β (lapply i) dense (cont i)
-  exact ⟨⟨s, (↑), coord, dense, h_coord⟩, by simpa⟩
+  exact ⟨⟨s, (↑), coord, dense, h_coord⟩, by simp_all⟩
 
 end AdicExtension
 
@@ -646,7 +648,7 @@ variable {X Y S : Type*} [AddCommGroup X] [AddCommGroup Y] [CommSemiring S] [Mod
 lemma nsmulRange.map_mem (f : X →ₗ[S] Y) {n : ℕ} {x : X} :
     x ∈ nsmulRange n X → f x ∈ nsmulRange n Y := by
   rintro ⟨a, rfl⟩
-  exact ⟨f a, (map_nsmul f n a).symm⟩
+  simp
 
 /-- For a module X over a commutative semiring S and natural numbers p and k, the submodule
 (p)^k · X is the subgroup p^k X of multiples. -/

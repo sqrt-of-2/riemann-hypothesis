@@ -78,7 +78,7 @@ lemma integrableOn_laplace_of_abs_le {C : ℝ} (hE : Measurable E)
     _ ≤ C * v.exp * ((1 - s.re) * v).exp := by grw [hE_growth v hv.le]
     _ = C * ((2 - s.re) * v).exp := by
       rw [mul_assoc, ← Real.exp_add]
-      ring_nf
+      grind
 
 /-- Let `Φ` be meromorphic on `re s > 0`. If its value at `s` is the Laplace transform of `E`
 at `s - 1` for `re s > 2`, and `(z - ρ) Φ(z) → r ρ` at every `ρ` with positive real part, then
@@ -136,11 +136,7 @@ lemma analyticAt_entireL (s : ℂ) : AnalyticAt ℂ (entireL χ) s := by
 `(s - 1) L(s, χ)`, is nonzero at `s` if and only if `L(s, χ)` is. -/
 lemma entireL_ne_zero_iff (hs : s ≠ 1) : entireL χ s ≠ 0 ↔ χ.LFunction s ≠ 0 := by
   rw [entireL]
-  split_ifs with hχ
-  · subst χ
-    rw [LFunctionTrivChar₁, Function.update_of_ne hs, mul_ne_zero_iff]
-    exact and_iff_right (sub_ne_zero.2 hs)
-  · rfl
+  grind
 
 /-- `entireL χ` has no zero in `re s ≥ 1`. -/
 lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0 := by

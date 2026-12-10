@@ -320,9 +320,7 @@ lemma singleGL_mul_star_singleGL_inv_mem_U (hw : w.IsSplit) (g : GL n (LocField 
   refine GL_ext_evalAt fun u ↦ ?_
   rcases eq_or_ne u w with rfl | hu
   · simp [ha, hw]
-  rcases eq_or_ne (star u) w with rfl | hu_star
-  · simp [ha, hu]
-  · simp [ha, hu, hu_star]
+  simp_all
 
 /-- For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary element with
 component g at w, the inverse conjugate transpose of g at w̄, and 1 at all other places. -/

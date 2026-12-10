@@ -133,12 +133,11 @@ lemma rank_insert (hcB : c ∉ B) : X.rank (insert c B) = X.rank B + X.length c 
 c counts for y (it is down and above y/2, or up and below y/2). -/
 lemma sign_eq_ite_sign_insert (hc : c ∈ X.centres) (hcB : c ∉ B) :
     X.sign B y = if X.CountsFor c y then -X.sign (insert c B) y else X.sign (insert c B) y := by
-  have h_missing : X.centres \ B = insert c (X.centres \ insert c B) := by
-    rw [sdiff_insert, insert_erase (mem_sdiff.2 ⟨hc, hcB⟩)]
+  have h_missing : X.centres \ B = insert c (X.centres \ insert c B) := by grind
   rw [sign, sign, h_missing, filter_insert]
   split_ifs
   · rw [card_insert_of_notMem (by simp), pow_succ, mul_neg_one]
-  · rfl
+  · simp
 
 namespace IsSeparated
 
@@ -164,7 +163,7 @@ lemma disjoint_entries_block (hc : c ∈ X.centres) (hcB : c ∉ B) :
   have h_far : (h + X.length c : ℤ) ≤ |y - 2 * X.center c| :=
     hX.add_length_le_abs_sub_two_mul_centre hB hc hcB hy_entries
   have h_near := (mem_centeredBlock_iff_abs_lt_and_odd.1 hy_block).1
-  omega
+  lia
 
 /-- In a separated system the stem and the blocks of the centres in B are pairwise disjoint, so the
 number of entries of λ⁺_B is the rank n_B, the sum of the lengths of the stem and the blocks. -/
@@ -289,7 +288,7 @@ lemma IsParam.image_eq_union_and_sign_ne_iff (hl : X.IsParam B σ l)
   refine ⟨?_, fun x r h_eq ↦ ?_⟩
   · rw [hl.image_eq, hl'.image_eq, rank_insert hcB, Nat.add_sub_cancel_left, entries_insert, block]
   · rw [hl.sign_eq, hl'.sign_eq, ← h_eq, sign_eq_ite_sign_insert hc hcB]
-    split_ifs with h_counts <;> simp [h_counts]
+    simp
 
 /-- Let X be separated with bound h (`IsSeparated h`), B ⊆ `X.centres`, c a centre outside B with
 `X.isUp c = false`, B' = B ∪ {c}. Let l list 2λ_B and l' list 2λ_B' for one sign σ on spaces of
@@ -335,8 +334,8 @@ theorem IsParam.isBlockRule_neg_insert_of_up {B' : Finset ι} (hl : X.IsParam B 
   · change -l x - (card n' : ℤ) % 2 = -l' r - (card n : ℤ) % 2 at h_eq
     change s x ≠ t r ↔ -l x - (card n' : ℤ) % 2 < 2 * -X.center c
     -- For an up centre, c counts for the entries above it.
-    simp only [h_signs x r (by omega), CountsFor, h_up, ite_eq_left]
-    omega
+    simp only [h_signs x r (by lia), CountsFor, h_up, ite_eq_left]
+    lia
 
 end CentreSystem
 

@@ -216,8 +216,7 @@ rank of X₀ and the number of row indices of D, and `b` is its size parameter. 
 lemma volU_div_volU_le : volU D.k / volU D.r ≤ (D.b ^ D.r) ^ D.r := by
   -- The quotient is a product of `r - k` numbers `i! / (2 π ^ (i + 1)) ≤ b ^ r`.
   have h_factor (i : ℕ) (hi : i < D.r) : (sphereDensity (i + 1) 1)⁻¹ ≤ D.b ^ D.r := by
-    calc (sphereDensity (i + 1) 1)⁻¹ = i.factorial / (2 * Real.pi ^ (i + 1)) := by
-          simp [sphereDensity, div_eq_mul_inv]
+    calc (sphereDensity (i + 1) 1)⁻¹ = i.factorial / (2 * Real.pi ^ (i + 1)) := by simp
       _ ≤ (D.r : ℝ) ^ D.r := by
           grw [← show 1 ≤ 2 * Real.pi ^ (i + 1) by bound [Real.two_le_pi], div_one,
             Nat.factorial_le hi.le, Nat.factorial_le_pow, Nat.cast_pow]
@@ -227,7 +226,7 @@ lemma volU_div_volU_le : volU D.k / volU D.r ≤ (D.b ^ D.r) ^ D.r := by
           div_mul_cancel_left₀ (volU_pos _).ne']
     _ ≤ ∏ _ ∈ Ico D.k D.r, D.b ^ D.r := by
         gcongr with i hi
-        exact h_factor i (mem_Ico.1 hi).2
+        simp_all
     _ ≤ (D.b ^ D.r) ^ D.r := by
         grw [prod_const, Nat.card_Ico, tsub_le_self]
         exact one_le_pow₀ D.le_of_hasLogBound
@@ -252,7 +251,7 @@ lemma weylDimensionPoly_mul_scaledVolumeRatio_le (v : D.Φ)
     mul_nonneg (div_pos (volU_pos _) (volU_pos _)).le (by positivity)
   grw [D.weylDimensionPoly_paramW_le v h_abs, D.scaledVolumeRatio_le,
     show D.shape.r = D.r from D.card_rowIndex, ← pow_add]
-  exact le_of_eq (by ring)
+  grind
 
 /-- The entries of `D.paramW v`, twice the Harish-Chandra parameter at the place `v` of the discrete
 series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size parameter of D. -/
@@ -300,7 +299,7 @@ lemma realPlaceSizes : Floors.RealPlaceSizes D.shape (D.b ^ (6 * D.shape.n + 2))
   have h_room : 10 ^ 9 * D.shape.n ^ 3 + (3 * D.shape.n + 6) < D.shape.k :=
     h_card.ge.trans_lt' D.nat_lt_of_hasLogBound
   exact {
-    rho_eq := rfl, k_eq := by omega, mul_cube_lt_s := by omega
+    rho_eq := rfl, k_eq := by lia, mul_cube_lt_s := by lia
     eight_mul_r_le_rho := D.le_of_hasLogBound.trans (le_self_pow₀ D.le_of_hasLogBound nofun)
     pow_seven_le_k := h_card.ge.trans' D.nat_le_of_hasLogBound
     ten_pow_le_varrho := D.nat_le_of_hasLogBound
@@ -360,7 +359,7 @@ lemma _root_.New.IsBesselFunction.integral_dsKernel_mul_eq_of_convolve_eq {𝔰 
         simp [← integral_comp_frameEquiv (J := 𝔰.J₁), h_inv]
     _ = convolve F (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) y j :=
         (eval_integral_piLp (hF.integrable_smul h_ker.integrable.comp_inv y).eval_piLp j).symm
-    _ = F y j := by rw [hF_fix]
+    _ = F y j := by simp_all
 
 private local instance : IsHermitianInvolution D.shape.J₁ := isHermitianInvolution_J₁
 private noncomputable local instance : SignFrame D.shape.J₁ (D.signsY 0 ·) :=
@@ -512,12 +511,12 @@ lemma natCast_levelPrime_dvd_iff (i : Fin 2) (r : Ô D.E) :
     simpa using dvd_iff_reduceAt_eq_zero
       (intValuation_natCast_eq_exp_neg_one ·
         (not_dvd_q₁_mul_d_of_modEq_one (D.levelPrime_modEq_one i))) r
-  refine h_red.trans ⟨fun h_vanish ⟨w, _, hw⟩ ↦ ⟨h_vanish w hw, h_vanish (star w) (by simpa)⟩,
+  refine h_red.trans ⟨fun h_vanish ⟨w, _, hw⟩ ↦ ⟨h_vanish w hw, h_vanish (star w) (by simp_all)⟩,
     fun h_pairs w hw ↦ ?_⟩
   -- A place above the prime is chosen or is the conjugate of a chosen place.
   by_cases h_chosen : D.IsChosen w
   · exact (h_pairs ⟨w, h_chosen, hw⟩).1
-  · have h_conj := (h_pairs ⟨star w, (isChosen_star_iff hw).2 h_chosen, by simpa⟩).2
+  · have h_conj := (h_pairs ⟨star w, (isChosen_star_iff hw).2 h_chosen, by simp_all⟩).2
     rwa [star_star] at h_conj
 
 instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
@@ -542,7 +541,7 @@ lemma natCast_mul_levelPrime_dvd_iff (r : Ô D.E) :
   have h_prod : ↑(D.levelPrime 0 * D.levelPrime 1) ∣ r ↔ ∀ i : Fin 2, ↑(D.levelPrime i) ∣ r := by
     have h_cop : (D.levelPrime 0).Coprime (D.levelPrime 1) :=
       (coprime_primes (D.levelPrime_prime 0) (D.levelPrime_prime 1)).2
-        (D.levelPrime_injective.ne (by decide))
+        (D.levelPrime_injective.ne (by simp))
     simpa using ⟨fun h ↦ ⟨dvd_of_mul_right_dvd h, dvd_of_mul_left_dvd h⟩,
       fun ⟨h₀, h₁⟩ ↦ h_cop.cast.mul_dvd h₀ h₁⟩
   rw [h_prod, Sigma.forall]

@@ -141,12 +141,7 @@ lemma New.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMTy
     have h_sum := h_conj (x • 2 + (N : 𝔸f E) • 1)
     rw [rho_finVec_rho_finVec, rho_finVec_rho_finVec, smul_comm _ b, ← smul_add] at h_jet
     simpa [V, IsJetConjugate, smul_eq_C_mul, -smul_add, ← h_sum, h_jet_ne] using h_jet
-  have h_left : half * (x * ((N : 𝔸f E) * 2)) = (N : 𝔸f E) * x := by
-    linear_combination (N : 𝔸f E) * x * two_mul_half (E := E)
-  have h_right : half * (b * (x * (star b * ((N : 𝔸f E) * 2)))) =
-      b * star b * ((N : 𝔸f E) * x) := by
-    linear_combination b * star b * ((N : 𝔸f E) * x) * two_mul_half (E := E)
-  rwa [h_left, h_right] at h_cmp
+  grind
 
 /-- Galois conjugates of jets. Let `V` be a hermitian space over `E P s` that is standard: its signs
 `ε` at the infinite places are `+1` and its point, an adelic basis that diagonalizes the form, is
@@ -356,7 +351,7 @@ lemma New.exp_neg_pi_div_mul_sq_le {a : ℝ} (ha : 0 < a) (t D : ℝ) :
   rw [← exp_mul, ← exp_add, exp_le_exp, ← sub_nonneg]
   have h_pi : 0 ≤ π - 1 / 4 := by linarith [two_le_pi]
   calc 0 ≤ ((π - 1 / 4) * t ^ 2 + (t / 2 - a * D) ^ 2) / a := by positivity
-    _ = a * D ^ 2 + t * -D - -(π / a * t ^ 2) := by field
+    _ = a * D ^ 2 + t * -D - -(π / a * t ^ 2) := by grind
 
 /-- If `δ ≤ 2 M`, then `√d (δ + 1)² + 3 δ ≤ 2 (2 d + 6) (M + 1)²`: the comparison of exponents in
 `New.Parameters.norm_omega_vac_le`. -/
@@ -472,7 +467,7 @@ theorem norm_map_intVacuum_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n] 
   obtain ⟨c, u, h_vac⟩ : ∃ (c : ℂ) (u : unitary (𝔸f (E P s))),
       L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem := by
     obtain ⟨c, -, u, h_vac, -⟩ := hL.exists_map_schrodingerOp (R := ∅) disjoint_bot_left
-    exact ⟨c, u, h_vac⟩
+    grind
   obtain rfl : ε = 1 := hV.signs_eq_one
   let a : ℂ := σ (P.vacuumScale s ^ card n) * c
   -- `C` is a summand of `P.constantBound`.
@@ -538,7 +533,7 @@ lemma FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ : Type} [Fintype n] [Fintype
     _ = ∑ k ∈ range (card n'), ∑ _i ∈ {i : Fin (card n) | i < k}, κ τ k := sum_comm' (by grind)
     _ = ∑ k ∈ range (card n'), k * κ τ k := by
         refine sum_congr rfl fun k hk ↦ ?_
-        have h_height : k ≤ card n ∨ κ τ k = 0 := by grind [FitsRanks]
+        have h_height : k ≤ card n ∨ κ τ k = 0 := by grind
         simpa [Fin.card_filter_val_lt] using h_height
 
 variable (P : Parameters) {s : ℕ} {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n']
@@ -832,7 +827,7 @@ lemma norm_jet_le_of_isVacuumCombination
         simp only [J, map_sum, map_smul, smul_eq_mul, map_mul]
         rfl
     _ ≤ ∑ x ∈ r.support, ‖σ (r x)‖ * (C * A) :=
-        norm_sum_le_of_le _ fun x _ ↦ by grw [norm_mul, h_term]
+        norm_sum_le_of_le _ fun x _ ↦ by simp_all
     _ ≤ B * (C * A) := by grw [← sum_mul, h_size σ]
     _ = P.jetSizeBound s n n' B L w * A := by rw [jetSizeBound_eq, mul_assoc B]
 
@@ -863,8 +858,7 @@ lemma sqrt_prod_pow_le_exp {Φ : Type*} [Fintype Φ] (I : Finset ℕ) (ρ : Φ �
           exact pow_le_exp_log_factorial_add _ _ _
       _ = exp (w + S / exp (u + L⁻¹)) := by
           simp only [hw, hS, ← exp_sum, sum_div, ← sum_add_distrib]
-          congr! 3
-          ring
+          grind
   grw [h_prod, h_tail, ← exp_half, add_div, mul_div_cancel_left₀ _ two_ne_zero]
 
 /-- The exponent `∑ (l / L + log l! + l * u) / 2` in the growth bound for Schur matrices. Here

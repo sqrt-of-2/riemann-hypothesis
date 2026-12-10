@@ -181,7 +181,7 @@ lemma exists_flatFq_teichmuller_eq {K : Type*} [Field K] (s : WittFq f →+* K) 
   have h_inj : Function.Injective ((s : WittFq f →* K).comp (teichmuller p)) := by
     intro a b h_eq
     by_contra h_ne
-    exact ((isUnit_teichmuller_sub h_ne).map s).ne_zero (by simpa [sub_eq_zero] using h_eq)
+    exact ((isUnit_teichmuller_sub h_ne).map s).ne_zero (by simp_all)
   obtain rfl | hx₀ := eq_or_ne x 0
   · exact ⟨0, by simp⟩
   · obtain ⟨i, -, hi⟩ := (hg.map_of_injective h_inj).eq_pow_of_pow_eq_one (hx hx₀)
@@ -268,8 +268,7 @@ lemma exists_smul_teichmuller_eq (C : Subgroup (Gp p)) [hC : IsClosed (C : Set (
     have h_pow_eq : b v n ^ (p ^ n * e) = b u n ^ (p ^ n * e) := by simp [hb_pow, hv]
     obtain ⟨g, hg_C, hg_smul⟩ : ∃ g ∈ C, g • b u n = b v n :=
       h_transitive (pos _) (hb_pow u rfl n) h_pow_eq
-    have hg_root : ((g • b u n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := by
-      rw [hg_smul, hb v hv n]
+    have hg_root : ((g • b u n : PadicAlgCl p) : ℂ_[p]) = (v.untiltRoot n).val := by simp_all
     exact ⟨g, hg_C, hg_root⟩
   have h_inter : (⋂ n, X n).Nonempty :=
     (hX_closed 0).isCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed X hX_anti hX_ne
@@ -345,7 +344,7 @@ lemma Chart.exists_smul_z_eq_of_transitive (c : Chart) (Γ : Type) [Group Γ] [�
   -- `ε` has untilt `1`, so `ε ^ l ϖ^♭` and `ϖ^♭` have the same untilt
   have h_eps_untilt : (epsTilt ^ l * c.varpiFlat).untilt ^ 1 = c.varpiFlat.untilt ^ 1 := by simp
   simpa [c.z_eq_teichmuller] using exists_smul_teichmuller_eq 𝒥.toGp.range h_transitive c.varpiFlat
-    (epsTilt ^ l * c.varpiFlat) 1 (by simpa using h_untilt) h_eps_untilt
+    (epsTilt ^ l * c.varpiFlat) 1 (by grind) h_eps_untilt
 
 /-- Let K be the subfield of Q̄_p fixed by an open subgroup V of G_p, local with group V (`L`),
 whose normalised order is e times that of ℚ_p (`h_ord`). Then for an irreducible element π of the

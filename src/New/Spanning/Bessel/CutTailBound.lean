@@ -128,7 +128,7 @@ lemma formalDegree_mul_lintegral_decay_le {M : ℕ} (hM : M = 9 * 𝔰.r ^ 2) :
       ENNReal.ofReal (b ^ (50 * 𝔰.r ^ 2 + 1) * 2 ^ M) :=
     (lintegral_const_mul_le _ _).trans <|
       (lintegral_congr fun g ↦ (ofReal_mul h_deg).symm).trans_le <|
-        lintegral_formalDegree_mul_decay_le h_gap hL hb_large hL_le (by omega)
+        lintegral_formalDegree_mul_decay_le h_gap hL hb_large hL_le (by lia)
   calc _ ≤ ENNReal.ofReal (b ^ (50 * 𝔰.r ^ 2 + 1) * 2 ^ M) * ENNReal.ofReal (16 ^ M) :=
         mul_le_mul' h1 le_rfl
     _ ≤ ENNReal.ofReal (b ^ (50 * 𝔰.r ^ 2 + 1 + M + M)) := by
@@ -140,7 +140,7 @@ lemma formalDegree_mul_lintegral_decay_le {M : ℕ} (hM : M = 9 * 𝔰.r ^ 2) :
           (pow_le_pow_left₀ (by norm_num) hb16 M) (pow_nonneg (by norm_num) M)
           (mul_nonneg (pow_nonneg hb0 _) (pow_nonneg hb0 _))
     _ ≤ ENNReal.ofReal (b ^ (99 * 𝔰.r ^ 2)) :=
-        ofReal_le_ofReal (pow_le_pow_right₀ hb1 (by omega))
+        ofReal_le_ofReal (pow_le_pow_right₀ hb1 (by lia))
 
 /-- Let `G₁` be the unitary group of `r × r` matrices of the shape `𝔰`, and `l` a discrete series
 parameter of gap `500 r ^ 3 + A`, with entries bounded by `L` and formal degree `deg`. If
@@ -183,7 +183,7 @@ lemma besselLength_div_le_half_norm {b : ℝ} {x : 𝔰.G₁} (hb : 2 ≤ b)
     besselLength y / b ^ (6 * 𝔰.n) ≤ ‖(x⁻¹ * (s.val.fst * y)).val.val‖ / 2 := by
   have hb_pos : 0 < b := two_pos.trans_le hb
   have h_pow : b ^ (5 * 𝔰.n + 1) ≤ b ^ (6 * 𝔰.n) :=
-    pow_le_pow_right₀ (one_le_two.trans hb) (by dsimp only [Shape.n]; omega)
+    pow_le_pow_right₀ (one_le_two.trans hb) (by simp)
   set g : 𝔰.G₁ := x⁻¹ * (s.val.fst * y)
   rw [div_le_div_iff₀ (pow_pos hb_pos _) two_pos]
   calc _ = besselLength (s.val.fst * y) * 2 := by
@@ -195,7 +195,7 @@ lemma besselLength_div_le_half_norm {b : ℝ} {x : 𝔰.G₁} (hb : 2 ≤ b)
         hb zero_le_two (mul_nonneg (norm_nonneg _) (pow_nonneg hb_pos.le _))
     _ ≤ ‖g.val.val‖ * b ^ (6 * 𝔰.n) := by
       rw [mul_assoc, ← pow_succ]
-      exact mul_le_mul_of_nonneg_left h_pow (norm_nonneg _)
+      simp_all
 
 /-- Decay of `W = besselAverage l rep x v`, the average `W y = ∫ c_λ(x⁻¹ s y) π(s)⁻¹ v ds` of the
 discrete series coefficient of `l = 2λ` over the Bessel subgroup 𝖴H of `G₁`, where π is a character
@@ -225,7 +225,7 @@ lemma scaledBesselLength_pow_mul_enorm_besselAverage_le (h_gap : l.HasLargeGap A
   refine ofReal_le_ofReal ?_
   obtain h_small | h_large := le_total (besselLength y / b ^ (6 * 𝔰.n)) 1
   · rw [scaledBesselLength, max_eq_left h_small, one_pow, one_mul]
-    exact (h_decay 0 (Nat.zero_le A)).trans_eq (by rw [pow_zero, one_mul])
+    exact (h_decay 0 (Nat.zero_le A)).trans_eq (by simp)
   · rw [scaledBesselLength, max_eq_right h_large]
     have h_norm_pos : 0 < ‖g.val.val‖ := one_pos.trans_le (U.one_le_norm g)
     calc (besselLength y / b ^ (6 * 𝔰.n)) ^ i * ‖l.dsCoeffInFrame g‖
@@ -424,8 +424,7 @@ lemma lintegral_besselGraph_mul_eq {x : 𝔰.G₁} (φ : 𝔰.G₁ → ℝ≥0�
   obtain ⟨u, _, k, rfl⟩ := exists_besselU_mul_toBesselH ht
   have h_mem : (u * toBesselH 𝔰 1 k, k) ∈ 𝔰.besselGraph := by
     rw [Shape.mem_besselGraph_iff_mul_inv_mem]
-    dsimp only [RealPlace.embedH]
-    rwa [mul_inv_cancel_right]
+    simp_all
   have h_eq := lintegral_mul_right_eq_self (μ := 𝔰.besselGraphMeasure)
     (fun s ↦ φ (x⁻¹ * (s.val.fst * y))) ⟨(u * toBesselH 𝔰 1 k, k), h_mem⟩
   refine (lintegral_congr fun s ↦ ?_).trans h_eq

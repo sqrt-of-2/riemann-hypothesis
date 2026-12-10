@@ -71,9 +71,9 @@ lemma exists_skew_adele [WeilData E] {A : Set (FinPlace E)} (hA : A.Finite) :
     rw [FiniteAdeleRing.mul_apply, idem_of_mem hw, one_mul, h_coe, map_div₀, map_natCast]
     have hJ : v (φ j) ≠ 0 := (Valuation.ne_zero_iff _).2 ((map_ne_zero φ).2 j_ne_zero)
     have hN' : v (N : LocField w) ≠ 0 := (Valuation.ne_zero_iff _).2 (by
-      rw [← map_natCast φ]; exact (map_ne_zero φ).2 (Nat.cast_ne_zero.2 hN))
+      simp_all)
     rw [map_div₀, lt_div_iff₀ (pos_iff_ne_zero.2 hN'), one_mul]
-    exact h_w.trans_lt (mul_lt_of_lt_one_left (pos_iff_ne_zero.2 hJ) (by decide))
+    exact h_w.trans_lt (mul_lt_of_lt_one_left (pos_iff_ne_zero.2 hJ) (by simp))
 
 section IsotropicShear
 
@@ -89,12 +89,10 @@ lemma conjTranspose_mul_isotropicShear :
   have h_adj : (1 + z • (x * xᴴ))ᴴ = 1 - z • (x * xᴴ) := by
     rw [conjTranspose_add, conjTranspose_one, conjTranspose_smul, conjTranspose_mul,
       conjTranspose_conjTranspose, hz, neg_smul, sub_eq_add_neg]
-  have h_sq' : z • (x * xᴴ) * (z • (x * xᴴ)) = 0 := by rw [smul_mul_smul_comm, h_sq, smul_zero]
+  have : z • (x * xᴴ) * (z • (x * xᴴ)) = 0 := by simp_all
   rw [h_adj, Matrix.mul_one]
-  calc (1 - z • (x * xᴴ)) * (1 + z • (x * xᴴ)) = 1 - z • (x * xᴴ) * (z • (x * xᴴ)) := by
-        rw [sub_mul, one_mul, mul_add, mul_one]
-        abel
-    _ = 1 := by rw [h_sq', sub_zero]
+  calc (1 - z • (x * xᴴ)) * (1 + z • (x * xᴴ)) = 1 - z • (x * xᴴ) * (z • (x * xᴴ)) := by grind
+    _ = 1 := by simp_all
 
 /-- The shear `1 + z x xᴴ` as an element of the finite unitary group, for `z̄ = -z` and an
 isotropic frame `x` (`xᴴ x = 0`). -/
@@ -130,9 +128,8 @@ lemma mul_single_mul_apply {R : Type*} [NonUnitalNonAssocSemiring R] (M : Matrix
     (i : n) (a : R) (N : Matrix n n R) (p : m) (k : n) :
     (M * single r i a * N) p k = M p r * a * N i k := by
   rw [Matrix.mul_apply, Finset.sum_eq_single i]
-  · rw [mul_single_apply_same]
-  · intro c _ hc
-    rw [mul_single_apply_of_ne (hbj := hc), zero_mul]
+  · simp
+  · simp_all
   · simp
 
 omit [DecidableEq n] [CMType E] in
@@ -318,7 +315,7 @@ theorem exists_dualDatum (b : AutChar E) (h_rank : 2 * card n ≤ card m) {f : �
       rw [(S.hom T).finHeisenbergOp_projOn hF_int, h_vac]
     calc weilMatrixCoeff b f ((S.hom T).finHeisenbergOp e f₀) g
         = (S.hom T).dataInner ((S.hom T).finHeisenbergOp e f₀)
-            ((S.hom T).finHeisenbergOp e w₀) := by rw [h_e]
+            ((S.hom T).finHeisenbergOp e w₀) := by simp_all
       _ = (S.hom T).dataInner f₀ ((S.hom T).projOn A w₀) := by rw [dataInner_finHeisenbergOp, h_vac]
       _ = weilMatrixCoeff b f f g := by rw [← dataInner_projOn, h_proj₀]
   · -- Otherwise suppose the coefficient is not zero; then `g⁻¹` is integral at `A ∪ Ā`.
@@ -351,10 +348,7 @@ theorem exists_dualDatum (b : AutChar E) (h_rank : 2 * card n ≤ card m) {f : �
     have h_il : 1 < v (h i l w) := h_big.trans_le (hl k)
     have hz_w : 1 < v (z w) := hz_big w hw
     let μ : LocField w := if v (z w) ≤ v (h i l w) then h i l w else z w
-    have hμ : v μ = max (v (z w)) (v (h i l w)) := by
-      by_cases h_le : v (z w) ≤ v (h i l w)
-      · simp [μ, h_le]
-      · simp [μ, h_le, max_eq_left (le_of_not_ge h_le)]
+    have hμ : v μ = max (v (z w)) (v (h i l w)) := by grind
     have hμ_one : 1 < v μ := hμ ▸ hz_w.trans_le (le_max_left _ _)
     have hμ_ne : μ ≠ 0 := (Valuation.ne_zero_iff _).1 (ne_of_gt (zero_lt_one.trans hμ_one))
     set σ : 𝔸f E := singleAdele w μ⁻¹

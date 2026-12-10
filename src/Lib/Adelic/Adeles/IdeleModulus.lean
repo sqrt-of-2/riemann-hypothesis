@@ -90,7 +90,7 @@ variable {E : Type*} [Field E] [NumberField E] {x : (𝔸 E)ˣ}
 lemma val_fst_apply_ne_zero (x : (𝔸 E)ˣ) (w : InfinitePlace E) : (x : 𝔸 E).1 w ≠ 0 := by
   have h_mul : (x : 𝔸 E).1 w * ((x⁻¹ : (𝔸 E)ˣ) : 𝔸 E).1 w = 1 :=
     congrFun (congrArg Prod.fst x.mul_inv) w
-  exact left_ne_zero_of_mul_eq_one h_mul
+  grind
 
 /-- The module `|x|` of an element of `(𝔸 E)ˣ`, as a homomorphism to `ℝ`: the product of the
 squared norms of the components at the infinite places (each a copy of `ℂ`) and of the norms at the
@@ -260,7 +260,7 @@ lemma finIdeleAbs_apply (x : (𝔸f E)ˣ) : finIdeleAbs x = ∏ᶠ w : FinPlace 
 lemma finIdeleAbs_principalIdele (x : Eˣ) :
     finIdeleAbs (principalIdele (x : Eˣ)) = |Algebra.norm ℚ x.val|⁻¹ := by
   rw [← prod_eq_inv_abs_norm x.ne_zero, ← finprod_norm_algebraMap_apply, finIdeleAbs_apply]
-  rfl
+  simp
 
 /-- Evaluates `finIdeleAbs (locIdele w x)` as `‖x.val‖` for `x : (LocField w)ˣ`. -/
 @[simp]

@@ -258,10 +258,10 @@ lemma exists_eichler_classUnipotent [HasEnoughRootsOfUnity E 5040] (c : S.Classe
     Matrix.mul_assoc, Matrix.mul_apply]
   intro b b' h_case
   obtain h_ne | h_row := h_case
-  · obtain rfl | hb := eq_or_ne b a <;> simp [*, Ne.symm h_ne]
+  · grind
   · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
     simp [h_dual, h_X₀, h_z, h_isotropic]
-    aesop
+    grind
 
 /-- For each vector `f_b` of the frame `e_1, …, e_ϱ, z` there is a rational linear form that is
 integral on the lattice of the class `c`, spanned over `Ô` by the columns of `classBasis c`, takes
@@ -301,8 +301,7 @@ lemma exists_integral_form_besselFrame (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
   refine ⟨l, fun j hj ↦ ?_, ?_⟩
   · have h_ne (i : 𝔰.κ) : j ≠ 𝔰.indexX₀ i := fun h ↦ hj ⟨i, h.symm⟩
     simp [l, inclMatrix, mulVec, dotProduct, h_ne, Pi.single_apply]
-  · rw [h_map]
-    exact hw
+  · grind
 
 /-- Let `E` contain a primitive 5040th root of unity. For `a < b` and `x` an integer of `E`, the
 matrix `1 + Matrix.single a b (M x)` is `frameMatrix u` for some `u` in the congruence subgroup
@@ -321,7 +320,7 @@ lemma exists_classUnipotent_frameMatrix_eq [HasEnoughRootsOfUnity E 5040] (c : S
   have h_free (j : 𝔰.BesselIndex) (hj : ¬RealPlace.IsFreeEntry (a, j)) : ((x : E) • l) j = 0 := by
     have h_range : j ∉ range 𝔰.indexX₀ := by
       rintro ⟨i, rfl⟩
-      exact hj trivial
+      simp_all
     have h_ne : j ≠ 𝔰.besselFrame b := by
       rintro rfl
       induction b using Fin.lastCases <;> simp_all
@@ -546,7 +545,7 @@ lemma existsUnique_mul_unitriangular_mem {R : Type*} [CommRing R] {n : ℕ}
   have h_unique : ∃! γ : Γ, entry (x * γ) ∈ univ.pi fun _ ↦ D :=
     existsUnique_mul_mem_box deg entry entry_injective Γ (fun _ ↦ L) _ (fun _ ↦ hD) h_elementary
       (fun γ p _ ↦ h_mem γ p.val.1 p.val.2 p.property) h_transl x
-  exact (existsUnique_congr h_box).1 h_unique
+  grind
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
   {D : Set (InfinitePlace E → ℂ)}
@@ -572,7 +571,7 @@ lemma ratTriangle_eq_sum {u : S.G E} (hu : u ∈ besselU) (y : InfinitePlace E �
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   have h_scale : S.basisScale v (𝔰.besselFrame b) ≠ 0 := S.basisScale_ne_zero v _
   rw [ratTriangle, h_entry, Pi.mul_apply]
-  field
+  grind
 
 /-- The action of `S.classUnipotent c` on the frame, embedded into the group of upper
 unitriangular matrices over `InfinitePlace E → ℂ` via `RingHom.pi Φ`. -/
@@ -678,8 +677,7 @@ theorem IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset [HasEnoughRo
   rw [h_iff, ← h_ker, inv_inv, map_mul, mul_eq_one_iff_inv_eq, ← map_inv]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · exact congrArg Subtype.val (h_only ⟨θ u⁻¹, u⁻¹, rfl⟩ h)
-  · rw [h]
-    exact h_mem
+  · simp_all
 
 /-- Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`, let `E` contain a primitive
 5040th root of unity, and let `D` be a set of representatives modulo `S.M 𝓞_E` as in

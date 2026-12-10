@@ -209,7 +209,7 @@ lemma IsWeakBaseChange.attached_comp_stepKerInclusion
   have hP_eq : P' u = P x.place := by
     rw [hP', hP,
       show t' = t from funext fun j ↦ smul_left_injective ℂ he'.1 ((ht' j).symm.trans (ht j))]
-  exact hP_eq ▸ h_close (stepKerInclusion χ s) rfl
+  simp_all
 
 /-- Let `χ` be a continuous `ℚ/ℤ`-valued character of `Gal(Ω/E)`, and let
 `L = New.QZChar.stepField χ` be the field cut out by `g ↦ χ g + χ (gᶜ)`. Let `f'` on `L` be a weak
@@ -344,8 +344,7 @@ lemma New.GaloisRep.isStepUnramifiedAt_of_decompGroup_le {E : Type} [Field E]
     notMem_inertia_of_comap_ne (comap_ne σ hσ), fun y hy ↦ ?_⟩
   have hv_norm : Valued.v (localNorm E v y).val = 1 :=
     v_adeleNorm_eq_one (locIdele_mem_idelesUnitOff hy) (v.below E)
-  change QZ.expUnit (abelianLift χ (artinMap Gal(Ω/E) (locIdele (v.below E) (localNorm E v y)))) = 1
-  rw [artinMap_locIdele, h_units _ hv_norm, QZ.expUnit.map_one]
+  simp_all
 
 namespace New.GaloisRep
 
@@ -454,19 +453,17 @@ lemma New.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ]
   have h_conj (T : ℕ) (g : N T) (y : Gal(Ω/E)) (hy : y ∈ K) (hgy : g.val * y ∈ N₀) :
       ρ₀ ⟨g.val * y, hgy⟩ = Q T * ρ T g * (Q T)⁻¹ := by
     obtain ⟨y, hy_ker, rfl⟩ := mem_iInf.1 (normalCore_le _ hy) T
-    have h_mul : ρ T g = ρ T (g * y) := by
-      rw [(ρ T).map_mul, MonoidHom.mem_ker.1 hy_ker, mul_one]
+    have h_mul : ρ T g = ρ T (g * y) := by simp_all
     rw [h_mul]
     exact eq_mul_inv_of_mul_eq (Units.ext (hQ T ⟨g.val * y, hgy, (g * y).prop⟩))
   have I_subset : I ⊆ (K : Set Gal(Ω/E)) := by
     refine fun s hs c ↦ mem_iInf.2 fun T ↦ ?_
-    obtain ⟨h_mem, h_one⟩ := h_kill s hs c T
-    exact ⟨⟨c * s * c⁻¹, h_mem⟩, h_one, rfl⟩
+    simp_all
   -- So for every `g` there is `σ g ∈ K` with `g * σ g ∈ N₀`. As `ρ₀` kills `K ⊓ N₀`, the map
   -- `R g = ρ₀ (g * σ g)` is a homomorphism that extends `ρ₀`.
   choose σ σ_mem mul_σ_mem using h_gen K I_subset
   have ρ₀_kills (y : N₀) (hy : y.val ∈ K) : ρ₀ y = 1 := by
-    have h1y : (1 : N 0).val * y.val ∈ N₀ := by rw [OneMemClass.coe_one, one_mul]; exact y.prop
+    have h1y : (1 : N 0).val * y.val ∈ N₀ := by simp
     have h := h_conj 0 1 y hy h1y
     have h_sub : (⟨(1 : N 0).val * y.val, h1y⟩ : N₀) = y := Subtype.ext (one_mul y.val)
     rw [h_sub, (ρ 0).map_one, mul_one, mul_inv_cancel] at h
@@ -552,7 +549,7 @@ private lemma New.GaloisRep.exists_quadraticStep_rep {ℓ : ℕ} [ThePrime ℓ] 
   · -- The clause at `w` descends from the step, where the decomposition group fixes the field.
     intro R' hR' f_sph_w A hA
     obtain ⟨u, hu, h_below⟩ := hA.exists_above (L := stepField χ)
-    exact h_bc.isCompatibleAt_of_attached hr hF he hR' (by simp [Set.conjClosure]) hA
+    exact h_bc.isCompatibleAt_of_attached hr hF he hR' (by simp) hA
       (h_quad.inertiaGroup_le_ker_inf hA hwN)
       (h_quad.decompGroup_le_ker_inf_of_isSplit hA hwN)
       h_below (h_sph hA hwN hu h_below f_sph_w)
@@ -585,7 +582,7 @@ lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso 
   have n_mem (T : ℕ) (v : FinPlace E) (hv : v.q ≤ T + w.q + S.sup FinPlace.q) :
       ↑(n T) ∈ v.asIdeal :=
     mem_of_dvd _ ((Nat.dvd_factorial v.one_lt_q.le hv).mul_left ℓ).natCast (absNorm_mem _)
-  have n_mem_w (T : ℕ) : ↑(n T) ∈ w.asIdeal := n_mem T w (by omega)
+  have n_mem_w (T : ℕ) : ↑(n T) ∈ w.asIdeal := n_mem T w (by lia)
   have not_mem_S (x : FinPlace E) (hx : ↑(n 0) ∉ x.asIdeal) : x ∉ S :=
     fun hxS ↦ hx (n_mem 0 x (le_add_left (S.le_sup hxS)))
   choose χ D D_subfield h_quad ρ hρ h_inertia h_compat using fun T ↦
@@ -602,13 +599,13 @@ lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso 
     have hs' := hs.conj c
     have hfx : f ∈ sphericalAt (rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)) x :=
       levelSpace_le_sphericalAt (not_mem_S x hx)
-        (not_mem_S (star x) fun h ↦ hx (by rwa [mem_star_place, star_natCast] at h)) hf_level
+        (not_mem_S (star x) fun h ↦ hx (by simp_all)) hf_level
     have hℓ : ↑ℓ ∉ x.asIdeal := fun hℓ ↦ hx (mem_of_dvd _ (dvd_mul_right ℓ _).natCast hℓ)
-    have hx_dvd : ↑(n (T + m)) ∈ x.asIdeal := n_mem (T + m) x (by omega)
+    have hx_dvd : ↑(n (T + m)) ∈ x.asIdeal := n_mem (T + m) x (by lia)
     exact ⟨(h_quad (T + m)).inertiaGroup_le_ker_inf hA' hx_dvd hs',
       h_inertia (T + m) hA' hx_dvd hℓ hfx _ hs'⟩
   · -- A place `y` of prime norm is split and divides `n (y.q + m)`.
     exact (h_quad (y.q + m)).decompGroup_le_ker_inf_of_isSplit hA
-      (n_mem (y.q + m) y (by omega)) (isSplit_of_q_prime hy) h_frob.1
+      (n_mem (y.q + m) y (by lia)) (isSplit_of_q_prime hy) h_frob.1
 
 end QuadraticDescent

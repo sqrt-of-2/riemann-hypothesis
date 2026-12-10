@@ -115,7 +115,7 @@ lemma abs_primeRemainder_sub_le_log {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :
         rw [Real.norm_eq_abs, abs_div, abs_of_pos (pow_pos ht_pos 2)]
         calc |countError d q t| / t ^ 2 ≤ (13 * t) / t ^ 2 :=
               div_le_div_of_nonneg_right (abs_countError_le ht_pos.le) (sq_nonneg t)
-          _ = 13 * (1 / t) := by field_simp
+          _ = 13 * (1 / t) := by grind
       · exact ContinuousOn.intervalIntegrable_of_Icc hyz
           (continuousOn_const.mul (continuousOn_const.div continuousOn_id
             fun t ht ↦ (hy_pos.trans_le ht.1).ne'))
@@ -130,7 +130,7 @@ lemma abs_primeRemainder_sub_le {y z : ℝ} (hy : 1 ≤ y) (hyz : y ≤ z) :
         abs_primeRemainder_sub_le_log hy hyz
     _ ≤ 13 * (z / y - 1) := by
       grw [Real.log_le_sub_one_of_pos (div_pos (hy_pos.trans_le hyz) hy_pos)]
-    _ = 13 * ((z - y) / y) := by rw [sub_div, div_self hy_pos.ne']
+    _ = 13 * ((z - y) / y) := by grind
 
 /-- In logarithmic coordinates the weighted prime remainder is 13-Lipschitz on `[0, ∞)`. -/
 lemma abs_primeRemainder_exp_sub_le {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) :

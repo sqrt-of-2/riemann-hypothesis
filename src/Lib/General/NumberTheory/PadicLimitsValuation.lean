@@ -254,7 +254,7 @@ lemma ellVal_le_add_iff (hy : ‖y‖ ≤ 1) :
   have h_val : ellVal x ≤ c + ellVal y ↔ -logb ℓ ‖x‖ ≤ c.toReal + -logb ℓ ‖y‖ := by
     simp [ellVal, hx_ne, hy_ne, ofReal_le_iff_le_toReal, toReal_add, toReal_ofReal hy_log]
   rw [h_val, ← le_div_iff₀ hy_pos, ← le_logb_iff_rpow_le hℓ (by positivity),
-    logb_div (by simpa) hy_pos.ne']
+    logb_div (by simp_all) hy_pos.ne']
   grind
 
 /-- For `c ≥ 0`, the inequality v(x) ≤ c means `ℓ ^ (-c) ≤ ‖x‖`, where v = `ellVal`. -/
@@ -303,9 +303,9 @@ private lemma ellVal_mul_of_ne_zero (hx : x ≠ 0) (hy : y ≠ 0) :
 lemma ellVal_mul_le : ellVal (x * y) ≤ ellVal x + ellVal y := by
   -- if a factor is `0`, the right side is `∞`
   obtain rfl | hx := eq_or_ne x 0
-  · simp [ellVal]
+  · simp
   obtain rfl | hy := eq_or_ne y 0
-  · simp [ellVal]
+  · simp
   rw [ellVal_mul_of_ne_zero hx hy]
   -- for nonzero arguments this is subadditivity of the positive part, applied to logarithms
   simpa [ellVal, hx, hy] using (ofReal_add_le (p := -logb ℓ ‖x‖) (q := -logb ℓ ‖y‖))

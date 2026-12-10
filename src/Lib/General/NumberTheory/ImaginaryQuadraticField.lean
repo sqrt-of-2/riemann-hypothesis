@@ -439,8 +439,8 @@ lemma chiK_two {d : ℕ} [PrimeSevenModEight d] : chiK d 2 = 1 := by
   -- The second supplement to quadratic reciprocity: `(2 / d) = χ₈ d` for odd `d`.
   calc
     chiK d 2 = legendreSym d 2 := by simpa using chiK_eq_legendreSym d 2
-    _ = χ₈ d := at_two (by omega)
-    _ = 1 := by rw [χ₈_nat_eq_if_mod_eight, ite_eq_right (by omega), ite_eq_left (.inr h_mod)]
+    _ = χ₈ d := at_two (by lia)
+    _ = 1 := by rw [χ₈_nat_eq_if_mod_eight, ite_eq_right (by lia), ite_eq_left (.inr h_mod)]
 
 /-- For a prime `d ≡ 7 mod 8`, an odd prime `p` and a square root `x` of `-d` in a ring `R` of
 characteristic `p`, `x ^ (p - 1)` is the image in `R` of the Legendre symbol `(p / d)`. -/
@@ -520,7 +520,7 @@ lemma span_eq_or_exists_span_eq_mul (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal
     simpa [hJ, ← Nat.cast_mul, sq] using absNorm_span_eq_mul_star d p
   obtain rfl | hJ_top := eq_or_ne J ⊤
   · -- `p` is inert: `(p) = w` and `N w = p ^ 2`.
-    exact .inl ⟨by simpa using hJ, by simpa using norm_mul⟩
+    simp_all
   · -- Both norms are `p`, so `J` is prime.
     obtain ⟨norm_w, norm_J⟩ : absNorm w.asIdeal = p ∧ absNorm J = p := by
       simpa [hJ_top, hp.out.mul_eq_prime_sq_iff, w.isPrime.ne_top] using norm_mul

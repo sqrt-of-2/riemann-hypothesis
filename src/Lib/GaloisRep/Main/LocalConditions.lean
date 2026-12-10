@@ -306,7 +306,7 @@ private lemma PadicPlaceEmbedding.inducesPlace_comp :
   have h_comap : (intQpBar ℓ).comap (L.e.comp c.toRingHom) = A.comap c.toRingHom := by
     rw [← ValuationSubring.comap_comap, h_comap_e]
   obtain ⟨j', hj'⟩ := exists_inducesPlace E' Gal(Ω/E') h_comap
-  suffices hj'_eq : j' = L.toGp.comp (decompComap c hφ) by rwa [hj'_eq] at hj'
+  suffices hj'_eq : j' = L.toGp.comp (decompComap c hφ) by simp_all
   obtain ⟨⟨-, hj'_equivariant⟩, -⟩ := hj'
   refine j'.ext fun g ↦ eq_of_smul_eq_smul <|
     (denseRange_emb_padicAlgCl (L.e.comp c.toRingHom)).eq fun x ↦ ?_
@@ -319,7 +319,7 @@ private lemma PadicPlaceEmbedding.inducesPlace_comp :
 private lemma PadicPlaceEmbedding.isOpenEmbedding_comp :
     IsOpenEmbedding (L.toGp.comp (decompComap c hφ)) := by
   obtain ⟨-, h_open, -⟩ := L.inducesPlace_comp c hφ
-  exact h_open
+  simp_all
 
 /-- The local datum at `A.comap c` given by a local datum `L` at `A` (embedding `e`, map `j`) and
 conjugation `φ` by `c`: the embedding `e ∘ c` and the map `j ∘ decompComap c hφ`. -/
@@ -458,9 +458,9 @@ lemma isFiniteTypeAt_of_retract (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x)
     refine (h_inertia_r' (valuation_comap_eq_one c hℓ)).mp (.mono hS fun g hg h_triv hI ↦ ?_)
     have h_r'_one : r' g = 1 := h_triv (mem_inertiaGroup_comap_of_apply_mem_inertiaGroup c hφ hI)
     refine Units.ext ?_
-    calc (r (φ g)).val = P' * P * (r (φ g)).val := by rw [hP, Matrix.one_mul]
+    calc (r (φ g)).val = P' * P * (r (φ g)).val := by simp_all
       _ = P' * ((r' g).val * P) := by rw [Matrix.mul_assoc, h_comm g hg]
-      _ = 1 := by rw [h_r'_one, Units.val_one, Matrix.one_mul, hP]
+      _ = 1 := by simp_all
   · -- Above `ℓ`: read `r'` along the local datum `L.comap c hφ` at `A.comap c`.
     intro L
     let _ : PadicPlaceEmbedding E' (A.comap ↑c) ℓ := L.comap c hφ

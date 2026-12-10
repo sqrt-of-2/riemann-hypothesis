@@ -191,9 +191,7 @@ lemma setLIntegral_orthonormalPart_le {ρ : Measure (𝔰.BesselIndex → A)}
   obtain ⟨ρ₀, rfl, h_solved⟩ := Γ.exists_isSolvedIn hρ
   obtain ⟨_, blk, h_inj⟩ := Γ.exists_blocks
   have h_blk : Function.Injective blk := h_inj.comp (inr_injective.comp inr_injective)
-  have h_disjoint : Function.Injective (F.freeIndex ⊕ᵥ blk) := by
-    simpa only [elim_comp_map, Function.comp_id, elim_comp_inr] using
-      h_inj.comp (map_injective.2 ⟨Function.injective_id, inr_injective⟩)
+  have h_disjoint : Function.Injective (F.freeIndex ⊕ᵥ blk) := by simp_all
   grw [setLIntegral_map_floorBasis_le, ← Γ.volume_pow_mul_le (b := b) (j := j + 4), ← hB]
   simp only [h_coord]
   refine (h_solved blk h_blk (j + 4)).setLIntegral_le (Γ.isCompact_ofSize _).measurableSet ?_ hφ
@@ -220,7 +218,7 @@ lemma skewMeasure_le_of_sub_mem_ofSize {S : Set (skewAdjoint A)} (u : Aˣ)
     simp only [modulus_inv, inv_inv, mul_pow, ← rpow_mul_natCast, Nat.cast_ofNat,
       inv_mul_cancel₀ (two_ne_zero' ℝ), rpow_one, ← pow_mul]
     gcongr
-    · exact Γ.one_le_loss
+    · simp
     · lia
 
 /-- For fixed `u` and `v`, there is a centre `c : A` (independent of `β`) such that whenever
@@ -284,7 +282,7 @@ lemma lintegral_heisenbergElem_skewMeasure_le {Φ : T.G → ℝ≥0∞} {Ψ : (�
     ← skewMeasure_le_of_sub_mem_ofSize u h_diff, ← setLIntegral_const]
   refine setLIntegral_mono measurable_const fun β hβ ↦ ?_
   obtain ⟨h_size, -, h_le⟩ := h_supp β hβ
-  rwa [indicator_of_mem h_size]
+  simp_all
 
 /-- The integral over the Heisenberg group of floor a, with points n = `heisenbergElem a (ω, β)`,
 where ω is extended by zero to the floors at most a (`inclMatrix`). Suppose that at each n with
@@ -368,7 +366,7 @@ lemma exists_sectionPoint_heisenbergElem_eq (c : A)
       c • (Pi.single (eStar a) 1 - inclMatrix A Subtype.val *ᵥ t.1 + μ • Pi.single (inl a) 1) := by
   rw [sectionPoint, heisenbergElem_inv, heisenbergElem_mulVec_single_eStar,
     mulVec_neg, ← sub_eq_add_neg]
-  exact ⟨_, rfl⟩
+  grind
 
 section
 
@@ -395,7 +393,7 @@ lemma Size.sectionPoint_mem_vecsOfSize {S : Size T} {c : A} {n : T.G} {z : 𝔰.
   by_cases hk : a.val ≤ BesselIndex.level k
   · rw [← hz k hk]
     exact h_size k
-  · have h_floor : floorOf k < a := by grind [floorOf_level_cases k]
+  · have h_floor : floorOf k < a := by grind
     simp [sectionPoint_apply_eq_zero_of_floorOf_lt hn h_floor, S.zero_one_mem_ofSize]
 
 open BesselIndex in
@@ -463,7 +461,7 @@ lemma Gauge.sectionPoint_mem_vecsOfSize_of_isNear {y n ν : T.G} (hp : Γ.IsHead
   obtain ⟨h_unit, -, h_col⟩ := head_entries_mem_ofSize Γ.hasMatrixSize_boxSet a.isLt
     (by simpa [IsNear, mul_assoc] using h_near)
     ⟨inv_mem (mul_mem (unipotentBelow_le_partialUnitriangularGroup hn.2)
-      (unipotentBelow_le_partialUnitriangularGroup hν)), by simpa [← mul_assoc] using hy⟩
+      (unipotentBelow_le_partialUnitriangularGroup hν)), by simp_all⟩
     hp.star_head .refl
   refine sectionPoint_mem_vecsOfSize hn.1 (congrBelow_sectionPoint_orbitPoint hn.1 hν) fun k ↦ ?_
   rw [orbitPoint_weylElem_mul, mulVec_single_one]

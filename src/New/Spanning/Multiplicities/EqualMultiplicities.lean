@@ -93,7 +93,7 @@ lemma exists_heckeAlgebra_inner_eq_inner_translate {γ : Gf D.E D.RowIndex}
   have h_closed : IsClosed (D.offLevelGroup : Set (Gf D.E D.RowIndex)) := by
     have h_eq : (D.offLevelGroup : Set (Gf D.E D.RowIndex)) =
         ⋂ w ∈ Set.range D.chosenPlace, {k | k.atPlace w = 1} := Set.ext fun k ↦ by
-          simp [mem_trivialOn]
+          simp
     rw [h_eq]
     exact isClosed_biInter fun w _ ↦ isClosed_eq (continuous_atPlace w) continuous_const
   have h_compact : IsCompact (K : Set D.offLevelGroup) :=
@@ -368,7 +368,14 @@ lemma trace_heckeOnGood_eq_finrank {T : D.heckeAlgebra} {q : FinPlace D.E × ℕ
   have h_le : ⨆ d, D.eigenPart V d ≤ (D.eigenPart V q).comap (T.val V) := by
     refine iSup_le fun d y hy ↦ ?_
     rw [mem_comap, hT d y hy]
-    aesop
+    simp_all
+    obtain ⟨val, property⟩ := T
+    obtain ⟨val_1, property_1⟩ := y
+    simp_all only
+    split
+    next h =>
+      simp_all
+    simp
   have h_proj : IsProj ((D.goodForms V ⊓ D.eigenPart V q).comap (D.goodForms V).subtype)
       (D.heckeOnGood V T) := by
     refine ⟨fun y ↦ mem_inf.2 ⟨(D.heckeOnGood V T y).prop,
@@ -400,7 +407,7 @@ theorem finrank_goodForms_inf_eigenPart_eq (q : FinPlace D.E × ℕ → ℂ) :
   have h_trace := D.trace_heckeOnGood_eq V V' T
   rw [D.trace_heckeOnGood_eq_finrank V (h_proj V (by simp +contextual [F, top_inf_eq])),
     D.trace_heckeOnGood_eq_finrank V' (h_proj V' (by simp +contextual [F, top_inf_eq]))] at h_trace
-  exact_mod_cast h_trace
+  simp_all
 
 /-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. An eigensystem
 `q` that does not occur in the good forms of `V'` does not occur in those of `V`. -/

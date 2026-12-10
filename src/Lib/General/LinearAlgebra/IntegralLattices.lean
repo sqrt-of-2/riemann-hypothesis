@@ -374,7 +374,13 @@ variable {A : Type*} [CommRing A] (R : Subring A) {l m : Type*} {n : Type*} (M N
 /-- The R-module R^n of vectors in A^n with all entries in R. -/
 def intVectors (n : Type*) : Submodule R (n → A) where
   carrier := {v : n → A | ∀ i : n, v i ∈ R}
-  add_mem' := by aesop
+  add_mem' := by
+    intro a b a_1 a_2
+    simp_all only [Set.mem_ofPred_eq, Pi.add_apply]
+    intro i
+    apply AddMemClass.add_mem
+    · simp_all only
+    · simp_all only
   zero_mem' := by simp
   smul_mem' := by simp_all [mul_mem, R.smul_def]
 
@@ -530,8 +536,7 @@ lemma HasLeftInv.of_map_mul_eq_one {S : Type*} [CommRing S] [Fintype k]
     (f : R →+* S) [IsLocalHom f] {X : Matrix n k R} (L : Matrix k n R)
     (h : L.map f * X.map f = 1) : HasLeftInv X := by
   have hu : IsUnit (L * X) := (Matrix.isUnit_map_iff f _).1 <| by
-    rw [Matrix.map_mul, h]
-    exact isUnit_one
+    simp_all
   exact ⟨hu.unit⁻¹.val * L, by rw [Matrix.mul_assoc, hu.val_inv_mul]⟩
 
 /-- A rectangular matrix has a left inverse exactly when its image under a surjective local ring
@@ -762,7 +767,16 @@ noncomputable def liftIntegralFn {B : Type*} (π : R → B) [Fintype m] :
   IsLinearMap.mk'
     (fun (f : Matrix m n B → ℂ) (S : Matrix m n A) ↦
       if h : ∀ (i : m) (j : n), S i j ∈ R then f (of fun i j ↦ π ⟨S i j, h i j⟩) else 0)
-    ⟨by aesop, by aesop⟩
+    ⟨by
+      intro x y
+      simp_all only [Pi.add_apply]
+      ext x_1 : 1
+      simp_all only [Pi.add_apply]
+      grind, by
+        intro c x
+        simp_all only [Pi.smul_apply, smul_eq_mul]
+        ext x_1 : 1
+        simp⟩
 
 /-- The lift of `f` along `π` takes the value `f (π M₀)` at a matrix `M₀` over `R`, viewed as a
 matrix over `A`. -/
@@ -956,7 +970,7 @@ lemma New.exists_mulVec_eq_of_annihilator {F ι α : Type*} [Field F] [Fintype �
   replace huv : P' *ᵥ u - P *ᵥ v = P *ᵥ X - P' *ᵥ Y := by simpa [sub_eq_add_neg] using huv
   refine ⟨v + X, u + Y, ?_, fun b hb ↦ by simp [hv_zero b hb], fun b hb ↦ by simp [hu_zero b hb]⟩
   simp only [mulVec_add]
-  linear_combination -huv
+  grind
 
 end ClimbStep
 

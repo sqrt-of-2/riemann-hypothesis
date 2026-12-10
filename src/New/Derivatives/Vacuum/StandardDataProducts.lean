@@ -345,7 +345,7 @@ lemma exists_intVacuum_eq_sum_of_isThetaFunction [V.IsStd] {b : ℕ} (hb : p.Cop
   · rw [← map_nsmul, ← mem_idealLattice, smul_sub, ← Nat.cast_smul_eq_nsmul (P.E s) b (pt x.1)]
     exact sub_mem (nsmul_mem (hperiod x.2) b) (hpt x.1)
   · simp only [h_vacuum, Fintype.sum_prod_type, Finset.smul_sum, mul_smul, sub_eq_add_neg, map_add]
-    exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by rw [hr (i, j)]
+    simp_all
 
 end VacuumExpansion
 
@@ -409,7 +409,7 @@ def thetaMultiples {J : Type} [Fintype J] (μ : J → InfinitePlace (P.E s) × n
   zero_mem' := ⟨0, zero_mem (P.cmCurve.multiSeriesRing μ), by simp⟩
   add_mem' := by
     rintro g g' ⟨H, hH, hg⟩ ⟨H', hH', hg'⟩
-    exact ⟨H + H', add_mem hH hH', by rw [map_add, map_add, hg, hg', mul_add]⟩
+    exact ⟨H + H', add_mem hH hH', by grind⟩
   smul_mem' := by
     rintro a g ⟨H, hH, hg⟩
     refine ⟨ιₚ a • H, P.cmCurve.smul_mem_multiSeriesRing a.property hH, ?_⟩

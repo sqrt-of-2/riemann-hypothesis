@@ -161,7 +161,7 @@ lemma IsConjSelfDualOfLevel.eq_one_of_mem_inertiaAbove
   have h_unit : A.valuation (ℓ : Ω) = 1 := by
     simpa [hA.valuation_natCast_eq_one_iff, placesDividing] using hvℓ
   obtain ⟨h_unramified, -⟩ := h_good hvM
-  exact h_unramified h_unit g hg
+  simp_all
 
 /-- The complex embedding ι⁻¹ ∘ g⁻¹ ∘ e of E, where e : E → ℚ̄_ℓ is the embedding attached to the
 place w above ℓ, g is in Gal(ℚ̄_ℓ/ℚ_ℓ), and ι is the isomorphism ℂ ≅ ℚ̄_ℓ of `PadicIso ℓ`. -/

@@ -118,7 +118,7 @@ lemma measurable_quadricIndex : Measurable (quadricIndex : A → skewAdjoint A) 
 /-- For hermitian r the index `quadricIndex r` is δr, where δ is the skew unit of the place. -/
 lemma coe_quadricIndex {r : A} (hr : star r = r) : (quadricIndex r : A) = P.skewUnit * r := by
   simp only [quadricIndex, star_mul', star_skewUnit, hr]
-  linear_combination P.skewUnit * r * P.element_add_star
+  grind
 
 namespace IsDisintegration
 
@@ -182,9 +182,9 @@ lemma submatrix_eq_fromBlocks_one_of_orthonormal [DecidableEq B] [DecidableEq κ
     T.submatrix e e = fromBlocks (T.submatrix (e ∘ inl) (e ∘ inl)) 0 0 1 := by
   have h_col (k : κ) (i : B) : T k (e (inr i)) = star ((1 : Matrix κ κ A) (e (inr i)) k) := by
     rw [← hT, conjTranspose_apply]
-    exact congrArg star (h_orth i k)
+    simp_all
   ext (i | i) (j | j)
-  · rfl
+  · simp
   · simp [h_col]
   · simpa using h_orth i (e (inl j))
   · simpa [Matrix.one_apply] using h_orth i (e (inr j))

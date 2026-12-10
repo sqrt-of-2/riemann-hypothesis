@@ -229,7 +229,7 @@ lemma finMultiplier_cosetRep_mk {u : Gf E n} (hu : u ∈ supportedOn n A) :
   have h_mult : finMultiplier (1 * u * (u⁻¹ * (cosetRep (u : Gf E n ⧸ localLevel n A)).val)) =
       finMultiplier u :=
     finMultiplier_mul_mul_of_mem_stdLevel (one_mem _) h_int u
-  rwa [one_mul, mul_inv_cancel_left] at h_mult
+  simp_all
 
 end
 

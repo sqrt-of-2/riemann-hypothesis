@@ -303,7 +303,7 @@ lemma _root_.New.measurePreserving_of_involutive_mulEquiv {G : Type*} [Group G]
   have h_factor : mulEquivHaarChar e ^ 2 = 1 := by
     rw [pow_two, ← mulEquivHaarChar_trans, h_square, mulEquivHaarChar_refl]
   have h_one : mulEquivHaarChar e = 1 :=
-    (pow_eq_one_iff_of_nonneg (zero_le : 0 ≤ mulEquivHaarChar e) (by decide : (2 : ℕ) ≠ 0)).1
+    (pow_eq_one_iff_of_nonneg (zero_le : 0 ≤ mulEquivHaarChar e) (by simp : (2 : ℕ) ≠ 0)).1
       h_factor
   exact ⟨by fun_prop, by simpa [h_one] using mulEquivHaarChar_smul_map μ e⟩
 

@@ -501,7 +501,7 @@ lemma summable_deductionAt [Fact p.Prime] [Fact d.Prime] :
   · rw [inv_pow, ← div_eq_mul_inv, sum_div]
     refine sum_le_sum fun τ _ ↦ ?_
     rw [deductionTerm_empty, add_div, add_div]
-    gcongr <;> exact min_le_left _ _
+    grind
   · positivity
 
 /-- The deduction is `γ_p B` less the predicted divisibility. Here `d` is the prime of `ℚ(√-d)`, `p`
@@ -531,8 +531,8 @@ lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
     · simp only [he, he.ne', true_and, ite_false, add_zero]
       split_ifs
       · rw [← sum_sub_distrib]
-        exact sum_congr rfl fun τ _ ↦ by ring
-      · rw [sub_zero]
+        grind
+      · simp
   have h_sum : HasSum (fun e : ℕ ↦
       (if e ∈ positivePartnerExponents d p then (boxes κ N / p ^ e : ℝ) else 0) +
         (if e = 0 then zerothTerm else 0) - deductionAt d p pr κ N e)
@@ -542,7 +542,7 @@ lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
       (summable_deductionAt d p pr κ N).hasSum
   rw [tsum_congr h_term, h_sum.tsum_eq]
   simp only [zerothTerm, piPrimeValuation]
-  split_ifs <;> ring
+  grind
 
 /-- Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of
 columns of height `h` at `τ`; only heights below `N` count. The deduction for the set `marked` of
@@ -651,7 +651,7 @@ theorem norm_jet_minorProd_le_of_isChargeExponent (marked : Finset (P.Φ s))
         p ^ (m - (gammaPrime P.d p * B - piPrimeValuation P.d p * D -
           card (P.Φ s) * N ^ 3 * (p.log B + 1)) : ℝ) := by
       rw [← Real.rpow_add hp_pos, gammaPrime]
-      ring_nf
+      grind
     _ ≤ _ := by gcongr
 
 /-- **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of
@@ -687,7 +687,7 @@ theorem norm_jet_minorProd_le_of_charges (marked : Finset (P.Φ s)) (w : P.Φ s 
   -- Heights that do not occur may carry any charge.
   let w' (τ : P.Φ s) (h : ℕ) (b : n') : ℕ := if κ τ h = 0 then 1 else w τ h b
   have hw' (e : ℕ) (he : e ∈ partnerExponents P.d p) :
-      IsChargeExponent (P.partner s p e) marked w' := fun τ h b h_exempt ↦ by grind [hw e he τ h b]
+      IsChargeExponent (P.partner s p e) marked w' := fun τ h b h_exempt ↦ by grind
   have h_error : (card (P.Φ s) * N ^ 3 * (p.log B + 1) : ℝ) ≤
       divisibilityLoss p (card (P.Φ s)) N B := by
     grw [Nat.log_mono_right (le_max_left B 1), Real.natLog_le_logb, add_comm]

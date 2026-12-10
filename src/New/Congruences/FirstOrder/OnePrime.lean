@@ -85,7 +85,7 @@ lemma exists_isReductionMod {O : Type*} {R : Type u} [CommRing O] [Ring R] [Alge
     simp only [I, Ideal.mem_span_singleton', ← Algebra.commutes, ← Algebra.smul_def, eq_comm]
   have : I.IsTwoSided := ⟨fun {x} y hx ↦ by
     obtain ⟨x', rfl⟩ : ∃ x' : R, x = μ • x' := (mem_I x).1 hx
-    exact (mem_I _).2 ⟨x' * y, smul_mul_assoc μ x' y⟩⟩
+    simp_all⟩
   refine ⟨R ⧸ I, inferInstance, Ideal.Quotient.mk I, fun x y hxy ↦ ?_,
     fun a b hab ↦ (mem_I _).1 (Ideal.Quotient.eq.1 hab)⟩
   have k_smul : k • x = k • μ • y := by
@@ -113,9 +113,9 @@ and `Nm = ∑ g`. -/
 lemma nsmul_eq_norm_mul (hΨ : ∑ g : Γ, ρ g⁻¹ * Ψ * ρ g = n) {A : R} (hA : ∀ g : Γ, ρ g * A = A) :
     n • A = (∑ g : Γ, ρ g) * Ψ * A := by
   have sum_inv : ∑ g, ρ g⁻¹ = ∑ g, ρ g := Equiv.sum_comp (.inv Γ) ρ
-  calc n • A = (∑ g, ρ g⁻¹ * Ψ * ρ g) * A := by rw [hΨ, nsmul_eq_mul]
+  calc n • A = (∑ g, ρ g⁻¹ * Ψ * ρ g) * A := by simp_all
     _ = (∑ g, ρ g⁻¹) * Ψ * A := by simp only [sum_mul, mul_assoc, hA]
-    _ = (∑ g, ρ g) * Ψ * A := by rw [sum_inv]
+    _ = (∑ g, ρ g) * Ψ * A := by simp_all
 
 /-- If `∑ g⁻¹ Ψ g = n` and `A g = A` for all `g`, then `n A = A Ψ Nm`, where `g` stands for `ρ g`
 and `Nm = ∑ g`. -/
@@ -310,7 +310,7 @@ lemma map_top_coeff_mul_C_sub_X_mul_C_eq_zero {N : Finset J → R} {der : J → 
   calc σ (N' * der j * ac (t * b)) + σ (N' * Nm j * ac (t * b' - r * b))
       = σ (N' * Nm j * ac (r * b)) + σ (-(N' * Nm j * ac (r * b))) := by
         rw [tie, map_sub, mul_sub, kill, zero_sub]
-    _ = 0 := by rw [map_neg, add_neg_cancel]
+    _ = 0 := by simp
 
 /-- Let `ρ` map the product of the finite groups `Γ j` to the ring `R`, and let `σ : R → R'` be a
 ring map. Write `g` for `ρ g`, `Nm = ∑ g` for the norm, `Nm j` for the sum over `Γ j`,
@@ -340,8 +340,8 @@ lemma exists_map_pow_mul_family_eq_mul_norm {ρ : (∀ j : J, Γ j) →* R} {N :
   have hδ'_norm : Commute δ' (∑ g, ρ g) := .sum_right univ ρ δ' fun g _ ↦ hδ'ρ g
   induction S using Finset.strongInduction generalizing i with | _ S ih
   rcases S.eq_empty_or_nonempty with rfl | hS
-  · exact ⟨δ ^ i, by rw [h_empty], fun _ ↦ rfl⟩
-  obtain ⟨e, rfl⟩ : ∃ e : ℕ, i = e + 1 := ⟨i - 1, by grind [Finset.card_pos]⟩
+  · simp_all
+  obtain ⟨e, rfl⟩ : ∃ e : ℕ, i = e + 1 := ⟨i - 1, by grind⟩
   set A : R := n • (δ' * δ ^ e * N S) with hA
   have invariant (j : J) (g : Γ j) : σ (A * (ρ (Pi.mulSingle j g) - 1)) = 0 := by
     by_cases hj : j ∈ S
@@ -351,7 +351,7 @@ lemma exists_map_pow_mul_family_eq_mul_norm {ρ : (∀ j : J, Γ j) →* R} {N :
         simpa only [insert_erase hj] using h_factor j (S.erase j) (notMem_erase j S)
       obtain ⟨Z, hZ, hZ_zero⟩ := h_der j g
       obtain ⟨Y, hY, -⟩ := ih (S.erase j) (erase_ssubset hj) (i := e)
-        (by grind [card_erase_of_mem])
+        (by simp_all)
       -- `δ'` moves to the right of `N (S.erase j)` first: `Y` need not commute with it.
       have h_move : δ' * δ ^ e * N (S.erase j) = δ ^ e * N (S.erase j) * δ' := by
         rw [mul_assoc, ((hδ'δ.pow_right e).mul_right (hδ'N _)).eq]
@@ -363,7 +363,7 @@ lemma exists_map_pow_mul_family_eq_mul_norm {ρ : (∀ j : J, Γ j) →* R} {N :
         _ = σ (Y * (δ' * (∑ g, ρ g) * Z)) := by
             rw [h_move, map_mul, hY, ← map_mul, ← map_mul, mul_assoc Y, ← hδ'_norm.eq]
             simp only [mul_assoc]
-        _ = 0 := by rw [hZ_zero, mul_zero, map_zero]
+        _ = 0 := by simp_all
     · -- The norm at `j` is a factor of `N S`.
       obtain ⟨N', h_S, -⟩ := h_factor j S hj
       have norm_inv : (∑ k : Γ j, ρ (Pi.mulSingle j k)) * ρ (Pi.mulSingle j g) =
@@ -410,7 +410,7 @@ lemma mem_residueLineStabilizer {g : GL (Fin N) F} :
   change (∀ i j : Fin N, min 1 j.val < min 1 i.val → g i j = 0) ↔ ∀ i ≠ 0, g i 0 = 0
   refine ⟨fun hg i hi ↦ hg i 0 (by grind), fun hg i j hij ↦ ?_⟩
   obtain ⟨rfl, hi⟩ : j = 0 ∧ i ≠ 0 := by grind
-  exact hg i hi
+  simp_all
 
 /-- If `p` stabilises the line of the first basis vector, then the first column of `h p` is the
 first column of `h` times the first entry of `p`. -/
@@ -753,7 +753,7 @@ lemma exists_map_valMinAbs_mul_sub_one (hm : (m : S) = 0) (a : H →* Multiplica
   refine ⟨∑ η : Γ ⧸ H, -(valMinAbs (k η) • ρ η.out⁻¹), ?_⟩
   rw [mul_assoc, mul_sub_one, permute, cosetNormInv, ← sum_sub_distrib, mul_sum, mul_sum,
     map_sum, map_sum]
-  exact sum_congr rfl fun η _ ↦ term_congr η
+  simp_all
 
 variable [Fintype H]
 

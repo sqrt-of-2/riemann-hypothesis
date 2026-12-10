@@ -88,18 +88,18 @@ lemma card_filter_dvd_Icc_le (c : ℤ) (n : ℕ) {q : ℕ} (hq : 0 < q) :
   have hq_pos : (0 : ℤ) < q := natCast_pos.2 hq
   have h_card : #(Icc (0 : ℤ) (2 * n / q : ℕ)) = 2 * n / q + 1 := by
     rw [Int.card_Icc, sub_zero]
-    norm_cast
+    grind
   rw [← h_card]
   refine card_le_card_of_injOn (fun k ↦ (k - (c - n)) / q) ?_ ?_
   · intro k hk
     obtain ⟨h_lower, h_upper⟩ := mem_Icc.1 (mem_filter.1 hk).1
-    refine mem_coe.2 (mem_Icc.2 ⟨ediv_nonneg (by omega) hq_pos.le, ?_⟩)
-    exact_mod_cast Int.ediv_le_ediv hq_pos (by omega : k - (c - n) ≤ 2 * n)
+    refine mem_coe.2 (mem_Icc.2 ⟨ediv_nonneg (by lia) hq_pos.le, ?_⟩)
+    exact_mod_cast Int.ediv_le_ediv hq_pos (by lia : k - (c - n) ≤ 2 * n)
   · intro k hk l hl h_eq
     obtain ⟨-, x, rfl⟩ := mem_filter.1 hk
     obtain ⟨-, y, rfl⟩ := mem_filter.1 hl
     simp only [sub_eq_neg_add _ (c - n), add_mul_ediv_left _ _ hq_pos.ne', add_right_inj] at h_eq
-    rw [h_eq]
+    simp_all
 
 /-- Let `p` be prime, `n ≤ p m` and `|c| + n ≤ H`. The valuations `v_p(k)` of the integers `k`
 within `n` of `c` add up to at most `4 m + ⌊log_p H⌋`, with `v_p(0) = 0`. -/
@@ -114,7 +114,7 @@ lemma sum_padicValInt_Icc_le {n p m H : ℕ} {c : ℤ} (hp : p.Prime) (hn : n �
     have h_log : padicValInt p k ≤ p.log H :=
       (multiplicity_le_nat_log _).trans (Nat.log_mono_right hk_le)
     refine (card_range _).ge.trans (card_le_card fun i hi ↦ mem_filter.2 ⟨?_, ?_⟩)
-    · exact mem_range.2 ((mem_range.1 hi).trans_le h_log)
+    · grind
     · exact_mod_cast (padicValInt_dvd_iff _ _).2 (.inr (mem_range.1 hi))
   have h_count (i : ℕ) :
       #{k ∈ Icc (c - n) (c + n) | ((p ^ (i + 1) : ℕ) : ℤ) ∣ k} ≤ 2 * m / p ^ i + 1 := by
@@ -139,13 +139,13 @@ lemma sum_twoWindows_le {n p d : ℕ} {c : ℤ} (hp : p.Prime) (m H : ℕ) (hn :
     (hH : |c| + n ≤ H) :
     ∑ k ∈ twoWindows n c, (padicValInt p k + d) ≤ 8 * m + 2 * p.log H + (4 * n + 2) * d := by
   have h_zero : ∑ k ∈ Icc (-n : ℤ) n, padicValInt p k ≤ 4 * m + p.log H := by
-    simpa using sum_padicValInt_Icc_le (c := 0) hp hn (by grw [← hH, abs_zero, ← abs_nonneg c])
+    simpa using sum_padicValInt_Icc_le (c := 0) hp hn (by grind)
   have h_val : ∑ k ∈ twoWindows n c, padicValInt p k ≤ 8 * m + 2 * p.log H := by
     grw [le_of_add_le_left sum_union_inter.le, h_zero, sum_padicValInt_Icc_le hp hn hH]
-    omega
+    lia
   have h_card : #(twoWindows n c) ≤ 4 * n + 2 := by
     grw [card_union_le, card_Icc, card_Icc]
-    omega
+    lia
   grw [sum_add_distrib, sum_const, smul_eq_mul, h_val, h_card]
 
 end New.Lift
@@ -203,8 +203,7 @@ lemma JumpLattice.mem_withOrders_raisedOrdersAtZero_of_gap {L : k.JumpLattice O}
   have h_out : a = 0 → u < -t ∨ -h₀ ≤ u := by
     rintro rfl
     exact (lt_or_ge u (-t)).imp_right (h_gap u hu)
-  simp only [improvedOrders, raisedOrdersAtZero]
-  omega
+  grind
 
 namespace PairingSide
 
@@ -407,8 +406,7 @@ lemma exists_mem_form_cocycle_eq_coboundary (c : S.paramLattice) :
   have Λ_cob (g : k.subgroup) :
       μ (DiagTensor.mk 1 ((S.cocycleMap c).val g)) = toGp (g : Γ.G) • Λ v - Λ v := by
     simp [← Λ_equiv, ← map_sub, ← hv, Λ]
-  have Λ_mem (g : k.subgroup) : toGp (g : Γ.G) • Λ v - Λ v ∈ W := by
-    simpa only [← Λ_cob] using hW _
+  have Λ_mem (g : k.subgroup) : toGp (g : Γ.G) • Λ v - Λ v ∈ W := by grind
   obtain ⟨a, ha⟩ : ∃ a : localFieldOf k.subgroup, Λ v - Algebra.cast a ∈ W :=
     BdR.exists_sub_mem_of_smul_sub_mem k.subgroup W Λ_mem
   refine ⟨Λ v - Algebra.cast a, ha, fun g ↦ ?_⟩
@@ -560,8 +558,7 @@ lemma mem_kisinLoc_of_inclKer {y : S.Ambient}
   have h_fixed : S.inclKer.wittMap (coordRetract y') = S.inclKer.wittMap y := by
     rw [S.inclKer.wittMap_coordRetract y' ⟨_, hy.1⟩ rfl, coordRetract_of_mem_kisinLoc hy]
   have y_fixed : (coordRetract y' : S.kisinLoc) = y := by simpa using congrArg S.wittFst h_fixed
-  rw [← y_fixed]
-  exact SetLike.coe_mem _
+  grind
 
 /-- Strictness: a vector `w` of the extension that lies over `0` and has orders `o` at the letter
 `i` is the image of a vector `y` of `S` with orders `o` at `i`, and `y` lies in the localized
@@ -586,8 +583,7 @@ lemma pointsOver_nonempty_of_killsCokernel (h_kill : S.KillsCokernel i κ s) (c 
   obtain ⟨t, lift⟩ := exists_lift_of_mem_liftIdeal h_kill
   obtain ⟨x, ⟨x_mem, x_exp⟩, pr_x⟩ := lift (S.constantAt i c) (constantAt_mem_stdOrdersPart c)
   have h_le (a : ℕ) (u : ℤ) :
-      raisedOrdersAtZero (-s) a u ≤ stdOrders 0 a u + if 0 = a then (-s : ℤ) else 0 := by
-    cases a <;> simp [raisedOrdersAtZero, stdOrders, sub_eq_neg_add]
+      raisedOrdersAtZero (-s) a u ≤ stdOrders 0 a u + if 0 = a then (-s : ℤ) else 0 := by grind
   have exp : k.frobEUnit 0 ^ (-s : ℤ) • x ∈ S.extensionLattice.withOrders i
     (raisedOrdersAtZero (-s)) :=
     frobEUnit_zpow_smul_mem_withOrders 0 (-s) x_exp fun a u _ ↦ h_le a u
@@ -723,8 +719,7 @@ lemma exists_isOperatorOfCost_and_mem_deepElements (I : Finset ((_ : ℕ) × ℤ
   | empty =>
     refine ⟨.id _, by simp [IsOperatorOfCost], fun i o x ⟨hx_const, hx_deep⟩ o' cover ↦
       ⟨hx_const, fun g ↦ mem_withOrders_of_le (hx_deep g) fun a u hu ↦ ?_⟩⟩
-    by_contra! h_lt
-    exact notMem_empty _ (cover a u hu (o a u) le_rfl h_lt)
+    simp_all
   | insert q I q_new q_max ih =>
     obtain ⟨a, n⟩ := q
     obtain ⟨A, A_cost, A_deep⟩ := ih

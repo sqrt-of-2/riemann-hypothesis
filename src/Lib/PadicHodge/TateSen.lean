@@ -208,7 +208,7 @@ lemma exists_mem_localFieldOf_of_forall_smul_eq {x : ℂ_[p]}
   -- by Ax's theorem `x` is algebraic
   have h_near : ∀ᶠ g : Gp p in Filter.map toGp (nearOne Γ), g • x = x := by simp [hx]
   obtain ⟨a, rfl⟩ := exists_algebraic_of_fixed_near_one (nhds_one_le_map_nearOne Γ h_near)
-  exact ⟨a, by simpa using hx, rfl⟩
+  simp_all
 
 open BdRPlus Algebra IsDiscreteValuationRing IsFractionRing Submodule algebraMap
 
@@ -333,7 +333,7 @@ lemma BdR.exists_sub_mem_of_smul_sub_mem (S : Submodule BdRPlus BdR) {x : BdR}
   obtain ⟨v, hv, -⟩ := exists_unit_eq_sub_of_notMem Γ hx (hS ⟨a, ha⟩)
   have h_unit : IsUnit (u.val - algebraMap (PadicAlgCl p) BdRPlus a) :=
     ⟨v, IsFractionRing.injective _ BdR (by simp [← hu, ← hv, ← IsScalarTower.algebraMap_apply])⟩
-  simpa [h_res] using isUnit_iff.mp h_unit
+  simp_all
 
 /-- The `toGp : Γ →* G_p` invariants in `B_dR` are images from `localFieldOf Γ`, the fixed field
 of `toGp Γ` in `ℚ̄_p`. -/

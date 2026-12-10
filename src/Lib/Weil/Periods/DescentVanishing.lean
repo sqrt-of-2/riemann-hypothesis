@@ -144,8 +144,7 @@ lemma DescentsVanish.of_schrodingerOp {V : Space E m 1} {A : Set (FinPlace E)}
     ext i w
     by_cases hw : w ∈ A.conjClosure
     · simp [hw]
-    · have h_zero : x i w = 0 := hx i w (Or.inl hw)
-      simp [hw, h_zero]
+    · simp_all
   have h_multiple : (W.hom V).finHeisenbergOp x (vacElem (W.hom V)) = stdLattice.semichar x •
       schrodingerOp (W.hom V) A (schrodingerAct A x (boxIndicator (m × n) A))
         (vacElem (W.hom V)) := by
@@ -321,7 +320,7 @@ lemma centreCoeff_integral_eq_tsum (h_int : D.HasIntegrableTerms V a b f g y)
   -- The means over `z` have the same integrand: the characters of `j β` and of `x` multiply.
   simp_rw [D.integral_pairTheta_radicalCentre_mul h_int hy, ← tsum_mul_left,
     isDualFamily_ratMatrices.add_left]
-  exact tsum_congr fun x ↦ by ring
+  grind
 
 /-- Unfolding. Let `y` be continuous on `U(V)(𝔸)` and left invariant under the rational points, and
 let the terms of the theta kernel at `g` be absolutely integrable against `y`. Let `x` be a rational
@@ -343,7 +342,7 @@ lemma centreCoeff_eq_integral_ratStabilizer (h_int : D.HasIntegrableTerms V a b 
     (S := V.ratStabilizer x) (D := {z : Matrix m p E | zᴴ * V.J * z = xᴴ * V.J * x})
     V.ratEmbed_injective rfl (fun z ↦ by fun_prop) (D.thetaTerm_mul_ratEmbed_mul hΓ)
     rfl (gram_eq_iff_mem_orbit h_gram) (.inl h_int)
-  exact ⟨h_integrable, h_sum⟩
+  simp_all
 
 /-- Unfolding, for a subgroup `S` of `U(V)(𝔸)` that consists of the rational points fixing the
 rational frame `x₀`. Let `x₀` have invertible Gram matrix `β`, let `y` be continuous and left
@@ -648,7 +647,7 @@ lemma mem_map_Gamma_secondBlock (k : G E (1 : n → ℤˣ)) :
   rw [← comap_Gamma_secondBlock o, map_comap_eq, mem_inf]
   constructor
   · rintro ⟨hk, γ, rfl⟩
-    exact ⟨γ, (h_fix γ).1 hk, rfl⟩
+    grind
   · rintro ⟨γ, hγ, rfl⟩
     exact ⟨(h_fix γ).2 hγ, γ, rfl⟩
 
@@ -715,8 +714,7 @@ lemma exists_theta_homSlice_eq_mul_frameChar (T : Set (FinPlace E)) (u : n × n�
     simp [homSlice_eq_adapted_slice, h_vac, frameWeight, ← conjTranspose_mul]
   -- The Heisenberg translation multiplies the mixed model at `α₀ x` by `ψ_u(x)`.
   have h_half (a r : 𝔸 E) : toAdele (j / 2 : E) * ((a + a) * r) = toAdele (j : E) * (a * r) := by
-    conv_rhs => rw [← add_halves (j : E), map_add]
-    ring
+    grind
   have h_shift : A.homSlice V ((scaleIdele E).val • x) f = (frameChar T x u : ℂ) •
       A.homSlice V ((scaleIdele E).val • x) ((hyperbolicSpace E n₁).hom V).vacElem := by
     simp [homSlice_eq_adapted_slice, f, V, adelicHeisenberg, star_mulVec, dotProduct_mulVec,
@@ -951,7 +949,7 @@ lemma integral_continuousMap_frameChar_eq_zero {T : Set (FinPlace E)} {Z : Type}
     · intro z z' hz
       funext u
       exact Circle.ext (hz ⟨fun c ↦ c u, by fun_prop⟩ ⟨u, fun _ ↦ rfl⟩)
-  have Λ_zero : Λ = 0 := Λ.ext_on dense fun χ ⟨u, hu⟩ ↦ by simpa [Λ_apply, hu] using hw_zero u
+  have Λ_zero : Λ = 0 := Λ.ext_on dense fun χ ⟨u, hu⟩ ↦ by simp_all
   exact ⟨integrable χ, by simp [← Λ_apply, Λ_zero]⟩
 
 /-- If `x` and `I` are continuous and `secondBlock o`-left-invariant, `x g₀ = movedFrame o 1`, and

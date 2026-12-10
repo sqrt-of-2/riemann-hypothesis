@@ -158,7 +158,7 @@ lemma exists_crysPeriodAlgebra {N : ℕ} {y : OC} (hy : ↑p ∣ y ^ N) :
   -- The usual map sends the ideal `(p, ξ)` into `(p)`, and its powers into the powers of `(p)`.
   have p_dvd_algebraMap_of_mem {a : Ainf} (ha : a ∈ span {↑p, xi}) :
       (p : Amax) ∣ algebraMap Ainf Amax a := by
-    simpa using p_pow_dvd_of_mem_pow (n := 1) (by rwa [pow_one])
+    simpa using p_pow_dvd_of_mem_pow (n := 1) (by simp_all)
   let σ : FrobGal := (.ofAdd (N ⊔ 3), 1)
   -- `σ μ = [ε] ^ p ^ max N 3 - 1` lies in `(p, ξ) ^ max N 3`, as `[ε] ≡ 1` modulo `ξ`.
   have h_xi_dvd : xi ∣ teichmuller p epsTilt - 1 := Dvd.intro tau (xi_mul_tau.trans mu_eq)
@@ -176,7 +176,11 @@ lemma exists_crysPeriodAlgebra {N : ℕ} {y : OC} (hy : ↑p ∣ y ^ N) :
   refine ⟨h, .of_algebraMap_eq fun x ↦ ?_, ?_, ?_⟩
   · -- `σ` fixes `ℤ_[p]`
     rw [compHom_algebraMap_eq]
-    aesop
+    simp_all only [RingHom.coe_comp, Function.comp_apply, MulSemiringAction.toRingHom_apply, smul_algebraMap, σ]
+    obtain ⟨val, property⟩ := y
+    obtain ⟨fst, snd⟩ := σ
+    simp_all only [SubmonoidClass.mk_pow]
+    rfl
   · -- `σ` is central in `FrobGal`
     simp [σ, compHom_algebraMap_eq, smul_smul, mul_comm]
   · -- Write `y = t♯`; its image is the class of `σ [t]`, which is in `(p, ξ)` since the constant
@@ -268,7 +272,7 @@ lemma testToPdReduction_theta (c : PadicTest) (x : WittVector p (PreTilt c.ProdR
       (tilt.whiskerLeft toAm ≫ by exact crysThickening.whiskerLeft toPdReduction)
   have h_comp : testToPdReduction = thetaIso.inv ≫ β := by
     unfold testToPdReduction
-    rfl
+    grind
   rw [h_comp]
   change β c (thetaIso.inv c (fontaineTheta c.ProdRing p x)) = _
   exact (congrArg (β c) h_cancel).trans rfl
@@ -581,7 +585,7 @@ lemma CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd [h : CrysPeriodAlgebra]
     simp [x, ι, ← map_pow, ← ofAdd_nsmul, ← cast_def, ← division_def]
   have h_pow_den : ι x ^ a.den - 1 = ι mu := by
     simp [x, ι, ← epsPow_one, ← map_pow, ← ofAdd_nsmul, mu_eq]
-  rwa [h_pow_num, h_pow_den] at h_dvd_pow
+  grind
 
 /-- The split of c ∈ ℚ≥0 into its fractional part c − ⌊c⌋, in [0, 1), and its integral part ⌊c⌋. -/
 private def _root_.NNRat.equivIcoProdNat : ℚ≥0 ≃ Set.Ico (0 : ℚ≥0) 1 × ℕ where
@@ -699,7 +703,7 @@ lemma compatibleRootsAreLines_crysTest [h : CrysPeriodAlgebra] :
     exact congrArg (pdQuotientMap _ · * _) (integersToPdQuotient_untilt _)
   -- `γ` fixes the image of `A`
   have hγ_i : i ≫ γ = i := congrArg ULift.down hγ_maps
-  have hγ_fix : (i ≫ γ).hom.hom = i.hom.hom := by rw [hγ_i]
+  have hγ_fix : (i ≫ γ).hom.hom = i.hom.hom := by simp_all
   let γ' : E →ₐ[A] E := ⟨γ.hom.hom, fun c ↦ DFunLike.congr_fun hγ_fix c⟩
   -- the basis `v ^ a * y n` of the uncompleted envelope, with `z ^ n = n ! * y n`
   obtain ⟨y, b, hb, hz⟩ : ∃ (y : ℕ → preEnvelope {z})
@@ -766,7 +770,7 @@ lemma IsClosedClass.of_prod_nat {C : Type 1} [Category C] {P : (TimesBNat C ⥤ 
     P (freeAb Y) := by
   obtain ⟨-, h_two_of_three⟩ := hP
   obtain ⟨w, h_exact⟩ := shortExact_induced Y
-  exact (h_two_of_three _ h_exact h).mp h
+  grind
 
 variable {C C' : Type 1} [Category C] [Category C']
   {F : AbFunctor C} {F' : AbFunctor C'} {c : Comparison (C := C) (C' := C') F F'}
@@ -822,7 +826,7 @@ lemma Comparison.IsBijective.isBijectiveOn_of_compatibleRoots {n : ℕ} {U : Com
       · rintro ⟨hy, h_roots⟩
         have h_first : MonoidHom.comp f.down.hom (r 0) = s₀ := h_roots 0
         refine ⟨Subtype.ext (Prod.ext (congrArg ULift.up h_first) hy), ?_⟩
-        exact fun i ↦ h_roots i.succ
+        simp_all
       · rintro ⟨h_point, h_tail⟩
         have h_pair := congrArg Subtype.val h_point
         refine ⟨congrArg Prod.snd h_pair, Fin.cases ?_ h_tail⟩
@@ -1019,7 +1023,7 @@ private lemma exists_bijective_pointMap_cech_pdReductionLift
   have h_inj : Injective fun a : (pdReductionLift G).obj B ↦ a.val.2 := by
     rintro ⟨⟨⟨φa⟩, la⟩, ha⟩ ⟨⟨⟨φb⟩, lb⟩, hb⟩ (rfl : la = lb)
     obtain rfl : φa = φb := CommAlgCat.hom_ext (AlgHom.ext fun g ↦ (ha g).symm.trans (hb g))
-    rfl
+    simp
   -- The `b`-lift of the `i`-th point of `g · z` is the image under `g` of the variable `X (i, b)`.
   have h_lift_pointMap (i : Fin (m + 1)) (b : G) :
       (((pointMap z).app B g).val i).val.2 b =

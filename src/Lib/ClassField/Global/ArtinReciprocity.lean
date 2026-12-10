@@ -206,7 +206,7 @@ lemma abelianLift_artinAt_eq_toHom_iff_of_tame {ξ : QZChar Gal(Ω/ℚ)} {v : Fi
   have h_sym : abelianLift ξ (artinAt Gal(Ω/ℚ) v (ideleAt v (principalIdele x))) = toHom ξ s :=
     congrArg (abelianLift ξ) (h_over.artinAt_eq_of_localArtin_eq hs_art)
   calc abelianLift ξ (artinAt Gal(Ω/ℚ) v (ideleAt v (principalIdele x))) = toHom ξ g
-        ↔ toHom ξ s = toHom ξ g := by rw [h_sym]
+        ↔ toHom ξ s = toHom ξ g := by simp_all
     _ ↔ cyclotomicCharMod Ω v.q s.val = cyclotomicCharMod Ω v.q g := by
         rw [(toHom ξ).eq_iff, ← ker, hξ, ← MonoidHom.eq_iff]
     _ ↔ k = (cyclotomicCharMod Ω v.q g).val := by rw [Units.ext_iff, h_cyc]
@@ -337,7 +337,12 @@ end Cyclotomic
 /-- The abelian lift of the sum of two characters is the product of their abelian lifts. -/
 lemma abelianLift_add_eq_mul (χ ψ : QZChar Γ) :
     abelianLift (χ + ψ) = abelianLift χ * abelianLift ψ := by
-  aesop
+  obtain ⟨val, property⟩ := χ
+  obtain ⟨val_1, property_1⟩ := ψ
+  simp_all only [AddMemClass.mk_add_mk]
+  ext x : 3
+  simp_all only [MonoidHom.coe_comp, QuotientGroup.coe_mk', Function.comp_apply, abelianLift_mk, Pi.add_apply,
+    ofAdd_add, toAdd_mul, toAdd_ofAdd, MonoidHom.mul_apply]
 
 omit [MulSemiringAction Γ Ω] in
 /-- Evaluating a `QZChar` character at `g ^ n` equals `n` times its value at `g`. -/
@@ -352,11 +357,11 @@ lemma exists_prime_dvd_orderOf {l a : ℕ} (hl : l ≠ 0) (ha : 1 < a) :
   -- By Zsigmondy's theorem, whose exceptional orders are `2` and `6`, `a` has order exactly
   -- `4 * l` modulo some prime `p`. Then `4 * l < p`.
   obtain ⟨p, hp, h_order⟩ : ∃ p : ℕ, p.Prime ∧ orderOf (a : ZMod p) = 4 * l :=
-    (TauCeti.exists_prime_orderOf_eq_iff ha (by omega)).mpr
-      ⟨fun ⟨h, _⟩ ↦ by omega, fun ⟨_, h⟩ ↦ by omega⟩
+    (TauCeti.exists_prime_orderOf_eq_iff ha (by lia)).mpr
+      ⟨fun ⟨h, _⟩ ↦ by lia, fun ⟨_, h⟩ ↦ by lia⟩
   have h_lt : orderOf (a : ZMod p) < p := orderOf_lt hp.one_lt _
-  have h_pos : 0 < orderOf (a : ZMod p) := by omega
-  exact ⟨p, hp, by omega, (orderOf_pos_iff.mp h_pos).isUnit, Dvd.intro_left 4 h_order.symm⟩
+  have h_pos : 0 < orderOf (a : ZMod p) := by lia
+  exact ⟨p, hp, by lia, (orderOf_pos_iff.mp h_pos).isUnit, Dvd.intro_left 4 h_order.symm⟩
 
 /-- Artin's lemma: for a Frobenius `σ` at a place `A` of `Ω` over the finite place `v` of `K` (`v.q`
 the size of its residue field), a prime `l` and `m ≠ 0`, some character `χ` that satisfies the
@@ -367,7 +372,7 @@ lemma exists_reciprocity_character {A : ClosurePlace} {v : FinPlace K} (hA : IsP
       (∀ y : Kˣ, abelianLift χ (artinMap Γ (principalIdele y)) = 1) ∧
       ∀ a : ℕ, l.Coprime a → a • m • χ.val σ ≠ 0 := by
   obtain ⟨p, hp, hp_odd, h_isUnit, h_order⟩ :=
-    exists_prime_dvd_orderOf hl.ne_zero (one_lt_pow (n := 2 * m) (by simpa) v.one_lt_q)
+    exists_prime_dvd_orderOf hl.ne_zero (one_lt_pow (n := 2 * m) (by simp_all) v.one_lt_q)
   have : Fact p.Prime := ⟨hp⟩
   -- Twice the character `χ` that cuts out the `p`-th roots of unity satisfies the law: its value
   -- on the symbol of `y` is that of `χ` on the symbol of `y * y`, whose norm is positive.
@@ -378,7 +383,7 @@ lemma exists_reciprocity_character {A : ClosurePlace} {v : FinPlace K} (hA : IsP
   -- `σ` raises these roots to the power `v.q`, so the order of `v.q ^ (2 * m)` modulo `p`, and
   -- with it `l`, would divide `a`.
   have h_unit : A.valuation p = 1 :=
-    ((isUnit_iff_coprime _ p).mp (by simpa [hm] using h_isUnit)).valuation_eq_one
+    ((isUnit_iff_coprime _ p).mp (by simp_all)).valuation_eq_one
       hA.valuation_q_lt_one
   have h_mem : (σ ^ (2 * m)) ^ a ∈ ker χ := by
     rw [QZChar.mem_ker_iff_val_eq_zero]
@@ -471,7 +476,7 @@ lemma abelianLift_artinAt_eq_of_cyclicClass_eq {ξ χ : QZChar Γ} {x y : Kˣ}
     v.isPlaceOver_placeOver.abelianLift_artinAt_principal (Γ := Γ) ψ z
   apply Multiplicative.toAdd.injective
   apply (v.isPlaceOver_placeOver.isLocalGalois_decompGroup Γ).isClassOfInvariant_classOfInvariant.1
-  rw [h_inv, h_inv, h_eq]
+  grind
 
 /-- The characters `χ : Γ → ℚ/ℤ` that satisfy the reciprocity law over `K`: `χ` kills the Artin
 symbol of the finite idele of every `y ∈ Kˣ`. -/

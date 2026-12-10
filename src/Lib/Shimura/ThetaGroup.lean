@@ -117,9 +117,7 @@ lemma H0_ext {r s : L.H0 R}
   obtain ⟨⟨hs_reg, -⟩, hs_zero⟩ := s.prop
   ext i B t
   -- on `L.opens i` this is `h_agree`; off it the `i`-th components of both sections vanish
-  by_cases ht : LandsIn t (L.opens i)
-  · exact h_agree (hr_reg i) (hs_reg i) B t ht
-  · rw [hr_zero i B t ht, hs_zero i B t ht]
+  grind
 
 /-- Scalar multiplication on `L.H0 R` acts pointwise on each chart via the structure map
 `R → B` of the point `t : Spec B ⟶ X.left`. -/
@@ -197,7 +195,7 @@ lemma IsSectionLift.pull_eq_of_coordSection {L' : LineBundle X'.left ι}
           rw [h_coord, H0_smul, coordSection_val]
       _ = u (i, j) A t * (L.pull f).transition j k A t := hΦ (coordSection h k) i j A t hi hj
   -- at `k = i` this says `α = u (i, j) * transition j i`; cancel the unit `u (i, j)`
-  have h_unit : IsUnit (u (i, j) A t) := hu_unit (i, j) A t (by tauto)
+  have h_unit : IsUnit (u (i, j) A t) := hu_unit (i, j) A t (by simp_all)
   rw [← h_unit.mul_right_inj, ← h_val, ← mul_assoc, ← h_val, L'.transition_self i A t hi, mul_one]
 
 /-- Let `L` be a linear system on `X`, `F : Y ⟶ X`, and `s j` sections of `N` indexed like the
@@ -243,7 +241,8 @@ lemma isSectionLift_pullSections : IsSectionLift M L f (pullSections φ hf e) :=
 pulled-back linear system `M`, where `e : M = L.pull f`. -/
 lemma pullSections_coordSection (i : ι) :
     pullSections φ hf e (coordSection h i) = coordSection (e ▸ h.pull f) i := by
-  aesop
+  subst e
+  rfl
 
 /-- Local verification for `IsSectionLift.comp`: if `Θ` lifts `g` via `v`, `Φ` lifts `f` via `u`,
 and `w` is a section of `M = L'' ⊗ ((g ≫ f)^* L)⁻¹` agreeing with `v * g^* u` on the cover of
@@ -327,7 +326,7 @@ lemma IsSectionLift.exists_eq_smul {Ψ : L.H0 R → L'.H0 R'} [AddObj X']
       (preimage (t ≫ X'.hom)).hom (PointFn.ofSection c _ zero) = PointFn.ofSection c B t := by
     simp [zero, ← isRegularOn_ofSection _ _, hX c _ _ t]
   rw [Category.comp_id] at hi ⊢
-  have h_lands : LandsIn t ((L'.mul (L.pull f).inv).opens (i, a)) := by tauto
+  have h_lands : LandsIn t ((L'.mul (L.pull f).inv).opens (i, a)) := by simp_all
   simp [hconst, hΦ s i a B t hi ha, hΨ s i a B t hi ha, hc (i, a) B t h_lands, mul_assoc]
 
 /-- A lift along a quasi-compact, scheme-theoretically dominant morphism `f` is injective: a section
@@ -340,9 +339,8 @@ lemma IsSectionLift.injective [IsSchemeTheoreticallyDominant f] [QuasiCompact f]
   -- as `f` is dominant it suffices to compare the pull-backs of `s` and `s'` along `f`;
   -- these agree after multiplication by the unit `u`
   refine H0_ext fun {i} h₁ h₂ ↦ h₁.ext_of_dominant f h₂ L' fun a A t hti hta ↦ ?_
-  have h_pull : u (a, i) A t * s.val i A (t ≫ f) = u (a, i) A t * s'.val i A (t ≫ f) := by
-    rw [← hΦ_eq s a i A t hta hti, ← hΦ_eq s' a i A t hta hti, h_eq]
-  exact (hu_unit (a, i) A t (by tauto)).mul_right_inj.mp h_pull
+  have h_pull : u (a, i) A t * s.val i A (t ≫ f) = u (a, i) A t * s'.val i A (t ≫ f) := by grind
+  exact (hu_unit (a, i) A t (by simp_all)).mul_right_inj.mp h_pull
 
 end SectionLifts
 
@@ -608,7 +606,7 @@ lemma pull_eq_of_picClass_eq [Finite H] (h_const : HasConstFunctions A.hom)
     have h_rel_T : (b 1 s * b (-1) 0) • U 1 s (U (-1) 0 (T v)) =
         (b 1 s * b (-1) 0) • U 1 (s + s) (U (-1) 0 (U 1 s (T v))) := by
       rw [← mul_apply_eq_comp, ← h.mul_neg_one_zero_mul h_span U_coord s]
-      rfl
+      simp
     simpa only [hb, map_smul, smul_smul, mul_comm] using h_rel_T
   have hU_one (s t : H) : U 1 s (coordSection hN t) = c s t • coordSection hN (s + t) := by
     simpa using U_coord 1 s t

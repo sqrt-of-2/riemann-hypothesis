@@ -100,7 +100,7 @@ lemma isOfFinOrder_of_norm_eq_one {x : Ω} (h_mem : ∀ A : ClosurePlace, x ∈ 
   -- Every embedding of `ℚ⟮x⟯` into `ℂ` extends to `Ω`.
   have h_gen (φ : ℚ⟮x⟯ →+* ℂ) : ‖φ (AdjoinSimple.gen ℚ x)‖ = 1 := by
     rw [← lift_algebraMap_apply Ω φ]
-    exact h_norm _
+    simp_all
   obtain ⟨n, hn_pos, h_pow⟩ := pow_eq_one_of_norm_eq_one ℚ⟮x⟯ ℂ (coe_isIntegral_iff.mp h_int) h_gen
   exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn_pos, by simpa [Subtype.ext_iff] using h_pow⟩
 
@@ -166,8 +166,7 @@ lemma stickelberger (hB : B.valuation p < 1) {ψ : AddChar (ZMod p) (𝓞 Ω)}
     refine hv.exists_ordRat_eq_intCast (Γ := Gal(Ω/ℚ)) fun σ hσ ↦ ?_
     have hK_inert (s : ZMod r) : galUnitsRep σ (g s) = K σ s + g s := by
       simp [hK, cyclotomicCharMod_eq_one_of_mem_inertiaGroup hσ, h_cop.valuation_eq_one hB]
-    simp only [map_sub, map_add, hK_inert]
-    abel
+    grind
   -- So the class of `ord (g t)` in `ℚ/ℤ` is additive in `t`.
   have S_add (a b : ZMod r) :
       QZ.mk (ordRat ℚ B (g (a + b))) = QZ.mk (ordRat ℚ B (g a)) + QZ.mk (ordRat ℚ B (g b)) := by
@@ -198,7 +197,7 @@ lemma stickelberger (hB : B.valuation p < 1) {ψ : AddChar (ZMod p) (𝓞 Ω)}
         simp [gaussSum_mul_gaussSum_eq_card ht hψ]
       have h_quot : 0 < ordRat ℚ B (.ofNeZero p out - g t) :=
         ord_pos _ (ψ' := ψ⁻¹) (by simpa [field, ← hg] using h_mul.symm) (inv_ne_one.mpr ht)
-      exact ⟨(ord_pos _ (hg t) ht).le, by simpa [ord_p] using h_quot⟩
+      grind
   -- If `S t = 0` the order of `g t` is `0`, which forces `χ t = 1`, that is `t = 0`.
   refine ⟨S, (injective_iff_map_eq_zero S).mpr fun t ht ↦ ?_, lift_S⟩
   have ord_zero : ordRat ℚ B (g t) = 0 := by
@@ -457,6 +456,6 @@ lemma exists_isJacobiFamily (hB : B.valuation p < 1) (c : ℕ) :
     have hcu : q • c • u = 0 := by rw [smul_comm, hu, smul_zero]
     simp [-nsmul_eq_mul, j, jacobiQuotient, G_congr w u hu, G_congr _ _ hcu]
   rw [← map_add, J_S, J_S, ← eq_iff_sub_mem, neg_add, QuotientAddGroup.mk_sub,
-    QuotientAddGroup.mk_sub, j_congr t s hs, j_congr (-t) (-s) (by rw [smul_neg, hs, neg_zero])]
+    QuotientAddGroup.mk_sub, j_congr t s hs, j_congr (-t) (-s) (by simp_all)]
 
 end New.OddPart

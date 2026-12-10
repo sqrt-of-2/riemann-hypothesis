@@ -76,8 +76,8 @@ variable {A G W} (π : Representation A G W) (Γ K H : Subgroup G)
 with π(k)v = χ(k)v for all k in K. -/
 def levelSpace (χ : K →* A := 1) : Submodule A W where
   carrier := {v : W | ∀ k : K, π k v = χ k • v}
-  add_mem' hv hw k := by rw [map_add, hv k, hw k, smul_add]
-  zero_mem' k := by rw [map_zero, smul_zero]
+  add_mem' hv hw k := by simp_all
+  zero_mem' k := by simp
   smul_mem' a v hv k := by rw [map_smul, hv k, smul_comm]
 
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
@@ -126,7 +126,7 @@ lemma exists_eq_map_mul_rep_mul (e : Δ →* G) (K : Subgroup G)
       g = e γ * r c * k := by
   -- `g` and the representative of its class lie in the same double coset
   obtain ⟨_, ⟨γ, rfl⟩, k, hk, hg⟩ := DoubleCoset.eq.1 (hr ⟦g⟧)
-  exact ⟨⟦g⟧, γ, ⟨k, hk⟩, hg⟩
+  grind
 
 /-- Let e : Δ → G be a homomorphism and r a system of representatives of e(Δ)\G/K, and let Δ act
 freely at the point r(d)K of G/K. Then e(γ) r(d)K = r(c)K only for c = d and γ = 1. -/
@@ -140,8 +140,7 @@ lemma eq_and_eq_one_of_doubleCoset_rep {e : Δ →* G}
   -- `r c` lies in the double coset of `r d`, so `c = d`; then freeness gives `γ = 1`.
   have h_same : mk e.range K (r d) = mk e.range K (r c) :=
     DoubleCoset.eq.2 ⟨e γ, ⟨γ, rfl⟩, _, inv_mem hγ, by group⟩
-  obtain rfl : c = d := by rw [← hr c, ← h_same, hr d]
-  exact ⟨rfl, h_free γ hγ⟩
+  grind
 
 /-- The class sum of f: the sum over the double cosets c in Γ\G/K of f(g_c)/#(Γ ∩ g_c K g_c⁻¹), g_c
 a chosen representative. For f left invariant under Γ and right invariant under K the choice of
@@ -349,8 +348,7 @@ lemma heckeFun_comp {J : Subgroup G'} {F : G' → A} (a : G' →* G)
   have h_cover (g : G) (_ : f g ≠ 0) : ∃ x : G', (a x : G ⧸ K) = g :=
     (ha g).imp fun x hx ↦ congrArg QuotientGroup.mk hx
   have h_inj (x y : G') : (a x)⁻¹ * a y ∈ K ↔ x⁻¹ * y ∈ J := by simp [← hK]
-  have h_zero (q : G' ⧸ J) (hq : q ∉ hF.toFinset) : f (a q.out) = 0 := by
-    simpa [← hF_eq] using hq
+  have h_zero (q : G' ⧸ J) (hq : q ∉ hF.toFinset) : f (a q.out) = 0 := by simp_all
   obtain ⟨-, h_sum⟩ := heckeFun_eq_sum_pullback hf hv hF.toFinset a h_cover h_inj h_zero
   rw [h_sum, heckeFun_eq_sum_toFinset hF]
   simp [hρ, hF_eq]

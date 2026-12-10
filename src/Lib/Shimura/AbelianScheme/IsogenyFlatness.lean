@@ -118,7 +118,7 @@ lemma exists_isAdditive_comp_eq_of_isIsogeny {k : Type} [CommRing k] [IsArtinian
     ∃ j : B ⟶ C, IsAdditive j ∧ f ≫ j = g := by
   -- Descend `g` along the fpqc cover `f`; the relation, the graph `a ≫ f = b`, is stable.
   have h_nat {T' T : Over (Spec (of k))} {a : T ⟶ A} {b : T ⟶ B} (t : T' ⟶ T) (h_ab : a ≫ f = b) :
-      (t ≫ a) ≫ f = t ≫ b := by rw [assoc, h_ab]
+      (t ≫ a) ≫ f = t ≫ b := by simp_all
   have h_sub {T : Over (Spec (of k))} {a a' : T ⟶ A} {b b' : T ⟶ B} (h_ab : a ≫ f = b)
       (h_ab' : a' ≫ f = b') : (a - a') ≫ f = b - b' := by rw [AddGrpObj.sub_comp, h_ab, h_ab']
   have h_cover : Presieve.singleton f.left ∈ Scheme.fpqcPrecoverage B.left := by simp

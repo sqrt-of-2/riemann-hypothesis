@@ -432,7 +432,7 @@ lemma realWeil_polyVector_of_mem_blockDiagAlg (P : MvPolynomial ι ℂ) :
       polyVector ε (aeval (fun i : ι ↦ ∑ j : ι, A i j • X j) P) y := by
     rw [polyVector_apply, polyVector_apply, ← h_gauss (u⁻¹ • y), smul_inv_smul, funext (h_coord y),
       ← aeval_eq_eval, ← aeval_eq_eval, comp_aeval_apply]
-    simp only [map_sum, map_smul, aeval_X, smul_eq_mul]
+    simp
   have h_delta : (realAction ε).Δ u = realMultiplier u := rfl
   ext y
   rw [weilRep_apply_of_vacuum_smul _ _ _ h_gauss, h_delta, Heisenberg.IsVacuum.smul_apply,
@@ -637,7 +637,7 @@ lemma exists_level_pairWeil {E : Type*} {n n' : Type} {s : n → ℤˣ} {s' : n'
     fun_prop
   have h_char : ∀ᶠ k in nhds 1, pairChar a b (embed k) = 1 :=
     (char_eventually_eq_one χ h_χ_cont).mono fun k hk ↦
-      show ((χ k : Circle) : ℂ) = 1 by rw [hk, Circle.coe_one]
+      show ((χ k : Circle) : ℂ) = 1 by simp_all
   have h_fix : ∀ᶠ k in nhds 1, (S.hom T).ω (1, (G.onHom (embed k)).2) f = f :=
     ((G.continuous_onHom.comp embed.continuous).snd.tendsto' 1 1 (by simp)).eventually
       (Space.eventually_omega_eq_self hf)

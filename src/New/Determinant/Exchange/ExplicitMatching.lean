@@ -756,8 +756,7 @@ lemma exists_stdClassSum_eq_of_exchange (f : p ⊕ l ≃ b) (V' : Space E b (blo
         modKernel V' W α α 𝔪 Ψ Q₀ x (g * (y, 1)) = modKernel V' W α α 𝔪 Ψ Q x g := by
       simp [modKernel, modDatum, ← hQ, ← pairWeil_integrated_right α α, ← pairTheta_mul]
     change L (g * (y, 1)) v = c * ℓ' Q
-    rw [hL, h_exchange, hℓ']
-    simp only [h_translate]
+    grind
   rw [← integral_modKernel_stackedDetProd j W σ e h_tame η h_matched g, ← hℓ']
   rw [hL, Prod.mk_one_one, mul_one] at h_match
   exact h_match
@@ -844,7 +843,7 @@ theorem exists_stdClassSum_eq_mul_integral_modKernel (j : m ⊕ l ≃ n) (W : Sp
   -- at the cost of the factor `c'`.
   have h_card : card n = card b + card a := by rw [← card_congr σ, card_sum]
   have h_neg : negCount (blockSigns j) = card l := by simp [negCount]
-  have h_nonempty : Nonempty a := card_pos_iff.1 (by omega)
+  have h_nonempty : Nonempty a := card_pos_iff.1 (by lia)
   obtain ⟨Q₀, h_transfer⟩ := exists_stdClassSum_eq_of_exchange f V' σ e j W ι
   obtain ⟨C, hC, v, -, h_exch⟩ :=
     exchange_identity W (stdSpace E a) V' σ (by simp [negCount]) hd
@@ -864,10 +863,10 @@ theorem exists_stdClassSum_eq_mul_integral_modKernel (j : m ⊕ l ≃ n) (W : Sp
     rw [hγ, mul_comm]
     simpa [Pi.add_def, neg_add_eq_sub] using hα.mul (hasWeight_upsilonU1_pow (card l))
   have h_rank : rankTwist ν⁻¹⁻¹ n = γ := by
-    rw [inv_inv, rankTwist, show card n / 2 = s₀ + card l by omega, pow_add, ← mul_assoc, hν,
+    rw [inv_inv, rankTwist, show card n / 2 = s₀ + card l by lia, pow_add, ← mul_assoc, hν,
       div_mul_cancel, mul_comm]
   have h_split : (1 : AutChar E).spaceChar (card a) * γ.spaceChar (card b) = ν⁻¹.baseChange⁻¹ := by
-    rw [← map_inv, ← spaceChar_rankTwist (n := n) ⟨card l + s₀, by omega⟩, h_rank, h_card]
+    rw [← map_inv, ← spaceChar_rankTwist (n := n) ⟨card l + s₀, by lia⟩, h_rank, h_card]
     simp [AutChar.spaceChar, pow_add, mul_comm (υ ^ card a)⁻¹, mul_assoc]
   have h_exchange (y : G E (blockSigns j)) :
       thetaIntegral W (stdSpace E a) γ 1 (modDatum W (stdSpace E a) 𝔪 Φ v) y =
@@ -919,9 +918,9 @@ lemma exists_mul_stdClassSum_eq_integral_modKernel {s : n → ℤˣ} (W : Space 
   -- both kernels differ from the standard ones by values of `α₀` and by `β (det g)⁻¹`.
   subst hj
   have h_card : card n = card b + card a := by rw [← card_congr σ, card_sum]
-  obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, card b + d = s₀ + card l := ⟨card b + d - card l, by omega⟩
+  obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, card b + d = s₀ + card l := ⟨card b + d - card l, by lia⟩
   obtain ⟨C, -, c', h_data⟩ :=
-    exists_stdClassSum_eq_mul_integral_modKernel j W f V' σ e hd (s₀ := s₀) (by omega) (by omega) ι
+    exists_stdClassSum_eq_mul_integral_modKernel j W f V' σ e hd (s₀ := s₀) (by lia) (by lia) ι
   refine ⟨‖c'‖ ^ 2 / C, fun {𝔪 α χ} hα ↦ ?_⟩
   obtain ⟨α₀, rfl⟩ : ∃ α₀, α = upsilonU1 ^ card l * α₀ := ⟨_, (mul_inv_cancel_left _ α).symm⟩
   have h_tame : IsTameFor 𝔪 α₀ (fun τ : InfinitePlace E ↦ -card (ι τ)) χ := by

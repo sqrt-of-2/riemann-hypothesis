@@ -110,7 +110,7 @@ lemma leviPart_snd_eq_one {r : Y.besselGroup} (hr : (r : G E ε).2 = 1) :
   have h_inv_mem : ((r : G E ε) * (Y.inclX (Y.leviPart r))⁻¹)⁻¹ ∈ Y.unipotent :=
     inv_mem (Y.mul_inv_inclX_leviPart_mem r)
   have h_snd : ((r : G E ε) * (Y.inclX (Y.leviPart r))⁻¹)⁻¹.2 = (Y.inclX (Y.leviPart r)).2 := by
-    rw [_root_.mul_inv_rev, inv_inv, Prod.snd_mul, Prod.snd_inv, hr, inv_one, mul_one]
+    simp_all
   have h_mem : Y.inclX (1, (Y.leviPart r).2) ∈ Y.unipotent := by
     rw [inclX_mk_one_snd, ← h_snd]
     exact Y.mk_one_snd_mem_unipotent h_inv_mem
@@ -132,7 +132,7 @@ lemma shift_apply_eq_zero {a b : ι} (hab : Y.gradeOf b ≠ Y.gradeOf a + 2) : Y
   · simp [shift]
   · have h_ne : (i : ℕ) ≠ k + 1 := by
       rw [gradeOf_inr, gradeOf_inr] at hab
-      omega
+      lia
     simp [shift, h_ne]
 
 omit [Fintype X] in
@@ -194,7 +194,7 @@ lemma unipotentChar_mul {u u' : G E ε}
     Y.unipotentChar (u * u') = Y.unipotentChar u * Y.unipotentChar u' := by
   have h_trace : (Y.shift * V.ratCoordMatrix (u * u')).trace =
       (Y.shift * V.ratCoordMatrix u).trace + (Y.shift * V.ratCoordMatrix u').trace := by
-    rw [trace_shift_mul, Y.degreePart_ratCoordMatrix_mul (by decide) hu hu', mul_add, trace_add,
+    rw [trace_shift_mul, Y.degreePart_ratCoordMatrix_mul (by simp) hu hu', mul_add, trace_add,
       ← trace_shift_mul,
       ← trace_shift_mul]
   rw [unipotentChar, h_trace, mul_add, AddChar.map_add_eq_mul, Circle.coe_mul, unipotentChar,

@@ -98,16 +98,15 @@ theorem mem_decompGroup_iff_of_forall_mem_iff (hA : ∀ x, x ∈ A ↔ w x ≤ 1
     (hw : Rat.AbsoluteValue.IsStandard (w.under ℚ)) {σ : Γ} :
     σ ∈ decompGroup Γ A ↔ ∀ x, w (σ • x) = w x := by
   rw [mem_decompGroup_iff]
-  refine ⟨fun h ↦ ?_, fun h x ↦ by rw [hA, hA, h]⟩
+  refine ⟨fun h ↦ ?_, fun h x ↦ by simp_all⟩
   -- `x ↦ w (σ • x)` also has closed unit ball `A`, and it agrees with `w` on `ℚ`, so it is `w`.
   let f := MulSemiringAction.toRingHom Γ Ω σ
   have h_equiv : (w.comp (f := f) f.injective).IsEquiv w :=
     isEquiv_of_forall_le_one_iff fun x ↦ (hA _).symm.trans ((h x).trans (hA x))
-  have h_nat (n : ℕ) : w (f n) = w.under ℚ n := by
-    rw [map_natCast f, AbsoluteValue.under_apply, map_natCast (algebraMap ℚ Ω)]
+  have h_nat (n : ℕ) : w (f n) = w.under ℚ n := by simp
   have h_eq : w.comp (f := f) f.injective = w :=
     h_equiv.eq_of_isStandard hw hw h_nat fun n ↦ by
-      rw [AbsoluteValue.under_apply, map_natCast (algebraMap ℚ Ω)]
+      simp
   exact fun x ↦ DFunLike.congr_fun h_eq x
 
 /-- Let `A` be the closed unit ball of `w`, and let `w` restrict to the real or a `p`-adic absolute

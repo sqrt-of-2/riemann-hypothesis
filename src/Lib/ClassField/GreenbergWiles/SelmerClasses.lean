@@ -75,8 +75,7 @@ lemma resH1_π₁_eq_zero_iff {U : Subgroup Gal(Ω/K)} (hU : ∀ g ∈ U, M.ρ g
     have h := hm ⟨g, hg⟩
     rw [coe_resZ1_apply] at h
     change M.ρ g m - m = (z : Gal(Ω/K) → M) g at h
-    rw [← h, hU g hg]
-    simp
+    simp_all
   · intro h
     refine ⟨0, fun g ↦ ?_⟩
     rw [coe_resZ1_apply, map_zero, sub_zero]
@@ -177,9 +176,8 @@ theorem card_selmerZ1_eq (hu : ∀ g ∈ inertiaAbove Sᶜ, M.ρ g = 1)
     have : z ∈ (selmerH1 M S A L P).comap M.π₁ := by
       have hz0 : M.π₁ z = 0 := by rwa [← LinearMap.mem_ker, M.ker_π₁]
       rw [Submodule.mem_comap, hz0]
-      exact zero_mem _
-    rw [h_eq] at this
-    exact this
+      simp
+    simp_all
   rw [← inf_eq_left.2 h_le, M.card_inf_Z1_eq h_B1, ← h_eq,
     Submodule.map_comap_eq_of_surjective M.π₁_surjective]
 
@@ -203,15 +201,12 @@ theorem mul_pow_le_of_le {ι : Type*} (S : Finset ι) {c b h m f Y : ℕ} {l bv 
   · simp
   refine Nat.le_of_mul_le_mul_right ?_ (pow_pos hm #S)
   calc c * m ^ (f + 1) * (∏ v ∈ S, hv v) * m ^ #S
-      = c * b * m ^ (#S + f) * (h * ∏ v ∈ S, hv v) := by
-        rw [show c * b * m ^ (#S + f) * (h * ∏ v ∈ S, hv v) =
-          c * (b * h) * m ^ (#S + f) * ∏ v ∈ S, hv v by ring, hb]
-        ring
+      = c * b * m ^ (#S + f) * (h * ∏ v ∈ S, hv v) := by grind
     _ ≤ Y * (∏ v ∈ S, l v * bv v) * (h * ∏ v ∈ S, hv v) := by gcongr
     _ = Y * h * (∏ v ∈ S, l v) * ∏ v ∈ S, bv v * hv v := by
         rw [prod_mul_distrib, prod_mul_distrib]
         ring
-    _ = Y * h * (∏ v ∈ S, l v) * m ^ #S := by rw [prod_congr rfl hbv, prod_const]
+    _ = Y * h * (∏ v ∈ S, l v) * m ^ #S := by simp_all
 
 section GreenbergWiles
 
@@ -274,11 +269,7 @@ theorem card_relations_ge {q : ℕ} {U : OpenNormalSubgroup Gal(Ω/K)} {I : Set 
   have h := card_mul_pow_le_of_cocycle_bound hu L hL hcM
     (selmerZ1.card_relations_ge hu hA L hL hcM s γ hS h_few h_zero)
   refine Nat.le_of_mul_le_mul_left ?_ (Nat.card_pos (α := M))
-  calc Nat.card M * (Nat.card (selmerH1 M S A L ∅) * Nat.card M ^ Fintype.card (InfinitePlace K) *
-        ∏ v ∈ S, Nat.card (M.restrictTo (decompGroup Gal(Ω/K) (A v))).ρ.invariants)
-      = _ := by ring
-    _ ≤ _ := h
-    _ = _ := by ring
+  grind
 
 end GreenbergWiles
 

@@ -113,8 +113,7 @@ lemma IsTiedPrimes.universalChar_eq_one_add_X (hJ : IsTiedPrimes ℓ S₀ V W N 
     (hJ.isAuxPrimeDataAt w w.property).apply_idOrConjInv b g
   rw [universalChar, prod_eq_single_of_mem v (mem_univ v)]
   · simp [h_val, hg v v.property, ZMod.val_one]
-  · intro w _ hw
-    simp [h_val, hg w w.property, Subtype.coe_ne_coe.2 hw]
+  · simp_all
 
 /-- Let `ℓ` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
 `d` as in `IsTiedPrimes`: each `w ∈ J` carries an anticyclotomic character
@@ -166,7 +165,7 @@ lemma mapRel_image_cocycleRelations [Mul Γ] (ev : Λ →+* O) (ρ : Γ → Matr
       .single (g * g') 1 - .single g 1 - .single g' ((ρ g).map ev) := by
     simp [mapRel, Finsupp.mapRange_sub']
   simp only [Set.ext_iff, Set.mem_image, cocycleRelations, Set.mem_ofPred_eq]
-  aesop
+  grind
 
 /-- The linear equations that a set `R` of relations imposes on the functions on `Γ` that factor
 through `π : Γ → 𝒢`. The unknowns are the coordinates of the values on `𝒢`, and there is one
@@ -193,7 +192,7 @@ lemma sum_mapDomain_smul_eq_relEval (π : Γ → 𝒢) (ev : Λ →+* O) (w : �
         rw [mapRel, Finsupp.mapDomain_mapRange π f _ _ (map_add ev.mapMatrix),
           Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (by simp),
           Finset.sum_apply, Fintype.sum_prod_type]
-        rfl
+        simp
     _ = _ := congrFun (Finsupp.linearCombination_mapDomain _ _ _) i
 
 /-- A vector `w` solves the linear system `relationMatrix π R`, with entries mapped by `ev`, if and

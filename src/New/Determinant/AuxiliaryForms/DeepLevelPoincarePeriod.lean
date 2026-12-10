@@ -104,7 +104,7 @@ lemma New.Data.abs_targetParameter_sub_lowestKType_le_and_eq {P : Parameters} (D
       grind [targetParameter_eq]
   -- `entrySign 0 0 i` depends only on the parity of `i`
   have h_sign (i i' : ℕ) : entrySign 0 0 i = entrySign 0 0 i' ↔ i % 2 = i' % 2 := by
-    have h_ne : (-1 : ℤˣ) ≠ 1 := by decide
+    have : (-1 : ℤˣ) ≠ 1 := by simp
     rw [entrySign_eq_ite, entrySign_eq_ite]
     grind
   have h_L : L = ∑ i ∈ Finset.range N, count (ν y) i := by
@@ -114,8 +114,7 @@ lemma New.Data.abs_targetParameter_sub_lowestKType_le_and_eq {P : Parameters} (D
     rw [← Fin.sum_univ_eq_sum_range, sub_sub_eq_add_sub, add_sub_add_left_eq_sub,
       ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ ↦ by grind
-  rw [h_L]
-  exact h_count N (ν y)
+  simp_all
 
 /-- Let `D` be admissible data for the fixed parameters `P`. The parameter of the object `Y₀`
 (`z = false`), of rank `D.r`, and minus that of `Ỹ^0_0 = Y₀ ⊕ E ẽ` (`z = true`, one more index),
@@ -274,7 +273,7 @@ lemma New.Exchange.integrable_translatedCoeff_and_integral_norm_le {E : Type*} {
       Integrable (D w) ∧
       ∫ r : USign s, D w r ≤
         16 ^ A * volume.real {r : USign s | ‖(inl s (1 : Unit → ℤˣ) r).val.val - 1‖ ≤ 1} :=
-    DiscreteSeries.integral_decay_le volume DiscreteSeries.isProperMap_inl (by simpa) (g w)⁻¹
+    DiscreteSeries.integral_decay_le volume DiscreteSeries.isProperMap_inl (by simp_all) (g w)⁻¹
   -- the coefficient decays with exponent `2 A`: one half gives `t⁻¹ ^ A`, the other half `D`
   have pointwise (r : GInf E s) :
       ‖ψ r‖ ≤ (∏ w : NumberField.InfinitePlace E, B w * D w (r w)⁻¹) * t⁻¹ ^ A := by
@@ -436,7 +435,7 @@ lemma IsLastColumn.le_norm_archCoords_sub {V : Space E n s}
       -- the coordinates at the place `p.1` are stretched by `|a|`, which is at least `R`
       simpa [archCoords, -algebraMap_smul, abs_of_nonneg hR_nonneg] using
         mul_le_mul_of_nonneg_right (hR_le p.1) (norm_nonneg _)
-    _ = ‖Zx.archCoords (y - y')‖ := by rw [hw]
+    _ = ‖Zx.archCoords (y - y')‖ := by simp_all
 
 end LastColumn
 
@@ -642,10 +641,8 @@ lemma New.Exchange.tsum_div_norm_pow_le_of_separated {ι X : Type*} [NormedAddCo
   refine ⟨summable.mul_left _, ?_⟩
   calc ∑' i : Elem {base}ᶜ, d ^ A * ‖col i‖⁻¹ ^ A
     _ ≤ (d * (5 / (d ^ 2 / 2))) ^ A := by grw [tsum_mul_left, tsum_le, mul_pow]
-    _ = (10 / d) ^ A := by
-      congr 1
-      field
-    _ ≤ 10 / d := pow_le_of_le_one (by positivity) ((div_le_one d_pos).2 hd_ten_le) (by omega)
+    _ = (10 / d) ^ A := by grind
+    _ ≤ 10 / d := pow_le_of_le_one (by positivity) ((div_le_one d_pos).2 hd_ten_le) (by lia)
 
 /-- Integrability and decay bound for one coset term of a Poincaré series of deep level against a
 bounded measurable function `F`: if `y` is the last column of `γ` and some translate of `γ` meets
@@ -853,7 +850,7 @@ lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [F
     -- if the columns agreed, `γ⁻¹ * γ'` would lie in the image of `inlLine E s`, so `γ = γ'`
     have y_ne : y γ ≠ y γ' := by
       intro y_eq
-      have hγ' : V.IsLastColumn γ' (y γ) := by simpa only [y_eq] using hy γ'
+      have hγ' : V.IsLastColumn γ' (y γ) := by simp_all
       exact h_ne (Subtype.ext (hC.leftQuotientEquiv.symm.injective
         (QuotientGroup.eq.2 ((hy γ).inv_mul_mem_range hγ'))))
     rw [← map_sub]

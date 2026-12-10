@@ -290,7 +290,7 @@ lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
     ∃ g : X → ℝ≥0∞, Measurable g ∧
       ∀ (y : X) (f : X → ℝ≥0∞), Measurable f → g y * J f y = β y * J f x₀ := by
   by_cases! h_const : ∀ (y : X) (f : X → ℝ≥0∞), Measurable f → J f y = J f x₀
-  · exact ⟨β, hβ, fun y f hf ↦ by rw [h_const y f hf]⟩
+  · grind
   -- Otherwise some `J f` is everywhere finite and nonzero; the factor at `x` is `J f x₀ / J f x`.
   obtain ⟨y₀, f, hf, h_ne⟩ := h_const
   obtain ⟨r, hr_zero, hr_top, hr⟩ := h_scale y₀
@@ -300,7 +300,7 @@ lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
   refine ⟨fun x ↦ β x * (J f x₀ / J f x), hβ.mul (measurable_const.div (hJ f hf)),
     fun x φ hφ ↦ ?_⟩
   obtain ⟨s, hs_zero, -, hs⟩ := h_scale x
-  have hx_zero : J f x ≠ 0 := fun h ↦ h_zero (by rw [← hs f hf, h, mul_zero])
+  have hx_zero : J f x ≠ 0 := fun h ↦ h_zero (by grind)
   have hx_top : J f x ≠ ∞ := fun h ↦ h_top (by rw [← hs f hf, h, mul_top hs_zero])
   have h_div : J f x₀ / J f x = s := by
     rw [← hs f hf, ENNReal.mul_div_cancel_right hx_zero hx_top]
@@ -328,7 +328,7 @@ lemma New.exists_integral_eq_mul_of_smul_measure {X : Type*} [MeasurableSpace X]
   · -- For `c = ∞`, integrability forces `F = 0` almost everywhere, and both sides vanish.
     refine ⟨1, one_ne_zero, fun F I _ h_int h_eq ↦ ?_⟩
     have hF_zero : F =ᵐ[q] 0 := ae_eq_zero_of_integrable_top_smul h_int
-    obtain rfl : I = 0 := by simpa [hV] using h_eq
+    obtain rfl : I = 0 := by simp_all
     exact ⟨(integrable_zero X ℂ q).congr hF_zero.symm, by simp [integral_eq_zero_of_ae hF_zero]⟩
   · have hc_real : c.toReal ≠ 0 := toReal_ne_zero.2 ⟨hc, hc_top⟩
     refine ⟨V.toReal / c.toReal, div_ne_zero hV hc_real,
@@ -414,7 +414,7 @@ lemma New.lintegral_iwasawa_inv_mul_translate
         ENNReal.ofReal (w a) * ∫⁻ u : N, g ((i a)⁻¹ * ((u : G)⁻¹ * y)) ∂lam := by
       simpa [mul_assoc] using h_conj a (fun x ↦ g ((i a)⁻¹ * (x⁻¹ * y))) (by fun_prop)
     rw [h_move, h_move, ← lintegral_mul_left_eq_self _ n]
-    simp [mul_assoc]
+    simp
   calc
     _ = ∫⁻ l : K, ∫⁻ a : M, ∫⁻ u : N, g ((i a * u)⁻¹ * (i m * (k * l))) ∂lam ∂ν ∂κ := by
       simp only [mul_assoc, h_absorb]
@@ -481,10 +481,10 @@ lemma New.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
     _ = ∫⁻ h, ∫⁻ x, g ((b h.1)⁻¹ * (x * h.2)) * f x ∂μ ∂π := by
       congr with ⟨p, k⟩
       rw [← lintegral_mul_left_eq_self _ (b p)⁻¹, ← lintegral_mul_right_eq_self _ (k : G)]
-      simp [mul_assoc]
+      simp
     _ = ∫⁻ x, ∫⁻ h, g ((b h.1)⁻¹ * (x * h.2)) * f x ∂π ∂μ := lintegral_lintegral_swap (by fun_prop)
     _ = ∫⁻ x, d x * f x ∂μ := lintegral_congr fun x ↦ lintegral_mul_const _ (by fun_prop)
-    _ = d 1 * ∫⁻ x, f x ∂μ := by simp_rw [hd, lintegral_const_mul _ hf]
+    _ = d 1 * ∫⁻ x, f x ∂μ := by simp_all
 
 omit [TopologicalSpace M] [IsTopologicalGroup M] [MeasurableSpace M] [BorelSpace M] in
 /-- Let `i a` lie in the closed unimodular subgroup `N` only for `a = 1`, let `δ` be injective, and
@@ -570,7 +570,7 @@ lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
           ofReal_mul_lintegral_quotMeasure_tsum w i hN h_conj h_triv hδ hδ_mem hΓ hf]
       _ = ∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f (i m * n * k) ∂lam ∂ν ∂κ :=
         lintegral_congr fun k ↦ (hα (fun m ↦ ∫⁻ n : N, f (i m * n * k) ∂lam) (by fun_prop)).symm
-      _ = ∫⁻ g, f g ∂(r • μ) := by rw [h_iwa f hf, lintegral_smul_measure, smul_eq_mul]
+      _ = ∫⁻ g, f g ∂(r • μ) := by simp_all
   obtain ⟨c, hc, h_div⟩ := exists_integral_eq_mul_of_smul_measure (Γ.quotMeasure μ) hr
     (NeZero.ne (lam' .univ)) (measure_ne_top lam' .univ)
   refine ⟨c, hc, fun F hF hFN hFΓ h_weighted ↦ ?_⟩

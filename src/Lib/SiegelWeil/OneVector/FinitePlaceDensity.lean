@@ -218,7 +218,7 @@ theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i)) :
     simpa [Matrix.mul_apply, dotProduct, Embedding.punit, -coe_units_inv] using
       congrFun₂ h_column j ()
   -- The scalar divides the unit `p i`, so it is a unit `t`.
-  have h_prod_unit : IsUnit (V.val i i * V⁻¹.val i ⬝ᵥ p) := by rwa [← h_col i]
+  have h_prod_unit : IsUnit (V.val i i * V⁻¹.val i ⬝ᵥ p) := by simp_all
   obtain ⟨t, ht⟩ : IsUnit (V⁻¹.val i ⬝ᵥ p) := isUnit_of_mul_isUnit_right h_prod_unit
   refine ⟨t, V⁻¹.val i, hV.isIntMatrix_inv i, ht.symm, fun c ↦ ⟨fun hc ↦ ?_, fun hc j ↦ ?_⟩⟩
   · have h_apply : (V⁻¹.val *ᵥ c • p) i = t * c := by
@@ -226,7 +226,7 @@ theorem exists_content {p : ι → A} {i : ι} (h_unit : IsUnit (p i)) :
     rw [← h_apply]
     exact hV.isIntMatrix_inv.mulVec (v := c • p) hc i
   · have h_int : V.val j i * (t * c) ∈ integers := mul_mem (hV.isIntMatrix j i) hc
-    simpa [h_col j, ht, mul_comm c, mul_assoc] using h_int
+    grind
 
 /-- The volume of the set of c in A with cp integral if the entry p_i is a unit of A, and ∞
 otherwise. -/
@@ -476,7 +476,7 @@ theorem ascConv_mconv_unfolding {g : Aˣ} {c : T.G} {θ : Measure T.G} [SFinite 
     simp [(measurableEmbedding_mulRight u).map_apply, mul_assoc, mul_mem_cancel_right hu_level]
   · -- The measure is carried by `unipotentBelow j`, which does not meet the set in question.
     have h_notMem : ∀ x ∈ T.unipotentBelow j, x * y * c ∉ unitaryLevel integers g T.splitGram := by
-      simpa [mul_assoc] using hy
+      grind
     exact compl_mem_ae_iff.1 (ae_ascConv_mem_unipotentBelow.mono h_notMem)
 
 end IntegralPlace
@@ -512,7 +512,7 @@ lemma IntegralPlace.psi_skew_eq_one_iff {u : Aˣ} (hu : star u.val = u) {y : A} 
     have h_split : r * v = P.element * b * y +
       (star P.element * r * v + star (star P.element * r * v)) := by
       rw [hb, star_mul', star_mul', star_star, v_skew, hv]
-      linear_combination (-r * (u⁻¹.val * (P.skewUnit * y))) * P.element_add_star
+      grind
     rw [h_split, P.ψ.map_add_eq_mul, h b b_int, hψ, mul_one]
   · -- `e b y` is the integral element `e δ⁻¹ (u b)` times `v`.
     have h_split : P.element * b * y = P.element * P.skewUnit⁻¹.val * (u * b.val) * v := by
@@ -635,7 +635,7 @@ private lemma eventually_forall_apply_add_mem {g : skewAdjoint A → ℝ≥0∞}
       g (skewPart (P.element * (y * star y) * r) + t) ∈ V := by
     refine isCompact_O.eventually_forall_of_forall_eventually fun r _ ↦ ?_
     -- At `y = 0` the argument of `g` is `t`.
-    exact h_cont.tendsto' (0, r) (g t) (congrArg g (by ext; simp)) hV
+    exact h_cont.tendsto' (0, r) (g t) (congrArg g (by simp)) hV
   filter_upwards [tendsto_comap small] with y hy b hb
   have b_eq : skewPart (P.element * (y * star y).val * ((y * star y)⁻¹.val * b.val)) = b := by
     ext

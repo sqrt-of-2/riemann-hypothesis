@@ -345,7 +345,7 @@ lemma GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace [TopologicalSpa
         ∑ i : Fin (s η), c η i * D.eval fun g : G ↦ (r ⟨η, i⟩ g).val.trace) atBot
           (nhds (D.eval T)) :=
       (h_apx.tendstoUniformly_eval D ![point]).tendsto_at 0
-    simpa [hD, eq_comm] using h_lim
+    simp_all
   obtain ⟨R, hR, trace_R⟩ := exists_rep_of_trace_identities T_identities
   obtain rfl : (fun g ↦ (R g).val.trace) = T := funext trace_R
   exact ⟨R, hR.continuous_of_trace T_cont, hR, fun g ↦ (point g).prop⟩

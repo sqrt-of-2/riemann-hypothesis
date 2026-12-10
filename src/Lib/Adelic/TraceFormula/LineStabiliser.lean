@@ -246,8 +246,7 @@ lemma v_mul_uniformizer_lt_one_iff {x : LocField w} : v (x * (uniformizer w).1) 
   rw [← v_uniformizer_inv_mul_le_one_iff, mul_comm x, inv_mul_cancel_left₀ (uniformizer w).ne_zero]
 
 /-- The uniformiser of `w` has valuation less than `1`. -/
-lemma v_uniformizer_lt_one : v (uniformizer w).val < 1 := by
-  rw [← one_mul (uniformizer w).val, v_mul_uniformizer_lt_one_iff, map_one]
+lemma v_uniformizer_lt_one : v (uniformizer w).val < 1 := by simp
 
 omit [Fintype n] [DecidableEq n] in
 /-- A property `p` of index pairs holds everywhere if it holds at `(i, i)`, on the rest of row `i`
@@ -280,17 +279,7 @@ lemma conj_lineElement_mem_lineStabilizer_iff :
   have h_Kw (x : GL n (LocField w)) :
       x ∈ localIntGL n w ↔ (∀ a b : n, v (x a b) ≤ 1) ∧ v x.val.det = 1 := mem_intGL_iff_det
   rw [mem_lineStabilizer, mem_hyperplaneStabilizer, h_Kw, h_Kw, h_det]
-  constructor
-  · rintro ⟨⟨h_int, h_unit⟩, h_small⟩
-    have h_small' (j : n) (hj : j ≠ i) : v (g i j) < 1 := (h_row j hj).1 (h_int i j)
-    exact ⟨⟨forall_entries i (h_diag.1 (h_int i i)) (fun j hj ↦ (h_small' j hj).le)
-      (fun j hj ↦ (h_col j hj).1 (h_small j hj))
-      fun a ha b hb ↦ (h_rest a b ha hb).1 (h_int a b), h_unit⟩, h_small'⟩
-  · rintro ⟨⟨h_int, h_unit⟩, h_small⟩
-    have h_small' (j : n) (hj : j ≠ i) : v (g' j i) < 1 := (h_col j hj).2 (h_int j i)
-    exact ⟨⟨forall_entries i (h_diag.2 (h_int i i)) (fun j hj ↦ (h_row j hj).2 (h_small j hj))
-      (fun j hj ↦ (h_small' j hj).le)
-      fun a ha b hb ↦ (h_rest a b ha hb).2 (h_int a b), h_unit⟩, h_small'⟩
+  grind
 
 /-- A chosen element of `GL_n(𝒪)` with reduction `M`, for an invertible matrix `M` over the residue
 field. -/
@@ -362,9 +351,7 @@ lemma lowerCosetRep_mem_doubleCoset (hz : z i = 1) :
 omit [Fintype n] [DecidableEq n] in
 /-- If two vectors with `i`-th coordinate `1` are proportional, they are equal. -/
 lemma eq_of_eq_smul_of_apply_eq_one {z z' : n → ResField w} {c : ResField w} (hz : z i = 1)
-    (hz' : z' i = 1) (h_eq : z' = c • z) : z = z' := by
-  subst h_eq
-  simp_all [show c = 1 by simpa [hz] using hz']
+    (hz' : z' i = 1) (h_eq : z' = c • z) : z = z' := by simp_all
 
 /-- For `ξ i = 1` and `k` in `GL_n(𝒪)`, the coset `k⁻¹ diag (ϖ, 1, …, 1) J_line` is that of the
 representative `raiseCosetRep i ξ` exactly when `ξ` is a multiple of the `i`-th row of `k` modulo
@@ -477,7 +464,7 @@ lemma lineTranslate_eq_apply_of_col_eq_smul (hy : y ∈ levelSpace ρ (lineStabi
   have h_col : (reduceGL k₀).val.col i = z :=
     Function.invFun_eq (f := fun k : localIntGL n w ↦ (reduceGL k).val.col i) ⟨l, hg⟩
   have h_mem : k₀.val⁻¹ * k.val ∈ lineStabilizer w i :=
-    inv_mul_mem_lineStabilizer.2 ⟨c, by rw [hk, h_col]⟩
+    inv_mul_mem_lineStabilizer.2 ⟨c, by simp_all⟩
   rw [lineTranslate, ← hk₀, apply_eq_of_inv_mul_mem hy h_mem]
 
 /-- For a vector `y` fixed by `J_line` and `z ≠ 0` on the line of `e_i`, the translate
@@ -591,12 +578,12 @@ lemma lineRaise_eq_sum [Fintype (ResField w)] [DecidableEq (ResField w)]
       (k := liftMatrix (updateRow 1 i η)) hξ).1 h_mem
     have h_row : (updateRow 1 i η).row i = η := updateRow_self
     rw [reduceGL_liftMatrix_updateRow hη, h_row] at hc
-    exact (eq_of_eq_smul_of_apply_eq_one hη hξ hc).symm
+    simp_all
   have h_cover (j : GL n (LocField w)) (hj : j ∈ lineStabilizer w i) : ∃ ξ : n → ResField w,
       ξ i = 1 ∧ (raiseCosetRep i ξ)⁻¹ * (j * lineElement w i) ∈ lineStabilizer w i :=
     exists_raiseCosetRep_inv_mul_mem hj
   exact heckeCoset_eq_sum hy (fun ξ hξ ↦ raiseCosetRep_mem_doubleCoset (mem_filter.1 hξ).2)
-    (by simpa using fun ξ hξ η ↦ h_inj ξ η hξ) (by simpa using h_cover)
+    (by grind) (by grind)
 
 /-- For `j` in the stabiliser `J_line` of the line of `e_i` modulo `w`, the element
 `j diag (ϖ, 1, …, 1)⁻¹` lies in the coset `lowerCosetRep i z J_line` of some vector `z` with
@@ -631,12 +618,12 @@ lemma lineLower_eq_sum [Fintype (ResField w)] [DecidableEq (ResField w)]
     obtain ⟨c, hc⟩ := (lowerCosetRep_inv_mul_mem_lineStabilizer_iff
       (k := liftMatrix (updateCol 1 i z')) hz).1 h_mem
     rw [col_reduceGL_liftMatrix_updateCol hz'] at hc
-    exact eq_of_eq_smul_of_apply_eq_one hz hz' hc
+    simp_all
   have h_cover (j : GL n (LocField w)) (hj : j ∈ lineStabilizer w i) : ∃ z : n → ResField w,
       z i = 1 ∧ (lowerCosetRep i z)⁻¹ * (j * (lineElement w i)⁻¹) ∈ lineStabilizer w i :=
     exists_lowerCosetRep_inv_mul_mem hj
   exact heckeCoset_eq_sum hy (fun z hz ↦ lowerCosetRep_mem_doubleCoset (mem_filter.1 hz).2)
-    (by simpa using fun z hz z' ↦ h_inj z z' hz) (by simpa using h_cover)
+    (by grind) (by grind)
 
 /-- For `y` fixed by `J_line` and a form `ξ` with `ξ e_i = 1`, the representative
 `raiseCosetRep i ξ` of the coset of `T⁺` that corresponds to the hyperplane `ξ = 0` takes
@@ -667,7 +654,7 @@ lemma raiseCosetRep_apply_lineLower [Fintype (ResField w)] [DecidableEq (ResFiel
     _ = ρ b.val⁻¹ (ρ (lineElement w i) (lineLower i ρ y)) := by
       rw [raiseCosetRep, ← hb, map_mul, mul_apply_eq_comp]
     _ = ρ b.val⁻¹ (ρ b.val (∑ z : n → ResField w with ξ ⬝ᵥ z = 1, lineTranslate i ρ y z)) := by
-      rw [h_lower, h_move]
+      simp_all
     _ = ∑ z : n → ResField w with ξ ⬝ᵥ z = 1, lineTranslate i ρ y z := ρ.inv_self_apply b.val _
 
 /-- For `y` fixed by `J_line`, the sum of the translates `y[z] = lineTranslate i ρ y z` over all
@@ -795,7 +782,7 @@ lemma keepsLineMod_lineElement : KeepsLineMod i (lineElement w i) where
   v_le_one a b := by
     rw [coe_lineElement, diagonal_apply]
     split_ifs
-    · exact v_uniformizer_lt_one.le
+    · simp
     all_goals simp
   keepsLine := by
     have h_zero : residueOrZero (0 : LocField w) = 0 := (residueOrZero_coe 0).trans (map_zero _)
@@ -813,7 +800,7 @@ lemma keepsLineMod_lineElement : KeepsLineMod i (lineElement w i) where
 private lemma KeepsLineMod.mul_residue_eq_zero (hg : KeepsLineMod i g) (hh : KeepsLineMod i h)
     (h_zero : residueOrZero (g i i) = 0 ∨ residueOrZero (h i i) = 0) :
     KeepsLineMod i (g * h) ∧ residueOrZero ((g * h) i i) = 0 :=
-  ⟨hg.mul hh, by rw [hg.residue_mul_apply_self hh, mul_eq_zero]; exact h_zero⟩
+  ⟨hg.mul hh, by rw [hg.residue_mul_apply_self hh, mul_eq_zero]; simp_all⟩
 
 /-- An element `g` of the double coset of `diag (ϖ, 1, …, 1)` by the stabiliser of the line of
 `e_i` is integral, and modulo `w` it has the shape `(0 ∗; 0 g')` with `g'` invertible. -/
@@ -848,7 +835,7 @@ theorem lineHecke_pow_mem_spanOn {m : ℕ} (hm : 0 < m) : lineHecke w i ^ m ∈
       hg.mul_residue_eq_zero hh (.inl hg_zero)
   have h_pow : lineHecke w i ^ m ∈ spanOn ℂ D := by
     induction hm with
-    | refl => rwa [pow_one]
+    | refl => simp_all
     | step _ ih =>
       rw [pow_succ]
       exact spanOn.mul ih h_mem fun g hg h ⟨hh_keeps, _⟩ ↦ h_mul g hg h hh_keeps

@@ -413,7 +413,7 @@ lemma map_skewMeasure_mul_unit (hu : star u.val = u) :
            (u * β.val) := by
           rw [star_mul', star_mul', hu, skewAdjoint.star_val_eq]
           ring
-      _ = u * β.val := by rw [element_add_star, one_mul]
+      _ = u * β.val := by simp
   rw [funext h_skewPart, map_skewMeasure_hermitianMul u hu, rpow_neg, one_div]
 
 /-! ### Properties of the chart and of disintegrations -/
@@ -628,8 +628,7 @@ lemma continuous_lintegral_flatChart (hT : Tᴴ = T) {f : (Fin 2 ⊕ ι → A) �
       IsHermitian.star_dotProduct_mulVec_comm hT p.2 p.2]
     have h_inv := inverse_mul_cancel p.1 hp
     have h_inv_star : star p.1⁻¹ʳ * star p.1 = 1 := by rw [← star_mul', h_inv, star_one]
-    linear_combination a.val * (star P.element * h_inv + P.element * h_inv_star +
-      P.element_add_star)
+    grind
 
 /-- For f ≥ 0 continuous of compact support, the integral of f over the fibre of the flat chart at
 p = (t, w) is at most sup f times the supremum over b of the ν-measures of the sets

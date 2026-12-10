@@ -101,7 +101,7 @@ lemma isLerayHirschBasis_lineBasis_of_basis (Θ : Theory g) {I : Type*} {S : AbF
   have h_coeff_i : r (w i) = x := by
     have h_at := DFunLike.congr_fun h_coeff i
     rw [Finsupp.mapRange_apply, Finsupp.single_eq_same] at h_at
-    exact h_at
+    simp_all
   exact ⟨w i, h_coeff_i⟩
 
 /-- For a test c over A, the class η · 1 with locally constant ℤ/ℓ coefficients L: η of
@@ -342,8 +342,7 @@ lemma lerayHirsch_lineBasis_single_false_eq_zero_of_etaOneClass_eq_zero
     (comp T' M.cupClass.toTotalH) = 0
   rw [← comp_pull_etaOneClass_eq_pullbackAlong_oneLocConst (M := M) (T := T') u,
     h_generic, comparison_pull_zero]
-  exact (congrArg (fun x ↦ comp x T') (DirectSum.of _ 2).map_zero).trans
-    (DFunLike.congr_fun comp.map_zero T')
+  simp
 
 /-- If `New.Variety.etaOneClass` vanishes at a test k over A that is a field, then it vanishes at
 the residue field of A at its generic point. -/
@@ -520,9 +519,9 @@ lemma hasLineFormula_locallyConstant [Algebra A ℂ_[ℓ]] [FaithfulSMul A ℂ_[
     (LinearMap.ker_tensorProductMk _).le h_zero
   obtain ⟨a, ha_mem, ha_eq⟩ : ∃ a ∈ IsLocalRing.maximalIdeal OFlat, pFlat * a = pFlat := by
     rw [Submodule.mem_smul_top_iff, smul_eq_mul, mem_span_singleton_mul] at h_mem
-    exact h_mem
+    grind
   obtain rfl : a = 1 := mul_left_cancel₀ pFlat_ne_zero (ha_eq.trans (mul_one pFlat).symm)
-  exact (IsLocalRing.mem_maximalIdeal 1).mp ha_mem isUnit_one
+  simp_all
 
 end New.Variety
 

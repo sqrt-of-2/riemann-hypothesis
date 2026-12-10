@@ -226,8 +226,7 @@ lemma norm_coeff_le_norm_sum_frameVector {y : 𝔰.G₁} (h_box : y ∈ frameBox
     change x a = (T.adjugate *ᵥ T *ᵥ x) a
     rw [mulVec_mulVec, adjugate_mul, det_eq_one_of_unitriangular (frameMatrix_unitriangular hu),
       one_smul, one_mulVec]
-  have h_exponent : 1 + ((2 + (7 * 𝔰.n + 37 * 𝔰.n)) * 𝔰.ϱ + 7 * 𝔰.n) ≤ 46 * 𝔰.n ^ 2 := by
-    nlinarith only [S.ten_pow_five_le_varrho, (rfl : 𝔰.n = 𝔰.ϱ + 1)]
+  have h_exponent : 1 + ((2 + (7 * 𝔰.n + 37 * 𝔰.n)) * 𝔰.ϱ + 7 * 𝔰.n) ≤ 46 * 𝔰.n ^ 2 := by grind
   calc ‖x a‖ ≤ ∑ i, ‖T.adjugate a i‖ * ‖(T *ᵥ x) i‖ := by
         rw [h_cramer]
         exact norm_sum_le_of_le _ fun _ _ ↦ norm_mul_le _ _
@@ -235,7 +234,7 @@ lemma norm_coeff_le_norm_sum_frameVector {y : 𝔰.G₁} (h_box : y ∈ frameBox
           (S.b ^ (7 * 𝔰.n) * ‖∑ l, x l • frameVector y l‖) := by
       gcongr with i
       · exact norm_adjugate_le_pow h_entry a i
-      · exact h_image x i
+      · simp_all
     _ ≤ S.b ^ (1 + ((2 + (7 * 𝔰.n + 37 * 𝔰.n)) * 𝔰.ϱ + 7 * 𝔰.n)) *
           ‖∑ l, x l • frameVector y l‖ := by
       grw [Fin.sum_const, nsmul_eq_mul, S.succ_le_b]
@@ -369,7 +368,7 @@ lemma frameProducts_mul_of_mem_besselU0 {u : S.G E} (hu : u ∈ besselU0)
   have h_gram : S.frameProducts (u⁻¹⁻¹ * γ * 1) =
       (frameMatrix u⁻¹)ᴴ * S.frameProducts γ * frameMatrix (1 : S.G E) :=
     frameGram_inv_mul_mul h_unip h_one_unip
-  simpa [h_fix, h_one] using h_gram
+  simp_all
 
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`) and let `u` be in `besselU0`, the unipotent
 elements that fix each vector of the frame `f`. Then `u γ` and `γ` have the same shared vectors (the
@@ -391,7 +390,7 @@ lemma HasCellRank.sharedVectors_mul_of_mem_besselU0
         frameImage γ *ᵥ Y.adjugate.col k := by
       rw [frameImage_mul, ← mulVec_mulVec, ← hw, ← frameImage_mulVec, h_fix]
     exact congrFun h_col (.inl a)
-  · rfl
+  · simp
 
 /-- Let `γ` be near, and let `frameImage 1 *ᵥ w = frameImage γ *ᵥ x`, where the entries of `x`
 have norm at most `B` under `Φ v`. Then each entry of `w` has norm at most
@@ -495,8 +494,7 @@ lemma conjTranspose_skewSolution (h_gram : μᴴ * P = -(Pᴴ * μ)) :
   simp only [skewSolution, conjTranspose_sub, conjTranspose_smul, conjTranspose_mul,
     conjTranspose_conjTranspose, star_star, h_gram, Matrix.neg_mul, Matrix.mul_neg,
     Matrix.mul_assoc]
-  rw [← Matrix.mul_assoc Pᴴ]
-  abel
+  grind
 
 /-- If `Pᴴ μ` is skew-hermitian and `μ α P = δ μ`, then `σ = skewSolution P μ α δ` solves
 `σ P = δ δ̄ μ`: the first term gives `δ δ̄ μ` and the other two cancel. -/
@@ -602,13 +600,13 @@ lemma mulVec_adjugate_top_eq_zero (hj : 𝔰.ϱ < j.val) (h_minor : leadingMinor
     exact (hP_adj a b.castSucc).trans (by simp [Matrix.one_apply])
   have h_kill : (Pᴴ * μ) *ᵥ Y.adjugate.col 𝔰.top = 0 := by
     rw [← neg_eq_zero, ← neg_mulVec, ← h_gram, ← mulVec_mulVec, h_last, mulVec_zero]
-  have h_det : star Y.det ≠ 0 := by simpa [hY] using h_minor
+  have : star Y.det ≠ 0 := by simp_all
   have h_smul : star Y.det • μ *ᵥ Y.adjugate.col 𝔰.top = 0 :=
     calc _ = ((P * α)ᴴ * μ) *ᵥ Y.adjugate.col 𝔰.top := by simp [hPα, smul_mulVec]
       _ = αᴴ *ᵥ (Pᴴ * μ) *ᵥ Y.adjugate.col 𝔰.top := by
         rw [conjTranspose_mul, mulVec_mulVec, Matrix.mul_assoc]
-      _ = 0 := by rw [h_kill, mulVec_zero]
-  exact (smul_eq_zero_iff_right h_det).1 h_smul
+      _ = 0 := by simp_all
+  simp_all
 
 /-- The products of the isotropic vectors `e₁, …, e_ϱ` (the columns of `inclMatrix E Sum.inl`) with
 the frame `γ f` for the Gram matrix `S.ratGram` are the first `ϱ` rows of `S.frameProducts γ`. -/
@@ -642,7 +640,7 @@ lemma conjTranspose_mul_isotropicRows_eq_neg {γ γ' : S.G E} {ξ : Matrix (Fin 
     simp [hD, Matrix.mul_apply, splitGram]
   rw [conjTranspose_add, Matrix.add_mul, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, h_left,
     h_right, h_isotropic, add_zero, add_assoc, add_eq_left] at h_gram
-  exact eq_neg_of_add_eq_zero_right h_gram
+  grind
 
 /-- Let `γ` and `γ'` have the same matrix of products `S.frameProducts` and the same shared vectors
 `S.sharedVectors j`. Here `Y = paddedLeading j (S.frameProducts γ)` is the first `j` rows of the
@@ -776,7 +774,7 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasEnoughRootsOfUnity E 50
   obtain ⟨r, hr_mem, hr_move⟩ : ∃ r ∈ S.classUnipotent₀ c, frameImage (r * γ).val.val =
       frameImage γ.val.val + fromRows (S.M • (skewSolution P X α Y.det * P)) 0 :=
     exists_frameImage_mul_eq_add_fromRows c γ (conjTranspose_skewSolution h_gram) hσ_int
-  exact ⟨r, hr_mem, by rw [hr_move, hσ_solves, h_add]⟩
+  grind
 
 end New.Filling
 

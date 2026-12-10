@@ -86,13 +86,12 @@ lemma pow_smul_mem_range_BPlus (y : Bmax) (a : ℕ) {ν : Ainf} (hν : mu ∣ ν
   -- `c` and can be cancelled, so `N` goes down to `0`.
   obtain ⟨N, c, hc⟩ := surj (mu : BPlus) (ν ^ a • y)
   induction N generalizing c with
-  | zero => exact ⟨c, by simpa using hc.symm⟩
+  | zero => simp_all
   | succ N ih =>
     obtain ⟨d, rfl⟩ : (mu : BPlus) ∣ c := mu_dvd_of_mul_pow_eq_BPlus hν hy hc
     -- cancel one factor `μ` in `hc`
     refine ih d ((algebraMap_isUnit (mu : BPlus)).mul_left_cancel ?_)
-    rw [← map_mul, ← hc]
-    ring
+    grind
 
 /-- Kernel in the fundamental exact sequence: an element y of B with φ(y) = y whose image in
 B_dR lies in B_dR^+ belongs to Q_p. -/
@@ -152,7 +151,7 @@ lemma exists_pow_dvd_sub_of_separable {K T R : Type*} [Field K] [CommRing T] [Co
     (h_two_pow m).imp fun s ↦ (pow_dvd_pow π m.lt_two_pow_self.le).trans
   intro n
   induction n with
-  | zero => exact ⟨t, by simpa using ht⟩
+  | zero => grind
   | succ n ih =>
     obtain ⟨s, hs⟩ := ih
     -- by Taylor's formula `F s - x` is a multiple of `(s - x) ^ 2`
@@ -266,7 +265,7 @@ lemma Lift.Chart.IsChartOf.extendedCoord_eq_mul_of_eq_mul (hc : c.IsChartOf 𝒥
         algebraMap (PadicAlgCl p) BdR a * algebraMap BPlus BdR (c.extendedCoord i C) =
       (algebraMap BPlus BdR B - algebraMap (PadicAlgCl p) BdR a * algebraMap BPlus BdR C) * q := by
     simpa [← coe_inj _ BdR, ← IsScalarTower.algebraMap_apply, sub_eq_add_neg] using h_coord
-  rwa [hBC, sub_self, zero_mul, sub_eq_zero] at h_coord_BdR
+  grind
 
 /-- Let `b, b' ∈ B` and `α ∈ B_dR` with `b = α b'` in `B_dR`, and let `w₀, w₁ ∈ W(𝔽_{p^f})` with
 `w₁ ≠ 0` and `α w₁ = w₀`. Then `p ^ r b = w b'` for some `r` and some `w ∈ W(𝔽_{p^f})`. -/

@@ -157,7 +157,7 @@ lemma exists_mem_inf_galoisGf_eq_inv_mul_of_cocyclesSplit {σ : Gal(E'/E)} {S : 
       (hr : (r⁻¹ * s * galoisGf σ r).atPlace w = 1) :
       (galoisGf σ r).atPlace w = (s.atPlace w)⁻¹ * r.atPlace w := by
     rw [map_mul, map_mul, map_inv, mul_assoc, inv_mul_eq_one] at hr
-    rw [hr, ← mul_assoc, inv_mul_cancel, one_mul]
+    simp_all
   refine ⟨t * t', mul_mem ⟨t_mem, hN t_triv⟩ ⟨hK t'_triv, t'_mem⟩, Gf.ext fun w ↦ ?_⟩
   by_cases hw : w ∈ S
   · -- `t'` is `1` at `w` and at `w.comap σ`.
@@ -291,7 +291,7 @@ lemma baseChangeGf_mem_localLevel_univ {Z : Set (FinPlace E)}
   · -- Above `Z ∪ Z̄` the image has the component of `g` at a place of `Z ∪ Z̄`, which is `1`.
     have hg_below : g.atPlace (u.below E) = 1 := by
       obtain h | h : u.below E ∈ Z ∨ star (u.below E) ∈ Z := by simpa [placesAbove] using hu
-      · exact mem_trivialOn.mp g_off _ h
+      · simp_all
       · exact atPlace_star_eq_one_iff.mp (mem_trivialOn.mp g_off _ h)
     simp [atPlace_baseChangeGf, hg_below]
   · exact mem_localLevel.mp g_level u hu
@@ -351,8 +351,7 @@ lemma FinPlace.induction_on_comap [IsGalois E E'] [Fact (finrank E E').Prime] {�
     induction k with
     | zero => exact hv
     | succ k ih => exact h_comap _ ih
-  rw [← hτ, ← hi]
-  exact h_pow i.val
+  grind
 
 /-- Let the operators of the `F j` and the spherical operators at the places `u x` commute on the
 finite-dimensional `L`-fixed vectors (`New.IsCommutingHeckeFamily`); let `f` be fixed by
@@ -431,7 +430,7 @@ lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ
     obtain ⟨-, h_above⟩ := id h_matched
     have h_norm : u.q = w.q := (h_above u hu_below).left
     exact ⟨hu_split, (hasHeckePolyAt_iff hu_split).mpr
-      ⟨h_spherical w hw h_matched.isStepUnramifiedAt hf u hu_below, t, by rw [h_norm],
+      ⟨h_spherical w hw h_matched.isStepUnramifiedAt hf u hu_below, t, by simp_all,
         h_eigen w hw hw_split h_matched hf t ht u hu_split hu_below⟩⟩
 
 /-- Let `m` be a base change level below the stabiliser of the form `f` (`New.IsBaseChangeLevel`).
@@ -535,7 +534,7 @@ private lemma exists_isTransferLevel [hμ : IsStep (E := E) E' μ]
       -- `K` has no `σ`-cohomology above `Z ∪ Z̄` and `N` none elsewhere.
       exists_coboundary := exists_mem_inf_galoisGf_eq_inv_mul_of_cocyclesSplit Z_σ
         (h_off.trans hL₁_le) trivialOn_le_localLevel hK_coh N_coh
-      eq_inf := by rw [← N_eq]
+      eq_inf := by grind
       supportedOn_le := ?_
       supportedOn_placesAbove_le := on_X_le
       isMatchingPair_mul := ?_
@@ -633,15 +632,14 @@ private lemma apply_eq_of_twist_heckeSplit [IsGalois E E'] [Fact (finrank E E').
         t (heckeSplit π hv' i x) = heckeSplit π (h_split u') i (t x) := by
       rw [h_comap]
       exact fun hv' ↦ map_heckeSplit_comap t_twist hv' (h_split u') i hx_spherical
-    calc t (A v' x) = t (heckeSplit π (h_split v') i x) := by rw [hA]
+    calc t (A v' x) = t (heckeSplit π (h_split v') i x) := by grind
       _ = heckeSplit π (h_split u') i (t x) := h_carry (h_split v')
       _ = A u' (t.restrict t_mem x) := (hA u' (t.restrict t_mem x)).symm
   let Agree (u' : FinPlace E') : Prop := ∀ hu' : u'.below E = w, Θ ⟨u', hu'⟩ = Θ v
   have agree_comap (u' : FinPlace E') (h_agree : Agree u') : Agree (u'.comap σ) := by
     intro hσu'
-    have hu' : u'.below E = w := by rwa [below_comap] at hσu'
-    rw [← h_agree hu']
-    exact Θ_comap ⟨u', hu'⟩ _ rfl
+    have hu' : u'.below E = w := by simp_all
+    grind
   exact FinPlace.induction_on_comap (p := Agree) hσ agree_comap
     (v.property.trans u.property.symm) (fun _ ↦ rfl) u.property
 
@@ -729,7 +727,7 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
   obtain ⟨D, hD⟩ := exists_isHeckeStableMatching (n := n) (S := X) hσ (fun _w hw ↦ hw.2.1)
     (fun _w hw ↦ hw.2.2.1)
   choose U hU D_stable using fun w : X ↦ hD.exists_isHeckeStableAt (E' := E') w w.property
-  have U_mem (x : X) : (U x).below E ∈ X := by simpa only [hU x] using x.property
+  have U_mem (x : X) : (U x).below E ∈ X := by simp_all
   -- The generators: the local operators of index `o i`, and those spherical operators at places
   -- of `X` of which `f` is an eigenvector. An element of `Eig` is such an operator `op y` with its
   -- eigenvalue `ev y`.

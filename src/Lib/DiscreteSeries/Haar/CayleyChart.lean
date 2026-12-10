@@ -120,8 +120,7 @@ theorem skewCoords_skewOfReal : skewCoords (skewOfReal y) = y := by
   · simp [skewCoords, skewOfReal]
   · suffices ((y a b - y b a) / √2 + (y a b + y b a) / √2) / √2 = y a b by
       simpa [skewCoords, skewOfReal, hab]
-    rw [← add_div, div_div, Real.mul_self_sqrt zero_le_two]
-    ring
+    grind
 
 /-- The matrix `skewOfReal y` with real coordinates y is skew-hermitian. -/
 @[simp]
@@ -145,8 +144,7 @@ lemma skewOfReal_skewCoords (hx : xᴴ = -x) : skewOfReal (skewCoords x) = x := 
   · suffices (((x a b).re + (x a b).im) / √2 - ((x b a).re + (x b a).im) / √2) / √2 = (x a b).re ∧
         (((x a b).re + (x a b).im) / √2 + ((x b a).re + (x b a).im) / √2) / √2 = (x a b).im by
       simpa [skewCoords, skewOfReal, Complex.ext_iff, hab, hab.symm]
-    rw [h_re, h_im, ← sub_div, ← add_div, div_div, div_div, Real.mul_self_sqrt zero_le_two]
-    constructor <;> ring
+    grind
 
 end SkewCoordinates
 

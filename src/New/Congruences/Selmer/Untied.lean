@@ -105,7 +105,7 @@ lemma commute_affineAction_iff {A : ClosurePlace} {v : FinPlace E} (hA : IsPlace
     -- `Commute` unfolds to equality of the two affine products.
     rfl
   rcases hφ with hf | hf
-  · exact at_frob hf
+  · grind
   · simpa only [map_inv, Commute.inv_left_iff] using at_frob hf
 
 /-- If the affine maps `u ↦ c(g) + g u` of the cocycle `c` at `g = φ` and `g = γ` commute, then
@@ -116,7 +116,7 @@ lemma sub_one_smul_eq_of_commute {φ γ : Gal(Ω/E)}
   have h_swap : c φ + ρ φ • c γ = c γ + ρ γ • c φ := by
     simpa [affineAction_apply] using DFunLike.congr_fun h_comm.eq 0
   rw [sub_smul, sub_smul, one_smul, one_smul]
-  linear_combination (norm := abel) h_swap
+  grind
 
 /-- Suppose the affine action of inertia at `A` is killed by `q` prime to `A`. For inertial `γ`
 and a Frobenius `φ` or its inverse, the cocycle satisfies `(φ - 1) c(γ) = (γ - 1) c(φ)`
@@ -180,7 +180,7 @@ lemma coeff_shiftedDet_card (A : Matrix n n O) :
     (shiftedDet A).coeff (Fintype.card n) = A.det := by
   have h_split : (1 + X : O[X]) • A.map C - 1 = (X : O[X]) • A.map C + (A - 1).map C := by
     rw [add_smul, one_smul, Matrix.map_sub _ (map_sub C), Matrix.map_one _ C_0 C_1]
-    abel
+    grind
   rw [shiftedDet, h_split, coeff_det_X_add_C_card]
 
 /-- The polynomial `P¹(Y) = ∏_w det ((1 + Y) ρ(φ_w) - 1)`, over the primes `w` of `I` and their

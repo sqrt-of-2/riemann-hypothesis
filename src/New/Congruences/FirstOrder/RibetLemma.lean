@@ -347,7 +347,7 @@ lemma exists_character_projector {r : Type} [Fintype r] [DecidableEq r] {t : ℕ
     simp [w, polyAction_single, hργ, smul_one_eq_diagonal]
   refine ⟨(MvPolynomial.C c : MvPolynomial J O) • w, fun e ↦ ?_, ?_⟩
   · rw [map_smul, h_char, smul_eq_mul, ← map_mul, hc, map_one]
-  · rw [map_smul, h_block, smul_zero]
+  · simp_all
 
 /-- Finitely many generators. Let `u x` (`x : Y`) be finitely many matrix representations of `G`
 over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vectors `z g` over `O` with
@@ -641,9 +641,7 @@ lemma exists_isCommonRibetElement_addVal_le [DVR O] [Fintype Y] [Fintype J] [Lin
           simp only [Finset.mul_sum, mul_left_comm (∏ e, R.coeff e _)]
       _ = .C C * D x * (.C c₀ ^ t * ∏ e, R.detSum e) := by
         rw [R.sum_prod_coeff_mul_prod_det_tiedMatrix]
-      _ = F x * ∏ e, R.detSum e := by
-          simp only [F, map_mul, map_pow]
-          ring
+      _ = F x * ∏ e, R.detSum e := by grind
   have hf_coeff (x : 𝓧) (i : J →₀ ℕ) (hi : i ≤ ∑ j : J, .single j 1) :
       (f.val x).coeff i = algebraMap O L
         (if ∑ j, .single j 1 = i then constantCoeff (F x * ∏ e, R.multiplier e) else 0) := by
@@ -653,13 +651,13 @@ lemma exists_isCommonRibetElement_addVal_le [DVR O] [Fintype Y] [Fintype J] [Lin
     ⟨C_det_linearCombination_mem u h𝒥.X_mem h𝒥.charpoly_coeff_mem hz, fun ω x ↦ ?_,
       f, hf_mem, fun x i hi ↦ ?_, ?_⟩, ?_⟩
   · simp only [det_linearCombination_sub_one_eq_zero u blockEquiv hξ₀ (hu_block x), map_zero]
-  · rw [hf_coeff x i hi.le, ite_eq_right hi.ne', map_zero]
-  · rw [hf_coeff π _ le_rfl, ite_eq_left rfl]
+  · grind
+  · simp_all
   · -- Add up the valuations.
     have hD_eq : constantCoeff (D π) =
         (Matrix.comp _ _ r r O (B₀.map (polyActionAtZero J (ρ π)))).det := by
       simp [D, polyActionAtZero, det_apply']
-    have hD : addVal O (constantCoeff (D π)) ≤ b₀ := by rwa [hD_eq]
+    have hD : addVal O (constantCoeff (D π)) ≤ b₀ := by simp_all
     have hc₀ : addVal O c₀ = ∑ v, addVal O (eval 1 (o v)) + #s * addVal O C := by
       simp [c₀, addVal_prod]
     calc addVal O (constantCoeff (F π * ∏ e, R.multiplier e))

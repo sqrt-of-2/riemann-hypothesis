@@ -177,7 +177,7 @@ lemma diagramWeight_le_rowMainLength_add_rowSlack {j : ℕ} (hj : j < D.m) (τ :
   have h_gap_le : D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
   rw [rowMainLength, rowSlack]
   -- In each of the three ranges of `i` the bound is linear in the four facts above.
-  split_ifs at h_rows ⊢ <;> omega
+  grind
 
 /-- The integer `D.piMBar` of `K ⊆ ℂ` has norm `M = D.M`, so the image of its conjugate under any
 automorphism `σ` of `ℂ` has squared absolute value `M`. -/
@@ -188,7 +188,7 @@ lemma norm_map_star_piMBar_sq (σ : ℂ ≃+* ℂ) : ‖σ (star (D.piMBar : P.K
     simpa [M] using congrArg (algebraMap (𝓞 P.K) P.K) D.piMBar_mul_star
   have h_conj : ‖ι (star (D.piMBar : P.K))‖ = ‖ι D.piMBar‖ := by simp
   calc ‖σ (star (D.piMBar : P.K).val)‖ ^ 2
-    _ = ‖ι D.piMBar‖ * ‖ι (star (D.piMBar : P.K))‖ := by rw [h_conj, hι, sq]
+    _ = ‖ι D.piMBar‖ * ‖ι (star (D.piMBar : P.K))‖ := by grind
     _ = D.M := by rw [← norm_mul, ← map_mul, h_norm, map_natCast, Complex.norm_natCast]
 
 /-- Let `M = D.M = p₀ p₁` be the product of the two level primes of the data, let `E = D.E` and let

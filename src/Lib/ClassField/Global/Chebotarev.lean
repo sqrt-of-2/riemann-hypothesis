@@ -151,8 +151,7 @@ lemma chebotarev_family {ι : Type} [Finite ι] {W : ι → Set Gal(Ω/K)}
   -- Take each index from a different family in the sequence.
   obtain ⟨e, _⟩ := exists_injective_nat ι
   choose hv A hA σ hσ hfrob using fun i : ι ↦ hu (e i) i
-  have h_avoid (i : ι) : ∀ n < e i, ∀ j : ι, u n j ≠ u (e i) i := by
-    simpa [Set.mem_seq_iff] using (hv i).2
+  have h_avoid (i : ι) : ∀ n < e i, ∀ j : ι, u n j ≠ u (e i) i := by simp_all
   exact ⟨fun i ↦ u (e i) i, A, σ, by grind [Function.Injective],
     fun i ↦ ⟨(hv i).1, hA i, hσ i, hfrob i⟩⟩
 

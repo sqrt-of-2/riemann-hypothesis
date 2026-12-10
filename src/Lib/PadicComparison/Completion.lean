@@ -178,8 +178,7 @@ lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a 
     -- `δ ≫ π j = π j - π (j + 1) ≫ act a`, and `push` is additive in the map of coefficients
     have h_sub : pushHom N P (moduleCoeff Φ) n (π j - π (j + 1) ≫ End.asHom (act a)) x =
         pushHom N P (moduleCoeff Φ) n (π j) x -
-          pushHom N P (moduleCoeff Φ) n (π (j + 1) ≫ End.asHom (act a)) x := by
-      rw [_root_.map_sub, AddMonoidHom.sub_apply]
+          pushHom N P (moduleCoeff Φ) n (π (j + 1) ≫ End.asHom (act a)) x := by simp
     simp only [shiftDiff, smul_eq_push, ← push_comp, π, δ]
     exact h_sub.symm
   have push_δ : Bijective (push N δ n) := push_bijective_of_isIso δ_iso n
@@ -448,7 +447,12 @@ def algCompletion.of : 𝟭 (CommAlg S) ⟶ algCompletion S p where
   app B := CommAlgCat.ofHom (toAlgHom S B (PrincipalCompletion B p))
   naturality := by
     delta algCompletion
-    aesop
+    intro X_1 Y_1 f
+    simp_all only [id_obj, AlgHom.toRingHom_eq_coe, Functor.id_map]
+    ext x n : 3
+    simp_all only [smul_eq_mul, Submodule.mapQ_eq_factor, Submodule.factor_eq_factor, CommAlgCat.hom_comp,
+      ConcreteCategory.hom_ofHom, AlgHom.coe_comp, coe_toAlgHom', Function.comp_apply, AlgHom.coe_mk, adicMap_algebraMap,
+      RingHom.coe_coe]
 
 /-- The functor sending an S-module to its p-adic completion. -/
 def moduleCompletion : ModuleCat S ⥤ ModuleCat S :=
@@ -497,7 +501,8 @@ lemma New.Variety.Comparison.coeffCompBijective_id_iff_restrict {C C' : Type 1} 
     whiskerRight θ.hom (moduleCoeff (𝟭 _))
   apply isBijective_iff_of_coeff_iso γ (φ.whiskerLeft γ)
   -- what is left is the compatibility of the two identity comparison maps with `γ`, componentwise
-  aesop
+  simp_all only [whiskerRight_id', γ]
+  rfl
 
 end CoefficientComparison
 

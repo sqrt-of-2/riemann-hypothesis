@@ -149,8 +149,7 @@ lemma mem_parahoric_twoBlock_iff {W : Type} [CommRing W] [IsLocalRing W] {β : G
       ∀ i j : Fin k, i < r → r ≤ j → β i j ∈ IsLocalRing.maximalIdeal W := by
   refine forall₂_congr fun i j ↦ ?_
   have h_blocks : twoBlock k r i < twoBlock k r j ↔ i < r ∧ r ≤ j := by grind [twoBlock]
-  change (twoBlock k r i < twoBlock k r j → IsLocalRing.residue W (β i j) = 0) ↔ _
-  rw [h_blocks, and_imp, IsLocalRing.residue_eq_zero_iff]
+  simp_all
 
 /-- Let `p` be a uniformizer at `l`, with valuation ring `W`, and let `d = diag(p, …, p, 1, …, 1)`
 have `r` entries `p`. For `x` in `GL_k(W)`, every entry of `d⁻¹ x d` lies in `W` if and only if
@@ -517,7 +516,7 @@ lemma heckeSplit_apply_rep [Fintype (ParahoricCosets (valuationRingAt l) k r)]
     have h_inv := edgeStep_inv_mul_mem_localIntGL_iff (r := r) C.numbering hp (C.rep x)
     obtain ⟨-, h_eq⟩ := heckeFun_eq_sum_pullback (f := f) (by simp [f])
       ((mem_sphericalAt_iff hl).1 hφ_l) univ δ h_cover h_inv (by simp)
-    simpa only [hf, one_smul, MonoidHom.comp_apply] using h_eq
+    simp_all
   simp only [h_sum, AddSubmonoidClass.coe_finsetSum, Finset.sum_apply]
   refine sum_congr rfl fun b _ ↦ ?_
   change φ.val (C.rep x * ofSplitPlace hl (δ b.out)) = _
@@ -844,14 +843,14 @@ private lemma exists_edgeCoordinates {P : Parameters} {p : ℕ} {D : Data P} [Fa
     obtain ⟨_, h_ne_star⟩ : inducedPlace τ ≠ l ∧ inducedPlace τ ≠ star l := by
       simpa [hQ, hτ] using hτQ
     exact C.localGL_rationalPart_mem_localIntGL e (by simpa using D.p_mem_inducedPlace τ)
-      (star_involutive.eq_iff.not.2 h_ne_star) (by rwa [star_star])
+      (star_involutive.eq_iff.not.2 h_ne_star) (by simp_all)
   choose m hm using h_off
   let 𝓔 : EdgeCoordinates (valuationRingAt l) embValRing D.k r (StdClasses (D.levelX 0)) H :=
     { origin := C.origin
       originBasisChange := C.originBasisChange
       terminusBasisChange b := b.out⁻¹
       transition := m
-      mk_terminusBasisChange_inv b := by rw [inv_inv, QuotientGroup.out_eq']
+      mk_terminusBasisChange_inv b := by simp
       eq_of_origin_eq := C.eq_of_origin_eq_of_mem_parahoric hp_val hK
         D.classAut_levelX_zero_eq_bot }
   refine ⟨J, 𝓔, rfl, fun x b i j ↦ ?_⟩

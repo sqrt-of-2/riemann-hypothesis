@@ -85,14 +85,13 @@ lemma exists_congruencePart_eq_smul_X_pow_add {p : ℕ} [Fact p.Prime] {m i : �
   by_cases h_large : i + m ≤ n
   · -- From the degree `i + m` on the part agrees with the shifted series.
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h_large
-    rw [ite_eq_right (by omega : i + m + k ≠ i), ite_eq_left h_large, Nat.add_sub_cancel_left,
+    rw [ite_eq_right (by lia : i + m + k ≠ i), ite_eq_left h_large, Nat.add_sub_cancel_left,
       zero_add]
     split_ifs <;> rfl
   · -- Below the degree `i + m` only the degree `i` is congruent to `i`.
     have h_iff : n ≡ i [MOD m] ↔ n = i :=
-      ⟨fun h ↦ h.eq_of_abs_lt (abs_lt.2 (by omega)), fun h ↦ by rw [h]⟩
-    simp only [h_iff, ite_eq_right h_large, add_zero]
-    split_ifs with h_eq <;> simp [h_eq]
+      ⟨fun h ↦ h.eq_of_abs_lt (abs_lt.2 (by lia)), fun h ↦ by rw [h]⟩
+    grind
 
 /-- A number of norm `p ^ r` is not zero. -/
 lemma ne_zero_of_norm_eq_rpow {p : ℕ} [Fact p.Prime] {x : ℂ_[p]} {r : ℝ}
@@ -108,7 +107,7 @@ lemma exists_seriesToCp_eq_and_C_dvd_sub {p : ℕ} [Fact p.Prime] {π : valRingC
     ∃ Ξ : (valRingCp p)⟦X⟧, seriesToCp Ξ = F ∧ C π ∣ Ξ - G := by
   obtain ⟨D, hD⟩ : ∃ D : (valRingCp p)⟦X⟧, seriesToCp D = F - seriesToCp G :=
     mem_range_seriesToCp.2 fun n ↦ (h n).trans π.property
-  refine ⟨D + G, by rw [map_add, hD, sub_add_cancel], ?_⟩
+  refine ⟨D + G, by simp_all, ?_⟩
   rw [add_sub_cancel_right]
   refine (C_dvd_iff_dvd_coeff _ _).2 fun n ↦ valRingCp.dvd_iff_norm_le.2 ?_
   rw [← coeff_seriesToCp, hD]
@@ -137,9 +136,9 @@ ramified in `ℚ(√-d)`, with norm `q_p = primeNorm d p = p`, or inert, with `(
 lemma ramified_or_inert :
     p = d ∧ primeNorm d p = p ∨ p ≠ d ∧ chiK d p = -1 ∧ primeNorm d p = p ^ 2 := by
   rcases chiK_cases d p with ⟨hd, h_zero⟩ | ⟨hd, h_split | h_inert⟩
-  · exact .inl ⟨hd, by simp [primeNorm, h_zero]⟩
-  · exact absurd h_split hp
-  · exact .inr ⟨hd, h_inert, by rw [primeNorm, ite_eq_left h_inert]⟩
+  · simp_all
+  · simp_all
+  · simp_all
 
 /-- At a non-split prime `p` (one with `chiK d p ≠ 1`), the degree `i₀ = leastFlatDegree d p` is
 less than `q_p - 1`, where `q_p = primeNorm d p`. -/
@@ -157,7 +156,7 @@ lemma add_one_modEq_leastFlatDegree :
   rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hd, -, -⟩
   · have h_eq : p + 1 = p - 1 + 2 := by grind [(Fact.out : p.Prime).pos]
     rw [leastFlatDegree, ite_eq_left hd, hq, h_eq]
-    exact Nat.add_modEq_left
+    simp
   · rw [leastFlatDegree, ite_eq_right hd]
 
 variable [PadicPlace p]
@@ -176,7 +175,7 @@ lemma norm_piPrime_mul_pow_leastFlatDegree_div {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
     have h_eq : ιₚ (piPrime d p) * ϖ ^ 2 / (p * (ϖ ^ (p + 1) / p)) =
         ιₚ (piPrime d p) / ϖ ^ (p - 1) := by
       rw [pow_succ ϖ p, ← pow_sub_one_mul (Fact.out : p.Prime).ne_zero ϖ]
-      field
+      grind
     rw [leastFlatDegree, ite_eq_left hd, hq, h_eq, norm_div, h_norm,
       div_self (norm_ne_zero_iff.2 (pow_ne_zero _ hϖ0))]
   · have h_eq : (p : ℂ_[p]) * ϖ ^ (p + 1) / (p ^ 2 * (ϖ ^ (p + 1) / p)) = 1 := by field
@@ -311,9 +310,7 @@ private lemma exists_negLogThetaPart_frobenius_congruence :
     simpa only [map_sub, coeff_smul, coeff_rescale, smul_eq_mul] using congrArg (coeff n) h_frob
   simp only [negLogThetaPart, coeff_congruencePart, map_sub, coeff_smul, coeff_rescale,
     smul_eq_mul, mul_ite, mul_zero, h_mod]
-  split_ifs
-  · exact h_c
-  · exact sub_zero _
+  grind
 
 /-- For a prime `d ≡ 7` mod `8`, a lattice `C : CMLattice d`, a non-split prime `p`
 (`chiK d p ≠ 1`), a scalar `ϖ : ℂ_[p]` with `‖ϖ‖ ≤ p ^ (-ρ_p)`, and a series
@@ -384,11 +381,9 @@ lemma exists_functional_equation_exponentSeries
   have h_coeff : (1 - π ^ n / q) * coeff n (C.exponentSeries ϖ) - u * l * (coeff n (Y ^ i)).val =
       u * ϖ ^ (q - 1) * (coeff n R).val := by
     simp only [exponentSeries, coeff_smul, smul_eq_mul, u]
-    rw [← mul_right_inj' hq0]
-    linear_combination (norm := field) -(ϖ ^ (p + 1) / p)⁻¹ * h_scaled_coeff
+    grind
   calc ‖(1 - π ^ n / q) * coeff n (C.exponentSeries ϖ) - u * l * (coeff n (Y ^ i)).val‖
-    _ = ‖π‖ * ‖(coeff n R).val‖ := by
-      rw [h_coeff, norm_mul, norm_mul, hu, one_mul, norm_pow, hϖπ]
+    _ = ‖π‖ * ‖(coeff n R).val‖ := by simp_all
     _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) (coeff n R).property
 
 /-! ## Step 3: solving the functional equation -/
@@ -470,14 +465,14 @@ lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRi
   suffices h_coeff : ∀ n : ℕ, ‖coeff n (C.exponentSeries ϖ) -
       (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤ ‖ιₚ (piPrime d p)‖ by
     obtain ⟨Ξ, hΞ, h_dvd⟩ := exists_seriesToCp_eq_and_C_dvd_sub (π := piPrimeInt d) h_coeff
-    exact ⟨Ξ, l, hΞ, h_dvd⟩
+    grind
   intro n
   rw [coeff_smul, map_sub, coeff_smul, coeff_X_pow, smul_eq_mul, smul_eq_mul]
   obtain rfl | hn := eq_or_ne n 2
   · rw [ite_eq_left rfl, mul_one]
     exact norm_sub_mul_sub_le_of_ramified hd hq hY_two h_half (hl 2)
   · rw [ite_eq_right hn, mul_zero, sub_zero]
-    exact C.norm_coeff_exponentSeries_sub_le hp (by omega) (hl n)
+    exact C.norm_coeff_exponentSeries_sub_le hp (by lia) (hl n)
 
 end CMLattice
 
@@ -581,8 +576,7 @@ lemma CMLattice.norm_coeff_exponentSeries_eq_one {p : ℕ} [Fact p.Prime] {d : �
   have h_unit : ‖((p + 1 : ℕ) : ℂ_[p])‖ = 1 :=
     (Nat.coprime_self_add_right.2 (Nat.coprime_one_right p)).norm_natCast_eq_one ℂ_[p]
   calc ‖coeff (p + 1) (C.exponentSeries ϖ)‖
-    _ = ‖p * coeff (p + 1) C.negLogTheta * ((p + 1 : ℕ) : ℂ_[p])‖ := by
-      rw [h_exponent, norm_neg, norm_mul _ ((p + 1 : ℕ) : ℂ_[p]), h_unit, mul_one]
+    _ = ‖p * coeff (p + 1) C.negLogTheta * ((p + 1 : ℕ) : ℂ_[p])‖ := by simp_all
     _ = 1 := by rw [← h_deriv, C.norm_coeff_taylorVia_translatedX_eq_one h_inert]
 
 /-- An element of `valRingCp p` congruent modulo `piPrimeInt d` to a unit is itself a unit. -/
@@ -591,7 +585,7 @@ lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
   have h_local : IsLocalHom (reducePiPrime (p := p) d) :=
     .of_surjective _ Ideal.Quotient.mk_surjective
   rw [← isUnit_map_iff (reducePiPrime d), ← reducePiPrime_eq_iff.2 h_dvd]
-  exact ha.map _
+  simp_all
 
 end Reduction
 
@@ -636,12 +630,12 @@ lemma CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert {ϖ : ℂ_[p]} {Y
   obtain ⟨l, hl⟩ := C.exists_functional_equation_exponentSeries hp hϖ hTY
   obtain ⟨Ξ, hΞ, hΞ_congr⟩ :=
     exists_seriesToCp_eq_and_C_dvd_sub (π := piPrimeInt d) (G := l • Y ^ (p + 1)) fun n ↦
-      C.norm_coeff_exponentSeries_sub_le hp (by omega)
+      C.norm_coeff_exponentSeries_sub_le hp (by lia)
         (by simpa only [h_degree, coeff_smul, smul_eq_mul] using hl n)
   set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
     primePowerSeries (valRingCp p) p {i : ℕ | Even i}
   have hY_pow_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ (p + 1) - P :=
-    C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by rw [primeNorm, ite_eq_left h_inert])
+    C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by simp_all)
   have h_dvd : PowerSeries.C (piPrimeInt d) ∣ Ξ - l • P :=
     dvd_sub_smul_of_dvd_sub hΞ_congr hY_pow_congr
   refine ⟨Ξ, l, hΞ, ?_, ?_⟩

@@ -295,7 +295,7 @@ lemma exists_common_unit_row {Λ A E ι κ : Type} [CommRing Λ] [Ring A] [Algeb
     ∃ w ∈ N, ∀ (e : E) (j : κ), η e (w (c j)) = if j = i then 1 else 0 := by
   classical
   choose m hm hm_eq using h_unit
-  suffices ∃ w ∈ N, ∀ e ∈ univ, ∀ j : κ, η e (w (c j)) = if j = i then 1 else 0 by simpa
+  suffices ∃ w ∈ N, ∀ e ∈ univ, ∀ j : κ, η e (w (c j)) = if j = i then 1 else 0 by simp_all
   -- Correct `w` on one more character `e` without changing it on the earlier ones.
   induction (univ : Finset E) using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
@@ -341,7 +341,7 @@ lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Rin
     simp [M, Finset.sum_apply, hπ]
   refine ⟨M, fun k ↦ ?_, fun e ↦ ?_⟩
   · rcases k with i | l
-    · exact hv i
+    · grind
     · exact sum_mem fun e' _ ↦ N.smul_mem _ (hw e' l)
   -- On `χ e` the matrix is block triangular, with `1` and `μ e • B e` on the diagonal.
   have h_blocks : M.map (χ e) = fromBlocks 1 ((M.map (χ e)).toBlocks₁₂) 0 (μ e • B e) := by
@@ -503,13 +503,12 @@ private lemma exists_mem_span_apply_eq_add_algebraMap {Λ ι : Type} [CommRing �
     (l : Λ[G]) : ∃ l' ∈ span Λ[G] (Set.range y),
       ∀ x : Y, χ x l = χ x l' + algebraMap Λ (Matrix σ σ Λ) (η₀ l) := by
   induction l using MonoidAlgebra.induction_on with
-  | of g => simpa [hη₀] using hy g
+  | of g => simp_all
   | add l₁ l₂ ih₁ ih₂ =>
     obtain ⟨l₁', hl₁', hl₁'_eq⟩ := ih₁
     obtain ⟨l₂', hl₂', hl₂'_eq⟩ := ih₂
     refine ⟨l₁' + l₂', add_mem hl₁' hl₂', fun x ↦ ?_⟩
-    simp only [map_add, hl₁'_eq, hl₂'_eq]
-    abel
+    grind
   | smul c l ih =>
     obtain ⟨l', hl', hl'_eq⟩ := ih
     refine ⟨c • l', smul_of_tower_mem _ c hl', fun x ↦ ?_⟩
@@ -546,7 +545,7 @@ lemma exists_mem_span_add_mul_eq_add_mul {S : Subalgebra O (Y → MvPolynomial J
       (fun x : Y ↦ algebraMap Λ (MvPolynomial J L) (χ x w * χ x (.single g 1)).trace) ∈ 𝒥} :=
     subset_span fun g ↦ by simp [hm'_eq, ← Pi.zero_def]
   refine ⟨b + (m - m') * ρ₀, add_mem hb h_kill, m', hm', ?_⟩
-  rw [sub_mul, add_assoc, sub_add_cancel]
+  grind
 
 /-- Given a tuple `w : ι → r → M` annihilated by `ψ₀ N`, where `N` contains the cocycle relations,
 generator relations, linear relations among `(u x g - 1)_x`, and (through `ψ₀`) the vanishing of
@@ -648,11 +647,11 @@ lemma isCharacterCocycle_of_mem_formsMod {n ι R : Type} [CommRing R] [Algebra O
   have h_coc (g h : G) : Ψ (z (g * h)) = Ψ (z g) + rankOneRep ξ g • Ψ (z h) := by
     have h_smul : rankOneRep ξ g • Ψ (z h) = ξ g • Ψ (z h) := by simp
     rw [h_smul, ← sub_eq_iff_eq_add', ← sub_eq_zero, ← map_sub, ← map_smul, ← map_sub]
-    exact hΨ (h_cocycle g h)
+    simp_all
   have h_rel_eq (θ : G →₀ O) (hθ : linearCombination O (fun (g : G) (x : Y) ↦ u x g - 1) θ = 0) :
       linearCombination O (Ψ ∘ z) θ = 0 := by
     rw [← Finsupp.apply_linearCombination]
-    exact hΨ (h_rel θ hθ)
+    simp_all
   have h_obey : Ψ ∘ z ∈ ribetCocycles u (rankOneRep ξ) p :=
     mem_ribetCocycles.2 ⟨h_coc, h_rel_eq⟩
   have h_kill (hγ : Ψ (z γ) = 0) (g : G) : (ξ g - 1) • Ψ (z a) = 0 := by
@@ -688,7 +687,7 @@ lemma exists_unit_row {O G : Type} [CommRing O] [DVR O] {Λ A W S₀ : Type} [Co
   -- The unit row at `g ∈ s` has no `S₀`-coordinates.
   have hK_s (g : s) : E (v (z g)) ∈ K := by
     have h_unit : E (Pi.single (inr (inr g)) 1) = 0 := funext fun j ↦ by simp [hE]
-    simpa [h_gen_s, h_unit] using hK (h_gen (inr (inr g)))
+    grind
   have hK_i : E (v (z (gen (inr (inl i))))) ∈ K := by
     refine mem_of_forall_form_eq_zero (Φ := E.restrictScalars O ∘ₗ v) hp hK_p fun Ψ hΨ ↦ ?_
     have h_zero : Ψ ∘ z = 0 :=

@@ -122,8 +122,7 @@ theorem three_mul_divisorConstant_le {P : Parameters} (D : Data P) {N ℓ : ℕ}
           cycle.three_mul_divisorConstant_le D.a hm hk
     _ = 12 * (D.a * ℓ : ℕ) / (D.m * T.p) := by
       rw [show (N : ℝ) = ℓ + ℓ by exact_mod_cast hℓ.symm]
-      push_cast
-      ring
+      grind
 
 /-- For an inert prime `p` and an a-place `τ`, the a-places inducing the same prime as `τ`
 or its conjugate form one orbit. Its step is the `o₀`-th power of the place named by `-p`,
@@ -155,10 +154,10 @@ theorem exists_orbit_of_mem_aPlaces {P : Parameters} {p : ℕ} (D : Data P) [Fac
     rw [h_range, inducedPlace_eq_or_star_iff h_inert]
     constructor
     · rintro ⟨k, rfl⟩
-      exact ⟨(h_aPlace_iff _).2 (dvd_mul_right o k), o * k, rfl⟩
+      simp_all
     · rintro ⟨h_mem, i, rfl⟩
       obtain ⟨k, rfl⟩ := (h_aPlace_iff i).1 h_mem
-      exact ⟨k, rfl⟩
+      simp
 
 section Ring
 
@@ -351,14 +350,7 @@ private lemma heckeScalingExponent_eq_mul_card_isEven {P : Parameters} {D : Data
     heckeScalingExponent l = D.a * #{i : ZMod N | T.isEven i} := by
   classical
   have h_image : {σ ∈ D.aPlaces | inducedPlace σ = l} = image t {i : ZMod N | T.isEven i} := by
-    ext σ
-    simp only [mem_filter, mem_image, mem_univ, true_and, hT_even]
-    constructor
-    · rintro ⟨hσ_top, hσ_ind⟩
-      obtain ⟨i, rfl⟩ : σ ∈ Set.range t := (ht_range σ).2 ⟨hσ_top, .inl hσ_ind⟩
-      exact ⟨i, hσ_ind, rfl⟩
-    · rintro ⟨i, hi, rfl⟩
-      exact ⟨((ht_range (t i)).1 ⟨i, rfl⟩).1, hi⟩
+    grind
   rw [heckeScalingExponent, h_image, card_image_of_injective _ ht_inj]
 
 /-- When `D.o₀ p` is odd and `p` is inert in `K = ℚ(√-d)` (`chiK P.d p = -1`), letting `N` be the

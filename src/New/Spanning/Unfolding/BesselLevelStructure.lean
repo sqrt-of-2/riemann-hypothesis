@@ -279,7 +279,7 @@ lemma prod_wave_simpleRootSum_adelicToInf (x : S.G (𝔸 E)) :
     have h_arg : z.2 = algebraMap E (𝔸f E) (-(S.deltaE : E)⁻¹) *
         (algebraMap E (𝔸f E) (S.M : E)⁻¹ * (simpleRootSum x).2) := by
       rw [← mul_assoc, ← map_mul, neg_mul, ← mul_inv, mul_comm (S.deltaE : E)]
-      rfl -- the finite component of a product of adeles is the product of the finite components
+      simp_all -- the finite component of a product of adeles is the product of the finite components
     have h_coe (t : Circle) : Circle.coeHom t = (t : ℂ) := rfl
     simp [h_arg, unipotentChar, selfDualChar, ideleM, h_coe]
   -- With `c = -2πi z_v` one has `c - c̄ = -2πi · 2 Re z_v`.
@@ -478,8 +478,7 @@ lemma exists_mem_besselU_eq_eichlerMap {v : 𝔰.BesselIndex → A} [hJ : IsHerm
   have hxx : star x ⬝ᵥ T.splitGram *ᵥ x = 0 := by
     simp [hx, splitGram, mulVec, dotProduct]
   have hvx : star v ⬝ᵥ T.splitGram *ᵥ x = 0 := by
-    have h_term (b : Fin 𝔰.ϱ) : star (v (inr (inr b))) * (r * j b.castSucc) = 0 := by
-      obtain h | h := h_low b b le_rfl <;> simp [h]
+    have h_term (b : Fin 𝔰.ϱ) : star (v (inr (inr b))) * (r * j b.castSucc) = 0 := by grind
     simp [hx, splitGram, mulVec, dotProduct, Matrix.one_apply, h_term]
   have hς : ς + star ς = star v ⬝ᵥ T.splitGram *ᵥ v := by
     simp [ς, IsHermitian.star_dotProduct_mulVec_comm hJ.conjTranspose_eq, ← add_mul]
@@ -556,7 +555,7 @@ lemma exists_map_eq_of_mem_latticeStabilizer {k : S.GFin} (hk : k ∈ S.latticeS
       ∃ k₀ : GL 𝔰.BesselIndex (Ô E), GeneralLinearGroup.map (Ô E).subtype k₀ = k := hk
   obtain ⟨g, -, hg⟩ := U.mem_range_map coe_star_Ô (Ô E).subtype_injective isUnit
     (S.map_splitGram_latticeMiddle (Ô E).subtype) (congrArg Units.val hk₀)
-  exact ⟨g, hg⟩
+  grind
 
 /-- Let `k` be an integral finite adelic isometry, `i : Fin 2`, `w` a place in `S.chosenPlaces i`
 and `b` a Boolean. The image of `k` under `S.reduceAboveM (⟨i, w⟩, b)`, applied entrywise by
@@ -795,7 +794,7 @@ lemma unipotentChar_eq_of_mem_principalLevel {u v : S.GFin} (hu : u ∈ besselU)
   have h_add : simpleRootSum v = simpleRootSum u + simpleRootSum k := by
     have h_sum : simpleRootSum (v * h) = simpleRootSum (h * (u * k)) := by simp [hk, mul_assoc]
     simp only [simpleRootSum_mul, hv_bes, hh_bes, hu_bes, hk_bes, mul_mem] at h_sum
-    linear_combination h_sum
+    grind
   -- As `k` is congruent to `1` modulo `S.ideleM`, it does not contribute to the character.
   have h_int : ↑S.ideleM⁻¹ * simpleRootSum k ∈ Ô E :=
     inv_mul_simpleRootSum_mem (S.principalLevel_eq_unitaryLevel.le h_mem)

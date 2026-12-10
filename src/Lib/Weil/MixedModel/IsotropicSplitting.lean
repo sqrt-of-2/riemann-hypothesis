@@ -96,10 +96,10 @@ noncomputable def hyperbolicSpace [WeilData E] : Space E (p ⊕ p) (hyperbolicSi
             have hϵ : ϵ + star ϵ = 1 := traceOneAdele_add_star
             simp only [fromBlocks_multiply, Matrix.mul_one, Matrix.mul_smul, ← fromBlocks_one]
             congr 1 <;> match_scalars
-            · linear_combination hϵ - ϵ * hc
-            · linear_combination hc
-            · linear_combination ϵ * star ϵ * hc
-            · linear_combination hϵ - star ϵ * hc))
+            · grind
+            · simp_all
+            · grind
+            · grind))
     gram_point := by
       refine gram_mkAdelicGL ?_ ?_
       · simp [signMatrix, fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, ← ext_iff,
@@ -694,8 +694,7 @@ def levi : GL p (𝔸 E) × G E s₀ →* G E s :=
 lemma adeleMatrix_levi (a : GL p (𝔸 E)) (g₀ : G E s₀) :
     (D.levi (a, g₀)).adeleMatrix =
       D.kAdelic * a.val * D.kCoord + D.iAdelic * g₀.adeleMatrix * D.iCoord +
-        D.lAdelic * a⁻¹.valᴴ * D.lCoord := by
-  simp only [levi, MonoidHom.mk'_apply, adeleMatrix_ofMatrix]
+        D.lAdelic * a⁻¹.valᴴ * D.lCoord := by simp
 
 /-- The Levi element of `(a, g)` sends the adelic frame `l` to `l (a⁻¹)ᴴ`. -/
 lemma levi_mul_lAdelic (a : GL p (𝔸 E)) (g : G E s₀) :
@@ -761,7 +760,7 @@ def radicalElement : G E s :=
     simp [↓coord_mul_frame_mul, iCoord, lCoord, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul,
       Matrix.sub_mul, Matrix.mul_sub]
     -- Each coefficient identity is a ring identity, except the one for `cᴴ * c`.
-    match_scalars <;> first | ring1 | linear_combination -(toAdele_half_add_half (E := E))
+    match_scalars <;> first | ring1 | grind
 
 /-- The unipotent element `radicalElement c b` depends continuously on the pair `(c, b)`. -/
 @[fun_prop]
@@ -795,8 +794,7 @@ lemma radicalElement_mul (c' : Matrix n₀ p (𝔸 E)) (b' : Matrix p p (𝔸 E)
   -- term.
   simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]
   -- The coefficients agree by `j⁻¹ j = 1` and `2⁻¹ + 2⁻¹ = 1`.
-  have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by
-    rw [← toAdele.map_mul, inv_mul_cancel₀ j_ne_zero, toAdele.map_one]
+  have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by grind
   match_scalars <;>
     simp only [hj, mul_one, (toAdele_half_add_half (E := E)), neg_add_cancel, neg_zero]
 
@@ -819,7 +817,7 @@ lemma levi_conj_radicalElement (a : GL p (𝔸 E)) (g : G E s₀) :
   -- Both sides expand to the same sum of products of frames and coordinates.
   simp [h_pres, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul,
     conjTranspose_nonsing_inv]
-  abel
+  grind
 
 /-- Every `radicalElement c b` is a commutator of a Levi element `m = levi (a, 1)` with a unipotent
 element `u = radicalElement c b'`: `m * u = u * radicalElement c b * m`. -/
@@ -846,8 +844,7 @@ lemma exists_levi_mul_radicalElement_eq :
 
 /-- For two unipotent elements, the first with `c = 0`, the product adds the parameters `b`. -/
 lemma radicalElement_zero_mul (b' : Matrix p p (𝔸 E)) :
-    D.radicalElement 0 b * D.radicalElement c b' = D.radicalElement c (b + b') := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul]
+    D.radicalElement 0 b * D.radicalElement c b' = D.radicalElement c (b + b') := by simp
 
 omit [WeilData E] in
 /-- Two adelic `n × n` matrices are equal when they agree on each of the three adelic frames `k`,
@@ -900,19 +897,18 @@ lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
     · -- On `k` both act by `a`.
       rw [Matrix.mul_assoc, D.actsOnFrame_levi, ← Matrix.mul_assoc, D.actsOnFrame_radicalElement,
         Matrix.mul_one]
-      exact hk
+      simp_all
     · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
       rw [Matrix.mul_assoc, D.levi_mul_iAdelic, ← Matrix.mul_assoc, D.radicalElement_mul_iAdelic]
       simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_sub]
-      abel
+      grind
     · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.
       rw [Matrix.mul_assoc, D.levi_mul_lAdelic, ← Matrix.mul_assoc]
       simp [hg, h_form_l, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
         Matrix.mul_sub, conjTranspose_nonsing_inv]
       -- The coefficients of `k X l` and `k a lᴴ Yᴴ ε₀ Y l` agree as `j⁻¹ j = 1` and
       -- `2⁻¹ + 2⁻¹ = 1`.
-      have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by
-        rw [← toAdele.map_mul, inv_mul_cancel₀ j_ne_zero, toAdele.map_one]
+      have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by grind
       match_scalars <;>
         simp only [hj, mul_one, ← neg_add, neg_neg, (toAdele_half_add_half (E := E)),
           neg_add_cancel, neg_zero]

@@ -148,9 +148,7 @@ lemma DescentPair.thetaLift_formRep [Nonempty r] {l : NumberField.InfinitePlace 
       O.omega_blockDatum_eq_smul k k' 1 (by simp [k', hk, reduceFamily_liftResidue])
   have h_datum : O.pairThetaKernel.ω ((1, k.val), 1, k'.val)
       (O.fockDatum (highestVector O.columnCount O.paramV)) = c⁻¹ • O.fockDatum
-        (highestVector O.columnCount O.paramV) := by
-    change pairWeil O.W (stdSpace E n) O.charW O.charV ((1, k.val), 1, k'.val) _ = _
-    rw [pairWeil_integrated_fin, h_fin, map_smul]
+        (highestVector O.columnCount O.paramV) := by simp_all
   have h_coe (z : O.W.Form (typeKernel l O.signs)) :
       (O.thetaLift hfit z).val = (stdSpace E n).toAlgForm O.isHCParam_paramV
         (formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
@@ -179,8 +177,7 @@ lemma DescentPair.hasHeckePolynomial_thetaLift [Nonempty r]
       ((O.thetaLift hfit y : O.FormV) : Gf E n → WeylIndex n O.columnCount → ℂ) := by
   -- At `w` both characters are unramified and the datum is the vacuum, so
   -- `SiegelWeil.hasHeckePolynomial_formLift` transfers the Hecke polynomial.
-  obtain ⟨h_self_off, h_star_off⟩ : w ∉ O.places ∧ star w ∉ O.places := by
-    simpa [conjClosure, not_or] using hw_off
+  obtain ⟨h_self_off, h_star_off⟩ : w ∉ O.places ∧ star w ∉ O.places := by simp_all
   have hW_unram : CharUnramifiedAt O.charW.baseChange.finPart w :=
     AutChar.HasWeight.charUnramifiedAt rfl rfl
   have hV_unram : CharUnramifiedAt O.charV.baseChange.finPart w :=
@@ -640,7 +637,7 @@ lemma DescentPair.gramFactor_div_card :
           Nat.card (O.ChosenGL r) := by
         rw [gramFactor, ← Nat.cast_mul, stdLevelIndex_levelGroup_mul_card, h_card]
         push_cast [h_count, prod_mul_distrib]
-        field_simp [h_card_ne]
+        grind
     _ = O.chosenFactor * O.twistFactor := by
         rw [chosenFactor, twistFactor, prod_sum_type, prod_div_distrib, Nat.card_pi,
           mul_comm O.rankDiff]
@@ -809,9 +806,7 @@ theorem coe_adjoint_singleLift {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).Form
       simpa [hk] using O.omega_blockDatum_eq_smul k 1 1 (by simp [hk])
     have h_datum : O.pairThetaKernel.swap.ω ((1, 1), 1, k.val)
         (O.fockDatum (highestVector O.columnCount O.paramV)) =
-        O.fockDatum (highestVector O.columnCount O.paramV) := by
-      change pairWeil O.W (stdSpace D.E _) O.charW O.charV ((1, k.val), 1, 1) _ = _
-      rw [pairWeil_integrated_fin, h_fin]
+        O.fockDatum (highestVector O.columnCount O.paramV) := by simp_all
     simp only [normalizedDescent_eq_smul_star_lift_swap, Pi.smul_apply, Pi.star_apply]
     rw [O.pairThetaKernel.swap.lift_equivariant
       (isAutomorphic_algFormCoeff Ξ.val).conj _ (1, 1), h_datum]
@@ -962,8 +957,7 @@ theorem exists_adjoint_singleLift_comp_eq (j : D.LiftIndex) :
     exact (D.descentPair ϑ j).gramFactor_div_card
   refine (h_gram ϑ x y).unique
     (((D.hasSum_inner_rallisOperator ϑ j (D.spaceW j) x y).mul_left _).congr_fun fun γ ↦ ?_)
-  rw [mul_assoc A (D.descentPair .one j).chosenFactor, ← h_factor, rallisTerm]
-  ring
+  grind
 
 /-- Let `ϑ` be a tame character, let `1 ≤ j ≤ m`, and let `y` be a form of level `J_M` on `W_j` in
 `D.eigenPart (D.spaceW j) p`: each `D.heckeOperator (w, i)`, which is `T_{w,i}` at a split place `w`

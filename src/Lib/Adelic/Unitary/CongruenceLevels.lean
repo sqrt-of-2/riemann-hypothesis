@@ -245,7 +245,11 @@ lemma Variety.isOpen_congruenceGL_span (ha_ne : a ≠ 0) :
   refine isOpen_congruenceGL isOpen_Ô ?_
   -- `a Ô` is the image of the open set `Ô` under multiplication by the unit `a` of `𝔸f E`.
   have h_image : ((Ô E ∙ (a : 𝔸f E) : Submodule (Ô E) (𝔸f E)) : Set (𝔸f E)) =
-      (fun x : 𝔸f E ↦ (a : 𝔸f E) • x) '' (Ô E : Set (𝔸f E)) := by aesop
+      (fun x : 𝔸f E ↦ (a : 𝔸f E) • x) '' (Ô E : Set (𝔸f E)) := by
+        simp_all only [ne_eq, smul_eq_mul]
+        ext x : 1
+        simp_all only [SetLike.mem_coe, mem_span_singleton_iff_exists_mul, Set.mem_image]
+        grind
   rw [h_image]
   exact (isUnit_algebraMap_finAdele ha_ne).isOpenMap_smul _ (isOpen_Ô (E := E))
 
@@ -298,8 +302,7 @@ lemma stdLevel.reduceAt_eq_of_atPlace {k : stdLevel E n} {t : GL n (LocInt w)}
 
 /-- An element of K₀ with component 1 at w reduces to 1 modulo w. -/
 lemma stdLevel.reduceAt_eq_one_of_atPlace {k : stdLevel E n} (h_atPlace : k.val.atPlace w = 1) :
-    reduceAt w k = 1 := by
-  simpa using reduceAt_eq_of_atPlace (t := 1) (by simpa using h_atPlace)
+    reduceAt w k = 1 := by simpa using reduceAt_eq_of_atPlace (t := 1) (by grind)
 
 end Levels
 
@@ -585,9 +588,7 @@ lemma map_liftResidue_mem_levelSpace {s : ∀ i : ι, GL n (ResField (w i))}
     refine Representation.apply_mem_weightSpace_comp_subgroupComap
       (π.comp (stdLevel E n).subtype) (stdLevel.reduceFamily w) χ (g := liftResidue s) ?_
       (mem_levelSpace_iff_mem_weightSpace.mp hv)
-    intro x
-    obtain ⟨hx, hχ⟩ := h_norm x
-    exact ⟨⟨_, hx⟩, by simp, hχ⟩
+    simp_all
 
 variable (π χ) in
 /-- For finitely many distinct places w_i, none conjugate to a w_j, and φ : S → ∏ GL_n(k_{w_i})

@@ -163,7 +163,7 @@ lemma galUnitsRep_conj_of_nsmul_eq_zero (γ g : Gal(Ω/ℚ)) {u : DiscreteUnits 
     galUnitsRep γ u = galUnitsRep (g * γ * g⁻¹) u := by
   have h_ker : γ⁻¹ * conj g γ ∈ cycloGalGroup m := by simp [mul_comm]
   have h_fix : galUnitsRep (γ⁻¹ * conj g γ) u = u := cyclotomicCharMod_eq_one_iff.mp h_ker u hu
-  calc galUnitsRep γ u = galUnitsRep γ (galUnitsRep (γ⁻¹ * conj g γ) u) := by rw [h_fix]
+  calc galUnitsRep γ u = galUnitsRep γ (galUnitsRep (γ⁻¹ * conj g γ) u) := by simp_all
     _ = galUnitsRep (g * γ * g⁻¹) u := by simp
 
 section Derivative
@@ -236,9 +236,7 @@ lemma cyclotomicPowDirichlet_smul_derivativeSum (hM : N * l ^ n ∣ M) (hS : ∀
     have h_shift : (L q (v * u)).toAdd - f q = (L q u).toAdd - d q := by simp [hv_shift]
     have h_arg : a • (x + ofZMod q u) = a • x + ofZMod q (v * u : (ZMod q)ˣ) := by
       simp [← map_nsmul, hv]
-    change ((L q u).toAdd - d q) * G (x + ofZMod q u) =
-      ((L q (v * u)).toAdd - f q) * G' (a • x + ofZMod q (v * u : (ZMod q)ˣ))
-    rw [hG h_tors, h_arg, h_shift]
+    simp_all
 
 /-- The case of a prime `r ≡ 1 mod N lⁿ` outside `S`, where `rᵉ ψ(r) = 1` in `O/lⁿ`. Let `M` be
 a multiple of `N lⁿ` and of the primes of `S`. If `G x = G' (r x)` on the `M`-torsion of `ℚ/ℤ`,
@@ -350,7 +348,7 @@ lemma nsmul_exponent_eq_sub {g' : Gal(Ω/ℚ)} {y' : DiscreteUnits Ω} {t s s' :
     galUnitsRep_conj_of_nsmul_eq_zero γ g hgy - g_pow
   -- `-nsmul_eq_mul` keeps `a •` outside `rootPowHom`, where `abel` can match it.
   simp [ht, hs, hs', -nsmul_eq_mul]
-  abel
+  grind
 
 /-- Let `B` lie above the prime `q` and let `M` be a unit at `B`. For a unit `v` mod `q` there is
 an element `τ` of the inertia group of `B` whose cyclotomic character mod `q M`, acting on `ℚ/ℤ`,
@@ -410,8 +408,7 @@ lemma telescoping_mem_principalUnits (hτ : IsFrob B 1 τ) (hφ : IsFrob B q φ)
     simp [sub_smul, smul_sub, sub_nsmul, q.prop.one_le, Nat.totient_prime q.prop,
       sum_eq_add_sum_units]
     abel
-  rw [h_eq]
-  exact h_mem
+  simp_all
 
 /-- The telescoping product `∏_b Y b / (δφδ⁻¹)(Y 0) · ∏_u ((δτδ⁻¹) Y(v u) / Y u) ^ lg u` for
 `τ` and `φ` conjugated by `δ`, written additively in `DiscreteUnits Ω`. -/
@@ -486,7 +483,7 @@ lemma derivative_sub_frob_mem_principalUnits (γ : Gal(Ω/ℚ)) (hq : B.valuatio
   obtain ⟨k, k_pos, hk⟩ := h_dist.exists_nsmul_eq_zero
   have hk_ne : NeZero k := NeZero.of_pos k_pos
   have h_diff : k • m • (∑ b : ZMod q, Y b - y) - k • m • (galUnitsRep φ (Y 0) - y) = 0 := by
-    rw [hk, hφY, smul_zero, sub_zero]
+    simp_all
   have root : (k * m) • W 1 = 0 := by
     simpa [W, telescopingQuotient, ← smul_sub, smul_sum, smul_comm _ (lg _), hτY, mul_smul]
       using h_diff
@@ -601,7 +598,7 @@ private lemma derivativeSum_eq_of_sum_eq
   have step (T : Finset Nat.Primes) (hT : T ⊆ S) :
       derivativeSum e ψ L S (T.piecewise d f) F = derivativeSum e ψ L S f F := by
     induction T using Finset.induction with
-    | empty => rfl
+    | empty => simp
     | insert r T hrT ihT =>
       obtain ⟨hr, hT⟩ := insert_subset_iff.mp hT
       refine .trans ?_ (ihT hT)
@@ -679,7 +676,7 @@ private lemma nsmul_floorDiff_mul_sub_commutatorLog_eq_of_isFrob
     simp [rootPowHom_commutatorLog_of_isJacobiFamily hJ hx g, ← hr, ← zsmul_eq_mul, smul_sub,
       -nsmul_eq_mul]
     abel
-  exact eq_of_mem_principalUnits hl (by rwa [h_eq])
+  exact eq_of_mem_principalUnits hl (by simp_all)
 
 /-- The relation for the character sum. Let `B` lie above `p ≡ 1 mod N lⁿ`, and let `lⁿ • y` be a
 Jacobi family at level `N lⁿ` for `p`, `B` and `c`. If the derivative sum over no primes of the
@@ -711,7 +708,7 @@ private lemma cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily
   have hτ_cyc : τ ∈ cycloGalGroup (N * l ^ n) := decompGroup_le_cycloGalGroup hpB hp_one hτ.left
   have hl : B.valuation (l ^ n : ℕ) = 1 :=
     (hp_one.of_dvd (dvd_mul_left _ _)).coprime_of_modEq_one.valuation_eq_one hpB
-  have hτ_r : galUnitsRep τ r - r = (rootPowHom Ω (l ^ n)).val 1 := by simpa using τ_r
+  have hτ_r : galUnitsRep τ r - r = (rootPowHom Ω (l ^ n)).val 1 := by assumption
   have h_exponent {x : QZ} (hx : (N * l ^ n) • x = 0) :
       a • (floorDiff c x : ZMod (l ^ n)) - commutatorLog (l ^ n) γ (y x) τ =
         floorDiff c (a • x) := by
@@ -760,7 +757,7 @@ private lemma derivativeSum_commutatorLog_mul_eq_of_isJacobiFamily
     derivativeSum_commutatorLog_eq_of_isJacobiFamily hJ hM hI_dvd hI_one h le_rfl f 0
   rw [cyclotomicPowDirichlet_succ_smul ha_N killed, ← map_nsmul, h_equiv, map_sub, h_shift,
     h_shift]
-  abel
+  simp
 
 /-- Away from `l`, `p`, and `I`, an inertia element `g` over `ℚ(ζ_N)` fixes `μ_M` and the values
 `y x` are units on `M`-torsion, so the exponent `commutatorLog (l ^ n) γ (y x) g` vanishes. -/

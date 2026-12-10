@@ -135,7 +135,7 @@ lemma hasThinSuccessors_stepBack_add {T : k.Letter → Prop} {J : ℕ}
   have h_letters : (k.letterFrob ^ (J + 1 - n)) j = i.stepBack r := by
     simp [hj, pow_add, pow_sub _ (hn.trans J.le_succ)]
   have h_not : ¬T ((k.letterFrob ^ (J + 1 - n + t)) j) :=
-    h_sparse j _ (by grind) t (mem_Icc.2 ⟨ht_pos, ht⟩) h_before (by rwa [h_letters])
+    h_sparse j _ (by grind) t (mem_Icc.2 ⟨ht_pos, ht⟩) h_before (by simp_all)
   rwa [add_comm, pow_add, Equiv.Perm.mul_apply, h_letters] at h_not
 
 /-- The two kinds of letters `i` at which `p ^ κ * E ^ s i` is shown to kill the cokernel. -/
@@ -213,18 +213,18 @@ private lemma CutSizes.sum_cost_twoWindows_le {σ : k.Letter → ℤˣ} {s β : 
   obtain ⟨r, hr, hr_le, hr_zero⟩ : ∃ r : ℕ, (if a = 0 then s i else 0) = r ∧
       r ≤ min (s i) (s (i.stepBack a)) ∧ (r = 0 ∨ k.differentBound + 3 * a = 0) := by
     obtain rfl | ha_pos := a.eq_zero_or_pos
-    · exact ⟨s i, rfl, (min_self (s i)).ge, h_zero⟩
-    · exact ⟨0, ite_eq_right ha_pos.ne', Nat.zero_le _, .inl rfl⟩
+    · simp_all
+    · grind
   have h_far : β (i.stepBack a) + s (i.stepBack a) + W ≤ 2 * b := h_sizes.far_le _
   have h_abs : |centre| = β (i.stepBack a) := by simp [h_centre, apply_ite]
   have h_rest : (4 * (r + W) + 2) * (k.differentBound + 3 * a) ≤
       5 * W * (6 * (J + 1 + k.differentBound)) := by
     rw [mem_range] at ha
     obtain rfl | h_free := hr_zero
-    · exact Nat.mul_le_mul (by omega) (by omega)
+    · exact Nat.mul_le_mul (by lia) (by lia)
     · simp [h_free]
-  have h_width : r + W ≤ p * n := by omega
-  have h_range : |centre| + (r + W : ℕ) ≤ (2 * b : ℕ) := by omega
+  have h_width : r + W ≤ p * n := by lia
+  have h_range : |centre| + (r + W : ℕ) ≤ (2 * b : ℕ) := by lia
   rw [hr]
   calc _ ≤ 8 * n + 2 * p.log (2 * b) + (4 * (r + W) + 2) * (k.differentBound + 3 * a) :=
         sum_twoWindows_le (Fact.out : p.Prime) n (2 * b) h_width h_range
@@ -254,8 +254,7 @@ lemma CutSizes.sum_cost_windowSteps_le {σ : k.Letter → ℤˣ} {s β : k.Lette
 /-- A set that lies in the union of the low window `[-η, η]` and a far window `± [b, b + V]` is
 bounded above by `b + W` if `V + η ≤ W`. -/
 lemma _root_.New.Lift.FitsWindows.le_add {η b V W : ℕ} {ρ : ℤˣ} {U : Finset ℤ}
-    (hU : FitsWindows η ρ b V U) (hW : V + η ≤ W) {u : ℤ} (hu : u ∈ U) : u ≤ b + W := by
-  obtain h_low | h_pos | h_neg := hU u hu <;> omega
+    (hU : FitsWindows η ρ b V U) (hW : V + η ≤ W) {u : ℤ} (hu : u ∈ U) : u ≤ b + W := by grind
 
 namespace PairingSide
 
@@ -275,8 +274,7 @@ lemma killsCokernel_zero_of_next_le {s β : k.Letter → ℕ} {W X δ κ b n J s
   -- conditions bound the three terms of the cokernel bound with weights by multiples of `X`, `δ`.
   have h_jump_all (i' : k.Letter) (u : ℤ) (hu : u ∈ S.jumpSet i') : u ≤ (2 * b : ℕ) := by
     have h_far : β i' + s i' + W ≤ 2 * b := h_sizes.far_le i'
-    have h_le : u ≤ β i' + W := h_jump i' u hu
-    omega
+    grind
   have h_jump_next : ∀ t ∈ Icc 1 J, ∀ u ∈ S.jumpSet ((k.letterFrob ^ t) i), u ≤ G :=
     fun t ht u hu ↦ (h_jump _ u hu).trans (mod_cast h_next t ht)
   refine killsCokernel_zero_of_jumps_le h_jump_all h_jump_next h_sizes.ramification_le ?_
@@ -287,7 +285,7 @@ lemma killsCokernel_zero_of_next_le {s β : k.Letter → ℕ} {W X δ κ b n J s
   have h_thin : (G : ℝ) / (p - 1) ≤ X := by
     have h_nat : G ≤ (p - 1) * X :=
       h_sizes.thin_le.trans (Nat.mul_le_mul_left _ (le_of_add_le_right h_step))
-    rw [div_le_iff₀' (sub_pos.2 (mod_cast hp)), ← Nat.cast_pred (by omega)]
+    rw [div_le_iff₀' (sub_pos.2 (mod_cast hp)), ← Nat.cast_pred (by lia)]
     exact_mod_cast h_nat
   have h_depth : (k.e * (2 * b : ℕ) : ℝ) / p ^ (J + 1) ≤ δ :=
     (div_le_iff₀' (by positivity)).2 (mod_cast h_sizes.ramification_mul_le)
@@ -353,8 +351,8 @@ lemma pointsOver_cutOrders_nonempty {s β : k.Letter → ℕ} {η V W X δ κ H 
   obtain ⟨x, hx⟩ : (S.pointsOver c i κ (raisedOrdersAtZero (-s i))
     (raisedOrdersAtZero (-s i))).Nonempty :=
     pointsOver_nonempty_of_killsCokernel
-      (killsCokernel_of_isKillingCut h_sizes (fun j u ↦ (hU j).le_add (by omega)) h_cut) c
-  have h_cost := h_sizes.sum_cost_windowSteps_le (σ := σ) (by omega) h_shift
+      (killsCokernel_of_isKillingCut h_sizes (fun j u ↦ (hU j).le_add (by lia)) h_cut) c
+  have h_cost := h_sizes.sum_cost_windowSteps_le (σ := σ) (by lia) h_shift
       (h_cut.shift_eq_zero_or_lt.imp_right And.right)
   refine pointsOver_nonempty_of_costs hx (i.windowSteps σ s β W J) (fun a u hu m _ _ ↦ ?_)
     (by omega)
@@ -460,15 +458,13 @@ lemma pointsOver_longGapDepth_nonempty {ε : k.Letter → ℤˣ} {s β : k.Lette
     simp only [Letter.windowSteps, JumpLattice.shiftedOrders, JumpLattice.shiftedStdOrders,
       stdOrders,
       longGapDepth, mem_sigma, mem_range, mem_union, mem_Icc] at hm_ge hm_lt ⊢
-    omega
+    lia
   · -- At the pivot no jump lies in `[-N, -η)`; at the other levels below `l` the side is up.
-    have h_window : a = t → -η ≤ u ∨ β (i.stepBack t) ≤ -u ∧ -u ≤ β (i.stepBack t) + V := by
-      rintro rfl
-      obtain h_low | h_pos | h_neg := low_or_far_of_fitsWindows (hU _) hu <;> omega
+    have : a = t → -η ≤ u ∨ β (i.stepBack t) ≤ -u ∧ -u ≤ β (i.stepBack t) + V := by grind
     have h_up_level : a < t + (J + 1) → a ≠ t → -η ≤ u := fun ha hat ↦ h_up a ha hat u hu
     simp only [stopOrders, JumpLattice.improvedOrders, JumpLattice.shiftedOrders,
       JumpLattice.shiftedStdOrders, stdOrders, longGapDepth]
-    omega
+    lia
 
 /-- The inequality that makes a move safe at a cut with a long gap. The move has the minimum of the
 exponents `cutOrders s η l` and of `cutOrders 0 η l₀` shifted up by `l` levels (`0` below `l`).
@@ -483,7 +479,7 @@ lemma ruleBound_le_inf_add_longGapDepth {η l l₀ t r s a : ℕ} {u : ℤ} (ht 
         longGapDepth l t r a v := by
   simp only [Pi.inf_apply, ruleBound, cutOrders, JumpLattice.improvedOrders,
     JumpLattice.shiftedOrders, raisedOrdersAtZero, standardDepth, longGapDepth]
-  omega
+  lia
 
 /-- Let the side `R`, which moves first to a stop and rests there, have jumps in `[-η, η]` and in
 far windows `σ j • [β j, β j + V]`, and let the other side `R'` have those of signs `-σ`. Let
@@ -517,12 +513,11 @@ lemma exists_mem_pointsOver_ruleBound_le_of_isLongGap {ε : k.Letter → ℤˣ} 
   obtain ⟨q, hq⟩ :=
     pointsOver_longGapDepth_nonempty hη hW hR h_sizes hH h_shift hl h_cut h_gap h_pivot
     (fun a ha hat ↦ neg_le_jump_of_fitsWindows (hR _) (h_opposite a ha hat)) c
-  refine ⟨q, hq, fun a u hu v ↦ ruleBound_le_inf_add_longGapDepth ht (by omega) (fun ha hat ↦ ?_) ?_
+  refine ⟨q, hq, fun a u hu v ↦ ruleBound_le_inf_add_longGapDepth ht (by lia) (fun ha hat ↦ ?_) ?_
     v⟩
   · exact jump_le_of_fitsWindows (hR' _) ((h_opposite a ha hat).imp_left neg_inj.2) u hu
   · -- The jumps at the pivot are less than `η + 2 b`.
-    rintro rfl
-    grind [low_or_far_of_fitsWindows (hR' _) hu]
+    grind
 
 /-- Let the sides `S`, `S'`, paired by `h`, have jumps in `[-η, η]` and in opposite far windows
 `∓ε j • [β j, β j + V]`. Let the cut `i.stepBack l` have shift `0` and be followed up to `i` by a
@@ -608,8 +603,7 @@ lemma SidePairing.isScaledCupCoboundary_of_cut_windows {cut : k.Letter → Prop}
   have h_kill (i : k.Letter) (hi : cut i) : h.tateDualSide.KillsCokernel i κ (s i) := by
     refine killsCokernel_of_isKillingCut h_sizes (fun j w hw ↦ ?_) (h_killing i hi)
     have h_near := tateDualSide_jump_near h (hU j) (hU' j) hw
-    simp only [abs_eq_max_neg] at h_near
-    omega
+    grind
   -- The standard points of a side `R`; they also have the depth that a plain cut asks.
   have h_points {R : PairingSide O} {σ : k.Letter → ℤˣ}
       (hR : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (R.jumpSet i)) (d : R.paramLattice) :
@@ -627,7 +621,7 @@ lemma SidePairing.isScaledCupCoboundary_of_cut_windows {cut : k.Letter → Prop}
   obtain ⟨x', hx', hx'_plain⟩ := h_points hU' c'
   refine h.isScaledCupCoboundary_of_stops cut l s x x' hl_least h_kill
     (fun i hi ↦ mem_standardPoints_of_plainDepth (hx_plain i hi))
-    (fun i hi ↦ mem_standardPoints_of_plainDepth (hx'_plain i hi)) (fun i hi ↦ ?_) (by omega)
+    (fun i hi ↦ mem_standardPoints_of_plainDepth (hx'_plain i hi)) (fun i hi ↦ ?_) (by lia)
   have h_before : cut (i.stepBack (l i)) := (hl_nearest i).cut_stepBack
   obtain ⟨t, h_plain | h_long⟩ := h_gap i (l i) (hl_nearest i)
   · exact h.exists_stop_of_aligned_windows hU hU' (hl_nearest i).pos (h_kill i hi) h_plain
@@ -661,13 +655,13 @@ lemma _root_.New.Lift.KummerChart.cutSizes_zero_shift {β : k.Letter → ℕ} {W
   ramification_mul_le := h_depth
   ramification_le := h_ram
   far_le i :=
-    calc β i + 0 + W ≤ max b W + 0 + W := by grw [hβ_le i]
-      _ ≤ 2 * (b + W) := by omega
+    calc β i + 0 + W ≤ max b W + 0 + W := by simp_all
+      _ ≤ 2 * (b + W) := by lia
   thin_le := Nat.le_mul_of_pos_left _ (Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt)
   far_le_of_five_le hp i :=
     calc β i + W ≤ max b W + W := Nat.add_le_add_right (hβ_le i) W
-      _ ≤ b + 2 * W := by omega
-      _ ≤ (p - 3) * ((b + 2 * W) / (p - 3) + 1) := (Nat.lt_mul_div_succ _ (by omega)).le
+      _ ≤ b + 2 * W := by lia
+      _ ≤ (p - 3) * ((b + 2 * W) / (p - 3) + 1) := (Nat.lt_mul_div_succ _ (by lia)).le
 
 /-- On an unramified chart the ramification index `k.e` is `1`, so `8 e ≤ p ^ 2` if `p ≥ 3`. -/
 lemma _root_.New.Lift.KummerChart.IsUnramified.eight_mul_e_le_sq (hk : k.IsUnramified)
@@ -709,7 +703,7 @@ lemma _root_.New.Lift.KummerChart.Letter.hasSignBefore_or_isLongGap {T : k.Lette
     ∃ t : ℕ, i.HasSignBefore ε β η V l (ε (i.stepBack t)) ∨
       i.IsLongGap ε (fun _ : k.Letter ↦ 0) β η V J ((b + 10 * η) / (p - 3) + 1) η l t := by
   by_cases h_sign : i.HasSignBefore ε β η V l (ε (i.stepBack 0))
-  · exact ⟨0, .inl h_sign⟩
+  · grind
   -- The pivot `i.stepBack t` is a b-letter and its sign is not that of `i`; so `t + (J + 1) = l`.
   obtain ⟨t, ht_lt, ht_sign, ht_far⟩ :
       ∃ t < l, ε (i.stepBack t) ≠ ε (i.stepBack 0) ∧ η < β (i.stepBack t) + V := by
@@ -718,7 +712,7 @@ lemma _root_.New.Lift.KummerChart.Letter.hasSignBefore_or_isLongGap {T : k.Lette
     h_unramified_or_constSign.resolve_right fun h_const ↦ ht_sign (h_const _ _)
   have ht_thick : T (i.stepBack t) := by grind
   have h_pivot : t + (J + 1) = l :=
-    (h_thick_positions t ht_lt ht_thick).resolve_left fun ht_zero ↦ ht_sign (by rw [ht_zero])
+    (h_thick_positions t ht_lt ht_thick).resolve_left fun ht_zero ↦ ht_sign (by simp_all)
   -- The letters other than `i` and the pivot are thin, so their far windows are small.
   have h_small (a : ℕ) (ha : a < l) (ha_ne : a ≠ t) (ha_pos : a ≠ 0) :
       β (i.stepBack a) + V ≤ η := by
@@ -727,16 +721,14 @@ lemma _root_.New.Lift.KummerChart.Letter.hasSignBefore_or_isLongGap {T : k.Lette
     div_add_one_add_mul_sum_pow_lt hp hη hb
   refine ⟨t, .inr
     { isUnramified := hk
-      five_le := by omega
+      five_le := by lia
       shift_eq_zero := rfl
       pivot_add := h_pivot
       lt_far_pivot := h_lt_pivot.trans_eq (hβ_thick _ ht_thick).symm
       sign_ne_or_far_le := fun a ha ha_ne ↦ ?_
       low_le := le_rfl
-      far_le := fun a ha ha_gt ↦ h_small a ha ha_gt.ne' (by omega) }⟩
-  obtain rfl | ha_pos := eq_or_ne a 0
-  · exact .inl ht_sign.symm
-  · exact .inr (h_small a ha ha_ne ha_pos)
+      far_le := fun a ha ha_gt ↦ h_small a ha ha_gt.ne' (by lia) }⟩
+  grind
 
 /-- Suppose that no three letters with `T` follow one another with both gaps between `1` and `J`.
 Then one of the `2 J + 1` letters before `i` is followed by `J` letters without `T`. -/
@@ -747,13 +739,13 @@ lemma _root_.New.Lift.KummerChart.Letter.exists_hasThinSuccessors_stepBack {T : 
   -- If the letter `J + 1` steps back fails, then a letter `r` steps back has `T`, with `1 ≤ r ≤ J`.
   -- That letter or the one `J + 1` steps before it has the property.
   by_cases h_first : (i.stepBack (J + 1)).HasThinSuccessors T J
-  · exact ⟨J + 1, ⟨J.succ_pos, by omega⟩, h_first⟩
+  · grind
   obtain ⟨n, hn_pos, hn_le, h_next⟩ :
       ∃ n : ℕ, n ≥ 1 ∧ n ≤ J ∧ T ((k.letterFrob ^ n) (i.stepBack (J + 1))) := by
     simpa only [Letter.HasThinSuccessors, not_forall, not_not, exists_prop] using h_first
   have h_thick : T (i.stepBack (J + 1 - n)) := by simpa [pow_sub _ hn_le.step] using h_next
   by_cases h_second : (i.stepBack (J + 1 - n)).HasThinSuccessors T J
-  · exact ⟨J + 1 - n, by grind, h_second⟩
+  · grind
   · exact ⟨J + 1 - n + (J + 1), by grind,
       Letter.hasThinSuccessors_stepBack_add h_sparse i _ h_second h_thick⟩
 
@@ -772,7 +764,7 @@ lemma _root_.New.Lift.KummerChart.Letter.IsNearestCut.eq_zero_or_add_eq_of_hasTh
     by_contra h_near
     have h_after : T ((k.letterFrob ^ (l - r)) (i.stepBack l)) := by
       simpa [← pow_mul_pow_sub _ hr.le] using h_thick
-    exact h_nearest.cut_stepBack (l - r) (by omega) (by omega) h_after
+    exact h_nearest.cut_stepBack (l - r) (by lia) (by lia) h_after
   · -- Otherwise the letter `r + (J + 1)` steps back would be a nearer cut.
     by_contra h_far
     have h_cut : (i.stepBack (r + (J + 1))).HasThinSuccessors T J :=
@@ -815,19 +807,19 @@ lemma SidePairing.isScaledCupCoboundary_sparse_thick {T : k.Letter → Prop} [De
   have hβ_le (i : k.Letter) : β i ≤ max b (5 * η) := by grind
   have h_ram : 8 * k.e ≤ p ^ (J + 1) := by
     obtain ⟨hk, hp, -⟩ | ⟨-, h_ram⟩ := h_unramified_or_constSign
-    · exact (hk.eight_mul_e_le_sq (by omega)).trans (Nat.pow_le_pow_right (by omega) (by omega))
-    · exact h_ram
+    · exact (hk.eight_mul_e_le_sq (by lia)).trans (Nat.pow_le_pow_right (by lia) (by lia))
+    · grind
   have h_sizes :
       k.CutSizes (fun _ ↦ 0) β (5 * η) X δ κ (b + 5 * η) (2 * (5 * η)) J s₀ (2 * (5 * η)) := by
     simpa [s₀, κ, ← mul_assoc] using cutSizes_zero_shift hβ_le h_ram h_depth (by linarith)
-  have hW : V + 4 * η ≤ 5 * η := by omega
+  have hW : V + 4 * η ≤ 5 * η := by lia
   have h_width : 0 + 5 * η ≤ p * (2 * (5 * η)) := by nlinarith [(Fact.out : p.Prime).two_le]
   have h_killing (i : k.Letter) (hi : i.HasThinSuccessors T J) :
       i.IsKillingCut (fun _ ↦ 0) β (5 * η) J (2 * (5 * η)) s₀ κ := by
     refine .of_thin rfl fun t ht ↦ ?_
     obtain ⟨ht_pos, ht_le⟩ := mem_Icc.1 ht
     rw [hβ_thin _ (hi t ht_pos ht_le)]
-    omega
+    lia
   have h_gap (i : k.Letter) (l : ℕ) (h_nearest : i.IsNearestCut (·.HasThinSuccessors T J) l) :
       ∃ t : ℕ, i.HasSignBefore ε β η V l (ε (i.stepBack t)) ∨
         i.IsLongGap ε (fun _ ↦ 0) β η V J s₀ η l t :=
@@ -835,7 +827,7 @@ lemma SidePairing.isScaledCupCoboundary_sparse_thick {T : k.Letter → Prop} [De
       (h_unramified_or_constSign.imp_right And.left)
       fun _ ↦ h_nearest.eq_zero_or_add_eq_of_hasThinSuccessors h_sparse
   -- The sparse cut requires the exponent 13κ.
-  have h_exponent : 13 * κ ≤ H := by dsimp only [κ]; omega
+  have h_exponent : 13 * κ ≤ H := by grind
   exact h.isScaledCupCoboundary_of_cut_windows hη hW hU hU' h_sizes (fun _ ↦ h_width) h_killing
     (Letter.exists_hasThinSuccessors_stepBack h_sparse) h_gap h_exponent c c'
 
@@ -857,32 +849,29 @@ lemma _root_.New.Lift.KummerChart.cutSizes_of_isUnramified {s β : k.Letter → 
   have hK_seven : K * 7 ≤ K * p := mul_le_mul_right hp K
   exact
     { le_cost := by
-        rw [h_different]
-        omega
-      cost_lt := by omega
+        grind
+      cost_lt := by lia
       ramification_mul_le := by
         have hK_sq : K ≤ K * p ^ 2 := Nat.le_mul_of_pos_right K (by positivity)
-        calc k.e * (2 * (b + W)) = 2 * (b + W) := by rw [he_one, one_mul]
-          _ ≤ p ^ (1 + 1) * (4 * K) := by lia
-      ramification_le := hk.eight_mul_e_le_sq (by omega)
+        grind
+      ramification_le := hk.eight_mul_e_le_sq (by lia)
       far_le i :=
-        calc β i + s i + W ≤ b + (b / p - 7 * K) + W := by grw [hβ_le i, hs_le i]
+        calc β i + s i + W ≤ b + (b / p - 7 * K) + W := by grind
           _ ≤ b + b + W := by grw [Nat.sub_le, Nat.div_le_self]
-          _ ≤ 2 * (b + W) := by omega
+          _ ≤ 2 * (b + W) := by lia
       thin_le := by
         rw [Nat.sub_one_mul, mul_comm p K]
-        omega
+        lia
       far_le_of_five_le _ i := by
         -- `b - (p - 3) (b / p) < 3 (b / p) + p ≤ 4 p K`
-        have h_lt_div : b < b / p * p + p := b.lt_div_mul_add (by omega)
+        have h_lt_div : b < b / p * p + p := b.lt_div_mul_add (by lia)
         have h_div_lt : b / p < K * p := Nat.div_lt_of_lt_mul (by lia)
         have hpK : p ≤ K * p := Nat.le_mul_of_pos_left p hK_pos
         have h_expand : (p - 3) * (b / p + 12 * K) + 3 * (b / p + 12 * K) =
             b / p * p + 12 * (K * p) := by
-          rw [← add_mul, Nat.sub_add_cancel (by omega)]
+          rw [← add_mul, Nat.sub_add_cancel (by lia)]
           ring
-        grw [hβ_le i]
-        omega }
+        grind }
 
 /-- A long gap of length `2`, on an unramified chart with `p ≥ 7`. Let the far window of the jumps,
 of width `V` beside the low window `[-η, η]`, start at `b` at `i`, and at `G` with
@@ -900,18 +889,18 @@ lemma _root_.New.Lift.KummerChart.Letter.isLongGap_two_zero {ε : k.Letter → �
   have h_lt_pivot : b / p + 12 * K + (G + W) * (1 + p) < b := by
     have h_div_le : b / p * p ≤ b := b.div_mul_le_self p
     have h_div_lt : b / p < K * p := Nat.div_lt_of_lt_mul (by lia)
-    have h_mul : (G + W + 6 * K) * (1 + p) ≤ b / p * (1 + p) := Nat.mul_le_mul_right _ (by omega)
+    have h_mul : (G + W + 6 * K) * (1 + p) ≤ b / p * (1 + p) := Nat.mul_le_mul_right _ (by lia)
     lia
-  have h_prev (a : ℕ) (ha : a < 2) (ha_ne : a ≠ 0) : a = 1 := by omega
+  have h_prev (a : ℕ) (ha : a < 2) (ha_ne : a ≠ 0) : a = 1 := by lia
   exact
     { isUnramified := hk
-      five_le := by omega
+      five_le := by lia
       shift_eq_zero := h_shift
       pivot_add := rfl
       lt_far_pivot := by simpa [sum_range_succ, hβ_pivot] using h_lt_pivot
-      sign_ne_or_far_le a ha ha_ne := .inl (by rwa [h_prev a ha ha_ne])
-      low_le := by omega
-      far_le a ha ha_pos := by grind [h_prev a ha ha_pos.ne'] }
+      sign_ne_or_far_le a ha ha_ne := .inl (by simp_all)
+      low_le := by lia
+      far_le a ha ha_pos := by grind }
 
 /-- Frobenius sends the letter `a + 1` steps before `i` to the letter `a` steps before `i`. -/
 lemma _root_.New.Lift.KummerChart.Letter.letterFrob_stepBack_succ (i : k.Letter) (a : ℕ) :
@@ -926,7 +915,7 @@ lemma _root_.New.Lift.KummerChart.Letter.cut_stepBack_one_or_two {cut T : k.Lett
     (h_cut_thin : ∀ i : k.Letter, ¬T (k.letterFrob i) → cut i) (i : k.Letter) :
     cut (i.stepBack 1) ∨ cut (i.stepBack 2) := by
   by_cases h_thick : T (i.stepBack 1)
-  · exact .inl (h_cut_thick _ h_thick)
+  · simp_all
   · exact .inr (h_cut_thin _ (by rwa [i.letterFrob_stepBack_succ 1]))
 
 /-- On an unramified chart with `p ≥ 7`, let the far windows start at `b` at the b-letters (those
@@ -960,10 +949,10 @@ lemma _root_.New.Lift.KummerChart.Letter.IsNearestCut.hasSignBefore_or_isLongGap
     have h_prev_thin : ¬T (i.stepBack 1) := mt (h_cut_thick _) h_not_cut
     have h_thick : T i := by
       by_contra h_thin
-      exact h_not_cut (h_cut_thin_succ _ (by rwa [i.letterFrob_stepBack_succ 0]))
+      simp_all
     -- As that letter is not a cut, `0 < G ≤ s (i.stepBack 1) ≤ b / p - 7 K`.
     have hβ_prev : β (i.stepBack 1) = G := hβ_thin _ h_prev_thin
-    have hG_le : G + 7 * K ≤ b / p := by grind [hs_le (i.stepBack 1)]
+    have hG_le : G + 7 * K ≤ b / p := by grind
     have h_shift : s (i.stepBack 2) = 0 := hs_thin_succ _ (by rwa [i.letterFrob_stepBack_succ 1])
     exact .inr (Letter.isLongGap_two_zero hk hp (hβ_thick i h_thick) hβ_prev h_shift h_sign
       hG_le hbK hW hWK)
@@ -1021,8 +1010,7 @@ lemma SidePairing.isScaledCupCoboundary_any_pattern {T : k.Letter → Prop} [Dec
   have h_shift (i : k.Letter) : s i + W ≤ p * K := by
     have hK_seven : 7 * K ≤ p * K := Nat.mul_le_mul_right K hp
     have h_div_lt : b / p < p * K := Nat.div_lt_of_lt_mul (by lia)
-    calc s i + W ≤ b / p - 7 * K + K := Nat.add_le_add (hs_le i) hWK
-      _ ≤ p * K := by omega
+    grind
   -- A cut with a thin successor has shift `0`; one whose successor is a b-letter has
   -- `s₀ ≤ s i + 19 K`.
   have h_killing (i : k.Letter) (hi : s i < β i) : i.IsKillingCut s β W 1 (G + W) s₀ κ :=
@@ -1031,10 +1019,10 @@ lemma SidePairing.isScaledCupCoboundary_any_pattern {T : k.Letter → Prop} [Dec
   -- Thick letters are cuts, and so are the letters with a thin successor.
   have h_cut_thick (i : k.Letter) (hi : T i) : s i < β i :=
     calc s i ≤ b / p := (hs_le i).trans (Nat.sub_le _ _)
-      _ < b := Nat.div_lt_self (hG_pos.trans_le hGb) (by omega)
+      _ < b := Nat.div_lt_self (hG_pos.trans_le hGb) (by lia)
       _ = β i := (hβ_thick i hi).symm
   have h_cut_thin_succ (i : k.Letter) (hi : ¬T (k.letterFrob i)) : s i < β i :=
-    calc s i < G := by rwa [hs_thin_succ i hi]
+    calc s i < G := by simp_all
       _ ≤ β i := by grind
   have h_cut_before (i : k.Letter) :
       ∃ l ∈ Set.Ioc 0 (2 * 1 + 1), s (i.stepBack l) < β (i.stepBack l) :=
@@ -1045,7 +1033,7 @@ lemma SidePairing.isScaledCupCoboundary_any_pattern {T : k.Letter → Prop} [Dec
     ⟨0, h_nearest.hasSignBefore_or_isLongGap_of_two_sizes hk hp hβ_thick hβ_thin hs_le hs_thin_succ
       h_cut_thick h_cut_thin_succ hG_pos hbK hW hWK⟩
   -- Substituting X into 13κ gives the stated bound on H.
-  have h_exponent : 13 * κ ≤ H := by dsimp only [κ, X]; omega
+  have h_exponent : 13 * κ ≤ H := by grind
   exact h.isScaledCupCoboundary_of_cut_windows hη hW hU hU' h_sizes h_shift h_killing h_cut_before
     h_gap h_exponent c c'
 

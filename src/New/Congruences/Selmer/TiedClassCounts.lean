@@ -61,7 +61,7 @@ theorem exists_isTiedPrimes_length_classes_le [Fintype ι] {M N : ℕ} {V : ι �
     exists_isTiedPrimes_length_tiedSelmer_le T hϖ h_room hV hN he hJ
   refine ⟨J', x', hJ', h_card, fun i ↦ ?_⟩
   rw [← (T i).length_tiedSelmer_eq_length_map_π₁ he hJ' (fun g ↦ (hV i g).1) subset_rfl]
-  exact h_len i
+  simp_all
 
 /-- `New.Selmer.exists_isTiedPrimes_card_le_and_length_le` for classes. Let `g₀` be inertial at a
 place of `S₀` prime to `ℓ`, let the residue field of `O` be large, and let `W` be a neighbourhood of
@@ -86,7 +86,7 @@ theorem exists_isTiedPrimes_card_le_and_length_classes_le [Finite ι]
   obtain ⟨P₀, J, x, hJ, h_card, h_len⟩ := h N hN
   refine ⟨P₀, J, x, hJ, h_card, fun i ↦ ?_⟩
   rw [← (T i).length_tiedSelmer_eq_length_map_π₁ dvd_rfl hJ (fun _ h ↦ h) subset_rfl]
-  exact h_len i
+  simp_all
 
 namespace SelmerDatum
 

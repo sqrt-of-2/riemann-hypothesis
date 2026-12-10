@@ -128,7 +128,7 @@ lemma IsFillingData.norm_floorForm_div_massRatio_le (hF : S.IsFillingData T F)
       (.ofReal √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) * (denomIndex P.integers ξ : ℝ≥0∞)⁻¹ ^ 6 *
         (2 / P.modulus F.levelUnit) ^ 𝔰.n ^ 6 *
           .ofReal (finHeadWeight (𝔰.n ^ 6) j p * finHeadWeight (𝔰.n ^ 6) j q)) :=
-    enorm_floorForm_le (ξ := hξ.unit) Z (𝔰.k - 𝔰.n ^ 7) hj (by omega) pow_four_le hω
+    enorm_floorForm_le (ξ := hξ.unit) Z (𝔰.k - 𝔰.n ^ 7) hj (by lia) pow_four_le hω
   -- `frequencyDecay` keeps only the third power of the index of the denominator
   have h_cube : (denomIndex P.integers ξ : ℝ≥0∞)⁻¹ ^ 6 ≤ (denomIndex P.integers ξ : ℝ≥0∞)⁻¹ ^ 3 :=
     pow_le_pow_right_of_le_one' (by simp [Nat.one_le_iff_ne_zero, denomIndex_ne_zero]) (by norm_num)
@@ -290,10 +290,10 @@ lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmis
     split_ifs with hj'
     case' pos =>
       obtain ⟨h_int, h_eq⟩ := hF.gauge.integral_psi_mul_floorForm_succ (p := p) (q := q)
-        (isCut_besselVector Z) ⟨j, hj'⟩ 1 ξ (hF.lintegral_formMajorant_ne_top Z 0 hj (by omega))
+        (isCut_besselVector Z) ⟨j, hj'⟩ 1 ξ (hF.lintegral_formMajorant_ne_top Z 0 hj (by lia))
       simp only [one_mul] at h_int h_eq
     case' neg =>
-      obtain rfl : j = 𝔰.ϱ := by omega
+      obtain rfl : j = 𝔰.ϱ := by lia
       obtain ⟨h_int, h_eq⟩ := integral_lastEntryDensity Z p q piNAt_mul_star ξ
     all_goals
       rw [h_eq]
@@ -304,7 +304,7 @@ lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmis
     exact .smul (α := ℂ) (hF.posSemidef_lastEntryDensity Z a t ha) (by positivity)
   case continuous =>
     simpa [Function.uncurry_def] using (continuous_lastEntryDensity Z piNAt_mul_star).div_const _
-  case bottom => simpa only [ite_eq_left zero_le] using (h_floor_zero p q).2
+  case bottom => simp_all
   case off_diagonal =>
     -- the second case of `norm_floorForm_div_massRatio_le`
     rw [ite_eq_left (Nat.succ_le_of_lt hj)]

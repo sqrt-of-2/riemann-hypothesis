@@ -236,7 +236,7 @@ lemma IsChar.mem_virtualChars (hχ : IsChar χ) : χ ∈ virtualChars S G := sub
 
 lemma IsChar.isClassFunction (hχ : IsChar χ) : IsClassFunction χ := by
   obtain ⟨V, rfl⟩ := hχ
-  exact V.char_conj
+  simp
 
 lemma IsIrreducibleChar.isChar (hχ : IsIrreducibleChar χ) : IsChar χ :=
   hχ.imp fun _ h ↦ h.2
@@ -256,7 +256,7 @@ include hχ
 
 lemma apply_inv (g : G) : χ g⁻¹ = conj (χ g) := by
   obtain ⟨V, rfl⟩ := hχ
-  exact (V.conj_char g).symm
+  simp
 
 /-- The values of a character of a finite group are algebraic integers. -/
 lemma isIntegral (g : G) : IsIntegral ℤ (χ g) := by
@@ -311,8 +311,8 @@ lemma isClassFunction_of_mem_virtualChars (hf : f ∈ virtualChars S G) : IsClas
   induction hf using span_induction with
   | mem χ hχ => exact IsChar.isClassFunction hχ
   | zero => simp
-  | add χ ψ _ _ hχ hψ => exact fun g x ↦ by simp [hχ g x, hψ g x]
-  | smul a χ _ hχ => exact fun g x ↦ by simp [hχ g x]
+  | add χ ψ _ _ hχ hψ => simp_all
+  | smul a χ _ hχ => simp_all
 
 end VirtualCharacters
 
@@ -578,12 +578,12 @@ lemma IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast {I : G → ℂ}
   obtain ⟨n, χ, hχ⟩ := exists_isExpansionFamily G
   rw [classInner_eq_sum_of_eq_sum (hχ.eq_sum hI)] at h_inner_ne
   obtain ⟨i, -, hi⟩ := exists_ne_zero_of_sum_ne_zero h_inner_ne
-  obtain ⟨hI_ne, hf_ne⟩ : classInner (χ i) I ≠ 0 ∧ classInner (χ i) f ≠ 0 := by simpa using hi
+  obtain ⟨hI_ne, hf_ne⟩ : classInner (χ i) I ≠ 0 ∧ classInner (χ i) f ≠ 0 := by grind
   have hχ_irr := hχ.isIrreducibleChar i
   obtain ⟨m, hm⟩ := h_int (χ i) hχ_irr.isChar hI_ne (hχ_irr.mul_classInner_translate hI)
   obtain rfl : f = χ i := eq_of_eq_sum_of_classInner_eq_intCast (hχ.eq_sum hf) h_norm h_re
-    hχ_irr.re_apply_one_pos hm (by simpa [hm] using hf_ne)
-  exact hχ_irr
+    hχ_irr.re_apply_one_pos hm (by simp_all)
+  grind
 
 variable {Z} in
 /-- Let `f` be a class function on a finite group `G`. If the inner product of every character with
@@ -623,8 +623,7 @@ lemma IsClassFunction.exists_eq_mul_groupAlgElem_mul (hf : IsClassFunction f) (a
     have ha_zero : e a i = 0 := by
       have h := ha (.of (TauCeti.blockRepresentation e i)) (by
         simp [TauCeti.asAlgebraHom_blockRepresentation, TauCeti.blockAlgHom_apply, hc, hi])
-      simpa [TauCeti.asAlgebraHom_blockRepresentation, TauCeti.blockAlgHom_apply] using
-        congrArg Matrix.toLinAlgEquiv'.symm h
+      simp_all
     simp [ha_zero]
   · simp [hc, hi, algebraMap_eq_smul_one]
 
@@ -659,7 +658,7 @@ lemma IsChar.asAlgebraHom_groupAlgElem_eq_zero {χ : H → ℂ} (hχ : IsChar χ
     TensorProduct.lift (lsmul ℂ (V →ₗ[ℂ] V) ∘ₗ trace ℂ τ ∘ₗ mulRight ℂ (τ.ρ s))
   calc ρ.asAlgebraHom (groupAlgElem fun x : G ↦ τ.character (i x * s))
       = T (∑ u : G, τ.ρ (i u) ⊗ₜ[ℂ] ρ u) := by simp [T, FDRep.character, asAlgebraHom_eq_sum]
-    _ = 0 := by rw [h_tensor, map_zero]
+    _ = 0 := by simp_all
 
 /-- For a character `χ` and finite-dimensional `ρ`, the element `∑ g, conj (χ g) • g` acts as zero
 in `ρ` iff `χ` is orthogonal to the character of `ρ` for the inner product `New.classInner`. -/
@@ -716,8 +715,8 @@ lemma New.IsCentralProj.exists_character_eq_and_finrank_le_card (h : IsCentralPr
     h.one_sub.isChar_card_mul_coeff
   have h_sum : (Module.finrank ℂ V + Module.finrank ℂ W : ℂ) = Nat.card G :=
     calc
-      _ = V.character 1 + W.character 1 := by rw [FDRep.char_one, FDRep.char_one]
-      _ = Nat.card G * (e.coeff 1 + (1 - e).coeff 1) := by rw [hV, hW, mul_add]
+      _ = V.character 1 + W.character 1 := by simp
+      _ = Nat.card G * (e.coeff 1 + (1 - e).coeff 1) := by grind
       _ = Nat.card G := by simp
   exact ⟨V, hV, Nat.le.intro (mod_cast h_sum)⟩
 
@@ -727,7 +726,7 @@ lemma New.IsCentralProj.norm_coeff_le_one (h : IsCentralProj e) (g : G) : ‖e.c
   refine le_of_mul_le_mul_left (a := (Nat.card G : ℝ)) ?_ (Nat.cast_pos.2 Nat.card_pos)
   calc (Nat.card G : ℝ) * ‖e.coeff g‖ = ‖V.character g‖ := by simp [hV]
     _ ≤ ‖V.character 1‖ := IsChar.norm_apply_le ⟨V, rfl⟩ g
-    _ ≤ Nat.card G * 1 := by simpa [FDRep.char_one] using h_dim
+    _ ≤ Nat.card G * 1 := by simp_all
 
 end ProjectionCharacter
 

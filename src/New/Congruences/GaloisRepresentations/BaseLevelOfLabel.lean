@@ -134,13 +134,11 @@ private lemma reduceAt_mul_inclMatrix_ofSplitPlace {i : O.ChosenIndex}
   · rw [h_red_same, Pi.mulSingle_eq_same, ← h_block, mul_inclMatrix]
     -- The columns of `reduceGL k` in `O.incl` vanish outside the block `g`, by `h_parab`.
     exact (eq_inclMatrix_mul_iff _).2 fun a ha b ↦ h_parab (by
-      simp only [mem_range, EmbeddingLike.apply_eq_iff_eq, exists_eq, ↓reduceIte,
-        Fin.isValue, id_eq, ha, zero_lt_one])
+      simp_all)
   · have hne : (Sum.inl j : O.ChosenIndex ⊕ O.TwistIndex) ≠ .inl i := by
       simp only [ne_eq, Sum.inl.injEq, hj, not_false_eq_true]
     have h_red : stdLevel.reduceAt (O.chosenPlace j) c = 1 := h_red_ne (.inl j) hne
-    rw [h_red, Pi.mulSingle_eq_of_ne hj]
-    simp only [Units.val_one, Matrix.one_mul, Matrix.mul_one]
+    simp_all
 
 omit [DecidableEq n] in
 open scoped Classical in
@@ -159,12 +157,11 @@ private lemma prod_tamePart_inv_det_sum_mulSingle (i : O.ChosenIndex)
       (Pi.mulSingle (M := fun l ↦ GL r (ResField (O.chosenPlace l))) i g j).val.det) =
       (O.tamePart (O.chosenPlace i))⁻¹ g.val.det := by
     rw [Fintype.prod_eq_single i]
-    · rw [Pi.mulSingle_eq_same]
-    · intro j hj
-      rw [Pi.mulSingle_eq_of_ne hj, Units.val_one, Matrix.det_one, map_one]
+    · simp
+    · simp_all
   have h_r : (∏ j : O.TwistIndex,
       (O.tamePart (O.twistPlace j))⁻¹ (1 : GL r (ResField (O.twistPlace j))).val.det) = 1 :=
-    Finset.prod_eq_one fun j _ ↦ by rw [Units.val_one, Matrix.det_one, map_one]
+    Finset.prod_eq_one fun j _ ↦ by simp
   exact (congrArg₂ (· * ·) h_l h_r).trans (mul_one _)
 
 open scoped Classical in
@@ -363,8 +360,7 @@ lemma isRepOfType_normalizedRep {ϑ : D.Twist}
   have h_rank : ((O.rankDiff - 1 : ℕ) : ℤ) + (2 * 0 - -Fintype.card r) =
       (Fintype.card n - 1 : ℕ) := by
     have := O.rank_lt
-    dsimp only [DescentPair.rankDiff]
-    omega
+    grind
   -- The tame part of the twist is trivial, so the roots of the labels are not scaled.
   unfold normalizedJumps normalizedRep normalizingAvatar
   simpa only [inv_one, Pi.one_apply, map_one, Units.val_one, scaleRoots_one] using
@@ -385,8 +381,7 @@ lemma apply_ofSplitPlace_eq_formTranslation
       (stdSpace D.E n).formTranslation (O.columnCount, O.detExp)
         (ofSplitPlace (O.apart.star_ne j j) k) :=
   hπ _ (supportedOn_mono (by
-    simp only [singleton_subset_iff, mem_range,
-      exists_apply_eq_apply]) (ofSplitPlace_mem_supportedOn _ k))
+    grind) (ofSplitPlace_mem_supportedOn _ k))
 
 open scoped Classical
 
@@ -446,8 +441,7 @@ lemma hasTwistParahoricType_levelSpace
     ![1, (O.tamePart (O.placeAt (.inr i)))⁻¹] fun _ : GL Empty (ResField (O.placeAt (.inr i))) ↦
       u.val.val
   refine ⟨by
-      simp only [Nat.reduceAdd, mem_range, Fin.isValue, ite_eq_iff, Fin.reduceEq, and_false,
-        not_exists, one_ne_zero, or_self, false_iff, IsEmpty.forall_iff, implies_true, β],
+      grind,
     fun k _ hk _ ↦ ?_⟩
   -- The reduction of `k` lies in `descentResidueLevel`, so `k` acts by the value of
   -- `O.residueLevelChar`.
@@ -472,8 +466,7 @@ lemma hasTwistParahoricType_levelSpace
   have h_det : ((reduceGL k).val.submatrix O.incl O.incl).det =
       (blockHom β 2 ⟨reduceGL k, hk⟩).val.det :=
     det_submatrix_equiv_self (O.incl.toEquivRange.trans (.subtypeEquivProp (by
-      simp only [mem_range, Fin.isValue, ite_eq_left_iff, not_exists, Fin.reduceEq, imp_false,
-        not_forall, Decidable.not_not, β])))
+      grind)))
       (blockHom β 2 ⟨reduceGL k, hk⟩).val
   simp only [h_det, Fin.isValue, SetLike.val_smul, Nat.reduceAdd, GeneralLinearGroup.val_det_apply,
     Fin.prod_univ_two, cons_val_zero, Fin.succ_zero_eq_one, isUnit_iff_ne_zero, ne_eq,
@@ -498,10 +491,8 @@ lemma toSmoothForm_mem_levelSpace_repOff {m : ℕ}
       have hw_places : w ∈ O.places := hw
       simp only [hB, Set.conjClosure, Set.mem_union, Set.mem_compl_iff, Set.mem_preimage,
         Finset.mem_coe, Set.mem_toFinset, not_or, star_star] at hw'
-      rcases hw' with h | h
-      · exact h.1 hw_places
-      · exact h.2 hw_places
-    · rfl
+      simp_all
+    · simp
   rw [MonoidHom.one_apply, one_smul]
   exact y.algFormRep_eq_self_of_mem
     (inf_trivialOn_le_levelOf ⟨componentOn_mem_stdLevel (levelOf_le_stdLevel k.property), h_triv⟩)

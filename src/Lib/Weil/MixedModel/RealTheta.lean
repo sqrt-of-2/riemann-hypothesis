@@ -91,9 +91,7 @@ lemma dataInner_integrated :
       (0 : NumberField.InfinitePlace E × n → ℂ) IsVacuum.vacElem
     rw [Rep.rho_zero_apply, IsVacuum.vacElem_apply] at h0
     exact h0.trans (IsVacuum.apply_zero (H := realHeisenberg (realSigns E s)))
-  have h_proj : V.dataInner (V.projReal f) (V.projReal f') = IsVacuum.modelInner (r f) (r f') :=
-    (h_product Fock.vacVector Fock.vacVector).trans (by rw [h_vac, one_mul])
-  rw [h_product, h_proj]
+  simp_all
 
 /-- For `v` in the Fock space and `f` in 𝒮(V), `θ(v ⊗ f) = ∫ v(y) f(realVec y) dy`, where
 `v ⊗ f = ∫ v(y) ϱ(y)f dy` is `New.Space.integrated` and `f(x) = θ(ϱ(x)f)`. Here `y` runs over
@@ -104,7 +102,7 @@ lemma theta_integrated :
     V.θ (V.integrated v f) = ∫ y : NumberField.InfinitePlace E × n → ℂ,
       v y * f (realVec y) ∂normalizedVolume (NumberField.InfinitePlace E × n) := by
   rw [map_integrated_eq_integral_realVec]
-  simp only [theta_rho, smul_eq_mul]
+  simp
 
 end RealData
 
@@ -153,7 +151,7 @@ lemma eq_zero_of_apply_realVec_eq_zero
     have hy0 : (fun i : n ↦ ((0 : NumberField.InfinitePlace E → ℂ), (y i).2)) = 0 :=
       funext fun i ↦ Prod.ext rfl (hy i)
     rw [← realVec_realCoord_add y, hy0, add_zero]
-    exact h_vanish (realCoord y)
+    simp_all
   -- At `V.x⁻¹ • emb a`, adding the vector of the rational `-(a i).2` removes the finite part.
   have h_on_range (a : n → (NumberField.InfinitePlace E → ℂ) × E) : f (V.x⁻¹ • emb a) = 0 := by
     have h_finite (i : n) : ((V.vecAtPoint (-snd ∘ a) + V.x⁻¹ • emb a) i).2 = 0 := by
@@ -163,7 +161,7 @@ lemma eq_zero_of_apply_realVec_eq_zero
       rw [snd_mul, Pi.add_apply, snd_add]
       change (V.x⁻¹.val i j).2 *
         (algebraMap E (𝔸f E) (-(a j).2) + algebraMap E (𝔸f E) (a j).2) = 0
-      rw [(algebraMap E (𝔸f E)).map_neg, neg_add_cancel, mul_zero]
+      simp
     rw [← V.apply_vecAtPoint_add f (-snd ∘ a), h_real _ h_finite, mul_zero]
   have hf_cont : Continuous fun z : n → 𝔸 E ↦ f (V.x⁻¹ • z) :=
     V.rawTheta.cont.comp
@@ -172,8 +170,7 @@ lemma eq_zero_of_apply_realVec_eq_zero
     congrFun (h_dense.equalizer hf_cont continuous_const (funext h_on_range)) z
   refine V.data_ext fun x ↦ ?_
   obtain ⟨z, rfl⟩ := MulAction.surjective V.x⁻¹ x
-  rw [Space.zero_apply]
-  exact h_translate z
+  simp_all
 
 /-- If all signs are +1 and inserting the Gaussian as real vector fixes f, then
 Θ_f(y) = ∫ exp(∑_p y_p conj w_p) exp(−|w|²/2) f(w) dw, over real vectors w with Lebesgue
@@ -204,11 +201,7 @@ lemma entireTheta_eq_integral (hs : s = 1) (h_projReal : V.projReal f = f)
     rfl
   have h_ne : realVac y ≠ 0 := exp_ne_zero _
   rw [entireTheta, h_value, ← integral_div]
-  congr 1
-  funext w
-  rw [h_translate w, show realVac w * realVac y * exp (∑ p, y p * conj (w p)) * f (realVec w) =
-      realVac y * (exp (∑ p, y p * conj (w p)) * (realVac w * f (realVec w))) by ring,
-    mul_div_cancel_left₀ _ h_ne]
+  grind
 
 /-- Suppose all signs `s` are +1 and `f` is fixed by the real vacuum projection
 `f ↦ ∫ exp(−|y|²/2) ϱ(y)f dy` (`projReal`). Then `Θ_f(y) = θ(ϱ(y)f)·exp(|y|²/2)` is complex
@@ -312,12 +305,12 @@ lemma realVec_realMatrix_mulVec (y : InfinitePlace E × p → ℂ) :
     change scale * (realMatrix A *ᵥ y) (w, i) = evalInf w ((A *ᵥ realVec y) i)
     have h_scale : evalInf w ∘ realVec y = scale • (fun j : p ↦ y (w, j)) := rfl
     rw [realMatrix_mulVec_apply, (evalInf w).map_mulVec, h_scale, mulVec_smul]
-    rfl
+    simp
   · let evalFinite := RingHom.snd (InfinitePlace E → ℂ) (𝔸f E)
     change (0 : 𝔸f E) = evalFinite ((A *ᵥ realVec y) i)
     have h_zero : evalFinite ∘ realVec y = 0 := rfl
     rw [evalFinite.map_mulVec, h_zero, mulVec_zero]
-    rfl
+    simp
 
 omit [WeilData E] [DecidableEq n] [Fintype p] in
 /-- If `A` has orthonormal columns at the infinite places (and integral finite entries), then
@@ -411,17 +404,15 @@ lemma isMixedLaw_comp_rho
       (adelicHeisenberg E s).β (D.kAdelic *ᵥ u) v =
         (adelicHeisenberg E 1).β u (D.lCoord *ᵥ v) := by
     rw [D.beta_eq_coords]
-    simp only [mulVec_mulVec, D.coord_mul_frame, one_mulVec, zero_mulVec,
-      beta_zero_left, mul_one]
+    simp
   have h_beta_i (u : n₀ → 𝔸 E) (v : p → 𝔸 E) :
       (adelicHeisenberg E s).β (D.iAdelic *ᵥ u) (D.lAdelic *ᵥ v) = 1 := by
     rw [D.beta_eq_coords]
-    simp only [mulVec_mulVec, D.coord_mul_frame, one_mulVec, zero_mulVec,
-      beta_zero_left, beta_zero_right, mul_one]
+    simp
   have h_vec :
       D.kAdelic *ᵥ (-b) + D.lAdelic *ᵥ x + y = D.iAdelic *ᵥ w + D.lAdelic *ᵥ (x + a) := by
     rw [h_split, mulVec_neg, mulVec_add]
-    abel
+    grind
   simp only [ContinuousLinearMap.comp_apply]
   rw [← hk (-b), ← hi w, V.heisenbergRep.mul, V.heisenbergRep.mul, V.heisenbergRep.mul,
     L.map_smul, L.map_smul, L.map_smul, h_beta_k, mulVec_mulVec, D.lCoord_mul_lAdelic, one_mulVec,
@@ -448,13 +439,11 @@ lemma integral_beta_mul_realVac {ι : Type*} [Fintype ι] [DecidableEq ι] (x c 
       simp only [realHeisenberg, signMatrix, Pi.one_apply, Units.val_one, Int.cast_one,
         diagonal_one, one_mulVec]
     simp only [h_β, realVac, ← exp_add]
-    congr 1
-    ring
+    grind
   -- The parallelogram identity |c|² + |2x + c|² = 2|x|² + 2|x + c|².
   have h_parallelogram : realVac c * realVac y = exp (-(star x ⬝ᵥ x)) * realVac (x + c) ^ 2 := by
     simp only [hy, realVac, sq, ← exp_add, star_add, add_dotProduct, dotProduct_add]
-    congr 1
-    ring
+    grind
   simp_rw [h_square, integral_const_mul, h_gauss, h_parallelogram, mul_assoc]
 
 /-- Let `g` be adapted to `t`, and let `S` be a bounded linear map from `𝒮 V` to a Banach space.

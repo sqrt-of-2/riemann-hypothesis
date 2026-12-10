@@ -47,7 +47,7 @@ private lemma Nat.eq_of_pow_sub_one_mul_eq_mul_pow {R l c : ℕ} (hl : 1 < l)
   have h_pow : (R : ℚ) ^ (l - 1) = (l : ℚ) ^ (l - 1) := by
     refine mul_right_cancel₀ (b := (l * c ^ l : ℚ))
       (mul_ne_zero (left_ne_zero_of_mul hlc) (pow_ne_zero l (right_ne_zero_of_mul hlc))) ?_
-    rw [h, mul_pow, ← mul_assoc, pow_sub_one_mul (by omega)]
+    rw [h, mul_pow, ← mul_assoc, pow_sub_one_mul (by lia)]
   exact Nat.pow_left_injective (Nat.sub_ne_zero_of_lt hl) (by exact_mod_cast h_pow)
 
 namespace New.IsLocalGalois
@@ -95,7 +95,7 @@ lemma mem_zmultiples_of_index_prime [V.Normal] {β x : (unitsModule Γ).H2} (h_p
     have tate := tate_index_formula_norm l (finrank_fixedFieldOf (QZChar.ker ψ)) ⊤ ⊤
       (comap_top _).symm (fun _ _ _ ↦ mem_top _) (fun _ _ ↦ ⟨1, mem_top _⟩) qk_ne
     rw [qK_eq, qk_eq, relIndex_top_right] at tate
-    exact Nat.eq_of_pow_sub_one_mul_eq_mul_pow h_prime.one_lt (by rwa [← qk_eq]) tate
+    exact Nat.eq_of_pow_sub_one_mul_eq_mul_pow h_prime.one_lt (by simp_all) tate
   -- So `z` is a power `y ^ m` modulo `N`, and applying `f` gives `(ψ, z) = m • (ψ, y)`.
   obtain ⟨m, hm⟩ : ∃ m : ℤ, (y : kˣ ⧸ N) ^ m = z := mem_zpowers_of_prime_card card_eq
     fun hy ↦ hβ_ne <| ofAdd_eq_one.mp ((congrArg f hy).trans f.map_one)
@@ -119,11 +119,11 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
   let β' : ((unitsModule Γ).restrictTo U).H2 := V'.index • (unitsModule Γ).resH2 U β
   -- `β` restricted to `U` is split by `V_U`, and then by `V'` inside `W`.
   have hβ_U : ((unitsModule Γ).restrictTo U).resH2 V_U ((unitsModule Γ).resH2 U β) = 0 :=
-    resH2_subgroupOf_eq_zero_symm (by rw [hβ, map_zero])
+    resH2_subgroupOf_eq_zero_symm (by simp_all)
   have dies : ((unitsModule Γ).restrictTo U).resH2 W β' = 0 := by
     dsimp only [β']
     rw [map_nsmul]
-    exact index_smul_eq_zero_of_resH2 V' (resH2_subgroupOf_eq_zero_symm (by rw [hβ_U, map_zero]))
+    exact index_smul_eq_zero_of_resH2 V' (resH2_subgroupOf_eq_zero_symm (by simp_all))
   have index_eq : V.index = V'.index * U.index * W.index := by
     -- `V'.index` is by definition the relative index of `V` (inside `U`) in `W`.
     change V.index = ((V : Subgroup Γ).subgroupOf U).relIndex W * U.index * W.index
@@ -134,7 +134,7 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
     intro hβ'_zero
     have h_kill : (V'.index * U.index) • β = 0 := by
       rw [mul_nsmul]
-      exact index_smul_eq_zero_of_resH2 U (by rwa [map_nsmul])
+      exact index_smul_eq_zero_of_resH2 U (by grind)
     have h_pos : 0 < V'.index * U.index :=
       Nat.pos_of_ne_zero (mul_ne_zero index_ne_zero_of_finite index_ne_zero_of_finite)
     refine Nat.not_dvd_of_pos_of_lt h_pos ?_ (hβ_order _ h_kill)
@@ -145,7 +145,7 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
     mem_zmultiples_of_index_prime W (L := (of_finite U).isLocalGalois) hW_prime dies β'_ne hxs
   refine ⟨s + j • V'.index • β,
     add_mem hs (zsmul_mem (nsmul_mem (AddSubgroup.mem_zmultiples β) _) _), ?_⟩
-  rw [← sub_sub, map_sub, ← hj, map_zsmul, map_nsmul, sub_self]
+  grind
 
 /-! ### The class attached to an element of `ℚ/ℤ` -/
 
@@ -361,8 +361,7 @@ lemma classOfInvariant_bijective : Bijective (classOfInvariant Γ k A) := by
     rwa [← hr, ← addOrderOf_injective (classOfInvariant Γ k A)
       isClassOfInvariant_classOfInvariant.left r, addOrderOf_dvd_iff_nsmul_eq_zero]
   -- On `W`, `x (g, h) = x (g, 1) = g • x (1, 1)` is the coboundary of the constant `x (1, 1)`.
-  have x_g_one (g : Γ) : x (g, 1) = unitsRep g (x (1, 1)) - x (1, 1) + x (1, 1) := by
-    simpa using x_cocycle g 1 1
+  have x_g_one (g : Γ) : x (g, 1) = unitsRep g (x (1, 1)) - x (1, 1) + x (1, 1) := by grind
   have x_split : (unitsModule Γ).resH2 W.toOpenSubgroup ⟦⟨x, x_cont, x_cocycle⟩⟧ = 0 :=
     (Submodule.ker_mkQ _).ge ⟨fun _ ↦ x (1, 1), continuous_const, fun g h ↦
       (hW h h.property g).trans (x_g_one g)⟩

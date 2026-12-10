@@ -222,7 +222,7 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
       pow_eq_zero_iff, mul_eq_zero, exp_ne_zero, or_self, sqrt_eq_zero',
       false_or, not_or, not_le, Nat.cast_pos, pos, pow_pos, and_self, log_mul, log_pow,
       Nat.cast_ofNat, log_exp, Nat.cast_add, log_sqrt, Nat.cast_one]
-    exact h_scale
+    simp_all
   simp only [CanonicallyOrderedAdd.prod_pos, toAutChar_one_and_toTwist_one_and_Q_one,
     notMem_empty, FinPlace.q_bounds, implies_true, mul_pos_iff_of_pos_left, pos]
 
@@ -394,7 +394,7 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (i : D.RowChoice)
   rw [← modKernelBilin_stackedDetProdCoords_equivariant j i Ψ Γ γ' g h c H h_rows,
     ← weylGauge_embFin,
     Representation.self_inv_apply, weylGauge_le_one_iff _ hγ']
-  exact h_int _ hΓ _ hγ' Y' hY'
+  simp_all
 
 /-- Let `ϑ` be a tame character with set of places Q, let ϖ be the product of the chosen places, and
 let `u`, `x` be matrices modulo ϖ² and ϖ²Q. The datum `addedDatum ϑ j u x` is `0` or a sum, over
@@ -687,7 +687,7 @@ lemma exists_star_leftSideSeries_eq_classSum :
         stdClassSum (stdLevel D.E (Fin D.m)) fun v : Gf D.E (Fin D.m) ↦
           k₀ v w * conj k₁ * (c₂ * (H * θ w)) := by
     simp only [leftSideSeries, carrierCoeff, classSum_mul, mul_classSum, h_first, k₀, θ]
-    ac_rfl
+    grind
   -- Class sums of vectors are computed coordinate by coordinate.
   have h_coord {n : Type} [Fintype n] [DecidableEq n]
       (F : Gf D.E n → WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ) :

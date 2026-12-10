@@ -197,12 +197,11 @@ lemma coeff_top_of_isConeSeriesMultiple {ε : n → ℤˣ} {l : HCParam ε} {o a
       have o_anti (i j : n) (h_lt : b j < b i) : o i < o j := ho i j ((lt_iff i j).1 h_lt)
       obtain rfl : w = 1 := Perm.ext fun i ↦ b_inj <| by
         grind [dotProduct_add_gain_le_comp_perm o b o_anti w i, Perm.one_apply]
-      rw [Perm.coe_one, Function.comp_id, Function.comp_id, ite_eq_right hβ] at le
-      lia
+      simp_all
     calc ((D ^ k).coeff.sum fun β d ↦ d * t (-β + b))
         = (D ^ k).coeff (k • δ) * t (-(k • δ) + b) :=
           sum_eq_single (k • δ) (fun β _ hβ ↦ only_top β hβ) (by simp +contextual)
-      _ = 1 := by rw [coeff_top, one_mul, ← hab, add_comm a, neg_add_cancel_left, t_a]
+      _ = 1 := by grind
   · obtain ⟨β, -, hβ⟩ := exists_ne_zero_of_sum_ne_zero hγ
     exact (exists_perm_level_le γ β hβ).imp fun w _ ↦ by lia
 
@@ -212,7 +211,6 @@ lemma prod_compact_mul_prod_noncompact {ε : n → ℤˣ} (l : HCParam ε) :
     l.rootProd Eq * l.rootProd Ne = l.compactForm.rootProd Eq := by
   simp only [rootProd, prod_filter, ← prod_mul_distrib, Pi.one_apply]
   -- Each pair is either compact or noncompact.
-  congr! 2 with a - b
   grind
 
 /-- If `l` has a gap (so that its entries are distinct), then reversing the order of `l` multiplies
@@ -266,8 +264,8 @@ lemma add_smul_lowerCount_lt {ε : n → ℤˣ} {l : HCParam ε} {κ : n → ℤ
   · grw [card_le_univ]
     lia
   · have same_sign (a : n) (ha : l j ≤ l a) (ha' : l a ≤ l i) : ε a = ε i := by
-      grind [gap a i, gap a j, two_κ i, two_κ j]
-    refine add_lt_add_of_lt_of_le (by grind [two_κ i, two_κ j]) ?_
+      grind
+    refine add_lt_add_of_lt_of_le (by grind) ?_
     gcongr 3
     grind
 
@@ -288,7 +286,7 @@ lemma coeff_mul_alternant_of_level_le {ε : n → ℤˣ} {o κ : n → ℤ} {h m
     have gain : o ⬝ᵥ κ + |κ i - κ (v i)| ≤ o ⬝ᵥ κ ∘ v :=
       dotProduct_add_gain_le_comp_perm o κ ho v i
     rw [hv, dotProduct_add, dotProduct_neg] at gain
-    linarith [level β hβ, gap i (v i) (Ne.symm ne)]
+    grind
   simp only [coeff_mul_apply_left, alternant_apply, Finsupp.sum]
   refine sum_congr rfl fun β hβ ↦ congrArg _ (sum_congr rfl fun v _ ↦ if_congr ?_ rfl rfl)
   simpa using fixes β (Finsupp.mem_support_iff.1 hβ) v
@@ -323,7 +321,7 @@ omit [DecidableEq n] in
 lemma lowerCount_neg_compactForm_lt (l : HCParam ε) {i j : n} (h_lt : l j < l i) :
     (-l).compactForm.lowerCount Eq i < (-l).compactForm.lowerCount Eq j := by
   have h_ssubset : ({a : n | l i < l a} : Finset n) ⊂ ({a : n | l j < l a} : Finset n) :=
-    (ssubset_iff_of_subset (by grind)).2 ⟨i, by simpa using h_lt, by simp⟩
+    (ssubset_iff_of_subset (by grind)).2 ⟨i, by grind, by simp⟩
   simpa [lowerCount] using card_lt_card h_ssubset
 
 /-- The exponent `κ` of the numerator in Weyl's character formula for the compact form of `l`. It
@@ -387,11 +385,11 @@ lemma coeff_pow_mul_alternant_one_of_level_le [Nonempty n] {l : HCParam ε}
   set κ : n → ℤ := numeratorExponent l
   have two_κ (a : n) : l a + card n - 1 = 2 * κ a := two_mul_numeratorExponent hgap a
   have gap_κ (i j : n) (ne : ε i ≠ ε j) : h ≤ |κ i - κ j| := by
-    have double : |l i - l j| = 2 * |κ i - κ j| := by grind [two_κ i, two_κ j]
+    have : |l i - l j| = 2 * |κ i - κ j| := by grind
     linarith [hgap.gap i j ne]
   have level_anti (i j : n) (lt : κ j < κ i) :
       (-l).compactForm.lowerCount Eq i < (-l).compactForm.lowerCount Eq j :=
-    lowerCount_neg_compactForm_lt l (by linarith [two_κ i, two_κ j])
+    lowerCount_neg_compactForm_lt l (by grind)
   refine coeff_mul_alternant_of_level_le level_anti gap_κ (fun β hβ ↦ ?_) γ hγ
   -- The compact form has no noncompact roots, so the case `r = Ne` of
   -- `level_add_lt_of_coeff_ne_zero` bounds the exponents of `D ^ N`.

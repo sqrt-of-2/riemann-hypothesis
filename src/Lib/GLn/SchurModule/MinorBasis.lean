@@ -345,17 +345,10 @@ private lemma columnOrder_lt_of_forall_add_ite_eq {γ n : ℕ →₀ ℕ} {i : �
     (h_eq : ∀ a : ℕ, (if i + 1 = a then n i else 0) + ((if i = a then n (i + 1) else 0) + n a) =
       (if i + 1 = a then γ i else 0) + ((if i = a then γ (i + 1) else 0) + γ a))
     (h_le : n i ≤ γ i) (h_ne : n ≠ γ) : γ ≺[columnOrder] n := by
-  have h_sum : n (i + 1) + n i = γ (i + 1) + γ i := by simpa using h_eq i
-  have h_off (a : ℕ) (ha : a ≠ i) (ha' : a ≠ i + 1) : n a = γ a := by
-    simpa [Ne.symm ha, Ne.symm ha'] using h_eq a
+  have : n (i + 1) + n i = γ (i + 1) + γ i := by grind
+  have h_off (a : ℕ) (ha : a ≠ i) (ha' : a ≠ i + 1) : n a = γ a := by grind
   -- `n i = γ i` would force `n = γ`, so `n i < γ i` and hence `γ (i + 1) < n (i + 1)`.
-  have h_lt_i : n i < γ i := by
-    refine h_le.lt_of_ne fun h_eq_i ↦ h_ne (Finsupp.ext fun a ↦ ?_)
-    rcases eq_or_ne a i with rfl | ha
-    · exact h_eq_i
-    rcases eq_or_ne a (i + 1) with rfl | ha'
-    · lia
-    exact h_off a ha ha'
+  have : n i < γ i := by grind
   have h_lt_succ : γ (i + 1) < n (i + 1) := by lia
   exact columnOrder_lt_of_eq_above (i + 1) n (fun a ha ↦ (h_off a (by lia) (by lia)).symm) h_lt_succ
 
@@ -717,7 +710,7 @@ lemma nabla_le_span_of_hasLeadingTerm {c : m → Φ} {l : Φ × ℕ →₀ ℕ}
       ⟨columnOrder.degree (rowExpansion y f), degree_rowExpansion_mem_interlacing hf⟩
     have h_coeff_mem : columnOrder.leadingCoeff (rowExpansion y f) ∈
         nabla R (fun a : {a : m // a ≠ y} ↦ c a) (l' γ) :=
-      HasLeadingTerm.leadingCoeff_mem_nabla (by rwa [← h_weight γ])
+      HasLeadingTerm.leadingCoeff_mem_nabla (by grind)
     obtain ⟨a, ha⟩ : ∃ a : ι γ →₀ R,
         (a.sum fun i r ↦ r • q γ i) = columnOrder.leadingCoeff (rowExpansion y f) :=
       mem_span_range_iff_exists_finsupp.mp (h_span γ h_coeff_mem)
@@ -791,7 +784,7 @@ lemma exists_isStdMinorFamily_of_isEmpty {Φ J m : Type} [Fintype m] [IsEmpty m]
         simpa using mem_nabla.mp hf R 0 0
       have h_prod_zero : ((columnWeight τ h).prod fun (p : Φ × ℕ) (k : ℕ) ↦ (0 : R) ^ k) = 0 := by
         simp [columnWeight, pow_add, ← prod_finsetSum_index, prod_pow_eq_pow_sum, h_sum]
-      have h_r : r = 0 := by rwa [h_prod_zero, zero_mul] at h_semi
+      have h_r : r = 0 := by grind
       simp [h_r]
     · obtain rfl : N = 0 := by simpa using Fintype.card_congr e
       simpa [alternant, columnWeight, univ_eq_empty, Subsingleton.elim _ t, single_apply] using

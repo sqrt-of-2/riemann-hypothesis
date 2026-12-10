@@ -132,7 +132,11 @@ def compatibleRootsOfUnity :
     obtain ⟨ζ, hζ⟩ : ∃ ζ : A, (cyclotomic ℓ A).IsRoot ζ :=
       IsAbsIntegrallyClosed.exists_root _ (cyclotomic.monic ℓ A)
         (by simp [natDegree_cyclotomic, pos])
-    have hζ_pow : ζ ^ ℓ = 1 := isRoot_of_unity_of_root_cyclotomic (by aesop) hζ
+    have hζ_pow : ζ ^ ℓ = 1 := isRoot_of_unity_of_root_cyclotomic (by
+      simp_all only [IsRoot.def, Nat.mem_divisors, dvd_refl, ne_eq, true_and]
+      apply Aesop.BuiltinRules.not_intro
+      intro a
+      simp_all) hζ
     obtain ⟨χ, hχ⟩ :
         ∃ χ : ℚ →+ Additive Aˣ, χ 1 = Additive.ofMul (Units.ofPowEqOne ζ ℓ hζ_pow (ne ℓ)) :=
       exists_compatible_roots _
@@ -184,9 +188,7 @@ variable {C C' : Type _} [Category C] [Category C'] {ℓ : ℕ} {A : Type} [Comm
 private lemma tateModule_apply_inv_mem_rootsOfUnity {c : C} (t : tateModule g c) :
     (t.val (1 / ℓ)).down ∈ rootsOfUnity ℓ ((ringOf g).obj c) := by
   have h_pow : ℓ • t.val (1 / ℓ) = 0 := by
-    calc ℓ • t.val (1 / ℓ) = (ℓ • t.val.comp (.mulRight (ℓ : ℚ)⁻¹)) 1 := by
-          simp only [AddMonoidHom.nsmul_apply, AddMonoidHom.comp_apply,
-            AddMonoidHom.mulRight_apply, one_mul, one_div]
+    calc ℓ • t.val (1 / ℓ) = (ℓ • t.val.comp (.mulRight (ℓ : ℚ)⁻¹)) 1 := by simp
       _ = t.val 1 := by rw [AddMonoidHom.nsmul_comp_mulRight_inv_natCast]
       _ = 0 := t.property
   exact congrArg ULift.down h_pow
@@ -324,7 +326,7 @@ lemma TorsionCoeff.pullbackAlong_tensorPoint_tateAction :
   rw [pullbackAlong_of, show H.map M.functor (tensorPoint (tateGen g) M.functor) 0 M.tateAction =
     Abelian.Ext.mk₀ (𝟙 M.functor) from
       surjInv_eq (isCohomEquiv_tensorPoint_tateGen M.prime_smul_eq_zero M.zariski_descent 0).2 _]
-  rfl
+  simp
 
 /-- The generator ε acts as the identity: for a class y in total Ext(S, M), the Yoneda composite of
 x ↦ x ⊗ ε, y ⊗ 𝕋 and `New.Variety.TorsionCoeff.tateAction` of M is y (𝕋 the Tate module,
@@ -469,11 +471,11 @@ private lemma Theory.exists_mulClass_eq_comp_toZerosCoeff (Θ : Theory g)
         (relFreeAb J.topLocus).map f.down r = 0
     rcases hf with (hs : (kerComplex (J.toZerosCoeff Θ.functor)).X₁.map f.down s = 0) | hb
     · -- s dies along f
-      rw [hs, zero_tmul]
+      simp_all
     · -- J is the unit ideal at b, where the relative chains U vanish
       have h_r : (relFreeAb J.topLocus).map f.down r = 0 :=
         AddSubgroup.mem_bot.mp (relFreeAb.mem_of_mk_mem ⊥ (fun _ ↦ relFreeAb.mk_eq_zero hb) _)
-      rw [h_r, tmul_zero]
+      simp_all
   -- Hence F ⊗ U → F_J ⊗ U is an equivalence for F, and the class (w, then the action) lifts to v.
   have h_eqv : IsCohomEquiv Θ.functor ((kerComplex (J.toZerosCoeff Θ.functor)).map Φ).g :=
     isCohomEquiv_quotient_of_acyclic
@@ -529,7 +531,7 @@ lemma Theory.mulClass_congr_of_eq_on_zeros [HasFlatValues S] [HasFlatValues S'] 
         rw [h_dot, TotalH.comp_assoc]
     _ = TotalH.comp
           (TotalH.map Φ (pullbackAlong a' (y.comp (homClass (J.toZerosCoeff Θ.functor))))) v := by
-        rw [h_pull]
+        simp_all
     _ = pullbackAlong (Φ.map a')
           (TotalH.comp (TotalH.map Φ (y.comp (homClass (J.toZerosCoeff Θ.functor)))) v) := by
         rw [map_comp_assoc, map_homClass]
@@ -685,7 +687,7 @@ lemma affinePt_eq_map (x : B')
   have h_rel : (projLineSetoid B').r (x - 1, 1) (q.down.out.map f f) := by
     simp only [unimodularRow, map_add, map_mul, map_one] at h_ratio
     change (1 + (x - 1) * 1) * f q.down.out.snd = 1 * (1 + f q.down.out.fst * f q.down.out.snd)
-    linear_combination -h_ratio
+    grind
   simpa only [map_eq_mk_map_out] using! congrArg ULift.up (Quotient.sound h_rel)
 
 /-- If `f` sends the first coordinate of the row of `q` to a unit, then the row of the image point
@@ -695,7 +697,7 @@ lemma isUnit_fst_unimodularRow_map (h_unit : IsUnit (f (unimodularRow q).fst)) :
   rw [show f (unimodularRow q).fst = (rowUnit f (FreeAddCommGroup.of q)).down.toMul.val *
       (unimodularRow (projLine.map f q)).fst from congrArg Prod.fst (unimodularRow_map f q)]
     at h_unit
-  exact (IsUnit.mul_iff.mp h_unit).right
+  simp_all
 
 /-- The complement of `(0 : 1)`: the points whose row has a unit as first coordinate. -/
 def affineChart : Subfunctor projLine where
@@ -756,8 +758,7 @@ lemma eq_iff_unimodularRow_fst_mul_snd_eq {p p' : projLine B} :
     p = p' ↔ (unimodularRow p).fst * (unimodularRow p').snd =
       (unimodularRow p).snd * (unimodularRow p').fst := by
   refine ⟨?_, fun h_det ↦ ULift.down_injective (Quotient.out_equiv_out.mp h_det)⟩
-  rintro rfl
-  exact mul_comm _ _
+  grind
 
 end projLine
 
@@ -865,8 +866,7 @@ lemma map_etaClass_eq_zero_of_coboundary (b : freeAb Y ⟶ freeAb (projLineAlong
       s d (Y.map f x) = (cocycle g).extension.X₂.map f (s c x) := by
     refine Prod.ext ?_ (b.naturality_apply f (.of x))
     change -u d (Y.map f x) = (ringOf g ⋙ Gm).map f (-u c x) + (cocycle g).component f (b c (.of x))
-    rw [map_neg, h_coboundary c d f x]
-    abel
+    simp_all
   let b' : freeAb Y ⟶ (cocycle g).extension.X₂ := freeAb.desc s h_nat
   let g_proj : (cocycle g).extension.X₂ ⟶ freeAb (projLineAlong g) := (cocycle g).extension.g
   -- the second coordinate of `b'` is `b`
@@ -880,7 +880,7 @@ lemma map_etaClass_eq_zero_of_coboundary (b : freeAb Y ⟶ freeAb (projLineAlong
     exact (cocycle g).shortExact_extension.comp_extClass_assoc
       ((shortExact_kummerSeq g).extClass : H (cocycle g).extension.X₁ (tateModule g) 1) rfl
   rw [h_lift, H.map_comp]
-  exact (congrArg (H.map (tateModule g) b' 2) h_middle).trans (map_zero _)
+  simp_all
 
 /-- The class `η` pulls back to zero along a map `b` into the affine chart, where the first
 coordinate of the row is a unit. -/
@@ -964,7 +964,7 @@ lemma toTotalH_etaAt (b : freeAb (onePointFunctor C) ⟶ freeAb (projLineAlong g
       (comp (etaTensorClass g M.functor).toTotalH M.tateAction.toTotalH) := by
   rw [comp_of (h := rfl), pullbackAlong_of, etaAt, AddMonoidHom.mk'_apply]
   -- the degrees `2` and `2 + 0` agree by definition
-  rfl
+  simp
 
 /-- The product of a class `y` from `S` to `M` with `M.etaAt b` is the composite of `x ↦ x ⊗ b`,
 `S ⊗ η`, `y ⊗ T` and the action `M.tateAction`. -/
@@ -1031,7 +1031,7 @@ private lemma pullbackAlong_tensorPoint_mulClass {S : AbFunctor C} [HasFlatValue
       pullbackAlong ((abTensor S).map σ) (map (abTensor S) ζ) :=
     map_pullbackAlong
   rw [h_tp, ← pullbackAlong_pullbackAlong, mulClass_apply, mulClass_apply, h_map, comp_assoc]
-  rfl -- `pullbackAlong` is composition with `homClass`
+  simp -- `pullbackAlong` is composition with `homClass`
 
 /-- Let `S` have flat values. If `ξ` pulled back along `ρ` is `η` pulled back along `b`, then the
 product `M.mulClass ξ y` of `y` with `ξ`, pulled back along `x ↦ x ⊗ ρ`, is the product of `y`

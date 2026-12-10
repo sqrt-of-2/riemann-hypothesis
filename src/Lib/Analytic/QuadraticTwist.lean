@@ -181,7 +181,7 @@ variable [NeZero q]
 lemma norm_mul_mollifier_sub_le (hT : 0 < T) (hz : z.re = 2) :
     ‖gaussianMellin j z * χ.LFunction z * mollifier j (χ ·) T z - gaussianMellin j z ^ 2‖ ≤
       9 / T := by
-  have hz_one : 1 < z.re := by norm_num [hz]
+  have hz_one : 1 < z.re := by simp_all
   have hχ (n : ℕ) : ‖χ n‖ ≤ 1 := χ.norm_le_one n
   -- The difference between `Γ_j / L` and `𝓜` is the integral over `u ≤ 1 / T`.
   have h_tail : ‖mollifier j (χ ·) T z - gaussianMellin j z / χ.LFunction z‖ ≤ 3 * T⁻¹ := by
@@ -209,7 +209,7 @@ lemma norm_mul_mollifier_sub_le (hT : 0 < T) (hz : z.re = 2) :
   have hL : χ.LFunction z ≠ 0 :=
     χ.LFunction_ne_zero_of_one_le_re (.inr (ne_of_apply_ne re hz_one.ne')) hz_one.le
   calc _ = ‖gaussianMellin j z * χ.LFunction z *
-        (mollifier j (χ ·) T z - gaussianMellin j z / χ.LFunction z)‖ := congrArg norm (by field)
+        (mollifier j (χ ·) T z - gaussianMellin j z / χ.LFunction z)‖ := congrArg norm (by grind)
     _ ≤ 3 * (3 * T⁻¹) := by grw [norm_mul, h_prod, h_tail]
     _ = 9 / T := by ring
 
@@ -363,7 +363,7 @@ lemma exists_dirichletCharacter_eq_jacobiSym (b : ℕ) :
     ∃ ψ : DirichletCharacter ℂ b, b ≠ 0 → ∀ v : ℤ, ψ v = J(v | b) := by
   induction b using induction_on_primes with
   | zero => simp
-  | one => exact ⟨1, fun _ v ↦ by simp [Subsingleton.elim (v : ZMod 1) 1]⟩
+  | one => simp
   | prime_mul p b hp ih =>
     obtain ⟨ψ, hψ⟩ := ih
     have : Fact p.Prime := ⟨hp⟩
@@ -381,12 +381,12 @@ lemma dirichletCharacter_jacobiSym_ne_one {m : ℕ} (h_odd : Odd m) (h_not_sq : 
   rintro rfl
   -- Write `m = c² a` with `a` squarefree. As `a ≠ 1`, it has a prime factor `p`, which is odd.
   obtain ⟨a, c, -, -, rfl, ha⟩ := Nat.sq_mul_squarefree_of_pos h_odd.pos
-  have ha_ne : a ≠ 1 := fun h_eq ↦ h_not_sq ⟨c, by rw [h_eq, mul_one, sq]⟩
+  have ha_ne : a ≠ 1 := fun h_eq ↦ h_not_sq ⟨c, by grind⟩
   obtain ⟨p, hp, b, rfl⟩ : ∃ p : ℕ, p.Prime ∧ p ∣ a := exists_prime_and_dvd ha_ne
   have : Fact p.Prime := ⟨hp⟩
   have hp_two : p ≠ 2 := h_odd.of_mul_right.of_mul_left.ne_two_of_dvd_nat dvd_rfl
   have h_coprime : b.Coprime p := (coprime_of_squarefree_mul ha).symm
-  obtain ⟨hc, -, hb⟩ : c ≠ 0 ∧ p ≠ 0 ∧ b ≠ 0 := by simpa using hm
+  obtain ⟨hc, -, hb⟩ : c ≠ 0 ∧ p ≠ 0 ∧ b ≠ 0 := by grind
   obtain ⟨ψb, hψb⟩ := exists_dirichletCharacter_eq_jacobiSym b
   -- On units mod `m` we have `(u/c)² = 1`, so the twist of `(·/b)` by `p` would be principal.
   have h_dvd : b * p ∣ c ^ 2 * (p * b) := by simp [mul_comm]
@@ -395,7 +395,7 @@ lemma dirichletCharacter_jacobiSym_ne_one {m : ℕ} (h_odd : Odd m) (h_not_sq : 
   let v : ℤ := u.val.cast
   have h_symbol : J(v | c) ^ 2 * (J(v | p) * J(v | b)) = 1 := by
     have h_unit : (J(v | c ^ 2 * (p * b)) : ℂ) = 1 := by simp [← hψ, v]
-    rw [mul_right' _ (by simpa) (by simp [hb, hp.ne_zero]), mul_right' _ hp.ne_zero hb,
+    rw [mul_right' _ (by simp_all) (by simp [hb, hp.ne_zero]), mul_right' _ hp.ne_zero hb,
       jacobiSym.pow_right] at h_unit
     exact_mod_cast h_unit
   have h_sq : J(v | c) ^ 2 = 1 := by
@@ -433,11 +433,11 @@ lemma norm_sum_jacobiSym_ordCompl_le (hδ : 0 < δ) {n : ℕ}
   have h_log : 1 + Real.log n ≤ (1 + 2 / δ) * (n : ℝ) ^ (δ / 2) := by
     have h_one : 1 ≤ (n : ℝ) ^ (δ / 2) := one_le_rpow (mod_cast hn.bot_lt) (half_pos hδ).le
     have h_le : Real.log n ≤ (n : ℝ) ^ (δ / 2) / (δ / 2) := log_le_rpow_div hn_pos.le (half_pos hδ)
-    exact (add_le_add h_one h_le).trans_eq (by field)
+    exact (add_le_add h_one h_le).trans_eq (by grind)
   have h_pos : 0 < ordCompl[2] n := h_odd.pos
   have h_le : ordCompl[2] n ≤ n := ordCompl_le n 2
   calc _ ≤ 2 * √n * (1 + Real.log n) := (norm_sum_jacobiSym_le h_odd h_not_sq X).trans (by gcongr)
-    _ ≤ 2 * √n * ((1 + 2 / δ) * (n : ℝ) ^ (δ / 2)) := by grw [h_log]
+    _ ≤ 2 * √n * ((1 + 2 / δ) * (n : ℝ) ^ (δ / 2)) := by simp_all
     _ = _ := by rw [rpow_add hn_pos, sqrt_eq_rpow]; ring
 
 /-- For every `A > 0` the weight `w(x) = x ^ j e^(-π x²)` (`gaussianMonomial`) is `≪_A x ^ (-A)`
@@ -524,7 +524,7 @@ lemma exists_summable_mul_norm_sum_jacobiSym_le (j : Fin 2) {δ : ℝ} (hδ : 0 
     calc _
       _ ≤ C₁ * u ^ (1 - 2 * (1 / 2 + δ)) * W (n, m) * T ^ 2 := by
         grw [hC₁ u hu_pos n m, hW_ge n m h_sq, h_triv]
-      _ = C₁ * W (n, m) * (T ^ 2 * u ^ (-2 * δ)) := by ring_nf
+      _ = C₁ * W (n, m) * (T ^ 2 * u ^ (-2 * δ)) := by grind
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) (by positivity)
   · -- Pólya–Vinogradov bounds the sum over `v`, and the spare factor `u⁻²` is at most `T²`.
     have hu_sq : u ^ (-2 : ℝ) ≤ T ^ 2 := by
@@ -575,8 +575,7 @@ theorem sum_sq_gaussianThetaSeries_jacobiSym_le (j : Fin 2) {δ : ℝ} (hδ : 0 
     have h_sqrt : (√u : ℂ) * √u = u := mod_cast mul_self_sqrt hu_pos.le
     rw [ordCompl_mul, mul_right' _ (ordCompl_pos 2 n.ne_zero).ne' (ordCompl_pos 2 m.ne_zero).ne']
     simp only [a, star_mul', star_intCast, star_def, conj_ofReal, ofReal_mul, Int.cast_mul]
-    linear_combination α n * (starRingEnd ℂ) (α m) * gaussianMonomial j (n * u) *
-      gaussianMonomial j (m * u) * J(-v | ordCompl[2] n) * J(-v | ordCompl[2] m) * h_sqrt
+    grind
   calc ∑ v ∈ Ioc 0 ⌊T ^ 2⌋₊, ‖θ v‖ ^ 2
     _ ≤ ‖∑ v ∈ Ioc 0 ⌊T ^ 2⌋₊, θ v * star (θ v)‖ := by
       simp_rw [star_def, mul_conj']
@@ -699,7 +698,7 @@ lemma exists_card_zero_legendreTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M :
     _ ≤ C * T ^ (2 + δ) := hC T hT _ fun n ↦ ψ.norm_le_one n
     _ = C * T ^ (2 - 2 * δ) * T ^ (3 * δ) := by
       rw [mul_assoc, ← rpow_add hT]
-      ring_nf
+      grind
 
 /-- A prime `d` of the class `a` modulo `N` is bad if some `L(s, ξ (·/d))`, with `ξ` modulo `N`, has
 a zero in the box `re s ≥ β`, `|im s| ≤ H`. -/

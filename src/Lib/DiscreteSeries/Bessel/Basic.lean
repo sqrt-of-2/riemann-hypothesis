@@ -179,8 +179,7 @@ lemma exists_mem_besselU_frameMatrix_eq_one_add_row {A : Type} [CommRing A] [Sta
   -- `v` vanishes on the floors at most `a`, so it is a vector of the floors at least `a + 1`.
   have hv_floor (i : 𝔰.BesselIndex) (hi : ¬ (a : ℕ) + 1 ≤ floorOf i) : v i = 0 := by
     rcases i with c | (k | ⟨⟩) | c <;> simp [floorOf, v] at hi ⊢
-    have hc : c ≤ a := Fin.le_def.2 (by omega)
-    simp [hr_zero _ (Fin.castSucc_le_castSucc_iff.2 hc)]
+    simp_all
   have h_incl : inclMatrix A (Subtype.val : {i : 𝔰.BesselIndex // (a : ℕ) + 1 ≤ floorOf i} →
       𝔰.BesselIndex) *ᵥ (fun i ↦ v i.val) = v := by
     grind [inclMatrix_val_mulVec]
@@ -684,7 +683,7 @@ private theorem exists_unipotentOf_mul_dualCols_eq {C : Matrix 𝔰.BesselIndex 
   · have h := h_top a b
     simp [q, inclMatrix, Matrix.mul_apply, Matrix.one_apply, skewAdjointPart_apply_coe,
       toRows₁, mul_sub, mul_comm] at h ⊢
-    linear_combination h
+    assumption
   · simp [q, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
   · simp [inclMatrix, Matrix.mul_apply, h_dual_z]
   · simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply, h_dual_eStar]

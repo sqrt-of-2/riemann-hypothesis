@@ -113,7 +113,7 @@ lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
   -- The finite component of the product of `γ` and `(1, h)` is `V.embFin γ * h`.
   replace h_int : V.embFin γ * h * g ∈ stdLevel E n := by simpa [embFin] using h_int
   replace h_conj : d * (V.embFin γ * h * g) * d⁻¹ ∈ stdLevel E n := by simpa [embFin] using h_conj
-  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa [Gf.trivialOn] using hh
+  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simp_all
   refine ⟨γ, mem_localLevel.2 fun w hw ↦ ?_, mem_localLevel.2 fun w hw ↦ ?_⟩
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_int w
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_conj w
@@ -134,9 +134,7 @@ lemma weylGauge_embFin (γ : U (stdSpace E n).J) :
       GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))
           ((stdSpace E n).embFin γ * g)⁻¹.val *
           GeneralLinearGroup.map (weightEmbedding ιₚ τ) γ.val =
-        GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.val := by
-    rw [← h_rat, ← map_mul]
-    simp [mul_assoc]
+        GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.val := by simp_all
   simp only [weylGauge, map_weightRep, mulVec_mulVec, ← map_mul, Pi.mul_def, h_cancel]
 
 /-- The gauge of a vector is unchanged when the point is multiplied on the right by an element
@@ -269,7 +267,7 @@ lemma weylGauge_le_one_iff_forall_rep [IsLevel K] {p : ℕ} [Fact p.Prime] [Padi
   rw [levelSpace_smoothFormRep_apply φ.property, weylGauge_smul, h_norm, one_mul,
     weylGauge_mul_of_mem_integralAbove _ (stdLevel_le_localLevel (IsLevel.le k.property)),
     weylGauge_embFin, weylGauge_le_one_iff _ (hr_int c)]
-  exact h c
+  simp_all
 
 /-- For a level K (an open subgroup of the stabiliser of the standard lattice) and χ with values of
 finite order, the delta form attached to χ, x, v (the form supported on the double coset of x that
@@ -681,8 +679,7 @@ lemma map_inner_self_eq {χ' : H →* ℂ} {e' : InfinitePlace E → ℤ}
       weylGram_eq_submatrix κ p, Matrix.submatrix_apply, hφ, h_star]
     refine sum_congr rfl fun x _ ↦ sum_congr rfl fun y _ ↦ ?_
     have ha_conj : a g * conj (a' g) = 1 := ha g
-    linear_combination (conj c' * c * conj (ψ g (f x)) *
-      (weylGram (fun _ ↦ n) (fun τ ↦ κ (p.symm τ)) (f x) (f y) : ℂ) * ψ g (f y)) * ha_conj
+    grind
   simp_rw [LevelForm.inner_eq_stdClassSum, map_classSum, mul_classSum, h_gram]
 
 end InnerProduct

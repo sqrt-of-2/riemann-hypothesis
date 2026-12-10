@@ -132,9 +132,7 @@ lemma New.ThetaTori.PeriodMap.isSignedFrameFor {E : Type} [Field E] [CMBase E] {
       x.automorphyForm.riemannForm (q u) (Complex.I • q u) =
         2 * ((Φ v D.ξ).im * (star u ⬝ᵥ H.mulVec u).re) := by
     rw [riemannForm_swap, ← h_riemannForm_I_smul, neg_neg]
-  have h_prod : 0 < (Φ v D.ξ).im * (star u ⬝ᵥ H.mulVec u).re := by
-    rw [h_form_eq] at h_form_pos
-    linarith
+  have h_prod : 0 < (Φ v D.ξ).im * (star u ⬝ᵥ H.mulVec u).re := by simp_all
   simpa using pos_of_mul_pos_right h_prod (D.xi_im_pos v).le
 
 end PeriodSignature
@@ -202,7 +200,7 @@ private lemma eventually_isUnit_of_analyticAt_of_apply_ne_zero {c : BallBase D.I
   -- The value at `w` is continuous in `b`, so it stays nonzero near `b₀`.
   have h_near : ∀ᶠ b : BallBase D.Index in nhds b₀, (c b • φ b) w ≠ 0 :=
     h_an.curry_left.continuousAt.eventually_ne h_ne
-  exact h_near.mono fun b hb ↦ (left_ne_zero_of_smul (b := φ b w) hb).isUnit
+  simp_all
 
 /-- Let f be an analytic family of theta tori, b₀ in its domain, and θ_t(b, ·) (t ∈ T) the theta
 coordinates of the member b, functions on V. There is a function c of b such that
@@ -231,7 +229,7 @@ lemma AnalyticFamily.exists_analytic_thetaCoord (f : AnalyticFamily D) {b₀ : B
     obtain ⟨-, -, -, -, h_nonzero⟩ :=
       (f.torus b₀).isAppellHumbert_latticeOver_lagrangian.poincareSeries_mem_thetaSpace_and_quotMean
         (f.re_pos b₀)
-    exact h_nonzero
+    simp_all
   have h_mult (b : BallBase D.Index) : ∃ c : ℂ,
       c • φ b = (f.torus b).automorphyForm.poincareSeries
           (L := (f.torus b).latticeOver D.lagrangian) (f.torus b).multiplier (Q b w) := by
@@ -386,7 +384,7 @@ lemma exists_eq_formReflection [DecidableEq n]
       mulVec_sub, mulVec_smul] using hHJ.1.star_dotProduct_mulVec_comm x u
   have h_w : w = (2 / star u ⬝ᵥ H *ᵥ u) • star u ᵥ* H := dotProduct_eq _ _ fun x ↦ by
     grind [smul_dotProduct, dotProduct_mulVec, smul_eq_mul]
-  exact ⟨u, h_pos, by rw [h_w]⟩
+  grind
 
 /-- Write `H(a, c) = star a ⬝ᵥ H *ᵥ c`. Let `H` be Hermitian, negative definite on the
 hyperplane `(e (star y)).1 = 0` and positive at `star x`, `x = e.symm (1, b)`. Then
@@ -403,7 +401,7 @@ lemma re_form_lt_of_mem_positiveBall (hH : H.IsHermitian)
   have y'_lt : (star y' ⬝ᵥ H *ᵥ y').re < normSq s * (x ⬝ᵥ H *ᵥ star x).re := by
     by_cases h : y' = 0
     · have h_s_ne : s ≠ 0 := fun hs₀ ↦ hy (by simpa [y', hs₀] using h)
-      simpa [h] using mul_pos (normSq_pos.mpr h_s_ne) hb
+      simp_all
     · have h_neg : star y' ⬝ᵥ H *ᵥ y' < 0 := hneg y' h (by simp [y', hx, ← hs])
       exact (Complex.lt_def.1 h_neg).left.trans_le (mul_nonneg s.normSq_nonneg hb.le)
   have h_expand :
@@ -508,7 +506,7 @@ lemma exists_form_along_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallB
     have term_nonneg (v : NumberField.InfinitePlace E) : 0 ≤ (f v w (P b w)).re := by
       by_cases hv : (w · v) = 0
       · simp [f, ballFormAt, hv]
-      · exact (term_pos v hv).le
+      · grind
     -- `w ≠ 0` does not vanish at some place, where its term is positive.
     obtain ⟨v, hv⟩ : ∃ v : NumberField.InfinitePlace E, (w · v) ≠ 0 :=
       Function.ne_iff.1 (mt transpose_eq_zero.1 hw)
@@ -522,10 +520,7 @@ lemma exists_form_along_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallB
       set a : ℂ := star (z · v) ⬝ᵥ β.map (Φ v) *ᵥ (y · v) with ha
       have diff : f v y (P b z) - f v z (P b y) = 2 * π * (Φ v D.ξ).im * (star a - a) := by
         rw [f_P, f_P, ha, h_frame.isHermitian_map.star_dotProduct_mulVec_comm]
-        split_ifs with h
-        · rw [h, hH]
-          ring
-        · ring
+        grind
       simp [diff, Complex.ext_iff, PEL.xi_im_pos_and_re_eq_zero]
       ring
     rw [h_A, h_A, ← sum_sub_distrib, sum_congr rfl fun v _ ↦ term v]
@@ -759,8 +754,7 @@ lemma exists_ball_chart (hH : H.IsHermitian) {u : n → ℂ} {a : ℂ} (ha : sta
       ContinuousLinearEquiv.equivOfRightInverse φ (.toSpanSingleton ℂ (star u)) h_rightInv
     have h_rank : Module.finrank ℂ (ℂ × φ.ker) - 1 = Module.finrank ℂ (n → ℂ) - 1 :=
       congrArg (fun k : ℕ ↦ k - 1) j.finrank_eq.symm
-    have rank_ker : Module.finrank ℂ φ.ker = Module.finrank ℂ (BallBase n) := by
-      simpa -dsimp using h_rank
+    have rank_ker : Module.finrank ℂ φ.ker = Module.finrank ℂ (BallBase n) := by simp_all
     exact ⟨j.trans (.prodCongr (.refl ℂ ℂ) (.ofFinrankEq rank_ker)), by simp -dsimp [j, φ, hu.ne']⟩
   refine ⟨e, fun b hb s t _ _ _ ↦ ?_, he, he₀⟩
   -- Put `x = e.symm (1, b)`. As `(x - star u) ⬝ᵥ H *ᵥ u = 0`, the cross terms vanish and the value
@@ -882,7 +876,7 @@ lemma AnalyticFamily.exists_ballPoint_eq {ν : ℕ} (f : AnalyticFamily D)
   cases ha
   obtain rfl : β = β' := by simpa using hβ'.conjTranspose_mul_mul_eq_smul hβ (y := 1)
                               ⟨one_pos, 1, by simp⟩
-  have hdef : (β.map (Φ v₀) * J).PosDef := by simpa using hβ'.right v₀
+  have hdef : (β.map (Φ v₀) * J).PosDef := by grind
   obtain ⟨u, hu, rfl⟩ := exists_eq_formReflection hβ.left.isHermitian_map hdef hJ
   have hu_ne_zero : u ≠ 0 := by
     rintro rfl
@@ -1127,7 +1121,7 @@ theorem exists_isBallFamily {ν : ℕ} (o : ModuliPoint E D.Index ν) :
   -- `AnalyticFamily.exists_linear_isLevelIso`.
   obtain ⟨x₀, J₀, P₀, ⟨β, hsig⟩, hJ₀⟩ := o
   have hH : (β.map (Φ v₀)).IsHermitian := hsig.left.isHermitian_map
-  have hdef : (β.map (Φ v₀) * J₀).PosDef := by simpa using hsig.right v₀
+  have hdef : (β.map (Φ v₀) * J₀).PosDef := by grind
   obtain ⟨u₀, hu₀, rfl⟩ := exists_eq_formReflection hH hdef hJ₀
   obtain ⟨e, hstar, he, he₀⟩ := exists_ball_chart hH rfl hu₀
   have h0 : 0 ∈ positiveBall e (β.map (Φ v₀)) := by simpa [he₀] using (Complex.lt_def.1 hu₀).1

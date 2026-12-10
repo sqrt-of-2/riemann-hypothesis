@@ -231,7 +231,9 @@ def cechFunctor (m : ℕ) : Arrow (C ⥤ Type 1) ⥤ C ⥤ Type 1 :=
 /-- For u: W → Y and p: E → Y, the fibre product of W and E over Y. -/
 def fiberProd : C ⥤ Type 1 :=
   CategoryTheory.Functor.mk (fun A ↦ {x : W A × E A // u A x.1 = p A x.2}) fun f ↦
-    ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by aesop⟩
+    ↾fun x ↦ ⟨(W.map f x.val.1, E.map f x.val.2), by
+      simp_all only [NatTrans.naturality_apply]
+      grind⟩
 
 /-- The first projection from the fibre product of W and E over Y to W. -/
 def fiberProd.fst : fiberProd u p ⟶ W where
@@ -317,7 +319,7 @@ lemma Cancels.mono {m : I → ℤ} {v : I → V} {v' : I → V'} (h : Cancels m 
   calc ∑ i : I, m i • of (v' i)
       = lift g (∑ i : I, m i • of (v i)) := by
         simp [_root_.map_sum, _root_.map_zsmul, lift_apply_of, hg]
-    _ = 0 := by rw [h, map_zero]
+    _ = 0 := by simp_all
 
 /-- For a family `F : ι → AbFunctor C` of abelian-group-valued functors on C (here `ι` is an index
 type), the functor sending A to the product of the groups F_i(A). -/
@@ -441,7 +443,13 @@ def pointsToBase {X : Scheme} {R : CommRingCat} (s : X ⟶ Spec R) :
   naturality := by
     -- the goal is the naturality of `Spec.preimage` under precomposition, after unfolding `h_R`
     delta reprBy reprFunctor
-    aesop
+    intro X_2 Y_1 f
+    simp_all only [Functor.comp_obj, Functor.rightOp_obj, Scheme.Spec_obj, uliftYoneda_obj_obj, Functor.flip_obj_obj,
+      Functor.comp_map, Functor.rightOp_map, Scheme.Spec_map, Quiver.Hom.unop_op, uliftYoneda_obj_map, yoneda_obj_obj,
+      Functor.flip_obj_map, uliftYoneda_map_app]
+    ext x x_1 : 6
+    simp_all only [TypeCat.Fun.toFun_apply, comp_apply, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, Category.assoc,
+      Spec.preimage_comp, preimage_map, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
 
 /-- For s: X → h_R and a point x ∈ X(B), the ring homomorphism R → B that is the image of x
 under s. -/
@@ -457,7 +465,8 @@ lemma baseRingMap_map {B' : CommRingCat} (f : B ⟶ B') (x : X.obj B) :
 /-- For s: X → h_R and a subset I of R, the subfunctor of points x ∈ X(B) whose structure map
 R → B sends I to 0. -/
 def zeroPoints : Subfunctor X :=
-  Subfunctor.mk (fun _ ↦ {x | ∀ a ∈ I, baseRingMap s x a = 0}) (by aesop)
+  Subfunctor.mk (fun _ ↦ {x | ∀ a ∈ I, baseRingMap s x a = 0}) (by
+    simp_all)
 
 /-- For s: X → h_R and a subset I of R, the subfunctor of points x ∈ X(B) whose structure map
 R → B sends every element of I to a unit. -/
@@ -537,9 +546,7 @@ lemma isTest_of_preValuationRing [IsDomain A] [PreValuationRing A] [IsAbsIntegra
   isComparableRing := by
     -- take `e = 1` if `a ∣ b` and `e = 0` if `b ∣ a`
     intro a b
-    obtain h_dvd | h_dvd := dvd_total a b
-    · exact ⟨1, .one, by simpa using h_dvd, by simp⟩
-    · exact ⟨0, .zero, by simp, by simpa using h_dvd⟩
+    obtain h_dvd | h_dvd := dvd_total a b <;> simp_all
   isReduced := inferInstance
 
 /-! ### Products, localisations and quotients of test rings -/
@@ -582,7 +589,7 @@ lemma IsTest.isComparableRing_of_associated (h : IsTest A)
     simpa [← mul_assoc] using f.map_dvd h_dvd_ab
   have h_dvd_zy : f b * v ∣ (1 - f e) * (f a * u) := by
     simpa [← mul_assoc] using f.map_dvd h_dvd_ba
-  exact ⟨e, he_idem, h_dvd_yz, h_dvd_zy⟩
+  grind
 
 /-- If any two elements of `B` are comparable by an idempotent `e` of `A` through `f`, then they are
 comparable by the idempotent `f e` of `B` itself. -/
@@ -788,7 +795,7 @@ lemma pull_id_eq_push : pull ⟨𝟭 C, β⟩ (𝟙 N) n = push N β n := by
   ext x
   simp only [Comparison.pull_apply, H.mapExactFunctor_restrictAlong_id]
   change H.map G (𝟙 N) n (push N β n x) = _
-  rw [H.map_id]
+  simp
 
 /-- For `η : φ ⟶ ψ` and `β : ψ ⋙ F ⟶ F'`, moving `η` from the coefficient map (`η F` before
 `β`) to the source map (`η N` after `α`) does not change the comparison map. The target of `α` is
@@ -1039,7 +1046,7 @@ lemma freeAb.desc_of (s : (A : C) → Y.obj A → F.obj A)
     desc (F := F) (Y := Y) s h A (FreeAddCommGroup.of y) = s A y := by
   -- at `A` the map is the lift of `s A` to the free abelian group
   change FreeAddCommGroup.lift (s A) (FreeAddCommGroup.of y) = s A y
-  exact FreeAddCommGroup.lift_apply_of (s A) y
+  simp
 
 /-- Two maps ℤ[Y] → F agree if they agree on every generator [y]. -/
 lemma freeAb.hom_ext {z z' : freeAb Y ⟶ F}

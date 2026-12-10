@@ -215,7 +215,7 @@ lemma Modulus.principalLevel_le_levelOfSubgroup (ha : a ∈ 𝔪.ideal) :
   have hk_int : k ∈ stdLevel E n := hk.left
   have h_red : 𝔪.reduction (algebraMap (𝓞 E) (Ô E) a) = 0 := by simpa [← RingHom.mem_ker] using ha
   have h_one : 𝔪.reductionGL ⟨k, hk_int⟩ = 1 := map_eq_one_of_mem_principalLevel hk h_red
-  exact ⟨⟨k, hk_int⟩, H.ker_le_comap _ h_one, rfl⟩
+  simp_all
 
 /-- `𝔪.levelOfSubgroup H` is a level: it lies in `K₀` and is open. -/
 instance : IsLevel (𝔪.levelOfSubgroup H) where
@@ -286,7 +286,7 @@ lemma AutChar.HasWeight.apply_det_eq_charOfTamePart {ψ : (w : FinPlace E) → M
     (hν : HasWeight ν e ψ) (hψ : ∀ w : FinPlace E, w ∉ 𝔪.places → ψ w = 1) (k : stdLevel E n) :
     ν.val (detFin s k.val) = 𝔪.charOfTamePart ψ (𝔪.reductionGL k).val.det := by
   -- `apply_det_eq_prod`: `ν (det k)` is the product over `w ∣ 𝔪` of `ψ w (det (k mod w))`.
-  rw [hν.apply_det_eq_prod (ι := 𝔪.places) Subtype.val_injective (by simpa using hψ)]
+  rw [hν.apply_det_eq_prod (ι := 𝔪.places) Subtype.val_injective (by grind)]
   simp [charOfTamePart, Matrix.det_apply, stdLevel.reduceAt, finprod_eq_prod_of_fintype,
     reductionGL]
 
@@ -312,7 +312,7 @@ lemma mul {μ : AutChar E} {d : InfinitePlace E → ℤ} (hμ : μ.HasWeight d 1
 lemma apply_det (k : stdLevel E n) :
     ν.val (detFin s k.val) = χ (𝔪.reductionGL k).val.det := by
   obtain ⟨-, ψ, hν, h_ram, rfl⟩ := h
-  exact hν.apply_det_eq_charOfTamePart (fun w hw ↦ by simpa [hw] using h_ram w) k
+  exact hν.apply_det_eq_charOfTamePart (fun w hw ↦ by grind) k
 
 end Exchange.IsTameFor
 

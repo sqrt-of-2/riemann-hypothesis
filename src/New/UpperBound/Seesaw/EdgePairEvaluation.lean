@@ -303,7 +303,7 @@ lemma conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector (D : V.Splittin
       ((D.lAdelic.map snd)ᴴ *ᵥ z = b ∧ D.isotropicBasisFinᴴ *ᵥ z = a) ∧ D.iFinᴴ *ᵥ z = w := by
     simpa [frameAt, fromCols_map, conjTranspose_fromCols_eq_fromRows_conjTranspose,
       Sum.elim_eq_iff] using h_coord
-  exact ⟨h_dual, h_class⟩
+  simp_all
 
 /-- A finite adelic vector orthogonal to the columns of the isotropic frame
 `k = D.isotropicBasisFin` has the form `i w + k b`, where `i = D.iFin` is the embedding of `V₀`. -/
@@ -326,9 +326,9 @@ lemma exists_eq_add_of_zeroTermFin_ne_zero (D : V.Splitting V₀ p) {y : n → �
       y = D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l := by
   obtain ⟨l, hl, h_perp⟩ : ∃ l ∈ stdLattice E n, D.isotropicBasisFinᴴ *ᵥ (y - l) = 0 := by
     simpa using exists_sub_orthogonal_of_zeroTermFin_ne_zero D 1 1 h_ne (by simp)
-      fun x hx ↦ by rw [one_mulVec, finHeisenbergOp_vacElem hx]
+      fun x hx ↦ by simp_all
   obtain ⟨w, b, h_sub⟩ := exists_eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero D h_perp
-  exact ⟨l, hl, w, b, sub_eq_iff_eq_add.1 h_sub⟩
+  grind
 
 /-- The translates of the vacuum under the finite Heisenberg operators of `x` and of `x + l`, with
 `l` in the standard lattice `Ô ^ n`, agree up to a root of unity. -/
@@ -503,7 +503,7 @@ lemma mem_map_stdLattice_iff_selfDualAddChar (g : Gf E n) {w : n → 𝔸f E} :
   obtain ⟨v, rfl⟩ : ∃ v : n → 𝔸f E, g • v = w := MulAction.surjective g w
   have h_dot (y : n → 𝔸f E) : star (g • y) ⬝ᵥ g • v = star y ⬝ᵥ v := by
     change star ((g : Matrix n n (𝔸f E)) *ᵥ y) ⬝ᵥ (g : Matrix n n (𝔸f E)) *ᵥ v = star y ⬝ᵥ v
-    simp [star_mulVec, ← dotProduct_mulVec, ← U.inv_val_eq_conjTranspose]
+    simp
   have h_mem : g • v ∈ (stdLattice E n).map (DistribSMul.toAddMonoidHom (n → 𝔸f E) g) ↔
       v ∈ stdLattice E n :=
     AddSubgroup.mem_map_iff_mem (MulAction.injective g)
@@ -547,7 +547,7 @@ lemma exists_zeroTermFin_vacElem_eq_sum (D : V.Splitting V₀ p) {R : Type*} [Fi
   obtain ⟨C, hC⟩ : ∃ C : ℂ, zeroTermFin D V.vacElem = C • V₀.ω (1, g) V₀.vacElem :=
     exists_eq_smul_omega_vacElem (zeroTermFin_mem_finitePart D vacElem_mem_finitePart) fun x hx ↦
       finHeisenbergOp_zeroTermFin_vacElem D (hg.ge ⟨x, hx, rfl⟩)
-  have hC_ne : C ≠ 0 := fun hC_zero ↦ zeroTermFin_vacElem_ne_zero D (by rw [hC, hC_zero, zero_smul])
+  have hC_ne : C ≠ 0 := fun hC_zero ↦ zeroTermFin_vacElem_ne_zero D (by simp_all)
   rw [hg] at hr_mem hr_rep
   obtain ⟨c, hc_ne, hc⟩ := exists_omega_vacElem_eq_sum V₀ hr_mem hr_rep
   exact ⟨C * c, mul_ne_zero hC_ne hc_ne, by rw [hC, hc, mul_smul]⟩
@@ -565,7 +565,7 @@ lemma exists_zeroTermFin_finHeisenbergOp_eq_smul {D : V.Splitting V₀ p} {g : G
         ζ • V₀.finHeisenbergOp ((g : Matrix n₀ n₀ (𝔸f E)) *ᵥ Bᴴ *ᵥ y)
           (zeroTermFin D V.vacElem) := by
   by_cases h_zero : zeroTermFin D (V.finHeisenbergOp y V.vacElem) = 0
-  · exact ⟨0, Or.inl rfl, by rw [h_zero, zero_smul]⟩
+  · simp_all
   obtain ⟨l, hl, w, b, rfl⟩ := exists_eq_add_of_zeroTermFin_ne_zero D h_zero
   obtain ⟨ζ, hζ, h_class⟩ : ∃ ζ : ℂ, IsOfFinOrder ζ ∧
       zeroTermFin D (V.finHeisenbergOp (D.iFin *ᵥ w + D.isotropicBasisFin *ᵥ b + l) V.vacElem) =
@@ -645,7 +645,7 @@ lemma GradeZeroPart.diagonal_eq_conj (Z : GradeZeroPart V V'' w) (f : ℤ → E)
   have h : diagonal (fun i ↦ f (w i)) * V.J = V.J * diagonal (fun i ↦ f (-w i)) := by
     ext a b
     by_cases hab : w a + w b = 0
-    · simp [show w a = -w b by omega, mul_comm]
+    · simp [show w a = -w b by lia, mul_comm]
     · simp [Z.J_eq_zero_of_add_ne_zero hab]
   simp [← h, Matrix.mul_assoc]
 
@@ -654,7 +654,7 @@ lemma GradeZeroPart.inv_J_apply_eq_zero_of_add_ne_zero (Z : GradeZeroPart V V'' 
     (hab : w a + w b ≠ 0) : V.J⁻¹ a b = 0 := by
   -- Project onto the weight of the column and take the (a, b) entry.
   have h := congrArg (V.J⁻¹ * ·) (Z.diagonal_eq_conj (fun t ↦ if t = w b then 1 else 0))
-  simpa [← Matrix.mul_assoc, show -w a ≠ w b by omega] using congr_fun₂ h a b
+  simpa [← Matrix.mul_assoc, show -w a ≠ w b by lia] using congr_fun₂ h a b
 
 /-- Weight multiplicities are invariant under reflection across zero. -/
 lemma GradeZeroPart.card_weight_eq_card_neg_weight (Z : GradeZeroPart V V'' w) (p : ℤ → Prop)
@@ -698,7 +698,7 @@ def GradeZeroPart.splitting (Z : GradeZeroPart V V'' w) :
       simp [card_subtype, ← Z.mem_range_index, ← card_range Z.index]
     have h_pos_neg : Fintype.card {i : ι // 0 < w i} = Fintype.card {i : ι // w i < 0} := by
       simpa using Z.card_weight_eq_card_neg_weight (0 < ·)
-    omega
+    lia
 
 /-- If `V''` is the weight-zero part of `V`, all weights are even and `Y'` has a string of even
 length, then `Hom(X', V'')` is the weight-zero part of `Hom(V', V)`. -/
@@ -883,7 +883,7 @@ lemma _root_.New.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'
       grind
   · -- The weight of `Y'` is negative at `j = s' / 2` indices.
     obtain ⟨j, rfl⟩ := hs'
-    simp (disch := omega) [C, det_blockDiagonal _, ↓reindex_equiv Y'.indexEquiv, ↓prod_sum_type,
+    simp (disch := lia) [C, det_blockDiagonal _, ↓reindex_equiv Y'.indexEquiv, ↓prod_sum_type,
       ↓Fin.prod_univ_add, prod_ite, ite_eq_right, ← two_mul, apply_ite Matrix.det,
       det_ratCoordMatrix, ← Equiv.coe_prodComm, -inv_pow, det_inclX]
   · -- On the rows of weight `≤ 0` the embedding of the zero part intertwines, by `h_comm`.
@@ -955,7 +955,7 @@ lemma zeroTerm_splitting_tripleWeil (D : DoubleLiftData X'' q Y Y' Y'') (a b : A
     norm_cast
     refine congrArg _ (Additive.ofMul.injective ?_)
     simp
-    match_scalars <;> omega
+    match_scalars <;> lia
   · -- The group element is the identity away from weight zero.
     simp [reindex_equiv Y.indexEquiv, reindex_equiv Y''.indexEquiv, ratCoordMatrix_sum,
       ratCoordMatrix_inclX, Matrix.one_apply]
@@ -1134,7 +1134,7 @@ variable {P : Parameters} {D : Data P}
 `D.indexEquivY k`. As `D.m = 2 ϱ + 2`, the hypothesis says `k < D.m` and the length is
 `D.m - 1 - k`. The constant of the generic character, `-(j * (D.M * P.deltaE D.towerExp))⁻¹` with
 `j` the purely imaginary element of `New.WeilData`, does not depend on `k`. -/
-def gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1 := by omega) :
+def gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1 := by lia) :
     Grading (D.spaceY k) D.N (D.X k) (2 * D.ϱ + 1 - k) where
   indexEquiv := D.indexEquivY k (by grind)
   gram_eq := D.spaceY_gram_eq k (by grind)

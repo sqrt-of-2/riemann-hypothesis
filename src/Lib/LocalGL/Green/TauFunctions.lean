@@ -363,7 +363,7 @@ lemma root_pow_card_pow_pred_eq_one (hP : Irreducible P) (hP_coeff : P.coeff 0 �
   have hx0 : x ≠ 0 := fun h ↦ hP_coeff (by simpa [h, aeval_def] using hx)
   have h_fix : x ^ Nat.card k ^ P.natDegree = x :=
     (root_pow_card_pow_eq_self_iff hP hx).2 dvd_rfl
-  exact ⟨(pow_pred_eq_one_iff hQ).mpr ⟨hx0, h_fix⟩, hQ⟩
+  simp_all
 
 /-- For `a ≠ 0`, in rank `deg P` (`rankPart` keeps the values on classes of dimension `deg P` and is
 zero elsewhere), replacing the root `x` by `x ^ a` in `θ_x` has the same effect on
@@ -386,11 +386,11 @@ lemma rankPart_greenCuspidal_pow (hP : Irreducible P) (hP_coeff : P.coeff 0 ≠ 
   · -- By `thetaChar_eq_apply_norm_pow` with `r = 1`, both sides are the `a`-th power of
     -- `thetaChar T Q x z`.
     have hz_pow : z ^ (Nat.card k ^ P.natDegree - 1) = 1 :=
-      (pow_pred_eq_one_iff hQ).mpr ⟨hz, by rwa [hc] at hz_fix⟩
+      (pow_pred_eq_one_iff hQ).mpr ⟨hz, by simp_all⟩
     have h_theta : thetaChar T (Nat.card k ^ P.natDegree) (x ^ a) z =
         thetaChar T (Nat.card k ^ P.natDegree) x (z ^ a) := by
       simp [thetaChar_eq_apply_norm_pow T hQ hx_pow hQ (pow_one _).symm rfl hz_pow]
-    rw [one_mul, h_theta]
+    simp_all
 
 variable [IsFaithfulMulChar K T]
 
@@ -640,7 +640,7 @@ variable [Finite k]
 lemma IsLabel.map (hc : IsLabel r c) : IsLabel r (c.map (algebraMap k K)) := by
   obtain ⟨h_monic, h_sqfree, _, _⟩ := hc
   have h_sep : c.Separable := PerfectField.separable_iff_squarefree.mpr h_sqfree
-  exact ⟨h_monic.map _, h_sep.map.squarefree, by simpa, by simpa⟩
+  exact ⟨h_monic.map _, h_sep.map.squarefree, by simp_all, by simp_all⟩
 
 /-- For a real number q > 1 and m : ℕ, (q - m) q^m ∏_{i<m} q^i ≤ q ∏_{i<m} (q^(i+1) - 1). Divided by
 q^(m+1) ∏_{i<m} q^i, this says that ∏_{i<m} (1 - q^(-(i+1))) is at least 1 - m/q. -/
@@ -713,7 +713,7 @@ private lemma rankInner_greenTau_mul_mulMoebius (P : Polynomial k) (hP : Irreduc
   -- The goal now reads `F(1) C(1) μ(1) μ'(1) (q ^ d - 1) = F(1) μ'(1) |GL_d|`, where `C` is
   -- `greenCuspidal k θ_x` and `μ`, `μ'` are `moebius` at the identities of rank `d`, `m`.
   -- This is `h_mulMu_one` at `η = θ_x`, where `θ_x 1 = 1`, multiplied by `F(1) μ'(1)`.
-  linear_combination (F one_m * moebius one_m) * h_theta_one
+  grind
 
 /-- Let `c` be a label of degree `r`, `q = |k|` and `δ` the indicator function of the identity
 classes. There is a natural number `B ≤ q ^ r` such that the pairing of `labelChar T c` with

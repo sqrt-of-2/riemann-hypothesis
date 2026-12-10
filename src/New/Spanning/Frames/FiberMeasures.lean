@@ -337,7 +337,7 @@ lemma ae_vectorOfLastEntry_mem_lastVectorQuadric (hN : π * star (π : A) = N)
   have h_norm : star (vectorOfLastEntry π t x) ⬝ᵥ J *ᵥ vectorOfLastEntry π t x = J 𝔰.z 𝔰.z :=
     calc
       _ = star x ⬝ᵥ x - ↑(π * star π)⁻¹ * t * star t := h_form
-      _ = -N := by rw [h_sphere, sub_sub_cancel_left]
+      _ = -N := by grind
       _ = J 𝔰.z 𝔰.z := by simp [J, splitGram, latticeMiddleGram]
   exact ⟨h_vanish, h_norm⟩
 
@@ -409,10 +409,9 @@ variable (π) in
 private lemma modulus_neg_star_inv :
     P.modulus (-(star π)⁻¹ : Aˣ) = (P.modulus π)⁻¹ :=
   calc
-    P.modulus (-(star π)⁻¹ : Aˣ) = P.modulus ((star π)⁻¹ : Aˣ) := by
-      rw [Units.val_neg, (P.modulus_star_and_neg _).2]
-    _ = (P.modulus (star (π : A)))⁻¹ := by rw [modulus_inv, Units.coe_star]
-    _ = (P.modulus π)⁻¹ := by rw [(P.modulus_star_and_neg _).1]
+    P.modulus (-(star π)⁻¹ : Aˣ) = P.modulus ((star π)⁻¹ : Aˣ) := by simp
+    _ = (P.modulus (star (π : A)))⁻¹ := by simp
+    _ = (P.modulus π)⁻¹ := by simp
 
 /-- Evaluating the flat chart of `middleChartBasis π B` with last coordinate `-(star π)⁻¹ * t`
 recovers `vectorOfLastEntry π t` of the corresponding flat chart point in `X₀`. -/
@@ -458,7 +457,7 @@ private lemma measurePreserving_middleChartBasis_flatChart
   have restGram_sq : restGram * restGram = 1 := by simp [restGram, fromBlocks_multiply]
   have h_card : card 𝔰.MiddleIndex = card (Fin 2 ⊕ Fin (card 𝔰.κ - 2) ⊕ Unit) := by
     simp only [card_sum, card_fin, card_unique]
-    omega
+    lia
   have hN_star : star (-N) = -N := by simp [← hN, mul_comm]
   let level : skewAdjoint A := P.skewUnitMul (-N) hN_star
   -- The default index of the quadric measure is `δ ⟨z, z⟩`, and `⟨z, z⟩ = -N`.
@@ -537,7 +536,7 @@ theorem integral_floorQuadricMeasure_top {f : (𝔰.BesselIndex → A) → ℂ} 
   simp only [h_sphere]
   refine ⟨G_int.const_mul _, ?_⟩
   rw [integral_const_mul, ← Complex.real_smul, ← integral_smul_measure]
-  exact h_fubini
+  grind
 
 end HyperbolicBasis
 

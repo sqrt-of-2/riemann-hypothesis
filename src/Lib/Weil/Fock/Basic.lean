@@ -201,7 +201,7 @@ theorem principalMinor_sign_eq_det (u : Matrix ι ι ℂ) :
       simp [posProj, diagonal_apply, Matrix.one_apply, h_sign]
   rw [principalMinor_eq_det, h_neg_proj]
   congr 1
-  noncomm_ring
+  grind
 
 /-- For u in the unitary group U(ε), the complex conjugate of the determinant of the block of u on
 the indices of sign −1. -/
@@ -542,7 +542,7 @@ lemma exists_hasDerivAt_realHeisenbergOp {P : MvPolynomial ι ℂ} (v : ι → �
     have h_exponent : realVac w * realVac (t • v) *
         exp (star (holomorphicCoord ε (t • v)) ⬝ᵥ holomorphicCoord ε w) = exp (f t (1, w)).2 := by
       simp [star_trivial, f, realVac, ← exp_add]
-      ring_nf
+      grind
     rw [realHeisenbergOp, heisenbergOp_apply, h_u, mul_left_comm, beta_mul_realVac, h_exponent]
     simp [f, sub_eq_add_neg]
   obtain ⟨⟨D, h_mem⟩, hD⟩ :
@@ -602,7 +602,10 @@ def polyVector (ε : ι → ℤˣ) : MvPolynomial ι ℂ →ₗ[ℂ] fockSpace �
         convert (c • vacVector).property
         ext
         simp
-      | add => aesop
+      | add => simp_all only [map_add]
+               apply AddMemClass.add_mem
+               · simp_all only
+               · simp_all only
       | mul_X P i hP =>
         -- The derivative along `holomorphicCoord ε (Pi.single i c)` is the vector of the polynomial
         -- `conj c • X i * P - c • pderiv i P`, for either sign of `i`. Multiply by `c / 2` and add

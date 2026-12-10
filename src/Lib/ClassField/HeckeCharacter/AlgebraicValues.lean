@@ -265,12 +265,17 @@ lemma HeckeChar.isHeckeOfType_finPart {n : NumberField.InfinitePlace E → ℤ} 
         ⟨Units.map (.inr (NumberField.InfinitePlace E → ℂ) (𝔸f E)), .units_map _ (.prodMk_right _)⟩
     refine (char_eventually_eq_one _ χf.continuous_toFun).mono fun y hy ↦ Units.ext ?_
     change (χf y : ℂ) = 1
-    exact congrArg Subtype.val hy
+    simp_all
   · -- `χ` is trivial on the principal idele of `x`, the product of its finite and infinite parts.
     let a : (𝔸 E)ˣ := .map (.inr (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (principalIdele x) *
       .map (.inl (NumberField.InfinitePlace E → ℂ) (𝔸f E)) (x.map (.pi fun w ↦ Φ w))
     -- It is the image of `x` in the adeles.
-    have h_one : χ.val a = 1 := χ.property a ⟨x.val, by aesop⟩
+    have h_one : χ.val a = 1 := χ.property a ⟨x.val, by
+      simp_all only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, MonoidHom.inr_apply,
+        MonoidHom.inl_apply, Prod.mk_mul_mk, one_mul, mul_one, a]
+      obtain ⟨val, property⟩ := χ
+      simp_all only
+      rfl⟩
     simpa [a, h_inf, Circle.ext_iff, HeckeChar.finPart] using h_one
 
 end ToAlgebraic

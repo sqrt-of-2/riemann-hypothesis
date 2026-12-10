@@ -290,8 +290,7 @@ lemma indexLe_of_mem_image_normalizedPoincare (s : D.chosenGL) {n : ℕ} {y : Fi
   · have h_errorUnit_nonneg : 0 ≤ D.errorUnit := (HasLogBound.pos D).le
     simp only [mul_assoc _ (D.allowedLoss _), ← mul_sum]
     grw [sum_allowedLoss_mul_log_le, finrank_sourceForm_le_two_mul]
-    push_cast
-    exact le_of_eq (by ring)
+    grind
   let : PadicPlace ι.prime := ι.place
   -- On `S` the chain has valuation at least `gain_l - err_l`, for all twists prime to `l`.
   obtain ⟨j, S, hj, h_index, h_gauge⟩ :=

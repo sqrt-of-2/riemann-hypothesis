@@ -341,7 +341,7 @@ theorem tsum_cutBessel_classUnipotent :
   simp only [cutBessel_ratEquiv_mul, besselFn_mul_of_mem_classUnipotent, h_level, x]
   split
   · exact tsum_toReal_smul_of_tsum_eq_one (S.tsum_classCutoff_eq_one a.1 (X.realHomeomorph g.1)) _
-  · exact tsum_zero
+  · simp
 
 /-- Let V fit the admissible filling data S (the hypothesis X) and let a = (class, coordinate). The
 sums over γ in the group `V.Γ` of rational points of the norms of the cut-off Bessel function
@@ -766,13 +766,13 @@ theorem petersson_poincare [HasEnoughRootsOfUnity E 5040] {S : Filling E 𝔰}
       refine (integral_mul_poincareSeries_eq_sum_classes _ (z.property : V.IsForm _ z).conj
         hz_level).trans ?_
       rw [Fintype.sum_eq_single c fun d hd ↦ by simp [Prod.ext_iff, hd]]
-      simp [Prod.ext_iff]
+      simp
     _ = _ := by
       rw [amplitudeSum_apply_eq_integral_tsum, ← X.measurePreserving_realHomeomorph.integral_comp']
       refine congrArg _ (integral_congr_ae (.of_forall fun x ↦ ?_))
       simp only [h_value, tsum_star, ← tsum_mul_left, besselKernel, ENNReal.toReal_mul, real_smul,
         ofReal_mul, star_mul', Homeomorph.toMeasurableEquiv_coe, RCLike.star_def, conj_ofReal]
-      exact tsum_congr fun γ ↦ by ring
+      grind
 
 end Fits
 

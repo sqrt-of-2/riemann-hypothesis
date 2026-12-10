@@ -236,7 +236,35 @@ instance : IsBaseAdapted D.symm where
   isOrthoIntegral := by
     -- Exchanging `k` and `l` permutes the columns of the adelic frame.
     convert hD.isOrthoIntegral.submatrix_cols (Sum.map Sum.swap id) using 1
-    aesop
+    ext i j : 2
+    · ext x : 1
+      simp_all only [submatrix_apply, id_eq]
+      cases j with
+      | inl val =>
+        cases val with
+        | inl val_1 =>
+          simp_all only [fromCols_apply_inl, Sum.map_inl, Sum.swap_inl, fromCols_apply_inr]
+          rfl
+        | inr val_2 =>
+          simp_all only [fromCols_apply_inl, fromCols_apply_inr, Sum.map_inl, Sum.swap_inr]
+          rfl
+      | inr val_1 =>
+        simp_all only [fromCols_apply_inr, Sum.map_inr, id_eq]
+        rfl
+    · ext v : 2
+      simp_all only [submatrix_apply, id_eq]
+      cases j with
+      | inl val =>
+        cases val with
+        | inl val_1 =>
+          simp_all only [fromCols_apply_inl, Sum.map_inl, Sum.swap_inl, fromCols_apply_inr]
+          rfl
+        | inr val_2 =>
+          simp_all only [fromCols_apply_inl, fromCols_apply_inr, Sum.map_inl, Sum.swap_inr]
+          rfl
+      | inr val_1 =>
+        simp_all only [fromCols_apply_inr, Sum.map_inr, id_eq]
+        rfl
 
 /-- For an adapted splitting `D`, the adelic matrices `D.kAdelic` (the frame `k` in standard
 coordinates) and `D.lCoord` have integral entries: they lie in the ring `O` of adeles whose finite
@@ -282,7 +310,38 @@ lemma exists_isBaseAdapted_reindex (e : Unit ≃ p) :
     splittingOfGram ((ratFrame D).submatrix id ε) h_gram (by rw [card_congr e, D.card_eq])
   refine ⟨A', ⟨?_⟩, rfl, rfl⟩
   convert hD.isOrthoIntegral.submatrix_cols ε using 1
-  aesop
+  simp_all only [A', M, ε]
+  ext i j : 2
+  · ext x : 1
+    simp_all only [submatrix_apply, id_eq, sumCongr_apply, coe_refl]
+    cases j with
+    | inl val =>
+      cases val with
+      | inl val_1 =>
+        simp_all only [fromCols_apply_inl, Sum.map_inl, sumCongr_apply]
+        rfl
+      | inr
+        val_2 =>
+        simp_all only [fromCols_apply_inl, fromCols_apply_inr, Sum.map_inl, sumCongr_apply, Sum.map_inr]
+        rfl
+    | inr val_1 =>
+      simp_all only [fromCols_apply_inr, Sum.map_inr, id_eq]
+      rfl
+  · ext v : 2
+    simp_all only [submatrix_apply, id_eq, sumCongr_apply, coe_refl]
+    cases j with
+    | inl val =>
+      cases val with
+      | inl val_1 =>
+        simp_all only [fromCols_apply_inl, Sum.map_inl, sumCongr_apply]
+        rfl
+      | inr
+        val_2 =>
+        simp_all only [fromCols_apply_inl, fromCols_apply_inr, Sum.map_inl, sumCongr_apply, Sum.map_inr]
+        rfl
+    | inr val_1 =>
+      simp_all only [fromCols_apply_inr, Sum.map_inr, id_eq]
+      rfl
 
 /-- Column equivalence regrouping the frame `(l, k, i)` of a splitting with `p ≃ n₁ ⊕ q` planes
 into the `n₁` outer planes followed by the `q` inner planes and `V`. -/

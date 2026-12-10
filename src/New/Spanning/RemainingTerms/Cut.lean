@@ -138,8 +138,7 @@ lemma HasLevelLifts.exists_orthogonal_split [Fintype τ] [DecidableEq τ] {r : �
   have hV_int : IsIntMatrix (Ô E) V.val := by
     rw [hV_eq]
     exact h_prim.left
-  have h_triangular : f.val * V.val = fromBlocks a.val z 0 v.val := by
-    rw [hV_eq, Units.mul_inv_cancel_left]
+  have h_triangular : f.val * V.val = fromBlocks a.val z 0 v.val := by simp_all
   have h_blocks : finAdeleMatrix (fromCols m y) * f.val * V.val =
       fromCols (finAdeleMatrix m * a.val) (finAdeleMatrix m * z + finAdeleMatrix y * v.val) := by
     simp [Matrix.mul_assoc, h_triangular, fromCols_map, fromCols_mul_fromBlocks]
@@ -306,7 +305,7 @@ lemma minorNorm_sq_le_linkDiscSq_mul (hs : S.Agrees s) (h_term : γ ∈ S.termsO
   rw [← h_pairing] at h_index
   set D : ℝ := |(Algebra.norm ℚ (eᴴ * S.linkMetric * e).det : ℝ)| with hD
   have h_liouville : x ^ 2 ≤ S.linkDiscSq y v * D := by
-    have h_det : (eᴴ * S.linkMetric * y).det ≠ 0 := by rwa [he_repr]
+    have h_det : (eᴴ * S.linkMetric * y).det ≠ 0 := by simp_all
     refine (liouville_gram linkMetric_posDef e y 1 v h_det x.cast_nonneg h_index).trans_eq ?_
     rw [Units.val_one, det_one, map_one, linkDiscSq]
     ring
@@ -338,7 +337,7 @@ lemma submoduleIndex_termLattice (V : Submodule E (𝔰.κ → E)) :
   rw [termLattice, classLatticeX₀, submoduleIndex_inf_comap _ (saturatedLattice_le _ V),
     sublatticeIndex, saturatedLattice, colLattice, colLattice, colLattice, ← Submodule.map_comp,
     ← Matrix.mul_assoc _ (S.classCoordX₀ c), mulVecLin_mul _ (sublatticeBasis _ V).val]
-  rfl
+  simp
 
 omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let the columns of `m` be pairs of vectors of `X₀ ⊕ E z` on which both `z`-forms, the products
@@ -499,7 +498,7 @@ lemma HasLevelLifts.discriminant_sq_le {c : S.Classes} {γ : S.G E} {r : ℕ}
     (isLatticeOfRank_saturatedLattice _ V).of_le_and_discriminant_eq_mul_index inf_le_left
       (Nat.one_le_iff_ne_zero.1 h_finite)
   rw [h_disc_eq, discriminant_saturatedLattice]
-  exact ⟨h_rank, h_lattice, h_le⟩
+  simp_all
 
 variable (S) in
 /-- A splitting of the link of `γ` along its intersection with the link of `γ'`, with a complement
@@ -554,7 +553,7 @@ lemma HasCellRank.finrank_link_inf_le {γ : S.G E} {j : Fin (𝔰.ϱ + 2)}
   have h_linked : finrank E (linkedX₀ γ) + (j - 𝔰.ϱ) = 𝔰.k := h_cell.finrank_linkedX₀_add_sub
   have h_corank : finrank E (linkedX₀ γ) + finrank E ↥(link γ ⊓ link γ') ≤
       finrank E (commonLink γ γ') + (𝔰.k + 1) := finrank_linkedX₀_add_finrank_inf_le γ γ'
-  omega
+  lia
 
 /-- Let `γ` have the top cell rank `j = ϱ + 1`, and let the links of `γ` and `γ'` be equal, that is,
 of corank `S.linkCorank γ γ' = 0`. Then the dimension of their intersection exceeds by `2` that of
@@ -562,14 +561,14 @@ of corank `S.linkCorank γ γ' = 0`. Then the dimension of their intersection ex
 lemma HasCellRank.finrank_link_inf_eq_add_two {γ γ' : S.G E} {j : Fin (𝔰.ϱ + 2)}
     (h_cell : S.HasCellRank j γ) (h_top : 𝔰.ϱ < j) (h_corank : S.linkCorank γ γ' = 0) :
     finrank E ↥(link γ ⊓ link γ') = finrank E (commonLink γ γ') + 2 := by
-  have hj : j - 𝔰.ϱ = 1 := by omega
+  have hj : j - 𝔰.ϱ = 1 := by lia
   have h_linked : finrank E (linkedX₀ γ) + (j - 𝔰.ϱ) = 𝔰.k := h_cell.finrank_linkedX₀_add_sub
   have h_common : finrank E (commonLink γ γ') ≤ finrank E (linkedX₀ γ) :=
     finrank_mono ((commonLink_le_linkedX₀_inf γ γ').trans inf_le_left)
   have h_le : finrank E ↥(link γ ⊓ link γ') ≤ finrank E (commonLink γ γ') + (1 + (j - 𝔰.ϱ)) :=
     h_cell.finrank_link_inf_le γ'
   rw [linkCorank] at h_corank
-  omega
+  lia
 
 omit [CMType E] in
 /-- Let `y` extend `x` to a basis of `L` by `r` columns in the kernel of `A` (`IsKernelExtension`).
@@ -644,7 +643,7 @@ theorem nonempty_linkSplitting {c c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ
   have h_rank₂ : t + r + i = 𝔰.k + 1 := by simpa [finrank_link] using hy.card_add_eq_finrank
   obtain rfl : i = S.linkCorank γ γ' := by
     rw [linkCorank]
-    omega
+    lia
   -- The part `u` has rank `r ≤ 2`, and the two `z`-forms are injective on its span.
   have hr_le : r ≤ 1 + (j - 𝔰.ϱ) :=
     Nat.le_of_add_le_add_left (h_rank₁.trans_le (h_cell.finrank_link_inf_le γ'))
@@ -684,9 +683,7 @@ theorem nonempty_linkSplitting {c c' : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ
       have hm_nonneg : 0 ≤ S.linkDiscSq m a := (sq_nonneg _).trans hm_disc
       have hy_nonneg : 0 ≤ S.linkDiscSq y v := mul_nonneg (abs_nonneg _) (sq_nonneg _)
       gcongr
-    _ = S.torsionIndex k ^ 2 * S.linkDiscSq ((m.fromCols u).fromCols y) f * G ^ 2 := by
-      rw [← h_split₂, ← h_split₁]
-      ring
+    _ = S.torsionIndex k ^ 2 * S.linkDiscSq ((m.fromCols u).fromCols y) f * G ^ 2 := by grind
     _ ≤ (S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * S.minorGauge j c c' γ /
         S.N ^ numInfPlaces E) ^ 2 * G ^ 2 := by gcongr
     _ = S.levelGauge j c c' γ ^ 2 * S.minorNorm j γ ^ 2 := by
@@ -753,8 +750,7 @@ lemma HasIntegralLifts.isIntMatrix_linkForm {c c' : S.Classes} {s : S.ResidueGL}
           S.ideleM⁻¹.val • (uᴴ * finAdeleMatrix (tᴴ * S.ratGram * (δ * t')) * u') := by
         rw [h_rat, ← hM_inv]
         simp [Matrix.map_sub, Matrix.mul_sub, Matrix.sub_mul]
-      _ = S.ideleM⁻¹.val • (nᴴ * J * n') - S.ideleM⁻¹.val • (nᴴ * J * (k * n')) := by
-        rw [h_gram t', h_gram (δ * t'), h_move]
+      _ = S.ideleM⁻¹.val • (nᴴ * J * n') - S.ideleM⁻¹.val • (nᴴ * J * (k * n')) := by grind
       _ = -(nᴴ * J * (S.ideleM⁻¹ • (k - 1) * n')) := by
         simp [Units.smul_def, smul_sub, Matrix.mul_sub, Matrix.sub_mul]
   rw [h_pairing]

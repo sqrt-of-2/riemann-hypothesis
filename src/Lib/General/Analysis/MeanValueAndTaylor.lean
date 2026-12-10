@@ -95,8 +95,7 @@ lemma le_of_halving {X : Sort*} {f : X → ℝ} {c B : ℝ} (hB : ∀ x : X, f x
   have h_sup : iSup f ≤ max (|iSup f| / 2) c :=
     Real.iSup_le (fun y ↦ le_max_iff.2 <| h_halve |iSup f| (abs_nonneg _)
       (fun z ↦ (h_le_sup z).trans (le_abs_self _)) y) (le_max_of_le_right hc)
-  have h_sup_le : iSup f ≤ c := by grind
-  exact (h_le_sup x).trans h_sup_le
+  grind
 
 end New
 
@@ -169,7 +168,7 @@ lemma taylorAtZero_add {f g : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hg : Analy
   change taylorAtZero (f + g) = _
   rw [taylorAtZero_eq_taylorSeries (hf.add hg), taylorAtZero_eq_taylorSeries hf,
     taylorAtZero_eq_taylorSeries hg]
-  exact TauCeti.taylorSeries_add hf hg
+  simp_all
 
 /-- The Taylor series at 0 of a product of two functions analytic at 0 is the product of their
 Taylor series. -/
@@ -179,7 +178,7 @@ lemma taylorAtZero_mul {f g : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hg : Analy
   change taylorAtZero (f * g) = _
   rw [taylorAtZero_eq_taylorSeries (hf.mul hg), taylorAtZero_eq_taylorSeries hf,
     taylorAtZero_eq_taylorSeries hg]
-  exact TauCeti.taylorSeries_mul hf hg
+  simp_all
 
 /-- Let `f` be analytic at 0 and `P` a polynomial. Then the Taylor series of `P ∘ f` is `P`
 evaluated at the Taylor series of `f`. -/

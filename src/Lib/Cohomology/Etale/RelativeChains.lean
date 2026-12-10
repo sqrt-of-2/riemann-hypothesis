@@ -136,8 +136,7 @@ lemma relFreeAb.mem_of_map_eq_zero (φ : freeAb V' ⟶ N) {A : C} (S : AddSubgro
     -- for `y` in `U(A)`, `l [y] = 0`: a preimage `x` of `y` under `u` has `u x ∈ U(A)`, and with no
     -- preimage `l [y] = 0` by definition
     refine dite_eq_right_iff.2 fun hx ↦ (eq_zero_iff _).2 (h_over _ ?_)
-    rw [hx.choose_spec]
-    exact y.property
+    grind
   obtain ⟨s, hs⟩ : freeAb.map u A t ∈ (freeAb.map U.ι A).hom.range := (eq_zero_iff _).1 ht
   refine (eq_zero_iff _).1 ?_
   calc mk' S (φ A t) = l (freeAb.map u A t) := (DFunLike.congr_fun h_fac t).symm
@@ -158,7 +157,11 @@ def locallyZero (F N : AbFunctor C) (A : C) : AddSubgroup (N.obj A) :=
     -- `0` is locally zero: every map kills it.
     ⟨0, IsCohomDense.of_top_le fun _ _ _ ↦ map_zero (N.map _).hom⟩
     -- a difference dies where both sections die, and that intersection is dense
-    fun _ hs _ ht ↦ (hs.inf ht).mono fun _ _ h_both ↦ (N.map _).hom.ker.add_mem h_both.1 (by aesop)
+    fun _ hs _ ht ↦ (hs.inf ht).mono fun _ _ h_both ↦ (N.map _).hom.ker.add_mem h_both.1 (by
+      simp_all only [Set.mem_ofPred_eq, Subfunctor.min_obj, Subfunctor.preimage_obj, Functor.comp_obj, Set.mem_inter_iff,
+        Set.mem_preimage, yoneda_obj_obj, neg_mem_iff, mem_ker]
+      obtain ⟨left, right⟩ := h_both
+      exact right)
 
 /-- If every section of N is locally zero for F (`New.Variety.locallyZero`), then Ext^n(N, F) = 0
 for all n. -/
@@ -235,7 +238,14 @@ abbrev permutedPairs {ι : Type*} (f : ι → (V' ⟶ V'')) (p : V' ⟶ V) : Sub
   -- the maps of `cech p 1` act on both points at once, so they keep the condition
   map := by
     delta cech
-    aesop
+    intro U_1 V_1 i
+    simp_all only [Nat.reduceAdd, Fin.isValue, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, Set.preimage_ofPred_eq,
+      NatTrans.naturality_apply, Set.ofPred_subset_ofPred, forall_exists_index, Subtype.forall, Fin.forall_fin_two,
+      true_and, and_true, and_imp, forall_const]
+    intro a a_1 x h_1
+    apply Exists.intro
+    · intro i_1
+      rfl
 
 /-- Transfer. Let `f i : V' → V''` (`i` in a finite type `ι`), `p : V' → V` and `p' : V'' → V`
 satisfy `f i ≫ p' = p`. Then there are `Q` and `m : ℤ[V'] → Q`, `l : Q → ℤ[V]`, `ν : Q → ℤ[V'']`
@@ -322,7 +332,7 @@ lemma shortExact_triple (U : Subfunctor V) [Mono u] :
     · -- the composite vanishes on generators, which land in the image of `u`
       exact mem_of_mk_mem (.comap _ (ker _)) fun x ↦ mk_eq_zero (by simp)
     · -- the kernel lies in the image: apply `mem_of_map_eq_zero` to the identity of `V`
-      refine mem_of_map_eq_zero (𝟙 V) (π U) (range _) (by bound) ?_
+      refine mem_of_map_eq_zero (𝟙 V) (π U) (range _) (by simp_all) ?_
       rintro y (⟨x, rfl⟩ | hy)
       · exact ⟨mk _ x, rfl⟩
       · exact ⟨0, (mk_eq_zero hy).symm⟩
@@ -378,11 +388,7 @@ lemma range_homOfLe_eq_preimage_of_inf_eq {D : Subfunctor V} (hD : A ⊓ B = D) 
     range (homOfLe (hD.ge.trans inf_le_right)) = A.preimage B.ι := by
   subst D
   ext c x
-  constructor
-  · rintro ⟨y, rfl⟩
-    exact y.property.1
-  · intro hx
-    exact ⟨⟨x.val, hx, x.property⟩, rfl⟩
+  simp
 
 /-- For subfunctors `A`, `B` of `V` with `A ⊓ B = D`, the restriction and quotient maps form a short
 exact sequence `0 → ℤ[D]/ℤ[U ∩ D] → ℤ[B]/ℤ[U ∩ B] → ℤ[B]/ℤ[(A ∪ U) ∩ B] → 0`. -/
@@ -519,7 +525,7 @@ lemma relFreeAb.eq_zero_and_exists_glued_of_iSup {F : AbFunctor C} {d : ℕ}
     obtain ⟨h_uniq, h_glue⟩ := mayerVietoris_step U hAB hD h_inter_vanish
     refine ⟨fun n hn z hz ↦ h_uniq n hn (hz 0) (inj_old n hn fun i ↦ ?_), ?_⟩
     · rw [← H.map_comp, restrict_comp_restrict]
-      exact hz i.succ
+      simp_all
     · have h_compat :
           H.map F (restrict U (hD.ge.trans inf_le_left)) d y =
             H.map F (restrict U (hD.ge.trans inf_le_right)) d (x 0) := by
@@ -530,7 +536,7 @@ lemma relFreeAb.eq_zero_and_exists_glued_of_iSup {F : AbFunctor C} {d : ℕ}
       obtain ⟨z, hz₀, hzA⟩ := h_glue (x 0) y h_compat
       refine ⟨z, fun i ↦ ?_⟩
       induction i using Fin.cases with
-      | zero => exact hz₀
+      | zero => simp_all
       | succ i =>
         rw [← restrict_comp_restrict U (le_iSup (fun j : Fin r ↦ W j.succ) i)
           (le_sup_left.trans hAB.le), H.map_comp, hzA, hy i]

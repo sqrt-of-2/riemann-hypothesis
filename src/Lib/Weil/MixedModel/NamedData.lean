@@ -169,12 +169,8 @@ lemma localInner_boxIndicator_mulVec (g : GL n (𝔸f E)) :
   rw [← ite_and, ← ite_and]
   refine if_congr ⟨fun ⟨⟨h_off, h_mul⟩, h_on⟩ ↦ ⟨fun i w ↦ ?_, fun i w ↦ ?_⟩,
     fun ⟨h_cut, h_int⟩ ↦ ⟨⟨fun i w _ ↦ h_int i w, fun i w hw ↦ ?_⟩, fun i w _ ↦ h_int i w⟩⟩ rfl rfl
-  · by_cases hw : w ∈ S
-    · simpa [hw] using h_mul i w hw
-    · simpa [hw] using h_off i w hw
-  · by_cases hw : w ∈ S
-    · exact h_on i w hw
-    · exact h_off i w hw
+  · by_cases hw : w ∈ S <;> simp_all
+  · grind
   · simpa [hw] using h_cut i w
 
 omit [DecidableEq n] in

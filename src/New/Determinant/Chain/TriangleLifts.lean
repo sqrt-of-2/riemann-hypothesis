@@ -377,7 +377,7 @@ lemma exists_triangleRep_triangleLift_eq_smul
   have h_edge := isEdgeFamily_of_paramsCorrespond (fun ϑ : D.MFoldTwist ↦ D.gridChar ϑ (!z) (0 + i))
     false (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (0 + i) _)
     (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (0 + i) _)
-    (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega) (.inr rfl))
+    (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by lia) (.inr rfl))
   exact ⟨g.val, pairChar _ _ _, Circle.norm_coe _, (h_edge.isArrow_lift _ _ (pointDatum _)
     ϑ).formRep_formLift_of_eq_smul (pairWeil_modDatum_single u g h_fix)⟩
 
@@ -403,7 +403,7 @@ lemma isSharp_pointDatum :
   let F : M → ℂ := Pi.single x₀ 1
   -- on the support of the datum, the transpose of the inclusion is a left inverse
   have h_left_inv (x : M) (hx : F x ≠ 0) : x₀ᵀ * x = 1 := by
-    obtain rfl : x = x₀ := by simpa [F, Pi.single_apply] using hx
+    obtain rfl : x = x₀ := by grind
     exact inclMatrix_transpose_mul_self .inl
   have h_norm : star F ⬝ᵥ F = 1 := by simp [F]
   rw [← h_norm]
@@ -487,7 +487,7 @@ lemma exists_hasSum_triangleRallisTerm (hi : i < D.m) :
   -- `pointDatum`, which is sharp for a level that fixes the copy of `y`.
   obtain ⟨C, -, h_rallis⟩ :=
     rallis_inner_product_cosetTerm (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
-      (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
+      (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by lia)
         (.inr rfl)).isEdge_jointHarmonic
       (D.two_mul_card_gridIndex_zero_lt z)
   refine ⟨C, fun ϑ y ↦ ?_⟩
@@ -644,7 +644,7 @@ lemma isEdgeFamily_triangleKernel (h_lt : i + n < D.m) :
       (D.triangleKernel z i (n + 1)) false (D.gridHarmonic i false (!z) (n + i) z 0 n 0 (n + 1)) :=
   isEdgeFamily_of_paramsCorrespond _ false (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (n + i) _)
     (fun ϑ ↦ gridChar_hasWeight ϑ (!z) (n + i) _)
-    (D.paramsCorrespond_grid_succ_right z i 0 n D.m.zero_le (by omega) (.inr rfl))
+    (D.paramsCorrespond_grid_succ_right z i 0 n D.m.zero_le (by lia) (.inr rfl))
 
 /-- For `i + n < D.m`, there exists an edge polynomial `Φ` satisfying `D.IsLeftPair z i n Φ`. -/
 lemma exists_isLeftPair (h_lt : i + n < D.m) :

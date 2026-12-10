@@ -132,12 +132,12 @@ lemma integrated_moveBy_vacElem_eq_smul (T : Model H →L[ℂ] Model H)
   obtain ⟨u, hu⟩ : ∃ u : Model H, T u = vacElem := hT_surj vacElem
   have h_overlap : u 0 = starRingEnd ℂ (T vacElem 0) := by
     calc u 0 = modelInner vacElem u := (modelInner_vacElem u).symm
-      _ = modelInner (T vacElem) vacElem := by rw [← hT_inner, hu]
+      _ = modelInner (T vacElem) vacElem := by grind
       _ = starRingEnd ℂ (T vacElem 0) := by rw [← conj_modelInner, modelInner_vacElem]
   calc (heisenbergRep.moveBy B g).integrated v vacElem
-      = (heisenbergRep.moveBy B g).integrated v (T u) := by rw [hu]
+      = (heisenbergRep.moveBy B g).integrated v (T u) := by simp_all
     _ = T (heisenbergRep.integrated v u) := (map_integrated heisenbergRep T v u hT_heis).symm
-    _ = starRingEnd ℂ (T vacElem 0) • T v := by rw [integrated_eq_smul, map_smul, h_overlap]
+    _ = starRingEnd ℂ (T vacElem 0) • T v := by simp_all
 
 /-- The cocycle relation: the product of the Weil operators of (gh)⁻¹, g and h, in this order, is
 the scalar c(g, h). -/
@@ -182,8 +182,7 @@ lemma weilOp_inv_mul_weilOp_mul_weilOp : weilOp B (g * h)⁻¹ * weilOp B g * we
           map_smul, smul_apply]
         ring
       _ = B.Δ g * B.Δ h * B.Δ (g * h)⁻¹ *
-            P 1 vacElem (P h⁻¹ vacElem (P (g * h)⁻¹ vacElem vacElem)) 0 := by
-        rw [hP_comp g h, hP_comp, hP_comp, inv_mul_cancel, mul_inv_rev, inv_mul_cancel_right]
+            P 1 vacElem (P h⁻¹ vacElem (P (g * h)⁻¹ vacElem vacElem)) 0 := by simp_all
       _ = c g h := by
         rw [hP_one, smul_apply, vacElem_apply, he.apply_zero, mul_one, h_value, B.cocycle]
   rw [eq_smul_one_of_commute _ h_commute, h_scalar]
@@ -194,8 +193,8 @@ space to ∫ w(y) R.ρ(y) v dμ(y) has norm at most ‖v‖. -/
 lemma norm_integrated_flip_le (R : H.Rep (Model H)) : ‖R.integrated.flip v‖ ≤ ‖v‖ := by
   -- `integrated` is built by `LinearMap.mkContinuous₂` with the bound `1`; unfold it to use that.
   grw [le_opNorm, opNorm_flip, integrated, kernelIntegral, LinearMap.mkContinuous₂_norm_le]
-  · rw [one_mul]
-  · exact zero_le_one
+  · simp
+  · simp
 
 /-- The Weil representation operator associated to the identity element is the identity. -/
 lemma weilOp_one : weilOp B 1 = 1 := by
@@ -246,7 +245,7 @@ def cocycleRadical (h1 : ∀ g : G, c g 1 = 1) : Subgroup G :=
       congr(modelInner (weilOp B (g * h * k) vacElem) ($(h_assoc g h k) vacElem))
   { carrier := {s : G | ∀ g : G, c g s = 1}
     one_mem' := h1
-    mul_mem' {s t} hs ht g := by simpa [hs g, ht _] using (h_cocycle g s t).symm
+    mul_mem' {s t} hs ht g := by grind
     inv_mem' {s} hs g := by simpa [hs _, h1] using h_cocycle g s⁻¹ s }
 
 /-! ### The Weil representation -/
@@ -301,7 +300,7 @@ lemma weilRep_apply_of_vacuum_smul (hg : ∀ y : W, e (g • y) = e y) (x : W) :
   calc weilRep A g v x
     _ = A.Δ g * ∫ y : W, v y * (H.β (g • y) x * e (x - g • y)) ∂μ :=
       weilRep_apply_eq_integral A g x v
-    _ = A.Δ g * ∫ y : W, v y * (H.β y (g⁻¹ • x) * e (g⁻¹ • x - y)) ∂μ := by simp_rw [h_kernel]
+    _ = A.Δ g * ∫ y : W, v y * (H.β y (g⁻¹ • x) * e (g⁻¹ • x - y)) ∂μ := by grind
     _ = A.Δ g * v (g⁻¹ • x) := by rw [v.integral_mul_beta_mul_eq (g⁻¹ • x)]
 
 /-- Let e be a vacuum for β and μ, and let `A` be a multiplier action of G on W with trivial
@@ -760,7 +759,7 @@ lemma exists_restriction :
       (heisenbergRep.left S).integrated v (S.tmul f w) = S.tmul v (r (S.tmul f w)) := by
     have h_restrict : r (S.tmul f w) = f 0 • w := by
       ext b
-      rw [h_apply, S.tmul_apply, S.equiv.symm_apply_apply, IsVacuum.smul_apply]
+      simp_all
     have h_intertwine (y : W₁) (f : Model H₁) :
         S.tmul.flip w (heisenbergRep.ρ y f) = (heisenbergRep.left S).ρ y (S.tmul.flip w f) := by
       simpa using (S.heisenbergOp_tmul f w (S.equiv (y, 0))).symm
@@ -768,11 +767,11 @@ lemma exists_restriction :
       (map_integrated heisenbergRep (S.tmul.flip w) v f h_intertwine).symm
   refine ⟨r, h_apply, fun v u ↦ ?_⟩
   suffices h_eq : (heisenbergRep.left S).integrated v = S.tmul v ∘L r by
-    rw [h_eq, ContinuousLinearMap.comp_apply]
+    simp_all
   refine hom_ext (S.equiv.surjective.forall.mpr ?_)
   rintro ⟨a, b⟩
   rw [S.heisenbergOp_equiv_vacElem]
-  exact h_tmul v (heisenbergOp a vacElem) (heisenbergOp b vacElem)
+  simp_all
 
 end OrthogonalSum
 
@@ -813,7 +812,7 @@ lemma measurePreserving_equiv (hφ : ∀ x : W', e (φ x) = e' x) : MeasurePrese
   have h_one : ∫ x : W, ‖e x‖ ^ 2 ∂map φ μ' = 1 := by
     calc ∫ x : W, ‖e x‖ ^ 2 ∂map φ μ'
         = ∫ x : W', ‖e (φ x)‖ ^ 2 ∂μ' := φ.isClosedEmbedding.integral_map _
-      _ = ∫ x : W', ‖e' x‖ ^ 2 ∂μ' := by simp_rw [hφ]
+      _ = ∫ x : W', ‖e' x‖ ^ 2 ∂μ' := by grind
       _ = 1 := he'.integral_norm_sq_eq_one
   have h_map : map φ μ' = μ := addHaar_eq_of_integral_eq_one he.integral_norm_sq_eq_one h_one
   exact ⟨by fun_prop, h_map⟩
@@ -865,8 +864,14 @@ noncomputable def transport (hβ : ∀ x y : W', σ (H.β (φ x) (φ y)) = H'.β
           fun x ↦ by
             simpa [σL, map_integral_and_map_vacuum H H' hφ, ← map_sub, hβ] using
               congrArg σ (v.property.2 (φ x))⟩
-      map_add' := by aesop
-      map_smul' := by aesop }
+      map_add' := by
+        intro x y
+        simp_all [σL]
+        rfl
+      map_smul' := by
+        intro m x
+        simp_all [σL]
+        rfl }
     1 fun v ↦ by
       -- `σ` is isometric and `φ` preserves the measure, so the `L¹` norm is kept.
       refine le_of_eq ?_

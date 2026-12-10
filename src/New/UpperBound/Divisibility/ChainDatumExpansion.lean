@@ -227,8 +227,8 @@ lemma card_gluingClasses_le : Fintype.card D.GluingClasses ≤ D.N ^ (D.f * D.m 
   apply (Nat.le_div_iff_mul_le two_pos).2
   have hm : D.m = 2 * (D.ϱ + 1) := D.m_eq_two_mul_varrho_add_two
   calc D.f * (D.ϱ + 1) * D.n (D.ϱ + 1) * 2
-    _ = D.f * D.m * D.n (D.ϱ + 1) := by rw [hm]; ring
-    _ ≤ D.f * D.m * D.n D.m := Nat.mul_le_mul_left _ (D.n_mono (by omega))
+    _ = D.f * D.m * D.n (D.ϱ + 1) := by grind
+    _ ≤ D.f * D.m * D.n D.m := Nat.mul_le_mul_left _ (D.n_mono (by lia))
 
 /-- The tensor `⊗ⱼ translateDatum t j` of the translates of the integral vacuum by `t`, grouped by
 double lifts and not glued. -/

@@ -208,8 +208,7 @@ lemma IsCommonBound.depth_le {v : Matrix (Fin 𝔰.ϱ) F.FreeIndex A}
   refine le_trans ?_ (hφ.inv_volume_le _)
   rw [depth]
   gcongr
-  rintro _ ⟨w, hw, rfl⟩
-  exact h_mem w hw
+  grind
 
 /-- The weight of length a + 1 is the weight of length a times depth^(-s) of e_a, where
 s = `F.volumeExponent`. -/
@@ -505,7 +504,7 @@ lemma lintegral_invDepthWeight_le {g : T.G} (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead
     _ ≤ _ := by
       have hj_le : j ≤ 𝔰.n := hj.step
       grw [floorsConst, pow_three, ← Nat.mul_le_mul_left _ hj_le]
-      exact Γ.one_le_loss
+      simp
 
 /-- Let the head p of length j ≤ ϱ be adapted, x a position and j ≤ b. Let Φ be measurable, left
 invariant under `partialUnitriangularGroup b` and zero off the points near at b. Integrate Φ(g)
@@ -712,14 +711,14 @@ lemma lintegral_depthWeight_succ_le {g : T.G} {C : ℝ≥0∞} (hg : g ∈ F.box
   have h_meas : MeasurableSet Γ.positionsOfSize := Γ.measurableSet_positionsOfSize
   obtain h_zero | ⟨τ, hτ, hy⟩ :=
     Γ.lintegral_eq_zero_or_mem_closeBelow (F.depthWeight (a + 1) g) (a + 1) g y
-  · exact h_zero.trans_le zero_le
+  · simp_all
   -- On a coset `U_(<a) z` the depth of `e_a` is constant, so it leaves the integral.
   have h_coset (z : T.G) :
       ∫⁻ ν : T.G, Γ.positionsOfSize.indicator (F.depthWeight (a + 1) g) (g⁻¹ * (ν * z))
         ∂ascConv heisenbergMeasure a ≤ C * (Γ.closeBelow a g).indicator
           (fun z : T.G ↦ (F.depth a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) z := by
     obtain hz_zero | hz := Γ.lintegral_eq_zero_or_mem_closeBelow (F.depthWeight (a + 1) g) a g z
-    · exact hz_zero.trans_le zero_le
+    · simp_all
     grw [indicator_of_mem hz, ← hC z, ← lintegral_mul_const _ (by fun_prop)]
     refine lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν hν ↦ ?_
     rw [← indicator_mul_const, ← depth_unipotentBelow_mul hν]
@@ -795,7 +794,7 @@ lemma lintegral_depthWeight_le (hj : j ≤ 𝔰.ϱ) (g y : T.G) (h_near : F.IsNe
       gcongr
       grw [floorConst, ← Γ.one_le_kernelBound, one_pow, mul_one]
       gcongr
-      · exact Γ.one_le_loss
+      · simp
       · norm_num
 
 end New.Floors.Gauge
@@ -971,8 +970,8 @@ lemma hasMatrixSize_sub_one_of_stableProducts {q : ℕ → Aˣ} (S : Gauge F)
     obtain ⟨c, hc, hc_size⟩ : ∃ c : Aˣ, ↑c ∈ F.stableProducts a x y ∧ ↑c⁻¹ ∈ S.ofSize (10 * 𝔰.n) :=
       S.exists_unit_mem_stableProducts_of_isHead hp hq (hM hj_ne) hx_near hy_near h_near_x
         h_near_y ha
-    exact ⟨c, hc, hS hj_ne hc_size⟩
-  · exact h_unit a (by lia)
+    grind
+  · simp_all
 
 end Gauge
 

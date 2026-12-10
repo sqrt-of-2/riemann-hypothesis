@@ -243,7 +243,7 @@ theorem HasSmallRatios.heightLe_inv_rpow_mul_prod {A : Type} {s : Finset A}
   refine (h_prod.rpow_mul _ (fun _ ↦ -(e / 2)) hθ.coprime).mono le_rfl fun ι ↦ le_of_eq ?_
   rw [Rat.cast_neg, Real.rpow_neg (Nat.cast_nonneg _), Complex.ofReal_inv, Finset.prod_apply,
     prod_inv_distrib, ← mul_inv, Complex.ofReal_mul, Complex.ofReal_prod]
-  norm_cast
+  simp
 
 /-- A function `G` of the twist that is a ramified ratio (`IsRamifiedRatio`) is nonnegative at every
 `m`-fold twist `ϑ`. -/
@@ -285,7 +285,7 @@ lemma quotientPair_character (n : D.LiftIndex) (i : ℕ) :
 `1 ≤ n ≤ m`. -/
 lemma isRamified_quotientPair (n : D.LiftIndex) : (D.quotientPair n).IsRamified := by
   intro w
-  exact D.chiMLocal_zpow_ne_one_iff_isChosen (n.val : ℤ) (by grind [n.2]) (by grind [n.2]) w
+  exact D.chiMLocal_zpow_ne_one_iff_isChosen (n.val : ℤ) (by grind) (by grind) w
 
 variable (D) in
 /-- The product of the ratios of Hecke values of the character
@@ -310,7 +310,7 @@ lemma quotientRatio_add_eq_lRatioProd (n : D.LiftIndex) (i : ℕ) (ϑ : D.MFoldT
 lemma isRamifiedRatio_quotientRatio {i j : ℕ} (hij : i < j) (hj : j ≤ D.m) :
     D.IsRamifiedRatio (D.quotientRatio i j) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hij
-  let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
+  let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by lia⟩
   exact ⟨D.quotientPair dist, dist, isRamified_quotientPair dist,
     quotientRatio_add_eq_lRatioProd dist i⟩
 
@@ -357,9 +357,8 @@ lemma isPrimitiveMulChar_of_isTameFor {ϑ : D.TameChar} {ν : AutChar D.E}
     exists_modulusResidue_one_add_mul_eq hw ha' x
   have h_apply : χ (1 + c * a) = ψ w x := by
     rw [hχ, charOfTamePart_apply, finprod_eq_single _ (Subtype.mk w hw), h_self]
-    intro v hv
-    simp [h_other v hv]
-  exact ⟨c, by simp [h_apply, apply_eq_zero_iff], by rwa [h_apply]⟩
+    grind
+  exact ⟨c, by simp [h_apply, apply_eq_zero_iff], by simp_all⟩
 
 namespace CriticalPair
 

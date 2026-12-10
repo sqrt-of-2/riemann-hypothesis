@@ -72,7 +72,7 @@ lemma linkCorank_eq_zero_iff : S.linkCorank γ γ' = 0 ↔ link γ = link γ' :=
     Submodule.eq_of_le_of_finrank_le inf_le_left ((finrank_link γ).trans_le h_le)
   have h_right : link γ ⊓ link γ' = link γ' :=
     Submodule.eq_of_le_of_finrank_le inf_le_right ((finrank_link γ').trans_le h_le)
-  exact h_left.symm.trans h_right
+  simp_all
 
 /-- Let `γ` have cell rank `j`. The codimension in `X₀` of `commonLink γ γ'`, the space of the
 vectors that both links send to one vector of `X₀`, is at most `c⁺ + (j - ϱ)`. Here
@@ -82,7 +82,7 @@ lemma le_finrank_commonLink_add (h_cell : S.HasCellRank j γ) (γ' : S.G E) :
     𝔰.k ≤ finrank E (commonLink γ γ') + S.linkCorank γ γ' + (j - 𝔰.ϱ) := by
   have h_inf := h_cell.finrank_link_inf_le γ'
   rw [linkCorank]
-  omega
+  lia
 
 /-- Let `γ` and `γ'` have cell ranks and the same link. Then `𝗀 = S.termDisc` vanishes at `γ` if and
 only if it vanishes at `γ'`. -/
@@ -94,9 +94,9 @@ lemma termDisc_eq_zero_iff_of_link_eq (h_cell : S.HasCellRank j γ) (h_cell' : S
   have h_rank : finrank E (linkedX₀ γ) + (j.val - 𝔰.ϱ) = 𝔰.k := h_cell.finrank_linkedX₀_add_sub
   have h_rank' : finrank E (linkedX₀ γ') + (j'.val - 𝔰.ϱ) = 𝔰.k := h_cell'.finrank_linkedX₀_add_sub
   rw [h_linked] at h_rank
-  have h_top : 𝔰.ϱ < j.val ↔ 𝔰.ϱ < j'.val := by omega
+  have h_top : 𝔰.ϱ < j.val ↔ 𝔰.ϱ < j'.val := by lia
   rw [h_cell.lt_iff_termDisc_ne_zero, h_cell'.lt_iff_termDisc_ne_zero] at h_top
-  exact not_iff_not.1 h_top
+  grind
 
 /-! ### The congruence -/
 
@@ -133,16 +133,14 @@ lemma abs_norm_det_gram_sub_le {i : ℕ} {b b' : Matrix 𝔰.MiddleIndex (Fin i)
     have h_four : (4 : E) = 2 + 2 := by norm_num
     simp only [C, h_four, add_smul, two_smul, conjTranspose_sub, conjTranspose_add,
       Matrix.sub_mul, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add, h_gram]
-    abel
+    grind
   have h_pos (w : InfinitePlace E) (a : Matrix 𝔰.MiddleIndex (Fin i) E) :
       ((aᴴ * S.positiveGram * a).map (Φ w)).PosSemidef := by
     simpa [map_conjTranspose] using
       (positiveGram_posDef w).posSemidef.conjTranspose_mul_mul_same (a.map (Φ w))
   have h_place (w : InfinitePlace E) :
       ‖Φ w ((b - b')ᴴ * S.positiveGram * (b - b')).det‖ ≤ ‖Φ w C.det‖ := by
-    have h_rest : ((C - (b - b')ᴴ * S.positiveGram * (b - b')).map (Φ w)).PosSemidef := by
-      rw [h_sum]
-      exact h_pos w (b + b')
+    have h_rest : ((C - (b - b')ᴴ * S.positiveGram * (b - b')).map (Φ w)).PosSemidef := by grind
     rw [Matrix.map_sub _ (map_sub _)] at h_rest
     simpa [RingHom.map_det] using norm_det_le_norm_det_of_posSemidef (h_pos w (b - b')) h_rest
   have h_four (w : InfinitePlace E) : ‖Φ w (4 : E)‖ = 4 := by simp [map_ofNat]
@@ -477,8 +475,8 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     rw [mem_isotropicSpan_one]
     rintro ((i | i) | b)
     · exact sub_eq_zero.2 (congrFun (ht'_part.trans ht_part.symm) i)
-    · exact sub_eq_zero.2 (ht'_z.trans ht_z.symm)
-    · exact sub_eq_zero.2 ((ht'_dual b).trans (ht_dual b).symm)
+    · simp_all
+    · simp_all
   have h_snd : γinv *ᵥ t - γinv' *ᵥ t' ∈ isotropicSpan 1 := by
     rw [mem_isotropicSpan_one]
     rintro ((i | i) | b)
@@ -560,7 +558,7 @@ lemma translateByClassReps_mul_classCoord (δ : S.G E) :
       S.classCoord c * finAdeleMatrix (δ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) := by
   rw [coe_translateByClassReps, classCoord, Units.val_mul, Units.val_mul, Matrix.mul_assoc,
     Units.mul_inv, Matrix.mul_one]
-  rfl
+  simp
 
 /-- Let `y` be orthogonal to the frame of `γ` for the split Gram matrix. Then `m y`, with
 `m = S.translateByClassReps c c (γ' * γ⁻¹)`, is orthogonal to the frame of `γ'`, since `m` is an
@@ -611,9 +609,7 @@ lemma sub_one_mulVec_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → 𝔸f E
   obtain ⟨p, e, -, hp, h_basis⟩ :=
     exists_sublatticeBasis_eq_finAdeleMatrix_mul (S.gram_classCoordX₀ c) (commonLink γ γ')
   obtain ⟨r, -, hr⟩ := hv
-  have hv_eq : v = finAdeleMatrix p *ᵥ (e.val *ᵥ r) := by
-    rw [← hr, h_basis, mulVec_mulVec]
-    rfl
+  have hv_eq : v = finAdeleMatrix p *ᵥ (e.val *ᵥ r) := by simp_all
   set P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin (finrank E (commonLink γ γ'))) E :=
     fromBlocks 1 0 0 (fromRows (fromRows p 0) 0) with hP
   let m : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (γ' * γ⁻¹ : S.G E)
@@ -709,11 +705,11 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
     rintro (i | i | i)
     · exact neg_mem (mul_mem S.ideleM_mem (ha i))
     · exact hv_int i
-    · exact zero_mem _
+    · simp_all
   have hy_orth : ((frameImage g)ᴴ * J) *ᵥ y = 0 := by
     rw [hy, hJ, frameImage_conjTranspose_mulVec, mulVec_mulVec, mulVec_neg, mulVec_smul,
       neg_add_eq_zero]
-    exact h_products
+    simp_all
   have h_one : γ' * γ⁻¹ ∈ S.termsOver c 1 c := by
     simpa using termsOver.mul h_over' (termsOver.inv h_over)
   have h_cong : IsIntMatrix (Ô E) (S.ideleM⁻¹ • (m - 1)) :=
@@ -731,8 +727,7 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
   refine Submodule.mem_sup.2 ⟨_, Submodule.mem_map_of_mem hw_mem, _,
     Submodule.smul_mem_pointwise_smul _ _ _ ⟨a, ha, rfl⟩, ?_⟩
   simp only [LinearMap.smul_apply, LinearMap.restrictScalars_apply, mulVecLin_apply]
-  rw [hw_products, h_value]
-  abel
+  grind
 
 omit [HasEnoughRootsOfUnity E 5040] in
 lemma pairLattice_eq_commonPart_inf :
@@ -779,11 +774,11 @@ lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c
         _ = (kᴴ * (S.latticeMiddle (𝔸f E)).splitGram * k) (𝔰.besselFrame b)
             (𝔰.besselFrame a.castSucc) := rfl
         _ = (S.latticeMiddle (𝔸f E)).splitGram (𝔰.besselFrame b) (𝔰.besselFrame a.castSucc) := by
-          rw [h_isometry]
+          simp_all
         _ = 0 := by cases b using Fin.lastCases <;> simp
     rw [Submodule.mem_comap, LinearMap.smul_apply,
       LinearMap.restrictScalars_apply, mulVecLin_apply, h_zero, smul_zero]
-    exact zero_mem _
+    simp
 
 section PairLattice
 
@@ -911,7 +906,7 @@ lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ 
     rw [pow_mul]
     refine (Finset.prod_le_prod₀ (fun _ _ ↦ by positivity)
       fun v _ ↦ h_near.norm_map_leadingMinor_sq_le l v).trans_eq ?_
-    rw [Finset.prod_const, Finset.card_univ]
+    simp
   have h_disc : S.termDiscNorm γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := h_near.termDiscNorm_le
   have hN : (1 : ℝ) ≤ S.N := Nat.one_le_cast.2 S.N_prime.one_le
   have h_minor : S.minorNorm j γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by

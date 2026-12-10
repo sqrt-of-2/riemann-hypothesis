@@ -93,7 +93,7 @@ def thickeningOver.oneSubMu :
       { toFun t := 1 - mulMu c t.toAdd
         map_one' := by
           change 1 - mulMu c 0 = 1
-          rw [map_zero, sub_zero]
+          simp
         -- The product of two terms in the image of `mulMu` vanishes.
         map_mul' := by
           intro s t
@@ -103,8 +103,7 @@ def thickeningOver.oneSubMu :
           have h_zero : mulMu c x * mulMu c y = 0 := by
             exact (mulMu_proj_mul c (mulMu c x) y).symm.trans
               (by rw [proj_mulMu, zero_mul, map_zero])
-          rw [map_add, mul_sub, sub_mul, sub_mul, mul_one, one_mul, h_zero, sub_zero, sub_sub,
-            mul_one] }
+          grind }
   naturality c d f := by
     refine ext fun t ↦ Gm.ext.2 (.symm ?_)
     change thickeningOver.map f (1 - mulMu c t.down) = 1 - mulMu d (genericOver.map f t.down)
@@ -127,15 +126,14 @@ lemma thickeningOver.shortExact_oneSubMu :
     have h_app (x : (asModules PadicTest.genericAlg).obj c) :
         (show (thickeningOver.obj c)ˣ from ((oneSubMu.app c).hom ⟨x⟩).down).val =
           1 - mulMu c x := rfl
-    have h_val := (h_app s).symm.trans ((Gm.ext.mp h_eq).trans (h_app t))
-    exact congrArg ULift.up (h_inj c (sub_right_injective h_val))
+    grind
   · -- Exactness applied to `1 - u`: the units with image `1` are those of the form `1 - mulMu t`.
     have hproj : proj c (1 - u.val) = 1 - proj c u.val :=
       (c.thickeningProj.map_sub 1 u.val).trans
       (congrArg (· - proj c u.val) c.thickeningProj.map_one)
     have h_one : proj c u.val = 1 ↔ ∃ t, 1 - mulMu c t = u.val := by
       calc
-        _ ↔ proj c (1 - u.val) = 0 := by rw [hproj, sub_eq_zero]; exact eq_comm
+        _ ↔ proj c (1 - u.val) = 0 := by grind
         _ ↔ ∃ t, mulMu c t = 1 - u.val := h_exact c (1 - u.val)
         _ ↔ _ := exists_congr fun _ ↦ eq_comm.trans sub_eq_iff_comm
     constructor
@@ -217,7 +215,7 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     have h_map : (N.map q).hom (.of y) =
         FreeAddCommGroup.of (((unimodular (d := 1)).toFunctor.map q) y) := by
       change FreeAddCommGroup.map _ (.of y) = _
-      exact FreeAddCommGroup.map_of_apply y
+      simp
     erw [h_map]
     erw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply]
     erw [hω_app, ← sub_eq_iff_eq_add', freeAb.desc_of, Gm.ext]
@@ -248,7 +246,7 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     -- After unfolding `contraction`, both sides read `f b + mulMu (f a * f w)`, through maps of
     -- pairs that agree by definition.
     simp [contraction]
-    rfl
+    grind
 
 /-- The Hodge–Tate map on `[dT / T]` in dimension one: `λ₁ [dT / T]` is the image under
 `New.Variety.restrictToPairs` of a degree-two class on `p`-adic tests. This class is the Yoneda
@@ -321,7 +319,7 @@ lemma thickeningOver.teichmullerLift_epsTilt (c : PadicTest) :
   simp only [mu_eq, _root_.map_sub, map_one]
   let x : c.Thickening := algebraMap Ainf c.Thickening (teichmuller p epsTilt)
   change x = 1 + (x - 1)
-  rw [add_comm, sub_add_cancel]
+  simp
 
 /-- Let `V` be covered by charts of dimension one (`New.Variety.IsChartCovered 1 V`) and `U` an
 open subfunctor of `V`. Then restriction from `p`-adic tests to Hodge–Tate pairs is bijective
@@ -354,7 +352,7 @@ lemma projSpace.cutsOutLocus_stdChart_zero_X :
   constructor
   · intro h
     have h₀ : α.hom (X 0) = 0 := Ideal.span_le.mp h ⟨0, rfl⟩
-    exact ⟨h₀.symm, h₀⟩
+    simp_all
   · rintro ⟨_, h₀⟩
     apply Ideal.span_le.mpr
     rintro _ ⟨i, rfl⟩
@@ -453,9 +451,7 @@ lemma teichmullerCoordinate_mul_inv (c : PadicTest) (t : monoidAlg ℚ ⟶ tilt 
       (teichmullerCoordinate (k := k) c ⟨discToTorus (-coeHom) ≫ t⟩).down 0 = 1 := by
   have h_coord (g : ℚ≥0 →+ ℚ) :
       (discToTorus g ≫ t).hom (AddMonoidAlgebra.single 1 1) =
-        t.hom (AddMonoidAlgebra.single (g 1) 1) := by
-    change t.hom (AddMonoidAlgebra.mapDomain g (AddMonoidAlgebra.single 1 1)) = _
-    exact congrArg t.hom (AddMonoidAlgebra.mapDomain_single ..)
+        t.hom (AddMonoidAlgebra.single (g 1) 1) := by simp
   let liftCoord := (teichmullerLift (k := k) c).comp t.hom.toMonoidHom
   let u : AddMonoidAlgebra OFlat ℚ := .single 1 1
   let v : AddMonoidAlgebra OFlat ℚ := .single (-1) 1
@@ -502,7 +498,7 @@ lemma teichmullerCoordinate_comp_proj_charTwist (c : PadicTest) (i : Bool)
     (proj (k := k) c).hom.toRingHom.toMonoidHom.comp (teichmullerLift c)
   refine (congrArg F h_twist).trans ((map_mul F _ _).trans ?_)
   change θ sign * proj c (teichmullerLift c (t.down.hom (.single 1 1))) = _
-  rw [θ.mem_ker.mp h_eps, one_mul]
+  simp_all
 
 /-- The Teichmüller coordinate `A = New.Variety.teichmullerCoordinate` with its three properties:
 (a) its formula, (b) `[u] [u⁻¹] = 1` on the torus, (c) invariance under `charTwist` after the
@@ -536,7 +532,7 @@ lemma pullbackAlong_tensorPoint_comp_eq_self {N F : AbFunctor PadicTest} [HasFla
       (TotalH.comp_assoc_of_sq (naturality ..) _).symm
     _ = x := by
       rw [TotalH.map_id, ← homClass_comp, h_unit]
-      exact comp_id
+      simp
 
 /-- The class on `p`-adic tests that `λ₁` gives on the symbol `[dT/T]`
 (`New.Variety.hodgeTateMap_symbolClass`): the boundary class of the pair `(𝔸¹, 𝔸¹ ∖ 0)` times the
@@ -586,13 +582,13 @@ private lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor Padic
           2 unitsExtClass := by
         rw [whiskerLeft_comp, H.map_comp, h_compare]
         exact (H.map_comp ..).symm
-      _ = unitsExtClass := by rw [h_section, whiskerLeft_id', H.map_id]
+      _ = unitsExtClass := by simp_all
   calc
     _ = H.map genericCoeff (j ≫ genericOver.whiskerLeft (s ≫ r)) 2 ξT := by
       rw [H.map_comp, h_local]
     _ = H.map genericCoeff
           (j' ≫ genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2 ξT := by
-      rw [hj']
+      grind
     _ = _ := H.map_comp ..
 
 /-- A point `v` of the affine line, as the map `X ↦ v` out of the coordinate ring `k[X]` of a
@@ -878,7 +874,7 @@ private lemma eq_zero_of_cup_eq_zero_of_isTodaCancellation {B K : AbFunctor Padi
         congrArg _ ((comp_assoc_of_eq rfl _).trans (cup_of ..))
       _ = 0 := by
         rw [hx]
-        exact (congrArg _ (map_zero _)).trans (map_zero _)
+        simp
   -- Pulling `m` back along `S ↦ S ⊗ ε` recovers `x`, and by `h_toda` this pull-back is zero;
   -- `subsingleton_H_cokernel_gluing` gives the acyclicity of the cokernel of the gluing that it
   -- needs.
@@ -900,7 +896,7 @@ private lemma teichmullerCoordinate_cancel_twist (c : PadicTest)
   have h_disc : (discToTorus NNRat.coeHom).hom s = q := by
     change AddMonoidAlgebra.mapDomain NNRat.coeHom s = q
     rw [AddMonoidAlgebra.mapDomain_single]
-    rfl
+    grind
   have h_twist : (charTwist epsPow (AddMonoidHom.id ℚ)).hom q =
       algebraMap OFlat (AddMonoidAlgebra OFlat ℚ) epsTilt * q := by
     change AddMonoidAlgebra.lift OFlat (AddMonoidAlgebra OFlat ℚ) ℚ
@@ -918,11 +914,7 @@ private lemma teichmullerCoordinate_cancel_twist (c : PadicTest)
   have h_sq : μ * μ = 0 := by
     change mulMu c 1 * mulMu c 1 = 0
     rw [← mulMu_proj_mul, proj_mulMu, zero_mul, map_zero]
-  have h_cancel : (1 - μ) * (1 + μ) = 1 := by
-    calc
-      _ = 1 - μ * μ := by ring
-      _ = 1 := by rw [h_sq, sub_zero]
-  rw [← mul_assoc, h_cancel, one_mul]
+  grind
 
 /-- Let `one : ℤ[disc] → R[1/p]` send every point of the disc to `1`. Then the map from the point to
 `R[1/p]` through the origin of the disc `true` and `one` is a unit for the multiplication of
@@ -1275,7 +1267,7 @@ lemma New.Variety.hodgeTateMap_pointClass_eq_zero_of_ne {p : ℕ} {k : Type} [Fi
           (congrArg (fun f ↦ H.map hodgeCoeff f d δ.baseChange) h_graph)
       refine h_scale.trans ?_
       have h_sum := hδ _ _ _ t _ h_coincidence fun w _ ↦ h_jacobian t w
-      exact h_sum.trans (by simp; rfl)
+      exact h_sum.trans (by simp; grind)
   have h_one : hodgeTateMap l x = hodgeTateMap l (pointClass d z) := by
     simpa [hodgeTateMap_scale] using congrArg (hodgeTateMap l) (h_scale_eq 1)
   have h_two : (2 : k) ^ l • hodgeTateMap l (pointClass d z) =
@@ -1318,7 +1310,7 @@ lemma New.Variety.projSpace.exists_map_pointClass_eq_nsmul_map_cup {k : Type} [F
     · exact mk_eq_mk_iff_cross_mul.mpr (by simp [forall_fin_succ, Pi.single_apply])
     · let : Field B := field.toField
       exact exists_mem_image.mpr ((fibre e).imp fun j hj ↦ ⟨mem_univ j, hj⟩)
-  refine ⟨#(univ.image y), by simp [Finset.ext_iff], ?_⟩
+  refine ⟨#(univ.image y), by simp, ?_⟩
   -- The class pulls back to the sum of the classes of the points of the reduced fibre.
   rw [map_pointClass_eq_sum_of_isCoincidenceSet _ _ coin]
   -- The class of a point `(v, w)` is the product of the classes, which do not depend on the points.
@@ -1439,7 +1431,7 @@ lemma New.Variety.projSpace.hodgeTateMap_pointClass_ne_zero {p : ℕ} {k : Type}
         hη, map_zero,
         map_eq_zero_iff _ IsChartCovered.pairRestrictBijective.injective_restrictToPairs]
         at h_pullback
-      exact h_pullback
+      simp_all
     -- Then every class on tests vanishes, so the coefficients `genericCoeff` are zero; but `1 ≠ 0`
     -- at the test `T`.
     have id_zero : 𝟙 genericCoeff = 0 := by simpa [cup, η_zero] using η_reg (.mk₀ (𝟙 genericCoeff))

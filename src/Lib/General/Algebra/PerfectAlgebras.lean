@@ -64,7 +64,7 @@ lemma New.Variety.eq_C_of_toLaurent_eq {k : Type} [CommSemiring k] (P Q : k[X])
   have hQ : Q = .C (Q.coeff 0) := by
     rw [← toLaurent_inj, ← invert.injective.eq_iff, ← hPQ, hP]
     simp
-  exact ⟨Q.coeff 0, hP, hQ⟩
+  grind
 
 end LaurentConstant
 
@@ -301,7 +301,7 @@ lemma invert_toLaurent_C_sub_C_mul_X {R : Type} [CommRing R] (f g : R) :
     invert (C g - C f * X).toLaurent = -(C f - C g * X).toLaurent * T (-1) := by
   have h_inv : (T 1 * T (-1) : R[T;T⁻¹]) = 1 := by rw [← T_add, add_neg_cancel, T_zero]
   simp only [map_sub, map_mul, toLaurent_C, toLaurent_X, invert_C, invert_T]
-  linear_combination -LaurentPolynomial.C g * h_inv
+  grind
 
 /-- If P(T) - Q(T⁻¹) = (f - g T)(U(T) + T⁻¹ V(T⁻¹)), then P - (f - g X) U and Q - (g - f X) V are
 the same constant. -/
@@ -311,11 +311,11 @@ lemma exists_C_of_toLaurent_sub_invert_eq {R : Type} [CommRing R] (f g : R) (P Q
     ∃ c : R, P - (C f - C g * X) * U = C c ∧ Q - (C g - C f * X) * V = C c := by
   refine eq_C_of_toLaurent_eq _ _ ?_
   calc (P - (C f - C g * X) * U).toLaurent
-      = P.toLaurent - (C f - C g * X).toLaurent * U.toLaurent := by rw [map_sub, map_mul]
+      = P.toLaurent - (C f - C g * X).toLaurent * U.toLaurent := by simp
     _ = invert Q.toLaurent - invert (C g - C f * X).toLaurent * invert V.toLaurent := by
         rw [invert_toLaurent_C_sub_C_mul_X]
-        linear_combination h_eq
-    _ = invert (Q - (C g - C f * X) * V).toLaurent := by simp only [map_sub, map_mul]
+        grind
+    _ = invert (Q - (C g - C f * X) * V).toLaurent := by simp
 
 /-- If p = 0 in S, every S-algebra k that is a field maps injectively to a perfect S-algebra. -/
 lemma exists_injective_algHom_perfect (hp : (p : S) = 0) (k : Type) [Field k] [Algebra S k] :
@@ -351,8 +351,8 @@ lemma surjective_blowup_difference (hp : (p : S) = 0) {B B₁ B₂ B₀ : Perfec
   calc j₁.toLinearMap.coprod (-j₂.toLinearMap) (y, -z) ^ p ^ n
       = j₁ y ^ p ^ n + j₂ z ^ p ^ n := by
         simp [add_pow_prime_pow_eq out, natCast_eq_zero_of_algebra hp]
-    _ = j₁ (E₁ P) + j₂ (E₂ (X * Q)) := by rw [← map_pow, ← map_pow, hy, hz]
-    _ = w ^ p ^ n := by rw [hj₁, hj₂, ← hw, map_add]
+    _ = j₁ (E₁ P) + j₂ (E₂ (X * Q)) := by grind
+    _ = w ^ p ^ n := by grind
 
 omit [ThePrime p] in
 /-- Let B, B₁, B₂, B₀ be perfect S-algebras (x ↦ x^p is bijective on them). Let E₁, E₂ map B[X] to

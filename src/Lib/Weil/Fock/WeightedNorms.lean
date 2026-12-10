@@ -102,7 +102,7 @@ lemma fockMoment_realHeisenbergOp_le (y : ι → ℂ) :
       simp [← ofReal_norm, Heisenberg.norm_eq_one]
     _ ≤ ∫⁻ x, ((1 + ‖y‖ₑ) * (1 + ‖x‖ₑ)) ^ N * ‖v x‖ₑ ∂normalizedVolume ι := by
       gcongr with x
-      exact h_weight x
+      simp_all
     _ = (1 + ‖y‖ₑ) ^ N * fockMoment N v := by
       simp [fockMoment, mul_pow, mul_assoc, lintegral_const_mul']
 
@@ -184,7 +184,7 @@ lemma fockMoment_integral_le :
         simp only [fockMoment, h_apply]
         grw [eNorm_integral_le_lintegral_eNorm]
       _ = ∫⁻ y, ∫⁻ t, (1 + ‖y‖ₑ) ^ N * ‖F t y‖ₑ ∂ν ∂normalizedVolume ι :=
-        lintegral_congr fun y ↦ (lintegral_const_mul' _ _ (by finiteness)).symm
+        lintegral_congr fun y ↦ (lintegral_const_mul' _ _ (by simp)).symm
       _ = _ := (lintegral_lintegral_swap (by measurability)).symm
   · simp [fockMoment, integral_undef hF]
 
@@ -247,12 +247,12 @@ lemma pow_mul_realVac_mul_realVac_mul_exp_le (y w : ι → ℂ) :
   have h_sum_u : ∑ i, ‖u i‖ ^ 2 =
       ∑ i, ‖w i‖ ^ 2 + ∑ i, ‖y i‖ ^ 2 - 2 * ∑ i, ‖y i‖ * ‖w i‖ := by
     simp only [h_norm_u, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-    exact sum_congr rfl fun i _ ↦ by ring
+    grind
   have h_sq :
       ‖realVac w‖ * ‖realVac y‖ * rexp ‖Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w‖ ≤
         ‖realVac u‖ := by
     simp only [norm_realVac, ← Real.exp_add, Real.exp_le_exp]
-    linarith only [h_s_le, h_sum_u]
+    grind
   have h_tri : 1 + ‖w‖ ≤ (‖u‖ + 1) * (1 + ‖y‖) := by
     have h_norm_w_le : ‖w‖ ≤ ‖y‖ + ‖u‖ := by
       simpa [u, Pi.norm_def, ← ofReal_sub] using norm_le_insert (‖y ·‖) (‖w ·‖)
@@ -311,8 +311,7 @@ private lemma smul_one_sub_partialKernelOp_apply (v : fockSpace ε) (n : ℕ) (y
     refine sum_congr rfl fun k _ ↦ ?_
     simp only [mul_assoc, h_word, ← mul_sum, h_pow]
     ring
-  rw [h_apply, h_translate, h_sum]
-  ring
+  grind
 
 /-- Domination of the partial sums: with `ζ = holomorphicCoord ε`, `e = realVac` the Gaussian and
 `s = ζ(y)* ζ(w)`, the weighted `n`-th partial sum `(1 + ‖w‖)^N v(y) e(w) e(y) ∑_{k < n} sᵏ / k!` has
@@ -450,8 +449,7 @@ lemma New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintyp
       (r • y) := by
       simp only [realHeisenberg, ← exp_add, hκ, star_smul, star_trivial, Matrix.mulVec_smul,
         smul_dotProduct, dotProduct_smul, real_smul]
-      congr 1
-      ring
+      grind
     rw [Heisenberg.Rep.mul, Heisenberg.Rep.mul, h_phase, mul_smul, add_comm]
   have h_line (r : ℝ) (v : fockSpace ε) :
       realHeisenbergOp (r • y) v = realHeisenbergOp (s • y) (realHeisenbergOp ((r - s) • y) v) := by
@@ -540,7 +538,7 @@ lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype 
     choose C hC h_bound using ih
     let D : ℝ := ∑ i : ι, (2 * C P + C (raiseOp ε i P) + C (lowerOp ε i P))
     have hD : 0 ≤ D := Finset.sum_nonneg fun i _ ↦ by
-      linarith only [hC P, hC (raiseOp ε i P), hC (lowerOp ε i P)]
+      grind
     refine ⟨D * 2 ^ N, by positivity, fun t ℓ ht ht_le hℓ z ↦ hℓ _ _ fun y hy ↦ ?_⟩
     -- On the segment, `ρ(s y) ρ(z)` is a phase times a translation of size at most `1 + ‖z‖`.
     let m : ℝ := ‖ℓ‖ * t ^ N * (2 * (1 + ‖z‖)) ^ N
@@ -551,7 +549,7 @@ lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype 
         linarith only [norm_nonneg z]
       rw [Heisenberg.Rep.mul, map_smul, norm_smul, Heisenberg.norm_eq_one, one_mul]
       grw [h_bound Q t ℓ ht ht_le hℓ, h_norm]
-      · exact le_of_eq (by ring)
+      · grind
       · positivity [hC Q]
     calc ‖ℓ (realHeisenbergOp z (polyVector ε P)) -
            ℓ (realHeisenbergOp y (realHeisenbergOp z (polyVector ε P)))‖
@@ -581,13 +579,13 @@ lemma New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le {ι : Type*} [Finty
         simpa using h_bound t ℓ ht ht_lt.le (h_diff ht_lt) z
       _ ≤ (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
         gcongr
-        exact le_add_of_nonneg_right (norm_nonneg _)
+        simp
   · calc ‖ℓ (realHeisenbergOp z vacVector)‖
       _ ≤ ‖(vacVector : fockSpace ε)‖ * ‖ℓ‖ * 1 * 1 := by
         grw [ℓ.le_opNorm, Heisenberg.Rep.norm_map, mul_one, mul_one, mul_comm]
       _ ≤ (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
         gcongr
-        · exact le_add_of_nonneg_left hC
+        · simp_all
         · exact one_le_pow₀ ht_ge
         · exact one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg z))
 

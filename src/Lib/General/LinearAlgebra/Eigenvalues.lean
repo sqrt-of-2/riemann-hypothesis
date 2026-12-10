@@ -92,7 +92,7 @@ lemma charpoly_eq_mul_of_trace_pow_add [CharZero k] {r ι : Type*} [Fintype r] [
       rw [fromBlocks_diagonal_pow, trace_fromBlocks, diagonal_pow, trace_diagonal]
       change (A ^ m).trace = (B ^ m).trace + ∑ e : S, α e ^ m
       rw [Finset.sum_coe_sort S (fun e ↦ α e ^ m)]
-      exact h_trace m
+      simp_all
   rw [hD]
   change (fromBlocks B 0 0 (diagonal fun e : S ↦ α e)).charpoly =
     B.charpoly * ∏ e ∈ S, (X - C (α e))
@@ -192,7 +192,7 @@ lemma New.exists_eigenvector_of_functional (hS : ∀ m : ι, ∀ x ∈ S, φ m x
   -- Take a joint generalised eigenspace, of a character `χ`, on which `l` does not vanish.
   have ker_ne : l.ker.comap S.subtype ≠ ⊤ := by simpa using hl_ne
   obtain ⟨χ, not_le, eigenvector⟩ := exists_eigenvector_of_commute φ hS h_comm ker_ne
-  suffices η_eq : η = χ by rwa [η_eq]
+  suffices η_eq : η = χ by simp_all
   refine funext fun m ↦ by_contra fun h_ne ↦ ?_
   -- The functional intertwines the restriction with the scalar operator of eigenvalue `η m`.
   let L := l.comp S.subtype
@@ -416,7 +416,7 @@ lemma mk_mul_mem_traceIdentityMultipliers (hA : ∀ a b : J, Commute (A a) (A b)
   have h_shift : trace K W' (z.2 * (A' a' * t.2) * s) = c * trace K W (z.1 * (A a * t.1)) :=
     htr _ (hQ t ht) fun b ↦ (hA' a' b).mul_left (ht_comm b)
   change trace K W' (A' a' * z.2 * t.2 * s) = c * trace K W (A a * z.1 * t.1)
-  rwa [← mul_assoc z.2, ← mul_assoc z.1, (hx a).eq, (hy a').eq] at h_shift
+  grind
 
 /-- If `s * A' a = A' a' * s` in a commuting family `A'`, the multipliers of a trace identity are
 stable under left multiplication by `(0, A' a - A' a')`. -/
@@ -720,7 +720,7 @@ lemma exists_adjugate_of_charpoly_mem
     simpa [v, ← aeval_algHom_apply, neg_add_eq_zero, algebraMap_eq_smul_one] using vanish
   have comm : ρ w * ρ v = ρ v * ρ w := by
     simpa [v, ← aeval_algHom_apply] using congrArg (aeval (-ρ w)) (X_mul (p := Q.divX))
-  exact ⟨v, Q.coeff 0, det_eq, cayley_hamilton, comm.trans cayley_hamilton⟩
+  grind
 
 /-- Amitsur's theorem. Let ρ be a B-algebra map from Λ to square matrices over a commutative
 B-algebra A. If Λ is spanned over B by the elements s for which the characteristic polynomial of
@@ -784,7 +784,7 @@ lemma amitsur_charpoly_mem_of_span
   have h_agree : ∀ d < e,
       algebraMap B A (q.coeff d) = (ρ w).charpoly.coeff (revAt (ρ w).charpoly.natDegree d) := by
     simpa [aeval_eq_of_algebra, det_eq, t, X_pow_dvd_iff, sub_eq_zero, coeff_reverse] using hq
-  exact ⟨q.coeff (e - 1), by simpa [e] using h_agree (e - 1) (Nat.lt_succ_self _)⟩
+  exact ⟨q.coeff (e - 1), by grind⟩
 
 /-- Scaling a square matrix of size `card n` by `a` multiplies the `k`-th coefficient of its
 characteristic polynomial by `a ^ (card n - k)`. -/
@@ -837,7 +837,7 @@ lemma sylvester_law_of_inertia {s t : n → ℤˣ} (h_form : hᴴ * signMatrix s
     obtain ⟨j, hj⟩ := h_none τ
     exact mul_eq_zero_of_right _ (prod_eq_zero (mem_univ j) (h_entry hj))
   apply (PosDef.one.posSemidef_add h.posSemidef_conjTranspose_mul_self).det_pos.ne'
-  rw [h_factor, det_mul, h_det, mul_zero]
+  simp_all
 
 end New
 

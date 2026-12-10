@@ -165,7 +165,7 @@ lemma _root_.New.cayleyTransform_mul_eq_neg [Field K] {A B J : Matrix n n K}
   -- Both sides of `h_cross` are `J A - B J`.
   have h_cross : (1 - B) * J * (1 + A) = -((1 + B) * J * (1 - A)) := by
     simp only [sub_mul, add_mul, mul_add, mul_sub, h_gram, one_mul, mul_one]
-    abel
+    grind
   refine ⟨hB, ?_⟩
   calc _ = (1 + B)⁻¹ * ((1 - B) * J * (1 + A)) * (1 + A)⁻¹ := by
         simp [cayleyTransform_eq_inv_mul, ← Matrix.mul_assoc, hA]

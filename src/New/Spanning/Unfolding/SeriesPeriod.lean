@@ -404,7 +404,7 @@ lemma exists_eq_unipotent_mul_inclX [S.IsAdmissible]
   have h_quot : h.besselChar u / S.unipotentChar (S.adelicToFin (h.adelicEquiv u)) = 1 := by
     rw [besselChar, ← S.prod_wave_simpleRootSum_adelicToInf, h_real]
     simp [simpleRootSum_eq_zero_of_mem_besselH (one_mem _), wave]
-  rwa [h_char, unipotentChar_one, div_one] at h_quot
+  simp_all
 
 include h in
 /-- Suppose `V` fits `S` (`h`), `S` is admissible and `ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`,
@@ -484,7 +484,7 @@ lemma eq_and_exists_classUnipotent_of_mem_coset [S.IsAdmissible]
       adelicEquiv_ratEquiv] using mul_mem hγg (inv_mem hg)
   obtain ⟨hcd, hσ⟩ := eq_and_mem_classUnipotent_of_besselS
     (h.mem_besselS_of_ratEquiv_mem_besselGroup hγ_bessel) h_mem_level
-  exact ⟨hcd, ⟨σ, hσ⟩, rfl⟩
+  simp_all
 
 variable [WeilData E]
 
@@ -718,9 +718,7 @@ theorem exists_poincareAt_eq_poincareMap_comp :
   obtain ⟨g, t, h_period⟩ := D.filling_fits.exists_integral_poincareSeries_eq_period
     (by
       simp [gradingY, filling, M, field]
-      rw [mul_assoc, mul_assoc, ← div_div, div_self WeilData.j_ne_zero, one_div]
-      simp only [mul_inv_rev]
-      ac_rfl)
+      grind)
   refine ⟨g, t, LinearMap.ext fun φ ↦ ext_inner_left ℂ fun y ↦ ?_⟩
   have hf_level : HasLevel (star (y.val : New.G D.E (D.signsY 0) → ℂ))
       D.filling.stdPrincipalLevel.toSubgroup := fun k hk x ↦

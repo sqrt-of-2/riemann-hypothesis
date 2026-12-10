@@ -192,10 +192,7 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
   induction h_gap : 𝔰.ϱ - l generalizing l g with
   | zero =>
     -- No floor `a` has `l ≤ a`, so the kernel vanishes along the orbit.
-    have h_vanish : ¬∃ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 := by
-      rintro ⟨σ, hσ, h_ne⟩
-      obtain ⟨a, hla, -⟩ : ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.depth a (σ * g) x := h_deep σ hσ h_ne
-      lia
+    have h_vanish : ¬∃ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 := by grind
     have h_zero : F.pivotL1Norm l k g (g * x) = 0 := by
       by_contra h_ne
       exact h_vanish (exists_ne_zero_of_pivotL1Norm_ne_zero h_ne)
@@ -224,7 +221,7 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
         have h_same : F.depth l (τ * (σ * g)) x = F.depth l (σ * g) x :=
           depth_mul_left (mem_partialUnitriangularGroup_of_mem_floorGroup hτ)
         obtain ⟨a, hla, h_depth⟩ : ∃ a : Fin 𝔰.ϱ, l.val ≤ a ∧ D ≤ F.depth a (τ * (σ * g)) x := by
-          simpa only [mul_assoc] using h_deep (τ * σ) h_mem (by simpa only [mul_assoc] using h_ne)
+          simpa only [mul_assoc] using h_deep (τ * σ) h_mem (by grind)
         refine ⟨a, Nat.lt_of_le_of_ne hla fun h_eq ↦ h_first ?_, h_depth⟩
         rwa [← Fin.ext h_eq, h_same] at h_depth
       have h_len (a : Fin 𝔰.ϱ) (ha : l.val + 1 ≤ a) : a.val - (l + 1) + 1 = a - l := by lia
@@ -234,7 +231,7 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
         _ ≤ ∑ a : Fin 𝔰.ϱ with l.val + 1 ≤ a.val, ∫⁻ τ, F.deepModulus x D k a (τ * (σ * g))
               ∂descConv F.floorMeasure (l + 1) (a - l) :=
             (ih h_later (by lia)).trans_eq
-              (Finset.sum_congr rfl fun a ha ↦ by rw [h_len a (mem_filter.1 ha).2])
+              (Finset.sum_congr rfl fun a ha ↦ by simp_all)
         _ ≤ ∑ a : Fin 𝔰.ϱ with l.val ≤ a.val, ∫⁻ τ, F.deepModulus x D k a (τ * (σ * g))
               ∂descConv F.floorMeasure (l + 1) (a - l) :=
             sum_le_sum_of_subset (monotone_filter_right _ fun a _ ↦ Nat.le_of_succ_le)
@@ -336,11 +333,9 @@ theorem Gauge.pivotL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {�
       ≤ (Γ.loss ^ 𝔰.ϱ) ^ 2 * (B ^ (2 : ℝ)⁻¹) ^ 2 := by grw [h_sum, h_count, mul_pow]
     _ = (Γ.loss ^ 𝔰.ϱ) ^ 2 * B := by
         have h_sq : (B ^ (2 : ℝ)⁻¹) ^ 2 = B := rpow_inv_natCast_pow two_ne_zero B
-        rw [h_sq]
+        simp_all
     _ = ε ^ F.volumeExponent * ((Γ.loss ^ 𝔰.ϱ) ^ 2 * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ) *
-          (F.weightedSquareSum k x l g / F.depthWeight l g x) := by
-        simp only [B]
-        ring
+          (F.weightedSquareSum k x l g / F.depthWeight l g x) := by grind
     _ ≤ _ := by grw [h_const]
 
 section FormMajorant
@@ -387,7 +382,7 @@ theorem Gauge.formMajorant_sq_le_of_hasDeepVector {σ : ℝ≥0∞} (hV : 1 ≤ 
   have h_deep_orbit (ρ : T.G) (hρ : ρ ∈ floorGroup j)
       (h_pair : frameCorrelation W 1 (ρ * y) (ρ * (y * x)) ≠ 0) :
       ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ σ⁻¹ ≤ F.depth a (ρ * y) x := by
-    have h_inner : ⟪W (ρ * y), W (ρ * y * x)⟫_ℂ ≠ 0 := by simpa [mul_assoc] using h_pair
+    have h_inner : ⟪W (ρ * y), W (ρ * y * x)⟫_ℂ ≠ 0 := by grind
     obtain ⟨near_p, near_q⟩ := hk.isNear_pair_of_pivot_ne_zero
       (fun τ hτ ↦ (commute_weylRatio hτ).left_comm _)
       (right_ne_zero_of_mul h_ne) hρ
@@ -440,7 +435,7 @@ theorem Gauge.formMajorant_zero_sq_le_of_hasDeepVector (hk : F.IsCut W) (hx : x 
       σ ^ F.volumeExponent * Γ.floorsConst * F.weightedSquareSum k x 0 1 := by
     simpa [depthWeight] using Γ.pivotL1Norm_sq_le_of_deep (l := 0) (g := 1)
       (Γ.isPairingKernel_frameCorrelation_one hk 0) hx fun y _ hy ↦ by
-        have h_pair : ⟪W y, W (y * x)⟫_ℂ ≠ 0 := by simpa [k] using hy
+        have h_pair : ⟪W y, W (y * x)⟫_ℂ ≠ 0 := by simp_all
         have h_ne : W y ≠ 0 := fun h ↦ h_pair (by simp [h])
         simpa using h_deep y ⟨h_pair, h_near h_ne, h_near h_ne⟩
   have h_norm : Γ.weightedSquareProduct 0 1 1 W x =
@@ -696,9 +691,7 @@ lemma Gauge.lintegral_heisenbergMeasure_le_of_heads (hk : F.IsCut W) {i : ℕ} (
         -- The column is its own lift.
         ⟨_, fun _ _ ↦ rfl, by simpa only [inv_inv] using h_col n hn.2.1 hn.2.2⟩⟩
   have h_modulus : P.modulus (↑(-ξ * p i) * ↑(p i)⁻¹) = P.modulus ξ := by simp
-  have h_exp : 100 * 𝔰.n * (99 * 𝔰.n ^ 2 + 999 * 𝔰.n ^ 2 + 31) ≤ 10 ^ 6 * 𝔰.n ^ 3 := by
-    have h_cube : 𝔰.n ≤ 𝔰.n ^ 3 := Nat.le_self_pow three_ne_zero _
-    linarith
+  have h_exp : 100 * 𝔰.n * (99 * 𝔰.n ^ 2 + 999 * 𝔰.n ^ 2 + 31) ≤ 10 ^ 6 * 𝔰.n ^ 3 := by grind
   grw [Γ.parseval_heisenbergMeasure_le i (-ξ * p i) (p i)⁻¹ 1 C ker₂ g y h_twist h_supp
     h_centre, h_modulus, pow_le_pow_right₀ Γ.one_le_loss h_exp]
 
@@ -761,10 +754,8 @@ lemma Gauge.lintegral_indicator_le_of_section (hx : x ∈ F.positions)
             unipotentBelow_le_partialUnitriangularGroup hn_low]
       _ ≤ r g * (C * (B g / F.depthWeight (i + 1) g x)) := by grw [h_section g]
       _ = C * (F.depthWeight (i + 1) g x * (B g / F.depthWeight (i + 1) g x) *
-            F.invDepthWeight i x (weylElem i p * g)) := by
-          simp only [r]
-          ring
-      _ = _ := by rw [h_cancel]
+            F.invDepthWeight i x (weylElem i p * g)) := by grind
+      _ = _ := by simp_all
   have h_inv : (floorGroup (i + 1)).FixesLeft u := by
     intro σ hσ g
     have h_near : F.IsNear (i + 1) (w * (σ * g)) ↔ F.IsNear (i + 1) (w * g) := by
@@ -935,14 +926,10 @@ lemma Gauge.partialCorrelation_mul_eq_integral_sectionPoint (Γ : Gauge F) (hk :
     simp
   have h_dual : star (Pi.single (eStar i) (1 : A)) ⬝ᵥ T.splitGram *ᵥ orbitPoint i.succ σ = 0 := by
     have h_ne : Sum.inl i ≠ 𝔰.besselFrame i.succ := fun h ↦ by simp [← h] at h_floor
-    rw [h_orth _ (by simp)]
-    simp [h_ne]
+    simp_all
   have h_form : star (sectionPoint i (star (p i).val) (P.heisenbergElem (T := T) i t)) ⬝ᵥ
         T.splitGram *ᵥ orbitPoint i.succ σ =
-      -(p i).val * star ω ⬝ᵥ T.splitGram *ᵥ orbitPoint i.succ σ := by
-    simp only [hμ, star_smul, star_add, star_sub, star_star, smul_dotProduct, add_dotProduct,
-      sub_dotProduct, h_e, h_dual, smul_eq_mul]
-    ring
+      -(p i).val * star ω ⬝ᵥ T.splitGram *ᵥ orbitPoint i.succ σ := by simp_all
   have h_freq : -(F.levelUnit⁻¹.val * ((p i / q i).val - 1)) = -ξ.val * -(p i).val := by
     rw [hξ, div_eq_mul_inv, Units.val_mul]
     linear_combination -F.levelUnit⁻¹.val * (p i).inv_mul
@@ -975,7 +962,7 @@ lemma Gauge.lintegral_section_le (hk : F.IsCut W) {i : Fin 𝔰.ϱ} (hp : Γ.IsH
     Set.mem_of_indicator_ne_zero h_ne
   rw [Set.indicator_of_mem h_near, ← Γ.partialCorrelation_mul_eq_integral_sectionPoint hk hξ hn,
     one_mul]
-  exact ⟨h_near, le_rfl⟩
+  simp_all
 
 /-- Let `W` be a cut Bessel function, `p` a head of length j = i + 1 ≤ ϱ, `q` a second sequence of
 units, `x` a position and `F.groupMeasure` a Haar measure, and let

@@ -160,7 +160,7 @@ lemma IsOrthogonalLift.exists_mul_classOf_eq_and_linkMatrix_mul_eq [Fintype τ]
     hl (classCoord_orthogonal hu.toCols₁_mul_toCols₂ a)
   refine ⟨fromRows (-(a.val * (l * t))) 1, ?_, ?_⟩
   · rw [h_split, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one, ← Matrix.mul_assoc _ a.val]
-    exact eq_neg_add_of_add_eq h_class.symm
+    grind
   · rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_fromRows]
     simp
 
@@ -475,7 +475,7 @@ lemma exists_lifts_linkDiscSq_le [Fintype τ] [HasEnoughRootsOfUnity E 5040] [De
     have h_levels : card (IndexBelow j) + card (IndexNotBelow j) = 𝔰.ϱ := by
       rw [← card_sum, card_congr (sumCompl fun a : Fin 𝔰.ϱ ↦ a.val < j), Fintype.card_fin]
     simp only [card_sum, Fintype.card_unit, Fintype.card_fin] at h_card ⊢
-    omega
+    lia
   let latticeIndex : ℕ := submoduleIndex (intVectors (Ô E) (IndexBelow j ⊕ IndexBelow j))
     (preimageLattice (Ô E) (q * listPair j k))
   obtain ⟨h_eq, h_span⟩ : S.linkDiscSq v e * latticeIndex ^ 2 = S.minorNorm j γ ^ 2 ∧
@@ -493,9 +493,7 @@ lemma exists_lifts_linkDiscSq_le [Fintype τ] [HasEnoughRootsOfUnity E 5040] [De
   -- As the minor is not zero, the index is finite, so its divisor is nonzero and at most as large.
   have h_index_ne : latticeIndex ≠ 0 := by
     intro h_zero
-    have h_minor : S.minorNorm j γ ^ 2 = 0 := by
-      rw [← h_eq, h_zero]
-      simp
+    have h_minor : S.minorNorm j γ ^ 2 = 0 := by simp_all
     exact (pow_pos hj.minorNorm_pos 2).ne' h_minor
   obtain ⟨h_ne, h_le⟩ :
       S.isotropicRowsIndex j k * S.isotropicRowsIndex j k⁻¹ * S.torsionIndex k ≠ 0 ∧
@@ -508,7 +506,7 @@ lemma exists_lifts_linkDiscSq_le [Fintype τ] [HasEnoughRootsOfUnity E 5040] [De
     gcongr
     exact_mod_cast h_le
   · unfold w
-    exact_mod_cast h_ne
+    simp_all
 
 section IndicesPos
 
@@ -527,7 +525,7 @@ lemma isotropicRowsIndex_mul_torsionIndex_ne_zero :
       (Fin (Module.finrank E (link γ))) E, HasLeftInv v ∧ colSpan v = link γ :=
     exists_hasLeftInv_colSpan_eq (link γ)
   obtain ⟨-, -, -, h_ne⟩ := exists_lifts_linkDiscSq_le hγ hj hv_inv hv_span
-  exact_mod_cast h_ne
+  simp_all
 
 /-- For a term of cell rank `j`, the index `isotropicRowsIndex` at `h_c⁻¹ γ h_c'` is finite, hence
 positive. -/
@@ -562,7 +560,7 @@ lemma maxGauge_pos :
       (Nat.cast_pos.2 (isotropicRowsIndex_inv_pos hγ hj))
   have h_top : 0 < (S.N : ℝ) ^ numInfPlaces E * S.minorNorm j γ := by positivity
   rw [hj.maxGauge_eq]
-  exact div_pos (lt_sup_of_lt_right h_top) h_indices
+  simp_all
 
 end IndicesPos
 
@@ -634,8 +632,7 @@ lemma submoduleIndex_ideleM_smul_eq {L L' : Submodule (Ô E) (n → 𝔸f E)}
   refine mul_right_cancel₀ h_index ?_
   calc
     submoduleIndex (S.ideleM • L) L * submoduleIndex L' L =
-        submoduleIndex (S.ideleM • L') (S.ideleM • L) * submoduleIndex (S.ideleM • L) L := by
-      rw [h_scale, mul_comm]
+        submoduleIndex (S.ideleM • L') (S.ideleM • L) * submoduleIndex (S.ideleM • L) L := by grind
     _ = submoduleIndex (S.ideleM • L') L :=
       AddSubgroup.relIndex_mul_relIndex _ _ _ (Set.smul_set_mono h_le) (h_smul_le L)
     _ = submoduleIndex (S.ideleM • L') L' * submoduleIndex L' L :=
@@ -893,9 +890,7 @@ theorem exists_hasLevelLifts_linkDiscSq_le {s : S.ResidueGL} (hγ : γ ∈ S.ter
     calc
       i₃ ^ 2 * S.linkDiscSq v (e * B)
         ≤ i₃ ^ 2 * (S.linkDiscSq v e * G ^ 2) := by grw [h_mul, hB_det]
-      _ = G ^ 2 * (S.linkDiscSq v e * (i₁ * i₂ * i₃) ^ 2) / (i₁ * i₂) ^ 2 := by
-        rw [eq_div_iff (pow_ne_zero 2 h_indices)]
-        ring
+      _ = G ^ 2 * (S.linkDiscSq v e * (i₁ * i₂ * i₃) ^ 2) / (i₁ * i₂) ^ 2 := by grind
       _ ≤ G ^ 2 * S.minorNorm j γ ^ 2 / (i₁ * i₂) ^ 2 := by grw [h_disc]
       _ = (G * S.minorGauge j c c' γ / S.N ^ numInfPlaces E) ^ 2 := by
         have h_gauge : S.minorGauge j c c' γ =

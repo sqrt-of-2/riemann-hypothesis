@@ -42,7 +42,7 @@ lemma asAlgebraHom_mapDomain {H : Type*} [Monoid H] (f : H →* G) (a : R[H]) :
 def levelAlgebra : Subalgebra R R[G] where
   carrier := {a : R[G] | ∀ y ∈ levelSpace ρ K, ρ.asAlgebraHom a y ∈ levelSpace ρ K}
   mul_mem' {a b} ha hb y hy := by
-    simpa using ha _ (hb y hy)
+    grind
   add_mem' {a b} ha hb y hy := by
     simpa using add_mem (ha y hy) (hb y hy)
   algebraMap_mem' c y hy := by

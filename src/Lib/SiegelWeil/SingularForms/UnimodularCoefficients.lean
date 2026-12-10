@@ -364,7 +364,7 @@ lemma dualIndex_lt_dualIndex_mul_of_det_inv_notMem {T : Matrix p p E} {γ r : Ma
   rw [dualIndex, dualIndex, hC_mul]
   generalize siegelBracket T γ = C at hγ hunit ⊢
   obtain ⟨⟨hrH_unit, hC_unit⟩, hr_unit⟩ : (IsUnit rᴴ.det ∧ IsUnit C.det) ∧ IsUnit r.det := by
-    simpa only [det_mul, IsUnit.mul_iff] using hunit
+    simp_all
   have h_inv : (rᴴ * C * r)⁻¹.det = Ring.inverse r.det * (C⁻¹.det * Ring.inverse rᴴ.det) := by
     simp [det_nonsing_inv, Ring.mul_inverse_rev]
   have h_det : C⁻¹.det = (rᴴ * r).det * (rᴴ * C * r)⁻¹.det := by
@@ -373,10 +373,7 @@ lemma dualIndex_lt_dualIndex_mul_of_det_inv_notMem {T : Matrix p p E} {γ r : Ma
       Ring.inverse_mul_cancel _ hrH_unit, one_mul]
   have h_clear : C⁻¹.det * (rᴴ * C).det = rᴴ.det := by
     rw [det_mul, mul_left_comm, det_nonsing_inv_mul_det _ hC_unit, mul_one]
-  have h_not_clear : (rᴴ * C * r)⁻¹.det * (rᴴ * C).det = Ring.inverse r.det := by
-    rw [h_inv, det_mul, mul_assoc (Ring.inverse r.det), mul_assoc C⁻¹.det,
-      ← mul_assoc (Ring.inverse rᴴ.det), Ring.inverse_mul_cancel _ hrH_unit, one_mul,
-      det_nonsing_inv_mul_det _ hC_unit, mul_one]
+  have h_not_clear : (rᴴ * C * r)⁻¹.det * (rᴴ * C).det = Ring.inverse r.det := by grind
   refine denomIndex_lt_of_mul_mem_of_mul_notMem
     (mem_closureIntegers_iff.1 (hr.conjTranspose.mul hr).det_mem) ?_
     (mem_closureIntegers_iff.1 (hr.conjTranspose.mul hγ).det_mem) ?_ ?_ <;>
@@ -596,8 +593,7 @@ lemma dualIndex_lt_of_actsOnFrame [IsBaseAdapted A] [IsBaseAdapted B] {h κ : G 
   have ha₂₂ : IsIntMatrix (closureIntegers S) a.toBlocks₂₂ := fun i j ↦ ha_int (.inr i) (.inr j)
   obtain ⟨rfl, rfl⟩ : x = γ' * a.toBlocks₂₁ ∧ γ = γ' * a.toBlocks₂₂ := by
     rw [← a.fromBlocks_toBlocks, fromBlocks_multiply, fromBlocks_inj] at ha
-    simp only [Matrix.zero_mul, zero_add] at ha
-    exact ⟨ha.2.2.1, ha.2.2.2⟩
+    simp_all
   have hγ' : IsUnit γ'.det := isUnit_of_mul_isUnit_left (by rwa [← det_mul])
   rw [Matrix.mul_inv_rev, Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ hγ'] at h_not_int
   refine dualIndex_lt_dualIndex_mul_of_det_inv_notMem h_int ha₂₂ h_unit fun h_inv ↦ h_not_int ?_
@@ -654,7 +650,7 @@ omit [WeilData E] in
 lemma actsOnFrame (hD : D.kAdelic = A.iAdelic * B.kAdelic) : D.ActsOnFrame P.blockPoint P.γ := by
   have h_blocks : A.ActsOnFrame P.blockPoint P.lineScalar ∧ D.ActsOnFrame P.blockPoint P.γ := by
     simpa [comp_kAdelic, fromCols_ext_iff, fromCols_mul_fromBlocks, ← hD] using P.actsOnFrame_comp
-  exact h_blocks.2
+  simp_all
 
 omit [WeilData E] in
 /-- Invertibility of the frame transformation determinant. Under the adelic factorisation
@@ -764,7 +760,7 @@ lemma isIntMatrix_of_shiftedMean_ne_zero (hK : HasLevel f (stdLevel E n ⊓ supp
     dualIndex_lt_of_actsOnFrame hκ h_frame h_flag (P.isUnit_det hD)
       (isUnit_det_siegelBracket hT (P.isUnit_det hD)) (Q.isIntMatrix_siegelBracket hK hf hD hQ)
       fun h_neg ↦ h_not (by simpa using h_neg.neg)
-  exact (h_min Q hQ).not_gt h_lt
+  grind
 
 /-- Periods. Let `A` split a hyperbolic plane off the hermitian space `W`, let `B` split the
 complement `W₀` along an isotropic frame, and let the isotropic frame of `D` be the image in `W` of
@@ -810,16 +806,14 @@ lemma shiftedMean_add_of_isIntMatrix {S : Set (FinPlace E)} {W : Space E n s} {W
       (1 : ℂ) • A.symm.shiftedMean B D T f P.point := by
     funext b
     rw [one_smul, shiftedMean_symm_lineShift_mul hD hf]
-    rcases eq_or_ne (A.symm.shiftedMean B D T f P.point b) 0 with hb | hb
-    · rw [hb, mul_zero]
-    · rw [h_char b hb, one_mul]
-  have h_plus : A.shiftedMean B D T f (A.lineShift B a * P.point) =
+    rcases eq_or_ne (A.symm.shiftedMean B D T f P.point b) 0 with hb | hb <;> simp_all
+  have : A.shiftedMean B D T f (A.lineShift B a * P.point) =
       (1 : ℂ) • A.shiftedMean B D T f P.point :=
     shiftedMean_symm_eq_smul (A := A.symm) hD hf hT h_minus
   calc A.shiftedMean B D T f P.point (y + a)
       = A.shiftedMean B D T f (A.lineShift B a * P.point) y :=
         (shiftedMean_lineShift_mul a y P.point).symm
-    _ = A.shiftedMean B D T f P.point y := by rw [h_plus, one_smul]
+    _ = A.shiftedMean B D T f P.point y := by simp_all
 
 /-- Let `f` be automorphic, let the frame of `D` be that of `B` inside the complement of the plane
 split off by `A`, and let `det T ≠ 0`. Let the function φ⁺ (`shiftedMean`) of the straight point `P`

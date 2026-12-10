@@ -107,9 +107,7 @@ def fixedToEigen {H : Type*} [Group H] (ι : H →* G) (J : Subgroup H := K.coma
         v ∈ levelSpace π K →
         π.asAlgebraHom a v ∈ levelSpace (π.comp ι) J χ}
   add_mem' ha hb := by
-    intro W _ _ π v hv
-    rw [map_add, LinearMap.add_apply]
-    exact add_mem (ha hv) (hb hv)
+    simp_all
   zero_mem' := by
     intro W _ _ π v _
     rw [map_zero, LinearMap.zero_apply]
@@ -157,8 +155,7 @@ lemma spanOn.mul (ha : a ∈ spanOn k D) (hb : b ∈ spanOn k D')
   rw [spanOn, spanOn, span_mul_span] at h_prod
   -- `[g] [g'] = [g g']`, and `g g' ∈ D''`
   refine span_mono (Set.mul_subset_iff.mpr ?_) h_prod
-  rintro _ ⟨g, hg, rfl⟩ _ ⟨g', hg', rfl⟩
-  exact ⟨g * g', h_mul g hg g' hg', map_mul (of k G) g g'⟩
+  grind
 
 end New.Variety
 
@@ -204,19 +201,12 @@ lemma New.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadFi
   -- `w` contains `QuadField.betaK d - b` but not its conjugate, which is coprime to it.
   have h_ne : star w ≠ w := by
     intro h_eq
-    have h_mem_star : QuadField.betaK d - (b : 𝓞 (QuadField d)) ∈ (star w).asIdeal := by
-      rwa [h_eq]
+    have h_mem_star : QuadField.betaK d - (b : 𝓞 (QuadField d)) ∈ (star w).asIdeal := by simp_all
     have h_star_mem : star (QuadField.betaK d - (b : 𝓞 (QuadField d))) ∈ w.asIdeal :=
       mem_star_place.mp h_mem_star
     exact w.isPrime.notMem_of_isCoprime_of_mem hx_coprime hx h_star_mem
   have hp_star : (p : 𝓞 (QuadField d)) ∈ (star w).asIdeal := by simpa using hp_mem
-  obtain rfl : star w = J := ((h_over (star w)).mp hp_star).resolve_left h_ne
-  -- The inert case `w = J` is excluded, so `w.q = p`.
-  obtain rfl : w.q = p := by
-    rcases h_cases with ⟨h_inert, -⟩ | ⟨h_norm, -⟩
-    · exact absurd h_inert.symm h_ne
-    · exact h_norm
-  exact ⟨h_ne, hp, fun u ↦ (h_over u).symm⟩
+  grind
 
 /-- The number d is 3 mod 4, and the field E is an algebra over the imaginary quadratic field
 ℚ(i√d). -/
@@ -419,8 +409,7 @@ def heckeAlgebra : Subalgebra k (MonoidAlgebra k (GL n (𝔸f E))) :=
   (spanOn k (GUPlus E n) ⊓
     fixedToEigen (levelGU n 𝔑) (MonoidHom.id (GL n (𝔸f E))) (levelGU n 𝔑)).toSubalgebra
     ⟨Submodule.subset_span ⟨1, by simp, rfl⟩, fun _ _ _ π v hv ↦ by
-      rw [map_one, one_apply_eq_self]
-      exact hv⟩ fun a b ha hb ↦
+      simp_all⟩ fun a b ha hb ↦
       -- `GUPlus E n` is closed under products, and `a * b` acts as `b` followed by `a`
       ⟨spanOn.mul ha.1 hb.1 fun _ hg _ ↦ mul_mem hg, fun _ _ _ π v hv ↦ by
         rw [map_mul, mul_apply_eq_comp]
@@ -525,7 +514,7 @@ instance [HasEnoughRootsOfUnity E 5040] : Nontrivial (InfinitePlace E) := by
       (totient_mul_totient_le_finrank _ 1 rfl .one hζ)
   have h_finrank : Module.finrank ℚ E = 2 * Fintype.card (InfinitePlace E) :=
     finrank_eq_two_mul_card_infinitePlace E
-  exact one_lt_card_iff_nontrivial.1 (by omega)
+  exact one_lt_card_iff_nontrivial.1 (by lia)
 
 /-- If `xᴴ x` is the scalar matrix of a finite idele `a` of `ℚ`, then the idele norm
 `finIdeleAbs a` is a rational number `c`, and `x` is a frame for the positive scalar form `c • 1`.
@@ -624,7 +613,7 @@ lemma IsScalarFrame.eq_one_of_mem_levelGU (hx : x ∈ levelGU n 𝔑) (hframe : 
   obtain ⟨z, rfl⟩ := h_frame.exists_intCast_eq (mem_GUPlus_of_mem_levelGU (inv_mem hx))
   have hzk : z * k = 1 := by
     qify
-    rw [hk, mul_inv_cancel₀ hc_pos.ne']
+    grind
   exact_mod_cast Int.eq_one_of_mul_eq_one_right (by exact_mod_cast hc_pos.le) hzk
 
 /-- The inverse of an element of the principal level is a frame for the identity form. -/
@@ -690,7 +679,7 @@ lemma IsFrameFor.unique (w : InfinitePlace E) (h : IsFrameFor β x) (h' : IsFram
     ⟨hs_pos, u, by simpa using h_smul 1⟩
   have hs_one : s = 1 :=
     IsScalarFrame.eq_one_of_mem_levelGU (levelGU n (0 : 𝓞 E)).one_mem h_one_frame
-  rw [hs_one, Rat.cast_one, one_smul]
+  simp_all
 
 /-- Let `E` have a base place `v₀` (`CMBase`, so at least two infinite places), let `(x, ℓ, β)` and
 `(x', ℓ', β')` be signed frames (`IsSignedFrameFor`), and let `y ∈ GL_n(E)`. If `(x'⁻¹ y x)⁻¹` is a
@@ -702,12 +691,12 @@ lemma IsSignedFrameFor.conjTranspose_mul_mul_eq_smul (h : IsSignedFrameFor x ℓ
   obtain ⟨w, hw⟩ := exists_ne (v₀ : InfinitePlace E)
   refine (h.1.mul_iff.2 h_frame.2).unique w ?_ ?_ ?_
   · rw [IsFrameFor.conj_iff, show toFinGL y * (x * (x'⁻¹ * toFinGL y * x)⁻¹) = x' by group]
-    exact h'.1
-  · convert (by simpa [hw] using h.2 w : (β.map (Φ w)).PosDef).smul h_frame.1
+    simp_all
+  · convert (by grind : (β.map (Φ w)).PosDef).smul h_frame.1
     simp [← Matrix.ext_iff, Rat.smul_def]
   · rw [map_conjTranspose_mul_mul (Φ w) (map_star_complex (Φ w))]
     simpa [star_eq_conjTranspose] using
-      (y.map (Φ w)).isUnit.posDef_star_left_conjugate_iff.2 (by simpa [hw] using h'.2 w)
+      (y.map (Φ w)).isUnit.posDef_star_left_conjugate_iff.2 (by grind)
 
 /-- Let `(x, ℓ, β)` be a signed frame (`IsSignedFrameFor`) and let `y ∈ GL_n(E)` fix `ℓ` under
 `ratConj`, with `(x⁻¹ y x)⁻¹` a frame for the scalar form `c • 1`; so `y` is an automorphism of the
@@ -746,7 +735,7 @@ lemma IsSignedFrameFor.similitude_and_root_norm (h : IsSignedFrameFor x ℓ β)
         symm
         simp [map_conjTranspose_mul_mul (Φ w) (map_star_complex (Φ w)), ← vecMul_vecMul,
           ← star_mulVec, ← dotProduct_mulVec, ← J.mulVec_mulVec, ← hu, h_comm, mulVec_smul]
-    _ = star u ᵥ* ((c : E) • β).map (Φ w) ⬝ᵥ J *ᵥ u := by rw [h_form]
+    _ = star u ᵥ* ((c : E) • β).map (Φ w) ⬝ᵥ J *ᵥ u := by simp_all
     _ = c * (star u ⬝ᵥ (β.map (Φ w) * J) *ᵥ u) := by
         simp [map_smul', ← dotProduct_mulVec, smul_mulVec]
 
@@ -852,7 +841,7 @@ lemma IsSignedFrameFor.eq_one_of_congr_large_norm (h : IsSignedFrameFor x ℓ β
     trace_eq_card_of_mem_congruenceGL h_cong hJI h_large h_conj_le
   have h_isom : y.valᴴ * β * y.val = β := by simpa using h_form
   obtain ⟨w, hw⟩ := exists_ne (v₀ : InfinitePlace E)
-  have h_pos : (β.map (Φ w)).PosDef := by simpa [hw] using h_pos_all w
+  have h_pos : (β.map (Φ w)).PosDef := by grind
   exact eq_one_of_conjTranspose_mul_mul_eq_of_trace_eq w h_pos h_isom h_trace
 
 /-! ### Neat levels and freeness -/

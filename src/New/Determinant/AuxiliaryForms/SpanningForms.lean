@@ -180,7 +180,7 @@ lemma norm_mul_det_flipScalar_zpow_le_one {ϑ : D.MFoldTwist} {p : ℕ} [Fact p.
         f u.val
       rw [Matrix.det_unique, Matrix.map_apply]
       congr 1
-    rw [map_inv, map_pow, map_inv, map_pow, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, h1]
+    simp_all
   have hnorm (c : 𝔸f D.E) (v : unitary (𝔸f D.E))
       (hc : c = ((ϑ.normQ * (D.M ^ D.natB * D.q₁) : ℕ) : 𝔸f D.E) * v.val) :
       ‖((D.M ^ D.natB * D.q₁ : ℕ) : ℂ_[p]) * f v.val‖ = ‖f c‖ := by
@@ -272,8 +272,7 @@ lemma exists_norm_mul_lastPathPairing_le_one : ∃ N ≠ (0 : ℕ),
       h_equiv _ _ f g⁻¹ u' (ιₚ ∘ v') (ιₚ ∘ v)
   calc _ = (∏ τ, ‖N τ * (χ τ)⁻¹.val‖) * ‖w' ⬝ᵥ D.lastPathBranching.map (↑) *ᵥ w‖ := by
         rw [h_char, ← norm_prod, ← norm_mul, ← mul_assoc, Units.coe_prod, ← prod_mul_distrib]
-        simp only [mul_assoc, Units.inv_mul, mul_one, map_mul, map_natCast, map_prod,
-          Nat.cast_prod]
+        simp
     _ ≤ 1 := (mul_le_of_le_one_left (norm_nonneg _)
         (prod_le_one₀ (fun _ _ ↦ norm_nonneg _) fun τ _ ↦
       norm_mul_det_flipScalar_zpow_le_one hp τ (L τ))).trans h_int
@@ -436,7 +435,7 @@ private lemma lastPathPeriod_const_le :
           gcongr with j hj
           exact D.card_stdClasses_lastPathLevel_le z
             (Nat.le_of_lt_succ ((mem_range.1 hj).trans_le hk))
-      _ = G ^ k := by rw [prod_const, card_range]
+      _ = G ^ k := by simp
   have hn_le :
       ((L * ∏ z : Bool, ∏ j ∈ range (D.m + (!z).toNat),
           Nat.card (StdClasses (lastPathLevel (1 : D.MFoldTwist) z j)) : ℕ) : ℝ) ≤
@@ -508,8 +507,7 @@ lemma norm_lastPathPeriod_le {Ψ : EdgeTuple (1 : D.MFoldTwist) → ℂ}
     _ ≤ n * R :=
       (norm_sum_le_of_le univ fun i _ ↦ (by
         have h := ha i
-        rw [Set.mem_ofPred_eq, one_mul] at h
-        exact h : ‖σ (a i)‖ ≤ R)).trans_eq
+        simp_all : ‖σ (a i)‖ ≤ R)).trans_eq
         (by rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul])
     _ = n * (C * G ^ D.m * G ^ D.m) * √(B false) * √(B true) := by ring
     _ ≤ exp (D.x ^ 200 * D.b ^ 2) * √(B false) * √(B true) := by grw [D.lastPathPeriod_const_le hL]
@@ -608,7 +606,7 @@ lemma mem_embValRing_of_dualPairing_eq_dualHook_mul {p : ℕ} [Fact p.Prime] [Pa
     D.isDualPairing_dualPairing.exists_mul_eq_hookNumber
   obtain ⟨a, _, h_pair⟩ := hζ (C i)
   have h_coord : (D.dualHook : ℂ) * ζ i = D.dualHook * a := (congrFun (hC ζ) i).symm.trans h_pair
-  rwa [mul_left_cancel₀ (by simp) h_coord]
+  simp_all
 
 
 /-- Let `σ` be an automorphism of `ℂ`, `ζ` a vector of the weight on `Y_m` and `K ≥ 0`. Suppose that
@@ -902,8 +900,7 @@ lemma exists_lowerChain_integral_and_weylNormSq_le : ∃ c : D.MFoldTwist → �
     by_cases hβ0 : β = 0
     · simp [s, hβ0]
     · simp [s, hβ0, hN_ne]
-  have hs : s * β = D.dualHook * (ε * N) := by
-    by_cases hβ0 : β = 0 <;> simp [s, ε, hβ0]
+  have : s * β = D.dualHook * (ε * N) := by grind
   let Ξ (ϑ : D.MFoldTwist) (φ : D.gridLevelForms D.m) (x : Gf D.E (D.Y D.m))
       (v : D.DualVector) : ℂ :=
     D.lastPathConjDeltaPeriod ϑ (Ψ ϑ) φ x v
@@ -914,8 +911,8 @@ lemma exists_lowerChain_integral_and_weylNormSq_le : ∃ c : D.MFoldTwist → �
     calc _ = s * (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ ((c ϑ / c 1 : ℂ) • D.lowerChain ϑ (r φ)).1 x) := by
           rw [map_smul, smul_comm, Submodule.coe_smul_of_tower, Pi.smul_apply, mulVec_smul,
             dotProduct_smul, smul_eq_mul]
-      _ = s * (β * Ξ ϑ φ x v) := by rw [h_period]
-      _ = _ := by rw [← mul_assoc, hs, mul_assoc, mul_assoc]
+      _ = s * (β * Ξ ϑ φ x v) := by grind
+      _ = _ := by grind
   refine ⟨c, hc, r, s, hr_onto, hs_ne, fun ϑ p _ _ φ hp hφ ↦ ?_, fun σ φ B hB x ↦ ?_⟩
   · -- (a) At integral points the delta forms of integral vectors are integral.
     have hε_int : ε ∈ embValRing := by by_cases hβ0 : β = 0 <;> simp [ε, hβ0]

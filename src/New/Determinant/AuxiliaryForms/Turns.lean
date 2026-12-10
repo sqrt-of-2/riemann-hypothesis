@@ -320,7 +320,7 @@ lemma columnFourier_congr {S S' : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
   funext v' y
   refine sum_congr rfl fun v _ ↦ congrArg _ (hΨ'.dependsOn fun e he ↦ ?_)
   -- The tuples of `S, y, v` and of `S', y, v` agree on every old edge.
-  obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
+  obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by grind
   · simp [oldTuple]
   · simp [hc.oldTuple_low]
   · simp [hc.oldTuple_apply_of_mem _ _ he, h_eq e he]
@@ -355,7 +355,7 @@ lemma columnFourier_tupleAction (hc : c.IsTurn ϑ w)
       Ψ' (tupleAction g' (c.oldTuple S y v)) = Ψ' (c.oldTuple (tupleAction g S)
         ((c.sumGL g)⁻¹.val * y * k.val) ((c.sndGL g)⁻¹.val * v)) := by
     refine hΨ'.dependsOn fun e he ↦ ?_
-    obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
+    obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by grind
     · -- On `Ṽ' → W₂` the equation holds entry by entry in the two blocks of columns.
       simp [tupleAction, oldTuple, h_ext, h_snd, ← Matrix.ext_iff, ← map_inv, Matrix.mul_apply,
         reindex_equiv c.sndEquiv, reindex_equiv c.lowEquiv, toRows₂, Matrix.one_apply]
@@ -647,13 +647,13 @@ noncomputable def squarePair (ha : a < D.m) (hb : b < D.m) : D.CriticalPair wher
 /-- The pair `squarePair ha hb` of the square `(a, b)` is ramified: its tame part is nontrivial
 exactly at the chosen places. -/
 lemma isRamified_squarePair (ha : a < D.m) (hb : b < D.m) : (squarePair ha hb).IsRamified :=
-  D.chiMLocal_zpow_ne_one_iff_isChosen (a + 1 + (b + 1)) (by omega) (by omega)
+  D.chiMLocal_zpow_ne_one_iff_isChosen (a + 1 + (b + 1)) (by lia) (by lia)
 
 /-- For `i, j < D.m` the ratio `turnRatio i j` of a turn is the product of the ratios of Hecke
 values of a ramified critical pair at the powers `ϑ ^ (j + 1)` of the twists. -/
 lemma isRamifiedRatio_turnRatio {i j : ℕ} (hi : i < D.m) (hj : j < D.m) :
     D.IsRamifiedRatio (D.turnRatio i j) :=
-  ⟨squarePair hi hj, ⟨j + 1, by omega, by omega⟩, isRamified_squarePair hi hj, fun _ ↦ rfl⟩
+  ⟨squarePair hi hj, ⟨j + 1, by lia, by lia⟩, isRamified_squarePair hi hj, fun _ ↦ rfl⟩
 
 lemma isRamifiedRatio_turnRatio_of_mem (s : ℕ × ℕ)
     (hs : s ∈ Finset.range D.m ×ˢ Finset.range D.m) : D.IsRamifiedRatio (D.turnRatio s.1 s.2) :=

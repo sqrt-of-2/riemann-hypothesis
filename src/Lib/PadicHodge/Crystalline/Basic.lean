@@ -130,7 +130,7 @@ def crysCocycles : Submodule R (Γ → T) where
         A (tensorAction Bmax (toGp g) (ρ g) y) = tensorAction Bmax (toGp g) (ρ g) (A y) := by
       simp [A, tensorAction, map_map, LinearMap.comp]
     have h_tmul : A (1 ⊗ₜ c g) = 1 ⊗ₜ (a • c) g := by simp [A]
-    rw [← h_tmul, hy, map_sub, h_comm]
+    simp_all
 
 /-! ### Weil pairs and potentially crystalline representations -/
 
@@ -449,7 +449,7 @@ lemma isAdmissible_of_one_tmul_mem_span
   -- The elements `1 ⊗ x` span `Bmax ⊗ T` over `Bmax`.
   rw [IsAdmissible, eq_top_iff, ← baseChange_top, baseChange_eq_span, span_le]
   rintro _ ⟨x, -, rfl⟩
-  exact h_mem x
+  simp_all
 
 /-- If `f` intertwines `ρ g` and `ρ' g` for all `g` in a set of `F` (hypothesis `hf`), then
 `b ⊗ x ↦ b ⊗ f x` sends periods of `ρ` in `B` fixed along `F` to periods of `ρ'` in `Bmax` fixed
@@ -554,7 +554,7 @@ lemma tate_twist (c : ℤ)
   have h_fix : ∀ y ∈ fixedPeriods ρ Bmax F, (t : Bmax) • y ∈ fixedPeriods σ Bmax F := by
     intro y hy
     filter_upwards [hy] with g hg
-    rw [h_twist_zero, hg]
+    simp_all
   have h_le : span Bmax (fixedPeriods ρ Bmax F) ≤ span Bmax (fixedPeriods σ Bmax F) :=
     span_le.mpr fun y hy ↦ (smul_mem_iff_of_isUnit _ t.isUnit).mp (subset_span (h_fix y hy))
   exact eq_top_mono h_le h_adm
@@ -658,7 +658,11 @@ each coordinate. It then multiplies by the matrix `New.Period.repMatrix ρ e g`,
 noncomputable def coordAction : Representation ℤ_[p] Γ (ι → B) where
   toFun g := ((repMatrix ρ e g).map (algebraMap ℤ_[p] B)).mulVecLin ∘ₗ
     actionRep ℤ_[p] (ι → B) toGp g
-  map_one' := by aesop
+  map_one' := by
+    simp_all
+    ext i x x_1 : 3
+    simp_all only [coe_comp, coe_single, Function.comp_apply, DistribSMul.toLinearMap_apply, Pi.smul_apply, one_smul,
+      FunLike.coe_one_eq_id, id_eq]
   -- `Gp p` fixes the entries of `repMatrix ρ e g`, which come from `ℤ_[p]`
   map_mul' := by simp [LinearMap.ext_iff, mul_smul, mulVec_eq_sum, Finset.smul_sum]
 

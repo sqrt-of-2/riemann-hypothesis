@@ -174,7 +174,7 @@ lemma hasClassLaws : D.HasClassLaws x.lineBundle.picClass := by
       X.class_laws.left (x.isGroupBaseChange.pointEquiv u) (x.isGroupBaseChange.pointEquiv v)
     simp only [lineBundle, x.isGroupBaseChange.atPoint_picClass_pull, LinearEquiv.map_add,
       map_sub x.isGroupBaseChange.pointEquiv, LinearEquiv.map_zero]
-    exact h
+    simp_all
   · have h :=
       X.class_laws.right (x.isGroupBaseChange.pointEquiv u) (x.isGroupBaseChange.pointEquiv v)
     simp only [pairing, lineBundle, x.isGroupBaseChange.atPoint_picClass_pull, LinearEquiv.map_add,
@@ -213,14 +213,11 @@ private lemma pairing_smul_adjoint (m : ℤ) {T : Over S} (u v : T ⟶ x.groupSc
   | add_two n h₁ h₀ =>
     have left := neighbors D.β (n + 1) u v
     have right := neighbors (star D.β) (n + 1) v u
-    simp only [add_sub_cancel_right, add_assoc, one_add_one_eq_two] at left right
-    rw [h₀, h₁] at left
-    exact add_left_cancel (left.trans right.symm)
+    grind
   | neg_add_one n h₀ h₁ =>
     have left := neighbors D.β (-n) u v
     have right := neighbors (star D.β) (-n) v u
-    rw [h₁, h₀] at left
-    exact add_right_cancel (left.trans right.symm)
+    grind
 
 /-- For the class of the line bundle of an object, `(β - b) ^ k` is adjoint to `(β̄ - b) ^ k`,
 where `β̄ = star β`: `⟨(β - b) ^ k • y, z⟩ = ⟨y, (β̄ - b) ^ k • z⟩` for the pairing of the class. -/
@@ -272,7 +269,7 @@ lemma isGroupBaseChange : IsGroupBaseChange b h.schemeMap := by
   let e := hx'_baseChange.pointEquiv ≪≫ₗ (x.isGroupBaseChange.pointEquiv (T := map b T)).symm
   have he u : (Over.map b).map u ≫ h.schemeMap = e u :=
     x.isGroupBaseChange.pointEquiv.eq_symm_apply.mpr (ext (u.left ≫= h.comp_toFamily))
-  exact ⟨fun u v ↦ by rw [he, he, he, e.map_add], fun c u ↦ by rw [he, he, e.map_smul]⟩
+  exact ⟨fun u v ↦ by simp_all, fun c u ↦ by simp_all⟩
 
 /-- The line bundle of the pull-back `x'` is the pull-back of `x.lineBundle` along
 `h.schemeMap.left`. -/
@@ -484,7 +481,7 @@ lemma exists_tangent_log {b : ℤ} (hb : y.baseHom (D.β - b) = 0) :
         ω (a ≫ x) = χ (ω x) := by
   refine (exists_isTangentLog hb).imp fun ω h_log C C' ψ _ t x hx ↦ ?_
   obtain ⟨h_smul, h_zero, h_add, h_inf, h_nat⟩ := h_log hx
-  exact ⟨h_smul, h_zero, h_add, h_inf, h_nat⟩
+  grind
 
 /-- Let the object be over a local ring. Then the translation by an `m`-torsion point of a full
 structure lifts to `y.lineBundle.pow m`, the `m`-th power of the line bundle of `y`. -/
@@ -785,10 +782,7 @@ lemma eq_and_comp_toFamily_eq_of_hom {x₁ x₂ : ThetaObject X (Spec ⟨B⟩)}
   -- A point of the base is determined by `baseHom` and the coordinates of the level points.
   have h_base : x₁ = x₂ := eq_of_pull_lineBundle_eq h_baseHom j h_pull h_levelPoints
   have h_w : (j.left ≫ x₂.toFamily.left) ≫ X.total.hom = x₁.toFamily.left ≫ X.total.hom := by
-    rw [assoc, x₂.toFamily.w]
-    dsimp only [Over.map_obj_hom]
-    rw [← assoc, j.w, ← h_base]
-    exact x₁.toFamily.w.symm
+    simp_all
   exact ⟨h_base, X.embeds.ext ((LineBundle.pull_comp _ _ _).trans h_pull) h_w⟩
 
 end SpanningCoords

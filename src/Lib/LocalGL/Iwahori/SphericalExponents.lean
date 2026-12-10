@@ -292,7 +292,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     have h_row (r : Fin N) (hr : r ≠ m) : reduceParahoric m ⟨k.val, hk_mem⟩ m r = 0 := by
       have h_val : v (k.val m r) < 1 := by grind
       simpa [reduceParahoric] using h_val
-    simpa [Y] using apply_sum_colVector hx ⟨k.val, hk_mem⟩ {m} m (by simpa using h_row)
+    simpa [Y] using apply_sum_colVector hx ⟨k.val, hk_mem⟩ {m} m (by grind)
   · -- `Y ∅` is fixed by `P`, so the mean over `P` does not change it.
     have fixed : Y ∅ ∈ levelSpace ρ.ρ (blockParahoric (min m)) :=
       mem_levelSpace.mpr fun k ↦ by simpa [Y] using apply_sum_colVector hx k ∅ m (by simp)
@@ -303,7 +303,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     have h_row (r : Fin N) (hr : r ≠ m) : reduceParahoric m s i r = 0 := by
       simp [s, reduceParahoric, hr.symm]
     have swap_Y : ρ (permGL (swap m i)) (Y {m}) = Y {i} := by
-      simpa [Y, s] using apply_sum_colVector hx s {m} i (by simpa using h_row)
+      simpa [Y, s] using apply_sum_colVector hx s {m} i (by grind)
     have indices : ({j | m ≤ j ∧ {i} ⊆ Iic j} : Finset (Fin N)) = Ici i := by grind
     rw [swap_Y, φ_Y, indices, ← sum_Ioi_add_eq_sum_Ici, mul_sum]
     -- For `j > i` the set `{j, i}` has two elements, which gives one more factor `1 - q⁻¹`.
@@ -525,8 +525,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero (hl : IsExponent ρ (t
         l (ρ (permGL (Equiv.swap m i)) x') = 0 := by
       have h_beyond : ∑ i' > i, a i' = 0 :=
         sum_eq_zero fun i' hi' ↦ by simp [a, h_swap i' (by grind)]
-      have hz_i : l (ρ (permGL (Equiv.swap m i)) z) = a i := by
-        rw [hz_sum i (hmj.trans hi), h_beyond, mul_zero, zero_add]
+      have hz_i : l (ρ (permGL (Equiv.swap m i)) z) = a i := by grind
       obtain rfl | h_lt : j = i ∨ j < i := j.eq_or_lt_of_le hi
       · simp [x', h_shift, hz_i, a, field]
       · simp [x', h_shift, hz_i, a, h_swap i h_lt]
@@ -536,8 +535,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero (hl : IsExponent ρ (t
     -- By `h_mean_eq_zero` the terms beyond `m` add up to `-a m`, so `l z = a m / q`.
     have hz_m : l (ρ (permGL (Equiv.swap m m)) z) = a m / q := by
       rw [h_mean_eq_zero y, ← sum_Ioi_add_eq_sum_Ici, eq_comm, add_eq_zero_iff_eq_neg] at hy_sum
-      rw [hz_sum m le_rfl, hy_sum]
-      ring
+      grind
     -- Both sides of `hx'_zero` are now multiples of `q ^ N * (1 - 1 / q) * l x ≠ 0`.
     have h_root : θ j ϖ = q * θ m ϖ := by
       rw [h_shift, hz_m] at hx'_zero

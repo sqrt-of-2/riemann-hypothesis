@@ -82,7 +82,7 @@ lemma column_of_lt (hb : b < m) : column hb.le = (column hb).down := by
 /-- Along a path from `(a₀, b₀)` to `(a, b)` the first index does not fall and the second does
 not grow. -/
 lemma le_and_le (p : GridPath a₀ b₀ a b) : a₀ ≤ a ∧ b ≤ b₀ := by
-  induction p <;> omega
+  induction p <;> lia
 
 /-- The only path from `(0, m)` to `(a, m)` is `row m a`, the one that stays in the row `m`. -/
 lemma eq_row (p : GridPath 0 m a m) : p = row m a := by
@@ -145,13 +145,13 @@ lemma exists_corner_or_eq_down_or_eq (p : GridPath a₀ b₀ a b) :
     (∃ q : GridPath a₀ b₀ a (b + 1), p = q.down) ∨
     b = b₀ := by
   induction p with
-  | nil => exact .inr (.inr rfl)
-  | down p _ => exact .inr (.inl ⟨p, rfl⟩)
+  | nil => simp
+  | down p _ => simp
   | @right a b p ih =>
     obtain ⟨i, j, q, r, rfl⟩ | ⟨q, rfl⟩ | hb := ih
     · exact .inl ⟨i, j, q, r.right, rfl⟩
     · exact .inl ⟨a, b, q, nil, rfl⟩
-    · exact .inr (.inr hb)
+    · simp_all
 
 end GridPath
 
@@ -217,15 +217,15 @@ squares between `Γ` and the path `first m` through `(0, 0)`, each named by its 
 the least indices, has only members with `i, j < m`. -/
 lemma squares_subset (Γ : TwoGridPath m) : Γ.squares ⊆ range m ×ˢ range m := by
   rintro ⟨i, j⟩ hs
-  suffices i < m ∧ j < m by simpa
+  suffices i < m ∧ j < m by simp_all
   have hl : Γ.diagonalIndex ≤ m := Γ.diagonalIndex_le
   obtain ⟨hi : i < Γ.diagonalIndex, hj : j < Γ.diagonalIndex⟩ | h_false | h_true :=
     mem_squares.mp hs
-  · omega
+  · lia
   · obtain ⟨hi : i < Γ.diagonalIndex, -, hj : j < m⟩ := GridPath.bounds_of_mem_squares h_false
-    omega
+    lia
   · obtain ⟨hj : j < Γ.diagonalIndex, -, hi : i < m⟩ := GridPath.bounds_of_mem_squares h_true
-    omega
+    lia
 
 /-- No unit square lies between the first path, through `(0, 0)`, and itself. -/
 lemma squares_first : (first m).squares = ∅ := by
@@ -259,10 +259,10 @@ lemma Turn.squares_eq (h_turn : Γ.Turn s Γ') :
         (range j ×ˢ range j ∪ range j ×ˢ {j} ∪ (range j ×ˢ {j}).image Prod.swap) := by
       simp only [image_swap_product, range_add_one, ← singleton_union, union_product, product_union,
         singleton_product_singleton]
-      ac_rfl
+      grind
     refine ⟨by simp [mem_squares, h_notMem], ?_⟩
     simp only [squares, GridPath.squares, h_block, image_union, insert_union]
-    ac_rfl
+    grind
 
 /-- If a path from `(m, 0)` to `(0, m)` has a turn at the node `s = (i, j)`, then `i, j < m`. -/
 lemma Turn.mem_product (h_turn : Γ.Turn s Γ') : s ∈ range m ×ˢ range m := by
@@ -280,8 +280,8 @@ lemma Turn.exists_corner {i j : ℕ} {z : Bool}
   cases h_turn with
   | @inner _ w a b q r hΓ =>
     have hab : a + 1 ≤ Γ.diagonalIndex ∧ Γ.diagonalIndex ≤ b := r.le_and_le
-    cases z <;> cases w <;> cases hs <;> first | exact ⟨q, r, hΓ, rfl⟩ | omega
-  | diagonal q => cases z <;> grind
+    grind <;> cases hs <;> first | exact ⟨q, r, hΓ, rfl⟩ | lia
+  | diagonal q => grind
 
 /-- A turn at `(j, j)` takes place on the diagonal: both halves reach `(j, j + 1)`, and their last
 step, down to `(j, j)`, is replaced by the step right to `(j + 1, j + 1)`. -/
@@ -296,7 +296,7 @@ lemma Turn.exists_eq_down_and_eq_right {j : ℕ} (h_turn : Γ.Turn (j, j) Γ') :
     grind
   | diagonal q =>
     cases hs
-    exact ⟨q, rfl, rfl⟩
+    grind
 
 /-- Every path `Γ` from `(m, 0)` to `(0, m)` by steps up or left, other than `last m`, has a
 turn. -/
@@ -312,9 +312,9 @@ lemma exists_turn (hΓ : Γ ≠ last m) : ∃ (s : ℕ × ℕ) (Γ' : TwoGridPat
   -- Without corners, and below the last row, both halves end with a step down.
   have h_down (z : Bool) : ∃ q : GridPath 0 m l (l + 1), half z = q.down := by
     obtain h_has_corner | h_ends_down | h_last_row := (half z).exists_corner_or_eq_down_or_eq
-    · exact absurd ⟨z, h_has_corner⟩ h_corner
-    · exact h_ends_down
-    · exact absurd h_last_row hl
+    · grind
+    · grind
+    · simp_all
   choose q hq using h_down
   obtain rfl : half = fun z ↦ (q z).down := funext hq
   exact ⟨(l, l), ⟨l + 1, fun z ↦ (q z).right⟩, .diagonal q⟩
@@ -343,8 +343,7 @@ lemma turn_induction {motive : TwoGridPath m → Finset (ℕ × ℕ) → Prop} (
     have h_above : range m ×ˢ range m \ Γ.squares =
         insert s (range m ×ˢ range m \ Γ'.squares) := by
       rw [h_eq, sdiff_insert, insert_erase (mem_sdiff.mpr ⟨hΓΓ'.mem_product, hs⟩)]
-    rw [h_above] at hk ⊢
-    exact h_turn Γ s Γ' _ hΓΓ' h_new (ih _ (by simp [← hk, h_new]) Γ' rfl)
+    grind
 
 end TwoGridPath
 

@@ -87,8 +87,7 @@ lemma multiplierRatio_sq :
   have h_norm : σ (finMultiplier g) ^ 2 * σ (upsilonU1.val (detFin 1 g)) =
       upsilonU1.val (detFin 1 g) * finMultiplier g ^ 2 := by
     have h_fixed := map_finMultiplier_mul_conj σ g
-    rw [h_ratio, map_mul] at h_fixed
-    linear_combination h_fixed
+    grind
   rwa [multiplierRatio, div_pow, div_eq_div_iff (pow_ne_zero 2 (finMultiplier_ne_zero g)) (by simp)]
 
 /-- As `σ` fixes the natural number `‖Δ g‖ ^ 2`, it takes `Δ g / ‖Δ g‖ ^ 2`, the constant in the
@@ -253,7 +252,7 @@ lemma map_finHeisenbergOp (hL : V.ScalesTranslations σ b L) (hf : f ∈ V.finit
   have h_phase : σ (semichar x) = semichar (b • x) := by
     simp only [semichar, hL.map_selfDualAddChar, star_smul, smul_dotProduct, dotProduct_smul,
       smul_eq_mul]
-    ring_nf
+    grind
   simp only [finHeisenbergOp, _root_.smul_apply, map_smulₛₗ, h_phase, hL.map_rho hf]
 
 /-- Let `L` be a `σ`-semilinear map on `𝒮 V` that scales finite translations by `u a`, where `a` is
