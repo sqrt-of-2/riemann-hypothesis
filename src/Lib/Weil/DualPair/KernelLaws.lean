@@ -220,7 +220,7 @@ lemma Modulus.liftFn_mul_blocks (e : n₁ ⊕ n₂ ≃ n) (Φ₁ : (n₁ → �
       (∀ i : n₁, idem 𝔪.places * x (e (.inl i)) ∈ Ô E) ∧
         ∀ i : n₂, idem 𝔪.places * x (e (.inr i)) ∈ Ô E := by rw [← e.forall_congr_right, Sum.forall]
   simp only [liftFn_apply, comp_def]
-  grind
+  split_ifs <;> simp_all
 
 /-- Let `e` split the coordinates of `S` into those of `V₁` and `V₂`, compatibly with the signs.
 Take on each `Vᵢ` the datum given by the Fock vector of a polynomial `Pᵢ`, a function `Φᵢ` modulo
