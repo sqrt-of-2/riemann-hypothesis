@@ -163,7 +163,7 @@ lemma exists_cyclotomic_different_factor {R : Type*} [CommRing R] [IsDomain R] [
     exact lt_mul_of_one_lt_left hr_pos hl_prime.one_lt
   obtain ⟨q, hq⟩ : (X ^ r - 1) * cyclotomic N R ∣ X ^ N - 1 :=
     X_pow_sub_one_mul_cyclotomic_dvd_X_pow_sub_one_of_dvd R
-      (Nat.mem_properDivisors.2 ⟨⟨l, by grind⟩, hr_lt⟩)
+      (Nat.mem_properDivisors.2 ⟨⟨l, by rw [hN_eq, mul_comm]⟩, hr_lt⟩)
   obtain ⟨a, M, hl_ndvd_M, hr_eq⟩ := r.exists_eq_pow_mul_and_not_dvd hr_pos.ne' l hl_prime.ne_one
   have hM_le : M ≤ N := by
     calc M ≤ l ^ a * M := Nat.le_mul_of_pos_left M (pow_pos hl_prime.pos a)
@@ -751,7 +751,7 @@ theorem exists_isTightFrame :
     have h_bound : (h : ℝ) ≤ D.b := by
       calc (h : ℝ) ≤ ((P.d * D.q₁) ^ 6 : ℕ) := Nat.cast_le.2 h_le
         _ ≤ D.b := D.le_of_hasLogBound
-    have : D.HasLogUpper h D.logB := ⟨by simp_all⟩
+    have h_log : D.HasLogUpper h D.logB := ⟨by rwa [ite_eq_left rfl, Nat.abs_cast]⟩
     exact D.nat_le_of_hasLogBound
   let u : Fin D.q₁ ⊕ I → D.E := Sum.elim (fun i : Fin D.q₁ ↦ P.ζ D.towerExp ^ i.val) v
   obtain ⟨c, hu, hc⟩ : ∃ c : Fin D.q₁ ⊕ I → ℕ,
@@ -759,7 +759,7 @@ theorem exists_isTightFrame :
     Parameters.exists_isTightFrame_of_coprime hv h_coprime h_large
   refine ⟨Fin D.q₁ ⊕ I, inferInstance, u, c, hu, fun j ↦ Nat.ceil_le.1 (hc j), fun p _ _ ↦ ?_⟩
   rcases h_unit p with h1 | ⟨i, hi⟩
-  · exact ⟨.inl ⟨0, NeZero.pos _⟩, by grind⟩
+  · exact ⟨.inl ⟨0, NeZero.pos _⟩, by simpa [u] using h1⟩
   · exact ⟨.inr i, hi⟩
 
 end Data

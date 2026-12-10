@@ -279,7 +279,7 @@ def skewAddHerm : (Matrix n n ℝ × Matrix n n ℝ) ≃ₗ[ℝ] Matrix n n ℂ 
       rw [hZ]
       module
   right_inv Z := by
-    have h_herm : (I • (Z + Zᴴ))ᴴ = -(I • (Z + Zᴴ)) := by simp
+    have h_herm : (I • (Z + Zᴴ))ᴴ = -(I • (Z + Zᴴ)) := by simp [conjTranspose_smul, add_comm]
     have h_skew : ((2⁻¹ : ℂ) • (Z - Zᴴ))ᴴ = -((2⁻¹ : ℂ) • (Z - Zᴴ)) := by
       simp [conjTranspose_smul, ← smul_neg]
     change skewOfReal (skewCoords ((2⁻¹ : ℂ) • (Z - Zᴴ))) +

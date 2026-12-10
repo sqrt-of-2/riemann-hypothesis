@@ -609,7 +609,7 @@ lemma IsScalarFrame.eq_one_of_mem_levelGU (hx : x ∈ levelGU n 𝔑) (hframe : 
   obtain ⟨z, rfl⟩ := h_frame.exists_intCast_eq (mem_GUPlus_of_mem_levelGU (inv_mem hx))
   have hzk : z * k = 1 := by
     qify
-    grind
+    rw [hk, mul_inv_cancel₀ hc_pos.ne']
   exact_mod_cast Int.eq_one_of_mul_eq_one_right (by exact_mod_cast hc_pos.le) hzk
 
 /-- The inverse of an element of the principal level is a frame for the identity form. -/
@@ -674,7 +674,7 @@ lemma IsFrameFor.unique (w : InfinitePlace E) (h : IsFrameFor β x) (h' : IsFram
   have h_one_frame : IsScalarFrame (1 : GL n (𝔸f E))⁻¹ s := ⟨hs_pos, u, by simpa using h_smul 1⟩
   have hs_one : s = 1 :=
     IsScalarFrame.eq_one_of_mem_levelGU (levelGU n (0 : 𝓞 E)).one_mem h_one_frame
-  simp_all
+  rw [hs_one, Rat.cast_one, one_smul]
 
 /-- Let `E` have a base place `v₀` (`CMBase`, so at least two infinite places), let `(x, ℓ, β)` and
 `(x', ℓ', β')` be signed frames (`IsSignedFrameFor`), and let `y ∈ GL_n(E)`. If `(x'⁻¹ y x)⁻¹` is a
@@ -686,12 +686,12 @@ lemma IsSignedFrameFor.conjTranspose_mul_mul_eq_smul (h : IsSignedFrameFor x ℓ
   obtain ⟨w, hw⟩ := exists_ne (v₀ : InfinitePlace E)
   refine (h.1.mul_iff.2 h_frame.2).unique w ?_ ?_ ?_
   · rw [IsFrameFor.conj_iff, show toFinGL y * (x * (x'⁻¹ * toFinGL y * x)⁻¹) = x' by group]
-    simp_all
-  · convert (by grind : (β.map (Φ w)).PosDef).smul h_frame.1
+    exact h'.1
+  · convert (by simpa [hw] using h.2 w : (β.map (Φ w)).PosDef).smul h_frame.1
     simp [← Matrix.ext_iff, Rat.smul_def]
   · rw [map_conjTranspose_mul_mul (Φ w) (map_star_complex (Φ w))]
     simpa [star_eq_conjTranspose] using
-      (y.map (Φ w)).isUnit.posDef_star_left_conjugate_iff.2 (by grind)
+      (y.map (Φ w)).isUnit.posDef_star_left_conjugate_iff.2 (by simpa [hw] using h'.2 w)
 
 /-- Let `(x, ℓ, β)` be a signed frame (`IsSignedFrameFor`) and let `y ∈ GL_n(E)` fix `ℓ` under
 `ratConj`, with `(x⁻¹ y x)⁻¹` a frame for the scalar form `c • 1`; so `y` is an automorphism of the
@@ -730,7 +730,7 @@ lemma IsSignedFrameFor.similitude_and_root_norm (h : IsSignedFrameFor x ℓ β)
         symm
         simp [map_conjTranspose_mul_mul (Φ w) (map_star_complex (Φ w)), ← vecMul_vecMul,
           ← star_mulVec, ← dotProduct_mulVec, ← J.mulVec_mulVec, ← hu, h_comm, mulVec_smul]
-    _ = star u ᵥ* ((c : E) • β).map (Φ w) ⬝ᵥ J *ᵥ u := by simp_all
+    _ = star u ᵥ* ((c : E) • β).map (Φ w) ⬝ᵥ J *ᵥ u := by rw [h_form]
     _ = c * (star u ⬝ᵥ (β.map (Φ w) * J) *ᵥ u) := by
         simp [map_smul', ← dotProduct_mulVec, smul_mulVec]
 
@@ -836,7 +836,7 @@ lemma IsSignedFrameFor.eq_one_of_congr_large_norm (h : IsSignedFrameFor x ℓ β
     trace_eq_card_of_mem_congruenceGL h_cong hJI h_large h_conj_le
   have h_isom : y.valᴴ * β * y.val = β := by simpa using h_form
   obtain ⟨w, hw⟩ := exists_ne (v₀ : InfinitePlace E)
-  have h_pos : (β.map (Φ w)).PosDef := by grind
+  have h_pos : (β.map (Φ w)).PosDef := by simpa [hw] using h_pos_all w
   exact eq_one_of_conjTranspose_mul_mul_eq_of_trace_eq w h_pos h_isom h_trace
 
 /-! ### Neat levels and freeness -/

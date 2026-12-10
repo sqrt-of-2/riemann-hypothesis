@@ -58,7 +58,7 @@ lemma two_mul_count_exponent_le {n f l : ℕ} (hn : 0 < n) (hl : l ≤ n ^ 3) :
     2 * (2000 * n ^ 6 * (l + 1) * f) ≤ 10 ^ 5 * n ^ 9 * f := by
   have h_cube : 1 ≤ n ^ 3 := Nat.pow_pos hn
   have h_corank : n ^ 6 * (l + 1) * f ≤ n ^ 6 * (n ^ 3 + n ^ 3) * f := by gcongr
-  grind
+  linarith [Nat.zero_le (n ^ 9 * f)]
 
 variable (S) in
 /-- The terms `γ` and `γ'` from the class `c'` to the class `c` both have the label `t`
@@ -178,7 +178,7 @@ lemma sum_pairDiscriminant_inv_le_tsum :
     rintro ⟨c', ⟨γ, γ'⟩, h_mem⟩ ⟨c'', ⟨δ, δ'⟩, h_mem'⟩ h_eq
     obtain ⟨⟨rfl, rfl⟩, -, rfl⟩ : (c' = c'' ∧ γ = δ) ∧ c' = c'' ∧ γ' = δ' := by
       simpa only [termPair, Prod.mk.injEq] using h_eq
-    simp
+    rfl
   rw [← tsum_fintype (L := .unconditional _), ← tsum_sigma]
   refine (tsum_le_tsum_mul_of_encard_le (x := .ofReal S.tailScale)
     (w := fun (_, L) ↦ .ofReal (discriminant r L.val ^ 𝔰.k)⁻¹)

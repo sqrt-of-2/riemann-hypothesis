@@ -474,7 +474,7 @@ lemma ext_of_vacElem {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [Com
   have h_inverse : V.ω g (V.ω g⁻¹ f) = f := by simp [← mul_apply_eq_comp, ← map_mul]
   have h_apply : T (V.ω g (V.ω g⁻¹ f)) = T' (V.ω g (V.ω g⁻¹ f)) :=
     DFunLike.congr_fun h_comp (V.ω g⁻¹ f)
-  simp_all
+  rwa [h_inverse] at h_apply
 
 end New.Space
 
@@ -799,7 +799,7 @@ invariant under the Heisenberg operators ρ(γ), γ a rational point of V, is a 
 θ. -/
 lemma eq_smul (hθ : V.IsThetaFunctional θ) (hℓ : V.IsRatInvariant ℓ) : ∃ c : ℂ, ℓ = c • θ := by
   obtain ⟨u, hu⟩ := hθ.exists_eq_apply_smul
-  grind
+  exact ⟨ℓ u, hu ℓ hℓ⟩
 
 /-- If θ is a theta functional of V, a vector `f` of the model is determined by its theta function
 `x ↦ θ (ρ x f)` on `𝔸^n`. -/
@@ -956,7 +956,7 @@ lemma IsThetaFunctional.comp {V₁ : Space E n' s'} {θ : Model (adelicHeisenber
         φ.continuous
     -- By `quotMean_eq_mul_modelInner`, the mean of `F` is the inner product of `T vacElem` with
     -- itself.
-    _ = 1 := (h_inv.quotMean_eq_mul_modelInner h_inv h_mean _ _).trans (by simp_all)
+    _ = 1 := (h_inv.quotMean_eq_mul_modelInner h_inv h_mean _ _).trans (by rw [h_norm, one_mul])
 
 /-! ### The choice of the theta functional of `V` -/
 

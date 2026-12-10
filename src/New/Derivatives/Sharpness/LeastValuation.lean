@@ -94,9 +94,9 @@ lemma IsLowestTerm.mul {w : X → ℕ} {f g : MvPowerSeries X R} {D D' : X →�
   · by_cases hy : y.weight w ≤ D'.weight w
     · rw [hf x hx, hg y hy]
     · -- `y` is heavier than `D'`, so `x` is lighter than `D` and both first factors vanish.
-      rw [hf x hx, coeff_monomial_ne (fun h ↦ by simp_all), zero_mul, zero_mul]
+      rw [hf x hx, coeff_monomial_ne (fun h ↦ by subst h; omega), zero_mul, zero_mul]
   · -- `x` is heavier than `D`, so `y` is lighter than `D'` and both second factors vanish.
-    rw [hg y (by lia), coeff_monomial_ne (fun h ↦ by simp_all), mul_zero, mul_zero]
+    rw [hg y (by omega), coeff_monomial_ne (fun h ↦ by subst h; omega), mul_zero, mul_zero]
 
 /-- If `c z^m` is the lowest term of `f` for `w`, the coefficient at `m` after right
 multiplication by `g` is `c` times the constant coefficient of `g`. -/
@@ -257,7 +257,7 @@ lemma leastValLE_of_copySubst {r : ℝ} {K : Type} [Fintype K] {A : Fin n → K 
     · simp [h_empty, (Real.rpow_pos_of_pos hp _).not_ge] at hγ
     obtain ⟨β, hβ, h_max⟩ :=
       IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty h_nonempty fun b ↦ term b
-    grind
+    exact ⟨β, hβ, hγ.trans h_max⟩
   refine ⟨H, hH, fun c ↦ (β c).mapDomain Prod.fst, ?_, h_term.trans ?_⟩
   · obtain ⟨rfl, -⟩ := mem_finsuppAntidiag.1 hβ
     exact (Finsupp.mapDomain_finsetSum ..).symm
@@ -309,7 +309,7 @@ lemma LeastValLE.exists_monomial {ν : X →₀ ℕ} {r : ℝ} (hν : C.LeastVal
   · refine prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun c _ ↦ ?_
     obtain ⟨G, hG⟩ : ∃ G : MvPowerSeries J (valRingCp p), (seriesToCp G).subst y = H c :=
       C.mem_multiSeriesRing_iff.1 (hH c)
-    grind
+    simpa only [hG] using he_max (α c) G
 
 end LeastVal
 
@@ -466,7 +466,7 @@ lemma leastValLE_of_unit_coefficients {μ : J → X → ℂ_[p]} (m : J → ℕ)
         -- the coefficient is a unit times the `|ν|`-th derivative of `g` at `0`, divided by `ν!`
         symm
         rw [coeff_subst_linearSeries, norm_div, norm_mul, norm_prod,
-          prod_eq_one fun x _ ↦ by simp_all, one_mul,
+          prod_eq_one fun x _ ↦ by rw [norm_pow, h_unit, one_pow], one_mul,
           norm_prod, prod_congr rfl fun x _ ↦
             norm_natCast_eq_inv_pow_padicValNat (factorial_ne_zero (ν x)),
           prod_pow_eq_pow_sum, inv_pow, div_inv_eq_mul, hv_factorial, ← cast_sum,

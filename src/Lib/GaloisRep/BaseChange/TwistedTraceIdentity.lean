@@ -114,7 +114,7 @@ lemma New.IsSampleTotal.mul_eq_mul_of_bijOn {P Q A B : Type*} {c d a b : ℂ} {M
   have sum_to (x : P) : d * F x = F x * ∑ y ∈ u.support, u y * (N y (m x)).ncard := by
     by_cases hx : F x = 0
     · simp [hx]
-    rw [← hu (m x) fun y g hg ↦ by grind, mul_comm]
+    rw [← hu (m x) fun y g hg ↦ by rwa [hF'_eq x (hF_supp x hx) y g hg], mul_comm]
   -- The terms agree: a move from `y` to `m x`, `x ∈ S`, gives `F' y = F x`, and `F x = 0` off `S`.
   have term_eq (x : P) (y : Q) :
       F' y * {g ∈ N y (m x) | x ∈ S}.ncard = F x * (N y (m x)).ncard := by
@@ -640,7 +640,7 @@ lemma New.exists_isRootQuotient_of_isNormRoot {E E' n : Type} [Field E] [CMType 
   refine ⟨A, B, fun {ν ν'} g hν_C hg ↦ ?_, fun {ν δ} hν_C hν ↦ ?_⟩
   · -- Conjugate elements have the same `q`, and roots are unique.
     have hq : q ν = q ν' := by simp [q, ← mul_inv_eq_of_eq_mul hg]
-    have hν'_C : C (q ν') := by simp_all
+    have hν'_C : C (q ν') := by rwa [← hq]
     refine ⟨hν'_C, (hA_uniq _ hν'_C _ ?_).symm, (hB_uniq _ hν'_C _ ?_).symm⟩
     · simpa only [← hq, Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv] using
         isRootQuotient_conj hg.symm (hA ν hν_C)
@@ -800,7 +800,7 @@ private lemma New.IsBaseChangeMaps.semiconjBy_twistedNorm [IsGalois E E']
   rw [inv_mul_cancel, one_mul, ← H.map_apply_eq_galoisGf,
     ← map_twistedNorm e H.map_apply_eq_galoisGf, ← map_twistedNorm ω (fun _ ↦ rfl),
     mul_assoc (e δ)⁻¹, mul_inv_cancel_left, ← map_mul, ← map_mul] at h_conj
-  simp_all
+  exact h_conj
 
 /-- `(A ν)⁻¹` commutes with a good `ν`: take `g = ν' = ν` in
 `IsMatchingRoots.good_and_conj_of_semiconjBy`. -/
@@ -848,7 +848,7 @@ private lemma New.IsMatchingRoots.apply_inv_mul_embFin_mul_eq [IsGalois E E']
   have h_bc : baseChangeGf (x⁻¹ * (stdSpace E n).embFin γ * x) = y⁻¹ * e (j γ) * y := by
     simp [y, ← H.map_apply_eq_baseChangeGf, h_comm_B.left_comm, mul_assoc]
   obtain ⟨h_value, -⟩ := h_match y
-  simp_all
+  rw [h_value _ h_bc h_norm, h_eq]
 
 /-- For a matching pair `(f, φ)` (`IsMatchingPair`) over a step `E'/E`, with `e` the inclusion of
 rational into finite adelic unitary points over `E'`, `ω` the action of `σ` on rational points
@@ -1023,7 +1023,7 @@ private lemma New.IsMatchingRoots.exists_bijOn_of_ne_zero [IsGalois E E']
   · simp [H.j_injective.eq_iff]
   · -- Surjective: `a` twists `(A (j p.2))⁻¹`, of twisted norm `j p.2`, to `δ`, so it conjugates
     -- `j p.2` to `ν`; then `(a * g)⁻¹` is `σ`-fixed and descends to a move `a'` over `E`.
-    have ha_δ : a⁻¹ * (A (j p.2))⁻¹ * ω a = δ := by simp_all
+    have ha_δ : a⁻¹ * (A (j p.2))⁻¹ * ω a = δ := by simpa only [hm, hτ] using ha_conj
     have h_semi : a⁻¹ * j p.2 = ν * a⁻¹ := H.e_injective <| by
       -- `-map_inv` with `e.map_inv a`: of the inverses under `e`, only that of `a` is pulled out.
       simp [hν_def, ← ha_δ, H.map_apply_eq_galoisGf, H.twistedNorm_conj, -map_inv, e.map_inv a,

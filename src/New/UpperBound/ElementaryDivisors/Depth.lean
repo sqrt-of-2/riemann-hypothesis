@@ -91,7 +91,7 @@ theorem exists_div_two_eq_and_isEven_sub (i : ZMod N) (b : ℕ) :
   have h_succ : T.isEven (i - (2 * b : ℕ)) = !T.isEven (i - (2 * b + 1 : ℕ)) := by
     rw [← T.isEven_succ, Nat.cast_succ, sub_add_eq_sub_sub, sub_add_cancel]
   cases h_even : T.isEven (i - (2 * b : ℕ))
-  · exact ⟨2 * b + 1, by lia, by simp_all⟩
+  · exact ⟨2 * b + 1, by lia, by rwa [h_even, eq_comm, Bool.not_eq_false'] at h_succ⟩
   · exact ⟨2 * b, by lia, h_even⟩
 
 /-- Elements of the local ring `W` with the same image under the ring map `T.embedding s` to the
@@ -100,7 +100,7 @@ theorem residue_eq_of_embedding_eq {s : ZMod N} {u v : W}
     (huv : T.embedding s u = T.embedding s v) :
     residue W u = residue W v := by
   rw [← sub_eq_zero, ← map_sub, residue_eq_zero_iff, mem_maximalIdeal, mem_nonunits_iff]
-  exact fun h_unit ↦ (h_unit.map (T.embedding s)).ne_zero (by simp_all)
+  exact fun h_unit ↦ (h_unit.map (T.embedding s)).ne_zero (by rw [map_sub, huv, sub_self])
 
 variable [NeZero N]
 
@@ -327,7 +327,7 @@ lemma single_mem_lowPowerForms_of_ne_zero (b : Fin r) {l : Fin (m + 1)} (hl : l 
       simp [deepOrder, deepIndicator, hJ_even, h_col, show r ≤ entryCol hm (b, l) by lia]
     refine Submodule.subset_span ⟨(entryCol hm (b, l), i - J u), J u, by simp, ?_, rfl⟩
     rw [h_order]
-    exact Nat.pow_lt_pow_right hP (by grind)
+    exact Nat.pow_lt_pow_right hP (by have := hJ_div u; lia)
   have row_apply (u : Fin r) (t : Fin r × Fin (m + 1)) :
       row u t = if t.2 = l then x (M u t.1) else 0 := by
     have h_same_col : entryCol hm t = entryCol hm (b, l) ↔ t.2 = l := by
@@ -361,7 +361,7 @@ lemma single_zero_mem_lowPowerForms (b : Fin r) : Pi.single (b, 0) 1 ∈ T.lowPo
         simp [deepIndicator, v, rootVar, entryRow, entryCol, h_even, Nat.not_le_of_lt b.isLt]
     refine Submodule.subset_span ⟨v, 0, by simp [v], ?_, by simp [row]⟩
     rw [deepOrder, h_deep, one_mul]
-    exact Nat.pow_lt_pow_right (mod_cast T.one_lt_P) (by have := b.isLt; grind)
+    exact Nat.pow_lt_pow_right (mod_cast T.one_lt_P) (by have := b.isLt; split_ifs <;> lia)
   have h_pivot : row (b, 0) ≠ 0 := by
     dsimp only [row, Function.comp_apply, entryCoeff]
     cases h_even : T.isEven i
@@ -384,7 +384,7 @@ lemma single_zero_mem_lowPowerForms (b : Fin r) : Pi.single (b, 0) 1 ∈ T.lowPo
     · simp [hl, Pi.single_apply]
   rw [← Submodule.smul_mem_iff _ h_pivot, h_solve]
   refine sub_mem row_mem (Submodule.sum_mem _ fun ⟨b', l⟩ h_mem ↦ Submodule.smul_mem _ _ ?_)
-  exact T.single_mem_lowPowerForms_of_ne_zero hm hx i b' (by grind)
+  exact T.single_mem_lowPowerForms_of_ne_zero hm hx i b' (by simpa using h_mem)
 
 /-- If `x` embeds the polynomials over `K` in a field `L`, the space `T.lowPowerForms hm x i`
 contains every vector. -/
@@ -485,7 +485,7 @@ lemma exists_specializeShallow_polyAction_X_eq_sub [NeZero N]
   have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := by simp [entryRow]
   have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by
     dsimp only [entryCol]
-    grind
+    split_ifs <;> lia
   have h_sq : A * A = 0 := by
     simp [A, univ.sum_mul_sum, fun t t' ↦ (Fin.lt_def.2 ((h_row t').trans_le (h_col t))).ne']
   let g : GL (Fin k) W :=
@@ -527,13 +527,13 @@ lemma _root_.New.exists_eval_eq_dotProduct_of_mem_span {σ I Y L : Type*} [Finty
   induction hu using Submodule.span_induction with
   | mem u hu =>
     obtain ⟨v, e, h_lt, h_eval⟩ := hS u hu
-    refine ⟨X v ^ e, fun α hα ↦ ?_, fun y ↦ by simp_all⟩
+    refine ⟨X v ^ e, fun α hα ↦ ?_, fun y ↦ by rw [h_eval, map_pow, eval_X]⟩
     obtain rfl : Finsupp.single v e = α := by simpa [X_pow_eq_monomial] using hα
     have h_cast : (e : ℝ) < o v := Nat.cast_lt.2 h_lt
     calc weight (fun v : σ ↦ (o v : ℝ))⁻¹ (Finsupp.single v e) = e / o v := by
           simp [weight_single, div_eq_mul_inv]
       _ < 1 := (div_lt_one (h_cast.trans_le' e.cast_nonneg)).2 h_cast
-  | zero => exact ⟨0, by simp, fun y ↦ by simp⟩
+  | zero => exact ⟨0, by simp, fun y ↦ by rw [RingHom.map_zero, zero_dotProduct]⟩
   | add u u' _ _ ih ih' =>
     obtain ⟨g, hg_cost, hg_eval⟩ := ih
     obtain ⟨g', hg'_cost, hg'_eval⟩ := ih'
@@ -618,7 +618,7 @@ lemma entryFormValue_injective [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
   have h_entry (y : Fin r × Fin (m + 1) → ResidueField W) :
       eval (T.entryFormValue hm x y) g = x (C (T.embedding 0 (y t).out)) := by simp [hg]
   have h_eq : T.embedding 0 (y t).out = T.embedding 0 (y' t).out :=
-    C_injective (Fin k × ZMod N) K (hx (by grind))
+    C_injective (Fin k × ZMod N) K (hx (by rw [← h_entry, ← h_entry, h_point]))
   rw [← (y t).out_eq, ← (y' t).out_eq]
   exact T.residue_eq_of_embedding_eq h_eq
 

@@ -225,7 +225,7 @@ lemma volU_div_volU_le : volU D.k / volU D.r ≤ (D.b ^ D.r) ^ D.r := by
           div_mul_cancel_left₀ (volU_pos _).ne']
     _ ≤ ∏ _ ∈ Ico D.k D.r, D.b ^ D.r := by
         gcongr with i hi
-        simp_all
+        exact h_factor i (mem_Ico.1 hi).2
     _ ≤ (D.b ^ D.r) ^ D.r := by
         grw [prod_const, Nat.card_Ico, tsub_le_self]
         exact one_le_pow₀ D.le_of_hasLogBound
@@ -250,7 +250,7 @@ lemma weylDimensionPoly_mul_scaledVolumeRatio_le (v : D.Φ)
     mul_nonneg (div_pos (volU_pos _) (volU_pos _)).le (by positivity)
   grw [D.weylDimensionPoly_paramW_le v h_abs, D.scaledVolumeRatio_le,
     show D.shape.r = D.r from D.card_rowIndex, ← pow_add]
-  grind
+  exact le_of_eq (by ring)
 
 /-- The entries of `D.paramW v`, twice the Harish-Chandra parameter at the place `v` of the discrete
 series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size parameter of D. -/
@@ -357,7 +357,7 @@ lemma _root_.New.IsBesselFunction.integral_dsKernel_mul_eq_of_convolve_eq {𝔰 
         simp [← integral_comp_frameEquiv (J := 𝔰.J₁), h_inv]
     _ = convolve F (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) y j :=
         (eval_integral_piLp (hF.integrable_smul h_ker.integrable.comp_inv y).eval_piLp j).symm
-    _ = F y j := by simp_all
+    _ = F y j := by rw [hF_fix]
 
 private local instance : IsHermitianInvolution D.shape.J₁ := isHermitianInvolution_J₁
 private noncomputable local instance : SignFrame D.shape.J₁ (D.signsY 0 ·) :=
@@ -509,12 +509,12 @@ lemma natCast_levelPrime_dvd_iff (i : Fin 2) (r : Ô D.E) :
     simpa using dvd_iff_reduceAt_eq_zero
       (intValuation_natCast_eq_exp_neg_one ·
         (not_dvd_q₁_mul_d_of_modEq_one (D.levelPrime_modEq_one i))) r
-  refine h_red.trans ⟨fun h_vanish ⟨w, _, hw⟩ ↦ ⟨h_vanish w hw, h_vanish (star w) (by simp_all)⟩,
+  refine h_red.trans ⟨fun h_vanish ⟨w, _, hw⟩ ↦ ⟨h_vanish w hw, h_vanish (star w) (by simpa)⟩,
     fun h_pairs w hw ↦ ?_⟩
   -- A place above the prime is chosen or is the conjugate of a chosen place.
   by_cases h_chosen : D.IsChosen w
   · exact (h_pairs ⟨w, h_chosen, hw⟩).1
-  · have h_conj := (h_pairs ⟨star w, (isChosen_star_iff hw).2 h_chosen, by simp_all⟩).2
+  · have h_conj := (h_pairs ⟨star w, (isChosen_star_iff hw).2 h_chosen, by simpa⟩).2
     rwa [star_star] at h_conj
 
 instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where

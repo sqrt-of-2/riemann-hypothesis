@@ -94,7 +94,7 @@ lemma mapDomain_mem_universalLevelAlgebra {A : Type*} [CommRing A] {J : Subgroup
       (mem_levelSpace_iff_forall_apply_eq.2 fun z hz ↦ hy z (hJ_ge ⟨hz, z.prop⟩))
   have h_comm : Commute (ρ u) T := commute_asAlgebraHom_mapDomain_trivialOn ρ hu a
   have hv_fix : ρ v (T y) = T y := mem_levelSpace_iff_forall_apply_eq.1 hTy_off ⟨v, hv⟩ hv_int
-  calc ρ (u * v) (T y) = ρ u (T y) := by simp_all
+  calc ρ (u * v) (T y) = ρ u (T y) := by rw [map_mul, mul_apply_eq_comp, hv_fix]
     _ = T y := by rw [← mul_apply_eq_comp, h_comm, mul_apply_eq_comp, hy u hu_mem]
 
 end General
@@ -218,7 +218,7 @@ variable {D}
     HAdd.hAdd (α := D.OperatorFamily) @S @T V = S V + T V := rfl
 
 /-- The product of two families of operators acts on `V` as the product `S V * T V`. -/
-lemma mul_apply (S T : D.OperatorFamily) :
+@[simp] lemma mul_apply (S T : D.OperatorFamily) :
     HMul.hMul (α := D.OperatorFamily) @S @T V = S V * T V := rfl
 
 /-- The scalar multiple `c • T` of a family of operators acts on `V` as `c • T V`. -/

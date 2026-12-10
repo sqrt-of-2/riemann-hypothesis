@@ -350,7 +350,7 @@ lemma Pairing.phi_smul_sub_mem_smallPart {e₁ e₂ : ℕ} {c : S.paramLattice} 
         (B w (S'.wittFst (φ • x' - w')) + B x (S'.wittFst (w' - x'))) := by
     rw [hy]
     simp [smul_sub, smul_smul, (commute_phi _).eq]
-    grind
+    abel
   have h_moves : φ • f (inr (g : Γ)) - f (inr (g : Γ)) =
       B (g₀ • w - w) (S'.wittFst (g₀ • (φ • x' - w'))) -
         B (φ • x - w) (S'.wittFst (g₀ • φ • x' - φ • x')) -
@@ -363,7 +363,7 @@ lemma Pairing.phi_smul_sub_mem_smallPart {e₁ e₂ : ℕ} {c : S.paramLattice} 
       wittFst_smul_of_projTrivial (inr (g : Γ) * φ) hx', wittFst_phi_smul,
       smul_smul_frobGroup_comm, (commute_phi _).eq, smul_smul, smul_sub, smul_wittPairing,
       sub_eq_zero]
-    grind
+    abel
   rw [h_moves, hB, hB, hB, hB]
   exact add_mem (sub_mem (sub_mem (h_path.isSafeMoveSnd_start g₀) (h_path.isSafeMoveFst_start g₀))
     (h_path.isSafeMoveFst_end g₀))
@@ -408,7 +408,7 @@ lemma Pairing.nsmul_modPairing_eq_coboundary {e₁ e₂ e₃ r : ℕ} {c : S.par
       smul_smul_frobGroup_comm, apply_mul (S.cocycleMap c).property,
       apply_mul (S'.cocycleMap c').property, pow_add, mul_comm, mul_left_comm, mul_assoc,
       -nsmul_eq_mul, smul_sub, smul_smul, smul_wittPairing]
-    grind
+    abel
   let δ (g : k.subgroup) := f (inr g.val) - DiagTensor.mk 1 (κ g)
   have h_δ : inr g.val • δ h - δ (g * h) + δ g ∈ smallPart P.exponent :=
     add_mem (sub_mem (smul_mem_smallPart g.val (hκ h)) (hκ (g * h))) (hκ g)
@@ -418,7 +418,7 @@ lemma Pairing.nsmul_modPairing_eq_coboundary {e₁ e₂ e₃ r : ℕ} {c : S.par
           (inr g.val • δ h - δ (g * h) + δ g) := by
     rw [map_sub, h_cup]
     simp [δ, smul_sub]
-    grind
+    abel
   have h_small : B (inr g.val • x - x) (S'.wittFst (inr g.val • (inr h.val • x' - x'))) ∈
       smallPart P.exponent := by
     rw [hB]
@@ -979,7 +979,7 @@ private lemma exists_monomial_lowering (c n : ℕ) :
   change _ = α * (toGp t.val • f.val - f)
   simp only [h_smul, f, zTau]
   push_cast
-  grind
+  linear_combination ↑p ^ c * k.z.val ^ (n + 1) * h_lift
 
 /-- Passing from `n!` to `(n + 1)!` adds the valuation of `n + 1` to the cost. -/
 lemma padicValNat_factorial_succ {p : ℕ} [Fact p.Prime] (n : ℕ) :
@@ -1078,7 +1078,7 @@ lemma mem_liftIdeal_of_mul_E_pow {S : PairingSide O} {r : ℕ} {i : Letter} {a c
     have h_step_cost : cost 0 (n + 1) = padicValNat p (n + 1) + k.differentBound := by
       rw [cost, ← Nat.cast_succ, padicValInt.of_nat, Nat.padicValNat_def]; simp
     rw [mul_add, mul_one, padicValNat_factorial_succ] at h_cost
-    grind
+    exact ih h_step (by omega) (by omega)
 
 /-- Lowering by one the power of the coordinate `z = k.z` of the Kummer chart `k`: for a side `S`
 and a letter `i`, if `p ^ c * z ^ n` lies in `S.liftIdeal r 0 i` and `1 ≤ n`, then so does
@@ -1117,7 +1117,7 @@ lemma p_pow_mul_z_pow_mem_liftIdeal_of_le {S : PairingSide O} {r c κ m n : ℕ}
     have h_pred : (p : Ainf) ^ (c + padicValNat p (n + 1) + 1) * k.z.val ^ n ∈ S.liftIdeal r 0 i :=
       p_pow_mul_z_pow_pred_mem_liftIdeal n.succ_pos h_mem
     rw [padicValNat_factorial_succ] at h_cost
-    grind
+    exact ih h_pred (by omega)
 
 /-- Passing to the letter before, on a Kummer chart `k` with coordinate `z = k.z` in `Ainf`, the
 ring A_inf: for a pairing side `S`, let every element of `S.jumpSet (k.letterFrob j)` be at most
@@ -1201,7 +1201,7 @@ lemma killsCokernel_zero_zero_of_small_jumps {S : PairingSide O} {ω : ℕ}
   have h_two : 2 ≤ p := (Fact.out : p.Prime).two_le
   obtain rfl : a = 0 := Nat.lt_one_iff.1 (Nat.lt_of_mul_lt_mul_left (a := p - 1) (by lia))
   -- Nakayama's lemma drops the modulus `p`.
-  exact killsCokernel_of_p_pow_mem_liftIdeal (by grind)
+  exact killsCokernel_of_p_pow_mem_liftIdeal (by simpa using h_mem i)
 
 /-- Let the Kummer chart `k` be unramified (`k.E = k.z + p` and `k.e = 1`) and `p ≥ 5`. If at every
 letter `j` all elements of `S.jumpSet j`, the jump set of the lattice Y of `S`, are at most
@@ -1251,7 +1251,7 @@ lemma exists_p_pow_mul_z_pow_mem_liftIdeal_and_le {S : PairingSide O} {r a ω J 
   have hp : (1 : ℝ) < p := mod_cast (Fact.out : p.Prime).one_lt
   have hp_sub : (0 : ℝ) < p - 1 := sub_pos.2 hp
   induction J generalizing i with
-  | zero => exact ⟨0, a, by grind, by simp, by simp [div_nonneg, hp_sub.le]⟩
+  | zero => exact ⟨0, a, by simpa using ha_mem i, by simp, by simp [div_nonneg, hp_sub.le]⟩
   | succ J ih =>
     -- Come back to `k.letterFrob i` from the `J` letters after it, then to `i` by one more step.
     have h_later : ∀ t ∈ Finset.Icc 1 J, ∀ u ∈ S.jumpSet ((k.letterFrob ^ t) (k.letterFrob i)),
@@ -1263,7 +1263,7 @@ lemma exists_p_pow_mul_z_pow_mem_liftIdeal_and_le {S : PairingSide O} {r a ω J 
       p_pow_mul_z_pow_div_mem_liftIdeal h_first h_mem, by linarith, ?_⟩
     calc (((n + ω) / p : ℕ) : ℝ) ≤ (n + ω) / p := mod_cast Nat.cast_div_le
       _ ≤ (a / p ^ J + ω / (p - 1) + ω) / p := by gcongr
-      _ = a / p ^ (J + 1) + ω / (p - 1) := by grind
+      _ = a / p ^ (J + 1) + ω / (p - 1) := by field
 
 /-- Let the jump sets `S.jumpSet j` be bounded by `ω` at every letter `j` and by `ω'` at the `J`
 letters `(k.letterFrob ^ t) i = i ^ p ^ t` with `1 ≤ t ≤ J`, and let `8 e ≤ p ^ (J + 1)` for the
@@ -1291,8 +1291,8 @@ lemma killsCokernel_zero_of_jumps_le {S : PairingSide O} {ω ω' J κ : ℕ} {i 
   have h_cost : c + n + padicValNat p n.factorial ≤ κ :=
     add_add_padicValNat_factorial_le hc_le hn_le ha_le h_ram hκ
   have h_removed : (p : Ainf) ^ κ * k.z.val ^ 0 ∈ S.liftIdeal (p ^ (κ + 1)) 0 i :=
-    p_pow_mul_z_pow_mem_liftIdeal_of_le n.zero_le h_mem (by lia)
-  exact killsCokernel_of_p_pow_mem_liftIdeal (by grind)
+    p_pow_mul_z_pow_mem_liftIdeal_of_le n.zero_le h_mem (by omega)
+  exact killsCokernel_of_p_pow_mem_liftIdeal (by simpa using h_removed)
 
 end PairingSide
 

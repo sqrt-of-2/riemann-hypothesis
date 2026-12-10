@@ -238,7 +238,7 @@ lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι �
   refine ⟨π * y', by simp only [ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
   have h_eval : (g i).eval (π * y') = c i * (q i).eval y' :=
     calc (g i).eval (π * y') = ((g i).comp (C π * X)).eval y' := by simp
-      _ = c i * (q i).eval y' := by simp_all
+      _ = c i * (q i).eval y' := by rw [h_eq, eval_mul, eval_C]
   rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 (hy' i), add_zero, hc,
     gaussVal_zero_comp_C_mul_X hπ]
 
@@ -281,7 +281,7 @@ lemma gaussVal_X_sub_C (α : intQpBar ℓ) :
     calc min (ellVal α.val) (ρ : ℝ≥0) ≤ min (ellVal y.val) (ellVal α.val) :=
           (min_comm _ _).trans_le (min_le_min_right _ hy)
       _ ≤ ellVal (y - α).val := min_ellVal_le_ellVal_sub y α
-      _ = gaussVal ρ (X - C α) := by simp_all
+      _ = gaussVal ρ (X - C α) := by rw [← h_eq, eval_sub, eval_X, eval_C]
 
 /-- For a prime `ℓ`, a radius `ρ ≥ 0` and a multiset `R` of integral elements (elements of the
 valuation ring `intQpBar ℓ` of ℚ̄_ℓ), the Gauss valuation `gaussVal ρ` of `∏ (Y - α)` is
@@ -335,7 +335,7 @@ lemma exists_eq_mul_prod_roots :
       g = q * (g.roots.map fun α : intQpBar ℓ ↦ X - C α).prod ∧
       ∀ y : intQpBar ℓ, ellVal (q.eval y).val = gaussVal 0 g := by
   obtain ⟨q, h_eq, -, hq⟩ := g.exists_prod_multiset_X_sub_C_mul
-  refine ⟨q, by grind, fun y ↦ ?_⟩
+  refine ⟨q, by rw [mul_comm, h_eq], fun y ↦ ?_⟩
   obtain ⟨z, -, hz⟩ := exists_ellVal_eval_eq_gaussVal 0 q
   have h_prod : gaussVal 0 (g.roots.map fun α ↦ X - C α).prod = 0 := by
     simp [gaussVal_prod_X_sub_C, min_eq_right zero_le]
@@ -365,7 +365,7 @@ lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar �
   obtain ⟨hj_pos, hj_le⟩ := hj
   let g : (intQpBar ℓ)[X] := (X + C 1) ^ j - C (1 + x)
   have hg : g.IsMonicOfDegree j := by
-    simpa [g] using ((isMonicOfDegree_X_add_one 1).pow j).sub (q := C (1 + x)) (by grind)
+    simpa [g] using ((isMonicOfDegree_X_add_one 1).pow j).sub (q := C (1 + x)) (by simpa)
   have h_splits : g.Splits := TauCeti.IsAbsolutelyIntegrallyClosed.splits hg.monic
   have h_card : g.roots.card = j := h_splits.natDegree_eq_card_roots.symm.trans hg.natDegree_eq
   have h_prod : -x = (g.roots.map fun α ↦ -α).prod := by
@@ -395,7 +395,7 @@ lemma le_ellVal_geom_sum (hρ : ρ ≤ 1) {α : intQpBar ℓ} (hα : (ρ : ℝ�
     set β : intQpBar ℓ := α ^ ℓ ^ h
     have h_dvd : α - 1 ∣ ∑ i ∈ range ℓ, (β ^ i - 1) :=
       dvd_sum fun i _ ↦ (sub_one_dvd_pow_sub_one α _).trans (sub_one_dvd_pow_sub_one β i)
-    have hℓ : (ρ : ℝ≥0) ≤ ellVal (ℓ : intQpBar ℓ).val := by simp_all
+    have hℓ : (ρ : ℝ≥0) ≤ ellVal (ℓ : intQpBar ℓ).val := by simpa [ellVal_ell] using hρ
     rw [show ∑ i ∈ range ℓ, β ^ i = ∑ i ∈ range ℓ, (β ^ i - 1) + ℓ by simp]
     exact (le_min (hα.trans (dvd_iff_ellVal_le.1 h_dvd)) hℓ).trans (min_ellVal_le_ellVal_add _ _)
   induction n with

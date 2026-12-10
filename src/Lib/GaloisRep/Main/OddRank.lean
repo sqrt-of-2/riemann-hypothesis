@@ -210,7 +210,7 @@ lemma IsWeakBaseChange.attached_comp_stepKerInclusion
   have hP_eq : P' u = P x.place := by
     rw [hP', hP,
       show t' = t from funext fun j ↦ smul_left_injective ℂ he'.1 ((ht' j).symm.trans (ht j))]
-  simp_all
+  exact hP_eq ▸ h_close (stepKerInclusion χ s) rfl
 
 /-- Let `χ` be a continuous `ℚ/ℤ`-valued character of `Gal(Ω/E)`, and let
 `L = New.QZChar.stepField χ` be the field cut out by `g ↦ χ g + χ (gᶜ)`. Let `f'` on `L` be a weak
@@ -463,7 +463,7 @@ lemma New.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ]
   -- `R g = ρ₀ (g * σ g)` is a homomorphism that extends `ρ₀`.
   choose σ σ_mem mul_σ_mem using h_gen K I_subset
   have ρ₀_kills (y : N₀) (hy : y.val ∈ K) : ρ₀ y = 1 := by
-    have h1y : (1 : N 0).val * y.val ∈ N₀ := by simp
+    have h1y : (1 : N 0).val * y.val ∈ N₀ := by rw [OneMemClass.coe_one, one_mul]; exact y.prop
     have h := h_conj 0 1 y hy h1y
     have h_sub : (⟨(1 : N 0).val * y.val, h1y⟩ : N₀) = y := Subtype.ext (one_mul y.val)
     rw [h_sub, (ρ 0).map_one, mul_one, mul_inv_cancel] at h
@@ -548,7 +548,7 @@ private lemma New.GaloisRep.exists_quadraticStep_rep {ℓ : ℕ} [ThePrime ℓ] 
   · -- The clause at `w` descends from the step, where the decomposition group fixes the field.
     intro R' hR' f_sph_w A hA
     obtain ⟨u, hu, h_below⟩ := hA.exists_above (L := stepField χ)
-    exact h_bc.isCompatibleAt_of_attached hr hF he hR' (by simp) hA
+    exact h_bc.isCompatibleAt_of_attached hr hF he hR' (by simp [Set.conjClosure]) hA
       (h_quad.inertiaGroup_le_ker_inf hA hwN)
       (h_quad.decompGroup_le_ker_inf_of_isSplit hA hwN)
       h_below (h_sph hA hwN hu h_below f_sph_w)
@@ -598,7 +598,7 @@ lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso 
     have hs' := hs.conj c
     have hfx : f ∈ sphericalAt (rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)) x :=
       levelSpace_le_sphericalAt (not_mem_S x hx)
-        (not_mem_S (star x) fun h ↦ hx (by simp_all)) hf_level
+        (not_mem_S (star x) fun h ↦ hx (by rwa [mem_star_place, star_natCast] at h)) hf_level
     have hℓ : ↑ℓ ∉ x.asIdeal := fun hℓ ↦ hx (mem_of_dvd _ (dvd_mul_right ℓ _).natCast hℓ)
     have hx_dvd : ↑(n (T + m)) ∈ x.asIdeal := n_mem (T + m) x (by lia)
     exact ⟨(h_quad (T + m)).inertiaGroup_le_ker_inf hA' hx_dvd hs',

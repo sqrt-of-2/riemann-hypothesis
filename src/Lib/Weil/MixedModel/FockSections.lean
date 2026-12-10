@@ -146,7 +146,7 @@ vector. -/
 lemma MixedModel.isSchwartzVector_slice (a : p → ℂ) {v : fockSpace ε'} (hv : IsSchwartzVector v) :
     IsSchwartzVector (h.slice a v) := fun N ↦ by
   obtain ⟨C, hC, h_le⟩ := h.exists_fockMoment_slice_le N 0
-  have h_bound : fockMoment N (h.slice a v) ≤ C * fockMoment N v := by grind
+  have h_bound : fockMoment N (h.slice a v) ≤ C * fockMoment N v := by simpa using h_le a v
   exact ne_top_of_le_ne_top (mul_ne_top hC (hv N)) h_bound
 
 end MixedFockModel
@@ -280,7 +280,7 @@ lemma exists_norm_fourier_coherent_le {d : EuclideanSpace ℂ p → ℂ} (d_smoo
       gcongr
       simp [ρ]
     _ = (ρ⁻¹ ^ 2 * (1 + ‖b‖)) ^ M * ‖f‖ * ρ ^ m := by simp [m, field, pow_add, pow_mul, mul_pow]
-    _ ≤ C * (D / ρ ^ m) * ρ ^ m := by simp_all
+    _ ≤ C * (D / ρ ^ m) * ρ ^ m := by gcongr
     _ = _ := by simp [D, field]
 
 /-- For `d` continuous of compact support, `A` continuous, `c : ℂ` and `y : ι → ℂ`, evaluating at
@@ -397,7 +397,7 @@ private lemma realHeisenberg_β_eq_fourierChar (x : p → ℂ) (b : EuclideanSpa
   simp [realHeisenberg, PiLp.inner_apply, -neg_mul, dotProduct, mul_sum, sum_mul,
     ← sum_sub_distrib, -mul_re, re_eq_add_conj]
   simp only [Finset.sum_div]
-  grind
+  exact congrArg _ (sum_congr rfl fun i _ ↦ by ring)
 
 /-- Let `h` be a mixed model for signatures `ε'` on `ι'` and `ε` on `ι` over `ℂ ^ p`, and let `G`
 be a continuous integrable function on `ℂ ^ p` with values in the large Fock space `fockSpace ε'`.

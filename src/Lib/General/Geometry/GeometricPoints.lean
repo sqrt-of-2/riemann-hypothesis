@@ -245,7 +245,7 @@ instance {k : Type} [Field k] [IsAlgClosed k] (A : Over (Spec ⟨k⟩)) [hA : Is
       h_fix.symm.subset mem_irreducibleComponent
     have h_transl : (0 : P) ≫ translation (G.index • x) = x ≫ (G.index • 𝟙 A) := by
       simp [comp_add, comp_nsmul]
-    simp_all
+    exact hx (by rwa [h_transl] at h_mem)
   have : IrreducibleSpace A.left :=
     (irreducibleSpace_def _).mpr (h_univ.subst isIrreducible_irreducibleComponent)
   exact isIntegral_of_irreducibleSpace_of_isReduced _

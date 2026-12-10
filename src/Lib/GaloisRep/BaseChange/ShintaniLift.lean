@@ -239,7 +239,7 @@ lemma exists_mk_reduceGL_pow_eq_mk_reduceGL_twistedNorm {σ : Gal(E'/E)} (hσ_u 
     have h_reduce : reduceGL ⟨(twistedNorm (galoisGf σ) (m + 1) a).atPlace u, h_int⟩ =
         reduceGL ⟨a.atPlace u, ha⟩ * (reduceGL ⟨N, hN_int⟩).map φ := by
       rw [← hσN_reduce, ← map_mul]
-      simp_all
+      exact congrArg reduceGL (Subtype.ext h_succ)
     refine ⟨h_int, ?_⟩
     rw [pow_succ', h_pow, h_reduce, pow_succ', SemidirectProduct.mul_def]
     rfl

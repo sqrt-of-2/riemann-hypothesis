@@ -436,7 +436,7 @@ private lemma exists_eq_add_mul_and_sub_derivative_mem {P : StandardEtalePair R}
   obtain ⟨k, hk⟩ := (p.map coeff).binomExpansion (ψ X) (-t)
   simp only [show ψ X + -t = w (root P.f) by simp [hX], eval_w, derivative_map, eval_ψ] at hk
   refine ⟨ψ (derivative p) - k * t, ?_, ?_⟩
-  · grind
+  · linear_combination -hk
   · simpa using m.neg_mem (m.mul_mem_left k ht)
 
 /-- Near the prime `m` of the test ring, the pair `(w, ψ)` lies in `rootPairs P`: `w` is a root of

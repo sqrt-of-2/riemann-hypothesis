@@ -410,7 +410,7 @@ lemma BdR.smul_algebraMap_padicAlgCl (g : Gp p) (x : PadicAlgCl p) : g • (x : 
     smul_algebraMap_eq_algebraMap_smul g (x : BdRPlus)
   have hσ_plus : (σ x : BdRPlus) = g • (x : BdRPlus) := coe_inj.mp (hσ.trans h_tower)
   have hσ_eq : σ x = g x := by simpa using congrArg thetaBdR hσ_plus
-  simp_all
+  rw [← hσ, hσ_eq]
 
 /-- An element of `A_inf` that divides `μ` becomes a unit in `B = B⁺[1/μ]`. -/
 private lemma isUnit_coe_Bmax_of_dvd_mu {a : Ainf} (ha : a ∣ mu) : IsUnit (a : Bmax (p := p)) := by

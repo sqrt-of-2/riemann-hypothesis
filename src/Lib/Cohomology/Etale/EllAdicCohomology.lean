@@ -124,7 +124,7 @@ def ellAdicCohom.galoisAction (X : Over (Spec R)) (n : ℕ) :
   MonoidHom.comp
     { toFun (g : Ω ≃ₐ[R] Ω) :=
         ellAdicPull n (freeAb.map (mapOnTests (baseChangeTransition _ (CommRingCat.ofHom g)
-          (by ext r; simp))))
+          (by ext r; exact g.commutes r))))
       map_one' := congr($((ellAdicCohom R Ω n).map_id (Opposite.op X)).hom)
       map_mul' g g' := LinearMap.ext fun x ↦ by
         let tr (h : Ω ≃ₐ[R] Ω) :

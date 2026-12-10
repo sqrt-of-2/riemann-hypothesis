@@ -80,9 +80,9 @@ lemma l2_opNorm_le_pow_four {l : ℕ} {M : ℝ} (hl : l ≤ M) {A : Matrix (Fin 
   have hl0 : 0 ≤ (l : ℝ) := Nat.cast_nonneg l
   have hM0 : 0 ≤ M := hl0.trans hl
   calc ‖A‖ ≤ (card (Fin l) : ℝ) * card (Fin l) * M ^ 2 := l2_opNorm_le_of_apply hA
-    _ = (l : ℝ) * l * M ^ 2 := by simp
+    _ = (l : ℝ) * l * M ^ 2 := by rw [card_fin]
     _ ≤ M * M * M ^ 2 := mul_le_mul_of_nonneg_right (mul_le_mul hl hl hl0 hM0) (sq_nonneg M)
-    _ = M ^ 4 := by grind
+    _ = M ^ 4 := by rw [← sq, ← pow_add]
 
 private lemma norm_det_le_of_entry_bound {l : ℕ} {M : ℝ} (hl : l ≤ M) {A : Matrix (Fin l) (Fin l) ℂ}
     (hA : ∀ a b, ‖A a b‖ ≤ M ^ 2) : ‖A.det‖ ≤ (M ^ 4) ^ l := by
@@ -364,7 +364,7 @@ lemma New.norm_le_of_besselLength_gramSection_mul_le {M R : ℝ}
   -- coefficients.
   have hM : 1 ≤ M := by linarith
   have hnM : 𝔰.n ≤ M := (Nat.cast_succ 𝔰.ϱ).trans_le (by linarith)
-  have hMR : M ≤ R := (le_self_pow₀ hM (by simp)).trans h_pow_le
+  have hMR : M ≤ R := (le_self_pow₀ hM (by dsimp only [Shape.n]; omega)).trans h_pow_le
   have hZ_mem : Z ∈ 𝔰.openCell :=
     mem_openCell_iff.2 (h_disc.trans_lt' (inv_pos.2 (one_pos.trans_le hM)))
   have hR : 1 ≤ R := hM.trans hMR
@@ -462,7 +462,7 @@ lemma New.le_pow_div_gramDiscReal {ρ : ℝ} (hZ : 0 < gramDiscReal Z)
   calc ρ * gramDiscReal Z ≤ ρ * ρ ^ (8 * 𝔰.n) :=
         mul_le_mul_of_nonneg_left (gramDiscReal_le_pow hZ hρ_n hZρ) (zero_le_one.trans hρ_one)
     _ = ρ ^ (8 * 𝔰.n + 1) := (pow_succ' ρ _).symm
-    _ ≤ ρ ^ (9 * 𝔰.n) := pow_le_pow_right₀ hρ_one (by simp)
+    _ ≤ ρ ^ (9 * 𝔰.n) := pow_le_pow_right₀ hρ_one (by dsimp only [Shape.n]; omega)
 
 /-- Let `W = X.besselFn .full` be the Bessel function of a Bessel system `X` before its cut, with
 values in `ℂ^I`, `I = X.Index`; the scale `B` and the rate of decay `f` of `X` do not enter the
@@ -854,9 +854,9 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {M : ℝ}
   have hM_one : 1 ≤ M := one_le_two.trans hM_two
   set M₀ : ℝ := M ^ (9 * 𝔰.n) with hM₀_def
   set P : ℝ := (M₀ ^ 5) ^ 𝔰.n with hP_def
-  have hM₀ : M ≤ M₀ := le_self_pow₀ hM_one (by simp)
+  have hM₀ : M ≤ M₀ := le_self_pow₀ hM_one (by dsimp only [Shape.n]; omega)
   have h_le_pow : M₀ ≤ M₀ ^ 5 := le_self_pow₀ (hM_one.trans hM₀) (by norm_num)
-  have h_pow_le : M₀ ^ 5 ≤ P := le_self_pow₀ (by linarith) (by simp)
+  have h_pow_le : M₀ ^ 5 ≤ P := le_self_pow₀ (by linarith) (by dsimp only [Shape.n]; omega)
   have hP_one : 1 ≤ P := hM_one.trans (hM₀.trans (h_le_pow.trans h_pow_le))
   obtain ⟨A, Ω, h_tube⟩ := exists_tube (𝔰 := 𝔰) (T := M₀ ^ 5) (by linarith)
   have hA_norm : ∀ y ∈ A, ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ P ^ 20 := fun y hy ↦
@@ -886,7 +886,7 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {M : ℝ}
   · -- the contraction: the sizes stay bounded by `P` near `Z`, so Schur's bound applies
     have hΩA (v : besselU0) (hv : v ∈ Ω) : (v : 𝔰.G₁) ∈ A := by
       have h := h_tube.mul_mem v hv 1 (norm_one.trans_le (by linarith))
-      simp_all
+      rwa [mul_one] at h
     have hBP : B ^ 5 ≤ P :=
       (pow_le_pow_left₀ (by linarith [Nat.cast_nonneg (α := ℝ) 𝔰.r]) (hBM.trans hM₀) 5).trans
         h_pow_le

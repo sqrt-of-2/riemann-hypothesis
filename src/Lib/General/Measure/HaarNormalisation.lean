@@ -8,7 +8,7 @@ import Lib.Adelic.Hecke.Basic
 import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
 
 /-!
-# Integrals over subgroups and Gaussian normalisation of volumes
+# Uniqueness of Haar measure, integrals over subgroups and Gaussian normalisation of volumes
 
 The file treats two topics of measure theory. Integrals over compact or open subgroups are computed
 by translation invariance, orthogonality of characters and reduction to finite sums. A normalisation
@@ -59,10 +59,10 @@ lemma setIntegral_char (hM : IsOpen (M : Set V)) {χ : V → ℂ}
   · simp [setIntegral_congr_fun hM.measurableSet h_triv, Set.univ_inter]
   · -- Translating by `m ∈ M` multiplies the integral by `χ m` and leaves it unchanged,
     -- and some `χ m` is not `1`.
-    obtain ⟨m, hm, hm_ne⟩ : ∃ m ∈ M, χ m ≠ 1 := by grind
+    obtain ⟨m, hm, hm_ne⟩ : ∃ m ∈ M, χ m ≠ 1 := by simpa using h_triv
     have h_mul : χ m * ∫ x : V in M, χ x ∂ν = ∫ x : V in M, χ x ∂ν := by
       simp only [← integral_const_mul, ← h_add, setIntegral_add_left_eq_self_of_mem χ hm]
-    grind
+    exact eq_zero_of_mul_eq_self_left hm_ne h_mul
 
 /-- Let `M` be a compact and `L` an open subgroup of `V`, and `ν` a left-invariant measure that is
 finite on compact sets. If `F` is constant on the cosets of `L ∩ M` in `M`, its integral over `M` is

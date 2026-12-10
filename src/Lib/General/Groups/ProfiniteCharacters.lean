@@ -212,7 +212,7 @@ lemma exists_apply_ne_zero_of_notMem_ker [NonarchimedeanGroup G] (f : G →* C) 
   have h_cont : Continuous ψ := ψ.continuous_of_isOpen_ker (isOpen_mono h_le V.isOpen)
   let χ : QZChar G := ⟨fun g ↦ (ψ g).toAdd, continuous_toAdd.comp h_cont, by simp⟩
   have χ_apply (g : G) : χ.val g = u (.ofMul (π (f g))) := rfl
-  exact ⟨χ, fun g hg ↦ by simp [χ_apply, mem_ker.1 hg], by simp_all⟩
+  exact ⟨χ, fun g hg ↦ by simp [χ_apply, mem_ker.1 hg], by rwa [χ_apply]⟩
 
 variable [IsTopologicalGroup G]
 
@@ -280,7 +280,7 @@ lemma exists_eval_eq (t : QZChar G →+ QZ) : ∃ g : G, ∀ χ : QZChar G, χ.v
   have h_nonempty : (⋂ χ : QZChar G, {g : G | χ.val g = t χ}).Nonempty :=
     CompactSpace.iInter_nonempty (fun χ ↦ isClosed_eq (continuous_val χ) continuous_const)
       fun S ↦ by simpa [Set.Nonempty] using exists_eval_eq_on_finset t S
-  simp_all
+  simpa [Set.Nonempty] using h_nonempty
 
 variable [TotallyDisconnectedSpace G]
 
@@ -322,7 +322,7 @@ lemma abelianization_ext {g g' : TopologicalAbelianization G}
   -- The abelianisation is the quotient by a closed subgroup, so its trivial subgroup is closed.
   refine eq_of_div_eq_one (mem_bot.1
     (mem_of_forall_abelianLift isClosed_singleton (g / g') fun χ _ ↦ ?_))
-  simp_all
+  rw [map_div, h_lift χ, div_self']
 
 /-- The existence part of Pontryagin duality for a profinite group `G`: if `s` maps a group `X`
 homomorphically to the additive maps from the characters of `G` to `ℚ/ℤ`, then some homomorphism

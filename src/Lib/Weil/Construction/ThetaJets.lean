@@ -224,9 +224,9 @@ lemma entireTheta_translate_finiteImage (V : Space E n ε)
     -- inner products of `y` and `r`.
     simp [IsStd.signs_eq_one (V := V), hB, realHeisenberg, realVac, signMatrix, ← exp_add,
       ← exp_sub, ← exp_neg, dotProduct_add, add_dotProduct, fieldEq]
-    grind
+    ring_nf
   rw [thetaShift_apply, entireTheta, entireTheta, h_translate, h_period]
-  grind
+  linear_combination -(f ((adelicSum E ε).equiv (y, z))) * h_exp
 
 /-! ### The product formula -/
 

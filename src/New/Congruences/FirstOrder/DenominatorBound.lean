@@ -209,7 +209,7 @@ lemma invAvatar_eq_one_of_mem_inertiaAbove {P : Parameters} {D : Data P} {ℓ : 
     rintro (h_mem | h_mem_star)
     · grind
     · obtain ⟨-, -, -, h_notMem : star (star v) ∉ badPlaces D ℓ⟩ := h_aux (star v) h_mem_star
-      simp_all
+      exact h_notMem (by rwa [star_star])
   exact h_anti.eq_one_of_mem_inertiaAbove γ ⟨v, h_off, h_inertia⟩
 
 /-- Let `ϑ` be an auxiliary twist of ramification at most `ram` and `B` base data whose systems, the
@@ -424,7 +424,7 @@ lemma exists_det_one_sub_ne_zero {ℓ : ℕ} [ThePrime ℓ] {Y G n : Type} [Fint
   have h_value (x : Y) :
       algebraMap EllAdicIntegers (PadicAlgCl ℓ) (value x) = (1 - u x (elt x)).det := rfl
   refine ⟨elt, value, h_value, fun x h_zero ↦ h_elt x ?_⟩
-  grind
+  rw [← h_value, h_zero, map_zero]
 
 /-- Let `u x g` be matrices over `ℚ̄_ℓ` with integral characteristic polynomials, `x` in a finite
 type. There are finitely many elements `elt k` and nonzero elements `value k` of the valuation ring
@@ -668,7 +668,7 @@ lemma exists_heckePolyOnForms_eq_zero {r n : Type} [Fintype r] [DecidableEq r] [
   have h_eval : heckePolyEval n w t (O.liftHeckeRoot w) = 0 := by
     rw [h_poly, IsRoot.def, eval_heckePoly w t h_root_ne] at h_root
     rw [DescentPair.liftHeckeRoot]
-    simp_all
+    exact (mul_eq_zero.1 h_root).resolve_left (pow_ne_zero _ h_root_ne)
   rw [O.heckePolyOnForms_eq_smul hw hS (hasHeckePolynomial_of_heckeSplit h_fix ht), h_eval,
     zero_smul]
 
@@ -796,7 +796,7 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {ϑ : D.Twist} {r n : 
       apply h_ne
       rw [← typeProjection_eq_self_of_mem_range hc', ← mul_apply_eq_comp, h_orth,
         LinearMap.zero_apply]
-    simp_all
+    exact hc'
   · -- Otherwise the line of `v` has no nonzero isotypic form, so it lies in the kernel.
     by_contra h_none
     obtain ⟨z, hz, -⟩ := hv.exists_hasLiftHeckePolynomial
@@ -810,7 +810,7 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {ϑ : D.Twist} {r n : 
       rw [map_smul] at hy_mem hy_ne
       obtain ⟨ha, hv_ne⟩ := smul_ne_zero_iff.1 hy_ne
       exact absurd ⟨x, (smul_mem_iff _ ha).1 hy_mem, hv_ne⟩ h_none
-    simp_all
+    exact h_ne (h_line (mem_span_singleton_self v))
 
 /-- Let `v` be a lift generator (`IsLiftGenerator`): a form in `Z`, of a type forming a lift setting
 for `ϑ` whose forms all lie in the image of `E`, that lifts Hecke eigenvalues with a main summand
@@ -850,7 +850,7 @@ lemma span_isLiftGenerator_mem_invtSubmodule_heckePolyOnForms {ϑ : D.Twist} {r 
       (O.heckePolyOnForms (w := w) hw hw_off ξ).invtSubmodule := by
   refine span_mem_invtSubmodule_heckePolyOnForms (fun y hy ↦ ?_) w hw hw_off ξ
   obtain ⟨z, hz, -⟩ := IsLiftGenerator.exists_hasLiftHeckePolynomial hy
-  grind
+  exact ⟨z, hz⟩
 
 /-- For every tuple `c` of types, the action `typeProjection O c` on forms of the idempotent of `c`
 preserves the span of the lift generators (`IsLiftGenerator`): the forms in `Z`, of a type
@@ -1036,7 +1036,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
     have h_ne : typeProjection O c v₀ ≠ 0 :=
       (typeProjection_eq_self_of_mem_range hv₀c).trans_ne hv₀_ne
     obtain ⟨-, h_system⟩ := (hv₀.typeProjection_eq_zero_or_mem_range c).resolve_left h_ne
-    grind
+    exact h_system
   choose x₀ hx₀ using h_system
   have : Nonempty n := card_pos_iff.1 O.rank_lt.pos
   choose _ B h_base h_int h_col h_quad using exists_baseLevel hc hϑ.1
@@ -1067,7 +1067,7 @@ lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {
       refine smul_left_injective ℂ hx₀.ne_zero (hμ.symm.trans ?_)
       simp [G, diagOp_toSmoothForm_typeProjection s (sys hv₀c hx₀) hv₀c hx₀, smul_smul]
     rw [h_eq, map_mul, map_pow, map_natCast, RingEquiv.apply_symm_apply]
-    grind
+    exact h_val (sys hv₀c hx₀) rfl
   -- The component of type `c` of the projection of `y` is supported on `𝓧`.
   have h_supp (s' : B.Eigensystem L → PadicAlgCl ℓ)
       (hs' : ∀ x : B.Eigensystem L, x.val ∈ 𝓧 → s' x = 0) : G s' (Z.starProjection y) = 0 :=
@@ -1221,7 +1221,7 @@ theorem exists_operator_det_clearingBound {P : Parameters} {D : Data P} {ℓ : �
     have h_val (μ : ℂ) (hμ : Λ.HasEigenvalue μ) :
         ellVal ((D.chosenGroupOrder : PadicAlgCl ℓ) * ιℓ μ) ≤ card r * clearingBound D ℓ := by
       grw [ellVal_mul_le, ellVal_natCast (NeZero.ne _), h_eig μ hμ, add_comm]
-      grind
+      exact h_budget
     calc exp (-(finrank ℂ Z * (card r * (clearingBound D ℓ * log ℓ))))
         = exp (-(finrank ℂ Z * (((card r * clearingBound D ℓ : NNReal) : ℝ) * log ℓ))) := by
           push_cast

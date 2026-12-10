@@ -386,7 +386,7 @@ lemma exists_eq_finFrameVector (y : n → 𝔸f E) :
   have h_section (v : (p ⊕ p) ⊕ n₀ → 𝔸f E) :
       A (D.finFrameVector g t (v ∘ .inl ∘ .inr) (v ∘ .inr) (v ∘ .inl ∘ .inl)) = v := by
     rw [mulVecLin_apply, adjoint_mulVec_finFrameVector]
-    grind
+    ext ((i | i) | i) <;> rfl
   have h_bij : Function.Bijective A :=
     OrzechProperty.bijective_of_surjective_of_finrank_le A (fun v ↦ ⟨_, h_section v⟩)
       (by simp +arith [D.card_eq])

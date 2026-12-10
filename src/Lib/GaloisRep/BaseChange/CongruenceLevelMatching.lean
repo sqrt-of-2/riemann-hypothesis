@@ -127,14 +127,14 @@ lemma New.star_smul_sub_one_mul_one_add_smul_eq_neg {R n : Type} [CommRing R] [S
   -- Expand with `γᴴ = γ⁻¹`, using `a * v * v = v` and `star v = v`.
   have hgg : γ.val.valᴴ * γ.val.val = 1 := by
     rw [← inv_val_eq_conjTranspose, ← Units.val_mul, ← Subgroup.coe_mul, inv_mul_cancel]
-    simp
-  have hvav : v * (a * v) = v := by grind
+    rfl
+  have hvav : v * (a * v) = v := by rw [← mul_assoc, mul_comm v a, hav]
   change (v • (γ.val.val - 1))ᴴ * (1 + a • v • (γ.val.val - 1)) = -(v • (γ.val.val - 1))
   rw [conjTranspose_smul, conjTranspose_sub, conjTranspose_one, hv_star, smul_smul,
     mul_add, mul_one, smul_mul_smul_comm, hvav, ← smul_add, sub_mul, mul_sub, one_mul, mul_one,
     hgg, ← smul_neg]
   congr 1
-  grind
+  abel
 
 /-- The two support conditions of `New.IsMatchingPair` for the indicator functions of a subgroup
 `L` of `G`. Let `Nm : G → G` map `L` into itself, and let `γ ∈ L` imply `a ∈ L`. Then the
@@ -192,7 +192,7 @@ lemma New.exists_twisted_root_of_smul_sub_one {O R n : Type} [CommRing O] [CommR
     rw [← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, map_mul, map_add, map_one, map_neg]
     simp only [RingHom.mapMatrix_apply]
     rw [conjTranspose_map _ hι, map_smul' (hf := map_mul ι), hY]
-    exact star_smul_sub_one_mul_one_add_smul_eq_neg (a := ι m) (by simp_all) hv_star g
+    exact star_smul_sub_one_mul_one_add_smul_eq_neg (a := ι m) (by rw [hmv, huv]) hv_star g
   obtain ⟨y, z, z', h_roots⟩ := exists_isTwistedRoot_of_charpoly_eq hO hτ_tame hc h_unit hτ hm_star
     hm_tame.left rfl
     (charpoly_map_eq_self_of_smul_sub_one h_inj hιτ hσv hY hP) le_rfl h_rel hY_unit
@@ -229,10 +229,10 @@ lemma New.exists_det_one_add_smul_aeval_eq_of_smul_sub_one {O R n k : Type} [Com
   obtain ⟨w', hw'⟩ := h_det z'
   -- Take determinants in `(1 + m z') (1 + m z) = 1` at `v • (B - 1)`.
   have h_prod_eval : (1 + m • aeval (v • (B - 1)) z') * (1 + m • aeval (v • (B - 1)) z) = 1 := by
-    simp_all
+    simpa only [map_mul, map_add, map_one, map_smul] using h_prod
   have h_inv : (1 + ι (M * w')) * (1 + ι (M * w)) = 1 := by
     rw [← hw, ← hw', ← Matrix.det_mul, h_prod_eval, Matrix.det_one]
-  grind
+  exact ⟨w, w', mul_eq_one_symm h_inv, hw⟩
 
 /-- The root for one characteristic polynomial in
 `New.cocyclesSplit_and_isMatchingPair_of_congruence`, in its setting, with `u` and `v` `star`-fixed,
@@ -281,13 +281,13 @@ lemma New.exists_isNormRoot_and_mem_of_mem {O R n : Type} [CommRing O] [CommRing
       exists_det_one_add_smul_aeval_eq_of_smul_sub_one h_closed hm_eq (hY g hg) hB (h_at hB).left
     have h_q_eval : aeval B (q (1 + m • z)) = 1 + m • aeval (v • (B - 1)) z := by
       simp [q, ι, AlgHom.map_smul_of_tower, aeval_comp, aeval_map_algebraMap]
-    have h_det_eq : (aeval B (q (1 + m • z))).det = 1 + ι (M * w) := by simp_all
+    have h_det_eq : (aeval B (q (1 + m • z))).det = 1 + ι (M * w) := by rw [h_q_eval, h_det]
     exact ⟨_, hD _ _ h_inv, h_det_eq.symm⟩
   · -- `B' = v • (γ - 1)` satisfies `star B' * (1 + m • B') = -B'`.
     have hB :
         star (v • (γ.val.val - 1)) * (1 + m • v • (γ.val.val - 1)) = -(v • (γ.val.val - 1)) := by
       simpa only [algebraMap_smul, ι] using
-        star_smul_sub_one_mul_one_add_smul_eq_neg (a := ι m) (by simp_all) hv_star γ
+        star_smul_sub_one_mul_one_add_smul_eq_neg (a := ι m) (by rw [hmv, huv]) hv_star γ
     -- `q` commutes with taking norms, as `σ` fixes `v`
     have hq (r : O[X]) : q (r.map τ) = (q r).map σ := by
       simp [q, hσv, Polynomial.map_map, show ι.comp τ = σ.comp ι from RingHom.ext hιτ, map_comp]
@@ -594,7 +594,7 @@ lemma IsStepUnramifiedPlace.of_star {u : FinPlace E'}
     refine ⟨τ, fun h_inertia ↦ hτ fun x ↦ ?_⟩
     have h_comm : τ • star x = star (τ • x) := RingOfIntegers.ext (map_star_CM τ.toRingHom _)
     have h_mem : τ • star x - star x ∈ u.asIdeal := h_inertia (star x)
-    simp_all
+    simpa [h_comm] using h_mem
   · -- For the norm `z` of a local unit `y`, `μ` kills `z * star z`, and `star z` is the norm of a
     -- local unit at `star u`, which `μ` kills too.
     intro y hy
@@ -605,7 +605,7 @@ lemma IsStepUnramifiedPlace.of_star {u : FinPlace E'}
       rw [← units_map_adeleNorm_star, star_locIdele, adeleNorm_locIdele]
       exact h_unram.apply_localNorm_eq_one _ (by simpa using hy)
     have h_norm : z = locIdele (u.below E) (localNorm E u y) := adeleNorm_locIdele u y
-    simp_all
+    rwa [map_mul, h_star, mul_one, h_norm] at h_sign
 
 /-- The finite adele that is `1` at the places of `A` and `x` at the others. -/
 noncomputable def adeleOneOn {F : Type} [Field F] [NumberField F] (A : Set (FinPlace F))
@@ -831,8 +831,8 @@ lemma isMatchingLevel_congruenceLevel {m : Ô E'} {k : 𝔸f E'} (hmk : m * k = 
   let e : Ô E' := ⟨idem (placesAbove E' S), idem_mem_Ô _⟩
   have he_fixed : intAdeleMap σ e = e := Subtype.ext adeleMap_idem_placesAbove
   have he_star : star e = e := Subtype.ext <| (star_idem _).trans <|
-    congrArg idem (Set.ext fun _ ↦ by simp)
-  have hem_star : star (e * m) = e * m := by simp_all
+    congrArg idem (Set.ext fun _ ↦ by rw [Set.mem_preimage]; exact star_mem_placesAbove)
+  have hem_star : star (e * m) = e * m := by rw [star_mul', he_star, hm_star]
   have hem_mul_ek : (e * m).val * (e * k) = e := by
     rw [MulMemClass.coe_mul, mul_mul_mul_comm]
     change idem _ * idem _ * (m.val * k) = _
@@ -898,7 +898,7 @@ lemma comap_localLevel_congruenceLevel_le {H : Subgroup (Gf E n)} {m : Ô E'} {k
     simpa only [atPlace_sub_one_apply] using (mem_congruenceLevel.1 (h_at u)).right i j
   have h_eq : (baseChangeGf g : Gf E' n).val.val - (m : 𝔸f E') • Y = 1 := by
     rw [smul_smul, hmk, one_smul, sub_sub_self]
-  grind
+  exact h_mem_of_congr Y hY_int g hg_int h_eq
 
 /-- If the place `u` of `E'` divides the integer `C`, then for every integral adele `e` and every
 natural number `N`, the valuation at `u` of `e u * (N * C)` is less than `1`. -/
@@ -1043,7 +1043,7 @@ lemma exists_isBaseChangeLevel {H : Subgroup (Gf E n)} (hH : H.IsOpen) :
   obtain ⟨S₀, hS₀_good, hS₀_le⟩ := exists_inf_trivialOn_le hH
   let A : Set (FinPlace E') := placesAbove E' {w | IsStepUnramifiedAt E' μ w ∧ w ∉ conjClosure S₀}
   have hA_unram (u : FinPlace E') (hu : u ∈ A) : IsStepUnramifiedPlace μ u :=
-    isStepUnramifiedPlace_of_mem_placesAbove (by simp_all) hu
+    isStepUnramifiedPlace_of_mem_placesAbove (by exact fun w hw ↦ hw.left) hu
   have hA_off (u : FinPlace E') (hu : u ∈ A) : u.below E ∉ (S₀ : Set (FinPlace E)) := by
     rcases hu with ⟨-, h_notMem⟩ | ⟨-, h_notMem⟩ <;> simp_all
   -- Both congruence conditions hold at `x = N * C` for a suitable `N ≠ 0`.

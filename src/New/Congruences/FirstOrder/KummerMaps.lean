@@ -64,7 +64,7 @@ lemma primeBelowPlus_star (w : FinPlace E) : primeBelowPlus (star w) = primeBelo
   have h_star : star (algebraMap _ (𝓞 E) x) = algebraMap _ (𝓞 E) x :=
     Subtype.ext (mem_maximalRealSubfield_iff_star_eq.1 (x : maximalRealSubfield E).property)
   change algebraMap _ (𝓞 E) x ∈ (star w).asIdeal ↔ algebraMap _ (𝓞 E) x ∈ w.asIdeal
-  simp_all
+  rw [mem_star_place, h_star]
 
 /-- The prime of `F` below the place of a Frobenius datum `x` has the same norm `q` as that place.
 -/
@@ -133,7 +133,7 @@ lemma exists_toGalPlus_eq_ite (σ : Gal(Ω/maximalRealSubfield E)) :
     ∃ g : Gal(Ω/E), toGalPlus E g = if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E := by
   rw [← MonoidHom.mem_range]
   split_ifs with hσ
-  · simp_all
+  · exact hσ
   · rw [mul_mem_iff_of_index_two index_range_toGalPlus]
     exact iff_of_false hσ (notMem_range_toGalPlus isComplexConj_conjPlus)
 
@@ -493,7 +493,7 @@ theorem IsKummerMap.hasKummerType {ν e : ℕ} {I : Type} [Finite I] {x : I → 
     {hx : ∀ i : I, IsNuSplitPlace ν (x i)} {T : Finset (FinPlace (maximalRealSubfield E))}
     {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : IsKummerMap e hx T ψ) : HasKummerType ν e ψ := by
   obtain ⟨y, (hy : (kummerSetting e hx).IsRelation T y), hyψ⟩ := hψ
-  have h_val (g : Gal(Ω/E)) : ofZMod (ℓ ^ ν) (ψ g) = y (toGalPlus E g) 1 := by simp_all
+  have h_val (g : Gal(Ω/E)) : ofZMod (ℓ ^ ν) (ψ g) = y (toGalPlus E g) 1 := by rw [hyψ, one_mul]
   -- Conjugation by `g ∈ G_F` multiplies `ψ` by `cyc(g) cyc⁺(g) ^ e`.
   have h_conj (g : Gal(Ω/maximalRealSubfield E)) {a : Gal(Ω/E)}
       (ha : cyclotomicCharMod Ω (ℓ ^ ν) a = 1) : y (g * toGalPlus E a * g⁻¹) 1 =
@@ -630,7 +630,7 @@ lemma primeBelowPlus_mem_of_mem_conjClosure {J : Type} {w : J → FrobeniusDatum
       ∃ j : J, (w j).place = star t := by
     simpa [placesDividing] using ht
   · exact .inl (by simpa [placesDividing] using hℓ)
-  · grind
+  · exact .inr ⟨j, by simp [hj]⟩
   · exact .inr ⟨j, by simp [hj, primeBelowPlus_star]⟩
 
 /-- Let `x` and `w` be finite families of `ν`-split places and `T` a finite set of primes of `F`
@@ -712,7 +712,7 @@ lemma exists_isTameGeneratorFor_toGalPlus (m : ℕ) [NeZero m] (w : FrobeniusDat
   have h_place := w.isPlaceOver.isPlaceOver_below (K := maximalRealSubfield E)
   obtain ⟨δ, hδ⟩ := exists_isTameGeneratorFor Gal(Ω/maximalRealSubfield E) m h_place
   obtain ⟨γ, rfl⟩ := inertiaGroup_le_range_toGalPlus _ h_place hδ.1
-  grind
+  exact ⟨γ, hδ⟩
 
 /-- The `ZMod (ℓ ^ ν)`-module structure on `Unit → O / ℓ ^ ν` induced by `ℓ ^ ν`-torsion. -/
 private abbrev zmodQuotSpanModule (ν : ℕ) (O : CoeffRing ℓ) :
@@ -775,7 +775,7 @@ theorem IsKummerMap.nsmul_apply_tameGenerator_eq_zero {ν e : ℕ} {I : Type} [F
   choose γ hγ using fun i : J ↦ exists_isTameGeneratorFor_toGalPlus (ℓ ^ ν) (w i)
   have h_term : (ψ (w j).frob).val • 2 • z (γ j) = 0 := by
     rw [← hψ.sum_eq_zero hT hw w_inj w_notMem hγ hz h_frob, Fintype.sum_eq_single j]
-    simp_all
+    exact fun i hi ↦ by simp [h_zero i hi]
   obtain ⟨m, hm⟩ : ∃ m : ℕ, z (w j).isPlaceOver.tameGenerator = m • z (γ j) :=
     exists_apply_eq_nsmul_of_mem_evenClasses (hw j).1 (hγ j) (w j).isPlaceOver.tameGenerator.2 hz
   -- The values of `z` form a module over `ℤ/ℓ^ν`, in which `n = 2 ψ(φ_j) a`.
@@ -909,7 +909,7 @@ theorem exists_card_lt_finrank_kummerReductions {ν : ℕ} (hν : 0 < ν) (e : �
       toGalPlus_mem_cyclotomicKerPlus_iff.2
         ((cyclotomicPlusMod_apply ν g).symm.trans (cyclotomicPlusMod_eq_one ν hg))
     rw [toGalPlus_ofGalPlus] at h_mem
-    grind
+    split at h_mem <;> simp [h_mem]
   have h_torsion : Nat.card {a : tateTwistPlus ℓ E ν e // ℓ • a = 0} = ℓ :=
     (IsAddCyclic.card_nsmulAddMonoidHom_ker (ZMod (ℓ ^ ν)) ℓ).trans
       (by simp [Nat.gcd_eq_right hℓ_dvd])
@@ -923,7 +923,7 @@ theorem exists_card_lt_finrank_kummerReductions {ν : ℕ} (hν : 0 < ν) (e : �
     card_le_card_of_injOn (fun i ↦ primeBelowPlus (x i).place)
       (by simp [D, kummerSetting, mem_familyPrimes, (hx _).1]) x_inj.injOn
   have h_pow : ℓ ^ (card I + 1) ≤ ℓ ^ Module.finrank (ZMod ℓ) (kummerReductions e hx T) := calc
-    _ ≤ ℓ ^ (#{u ∈ D.localPrimes | ↑ℓ ∉ u.1} + 1) := Nat.pow_le_pow_right NeZero.one_le (by simp_all)
+    _ ≤ ℓ ^ (#{u ∈ D.localPrimes | ↑ℓ ∉ u.1} + 1) := Nat.pow_le_pow_right NeZero.one_le (by gcongr)
     _ ≤ Nat.card (D.reductions ℓ T) := h_count
     _ ≤ Nat.card (kummerReductions e hx T) := card_reductions_le e hx T
     _ = _ := have := finite_kummerReductions e hx T

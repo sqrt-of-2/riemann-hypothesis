@@ -285,7 +285,7 @@ lemma hasConjugateGrowth_of_isHomogeneous {ι : Type*} [Fintype ι] {Q : MvPolyn
   have hΩ : 0 < P.bigOmega D.towerExp := bigOmega_pos
   have coord_le (i : ι) : ‖σ (z i)‖ ^ 2 ≤ (exp R * D.M ^ 4) ^ 2 := calc
     _ ≤ ∑ j, ‖σ (z j)‖ ^ 2 := single_le_sum (f := fun j ↦ ‖σ (z j)‖ ^ 2) (by simp) (mem_univ i)
-    _ ≤ R * (‖σ (D.M ^ 2 * P.d)‖ ^ 2 / P.bigOmega D.towerExp * (2 * d + 2)) := by grind
+    _ ≤ R * (‖σ (D.M ^ 2 * P.d)‖ ^ 2 / P.bigOmega D.towerExp * (2 * d + 2)) := by rwa [mul_comm R]
     _ ≤ (exp R * D.M ^ 4) ^ 2 := by
       rw [mul_pow]
       gcongr

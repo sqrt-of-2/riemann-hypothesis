@@ -368,7 +368,7 @@ lemma IsLine.of_acyclic {Y : TimesBNat C ⥤ Type 1} {ψ : C ⥤ C'} {A : C} {E 
       Surjective fun z : F'.obj E ↦ F'.map g z - z := h_koszul
   refine isBijective_reprBy_iff.mpr ⟨⟨fun y y' hy ↦ ?_, fun φ ↦ ?_⟩, fun n ↦ ?_⟩
   · -- Injective: pulled back along `S.g`, the section of `y` is `r (F'.map i y)`.
-    exact h_inj (hr_bij.injective (by grind))
+    exact h_inj (hr_bij.injective (by rw [← hq, ← hq, hy]))
   · -- A section `φ` on `Y` pulls back to some `r z` that `S.f` kills, so `z` is fixed by `g`.
     obtain ⟨z, hz⟩ : ∃ z : F'.obj E, r z = S.g ≫ φ := hr_bij.surjective (S.g ≫ φ)
     have hz_fixed : F'.map g z - z = 0 :=
@@ -492,11 +492,11 @@ def periodicSeq : Subalgebra R (ℕ → R) where
 @[local simp]
 def periodicSeq.shift : periodicSeq R →ₐ[OFlat] periodicSeq R where
   toFun f := ⟨f.val ∘ Nat.succ, f.property.mono (by grind [Periodic])⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-  commutes' _ := Subtype.ext rfl
+  map_one' := by aesop
+  map_mul' := by aesop
+  map_zero' := by aesop
+  map_add' := by aesop
+  commutes' := by aesop
 
 open periodicSeq Multiplicative NeZero NNRat IsCell Submonoid Equiv MonoidalCategory
 
@@ -646,7 +646,7 @@ lemma periodicSeq.existsUnique_hom (f : R →+* D) (s : D → E) (ζ r u : Multi
         (x t).val (a (N (x t))) = (x t).val (a m) ∧ (ζ ^ a m * r) t = u t :=
       ((h_lim (x t)).and (h_large t)).exists
     change s (f ((x t).val (a (N (x t))))) = u t
-    grind
+    rw [h_eq, hx, h_exp]
   · rintro ψ ⟨rfl, hψ⟩
     ext y
     -- `ψ` is evaluation at one index `k` on both `y` and `x (q (N y))`; the latter pins `k` down
@@ -723,7 +723,7 @@ private lemma untilt_map_eq_mul_of_forall {c D : PadicTest}
         PreTilt.map p ev_j (ϕ (algebraMap c.TiltRing (periodicSeq c.TiltRing) (y.val k)))) :
       (ϕ y).untilt j = (baseOfHom ϕ).toRingHom (y.val k).untilt j := by
     simpa [ev_j, PreTilt.untilt_natural, ← preTiltMap_baseOfHom_apply] using congrArg untilt hy
-  simp_all
+  rw [Pi.mul_apply, h_at_k w (hk 0), h_at_k w' (hk 1), hw, map_mul, Pi.mul_apply]
 
 /-- The character `a ↦ (ε ^ a)^♯` of `ℚ≥0` valued in the ring of a `p`-adic test `c`. -/
 private def epsChar (c : PadicTest) : Multiplicative ℚ≥0 →* c.ProdRing :=

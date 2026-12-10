@@ -232,7 +232,7 @@ lemma isOpen_of_forall_pow_mem {n : ℕ} (hn : n ≠ 0) {T : Subgroup (LocField 
   refine Subgroup.isOpen_mono ?_
     (TauCeti.isOpen_range_powMonoidHom (K := LocField w) (Nat.cast_ne_zero.mpr hn))
   rintro _ ⟨y, rfl⟩
-  simp_all
+  exact h_pow y
 
 /-- Every homomorphism from `K_w^×` to the topological abelianisation of a profinite group `Γ`
 (compact, totally disconnected) is continuous. -/
@@ -523,7 +523,7 @@ lemma isNormCompatible (ψ : Γ →* Γ') (j : Ω →+* Ω)
     refine (IsGaloisGroup.faithful k).eq_of_smul_eq_smul fun x ↦ j.injective (i.injective ?_)
     have h_w : i (j (ψ g • x)) = g • i (j x) := (congrArg i (hψ g x)).trans (emb_w.equivariant g _)
     have h_u : i (j ((φ g : Γ') • x)) = φ g • i (j x) := emb_u.equivariant (φ g) x
-    simp_all
+    rw [h_w, h_u, hφ]
   refine ⟨fun {y g} hy ↦ ?_, fun {χ x} hχ hx ↦ ?_⟩
   · -- the symbol of the norm, computed in `ℚ̄_p`
     simp_rw [ψ_eq]
@@ -607,7 +607,7 @@ lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val =
   -- `ψ` Frobenii, so `x` has symbol `ψ⁻¹ * φ`, which lies in inertia.
   obtain ⟨φ, hφ, φ_art⟩ := h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (v_uniformizer w)
   obtain ⟨ψ, hψ, ψ_art⟩ :=
-    h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (x := x * uniformizer w) (by simp_all)
+    h.exists_isFrob_localArtin_eq_inv (Γ := Γ) (x := x * uniformizer w) (by simpa)
   rw [map_mul, φ_art] at ψ_art
   exact ⟨ψ⁻¹ * φ, hψ.inv_mul_mem_inertiaGroup hφ, by simpa using eq_mul_of_mul_inv_eq ψ_art⟩
 
@@ -677,7 +677,7 @@ the image of `g` in the abelianised decomposition group of `A`. -/
 lemma exists_localArtin_eq_of_isFrob {g : Γ} (hg : IsFrob A w.q g⁻¹) :
     ∃ x : (LocField w)ˣ, v x.val = exp (-1) ∧
       localArtin Γ A w x = (⟨g, inv_mem_iff.mp hg.left⟩ : decompGroup Γ A) :=
-  h.exists_localArtin_eq_of_isFrob_pow (n := 1) (by simp_all)
+  h.exists_localArtin_eq_of_isFrob_pow (n := 1) (by rwa [pow_one])
 
 /-- Let `g⁻¹` stabilise `A` and act on residues as `x ↦ x ^ q`, where `q = w.q ^ n`. Then the class
 of `g` is the local Artin symbol of an element of `K_wˣ` of order `n`.
@@ -689,7 +689,7 @@ lemma exists_localArtin_eq {q : ℕ} {g : Γ} (hg : IsFrob A q g⁻¹) (n : ℕ)
     (hq : q = w.q ^ n := by simp) :
     ∃ x : (LocField w)ˣ, v x.val = exp (-(n : ℤ)) ∧
       localArtin Γ A w x = (⟨g, inv_mem_iff.mp hg.left⟩ : decompGroup Γ A) :=
-  h.exists_localArtin_eq_of_isFrob_pow (by simp_all)
+  h.exists_localArtin_eq_of_isFrob_pow (by rwa [← hq])
 
 /-- An unramified character on the local decomposition group reads the logarithmic
 valuation times its value on arithmetic Frobenius.
@@ -708,7 +708,7 @@ lemma abelianLift_localArtin_of_unramified (χ : QZChar (decompGroup Γ A))
   have killed : abelianLift χ (localArtin Γ A w (x * π ^ (v x.val).log)) = 1 := by
     rw [unit, abelianLift_mk, hχ t ht]
     -- The additive zero in ℚ/ℤ is one in its multiplicative notation.
-    simp
+    rfl
   change _ = (Multiplicative.ofAdd (χ.val φ)) ^ (v x.val).log
   simpa [symb, _root_.mul_inv_eq_one] using killed
 
@@ -727,7 +727,7 @@ lemma valuation_eq_of_localArtin_eq {x y : (LocField w)ˣ}
     have equal := (read x).symm.trans ((congrArg (abelianLift χ) eq).trans (read y))
     have e := Multiplicative.ofAdd.injective equal
     rw [show χ.val φ = f 1 from frob, ← map_zsmul, ← map_zsmul] at e
-    simp_all
+    simpa [zsmul_eq_mul] using sub_eq_zero.mpr e
   rw [← exp_log (v.ne_zero_iff.2 (Units.ne_zero x)), ← exp_log (v.ne_zero_iff.2 (Units.ne_zero y)),
     sub_eq_zero.mp same]
 
@@ -883,7 +883,7 @@ lemma _root_.New.IsLocalArtin.kummer_ratio_eq_of_localArtin_inv
   have h_ratios := DiscreteUnits.ext_iff.mp h_s.symm
   change ((unitsRep g (Additive.ofMul s)).toMul / s : Eˣ).val =
     ((unitsRep h (Additive.ofMul r)).toMul / r : Eˣ).val at h_ratios
-  simp_all
+  simpa only [Units.val_div_eq_div_val, DiscreteUnits.val_unitsRep, toMul_ofMul] using h_ratios
 
 omit h in
 /-- For a local Galois group `G` acting on `E` over `k` with valuation ring `B` and residue field

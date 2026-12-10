@@ -637,7 +637,7 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
   have h_fix_levi (r : Y'.besselGroup) :
       (stdSpace E X).Γ.FixesLeft fun x ↦ F (ι₀ x) r := fun γ hγ x ↦ by
     have h := h_fix_left r (ι₀ γ) (Y.inclX_mem_ratBessel hγ) (ι₀ x)
-    simp_all
+    rwa [← map_mul] at h
   -- for odd `s` the characters of `W` and of the kernel cancel on unipotent elements
   have h_unip (r : Y'.besselGroup) (n : G E ε) (hn : n ∈ Y.unipotent) (x : G E 1) :
       F (⟨n, Y.unipotent_le_besselGroup hn⟩ * ι₀ x) r = F (ι₀ x) r := by
@@ -815,7 +815,7 @@ lemma integral_unfoldStageOn (ϑ : D.TameChar)
 of `Y_{2i} ⊕ Y_{2i+2}` and an index `b` of `Y_{2i+1}` whose grades have positive difference, built
 from the instances for sums, products and subtypes. -/
 noncomputable local instance instDecidableEqDoubleLiftSplitting (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
-    {X q : Type} {s : ℕ} [DecidableEq X] [DecidableEq q]
+    {X q : Type} {s : ℕ} [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s} :
     DecidableEq ({ i_1 : (D.Y (2 * i) ⊕ D.Y (2 * i + 2)) × D.Y (2 * i + 1) //
         0 < Sum.elim (D.gradingY (2 * i) hi.le).gradeOf Y.gradeOf i_1.1 -
@@ -1080,7 +1080,7 @@ lemma valued_twistIdele (w : FinPlace D.E) :
   have h_val : Valued.v ((twistIdele ϑ).val w) * Valued.v (D.chosenIdele.val w) =
       Valued.v (𝔪.generator.val w) := by
     rw [← h_mul, ← map_mul]
-    simp
+    rfl
   rw [valued_chosenIdele, valued_generator, h_mult, Nat.cast_add, neg_add, WithZero.exp_add,
     mul_comm, mul_right_inj' WithZero.exp_ne_zero] at h_val
   split_ifs at h_val ⊢ with hw <;> simp [h_val]
@@ -1162,7 +1162,7 @@ lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ +
       D.ideleA.val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
   have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).SpansLattice D.ideleA D.piNIdele
       (divStar D.ideleA ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
-    rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by grind]
+    rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by have := D.m_eq_two_mul_varrho_add_two; omega]
     exact D.spansLattice_gradingY j hj
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
     D.isSplitSquarefree_piNIdele rfl D.v_gradingY_genericConst_eq_ideleA_mul_star
@@ -1299,6 +1299,6 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
   have h_zero : unfoldStage ϑ t φ ξ y (2 * j + 1) (by lia) (D.gradingY (2 * j + 1 + 1) hk)
       (a, x) = 0 := by
     simpa [r₀] using unfoldStage_eq_zero_of_latticeSplitsAt ϑ t φ ξ y hφ j hk ⟨w, hw⟩ r₀⁻¹ a h_split
-  simp_all
+  exact absurd h_zero h_ne
 
 end New.Data

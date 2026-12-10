@@ -107,7 +107,7 @@ def integralAway (n : ℕ) : Subring ℂ where
   mul_mem' hx hy l _ hl ι := by
     simpa only [map_mul, norm_mul] using
       (mul_le_of_le_one_left (norm_nonneg _) (hx l hl ι)).trans (hy l hl ι)
-  one_mem' := by simp
+  one_mem' := by simp only [Set.mem_ofPred_eq, map_one, norm_one, le_refl, implies_true]
   add_mem' hx hy l _ hl ι := by
     grw [map_add, IsUltrametricDist.norm_add_le_max, hx l hl ι, hy l hl ι, max_self]
   zero_mem' := by simp
@@ -213,7 +213,7 @@ private lemma gluedGram_mulVec_apply [Fintype X] {K : Type*} [CommRing K] (p q :
     (gluedGram p q *ᵥ v) i = match i with
       | .inl (.inl x) => v (.inl (.inl x))
       | .inl (.inr _) => if h : Odd s then
-          q * v (.inl (.inr ())) - v (.inr ⟨s / 2, by grind⟩)
+          q * v (.inl (.inr ())) - v (.inr ⟨s / 2, by obtain ⟨k, rfl⟩ := h; omega⟩)
         else v (.inl (.inr ()))
       | .inr b => if b = b.rev then -v (.inl (.inr ())) - p * v (.inr b) else v (.inr b.rev) := by
   classical
@@ -223,7 +223,7 @@ private lemma gluedGram_mulVec_apply [Fintype X] {K : Type*} [CommRing K] (p q :
   · by_cases hs : Odd s
     · simp [hs, eq_rev_iff_of_odd hs, sub_eq_add_neg]
     · simp [hs, ne_rev_of_not_odd hs]
-  · have rev (c : Fin s) : b = c.rev ↔ c = b.rev := by grind
+  · have rev (c : Fin s) : b = c.rev ↔ c = b.rev := by rw [eq_comm, Fin.rev_eq_iff]
     by_cases h : b = b.rev
     · simp [rev, ← h, sub_eq_add_neg]
     · simp [rev, h]
@@ -237,7 +237,7 @@ lemma gluedGram_mul_eq_one [Fintype X] {K : Type*} [CommRing K] (p : K) :
   rcases i with (x | ⟨⟩) | b
   · simp only [gluedGram_mulVec_apply]
   · by_cases hs : Odd s
-    · let m : Fin s := ⟨s / 2, by grind⟩
+    · let m : Fin s := ⟨s / 2, by obtain ⟨k, rfl⟩ := hs; omega⟩
       have hm : m = m.rev := (eq_rev_iff_of_odd hs m).2 rfl
       simp only [gluedGram_mulVec_apply, dite_eq_left hs,
         show (⟨s / 2, _⟩ : Fin s) = m from rfl, hm.symm,
@@ -264,11 +264,11 @@ lemma isHermitian_map_gradedGram_natCast (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {S 
   -- The blocks are `1`, `0`, `0` and a symmetric matrix with entries fixed by `star`.
   rw [map_gradedGram, map_natCast]
   refine (isHermitian_one.fromBlocks (by simp) (.ext fun b c ↦ ?_)).submatrix e.symm
-  have h_rev : c = b.rev ↔ b = c.rev := by grind
+  have h_rev : c = b.rev ↔ b = c.rev := by rw [eq_comm, Fin.rev_eq_iff]
   have h_eq : c = b ↔ b = c := eq_comm
   change star (if c = b.rev then (if c = b then -(N : R) else 1) else 0) =
     if b = c.rev then (if b = c then -(N : R) else 1) else 0
-  simp [h_rev, h_eq, apply_ite star]
+  simp only [h_rev, h_eq, apply_ite star, star_neg, star_natCast, star_one, star_zero]
 
 variable [Fintype ι]
 
@@ -401,7 +401,7 @@ lemma gram_gradedLatticeBasis_eq_gluedGram
           calc star (u : R) * star (a⁻¹ : Rˣ).val * 1 * ((u : R) * star (a : R))
               = (star (u : R) * (u : R)) * star ((a : R) * (a⁻¹ : Rˣ).val) := by rw [star_mul]; ring
             _ = 1 := by rw [hu, a.mul_inv, star_one, mul_one]
-    · simp [hrev]
+    · simp only [hrev, ↓reduceIte, map_zero, mul_zero, zero_mul, ite_self]
   have h_basis : gradedLatticeBasis e a π u = reindex e e (fromBlocks T 0 Z D) := rfl
   have h_form : (gradedGram e (N : S)).map f = reindex e e (fromBlocks 1 0 0 G) := by
     simp [gradedGram, apply_ite f, map_one, map_zero, ← ext_iff, map_apply, reindex_equiv e,
@@ -640,7 +640,7 @@ lemma Seesaw.div_mem_integralAway (h_dvd : c ∣ d * q ^ k) : (d / c : ℂ) ∈ 
   have h_norm : ‖(d : ℂ_[l])‖ = ‖(c : ℂ_[l])‖ * ‖(m : ℂ_[l])‖ := by
     simpa [hl.norm_natCast_eq_one] using congrArg (fun a : ℕ ↦ ‖(a : ℂ_[l])‖) hm
   by_cases hc : c = 0
-  · simp [hc]
+  · simp only [hc, Nat.cast_zero, div_zero, map_zero, norm_zero, zero_le_one]
   · simp only [map_div₀, map_natCast, norm_div, h_norm, ne_eq, norm_eq_zero,
       Nat.cast_eq_zero, hc, not_false_eq_true, mul_div_cancel_left₀,
       IsUltrametricDist.norm_natCast_le_one]
@@ -731,7 +731,7 @@ lemma of_sum {s : Finset α} {c : α → ℂ} (hc : ∀ i ∈ s, (d : ℂ) * c i
     · simp only [indicator_apply, hx, ↓reduceDIte, hc]
     · simp only [indicator_apply, hx, ↓reduceDIte, mul_zero, zero_mem]
   · exact (sum_indicator_index (h := fun _ x ↦ ‖σ x‖) _
-      (fun _ _ ↦ by simp)).trans_le (hB hp σ)
+      (fun _ _ ↦ by rw [map_zero, norm_zero])).trans_le (hB hp σ)
   · exact (sum_indicator_index (h := fun _ a ↦ a • v _) _ (fun _ _ ↦ zero_smul ℂ _)).symm
 
 variable (v) in
@@ -752,8 +752,8 @@ lemma smul_single {c : ℂ} {x : α} (hx : x ∈ A) (hc_int : (d : ℂ) * c ∈ 
   · rwa [Finset.mem_singleton.1 (support_single_subset hy)]
   · by_cases hy : x = y
     · simp only [hy, single_eq_same, hc_int]
-    · simp [hy]
-  · simp_all
+    · simp only [ne_eq, hy, not_false_eq_true, single_eq_of_ne', mul_zero, zero_mem]
+  · simpa only [map_zero, norm_zero, sum_single_index] using hc_size
   · simp only [sum_single_index, zero_smul]
 
 /-- Each vector `v x` with `x ∈ A` is an admissible combination of size `1`, for any
@@ -801,7 +801,7 @@ lemma bind {v' : α' → Z} {e : ℕ} {C : ℝ} (hz : IsAdmissibleCombination v 
         T.sum_le_sum fun y _ ↦ by simpa [t] using norm_sum_le c.support fun x ↦ σ (c x * r x y)
       _ = ∑ x ∈ c.support, ‖σ (c x)‖ * ∑ y ∈ T, ‖σ (r x y)‖ := by
         simp only [T.sum_comm, Finset.mul_sum]
-      _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by simp_all
+      _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by grw [h_size x hx]
       _ ≤ C := by grw [← Finset.sum_mul, ← hB hp, ← hc.sum_norm_le hp σ, sum]
   · calc c.sum (fun x a ↦ a • v x)
       _ = ∑ x ∈ c.support, c x • linearCombination ℂ v' (r x) :=
@@ -833,7 +833,7 @@ lemma smul (hz : IsAdmissibleCombination v A n d p B z) {c : ℂ} (hc_int : c �
 lemma smul_of_eq_zero_or_isOfFinOrder (hz : IsAdmissibleCombination v A n d p B z) {ζ : ℂ}
     (hζ : ζ = 0 ∨ IsOfFinOrder ζ) : IsAdmissibleCombination v A n d p B (ζ • z) := by
   obtain rfl | hζ := hζ
-  · exact hz.smul (zero_mem _) (by simp)
+  · exact hz.smul (zero_mem _) (by simp only [map_zero, norm_zero, zero_le_one, implies_true])
   · -- Every ring homomorphism sends a root of unity to a root of unity, which has norm `1`.
     exact hz.smul (fun l _ _ ι ↦ (ι.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le)
       fun _ σ ↦ (σ.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le
@@ -889,7 +889,7 @@ lemma normUnit_smul {C : ℂ} (a : ℂ) (hd : d ≠ 0)
   let z₀ : Z := r.sum fun x c ↦ c • v x
   have h_comb : IsAdmissibleCombination v A n 1 p (d * B) ((d : ℂ) • z₀) := by
     refine ⟨d • r, ⟨fun x hx ↦ h_supp x (support_smul hx), fun x ↦ ?_, fun hp σ ↦ ?_⟩, ?_⟩
-    · simp_all
+    · simpa only [Nat.cast_one, coe_smul, Pi.smul_apply, nsmul_eq_mul, one_mul] using h_int x
     · simpa only [map_zero, norm_zero, implies_true, sum_smul_index', nsmul_eq_mul, map_mul,
         map_natCast, Complex.norm_mul, RCLike.norm_natCast, ← mul_sum, Nat.cast_pos, hd.pos,
         mul_le_mul_iff_right₀] using h_size hp σ
@@ -1075,7 +1075,7 @@ lemma star_idem_smul_mem_translations {q : ℕ} (𝔪 : Modulus E) {d : Ô E}
     simpa only [h_eq] using star_mem_Ô (mul_mem (idem_mem_Ô _) (mul_mem h_dq (z i).property))
   have h_unit : Valued.v ((q : 𝔸f E) w) = 1 :=
     by simpa only [finAdele_natCast_apply, map_natCast] using v_algebraMap_eq_one hw
-  calc Valued.v (t w) = Valued.v ((q : 𝔸f E) w * t w) := by simp_all
+  calc Valued.v (t w) = Valued.v ((q : 𝔸f E) w * t w) := by rw [map_mul, h_unit, one_mul]
     _ ≤ 1 := mem_Ô.1 h_int w
 
 section SchrodingerOp

@@ -483,7 +483,7 @@ lemma exists_pole_of_notMem_latticeMinus :
   simp only [hL.mem_latticeMinus_iff, hy_string, true_and, mem_Ô, not_forall, not_le] at hy_notMem
   obtain ⟨m, w, h_pole⟩ := hy_notMem
   have h_mem := mem_Ô.1 (hy_line m) w
-  have hm : m = m.rev := by_contra fun hm ↦ h_pole.not_ge (by grind)
+  have hm : m = m.rev := by_contra fun hm ↦ h_pole.not_ge (by simpa [hm] using h_mem)
   refine ⟨m, w, hm, by_contra fun hw ↦ h_pole.not_ge ?_, h_pole⟩
   simpa only [ite_eq_left hm, FiniteAdeleRing.mul_apply (algebraMap E (𝔸f E) N), map_mul,
     hπ.v_algebraMap, ite_eq_right hw, one_mul] using h_mem
@@ -494,7 +494,7 @@ projection to the span of the string of the lattice with basis `New.gradedLattic
 of the string is odd. -/
 lemma odd_of_notMem_latticeMinus : Odd s := by
   obtain ⟨m, -, hm, -⟩ := hL.exists_pole_of_notMem_latticeMinus hπ hy hy_notMem
-  grind
+  exact odd_of_eq_rev hm
 
 omit hL hy hy_notMem in
 /-- If `w` lies above the squarefree split element `N = π π̄`, `α` has a pole at `w`
@@ -545,8 +545,8 @@ lemma exists_place_generates_of_notMem_latticeMinus :
   · -- The middle index is unique.
     obtain rfl : b = m := eq_of_eq_rev hb hm
     simp [mul_comm c, ← h_quot, mul_sub, ← mul_assoc, idem_mul_self]
-  · exact mul_mem (idem_mem_Ô _) (sub_mem (by grind)
-      (mul_mem hc (by grind)))
+  · exact mul_mem (idem_mem_Ô _) (sub_mem (by simpa [hb] using hz_line b)
+      (mul_mem hc (by simpa [hb] using hy_line b)))
 
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
 projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`. If `y` is

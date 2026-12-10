@@ -122,7 +122,7 @@ theorem twoRho_lt_twoRho {l : n → ℤ} {a b : n} (hab : l a < l b) : twoRho l 
       ∑ j : n, ((if l j < l i then 1 else 0) - (if l i < l j then 1 else 0)) := by
     simp [twoRho, ← sum_boole, sum_sub_distrib]
   rw [h_sum, h_sum]
-  exact sum_lt_sum (fun j _ ↦ by grind) ⟨a, mem_univ a, by grind⟩
+  exact sum_lt_sum (fun j _ ↦ by split_ifs <;> lia) ⟨a, mem_univ a, by split_ifs <;> lia⟩
 
 /-- The integer vector with entries (l_i + 2ρ_i)/2 rounded down, ρ the half sum of roots
 positive for l; it is λ+ρ for a parameter l = 2λ. -/
@@ -351,7 +351,7 @@ theorem abs_lowestKType_le {L : ℕ} (hL : ∀ a : n, |l a| ≤ L) (a : n) :
   -- Twice `|Λ a|` is at most `|l a|` plus two terms `|twoRho l r a| ≤ n`.
   have h_ne : |twoRho l (fun a b : n ↦ ε a ≠ ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
   have h_eq : |twoRho l (fun a b : n ↦ ε a = ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
-  grind
+  grind [hL a]
 
 /-- A parameter of gap `h` is also a parameter of every smaller gap `h'`. -/
 theorem HCParam.HasGap.mono (h_le : h' ≤ h) : l.HasGap h' :=

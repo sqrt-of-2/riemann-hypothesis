@@ -207,7 +207,7 @@ lemma tableauWeight_add_eq_of_comulMatrix_mulVec_ne_zero
         (comulMatrix ℤ n κ κ' *ᵥ ζ) (i, i') =
       2 ^ w τ a * (comulMatrix ℤ n κ κ' *ᵥ ζ) (i, i') := by
     rw [← h_left, ← h_right, mulVec_mulVec, mulVec_mulVec, comulMatrix_equivariant]
-  simp_all
+  exact pow_right_injective₀ (by norm_num : (0 : ℤ) < 2) (by norm_num) (mul_right_cancel₀ h_ne h_eq)
 
 /-- Let `v` be an integral vector for `κ` whose nonzero coordinates `v i` lie at fillings `i` in
 which every row `(τ, a)` occurs at least `λ(τ, e τ a)` times, with `λ = New.diagramWeight`. Then
@@ -227,7 +227,7 @@ lemma eq_smul_weylEval_of_diagramWeight_le (e : ∀ τ : Φ, n τ ≃ Fin (rankA
     fun h_ne τ a ↦ h_wt i (by simp_all) τ a
   rw [fockPairing_toPoly_nablaBasis, ← toPoly_weylEval, fockPairing_toPoly_toPoly, mul_assoc]
     at h_form
-  simp_all
+  exact mul_left_cancel₀ (Int.cast_ne_zero.mpr hookNumber_pos.ne') h_form
 
 /-- Let the polynomial of the integral vector `ζ` for `β + α` be a multiple of the product of the
 kernel of `γ` at the row order `e` and the kernel of `κ'` at the row order `e'`. Suppose that for
@@ -551,7 +551,7 @@ private lemma exists_adjoint_mul_eq_smul_one
         (∏ τ : Φ, (g τ).det ^ κ' τ (rankAt n τ)) • (schur κ₀ g * (T * C)) := by
       rw [Matrix.mul_assoc T C, ← Matrix.mul_smul T, h_left, Matrix.smul_mul, Matrix.mul_assoc]
     exact smul_right_injective _ h_det h_smul
-  refine ⟨C, m, by simp_all, ?_⟩
+  refine ⟨C, m, by rwa [← hG, ← hG₀], ?_⟩
   rw [← hm, scalar_apply, smul_one_eq_diagonal]
 
 /-- If a real matrix `T` and its `weylGramOver`-adjoint `C` satisfy `T * C = m • 1`, then `C`

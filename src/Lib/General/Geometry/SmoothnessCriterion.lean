@@ -131,7 +131,7 @@ lemma New.Variety.isUnramifiedAt_of_span_differentials {R A B k : Type*} {ι : S
   obtain ⟨g, hg, h_ann⟩ := exists_algebraMap_ne_zero_and_smul_eq_zero h_fibre
   refine unramifiedLocus_eq_compl_support.superset fun hp ↦ hg ?_
   have h_mem := mem_support_iff_of_finite.mp hp (mem_annihilator.mpr h_ann)
-  simp_all
+  simpa [PrimeSpectrum.comap_asIdeal, PrimeSpectrum.asIdeal_bot, Ideal.mem_comap] using h_mem
 
 /-- An algebra that is standard smooth of relative dimension `0` over the polynomial ring in `d`
 variables over `R` is standard smooth of relative dimension `d` over `R`. -/
@@ -217,7 +217,7 @@ lemma New.Variety.eq_inl_comp_fst_of_formallyUnramified {A B K M : Type*} [CommR
     fun a ↦ TrivSqZeroExt.ext rfl (hθ a).symm⟩
   have θ_eq : θ₀ = ⟨θ, fun _ ↦ rfl⟩ :=
     FormallyUnramified.ext' _ ⟨2, kerIdeal_sq K M⟩ _ _ (fun y ↦ by simp [θ₀])
-  grind
+  exact congrArg AlgHom.toRingHom θ_eq.symm
 
 /-- Let `φ` be a holomorphic immersion at `b`, let `W` be an affine open and `f` a function on it
 such that `Γ(X, W)[1/f]` is formally unramified over `A`, and let `φ b` land in the locus where `f`
@@ -236,7 +236,7 @@ lemma New.Variety.eq_zero_of_fderiv_ofSection_eq_zero {A : Type*} [CommRing A] {
   obtain ⟨φ_hol, φ_immersive⟩ := h_imm
   obtain ⟨τ, hτ : IsJet φ b (applyₗ v) τ⟩ := φ_hol.exists_isJet (applyₗ v)
   suffices τ_const : τ = specMap (algebraMap ℂ (TrivSqZeroExt ℂ ℂ)) ≫ φ b from
-    φ_immersive v (by simp_all)
+    φ_immersive v (by rwa [τ_const] at hτ)
   obtain ⟨θ, rfl⟩ : ∃ θ : of (Away f) ⟶ of (TrivSqZeroExt ℂ ℂ),
       Spec.map θ ≫ specMap (algebraMap Γ(X, W) (Away f)) ≫ hW.fromSpec = τ :=
     landsIn_opensRange.1 (hτ.landsIn hb_f)
@@ -252,7 +252,7 @@ lemma New.Variety.eq_zero_of_fderiv_ofSection_eq_zero {A : Type*} [CommRing A] {
     hom_ext (eq_inl_comp_fst_of_formallyUnramified θ.hom θ_snd)
   rw [← hτ.fst_comp]
   conv_lhs => rw [θ_eq]
-  simp
+  simp [specMap, Spec.map_comp]
 
 /-- Let `Q` be a polynomial over a commutative semiring `R` embedded in `ℂ` by `u`, and `Z` a map
 from a complex Banach space `E` to `σ → ℂ` that is strictly differentiable with surjective
@@ -264,7 +264,7 @@ lemma New.Variety.eq_zero_of_eventually_eval_eq_zero {R σ E : Type*} [CommSemir
     (hQ : ∀ᶠ w : E in nhds b, MvPolynomial.eval (Z w) (Q.map u) = 0) : Q = 0 := by
   have poly_zero : ∀ y : σ → ℂ, MvPolynomial.eval y (Q.map u) = 0 :=
     eq_zero_of_submersion (.eval_mvPolynomial _) hZ hZ' hQ
-  exact MvPolynomial.map_injective _ hu (MvPolynomial.funext (by grind))
+  exact MvPolynomial.map_injective _ hu (MvPolynomial.funext (by simpa using poly_zero))
 
 /-- In an affine chart `W`, let `A = R[X₁, …, X_d]` act, let `u : R → ℂ` be injective, and let
 the function coming from each `P` in `A` have the value `P(Z w)` at `φ w` for `w` near `b`, with
@@ -479,7 +479,7 @@ lemma New.Variety.exists_landsIn_smoothOfRelativeDimension {d : ℕ} {X : Scheme
   -- On the chart, `s` and the arc are given by ring maps `ρ : R ⟶ B` and `α : B ⟶ V`.
   obtain ⟨ρ, hρ⟩ : ∃ ρ : R ⟶ B, Spec.map ρ = hW.fromSpec ≫ s := map_surjective _
   obtain ⟨α, rfl⟩ : ∃ α : B ⟶ of V, Spec.map α ≫ hW.fromSpec = arc :=
-    landsIn_opensRange.1 (by simp_all)
+    landsIn_opensRange.1 (by rwa [hW.opensRange_fromSpec])
   have finite_type : ρ.hom.FiniteType := by
     rw [← Spec_iff (P := @LocallyOfFiniteType), hρ]
     infer_instance
@@ -489,7 +489,7 @@ lemma New.Variety.exists_landsIn_smoothOfRelativeDimension {d : ℕ} {X : Scheme
     rw [← Spec.map_comp_assoc]
     rfl
   have cotangent_le : Module.finrank k (k ⊗[B] Ω[B⁄R]) ≤ d := finrank_cotangent_le s hW.fromSpec
-    hρ.symm (by grind)
+    hρ.symm (by simpa only [reassoc_of% t_eq, t_eq, Category.assoc] using h_tangent)
   -- So `B` is unramified there over `A = R[X₁, …, X_d]`, `X i ↦ z i`, and some `B[1/f]` through
   -- which the arc factors is a quotient of a standard étale `A`-algebra.
   obtain ⟨z, f, f_ne_zero, C, π, π_surj⟩ :=

@@ -6,7 +6,7 @@ import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates
 public import New.Spanning.Unfolding.Setup
 import Lib.Adelic.Adeles.SemilocalProducts
-public import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
+import Lib.General.NumberTheory.SUnitsAndClassNumber
 
 /-!
 # The box

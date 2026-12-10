@@ -138,7 +138,7 @@ lemma IsSchwartzVector.adjointDatum {y : PairFock E u s} (hy : IsSchwartzVector 
       simp [f, flipCoords, starCoordEquiv, nnNorm, Prod.map, abs_unit_intCast]
     refine eq_of_forall_ge_iff fun c ↦ ?_
     simp only [pi_nnNorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
-    grind
+    exact forall_congr' fun _ ↦ forall_comm
   have h_measure : MeasurePreserving f.realEquiv (normalizedVolume _) (normalizedVolume _) :=
     Heisenberg.IsVacuum.measurePreserving_equiv (realHeisenberg 1) (realHeisenberg 1)
       f.vac_realEquiv
@@ -252,7 +252,7 @@ lemma exists_mul_thetaSmall_adjointDatum_eq_mul_integral (U : Space E b u) (σ :
     exists_pairTheta_flip star_normNegOne_mul_self rfl U W (flipSpace U) 1
       (by simp [flipSpace, G.adeleMatrix_one, ← ext_iff]) (rankTwist 𝔠.character⁻¹ n)
   obtain ⟨a, ha, h_datum⟩ := exists_localDatum_adjointDatum_eq_smul W U σ 𝔠 y
-  refine ⟨a * d, by simp_all, fun Φ Ψ hΨ hΦΨ g ↦ ?_⟩
+  refine ⟨a * d, by rw [norm_mul, ha, hd, mul_one], fun Φ Ψ hΨ hΦΨ g ↦ ?_⟩
   obtain ⟨k, hk⟩ := h_even
   -- `G.neg` carries the integral over `[U(U⁻)]` to the one over `[U(U)]`; compare the characters.
   have h_neg (F : G E (-u) → ℂ) :
@@ -335,7 +335,7 @@ lemma exists_rowColExchangeIdentity_of_even_rank (U : Space E b u)
   obtain ⟨w, hw, hw_zero⟩ := exists_isSchwartzVector_realSlice_zero_eq A U hy
   have h_even₀ : 2 ∣ card ((Unit ⊕ Unit) ⊕ n₁) := by
     rw [A.card_eq]
-    grind
+    exact h_even.add (dvd_mul_right 2 _)
   let W₀ : Space E ((Unit ⊕ Unit) ⊕ n₁) (hyperbolicSigns Unit ⊕ᵥ s₁) := hyperbolicSum Unit X
   let σ' := (Equiv.sumAssoc b b ((Unit ⊕ Unit) ⊕ n₁)).symm
   obtain ⟨x, x', hx'_zero, h_top⟩ :=
@@ -398,7 +398,7 @@ lemma exchange_of_matches (U : Space E b u) (μ : InfinitePlace E → ℤ)
   refine ⟨C, v, hv, fun 𝔠 ↦ ?_⟩
   obtain ⟨c, hc, h_std_data⟩ := h_std 𝔠
   obtain ⟨d, hd, h_form⟩ := exists_mul_thetaSmall_adjointDatum_eq_mul_integral W U σ h_even 𝔠 y
-  refine ⟨c * d, by simp_all, fun Φ Ψ hΨ hΦΨ g ↦ ?_⟩
+  refine ⟨c * d, by rw [norm_mul, hd, mul_one, hc], fun Φ Ψ hΨ hΦΨ g ↦ ?_⟩
   obtain ⟨hΨ_mem, h_eq⟩ := thetaLarge_eq_smul_of_areMatched W V (flipSpace U) σ h_even hv
     hy.adjointDatum h_std_data hΨ hΦΨ
   -- In `thetaLarge` the second character enters as its inverse at `det g`.
@@ -699,8 +699,8 @@ lemma exists_thetaLarge_eq_mul_quotMeasure (hv : IsSchwartzVector v) :
     isSchwartzVector_vacVector (by simp [negCount_one_and_neg_one]) ⟨k, hm⟩ (by simp [h_planes])
   refine ⟨B, y, hy, fun 𝔠 ↦ ?_⟩
   obtain ⟨c, hc, h_exchange⟩ := h_all 𝔠
-  have h_rank : (card m - card m / 2 : ℤ) = k := by lia
-  refine ⟨c, by simp_all, fun g ↦ ?_⟩
+  have h_rank : (card m - card m / 2 : ℤ) = k := by omega
+  refine ⟨c, by rw [hc, h_rank], fun g ↦ ?_⟩
   let γ : AutChar E := rankTwist 𝔠.character⁻¹ m
   let f : 𝒮 (J.hom J) := localDatum J J y (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt
   have h_identity : thetaIntegral J J γ 1 f g = c * ∫ h, pairTheta Z J γ γ
@@ -742,7 +742,7 @@ lemma exists_quotMeasure_mul_eq_mul_integral_pairTheta {y : PairFock E (1 : m �
   obtain ⟨c, hc, h_exchange⟩ := h_all 𝔠
   have h_size :
       C * ‖c‖ ^ 2 = lValueProdInt 𝔠 (-k) * equalRankThetaRatio (hyperbolicSum Unit X) 𝔠 v := by
-    simp_all
+    simpa [hm] using hc
   refine ⟨c, h_size, fun g ↦ ?_⟩
   let γ : AutChar E := rankTwist 𝔠.character⁻¹ m
   let Φ : Matrix Empty m (LocProd 𝔠.ramifiedPlaces) → ℂ :=
@@ -823,7 +823,7 @@ lemma exists_equalRankThetaRatio_const_ne_zero (μ : InfinitePlace E → ℤ) {k
   have h_nonneg (𝔠 : SplitTameChar E μ) : 0 ≤ equalRankThetaRatio (hyperbolicSum Unit X) 𝔠 v :=
     div_nonneg (sq_nonneg _) (lValueProdInt_pos 𝔠 _).le
   refine ⟨v, hv, _, h_ne, fun 𝔠 ↦ (sq_eq_sq₀ (h_nonneg 𝔠) (h_nonneg 𝔠₀)).1 ?_⟩
-  simp_all
+  rw [h_sq, h_sq]
 
 /-- Let `Y` have even rank and let `A` be an adapted splitting `Y = W ⊕ H` with `H` a hyperbolic
 plane (its frames are orthonormal at the infinite and integral at the finite places). Let `Y₁` be
@@ -996,7 +996,7 @@ private lemma liftFn_eq_and_isLocallyConstant_liftIntegralFn {E : Type} [Field E
     by_cases h : ∀ i : n' × n, idem 𝔪.places * y i ∈ Ô E
     · rw [dite_eq_left h, dite_eq_left (h_int.1 h)]
       exact congrArg Φ (Matrix.ext fun i j ↦ (π_ev (y (i, j)) (h_int.1 h i j)).symm)
-    · grind
+    · rw [dite_eq_right h, dite_eq_right (mt h_int.2 h)]
   refine ⟨h_lift, ?_⟩
   classical
   have h_schwartz : IsSchwartzBruhat 𝔪.places (𝔪.liftFn (Φ ∘ vecToMatrix)) :=
@@ -1093,8 +1093,8 @@ lemma exchange_theorem (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t +
     { character := ν, tamePart := ψ, hasWeight := hν, ramifiedPlaces := 𝔪.places.toFinite.toFinset
       nonempty := 𝔪.places.toFinite.toFinset_nonempty.2 (Set.nonempty_coe_sort.1 h_ne)
       star_notMem := fun w hw hw' ↦ 𝔪.not_le_star w (h_places.le hw) (h_places.le hw')
-      ne_one_iff := by grind
-      weight_pos := fun w ↦ by grind }
+      ne_one_iff := by simpa using h_ram
+      weight_pos := fun w ↦ by linarith [hμ w] }
   obtain ⟨c, hc, h_exch⟩ := h_core 𝔠
   -- the size of `c`: the right side below is not zero, so neither `C` nor `c` is
   have hL : lValueProdInt 𝔠 e = lValueProd 𝔪.places ν e := by rw [lValueProdInt_natCast, h_places]
@@ -1112,7 +1112,7 @@ lemma exchange_theorem (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t +
         IsLocallyConstant Ψ' ∧ AreMatched SemilocalField.O σ 𝔠.semilocalChar Φ' Ψ' ∧
         (∀ x, modDatum W V 𝔪 Φ x = localDatum W V x Φ' 𝔠.readsAt) ∧
         ∀ v, modDatum V' W 𝔪 Ψ v = localDatum V' W v Ψ' 𝔠.readsAt :=
-    exists_areMatched_modDatum_eq W V V' σ 𝔪 𝔠 h_places (by grind)
+    exists_areMatched_modDatum_eq W V V' σ 𝔪 𝔠 h_places (by rwa [hχ] at h_matched)
   simpa only [hΦ, hΨ] using h_exch Φ' Ψ' h_locally_const h_matched'
 
 /-- Let `W`, `V`, `V'` have ranks `|n| = |b| + |a|` (split by `σ`), `|a| = |b| + 2e`, `|b|`. Let `W`

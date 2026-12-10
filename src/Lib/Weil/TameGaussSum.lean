@@ -75,7 +75,7 @@ lemma invOnUnits_uniformizer_mul_add {s : F} (hs : s ∈ O) (x : F) :
     calc
       _ = h.resChar (h.reduction (⟨(ϖ : Fˣ) * s, h_mem⟩ + ⟨x, hx⟩)) :=
         h_factor (⟨(ϖ : Fˣ) * s, h_mem⟩ + ⟨x, hx⟩)
-      _ = invOnUnits χ x := by grind
+      _ = invOnUnits χ x := by rw [map_add, h_zero, zero_add, ← h_factor]
   · -- Off `O` both sides vanish, since `ϖ * s + x` is not in `O` either.
     simp [invOnUnits, IsIntegralUnit, add_mem_cancel_left h_mem, hx]
 
@@ -136,7 +136,7 @@ structure IntegralFrame (F : Type*) [SemilocalField F] (m n p : Type) [Fintype m
 variable {F : Type _} [SemilocalField F] {m n p a : Type} [Fintype m] [DecidableEq m] [Fintype n]
 
 /-- Selecting rows of `M` and then multiplying by `N` selects the same rows of `M * N`. -/
-lemma submatrix_id_mul {c : Type*} (f : c → a) (M : Matrix a n F) (N : Matrix n p F) :
+@[simp] lemma submatrix_id_mul {c : Type*} (f : c → a) (M : Matrix a n F) (N : Matrix n p F) :
     M.submatrix f id * N = (M * N).submatrix f id := rfl
 
 variable [DecidableEq n] [Fintype p] [DecidableEq p]
@@ -229,7 +229,7 @@ lemma IntegralFrame.blockRelations (A : IntegralFrame F m n p) : A.BlockRelation
     fromRows_apply_inl, fromRows_apply_inr, forall_and] at hP hQ
   have hQP' (i j : p ⊕ n ⊕ p) :
       (fromRows A.dualK (fromRows A.dualI A.dualL) * fromCols A.K (fromCols A.I A.L)) i j =
-        (1 : Matrix (p ⊕ n ⊕ p) (p ⊕ n ⊕ p) F) i j := by simp_all
+        (1 : Matrix (p ⊕ n ⊕ p) (p ⊕ n ⊕ p) F) i j := by rw [hQP]
   simp only [Sum.forall, fromRows_mul, mul_fromCols, fromRows_apply_inl, fromRows_apply_inr,
     fromCols_apply_inl, fromCols_apply_inr, Matrix.one_apply, Sum.inl.injEq, Sum.inr.injEq,
     reduceCtorEq, ↓reduceIte, forall_and] at hQP'

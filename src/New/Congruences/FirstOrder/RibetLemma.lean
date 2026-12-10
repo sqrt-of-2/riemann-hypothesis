@@ -346,7 +346,7 @@ lemma exists_character_projector {r : Type} [Fintype r] [DecidableEq r] {t : ℕ
     simp [w, polyAction_single, hργ, smul_one_eq_diagonal]
   refine ⟨(MvPolynomial.C c : MvPolynomial J O) • w, fun e ↦ ?_, ?_⟩
   · rw [map_smul, h_char, smul_eq_mul, ← map_mul, hc, map_one]
-  · simp_all
+  · rw [map_smul, h_block, smul_zero]
 
 /-- Finitely many generators. Let `u x` (`x : Y`) be finitely many matrix representations of `G`
 over the discrete valuation ring `O`. There are a finite `s₀ ⊆ G` and vectors `z g` over `O` with
@@ -649,19 +649,19 @@ lemma exists_isCommonRibetElement_addVal_le [DVR O] [Fintype Y] [Fintype J] [Lin
     ⟨C_det_linearCombination_mem u h𝒥.X_mem h𝒥.charpoly_coeff_mem hz, fun ω x ↦ ?_,
       f, hf_mem, fun x i hi ↦ ?_, ?_⟩, ?_⟩
   · simp only [det_linearCombination_sub_one_eq_zero u blockEquiv hξ₀ (hu_block x), map_zero]
-  · grind
-  · simp_all
+  · rw [hf_coeff x i hi.le, ite_eq_right hi.ne', map_zero]
+  · rw [hf_coeff π _ le_rfl, ite_eq_left rfl]
   · -- Add up the valuations.
     have hD_eq : constantCoeff (D π) =
         (Matrix.comp _ _ r r O (B₀.map (polyActionAtZero J (ρ π)))).det := by
       simp [D, polyActionAtZero, det_apply']
-    have hD : addVal O (constantCoeff (D π)) ≤ b₀ := by simp_all
+    have hD : addVal O (constantCoeff (D π)) ≤ b₀ := by rwa [hD_eq]
     have hc₀ : addVal O c₀ = ∑ v, addVal O (eval 1 (o v)) + #s * addVal O C := by
       simp [c₀, addVal_prod]
     calc addVal O (constantCoeff (F π * ∏ e, R.multiplier e))
         = addVal O (constantCoeff (D π)) + (addVal O C + t * addVal O c₀) +
             addVal O (constantCoeff (∏ e, R.multiplier e)) := by
-          simp [F]
+          simp only [F, map_mul, MvPolynomial.constantCoeff_C, addVal_mul, addVal_pow, nsmul_eq_mul]
       _ ≤ b₀ + (addVal O C + t * addVal O c₀) +
             (∑ e, b e + (Fintype.card J + t * #s) * addVal O C) :=
           add_le_add (add_le_add hD le_rfl) R.addVal_constantCoeff_prod_le

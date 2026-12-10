@@ -297,7 +297,7 @@ lemma piPrime_mul_conj (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
     (hp : chiK d p ≠ 1) : piPrime d p * conj (piPrime d p) = primeNorm d p := by
   obtain ⟨rfl, h_zero⟩ | ⟨hd, h_one | h_neg_one⟩ := chiK_cases d p
   · simp [piPrime, primeNorm, ↓h_zero, Complex.ext_iff, Real.mul_self_sqrt p.cast_nonneg]
-  · simp_all
+  · exact absurd h_one hp
   · simp [piPrime, primeNorm, hd, h_neg_one, sq]
 
 /-- At `p = d`, the image of `π_p = √-d` in `ℂ_p` has square `-p`. -/

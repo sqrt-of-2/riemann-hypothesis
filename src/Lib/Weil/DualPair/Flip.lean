@@ -238,8 +238,8 @@ lemma exists_theta_flipCoords_map_eq_mul
   obtain ⟨z, hz, hθ⟩ :=
     (flipCoords hc ht).exists_theta_omega_map (V.hom W) (W.hom V') 1 h_ratVectors
   have hz_ne : z ≠ 0 := fun hz_zero ↦ by simp [hz_zero] at hz
-  refine ⟨z⁻¹, by simp_all, fun f ↦ ?_⟩
-  simp_all
+  refine ⟨z⁻¹, by rw [norm_inv, hz, inv_one], fun f ↦ ?_⟩
+  simpa [eq_inv_mul_iff_mul_eq₀ hz_ne] using (hθ f).symm
 
 /-- The adjoint moves a datum to the conjugate places. Let `A` be a set of finite places disjoint
 from its conjugate and `Ψ` a Schwartz–Bruhat function above `A`. Transport by `New.flipCoords`
@@ -263,7 +263,7 @@ lemma flipCoords_map_schrodingerOp {A : Set (FinPlace E)} (hA : A.IsConjDisjoint
   have h_conjClosure : (star ⁻¹' A).conjClosure = star ⁻¹' A.conjClosure := by
     simp [Set.conjClosure]
   refine map_schrodingerOp _ (h_idem A) (fun y ↦ ?_) hA hA_star
-  grind
+  rw [h_conjClosure, h_idem]
 
 /-- The adjoint followed by a change of point. Let V, W be spaces of ranks |a| and |n|, let V' be a
 space with the signs t′ = −t opposite to those of V, and let l in the group of V' satisfy
@@ -459,7 +459,7 @@ private lemma Modulus.exists_pairWeil_vacTranslate (V : Space E m (-t)) (a b : A
   split_ifs with hw
   · rw [𝔪.generator_apply_of_notMem (𝔪.not_le_star _ hw), map_one]
     ring
-  · simp
+  · rfl
 
 /-- Let c be a unit of Ô such that −c satisfies c̄c = −1 (the form in which the flip takes it), V a
 space of rank m with signs −t, and v an integral n × m matrix. The flip φ = `New.flipCoords` for

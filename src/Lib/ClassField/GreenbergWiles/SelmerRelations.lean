@@ -519,7 +519,7 @@ lemma card_relations_ge {m : ℕ} [NeZero m] [Finite M]
           (Nat.card (selmerZ1 M S A L ∅) * Nat.card M ^ (#S + card (InfinitePlace K)))
       ≤ ann * (Nat.card Z * Nat.card M ^ (#S + card (InfinitePlace K))) := by
         rw [← mul_assoc, ← mul_assoc, perp]
-        simp_all
+        gcongr
     _ ≤ ann * (Nat.card M ^ (card ι + 1) * loc) := by gcongr
     _ = Nat.card M ^ card ι * (ann * Nat.card M * loc) := by ring
 

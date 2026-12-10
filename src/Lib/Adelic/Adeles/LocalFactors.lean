@@ -260,7 +260,7 @@ instance New.isAdelic_Ô {E : Type*} [Field E] [NumberField E] [NumberField.IsCM
     refine ⟨algebraMap E (𝔸f E) i, coe_mem_Ô i, algebraMap E (𝔸f E) τ, coe_mem_Ô τ, ?_⟩
     simp only [neg_mul, star_algebraMap_finAdele]
     norm_cast
-    simp_all
+    exact ⟨by rw [hi_sq, neg_neg], hi_star, hτ⟩
   exists_norm_neg_one := ⟨_, by simp, star_normNegOne_mul_self⟩
 
 /-!

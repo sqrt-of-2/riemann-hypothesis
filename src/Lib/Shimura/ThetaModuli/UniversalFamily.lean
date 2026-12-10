@@ -162,7 +162,7 @@ private lemma hasPeakCharts_of_hasGoodReduction
   -- `p ω k` is a unit of the valuation ring.
   have h_le : v (x.thetaCoord (i ω) (x.torsionLift ω)) ≤ v (x.thetaCoord k (x.torsionLift ω)) := by
     rw [← mul_le_mul_iff_right₀ (a := v e) (by simp [e, pos_iff_ne_zero]), h_law, h_law]
-    grind
+    exact ho (l + k) hk (l + i ω)
   refine (h_red ω k).left.mpr ?_
   simpa [v.mem_maximalIdeal_iff, hp, one_le_div₀, h_ne, pos_iff_ne_zero] using h_le
 
@@ -445,7 +445,7 @@ lemma holomorphicAt_uniformisation {X : ThetaFamily D C.scheme.left C.toIntegers
     (X.embeds.mul C.isProjEmbedding_pi_coordBundle)
     (fun _ ↦ (hu ..).mul ((hq _).comp analyticAt_fst))
     (((hq_lifts.and hu_ne).prod_inl_nhds _).mono fun w ⟨h_base, h_unit⟩ ↦ .mul ?_ ?_)
-    fun _ ↦ by simp
+    fun _ ↦ by simp [complexPoint]
   · -- the bundle of a fibre is `X.lineBundle` pulled back along the map of the fibre to the total
     -- space
     simpa [hθ, lineBundle, IsHomogeneousCoords.pull_iff] using

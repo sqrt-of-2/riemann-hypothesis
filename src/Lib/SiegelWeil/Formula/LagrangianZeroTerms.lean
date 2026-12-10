@@ -170,7 +170,7 @@ lemma Lagrangian.exists_completeSplitting :
   obtain ⟨k, k_linv, k_range⟩ := exists_hasLeftInv_colSpan_eq L.val
   have mem_iff {y : n → E} : y ∈ colSpan k ↔ (kᴴ * S.J) *ᵥ y = 0 := by
     rw [← mulVec_mulVec, ← forall_colSpan_dot_eq_zero_iff, k_range]
-    grind
+    exact L.property y
   have isotropic : kᴴ * S.J * k = 0 :=
     ext_col fun j ↦ mem_iff.1 ⟨Pi.single j 1, k.mulVec_single_one j⟩
   obtain ⟨d, ε, V, D, rfl⟩ := S.exists_splitting k_linv isotropic
@@ -183,7 +183,7 @@ lemma Lagrangian.exists_completeSplitting :
     obtain ⟨c, hc⟩ : ∃ c, D.k * c = D.i :=
       exists_mul_eq_of_range_le fun j ↦ mem_iff.2 (congrArg (col · j) D.gram_ki)
     have h_zero : V.J = 0 :=
-      calc V.J = D.iᴴ * S.J * (D.k * c) := by simp_all
+      calc V.J = D.iᴴ * S.J * (D.k * c) := by rw [hc, D.gram_ii]
         _ = 0 := by rw [← Matrix.mul_assoc, D.gram_ik, Matrix.zero_mul]
     exact absurd h_zero V.isUnit_J.ne_zero
 
@@ -298,7 +298,7 @@ lemma mem_comap_iff_forall_dot_eq_zero {L : Lagrangian S} (hL : colSpan D₁.k �
     forall_colSpan_dot_eq_zero_iff.1 fun z hz ↦ (L.property x).1 hx z (hL hz)
   obtain ⟨a, w, rfl⟩ := exists_mulVec_add_mulVec_of_orthogonal D₁ x h_orth
   have hw : D₁.i *ᵥ w ∈ L.val := (add_mem_cancel_left (hL ⟨a, rfl⟩)).1 hx
-  simp_all
+  rw [h_isometry, h w hw]
 
 /-- Let `D₁` be a Witt decomposition `S = (l E^r ⊕ k E^r) ⊥ S₁` with isotropic frame `D₁.k`. The
 Lagrangians of `S₁` are in bijection with the Lagrangians of `S` that contain the columns of `D₁.k`.
@@ -445,7 +445,7 @@ lemma theta_normalisedTorus_le (hm : 2 * card p < card m) :
       ContinuousLinearMap.comp_apply, homSlice_eq_slice, AddMonoidHom.mk'_apply]
   calc _ ≤ ∑' ξ, ‖θ ((stdSpace E Empty).hom T) ((P.homSource T).slice (pt ξ) f)‖ₑ := by
         grw [← (hasSum_mixedValue_theta_splitWeil T P h _).tsum_eq, eNorm_tsum_le_tsum_eNorm]
-        simp_all
+        exact (tsum_congr term_eq).le
     _ ≤ ‖θ ((stdSpace E Empty).hom T)‖ₑ * ((pt ⁻¹' Ω).encard * M * ‖f‖ₑ) := by
         grw [← hM pt, ← ENNReal.tsum_mul_left, ← ContinuousLinearMap.le_opENorm]
     _ ≤ (near h).encard * (‖θ ((stdSpace E Empty).hom T)‖ₑ * M) * ‖f‖ₑ := by
@@ -526,12 +526,12 @@ lemma _root_.New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : T
   let ψx : ℂ := stdAddChar E (-(toAdele (2⁻¹ : E) * star x ⬝ᵥ z *ᵥ x))
   calc D.slice x (V.ω g V.vacElem)
       = D.slice x (V.ω (D.radicalElement 0 z) (V.ω (D.levi (γ, 1)) (V.ω h V.vacElem))) := by
-        simp_all
+        rw [hg, h_centre, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]
     _ = ψx • (chiAdelic γ.det)⁻¹ • D.slice (γ.valᴴ *ᵥ x) (V.ω h V.vacElem) := by
         rw [D.slice_omega_radicalElement_zero hz, D.slice_omega_levi, map_one, one_apply_eq_self]
     _ = ((chiAdelic γ.det)⁻¹ * c * ψx * ‖vacuumFn (γ.valᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
         rw [hc, smul_smul, smul_smul]
-        grind
+        ring_nf
 
 variable (T P)
 
@@ -551,7 +551,7 @@ lemma norm_zeroTerm_vacElem_pos (g : G E s) :
     simpa [slice_zero, vacuumFn] using h_slice 0
   have h_vac : ((stdSpace E Empty).hom T).vacElem 0 = 1 := by
     simp [vacElem_apply_eq_prod_lineTheta (h := fun _ ↦ Subsingleton.elim _ _), Fintype.prod_empty]
-  simp_all
+  simpa [h_zero, h_vac] using hc_ne
 
 /-- The idele norm is bounded on the ideles that lie in a compact set `C` of adeles. -/
 lemma exists_ideleAbs_le_of_isCompact {F : Type} [Field F] [CMType F] {C : Set (𝔸 F)}

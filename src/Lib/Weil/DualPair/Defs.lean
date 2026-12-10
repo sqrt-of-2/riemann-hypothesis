@@ -263,7 +263,7 @@ def liftFn {n : Type*} : ((n → 𝔪.ResidueRing) → ℂ) →ₗ[ℂ] (n → �
       Ψ fun i ↦ 𝔪.reduction ⟨idem 𝔪.places * x i, h i⟩
     else 0
   map_add' Ψ Ψ' := by ext x; simp [dite_add_dite]
-  map_smul' c Ψ := by ext x; simp
+  map_smul' c Ψ := by ext x; simp [apply_dite (c * ·)]
 
 end Modulus
 
@@ -364,7 +364,7 @@ lemma isValuationPair_residueRing : IsValuationPair (⊤ : Subring 𝔪.ResidueR
   -- conclusion become divisibility by `(1 - e) a + e b`
   obtain ⟨⟨e, _⟩, he_idem, he_le⟩ := isValuationPair_Ô.top _ a b
   obtain ⟨ha, hb⟩ : a - e * (a - b) ∣ a ∧ a - e * (a - b) ∣ b := by simpa [dvd_def] using he_le
-  refine ⟨⟨𝔪.reduction e, Subring.mem_top _⟩, by grind, sup_le ?_ ?_⟩
+  refine ⟨⟨𝔪.reduction e, Subring.mem_top _⟩, by rw [← map_mul, he_idem], sup_le ?_ ?_⟩
   · simpa [dvd_def] using map_dvd 𝔪.reduction ha
   · simpa [dvd_def] using map_dvd 𝔪.reduction hb
 
@@ -455,7 +455,7 @@ lemma liftFn_single (x₀ : n → Ô E) :
           idem 𝔪.places * (𝔪.generator⁻¹.val * (x i - x₀ i)) ∈ Ô E := by
       rw [← 𝔪.reduction_idem_mul (x₀ i), ← sub_eq_zero, ← map_sub,
         reduction_eq_zero_iff_generator_inv_mul_mem, mul_left_comm, mul_sub]
-      simp
+      rfl
     simp [liftFn_apply, hx, Pi.single_apply, funext_iff, h_iff, mem_integralBox]
   · -- Otherwise both sides vanish: if `t⁻¹ (x - x₀)` were integral on `𝔪.places`, so would be
     -- `x = t (t⁻¹ (x - x₀)) + x₀`.
@@ -509,7 +509,7 @@ reduction modulo `𝔪`. -/
 @[simp]
 lemma factor_reduction {𝔫 : Modulus E} (h_le : 𝔫.ideal ≤ 𝔪.ideal) :
     factor h_le (reduction 𝔫 x) = 𝔪.reduction x :=
-  𝔫.apply_reduction_eq_of_algebraMap x fun a ↦ by simp
+  𝔫.apply_reduction_eq_of_algebraMap x fun a ↦ by rw [factor_mk, reduction_algebraMap]
 
 end
 

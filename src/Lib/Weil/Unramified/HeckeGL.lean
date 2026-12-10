@@ -165,7 +165,7 @@ lemma pow_pow_mem_localCongruence {q : ℕ} (hq : (q : NumberField.RingOfInteger
       rw [mul_geom_sum, ← Units.val_pow_eq_pow_val, ← pow_mul, ← pow_succ]
     have h_exp : exp (-((k + 1).succ : ℤ)) = exp (-(k.succ : ℤ)) * exp (-1) := by
       rw [← exp_add]
-      grind
+      tauto
     rw [h_factor, h_exp]
     refine v_matrix_mul_le (mem_localCongruence.mp ih).right (fun a b ↦ ?_) a b
     -- Indeed `∑ l < q, x ^ l = ∑ l < q, (x ^ l - 1) + q • 1`, with `x ^ l ≡ 1 mod 𝔭` and `q ∈ 𝔭`.
@@ -328,7 +328,7 @@ lemma exists_residueKer_eq_and_inv_mul_mem_localIntGL (hg : g ∈ basicDoubleCos
 omit [DecidableEq n] in
 lemma exists_card_eq_finrank : ∃ s : Finset n, #s = finrank (ResField w) U := by
   obtain ⟨s, -, hs⟩ := exists_subset_card_eq (U.finrank_le.trans_eq (finrank_pi _))
-  grind
+  exact ⟨s, hs⟩
 
 /-- Every subspace U of k_w^n is the kernel of the reduction modulo w of some element of
 `New.basicDoubleCoset` n w j with j = dim U. -/
@@ -344,7 +344,7 @@ lemma exists_mem_basicDoubleCoset_residueKer_eq :
     (finrank_residueKer_diagGL (v_uniformizer w) s).trans hs
   obtain ⟨k, hk_mem, hk_ker, -⟩ :=
     exists_residueKer_eq_and_inv_mul_mem_localIntGL U hd_mem hd_finrank
-  grind
+  exact ⟨k, hk_mem, hk_ker⟩
 
 /-- For a subspace U of k_w^n (k_w the residue field at w), a chosen element of the double coset
 `New.basicDoubleCoset` n w j of diag(ϖ 1_j, 1), j = dim U, whose reduction modulo w has kernel U.
@@ -485,7 +485,7 @@ lemma heckeFun_basicDoubleCoset_inv {x : W} (hx : x ∈ levelSpace (A := A) π (
           (injective_basicCosetRep_inv (n := n) (w := w)).injOn h_cover).right
     _ = ∑ U ∈ S, π (basicCosetRep U)⁻¹ x := by
         refine sum_congr rfl fun U hU ↦ ?_
-        obtain rfl : finrank (ResField w) U = j := by grind
+        obtain rfl : finrank (ResField w) U = j := by simpa [S] using hU
         simp [basicCosetRep_mem_basicDoubleCoset]
 
 /-- Let T_j = `heckeGL` j be the Hecke operator of the double coset K diag(ϖ 1_j, 1) K,
@@ -604,7 +604,7 @@ lemma inf_supportedOn_le_principalLevel {S : Set (FinPlace E)}
   rw [← mem_span_singleton_iff_exists_mul, sub_one_mem_span_iff_atPlace h_int]
   -- A place that divides `a` lies outside `S ∪ S̄`, so the component of `g` there is `1`.
   intro u hu
-  have hu_star : star u ∉ S := fun hu_S ↦ (h_not_mem _ hu_S).right (by simp_all)
+  have hu_star : star u ∉ S := fun hu_S ↦ (h_not_mem _ hu_S).right (by rwa [star_star])
   simp [Gf.mem_supportedOn.mp h_supp u (fun hu_S ↦ (h_not_mem u hu_S).left hu) hu_star]
 
 /-- Let `γ` be in the unitary group `U` (`New.U`) of the standard space of `E` with basis `n`.

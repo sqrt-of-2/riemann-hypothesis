@@ -264,7 +264,7 @@ theorem PlaceData.exists_mem_congruenceSubgroup_of_inner_ne_zero (Z : F.Intermed
         extendedBesselChar F.levelUnit (y * c.out.val⁻¹)⟫_ℂ ≠ 0 :=
     exists_ne_zero_of_sum_ne_zero h_inner
   obtain ⟨u, hu, hux⟩ : ∃ u ∈ T.besselU, u⁻¹ * (x * c.out.val⁻¹) ∈ F.congruenceSubgroup :=
-    exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by simp_all)
+    exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by rw [h_zero, inner_zero_left])
   obtain ⟨v, hv, hvy⟩ : ∃ v ∈ T.besselU, v⁻¹ * (y * c.out.val⁻¹) ∈ F.congruenceSubgroup :=
     exists_besselU_of_extendedBesselChar_ne_zero fun h_zero ↦ hc (by rw [h_zero, inner_zero_right])
   -- The inverse of the coset representative belongs to `Z`, so it normalises K(g).
@@ -554,7 +554,7 @@ theorem lintegral_enorm_sq_besselVector :
     _ = ∫⁻ y : T.G, ν {u : T.G | u * y ∈ Z.val} ∂F.quotientMeasureFrom 0 :=
       lintegral_congr (enorm_sq_besselVector_mul_unipotentMass Z)
     _ = (ν ∗ₘ F.quotientMeasureFrom 0) Z := (mconv_apply_eq_lintegral Z.isOpen.measurableSet).symm
-    _ = F.groupMeasure Z := by simp_all
+    _ = F.groupMeasure Z := by rw [h_conv]
 
 omit h Z in
 /-- The set of points `y` whose right translate `y * z⁻¹` meets `F.congruenceSubgroup` under left

@@ -719,7 +719,7 @@ lemma _root_.New.exists_branching_matrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ) 
       _ ≤ (c : ℝ) ^ 2 * weylNormSq ξ := weylNormSq_mulVec_le_of_equivariant ι B_top B_block ξ
       _ ≤ (((L : ℝ) ^ L) ^ 3) ^ 2 * weylNormSq ξ := by
         gcongr
-        simp
+        exact weylNormSq_nonneg ξ
 
 end New.GL
 

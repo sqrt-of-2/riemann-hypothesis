@@ -582,7 +582,7 @@ lemma smul_eq_of_frameChar_eq [WeilData E] {T : Set (FinPlace E)} {x x' : Matrix
 
 /-- The invariant measure on `U(n₂)(𝔸) \ U(n)(𝔸)`, carried by `U(n)(𝔸)`. -/
 noncomputable abbrev blockQuotMeasure : Measure (G E (1 : n → ℤˣ)) :=
-  Measure.cosetMeasure volume volume (secondBlock (E := E) o)
+  cosetMeasure volume volume (secondBlock (E := E) o)
 
 /-- The block-diagonal embedding `definiteBlockEmb o` is continuous. -/
 @[fun_prop]

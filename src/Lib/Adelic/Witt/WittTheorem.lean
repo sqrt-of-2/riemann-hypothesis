@@ -81,11 +81,11 @@ noncomputable def quasiReflection (hJ : Jᴴ = J) (hJ' : IsUnit J) (v : n → R)
       have hτ : τ * σ = 1 := σ.inv_mul
       have hτ_star : star τ * star (σ : R) = 1 := by rw [← star_mul', hτ, star_one]
       rw [← dotProduct_mulVec, ← h]
-      grind
+      linear_combination star τ * hτ + τ * hτ_star
     ext i j
     simp [sub_mul, mul_sub, vecMulVec_mul, mul_vecMulVec, star_vecMul, vecMulVec_mulVec,
       vecMulVec_apply, hJ]
-    grind
+    linear_combination (J *ᵥ v) i * (star v ᵥ* J) j * h_coeff
 
 /-- The quasi-reflection along `v` with parameter `σ` sends `x` to `x − σ⁻¹ h(v, x) v`. -/
 lemma quasiReflection_mulVec (hJ : Jᴴ = J) (hJ' : IsUnit J) (v : n → R) (σ : Rˣ)
@@ -122,7 +122,7 @@ lemma HasLeftInv.of_ker_le_bot (h_ker : X.mulVecLin.ker ≤ ⊥) : HasLeftInv X 
   classical
   obtain ⟨g, hg⟩ := X.toLin'.exists_leftInverse_of_injective (le_bot_iff.1 h_ker)
   refine ⟨g.toMatrix', toLin'.injective ?_⟩
-  simp_all
+  rw [toLin'_mul, toLin'_toMatrix', hg, toLin'_one]
 
 omit [DecidableEq n] in
 /-- A nonzero vector over a field, read as a matrix with one column, has a left inverse. -/
@@ -143,7 +143,7 @@ lemma Filling.exists_hasLeftInv_colSpan_eq (L : Submodule R (n → R)) :
   have h_lin : f.toMatrix'.mulVecLin = f := by rw [← toLin'_apply', toLin'_toMatrix']
   have h_ker : f.ker = ⊥ := by simp [f, LinearMap.ker_comp]
   have h_range : f.range = L := by simp [f]
-  exact ⟨f.toMatrix', .of_ker_le_bot (by simp_all), by grind⟩
+  exact ⟨f.toMatrix', .of_ker_le_bot (by rw [h_lin, h_ker]), by rw [colSpan, h_lin, h_range]⟩
 
 variable [StarRing R] {J : Matrix n n R}
 
@@ -316,7 +316,7 @@ lemma isUnit_of_forall_isUnit_reduceAt {M : Matrix n n (Ô E)}
   intro w
   have h_ne : reduceAt w M.det ≠ 0 := by
     simpa [RingHom.map_det] using ((isUnit_iff_isUnit_det _).1 (hM w)).ne_zero
-  exact (mem_Ô.1 M.det.property w).eq_of_not_lt (by simp_all)
+  exact (mem_Ô.1 M.det.property w).eq_of_not_lt (by rwa [← reduceAt_eq_zero])
 
 /-- For square matrices `a`, `x`, `y` over the ring `Ô E` of integral finite adeles of a number
 field `E`, there is a matrix `c` such that `a + (1 - a * x) * c * (1 - y * a)` is invertible. -/
@@ -533,7 +533,7 @@ lemma eq_one_of_mem_besselU_of_fix (hx' : x' ∈ T.besselU) {B : Matrix 𝔰.Bes
       (hi : ∀ j : 𝔰.BesselIndex, (∀ a : Fin 𝔰.ϱ, j ≠ eStar a) → g i j = if i = j then 1 else 0)
       (j : 𝔰.BesselIndex) : g i j = if i = j then 1 else 0 := by
     by_cases! hj : ∀ a : Fin 𝔰.ϱ, j ≠ eStar a
-    · grind
+    · exact hi j hj
     obtain ⟨b, rfl⟩ := hj
     have h_zero : (g - 1) * B = 0 := by simp [Matrix.sub_mul, h_fix]
     simpa [Matrix.mul_apply, Matrix.one_apply, hi, hB_star, sub_eq_zero] using congrFun₂ h_zero i b
@@ -545,7 +545,7 @@ lemma eq_one_of_mem_besselU_of_fix (hx' : x' ∈ T.besselU) {B : Matrix 𝔰.Bes
     have h_isometry : (gᴴ * T.splitGram * g) (eStar a) l = T.splitGram (eStar a) l :=
       congrFun₂ (mem_unitaryGroupOf_iff.1 x'.property) (eStar a) l
     obtain b | c | b := l
-    case inr.inr => simp_all
+    case inr.inr => exact absurd rfl (hl b)
     all_goals
       simpa [splitGram, Matrix.mul_apply, Matrix.one_apply, apply_ite star, h_inr] using h_isometry
   refine Subtype.ext (Units.ext ?_)
@@ -654,7 +654,7 @@ lemma Filling.frameGram_eq_frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselI
 
 /-- If the split form `T.splitGram` is hermitian and invertible, then `Z(γ⁻¹) = Z(γ)ᴴ` for unitary
 `γ`, where `Z(γ) = T.frameGram γ` is the matrix of the products `h(f_j, γ f_l)`. -/
-@[simp, nolint simpNF]
+@[simp]
 lemma Filling.frameGram_inv [h : Floors.IsHermitianUnit T.splitGram] :
     T.frameGram ↑γ⁻¹ = (T.frameGram γ)ᴴ := by
   -- `J γ⁻¹ = γᴴ J` for unitary `γ`, and `J` is hermitian.

@@ -214,7 +214,7 @@ lemma mem_hyperplaneGroup {l : r → k} {s : GL r k} :
     s ∈ hyperplaneGroup l ↔ ∃ v : r → k, (s : Matrix r r k) = 1 + vecMulVec v l := .rfl
 
 /-- Over a finite field the group of the invertible `1 + v λ` is finite. -/
-instance fintypeHyperplaneGroup [Finite k] (l : r → k) : Fintype (hyperplaneGroup l) := .ofFinite _
+instance [Finite k] (l : r → k) : Fintype (hyperplaneGroup l) := .ofFinite _
 
 /-- If the row `λ = l` is not zero and `χ ≠ 1`, the sum of `χ(det s)⁻¹` over the invertible matrices
 `s = 1 + v λ` is zero. -/
@@ -232,7 +232,7 @@ lemma sum_inv_det_hyperplaneGroup_eq_zero [Finite k] {χ : MulChar k ℂ} (hχ :
     simp [vecMulVec_eq Unit, det_one_add_replicateCol_mul_replicateRow, v, mul_div_cancel₀ _ hb]
   let s : hyperplaneGroup l := ⟨.mk'' (1 + vecMulVec v l) (by simp [h_det]), v, rfl⟩
   have hs : f s = χ⁻¹ τ := by rw [f_apply, GeneralLinearGroup.val_mk'', h_det]
-  simp_all
+  exact hτ (by simp [← hs, hf])
 
 open scoped Classical in
 /-- The hyperplane sum `hyperplaneSum χ l` has the coefficient `χ(det s)⁻¹` at the invertible
@@ -367,7 +367,7 @@ lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).de
   refine exists_isAnnihilatingRow_of_max (b := b) hμ ?_ (fun c ↦ ?_) fun h_not c hc ↦ ?_
   · simpa only [μ_apply] using (Valuation.pos_iff _).1 (zero_lt_one.trans_le h_ge)
   · grind
-  · grind
+  · simpa only [μ_apply] using (μ_le c hc).trans_lt (h_gt h_not)
 
 omit [DecidableEq n] in
 /-- **Points without an integral block ratio.** If `x` has no integral block ratio, there is an
@@ -409,8 +409,8 @@ lemma exists_fixed_forall_linearMap_eq_of_finite {k J V : Type*} [Field k] [Char
   · -- `ρ h` permutes the translates, with inverse `ρ h⁻¹`.
     have h_perm : ∑ u ∈ T, ρ h u = ∑ u ∈ T, u :=
       sum_nbij' (ρ h) (ρ h⁻¹) (h_maps h) (h_maps h⁻¹) (by simp) (by simp) (by simp)
-    simp_all
-  · have h_term : ∀ u ∈ T, L u = c := by simp_all
+    rw [map_smul, map_sum, h_perm]
+  · have h_term : ∀ u ∈ T, L u = c := by simpa [mem_T] using hL
     simp [map_sum, sum_eq_card_nsmul h_term, h_card]
 
 section SmallCosets
@@ -694,7 +694,7 @@ lemma idem_smul_eq_of_matrixAt_eq {x y : n × r → 𝔸f E}
   change idem O.places w * x (a, b) w = idem O.places w * y (a, b) w
   obtain ⟨j, rfl⟩ | hw := Classical.em (w ∈ O.places)
   · rw [← matrixAt_apply, ← matrixAt_apply (x := y), h_eq j]
-  · simp_all
+  · rw [idem_of_notMem hw, zero_mul, zero_mul]
 
 /-- The components of a matrix that is integral at the places of `O` are integral matrices. -/
 lemma exists_eq_map_of_mem_integralBox {x : n × r → 𝔸f E} (hx : x ∈ integralBox (n × r) O.places) :
@@ -736,7 +736,7 @@ lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 
   have h_mul (j) : matrixAt (O.placeAt j) (leftMul E r n k u) =
       ((τ j).val * Z j).map (LocInt (O.placeAt j)).subtype := by
     rw [matrixAt_leftMul, hZ, ← hτ, Matrix.map_mul]
-    simp
+    rfl
   let τ₀ : descentResidueLevel O.toLevelPlaces O.incl := levelOf.reduction _ _ h
   have h_red (j) : ((τ j).val * Z j).map (residue _) = (τ₀.val j).val * (Z j).map (residue _) := by
     have h_at : τ₀.val j = GeneralLinearGroup.map (residue _) (τ j) :=
@@ -878,7 +878,7 @@ lemma eq_smul_translatedBlockFn {A : Gf E r} {Ψ : (n × r → 𝔸f E) → ℂ}
   · simp [hx, h_supp x hx]
   obtain ⟨c, hΨx, hΨ₀x⟩ := h_orbit x hx
   obtain ⟨d, hΨz, hΨ₀z⟩ := h_orbit z (hz.trans_ne one_ne_zero)
-  calc Ψ x = c * Ψ base * O.translatedBlockFn A z := by simp_all
+  calc Ψ x = c * Ψ base * O.translatedBlockFn A z := by rw [hz, mul_one, hΨx]
     _ = Ψ z * O.translatedBlockFn A x := by simp only [hΨ₀z, hΨz, hΨ₀x, mul_assoc, mul_left_comm]
 
 /-- Let `z'` be the block of the rows `O.incl` of `z` and `z''` the block of the other rows. Let `z`
@@ -1007,7 +1007,7 @@ lemma smul_chosenGLRep_eq_apply_of_triangular {V : Type*} [AddCommGroup V] [Modu
     intro i _
     rw [← MulChar.mul_apply, inv_mul_cancel, MulChar.one_apply (s (.inl i)).det_ne_zero.isUnit]
   calc _ = c • π k₀ y := by rw [h_rep, smul_smul, h_cancel]
-    _ = π k₀ (π (k₀⁻¹ * k).val y) := by simp_all
+    _ = π k₀ (π (k₀⁻¹ * k).val y) := by rw [h_act, h_char, map_smul]
     _ = π k y := by simp
 
 /-- The complex conjugate of the matrix coefficient `algFormCoeff 1 u y` of a form `y` on `V`, for a
@@ -1153,7 +1153,7 @@ lemma descentPairing_translatedBlockFn_eq_zero (u : (WeylIndex n O.columnCount �
   have h_act : K.ω (1, (1, A)) (integrated _ v O.blockDatum.val) =
       c • integrated _ v (schrodingerOp _ O.places (O.translatedBlockFn A) (vacElem _)) := by
     change pairWeil O.W (stdSpace E n) O.charW 1 ((1, A), 1, 1) _ = _
-    simp_all
+    rw [pairWeil_integrated_fin, h_move, map_smul]
   refine (mul_eq_zero_iff_left hc).1 ?_
   calc c * descentPairing u P g (O.translatedBlockFn A) y
       = lift K (K.ω (1, (1, A)) (integrated _ v O.blockDatum.val)) Y g := by
@@ -1212,7 +1212,7 @@ lemma eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio
     have h_zero : O.translatedBlockFn A (leftMul E r n h.val⁻¹ x) = 0 := by
       simpa [hx] using translatedBlockFn_leftMul A h⁻¹ x
     have h_out : leftMul E r n h.val⁻¹ x - z ∉ factorialBox (n × r) O.places i := fun h_mem ↦ by
-      simp_all
+      simpa [h_zero, h_one] using h_const _ h_mem
     simp only [LinearMap.proj_apply, levelTranslate_apply, C, cosetIndicator_factorialIdele,
       ite_eq_right h_out, mul_zero]
   rw [← h_pairing, eq_smul_translatedBlockFn h_one h_idem h_inv h_supp, map_smul,

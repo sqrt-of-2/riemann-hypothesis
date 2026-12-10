@@ -73,7 +73,7 @@ lemma m_pow_eq_two_pow_towerExp : D.m ^ 22 = 2 ^ D.towerExp := by
 `m ^ 594 ≤ 2 ^ l₀`. Here `s = D.towerExp` is the exponent with `m ^ 22 = 2 ^ s`, and `l₀ = l₀ s` is
 the least power of `3` above `27 s`. -/
 lemma m_pow_le_two_pow_l₀ : D.m ^ 594 ≤ 2 ^ l₀ D.towerExp :=
-  calc D.m ^ 594 = (D.m ^ 22) ^ 27 := by grind
+  calc D.m ^ 594 = (D.m ^ 22) ^ 27 := by rw [← pow_mul]
     _ = 2 ^ (27 * D.towerExp) := by rw [m_pow_eq_two_pow_towerExp, ← pow_mul, mul_comm]
     _ ≤ 2 ^ l₀ D.towerExp :=
       Nat.pow_le_pow_right two_pos (TauCeti.OneSidedBound.lt_l₀ D.towerExp).le

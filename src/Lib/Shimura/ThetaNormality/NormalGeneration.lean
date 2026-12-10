@@ -540,7 +540,7 @@ lemma mem_of_mem_normBall (h_le : L ≤ L₀) [IsFullRankLattice L₀]
     obtain rfl : g = 0 := by
       by_contra g0
       simp [hf_zero, (G.thetaNorm_pos hg_theta g0).ne'] at hg_le
-    simp
+    exact zero_mem M
   -- Otherwise g = c • x with x ∈ M and v c * ‖f‖ = ‖g‖ ≤ ‖f‖, so c is integral.
   obtain ⟨c, x, hx, rfl, h_norm⟩ := G.exists_smul_thetaNorm_eq hf hf_ne h_le hAH hf_L₀ hg_L₀ h_shift
   have hc : v c ≤ 1 := by simpa [h_norm, G.thetaNorm_pos hf hf_ne] using hg_le

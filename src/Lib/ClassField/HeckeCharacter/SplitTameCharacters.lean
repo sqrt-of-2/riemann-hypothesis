@@ -161,7 +161,7 @@ lemma baseChange_finPart_locIdele (hw : w.IsSplit) (hψ : ψ (star w) = 1) {x : 
       IsLocalRing.residue (LocInt w) ⟨x, hx.le⟩ := by
     simp [reduceAt, locFullIdele, ← map_inv, hw.symm, RingHom.codRestrict, coe_divStar,
       star_singleAdele]
-  simp_all
+  rw [h_eq, h_comp]
 
 /-- Let μ be a continuous circle-valued character of U(1)(𝔸), the norm-one adeles of the CM field E,
 trivial on elements of E. Suppose μ has weight e and tame part ψ, i.e. μ(u) = ∏_v u_v^{e(v)} · ∏_w

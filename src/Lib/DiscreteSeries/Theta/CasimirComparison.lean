@@ -65,7 +65,7 @@ theorem three_mul_sum_sq_of_injOn {α : Type*} (s : Finset α) (f : α → ℤ) 
     simp [card_image_of_injective _ hg_inj, card_image_of_injOn h_inj]
   have h_sq (k : Fin #s) : (g k : ℚ) ^ 2 = 4 * (((#s : ℚ) - 1) / 2 - k) ^ 2 := by grind
   calc 3 * ∑ i ∈ s, f i ^ 2 = 3 * ∑ z ∈ s.image f, z ^ 2 := by rw [sum_image h_inj]
-    _ = 3 * ∑ k : Fin #s, g k ^ 2 := by simp_all
+    _ = 3 * ∑ k : Fin #s, g k ^ 2 := by rw [h_image, sum_image hg_inj.injOn]
     _ = #s * (#s ^ 2 - 1) := by qify; simp only [h_sq, ← mul_sum, TauCeti.sum_rho_sq]; ring
 
 variable {n : Type} [Fintype n]
@@ -141,7 +141,7 @@ variable {R C ι : Type} [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ}
 distinct. -/
 theorem FockDualPair.centeredParam_injective (T : FockDualPair ε ε' ι) {l : HCParam ε}
     (hl : Function.Injective l) : Function.Injective (T.centeredParam l) :=
-  fun a b hab ↦ hl (by simp_all)
+  fun a b hab ↦ hl (by simpa [FockDualPair.centeredParam] using hab)
 
 /-- For matching parameters `l`, `l'` of `T` with `card C ≤ card R`, every column `c` is matched
 injectively to a row `m c` with opposite centred parameter
@@ -225,7 +225,7 @@ theorem IsMatch.three_mul_sum_sq_sub {T : FockDualPair ε ε' ι} {l : HCParam �
   · have h_swap : 3 * (∑ c, T.swap.centeredParam l' c ^ 2 - ∑ r, T.centeredParam l r ^ 2) =
         (card C - card R : ℤ) * ((card C - card R : ℤ) ^ 2 - 1) := by
       simpa only [T.swap_swap] using hm.swap.three_mul_sum_sq_sub_of_le h_le
-    grind
+    linear_combination -h_swap
 
 variable [DecidableEq C]
 
@@ -392,7 +392,7 @@ theorem IsMatch.centered_casimirValue_eq {T : FockDualPair ε ε' ι} {l : HCPar
     mod_cast hm.three_mul_sum_sq_sub
   -- What remains is `n³ - n'³ - d₀³ = 3 n n' d₀`.
   rw [T.sum_centeredParam_sq, T.swap.sum_centeredParam_sq] at h_unmatched
-  grind
+  linear_combination h_unmatched / 12
 
 end Casimir
 

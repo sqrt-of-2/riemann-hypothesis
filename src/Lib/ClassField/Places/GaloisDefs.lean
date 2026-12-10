@@ -238,7 +238,7 @@ lemma IsFrob.mul_iff (h : IsFrob A q σ) : IsFrob A (q * q') (σ * τ) ↔ IsFro
   have h_split :
       (σ * τ) • x - x ^ (q * q') = σ • (τ • x - x ^ q') + (σ • x ^ q' - (x ^ q') ^ q) := by
     rw [mul_smul, smul_sub, pow_mul']
-    simp
+    abel
   have hσ_stab : σ • A = A := h.mem_decompGroup
   calc
     _ ↔ A.valuation (σ • (τ • x - x ^ q')) < 1 := by
@@ -283,7 +283,7 @@ inertia group. -/
 lemma IsFrob.inv_mul_mem_inertiaGroup (h : IsFrob A q σ) (hτ : IsFrob A q τ) :
     σ⁻¹ * τ ∈ inertiaGroup Γ A := by
   rw [mem_inertiaGroup_iff, ← h.mul_iff, mul_one, _root_.mul_inv_cancel_left]
-  grind
+  exact hτ
 
 variable (Ω)
 

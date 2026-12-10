@@ -357,11 +357,11 @@ theorem hasSchurBound_of_convolve_eq
   -- The derivatives are the convolutions of `F` with the kernels `X w`.
   obtain ⟨X, (X_nil : X [] = idem), X_int, X_conv, X_norm, X_deriv⟩ :=
     exists_derivative_kernels (I := I) h_gap hL
-  have F_conv_nil : convolve F (X []) = F := by grind
+  have F_conv_nil : convolve F (X []) = F := by rw [X_nil, F_conv]
   refine ⟨fun w ↦ ⟨convolve F (X w), hF.continuous_convolve (X_int w)⟩, F_conv_nil.symm,
     fun w ↦ ⟨?_, X_deriv F hF.toIsBoundedMeasurable F_conv_nil w, fun hw φ φ_int ↦ ?_⟩⟩
   · exact hF.convolve_of_integrable (X_int w)
-  · have idem_conv : convolve idem (X w) = X w := by simp_all
+  · have idem_conv : convolve idem (X w) = X w := by rw [← X_nil, X_conv]
     have norm_le : (∫ g, ‖X w g‖ ^ 2) / l.formalDegree ≤ B ^ (2 * w.length) :=
       calc (∫ g, ‖X w g‖ ^ 2) / l.formalDegree
         _ ≤ ((𝔰.r + 1) ^ 4 * (L + 𝔰.r + 1 + w.length)) ^ (2 * w.length) := X_norm w

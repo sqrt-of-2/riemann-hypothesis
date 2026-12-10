@@ -842,7 +842,7 @@ lemma realPairWeil_fockPoly {γ' : InfinitePlace E → ℤ} (y : GInf E 1)
   rw [realPairWeil_one_polyVector, h_conj]
   simp only [fockPoly, LinearMap.comp_apply, mulVecLin_apply, fockRowSubst_tensorPoly,
     MixedCartanEmbedding.intertwines]
-  simp
+  rfl
 
 /-! ### Joint harmonics and the edge -/
 
@@ -1093,7 +1093,7 @@ lemma normalizedDescent_eq_smul_star_lift_swap (Ξ : O.FormV) :
     obtain ⟨K, K', h_level⟩ := exists_level_pairWeil O.charW O.charV O.blockDatum.prop
     refine (O.pairThetaKernel.swap.isAutomorphic K' (fun k hk ↦ ?_) y).conj
     change pairWeil O.W (stdSpace E n) O.charW O.charV ((1, 1), 1, k) (O.fockDatum (star v)) = _
-    simp_all
+    rw [pairWeil_integrated_fin, h_level 1 (one_mem K) k hk]
   -- `Φ (x, g)` is `O.conjKernel y g` of the translate of the highest vector by the real point `x`.
   have h_real (x : GInf E (1 : n → ℤˣ)) (g : Gf E n) :
       Φ (x, g) = O.conjKernel y g (conjWeylRep O.columnCount O.detExp x v) := by
@@ -1107,7 +1107,7 @@ lemma normalizedDescent_eq_smul_star_lift_swap (Ξ : O.FormV) :
     intro k hk g
     have h_law := O.conjKernel_equivariant 1 ⟨k, hk⟩ (Ξ.val.val g) y g
     rw [← levelSpace_smoothFormRep_apply Ξ.prop] at h_law
-    grind
+    simpa using h_law
   rw [Pi.smul_apply, h_lift,
     integral_mul_eq_classIntegral O.isHCParam_paramV O.levelGroup h_aut (O.conjKernel y) h_real,
     classIntegral_eq_classSum h_inv]

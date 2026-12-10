@@ -517,7 +517,7 @@ lemma span_eq_or_exists_span_eq_mul (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal
     simpa [hJ, ← Nat.cast_mul, sq] using absNorm_span_eq_mul_star d p
   obtain rfl | hJ_top := eq_or_ne J ⊤
   · -- `p` is inert: `(p) = w` and `N w = p ^ 2`.
-    simp_all
+    exact .inl ⟨by simpa using hJ, by simpa using norm_mul⟩
   · -- Both norms are `p`, so `J` is prime.
     obtain ⟨norm_w, norm_J⟩ : absNorm w.asIdeal = p ∧ absNorm J = p := by
       simpa [hJ_top, hp.out.mul_eq_prime_sq_iff, w.isPrime.ne_top] using norm_mul

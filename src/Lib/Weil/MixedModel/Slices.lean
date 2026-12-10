@@ -294,12 +294,12 @@ lemma ReadsAt.continuous_lift (h : ReadsAt S π) : Continuous h.lift :=
 
 lemma ReadsAt.apply_lift (h : ReadsAt S π) (y : F) : π (h.lift y) = y := by
   obtain ⟨-, h_section, -⟩ := h.continuous_lift_and_apply_lift
-  simp_all
+  exact h_section y
 
 /-- The lift of `π x` equals the multiplication `idem S * x`. -/
 lemma ReadsAt.lift_apply (h : ReadsAt S π) (x : 𝔸f E) : h.lift (π x) = idem S * x := by
   obtain ⟨-, -, h_idem⟩ := h.continuous_lift_and_apply_lift
-  simp_all
+  exact h_idem x
 
 section
 

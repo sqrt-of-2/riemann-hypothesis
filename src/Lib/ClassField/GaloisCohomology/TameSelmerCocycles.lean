@@ -262,7 +262,7 @@ lemma eq_zero_on_inertiaAbove {A' : ClosurePlace} {v : FinPlace E} (hA' : IsPlac
   -- The inertia groups above `v` are conjugate: `A'` is `s • A''` for some `s`.
   obtain ⟨s, rfl⟩ := hA''.exists_smul Gal(Ω/E) hA'
   exact add_eq_right.mp <| calc
-    c g + c s⁻¹ = c (g * s⁻¹) := by simp_all
+    c g + c s⁻¹ = c (g * s⁻¹) := by rw [hc, h_triv, one_smul]
     _ = c (s⁻¹ * (s * g * s⁻¹)) := by simp [mul_assoc]
     _ = c s⁻¹ := by rw [hc, h_zero _ (hg.conj s), smul_zero, add_zero]
 
@@ -276,7 +276,7 @@ lemma eq_zero_on_inertiaGroup_of_tameGenerator (hB : ∀ b : B, ℓ ^ M • b = 
     (hc_lc : IsLocallyConstant c) (h_zero : c hA.tameGenerator = 0) :
     ∀ g ∈ inertiaGroup Gal(Ω/E) A, c g = 0 := fun g hg ↦
   -- The case `m = 1` of `cocycle_eq_zero_on_inertia_of_tameGenerator`, as `ℓ` is a unit at `A`.
-  cocycle_eq_zero_on_inertia_of_tameGenerator hB hA (ρ := ρ.comp θ) hc (m := 1) (by simp_all)
+  cocycle_eq_zero_on_inertia_of_tameGenerator hB hA (ρ := ρ.comp θ) hc (m := 1) (by simpa)
     (.of_forall hθ) ⟨g, hg⟩ (by simp [hA.valuation_natCast_eq_one_iff.2 hP]) hc_lc h_zero
 
 /-- Let `P` be a place of the CM field `E` prime to `ℓ`, let `A` be a place of `Ω` over `P` and let

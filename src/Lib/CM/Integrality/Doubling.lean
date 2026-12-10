@@ -126,7 +126,7 @@ lemma theta_two_mul (z : ℂ) : C.θ (2 * z) = C.θ z ^ 4 - C.σ z ^ 4 := by
     C.theta_add_mul_theta_sub hz z
   have hσ : C.σ z ^ 2 = C.translatedX z * C.θ z ^ 2 := C.sigma_sq_eq_translatedX_mul_theta_sq hz
   rw [sub_self, theta_zero, mul_one, ← two_mul] at h_add
-  grind
+  linear_combination h_add + C.σ z ^ 2 * hσ
 
 /-- The exponential factor `exp (H(t, z) + H(t, t) / 2)` appearing in the translation of `σ` by
 `C.t`. -/
@@ -228,7 +228,7 @@ lemma norm_lt_one_of_doublingForms_lt_one {u v : ℂ_[p]} (hu : ‖u‖ ≤ 1) (
     rw [h_eq]
     exact norm_lt_one_of_eq_mul_add_mul x.property y.property rfl h₁ h₀
   rw [norm_mul, h_disc, one_mul, norm_pow] at h_lt
-  grind
+  exact (pow_lt_one_iff_of_nonneg (norm_nonneg u) (by norm_num)).1 h_lt
 
 /-- If `c ∈ ℂ_p` is integral and `c ^ 4 - 64` is a unit, the quartic forms `doublingForms c` take
 pairs of maximum norm `1` to pairs of maximum norm `1`. -/
@@ -260,7 +260,7 @@ lemma norm_doublingForms (w : ℂ_[p] × ℂ_[p]) : ‖doublingForms c w‖ = �
   · obtain rfl : w = 0 := by simpa using ha
     simp [doublingForms]
   · have h_unit : ‖a⁻¹ • w‖ = 1 := by simp [norm_smul, ha, ha_ne]
-    calc ‖doublingForms c w‖ = ‖doublingForms c (a • a⁻¹ • w)‖ := by simp_all
+    calc ‖doublingForms c w‖ = ‖doublingForms c (a • a⁻¹ • w)‖ := by rw [smul_inv_smul₀ ha_ne]
       _ = ‖a‖ ^ 4 * ‖doublingForms c (a⁻¹ • w)‖ := by rw [doublingForms_smul, norm_smul, norm_pow]
       _ = ‖w‖ ^ 4 := by rw [norm_doublingForms_eq_one hc h_disc h_unit, mul_one, ha]
 

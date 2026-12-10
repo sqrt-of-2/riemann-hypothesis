@@ -159,7 +159,7 @@ private lemma prod_tamePart_inv_det_sum_mulSingle (i : O.ChosenIndex)
     · simp_all
   have h_r : (∏ j : O.TwistIndex,
       (O.tamePart (O.twistPlace j))⁻¹ (1 : GL r (ResField (O.twistPlace j))).val.det) = 1 :=
-    Finset.prod_eq_one fun j _ ↦ by simp
+    Finset.prod_eq_one fun j _ ↦ by rw [Units.val_one, Matrix.det_one, map_one]
   exact (congrArg₂ (· * ·) h_l h_r).trans (mul_one _)
 
 open scoped Classical in

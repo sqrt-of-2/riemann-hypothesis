@@ -174,7 +174,7 @@ lemma isIntegralAbove_of_finiteImage_mem (hp_not_dvd : ¬p ∣ P.q₁ s) {y : n 
       ((Fact.out : p.Prime).coprime_iff_not_dvd.2 hp_not_dvd).cast hw)
   have hα : Valued.v ((P.α s).val w) ≤ 1 := by
     have h_int : Valued.v ((P.q₁ s : LocField w) * (P.α s).val w) ≤ 1 := mem_Ô.1 q₁_mul_alpha_mem w
-    simp_all
+    rwa [map_mul, h_unit, one_mul] at h_int
   have h_global : algebraMap (P.E s) (𝔸f (P.E s)) (y i) = (P.α s).val * finiteImage y i := by
     simp [finiteImage, WeilData.α]
   calc w.valuation (P.E s) (y i) = Valued.v ((P.α s).val w) * Valued.v (finiteImage y i w) := by

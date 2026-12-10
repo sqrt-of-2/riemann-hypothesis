@@ -285,7 +285,7 @@ lemma isCohomEquiv_someUnitLocus_of_span_eq_top {f : ι → c.baseAlg}
     IsCohomEquiv hodgeCoeff (freeAb.map (someUnitLocus f).ι) := by
   -- The unit ideal holds the weakly regular sequence `1, …, 1` of any length.
   refine (relFreeAb.isCohomEquiv_iff_subsingleton_rel _).2 fun n ↦ ?_
-  exact DepthVanishing.subsingleton_of_isWeaklyRegular (List.replicate (n + 1) 1) (by simp_all)
+  exact DepthVanishing.subsingleton_of_isWeaklyRegular (List.replicate (n + 1) 1) (by aesop)
     (by simp) ⟨by simp⟩
 
 /-- The first `d` variables of a polynomial ring in `d + e` variables form a weakly regular

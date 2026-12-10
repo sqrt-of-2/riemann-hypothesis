@@ -708,7 +708,7 @@ lemma nabla_le_span_of_hasLeadingTerm {c : m → Φ} {l : Φ × ℕ →₀ ℕ}
       ⟨columnOrder.degree (rowExpansion y f), degree_rowExpansion_mem_interlacing hf⟩
     have h_coeff_mem : columnOrder.leadingCoeff (rowExpansion y f) ∈
         nabla R (fun a : {a : m // a ≠ y} ↦ c a) (l' γ) :=
-      HasLeadingTerm.leadingCoeff_mem_nabla (by grind)
+      HasLeadingTerm.leadingCoeff_mem_nabla (by rwa [← h_weight γ])
     obtain ⟨a, ha⟩ : ∃ a : ι γ →₀ R,
         (a.sum fun i r ↦ r • q γ i) = columnOrder.leadingCoeff (rowExpansion y f) :=
       mem_span_range_iff_exists_finsupp.mp (h_span γ h_coeff_mem)
@@ -778,7 +778,7 @@ lemma exists_isStdMinorFamily_of_isEmpty {Φ J m : Type} [Fintype m] [IsEmpty m]
         simpa using mem_nabla.mp hf R 0 0
       have h_prod_zero : ((columnWeight τ h).prod fun (p : Φ × ℕ) (k : ℕ) ↦ (0 : R) ^ k) = 0 := by
         simp [columnWeight, pow_add, ← prod_finsetSum_index, prod_pow_eq_pow_sum, h_sum]
-      have h_r : r = 0 := by grind
+      have h_r : r = 0 := by rwa [h_prod_zero, zero_mul] at h_semi
       simp [h_r]
     · obtain rfl : N = 0 := by simpa using Fintype.card_congr e
       simpa [alternant, columnWeight, univ_eq_empty, Subsingleton.elim _ t, single_apply] using

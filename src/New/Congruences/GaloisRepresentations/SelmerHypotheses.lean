@@ -102,7 +102,7 @@ lemma avatar_conjGal_mul_frob {a : AutChar D.E} {e : NumberField.InfinitePlace D
     avatar_frob _ x.isPlaceOver hℓ (charUnramifiedAt_toAlgebraic hψ hψ_star k j) x.isFrob_inv
   have avatar_at_star :
       ((ha.toAlgebraic k j).avatar (conjGal x.frob)).val = ιℓ (coeff (star x.place)) :=
-    avatar_frob _ x.isPlaceOver.conjPlace_star (by simp_all)
+    avatar_frob _ x.isPlaceOver.conjPlace_star (by simpa)
       (charUnramifiedAt_toAlgebraic hψ_star (by rwa [star_star]) k j)
       (by simpa using x.isFrob_inv.conjPlace_conjGal)
   ext
@@ -160,7 +160,7 @@ lemma isLabeledAt_avatar {a : AutChar D.E} {e : NumberField.InfinitePlace D.E �
     simp [toAlgebraic, ha.baseChange_finPart_locIdele hw hψ_star hx,
       charUnramifiedAt_upsilon w x hx, hx]
   -- The only root of `X - C (charName T (ψ w))` is that name.
-  simp_all
+  simpa [T, value] using kills
 
 end New.Selmer
 
@@ -381,7 +381,7 @@ theorem IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one
       ∃ (g : Gal(Ω/D.E)) (i : Fin 2) (α : ↑O),
         (cyclotomicChar Ω ℓ g).val = D.levelPrime i ^ card n ∧ u g = α • 1 := by
   filter_upwards [hR.span_eq_top, hR.exists_scalar_cyclotomicChar] with O h_span h_scalar u hu
-  simp_all
+  exact ⟨h_span u hu, h_scalar u hu⟩
 
 end RowColumnDefs
 
@@ -559,7 +559,7 @@ lemma isChosen_chosenPlace (hc : IsLiftSetting O c ϑ) (i : O.ChosenIndex) :
     D.IsChosen (O.chosenPlace i) := by
   obtain ⟨j, hj⟩ : O.chosenPlace i ∈ Set.range (D.levelPlaces ϑ).chosenPlace := by
     rw [← hc.toLevelPlaces_eq]
-    simp
+    exact Set.mem_range_self i
   exact hj.subst (D.isChosen_levelPlaces_chosenPlace ϑ j)
 
 open scoped Classical in

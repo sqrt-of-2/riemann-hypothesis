@@ -408,7 +408,7 @@ theorem exists_isTwistMeasure {p : D.CriticalPair} (h_ram : p.IsRamified) :
     exact ⟨integralAlgebraicPart H, fun _ ↦ rfl, by
       simpa [hz.ne'] using isTwistMeasure_integralAlgebraicPart H⟩
   · obtain ⟨F, hF⟩ := exists_isTwistMeasure_of_z_eq_one h_ram hz
-    grind
+    exact ⟨F, fun H ↦ absurd H.2 (by omega), by simpa [hz] using hF⟩
 
 end New.Data.CriticalPair
 

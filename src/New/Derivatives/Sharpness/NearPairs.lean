@@ -173,7 +173,7 @@ lemma exponent_unique {e' : ℕ} (hp : p.Prime) (hk : p ≤ D.k) (h : D.IsNearPa
     (h' : D.IsNearPair p τ e') : e = e' := by
   by_contra hne
   wlog hlt : e < e' generalizing e e' with h_symm
-  · grind
+  · exact h_symm h' h (Ne.symm hne) (by lia)
   -- For `e < e'` the `b`-places `τ`, `-p ^ e τ`, `-p ^ e' τ` are a triple that sparseness excludes.
   exact D.notMem_bPlaces_of_two_partners hp h.nonsplit hk τ e e' h.pos hlt
     (by linarith [h'.two_mul_lt]) h.start_mem h.pow_mul_mem h'.pow_mul_mem
@@ -187,7 +187,7 @@ lemma eq_and_eq_of_partner_eq {τ' : D.Φ} {e' : ℕ} (hp : p.Prime) (hk : p ≤
     exact ⟨mul_left_cancel h_end, rfl⟩
   by_contra hne
   wlog hlt : e < e' generalizing τ τ' e e' with h_symm
-  · grind
+  · exact h_symm h' h h_end.symm (Ne.symm hne) (by lia)
   -- For `e < e'` the places `τ'`, `τ = p ^ (e' - e) τ'`, `-p ^ e' τ'` are `b`-places.
   obtain rfl : τ = D.placeOfInt (-p) ^ (e' - e) * τ' := by
     apply mul_left_cancel (a := D.placeOfInt (-p) ^ e)
@@ -321,7 +321,7 @@ lemma partnerMinTerm_le_div (p : ℕ) (τ : D.Φ) (e : ℕ) :
     D.partnerMinTerm p τ e ≤ D.weight τ / p ^ e := by
   unfold partnerMinTerm
   split_ifs
-  · simp
+  · exact min_le_left _ _
   · positivity
 
 /-- The partner minimum series sum `D.partnerMinSum p τ` is nonnegative. -/
@@ -370,7 +370,7 @@ lemma partnerMinTerm_add_le {p : ℕ} [hp : Fact p.Prime] (τ : D.Φ) (n e : ℕ
   calc D.partnerMinTerm p τ (e + n) ≤ D.weight τ / p ^ (e + n) := D.partnerMinTerm_le_div p τ _
     _ ≤ D.b / (2 ^ e * p ^ n) := by
         grw [D.weight_le_b τ, pow_add, ← pow_le_pow_left₀ zero_le_two hp2 e]
-    _ = 2 * D.b / p ^ n / 2 / 2 ^ e := by grind
+    _ = 2 * D.b / p ^ n / 2 / 2 ^ e := by field
 
 /-- The series of the terms `D.partnerMinTerm p τ e` over `e` converges, by comparison with a
 geometric series. -/
@@ -472,8 +472,8 @@ lemma error_le_padicValNat_lossProduct {p : ℕ} [hp : Fact p.Prime] (hk : p ≤
   have h_length : 6 * (D.b / (D.k * p)) ≤ D.lossFactorCount / p := by
     grw [lossFactorCount, ← le_ceil, ← mul_div_assoc, div_div]
   calc 3 * (D.logB + 2) + D.x ^ 42 + 1 + l₀ D.towerExp * (D.a / D.x₁) + 2 * D.b / (D.k * p)
-      ≤ 3 * (D.b / (D.k * p)) := by grind
-    _ ≤ D.lossFactorCount / p - 1 := by grind
+      ≤ 3 * (D.b / (D.k * p)) := by linarith [h_small, h_gap, mul_div_assoc 2 D.b (D.k * p)]
+    _ ≤ D.lossFactorCount / p - 1 := by linarith [h_one, h_gap, h_length]
     _ ≤ padicValNat p (D.lossProduct l) := D.lossFactorCount_div_sub_one_le l
 
 end Data

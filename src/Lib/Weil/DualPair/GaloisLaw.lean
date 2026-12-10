@@ -252,7 +252,7 @@ lemma map_finHeisenbergOp (hL : V.ScalesTranslations σ b L) (hf : f ∈ V.finit
   have h_phase : σ (semichar x) = semichar (b • x) := by
     simp only [semichar, hL.map_selfDualAddChar, star_smul, smul_dotProduct, dotProduct_smul,
       smul_eq_mul]
-    grind
+    ring_nf
   simp only [finHeisenbergOp, _root_.smul_apply, map_smulₛₗ, h_phase, hL.map_rho hf]
 
 /-- Let `L` be a `σ`-semilinear map on `𝒮 V` that scales finite translations by `u a`, where `a` is

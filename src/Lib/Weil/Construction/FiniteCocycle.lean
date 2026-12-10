@@ -139,7 +139,7 @@ lemma selfDualAddChar_traceOne_dot_congr (g s : Gf E ι) {x₁ x₂ y₁ y₂ : 
   refine selfDualAddChar_congr 0 (mul_mem (star_mem_Ô traceOneAdele_mem)
     (add_mem (sub_mem (star_dotProduct_mem hd₁ hy) h_fst')
       (sub_mem (star_dotProduct_mem hx hd₂) h_snd'))) ?_
-  grind
+  rw [h_diff, mul_add, star_zero, add_zero, add_zero]
 
 /-- The pairs `(x, y)` of finite adelic vectors such that `x + y`, `s x` and `g s y` lie in the
 lattice `Ô^ι`, as an `Ô E`-submodule. The integrand of the cocycle at `(g, s)` lives on it
@@ -467,8 +467,8 @@ lemma mem_cocycleRadical ⦃s : Gf E ι⦄ :
         IsSaturating (LocInt w).matrix (s⁻¹.atPlace w) u :=
       ⟨_, (saturatingElem s⁻¹.val).property.map_evalAt w⟩
     have hb : ofSplitPlace hw u⁻¹ ∈ supportedOn ι {w} := ofSplitPlace_mem_supportedOn hw u⁻¹
-    exact (mul_mem_cancel_left (h_gen _ hb fun _ ↦ by simp_all)).1
-      (h_gen _ (mul_mem hb hs) fun _ ↦ by simp_all)
+    exact (mul_mem_cancel_left (h_gen _ hb fun _ ↦ by simpa [hw] using hu)).1
+      (h_gen _ (mul_mem hb hs) fun _ ↦ by simpa [hw] using hsu)
   intro g
   obtain ⟨Q, _, γ, h_sum, h_smul⟩ := exists_gauss_sum_finProjAction g s
   -- Write `g = a * b` with `a` on `w`, `star w` and `b` off them; the factor `finMultiplier b`

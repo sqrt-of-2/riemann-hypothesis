@@ -360,7 +360,7 @@ lemma New.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k
   have h_rel (x : rel) : κ (θ x) = κ 0 := by
     have hqx : q x.val = 0 := RingHom.mem_ker.mp (h_ker.le (subset_span x.prop))
     calc κ (θ x) = φ (q x.val) := AlgHom.congr_fun h_comm x.val
-      _ = 0 := by simp_all
+      _ = 0 := by rw [hqx, map_zero]
       _ = κ 0 := (map_zero κ).symm
   obtain ⟨a, ha, h_mul⟩ : ∃ a ∉ m, ∀ l : rel, a * θ l = a * 0 := h_near h_rel
   refine ⟨a, ha, θ ∘ surjInv h_surj, fun C ψ hψ ↦ ?_⟩
@@ -537,7 +537,7 @@ lemma New.Variety.injective_H_map_of_comp_eq_nsmul {C : Type 1} [Category C] (k 
   have h_fun : H.map F ν m ∘ H.map F α m = fun x ↦ n • H.map F l m x := by
     funext x
     rw [Function.comp_apply, ← H.map_comp]
-    have h_hom : H.mapHom F Q N m (ν ≫ α) = n • H.mapHom F Q N m l := by simp_all
+    have h_hom : H.mapHom F Q N m (ν ≫ α) = n • H.mapHom F Q N m l := by rw [h_comp, map_nsmul]
     exact DFunLike.congr_fun h_hom x
   have h_torsionFree : HasUniqueDiv (H Q F m) := .of_isTorsionFree k (H Q F m)
   refine Injective.of_comp (f := H.map F ν m) ?_

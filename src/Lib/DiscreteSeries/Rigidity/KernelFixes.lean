@@ -264,7 +264,7 @@ theorem exists_integration_by_parts :
     rw [eq_unitaryLiePart_add_I_smul ε Y]
     -- expand both sides by linearity and use `h_real` on `Y₁` and `Y₂`
     simp [↓map_add, P, integratedRep, h_int, h_real, strongIntegral_apply]
-    grind
+    abel
 
 /-- Let `l = 2λ` have gap `500 n³ + A`, let `e_λ = l.dsKernel`, and let `π` be a representation of
 `U(diag ε)` on `X` with `IsUnitaryRep A π B` (strongly continuous, `‖π g‖ ≤ C‖g‖^A`, `B` hermitian,
@@ -776,7 +776,7 @@ theorem integratedRep_fix_of_isKHighest (hv : l.IsKHighest ρ l.lowestKType v)
       coeff_eq_dsCoeff_of_isKHighest hg hu hd hv hv_casimir hc_ge, smul_eq_mul, mul_left_comm (f _),
       integral_const_mul, h_psi, sub_self, map_zero]
   have h_zero : B d d = 0 := calc
-    _ = B d (integratedRep π f (ι v)) - B d (π 1 (ι v)) := by grind
+    _ = B d (integratedRep π f (ι v)) - B d (π 1 (ι v)) := by rw [map_one, ← map_sub]; rfl
     _ = 0 := by simp only [map_integratedRep hu hf, h_orth, smul_zero, integral_zero, sub_zero]
   simpa [h_zero] using hu.pos d (sub_ne_zero.2 h_ne)
 

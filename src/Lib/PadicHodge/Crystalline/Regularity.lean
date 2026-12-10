@@ -186,7 +186,7 @@ lemma fontaine_regularity (hF : nearOne Γ ≤ F) {b : Bmax} (w : ι →₀ Bmax
   have hgb : toGp g • b ≠ 0 := (smul_ne_zero_iff_ne _).mpr hb
   have hg_i : b * (toGp g • b * toGp g • a i) = b * (toGp g • b * a i) := by
     simpa [mul_left_comm b] using DFunLike.congr_fun hg i
-  simp_all
+  simpa [hb, hgb] using hg_i
 
 include hF in
 /-- Let `hF : nearOne Γ ≤ F`. Let `W` be a submodule of the free `Bmax`-module `ι →₀ Bmax` that is
@@ -209,7 +209,7 @@ lemma le_of_fixed_mem_of_saturated {W W' : Submodule Bmax (ι →₀ Bmax)}
     simp_all
   -- Regularity gives `v = v k • u` with `u` fixed; `u ∈ W` by saturation and `u k = 1`.
   obtain ⟨u, hv_eq, h_fix⟩ := fontaine_regularity hF v hk h_smul
-  have u_mem : u ∈ W := h_sat (v k) hk u (by grind)
+  have u_mem : u ∈ W := h_sat (v k) hk u (by rwa [← hv_eq])
   have hv_coord (i : ι) : v i = v k * u i := DFunLike.congr_fun hv_eq i
   have hu_k : u k = 1 := (left_eq_mul₀ hk).mp (hv_coord k)
   have hu_supp (i : ι) (hi : v i = 0) : u i = 0 :=
@@ -362,7 +362,7 @@ include h hs in
     simpa [y_fix] using h_repr.symm
   calc β y = tensorAction Bmax (ofAdd m, toGp s) (ρ s) (linearCombination Bmax v (v.repr y)) := by
         simp [β, linearCombination, Finsupp.sum, h_coef, v.constr_apply, tensorAction_smul]
-    _ = tensorAction Bmax (ofAdd m, toGp s) (ρ s) y := by simp
+    _ = tensorAction Bmax (ofAdd m, toGp s) (ρ s) y := by rw [v.linearCombination_repr]
 
 /-- Let `ρ` be potentially crystalline and `toGp s` in inertia (`(toGp s, 0)` a Weil pair). On
 `Dpcris ρ`, the elements fixed by all `g` near `1`, the map `linearFrob ρ s 0` is the action of
@@ -584,7 +584,7 @@ lemma baseChangePairing_mem_fixedPeriods {x : Bmax ⊗[ℤ_[p]] T''} {y : Bmax �
       (tensorAction Bmax (toGp g) (ρ g) y) =
       tensorAction Bmax (toGp g) (ρ' g) (baseChangePairing B x y) :=
     baseChangePairing_map B (hB_equiv g) x y (smul_mul' (toGp g))
-  grind
+  rw [← h_map, x_fix, y_fix]
 
 /-- Let `B : T'' → T → T'` be a `ℤ_[p]`-bilinear map, equivariant for `σ`, `ρ`, `ρ'` (`hB_equiv`),
 whose values span `T'` over `ℤ_[p]` (`h_surj`). If `σ` and `ρ` are admissible along `F` (the
@@ -722,7 +722,7 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
           tensorAction Bmax (toGp g) (charRep R (χ ^ c) g)
             (baseChangePairing B x (d i.fst i.snd)) :=
         baseChangePairing_map B (h_equiv g) x (d i.fst i.snd) (smul_mul' (toGp g))
-      simp_all
+      rwa [hg] at h_map
     · simpa [← hd, LinearMap.pi, ↓h_coef] using hΨ (coeffEnd R _ 1 x)
   exact ⟨hσ, fun _ _ hs h_killed ↦
     isKilledBy_inv_of_pairing c (hσ.mono hF) b h_equiv v hΨ h_coef adm_char hs h_killed⟩

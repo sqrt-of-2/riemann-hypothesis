@@ -165,7 +165,7 @@ lemma pow_le_card_reductions_mul [Finite M] (ℓ : ℕ) {ι : Type} [Fintype ι]
     have h_range (x : f.ker) : (x : X).1 ∈ values.range := (QuotientAddGroup.eq_zero_iff _).1 x.2
     have h_torsion (x : f.ker) : ℓ • (x : X).val = 0 := (x : X).property
     exact Nat.card_le_card_of_injective (fun x ↦ ⟨⟨_, h_range x⟩, Subtype.ext (h_torsion x)⟩)
-      fun x x' h ↦ by grind
+      fun x x' h ↦ by simpa only [Subtype.ext_iff] using h
   calc Nat.card {a : M // ℓ • a = 0} ^ card ι
     _ = Nat.card X := by
       rw [← Nat.card_eq_fintype_card, ← Nat.card_fun]

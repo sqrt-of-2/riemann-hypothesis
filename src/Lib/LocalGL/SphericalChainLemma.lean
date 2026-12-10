@@ -307,7 +307,7 @@ lemma New.Patching.chain_lemma (hB : IsUnitary ρ.ρ B)
       (levelSpace_anti (proIwahori_le_blockParahoric fun _ _ h ↦ by lia)
         (partialHecke_mem_levelSpace hx))
   have T_zero : T 0 = x := partialHecke_zero_right hx
-  have avg_x : compactMean ρ.ρ proIwahori x = x := by grind
+  have avg_x : compactMean ρ.ρ proIwahori x = x := by simpa only [T_zero] using avg_T 0
   have adj (g : (LocField w)ˣ) (y z : ρ) : B (u g⁻¹ y) z = B y (u g z) := by
     simp [u, mulSingle_inv, hB.adjoint_eq_inv, hB.compactMean_adjoint]
   -- The count of hyperplanes (row `0`, tested by the mean) is the recursion for `U`.
@@ -364,7 +364,7 @@ lemma le_norm_sq_of_isRoot_of_not_isRoot_mul (hx_ne : x ≠ 0) (hP_eq : P = heck
     (hqc : ¬P.IsRoot (w.q * c)) :
     (w.q : ℝ) ^ N / w.q ^ 2 ≤ ‖c‖ ^ 2 := by
   obtain ⟨h_bound, -⟩ := chain_lemma hB hx hx_ne hP_eq ht (v_uniformizer w)
-  simp_all
+  exact h_bound c hc hqc
 
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Let x be a spherical Hecke eigenvector, with eigenvalues t_j, in a unitary representation of

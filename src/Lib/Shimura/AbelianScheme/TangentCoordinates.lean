@@ -113,7 +113,7 @@ abbrev Variety.sqZeroReduction :
 /-- The projection R ⊕ M → R of the trivial square-zero extension is a square-zero extension. -/
 instance isSqZeroExt_fstHom : IsSqZeroExt (ofHom (fstHom R R M).toRingHom) where
   coe_surjective := fst_surjective
-  mul_eq_zero ha hb := by ext <;> simp_all
+  mul_eq_zero := by aesop
 
 variable (A) in
 /-- The functions z are coordinates at 0 over s : Spec B → S in which O acts by the matrices m:
@@ -469,15 +469,15 @@ private lemma IsLieChart.of_tangentCoords_smul_add {b : O → Fin g → Fin g �
     IsLieChart A t V zg fun a : O ↦ (toCols₁ (b a)).map φ := by
   refine IsLieChart.of_isEtaleChart hz ?_ ?_ ?_
   · intro C₁ φ₁ t₁ ht₁
-    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by simp_all
-    simp_all
+    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by rw [map_comp_assoc, ht, ht₁]
+    exact h_in
   · intro C₁ φ₁ t₁ ht₁ D ψ _ y hy a
-    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by simp_all
+    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by rw [map_comp_assoc, ht, ht₁]
     -- Take `y' = 0`: only the first `g` columns of `b a` remain.
     -- `using!`: the sum matches `mulVec` of the first `g` columns only up to unfolding.
     simpa [dotProduct] using! h_coords_smul_add a hy (comp_zero _)
   · intro C₁ φ₁ t₁ ht₁ D ψ _ y x hy hx
-    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by simp_all
+    obtain rfl : map (φ ≫ φ₁) ≫ s = t₁ := by rw [map_comp_assoc, ht, ht₁]
     -- The linear form for `c = 1` at `(y, x)` is the sum of those at `(y, 0)`, `(0, x)`.
     have h_split : tangentCoords zg ((1 : O) • (y + x)) =
         tangentCoords zg ((1 : O) • (y + 0)) + tangentCoords zg ((1 : O) • (0 + x)) := by
@@ -544,7 +544,7 @@ lemma IsInfinitesimal.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero (hy : 
   · have h_smul_zero : (m : C) • tangentCoords z y = 0 := by simp_all
     exact h_lie.isEtaleChart.eq_zero_of_tangentCoords_eq_zero h_in hy
       (hm.smul_eq_zero.1 h_smul_zero)
-  · have h_coords_zero : tangentCoords z (m • y) = 0 := by simp_all
+  · have h_coords_zero : tangentCoords z (m • y) = 0 := by rw [h_dv, hm, zero_smul]
     exact h_lie.isEtaleChart.eq_zero_of_tangentCoords_eq_zero h_in (h_nsmul m) h_coords_zero
 
 /-- Let A → S be smooth of constant relative dimension, let t : Spec C → S factor through

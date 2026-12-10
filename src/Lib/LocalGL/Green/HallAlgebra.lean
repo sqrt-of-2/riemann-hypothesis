@@ -941,7 +941,7 @@ lemma exists_eq_evalGL {Y : GL n k → ℂ} (h_conj : IsClassFunction Y) :
   obtain ⟨e, _⟩ := simClassOf_eq_iff.1 h_cls.symm
   have h_g : g = toLin.symm (.ofLinearEquiv e) * l * (toLin.symm (.ofLinearEquiv e))⁻¹ := by
     simp_all [← toLin.injective.eq_iff, eq_mul_inv_iff_mul_eq, Units.ext_iff, DFunLike.ext_iff]
-  simp_all
+  rw [h_g, h_conj l]
 
 /-- **Frobenius reciprocity.** Let `k` be a finite field. Each `F a` is a complex function on
 similarity classes of square matrices over `k` of all sizes, in `Hall k`, whose product is parabolic
@@ -980,11 +980,11 @@ lemma classInner_evalGL_prod [Finite k] {s : Finset ι} (hs : ∀ i : n, b i ∈
     card_congr (subtypeSubtypeEquivSubtype (q := (b · = a)) (by grind)).symm
   have h_prod : ∏ a ∈ s, (F a).rankPart (card {i // b i = a}) =
       ∏ a ∈ s, (F a).rankPart (card {i // b' i = a}) :=
-    prod_congr rfl fun a ha ↦ by simp_all
+    prod_congr rfl fun a ha ↦ by rw [h_card a ha]
   have hs' (i : {i // ¬b i = m}) : b' i ∈ s := by grind
   have h_notMem : m ∉ s := by grind
   rw [classInner_evalGL, prod_insert h_notMem, ← card_congr e, card_sum,
-    rankInner_mul_eq_rankInner_skew (by simp_all), ← classInner_evalGL, h_prod, ih b' hs']
+    rankInner_mul_eq_rankInner_skew (by grind [rankPart]), ← classInner_evalGL, h_prod, ih b' hs']
   simp [skew, ← classInner_evalGL, classInner, blockAverage_simClassOf, ← finMean_const_mul,
     ← finMean_prod (Prod.rec _), Hall.evalGL]
   -- A matrix with invertible diagonal blocks and a zero upper right block is invertible, and it is

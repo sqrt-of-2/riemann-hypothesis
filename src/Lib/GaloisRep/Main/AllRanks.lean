@@ -230,7 +230,7 @@ lemma New.GaloisRep.PolyKillsAt.of_mul_of_isCoprime {ℓ : ℕ} {E n : Type} [Th
   obtain ⟨u, v, huv⟩ := hab
   -- Bézout cancels the auxiliary factors inside the ideal of annihilating polynomials.
   -- This argument does not require any of the polynomials to be characteristic.
-  have hP_eq : P = P * a * u + P * b * v := by grind
+  have hP_eq : P = P * a * u + P * b * v := by linear_combination -P * huv
   rw [hP_eq]
   exact (ha.of_dvd (dvd_mul_right _ u)).add (hb.of_dvd (dvd_mul_right _ v))
 
@@ -350,7 +350,7 @@ lemma New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq {ℓ : ℕ} {E m : Typ
       (Q y.place).scaleRoots (z y.place) = P y.place) :
     Attached P (twistByChar ν σ) := by
   have hσ_cont : Continuous σ := hσ.continuous
-  refine ⟨.of_coeHom_comp (.smul (by grind) (by fun_prop)), hσ.isTraceNondeg.twist ν,
+  refine ⟨.of_coeHom_comp (.smul (by fun_prop) (by fun_prop)), hσ.isTraceNondeg.twist ν,
     IsOpenMap.id, fun η hη ↦ ?_⟩
   filter_upwards [hσ.eventually_norm_coeff_le hη, hev] with y hy ⟨hν_val, hQ_monic, hQ_scale⟩
   -- Twisting scales the roots by the value of `ν`, of norm one, so each coefficient of the
@@ -358,7 +358,7 @@ lemma New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq {ℓ : ℕ} {E m : Typ
   have hν_norm : ‖(ν y.frob).val‖ = 1 :=
     ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace ⟨ν, hν⟩ y.frob
   have hy_frob (i : ℕ) : ‖(σ y.frob).val.charpoly.coeff i - ιℓ ((Q y.place).coeff i)‖ ≤ η := by
-    simp_all
+    simpa [coeff_sub, coeff_map] using hy y.frob rfl i
   simpa [← hQ_scale, Units.smul_def, charpoly_smul_coeff, hQ_monic.natDegree_eq, ← hν_val,
     mul_comm (ιℓ _), ← mul_sub, hν_norm] using hy_frob
 
@@ -446,7 +446,7 @@ private lemma New.GaloisRep.exists_attached_mul_prod_X_sub_C {ℓ : ℕ} {E n : 
       refine congrArg₂ (· + ·) (by grind) ?_
       -- The last `t` jumps match in the same order if `τ` is in the CM type, reversed otherwise.
       split
-      · grind
+      · ring_nf
       · exact sum_equiv Fin.revPerm _ _ (by simp +arith)
     rw [h_jumps_eq]
     exact hρ_jumps hσ_loc.hasJumpsAt hχ_jumps
@@ -608,9 +608,9 @@ def endPreserving {W : Type*} [AddCommGroup W] [Module ℂ W] [Module EllAdicInt
     [IsScalarTower EllAdicIntegers ℂ W] (M : Submodule EllAdicIntegers W) :
     Subalgebra EllAdicIntegers (Module.End ℂ W) where
   carrier := {T : Module.End ℂ W | ∀ f ∈ M, T f ∈ M}
-  mul_mem' := by simp_all
-  add_mem' ha hb f hf := add_mem (ha f hf) (hb f hf)
-  algebraMap_mem' r f hf := M.smul_mem r hf
+  mul_mem' := by aesop
+  add_mem' := by aesop
+  algebraMap_mem' := by aesop
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n]
   [DecidableEq n] {V : Space E n 1} {κ : Weight E}
@@ -699,7 +699,7 @@ lemma heckeFun_mem_localGroupAlgebra {G : Type*} [Group G] (hw : w.IsSplit)
   · -- the term is the translation by an element of the range of `ofSplitPlace hw`, a generator
     have h_gen : V.formTranslation κ (ofSplitPlace hw (θ q.out)) ∈ localGroupAlgebra w :=
       subset_adjoin ⟨_, ofSplitPlace_mem_supportedOn hw (θ q.out), rfl⟩
-    simp_all
+    simpa [hq] using h_gen
   · simp [hq]
 
 private lemma mem_eigenformsAt_iff : f ∈ eigenformsAt V κ w t ↔ ∀ hw : w.IsSplit,

@@ -319,7 +319,7 @@ lemma form_one_eq_zero (a : M) : ν 1 a = 0 := by
     simpa using φ_coset 1
   have h_add : ν 1 a = ν 1 a + ν 1 a := by
     simpa [← map_nsmul, D.val_one_nsmul] using D.form_eq_add hS hγ hν (hO _ _ h_coset) a
-  simp_all
+  exact left_eq_add.1 h_add
 
 /-- Let the primes of `S` divide `q`, let elements in one coset of `O` act alike on the `m`-th roots
 of the `q`-units fixed by `U`, let the split primes `s` be indexed by the cosets of `O` with
@@ -469,7 +469,7 @@ lemma isRelation_ite_form
     simp [ν_τ]
   · simp only [(p _).frob_mem, ite_true]
     exact D.form_sum_eq_zero hS hO φ_coset hγ hν p p_inj (fun j h ↦ hp j (hqT _ h))
-      (fun i j h ↦ hp j (by grind)) hx
+      (fun i j h ↦ hp j (by simpa [← h] using hsT i)) hx
 
 /-- Let the primes of `S` divide `q`, let elements in one coset of `O` act alike on the `m`-th roots
 of the `q`-units fixed by `U`, let the split primes `s` be indexed by the cosets of `O` with
@@ -557,10 +557,10 @@ theorem exists_splitPlaces_forall_exists_mem_relations {p : ℕ} [NeZero p] (hp 
   have hTp (v : FinPlace K) (hv : v ∈ T) : ↑p ∉ v.asIdeal := by
     obtain hqv | ⟨i, rfl⟩ : ↑q ∈ v.asIdeal ∨ v ∈ Set.range s.v := by simpa [T] using hv
     · exact natCast_notMem_of_coprime hqp hqv
-    · simp_all
+    · exact hsp i
   have h_detect : s.FrobeniiDetectRoots := fun y hy h_fix g hg ↦ by
     -- `g ∈ U` acts on `y` as the Frobenius element in its coset.
-    grind
+    rw [hO _ _ (φ_coset g hg) y hy, h_fix]
   refine ⟨q, hq, _, inferInstance, I, s, γ, T, hS, fun v hv ↦ hqT v (hS v hv), hTp, h_detect, hγ,
     fun ν hν ↦ ?_⟩
   -- The relation is `g ↦ ν (g O)` on `U`; its value at each Frobenius element is the one of `ν`.

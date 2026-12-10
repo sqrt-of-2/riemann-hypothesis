@@ -370,7 +370,7 @@ lemma isUnit_det_and_norm_inv_le (hT : 4 ≤ T) (hY : Y ∈ ball Z (T ^ 6)⁻¹)
   rw [mem_ball_iff_norm] at hY
   have hZ_unit : IsUnit Z.det := (RealPlace.mem_openCell.1 hZ.mem_openCell).1.isUnit
   have h_small : T * (T ^ 6)⁻¹ ≤ 2⁻¹ := by
-    grw [show T * (T ^ 6)⁻¹ = (T ^ 5)⁻¹ by grind, ← hT]
+    grw [show T * (T ^ 6)⁻¹ = (T ^ 5)⁻¹ by field, ← hT]
     norm_num
   have hY_unit : IsUnit Y.det := by
     have h_lt : ‖-(Z⁻¹ * (Y - Z))‖ < 1 := by
@@ -387,7 +387,7 @@ lemma isUnit_det_and_norm_inv_le (hT : 4 ≤ T) (hY : Y ∈ ball Z (T ^ 6)⁻¹)
     grw [h_small] at h_diff
     linarith [norm_le_insert' Y⁻¹ Z⁻¹, hZ.norm_inv_le]
   refine ⟨hY_unit, hY_inv, ?_⟩
-  grw [h_diff, hY_inv, show 2 * T * (T * (T ^ 6)⁻¹) = 2 * T⁻¹ ^ 4 by grind]
+  grw [h_diff, hY_inv, show 2 * T * (T * (T ^ 6)⁻¹) = 2 * T⁻¹ ^ 4 by field]
 
 /-- If `T > 0` and `Z` lies in Ω with `‖Z⁻¹‖`, `‖Z‖` and `1 / ν(Z)` at most `T` (`IsBoundedInCell`),
 then `ν(Z)² = oneSubNormSqInvCorner Z` is at least `T ^ (-2)`. -/
@@ -539,7 +539,7 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
       conjTranspose_fromCols_eq_fromRows_conjTranspose, fromCols_mul_fromBlocks, inclMatrix,
       diagLast, Matrix.add_mul, Matrix.mul_assoc, Matrix.sub_mul, actOnCols,
       fromCols_mul_fromRows, isUnit_iff_isUnit_det, fromBlocks_multiply, Matrix.mul_add]
-    grind
+    abel
   have hν_sq : (oneSubNormSqInvCorner Z : ℂ) =
       1 - starRingEnd ℂ (Z⁻¹ (last 𝔰.ϱ) (last 𝔰.ϱ)) * Z⁻¹ (last 𝔰.ϱ) (last 𝔰.ϱ) := by
     simp [oneSubNormSqInvCorner, invCorner, conj_mul']

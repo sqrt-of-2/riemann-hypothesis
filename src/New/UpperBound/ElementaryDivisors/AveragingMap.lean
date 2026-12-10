@@ -255,8 +255,8 @@ lemma map_contractOtherCopies {g : GL (Fin k) W} (hg : g ∈ levi W (twoBlock k 
       update l j (m ∘ₗ (conjSubst (T.embedding j) g).toLinearMap) i ψ =
         update l j m i (conjSubst (T.embedding i) g ψ) := by
     obtain rfl | hi := eq_or_ne i j
-    · simp
-    · simp_all
+    · rw [update_self, update_self, LinearMap.comp_apply, AlgHom.toLinearMap_apply]
+    · rw [update_of_ne hi, update_of_ne hi, hl i]
   rw [mulVec_mulVec, T.letterRep_mul_frobContraction hg h_update, ← mulVec_mulVec,
     contractOtherCopies, map_sum, mulVec, dotProduct]
   refine sum_congr rfl fun γ _ ↦ ?_
@@ -590,7 +590,7 @@ theorem exists_average_mem_defectConditions_and_dvd_sub [IsDomain O] [CharZero O
     grind
   have hD_pow : D < T.p ^ (T.frobExp * N) := by
     rw [pow_mul]
-    grind
+    exact (Nat.le_add_right D k).trans_lt hD
   have h_exists (j : ZMod N) : ∃ I : Dual O (MvPolynomial (Fin k × Fin k) O),
       IsAverage (twoBlock k r) (T.embedding j) (rootVector a r) (2 * defectThreshold k c * T.P ^ ℓ)
         ((T.p : O) ^ T.multinomialExponent k) D I :=
@@ -607,12 +607,12 @@ theorem exists_average_mem_defectConditions_and_dvd_sub [IsDomain O] [CharZero O
     | empty =>
       rw [partialAverage_empty, smul_mulVec, one_mulVec, mul_smul_comm, dotProduct_smul,
         smul_eq_mul, sub_self]
-      simp
+      exact dvd_zero _
     | insert j J hj ih =>
       have h_add := dvd_add
         (T.pow_dvd_pairing_partialAverage_insert_sub hp ha h_small hℓ_le hI hb hj h hh') ih
-      simp_all
-  simp_all
+      rwa [sub_add_sub_cancel] at h_add
+  exact h_chain univ
 
 end FrobeniusCycle
 

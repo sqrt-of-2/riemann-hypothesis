@@ -48,7 +48,7 @@ Notions from other files:
   (the `T`-integers) that are integral at every finite place outside `T`.
 * `New.genIndex a`, `New.denomIndex O a`: the generalised index `[O : a O]` and the denominator
   `[O : O ∩ a⁻¹ O]`.
-* `TauCeti.SieveSystem`: the axioms of the sieve for a family of forms `J i` on pairs of heads, at a
+* `New.SieveSystem`: the axioms of the sieve for a family of forms `J i` on pairs of heads, at a
   place or a product of places.
 
 ## Relation to the literature

@@ -479,7 +479,7 @@ lemma koszulExact_pd_line {K : Type} [CommRing K] [Algebra A K] (E : CrysTest A)
   have hγ' : bc γ.toLinearMap ∘ₗ bc m = bc m := by
     simpa [bc, baseChange_comp] using congrArg bc hγ_comp
   have hS_bij : Bijective (bc γ.toLinearMap ∘ₗ bc S - bc S) := by
-    have h_bij_S : Bijective (bc (γ.toLinearMap ∘ₗ S - S)) := by simp_all
+    have h_bij_S : Bijective (bc (γ.toLinearMap ∘ₗ S - S)) := by simpa [hS] using h_bij W
     simpa [bc, baseChange_comp, sub_eq_add_neg] using h_bij_S
   have hV_bij : Bijective (bc (q • v • (1 : End B E))) := by simpa using h_bij 0
   have hG' : bc m ∘ₗ bc (q • t • κ) - bc (q • v • (1 : End B E)) = bc S ∘ₗ bc G := by

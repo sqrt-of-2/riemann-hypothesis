@@ -375,8 +375,8 @@ private lemma coeff_rescale_eq_rescaleRemainder {m : ℕ} (hm : m ≠ 0) {π : v
         (π * coeff n (rescaleRemainder m π b₁ g) : valRingCp p)) := by
   rw [rescaleRemainder, coeff_mk]
   by_cases hn : coeff n g = 0
-  · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by simp_all)
-    have hn₂ : n ≠ 1 + m := fun h ↦ b₁.ne_zero (by simp_all)
+  · have hn₁ : n ≠ 1 := fun h ↦ hπ₀ (by rw [← hg₁, ← h, hn])
+    have hn₂ : n ≠ 1 + m := fun h ↦ b₁.ne_zero (by rw [← hb₁, ← h, hn])
     simp [hn, hn₁, hn₂]
   obtain ⟨i, rfl⟩ := h_degree n hn
   rw [pow_add, pow_mul', hϖ, Nat.add_sub_cancel_left, Nat.mul_div_cancel i hm.bot_lt]
@@ -387,7 +387,7 @@ private lemma coeff_rescale_eq_rescaleRemainder {m : ℕ} (hm : m ≠ 0) {π : v
     have h_inv : ((b₁⁻¹ : (valRingCp p)ˣ) : ℂ_[p]) * b₁ = 1 := mod_cast b₁.inv_mul
     simp [hb₁, hm, mul_assoc, h_inv]
   · -- Degree `1 + (i + 2) m`, the only degrees in which `E` can be nonzero.
-    have h_lt : 1 + m < 1 + (i + 1 + 1) * m := by grind
+    have h_lt : 1 + m < 1 + (i + 1 + 1) * m := by nlinarith [hm.bot_lt]
     simp [h_lt, hm]
     ring
 

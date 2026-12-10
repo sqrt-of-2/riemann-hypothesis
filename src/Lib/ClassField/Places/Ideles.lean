@@ -359,7 +359,7 @@ principal idele times an idele that is a unit outside `S`. -/
 lemma exists_superset_sup_idelesUnitOff_eq_top (hR : R.Finite) :
     ∃ S : Set (FinPlace K), S.Finite ∧ R ⊆ S ∧ principalIdele.range ⊔ idelesUnitOff S = ⊤ := by
   obtain ⟨S, hS, hRS, -, h_sup⟩ := exists_sup_idelesUnitOff_eq_top hR ∅ Set.finite_empty
-  grind
+  exact ⟨S, hS, hRS, h_sup⟩
 
 /-- An open subgroup `H` of the finite ideles that contains the principal ideles of the totally
 positive elements of `Kˣ` has finite index. -/

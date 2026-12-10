@@ -462,7 +462,7 @@ lemma heckePolyOp_pairWeilTarget :
     div_mul_cancel₀ (w.q ^ k * X) (b.frobValue_ne_zero m w), smul_schrodingerOp]
   congr! 2
   ext x
-  simp [residueDatum, h_split]
+  simp only [residueDatum, h_split, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
 
 /-! ### Transfer through equivariant maps and lifts -/
 
@@ -520,7 +520,7 @@ lemma hecke_transfer_of_pairing {ρ : Representation ℂ (Gf E m) Z}
     -- `hB` at `g`, `h`, with the datum `Ψ` replaced by its value.
     have h_pair (u : W) : ρ h (B f u) = B (pairWeil S T a b ((1, g), 1, h) f) (π g u) := by
       obtain ⟨Ψ, hΨ_val, hΨ_eq⟩ := hB g h u
-      simp_all
+      simpa [← hΨ_val] using hΨ_eq
     ext u
     simp [h_pair]
   obtain ⟨π_sph, ρ_sph, h_hecke⟩ :

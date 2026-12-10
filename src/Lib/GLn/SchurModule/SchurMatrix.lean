@@ -217,7 +217,7 @@ lemma linearIndependent_nablaBasis : LinearIndependent R (nablaBasis R n κ) := 
   refine .of_comp split.toLinearMap
     ((linearIndependent_equiv' (piSplitAt τ _) ?_).mpr (linearIndependent_smul h_one h_rest))
   funext i
-  simp_all
+  exact (h_split i).symm
 
 omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Over any commutative ring, the polynomial ∏_τ det(y_τ)^{e_τ} is a regular element (not a
@@ -426,7 +426,7 @@ lemma GL.coord_mem_of_coeff_mem (A : AddSubgroup R) (e : Φ → ℕ) {f : Matrix
     linearIndependent_iff.mp (linearIndependent_nablaBasis_mul_detPow e) (fun j ↦ φ (x j)) h_rel i
   -- `φ` is injective: its value at `x i` is zero only if the class of `x i` is.
   have h_class_zero : ((x i : R) : R ⧸ A) = 0 := by simpa [φ, Q, TrivSqZeroExt.ext_iff] using h_zero
-  simp_all
+  exact (QuotientAddGroup.eq_zero_iff _).mp h_class_zero
 
 /-! ### Characterisation of Schur matrices and diagonal matrices -/
 
@@ -496,7 +496,7 @@ lemma weyl_character {a : Φ → ℕ} (e : ∀ τ : Φ, Fin (a τ) ≃ n τ) (x 
         ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h), ∏ s : Fin h, x τ (T.val h j s) := by
     rw [schur_diagonal_eq_prod, trace_diagonal, Fintype.prod_sum]
   rw [h_trace, ← prod_mul_distrib]
-  simp_all
+  exact Finset.prod_congr rfl fun τ _ ↦ h_place τ
 
 /-- The Schur matrix of a family of identity matrices is the identity matrix. -/
 @[simp]
@@ -742,7 +742,7 @@ lemma sum_tableauWeight_le (i : WeylIndexFamily n κ) (τ : Φ) (A : Finset (n �
   have h_col (p : Σ h : Fin (rankAt n τ), Fin (κ τ h)) : count p ≤ min #A p.fst := by
     apply le_min
     · -- the entries of the column that lie in `A` are distinct elements of `A`
-      exact card_le_card_of_injOn _ (fun s hs ↦ by grind)
+      exact card_le_card_of_injOn _ (fun s hs ↦ by simpa using hs)
         (tableau_col_injective i τ p.fst p.snd).injOn
     · exact card_finset_fin_le _
   have h_left : ∑ a ∈ A, tableauWeight i τ a = ∑ p, count p := by
@@ -957,7 +957,7 @@ private lemma exists_equiv_nablaBasis_one_row {a : ℕ} {m σ : Type} [Fintype m
       grind [cases Fin]
   -- Distinct basis vectors are distinct monomials.
   have h_inj : Function.Injective φ := fun i j h_eq ↦
-    (linearIndependent_nablaBasis (R := ℂ)).injective (by simp_all)
+    (linearIndependent_nablaBasis (R := ℂ)).injective (by rw [hφ, hφ, h_eq])
   have h_surj : Function.Surjective φ := by
     rintro ⟨d, hd⟩
     -- A monomial of degree `a` in the first column is semi-invariant of the right weight.

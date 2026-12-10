@@ -414,7 +414,7 @@ lemma IsSlice.fiberIntegral_conj_eq (hX : IsSlice j H C X) (Ψ : TestFunction (�
     fiberIntegral j ν Ψ g' ((j g')⁻¹ * x * j g') = fiberIntegral j ν Ψ g ((j g)⁻¹ * x * j g) := by
   have h_conj : (j (g⁻¹ * g'))⁻¹ * ((j g)⁻¹ * x * j g) * j (g⁻¹ * g') = (j g')⁻¹ * x * j g' := by
     simp [mul_assoc]
-  have h_mem : g⁻¹ * g' ∈ H := (hX.conj_mem_iff _ hg (g⁻¹ * g')).1 (by simp_all)
+  have h_mem : g⁻¹ * g' ∈ H := (hX.conj_mem_iff _ hg (g⁻¹ * g')).1 (by rwa [h_conj])
   rw [← fiberIntegral_mul_conj Ψ g ((j g)⁻¹ * x * j g) ⟨g⁻¹ * g', h_mem⟩, h_conj,
     mul_inv_cancel_left]
 
@@ -478,11 +478,11 @@ theorem IsSlice.exists_isImage (hX : IsSlice j H C X) (ν : Measure H) [ν.IsHaa
   obtain ⟨f, hf⟩ : ∃ f : TestFunction G, ∀ x : C, f.val x = F x := exists_extension hX.isClosed F'
   refine ⟨f, fun a y _ ↦ ?_⟩
   have h_conj : (j a)⁻¹ * (j a * y * (j a)⁻¹) * j a = y := by group
-  have h_mem : (j a)⁻¹ * (j a * y * (j a)⁻¹) * j a ∈ X := by simp_all
+  have h_mem : (j a)⁻¹ * (j a * y * (j a)⁻¹) * j a ∈ X := by rwa [h_conj]
   let x : C := ⟨j a * y * (j a)⁻¹, (hX.mem_iff _).2 ⟨a, h_mem⟩⟩
   calc f.val x = F x := hf x
     _ = fiberIntegral j ν Ψ a ((j a)⁻¹ * x * j a) := hX.fiberIntegral_conj_eq Ψ h_mem (hg x)
-    _ = fiberIntegral j ν Ψ a y := by grind
+    _ = fiberIntegral j ν Ψ a y := by rw [h_conj]
 
 /-! ### Step 2: invariant distributions on images -/
 

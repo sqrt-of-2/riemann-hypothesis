@@ -107,7 +107,7 @@ private lemma natCard_blockTriangularGroup_toDual [Finite K] :
     have h_size : Fintype.card {j : Fin k // b j = i} = 1 := by
       rw [← Nat.card_eq_fintype_card]
       change Nat.card {j : Fin k // j = OrderDual.ofDual i} = 1
-      simp
+      exact Nat.card_unique
     rw [card_GL_eq_prod (R := ℝ), h_size]
     simp
   have h_entries : Nat.card {p : Fin k × Fin k // b p.1 < b p.2} = ∑ i : Fin k, i.val := by
@@ -507,7 +507,7 @@ lemma FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos
     rw [show g = y * x from congrArg Subtype.val hyx.symm, map_mul, AlgHom.mul_apply,
       T.coeff_polyAction_of_mem_parahoric (Subgroup.mem_subgroupOf.1 y.property) (fun _ ↦ rfl)
         (h_least x x.val.property)] at hα
-    simp_all
+    exact right_ne_zero_of_mul hα
   refine ⟨x, α, h_occurs, fun i b b' hb h_block ↦ ?_⟩
   have h_step (s : ZMod N) : height (T.rootVar b b' s) - height (T.rootVar b' b s) = 1 := by
     cases h_even : T.isEven s <;> simp [height, rootVar, h_even, ← hb]
@@ -587,7 +587,7 @@ lemma FrobeniusCycle.exists_mem_defectCone_sum_le (a : Fin k) :
     rw [defectWeight_dotProduct_pieriStepMap]
     by_cases h_even : T.isEven i
     · simp only [rootVar, hσ, ν, h_even, ite_true, hμ_succ b b' hb]
-      grind
+      split_ifs <;> linarith
     · simp only [rootVar, hσ, ν, h_even, Bool.false_eq_true, ite_false, hμ_succ b b' hb]
       split_ifs <;> nlinarith
   · rw [hσ]
@@ -621,7 +621,7 @@ lemma FrobeniusCycle.smul_add_mem_defectCone_inter_degreeSlab
     split_ifs at hβ_le hσ_le <;> linarith
   · obtain ⟨h_low, h_up⟩ := h_deg s
     simp only [Pi.add_apply, sum_add_distrib]
-    grind
+    constructor <;> linarith
 
 /-! ### The count -/
 
@@ -669,7 +669,7 @@ lemma FrobeniusCycle.div_mem_defectCone_inter_degreeSlab [CharP K T.p]
             T.weight_defectWeight_le_of_coeff_polyAction_powerPacking hm hF hg hα i
         _ ≤ m * (4 * t) := mul_le_mul_of_nonneg_left (by linarith) hm_pos.le
     · have h_block : twoBlock k a' b = twoBlock k a' b' := by grind [twoBlock, Fin.val_inj]
-      grind
+      simpa using h_nonpos i b b' hb h_block
   · obtain ⟨h_low, h_up⟩ := T.sum_mem_Icc_of_coeff_polyAction_powerPacking hm hα s
     rw [← sum_div, ← cast_sum, Set.mem_Icc, le_div_iff₀' hm_pos, div_le_iff₀' hm_pos,
       add_sub_cancel_right]
@@ -794,7 +794,7 @@ lemma FrobeniusCycle.exists_finrank_defectConditions_le_volume
       mul_nonneg (by positivity) (sum_nonneg fun b _ ↦ hσ_nonneg (b, s))
     have ht_real : (2 * (k + 1) : ℝ) ≤ t := mod_cast ht
     simp only [D, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
-    grind
+    constructor <;> linarith
   -- The set `Y` is bounded and convex, so the number of its points in `m⁻¹ ℤ ^ (k N)`, divided
   -- by `m ^ (k N)`, tends to its volume. It suffices to bound the dimension along `m = q ^ j`.
   set Y : Set (Fin k × ZMod N → ℝ) := T.defectCone a 0 ∩ degreeSlab k D
@@ -926,7 +926,7 @@ lemma FrobeniusCycle.pieriStepMap_mem_defectCone_iff {a' : Fin k}
   cases h_even : T.isEven i <;>
     simp only [h_even, cast_pow, Bool.false_eq_true, ↓reduceIte, pieriStepMap_apply, Pi.one_apply,
       Equiv.Perm.coe_one, id_eq, neg_mul, one_mul, neg_sub, tsub_le_iff_right, sub_add_cancel]
-  grind
+  constructor <;> intro <;> linarith
 
 /-- For a Frobenius cycle `T` with `q = T.P ^ N`, the cone `T.defectCone a 0` of Pieri's
 inequalities fills the part `∏ (q - 1) / (q ^ (l + 1) - 1)`, over `l < k`, of the volume of every
@@ -968,16 +968,16 @@ lemma FrobeniusCycle.index_mul_finrank_defectConditions_le {a a' : Fin k}
   have hE : 0 ≤ E := by positivity
   have hn_real : (0 : ℝ) < n := cast_pos.2 hn
   have h_deg (s : ZMod N) : D s ≤ rexp (E / n) * n :=
-    calc D s ≤ (E / n + 1) * n := (hD s).2.trans_eq (by grind)
+    calc D s ≤ (E / n + 1) * n := (hD s).2.trans_eq (by field)
       _ ≤ rexp (E / n) * n := mul_le_mul_of_nonneg_right (add_one_le_exp _) hn_real.le
   clear_value E -- the estimates below treat `E` as an atom
   obtain _ | k' := k
-  · grind
+  · exact a.elim0
   let x : ℝ := N * (k' * (E / n))
   have h_exp : rexp x ≤ 1 + θ := by
     have hx_le : 2 * x ≤ θ :=
       calc 2 * x = 2 * N * k' * E / n := by ring
-        _ ≤ 2 * N * (k' + 1 : ℕ) * E / n := by gcongr; simp
+        _ ≤ 2 * N * (k' + 1 : ℕ) * E / n := by gcongr; exact k'.le_succ
         _ ≤ θ := (div_le_iff₀ hn_real).2 hE_le
     have h_bound : rexp x ≤ 1 + x * 2 := by
       simpa [one_add_one_eq_two] using

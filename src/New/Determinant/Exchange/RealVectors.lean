@@ -308,7 +308,7 @@ lemma isSchwartzVector_realBoxProd {ι ι₁ ι₂ : Type*} [Fintype ι] [Decida
   rw [fockMoment, fockMoment, ← lintegral_prod_mul (by fun_prop) (by fun_prop)]
   refine lintegral_mono fun p ↦ ?_
   rw [realBoxProd, Heisenberg.OrthogonalSum.tmul_apply, S.equiv.symm_apply_apply, eNorm_mul]
-  exact (mul_le_mul_left (h_weight p) _).trans_eq (by grind)
+  exact (mul_le_mul_left (h_weight p) _).trans_eq (by ac_rfl)
 
 /-- Matrix inversion agrees, near a matrix `A₀` of nonzero determinant, with a function that is
 smooth on all matrices. -/
@@ -397,7 +397,7 @@ lemma mul_gram_inv_mul_of_isUnit_det (J : Matrix m m ℂ) (x x₀ : Matrix m b �
     (hC : IsUnit C.det) :
     x * C * (((x * C)ᴴ * J * (x * C))⁻¹ * ((x * C)ᴴ * J * x₀)) =
       x * ((xᴴ * J * x)⁻¹ * (xᴴ * J * x₀)) := by
-  have hC' : IsUnit Cᴴ.det := by simp_all
+  have hC' : IsUnit Cᴴ.det := by rw [det_conjTranspose]; exact hC.map (starRingEnd ℂ)
   rw [gram_mul, Matrix.mul_inv_rev, Matrix.mul_inv_rev, conjTranspose_mul]
   simp only [Matrix.mul_assoc, mul_nonsing_inv_cancel_left _ _ hC,
     nonsing_inv_mul_cancel_left _ _ hC']
@@ -514,7 +514,7 @@ lemma exists_isSchwartzVector_realSlice_bump (D : X.Splitting W₁ b) [IsBaseAda
       ⟨fun w ↦ fromRows 1 0 * x w, subset_closure (left_ne_zero_of_mul hx), ?_⟩
     funext w
     change (fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * x w).toRows₁ = x w
-    simp
+    rw [fromRows_mul, toRows₁_fromRows, Matrix.one_mul]
   obtain ⟨κ, Λ, hΛ, hΛ₀, hΛ_slice⟩ := exists_isSchwartzVector_realSlice_eq D V' (τ ∘ C) τ_smooth hv
     τ_cpt
     (fun _ ↦ mul_nonneg (hσ₀ _) (sq_nonneg _)) (C.symm fun _ ↦ 1) (by
@@ -593,7 +593,7 @@ lemma exists_isSchwartzVector_exchangeSection (D : X.Splitting W₁ b) [IsBaseAd
     rw [smul_mul_assoc]
     congr 1
     congr 1
-    · simp
+    · simp only [det_conjTranspose]
     · rw [← prod_mul_distrib]
       refine Finset.prod_congr rfl fun p _ ↦ ?_
       rw [Pi.zero_apply, neg_zero, zpow_zero, mul_one, Function.comp_apply, Function.comp_apply,
@@ -721,9 +721,9 @@ lemma prod_conj_pow_eq_norm_div {μ : InfinitePlace E → ℕ}
     · refine Finset.prod_congr rfl fun w _ ↦ ?_
       simp only [Pi.smul_apply, nsmul_eq_mul, Nat.cast_ofNat, _root_.zpow_mul, zpow_natCast,
         zpow_two, ← sq, div_pow, norm_pow, Complex.ofReal_pow, pow_right_comm _ 2]
-    · simp
+    · exact Finset.prod_div_distrib _ _
   have h_abs : √(ideleAbs z) = ‖P‖ := by
-    rw [ideleAbs_eq_prod_of_v_eq_one (fun w ↦ by change Valued.v (1 : _) = 1; simp),
+    rw [ideleAbs_eq_prod_of_v_eq_one (fun w ↦ by change Valued.v (1 : _) = 1; exact map_one _),
       prod_pow, Real.sqrt_sq (Finset.prod_nonneg fun _ _ ↦ norm_nonneg _), hP, norm_prod]
     rfl
   have h_lhs : ∏ w, star (ζ.val w) ^ (μ w * 2) = star Q ^ 2 := by
@@ -759,7 +759,7 @@ lemma realPairWeil_exchangeSection {t' : b → ℤˣ} {σ : (InfinitePlace E →
   let ρ := realPairWeil (s := s) (s' := t' ⊕ᵥ s) (fun w : InfinitePlace E ↦ (j : ℤ) - M w) 0
   rw [exchangeSection, map_smul, ← mul_apply_eq_comp, ← ρ.map_mul, hx hσ, Prod.mk_mul_mk,
     one_mul, hg hσ, Prod.mk_one_one, ρ.map_one, one_apply_eq_self]
-  simp
+  simp only [toRows₁_fromRows, det_conjTranspose]
 
 /-- Let `h` be a point of `GInf E (t' ⊕ᵥ s)`, the unitary group for the signs `t' ⊕ᵥ s` at the
 infinite places. Let `u`, `q` be points of `GInf E t'` and `GInf E s`. All three are completed by
@@ -849,7 +849,7 @@ lemma eventually_bump_frameProjection_ne_zero :
     funext w
     simp_all
   rw [h_at_one, hW.bump_base]
-  simp
+  exact one_ne_zero
 
 variable [WeilData E]
 
@@ -905,7 +905,7 @@ lemma isPeriodIdentity (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤ
       (k (y w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * (u w : Matrix b b ℂ) = x₁ w ∧
         U.sum (signMatrix_sum t' s) (u w, (q w)⁻¹) * h w * k (y w) = 1 := by
     by_cases hσ : σ y = 0
-    · simp_all
+    · exact ⟨1, 1, fun h ↦ absurd hσ h⟩
     have hframe (w : InfinitePlace E) : ∃ c : Matrix b b ℂ,
         (k (y w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * c = x₁ w ∧
           cᴴ * signMatrix t' * c = signMatrix t' :=

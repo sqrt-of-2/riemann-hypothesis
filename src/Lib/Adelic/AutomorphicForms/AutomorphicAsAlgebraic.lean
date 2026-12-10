@@ -394,7 +394,7 @@ theorem classSum_gramForm_eq_mul_petersson [hV : V.IsStd] (h : IsHCParam (n := n
   have h_index : (stdLevelIndex K : ℂ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (isCompact_stdLevel.relIndex_ne_zero IsLevel.isOpen)
   rw [h_pet, ← classIntegral_eq_classSum h_fix]
-  grind
+  field_simp
 
 end Space
 

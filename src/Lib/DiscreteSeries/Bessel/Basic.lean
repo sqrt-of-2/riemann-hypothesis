@@ -683,7 +683,7 @@ private theorem exists_unipotentOf_mul_dualCols_eq {C : Matrix 𝔰.BesselIndex 
   · have h := h_top a b
     simp [q, inclMatrix, Matrix.mul_apply, Matrix.one_apply, skewAdjointPart_apply_coe,
       toRows₁, mul_sub, mul_comm] at h ⊢
-    assumption
+    linear_combination h
   · simp [q, inclMatrix, Matrix.mul_apply, Matrix.one_apply]
   · simp [inclMatrix, Matrix.mul_apply, h_dual_z]
   · simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply, h_dual_eStar]

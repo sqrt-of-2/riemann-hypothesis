@@ -81,7 +81,7 @@ namespace Cohomology
 /-- For `s` in inertia and a unit `w` of `A`, `s • w / w ≡ 1` modulo the maximal ideal. -/
 lemma valuation_smul_div_sub_one_lt_one (hs : s ∈ inertiaGroup Γ A) {w : Ω} (hw : A w = 1) :
     A (s • w / w - 1) < 1 := by
-  have hw_ne : w ≠ 0 := fun h ↦ by simp_all
+  have hw_ne : w ≠ 0 := by aesop
   obtain ⟨-, h_frob⟩ := hs
   simpa [div_sub_one hw_ne, hw] using h_frob w
 
@@ -92,14 +92,14 @@ lemma inertia_fixes_root_of_unit (hs : s ∈ inertiaGroup Γ A) (hn : A.valuatio
     s • w = w := by
   subst hw
   have w_unit : A.valuation w = 1 := by simpa [show n ≠ 0 by aesop] using hu
-  have h_pow : (s • w) ^ n = w ^ n := by simp_all
+  have h_pow : (s • w) ^ n = w ^ n := by simpa only [smul_pow'] using h_fix
   obtain ⟨-, h_cong⟩ := hs
-  exact eq_of_pow_eq_of_val_sub_lt h_pow hu (by grind)
+  exact eq_of_pow_eq_of_val_sub_lt h_pow hu (by simpa [hn] using h_cong w w_unit.le)
 
 /-- If `n` is a unit of `A` and `y ^ n = π`, then `y ≠ 0` and `n ≠ 0`. -/
 lemma ne_zero_of_tame_root (hn : A.valuation n = 1)
     (hy : y ^ n = algebraMap k Ω π) : y ≠ 0 ∧ NeZero n := by
-  have n_ne : n ≠ 0 := fun h ↦ by simp_all
+  have n_ne : n ≠ 0 := by aesop
   exact ⟨by rintro rfl; simpa [n_ne] using hy.symm, ⟨n_ne⟩⟩
 
 include hs hn hy
@@ -164,8 +164,8 @@ lemma Cohomology.exists_inertia_smul_eq_of_orbit_subset {x y : Ω} {T : Finset �
   -- (`n = 0` is impossible: then `π` would have valuation `1`.)
   have ⟨x_ne, val_ne⟩ : x ≠ 0 ∧ A.valuation x ≠ 1 := by
     cases n with
-    | zero => simp_all
-    | succ n => exact ⟨fun h ↦ by simp_all, fun h ↦ by simp_all⟩
+    | zero => aesop
+    | succ n => aesop
   have orbit_sub : orbit (inertiaGroup Γ A) x ⊆ T := forall_mem_range.mpr h_orbit
   -- `A.valuation x ^ #orbit` is a power of `A.valuation π = A.valuation x ^ n`, so `n` divides the
   -- orbit size.
@@ -281,7 +281,7 @@ lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq_one (hπ : IsUniformizer A π.va
     exact IsPGroup.exists_card_dvd_pow fun g ↦ ⟨1, g.ind' (by simp [← mk_pow, hP])⟩
   obtain ⟨y₁, rfl⟩ := exists_pow_nat_eq y (n ^ M)
   rw [← pow_mul] at hy
-  have hN : A.valuation ↑(n ^ M * n) = 1 := by simp [hn]
+  have hN : A.valuation ↑(n ^ M * n) = 1 := by aesop
   obtain ⟨y₁_ne, ⟨N_ne⟩⟩ := ne_zero_of_tame_root hN hy
   -- An `r` that fixes `y₁` fixes every `x` in the fixed field of `f.ker`, so by Galois theory it
   -- lies in `f.ker`.
@@ -465,7 +465,7 @@ lemma exists_inertia_cyclotomicGp_eq (a : ℕ) (h_cop : p.Coprime a) :
   have card_T : #T ≤ (p ^ (s + 1)).totient := card_image_le.trans_eq hξ.card_primitiveRoots
   have mem_T : ξ ^ a - 1 ∈ T := by
     simpa [T, NeZero.pos] using hξ.pow_of_coprime a (h_cop.symm.pow_right _)
-  suffices ∃ g ∈ inertiaGroup (Gp p) (intQpBar p), g • (ξ - 1) = ξ ^ a - 1 by simp_all
+  suffices ∃ g ∈ inertiaGroup (Gp p) (intQpBar p), g • (ξ - 1) = ξ ^ a - 1 by simpa
   refine exists_inertia_smul_eq_of_orbit_subset isUniformizer_ell card_T ?_ (fun g ↦ ?_) mem_T
   · simp [← map_pow, le_antisymm_iff, valuation_intQpBar_le_iff,
       hξ.norm'_sub_one_pow_totient_prime_pow]

@@ -222,7 +222,7 @@ lemma exists_sub_one_mul_definiteCols_eq (s : 𝔰.besselGraph) :
     𝔰.definiteCols * (h.val.val - 1) + 𝔰.isotropicCols * C
   rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, hu_cols, Matrix.mul_add,
     embedH_mul_definiteCols, ← Matrix.mul_assoc, hh_cols, Matrix.mul_sub, Matrix.mul_one]
-  grind
+  abel
 
 /-- Let `g` in `G₁` lower the flag of the frame `e₁, …, e_ϱ, z`. That is, `g - 1` maps the frame
 into the span of `e₁, …, e_ϱ` by a strictly triangular matrix `N`. Then `g` is the first component
@@ -275,7 +275,7 @@ lemma subOnePair_besselPairHom_fst :
   rw [h1]
   refine congrArg (· - 1) ?_
   simp only [Matrix.mul_assoc]
-  simp
+  rfl
 
 /-- The second component of `besselPairHom x s` has the matrix of the image of `s` in `H`. -/
 lemma besselPairHom_snd_val :
@@ -297,7 +297,7 @@ lemma norm_frame_mulVec_le {M : ℝ} (hM : 0 ≤ M) {w : 𝔰.BesselIndex → �
   have h_sum : ∑ i : 𝔰.BesselIndex, ‖w i‖ ^ 2 ≤ 𝔰.r * M ^ 2 := by
     have h := sum_le_card_nsmul univ (fun i : 𝔰.BesselIndex ↦ ‖w i‖ ^ 2) (M ^ 2) fun i _ ↦
       pow_le_pow_left₀ (norm_nonneg _) (hw i) 2
-    simp_all
+    rwa [card_univ, nsmul_eq_mul] at h
   refine (l2_opNorm_mulVec p.matrix.val (WithLp.toLp 2 w)).trans ?_
   rw [CStarRing.norm_of_mem_unitary p.mem_unitary, one_mul, EuclideanSpace.norm_eq]
   calc √(∑ i : 𝔰.BesselIndex, ‖w i‖ ^ 2) ≤ √(𝔰.r * M ^ 2) := Real.sqrt_le_sqrt h_sum
@@ -507,7 +507,7 @@ lemma exists_besselPairHom_fst_eq (h_frame : (x.val * p.matrix).val * v = 𝔰.f
       initCols_eq_of_frame h_frame, Matrix.mul_assoc, ← Matrix.mul_assoc, Units.mul_inv,
       Matrix.one_mul]
   obtain ⟨s, hs⟩ : ∃ s : 𝔰.besselGraph, s.val.fst = g₁ := exists_besselGraph_fst_eq hN_tri h_lowers
-  exact ⟨s, by change frameEquiv (x⁻¹ * s.val.fst * x) = g; simp_all⟩
+  exact ⟨s, by change frameEquiv (x⁻¹ * s.val.fst * x) = g; rw [hs, hg₁]⟩
 
 end Point
 
@@ -522,7 +522,7 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
   have h_sqrt : √(𝔰.r : ℝ) ≤ 𝔰.r :=
     Real.sqrt_le_iff.2 ⟨zero_le_one.trans hr, le_self_pow₀ hr two_ne_zero⟩
   have h_pow : (3 * B + a) ^ (2 * 𝔰.ϱ + 2) ≤ (b ^ 2) ^ (2 * 𝔰.ϱ + 2) :=
-    pow_le_pow_left₀ (by grind) hb _
+    pow_le_pow_left₀ (by linarith [a.cast_nonneg (α := ℝ)]) hb _
   calc _ ≤ 8 * 𝔰.n * (𝔰.r * (b ^ 2) ^ (2 * 𝔰.ϱ + 2)) :=
         mul_le_mul_of_nonneg_left
           (mul_le_mul h_sqrt h_pow (pow_nonneg (by grind) _) (zero_le_one.trans hr))
@@ -632,7 +632,7 @@ theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
         (fun s' : 𝔰.besselGraph ↦ simpleRootSum s'.val.fst - conj (simpleRootSum s'.val.fst)) s
         ∂𝔰.besselGraphMeasure‖) :=
     hP.period_lower_bound_of_surjective h_steep hB hX_sign hX_zero
-      (fun i ↦ by grind)
+      (fun i ↦ by rw [ha]; split_ifs; exacts [Int.natCast_nonneg a, le_rfl])
       (fun _ _ h ↦ (h rfl).elim) hl hu hL hK hβ h_rank h_excess 𝔰.besselGraphMeasure
       (isProperMap_besselPairHom_fst x) (fun _ ↦ exists_besselPairHom_fst_eq h_frame)
       (lowersFlag_besselPairHom · h_frame) (inducesOn_besselPairHom · h_isometry h_frame)
@@ -721,7 +721,7 @@ lemma lintegral_decay_le_besselBallVolume (y : 𝔰.G₁) :
   -- The general covering bound for the proper map `j`, at the point `x⁻¹ y`.
   have hr : 0 < 𝔰.r ^ 2 := pow_pos Fintype.card_pos 2
   refine (lintegral_decay_le 𝔰.besselGraphMeasure (j := j) (isProperMap_besselPairHom_fst x)
-    (by simp) (frameEquiv (x⁻¹ * y))).trans_eq' ?_
+    (by dsimp only [Shape.r] at hr ⊢; omega) (frameEquiv (x⁻¹ * y))).trans_eq' ?_
   refine lintegral_congr fun s ↦ ?_
   rw [hj_apply, show frameEquiv (ε := ε) (x⁻¹ * s.val.fst * x) * frameEquiv (ε := ε) (x⁻¹ * y) =
       frameEquiv (ε := ε) (x⁻¹ * (s.val.fst * y)) from

@@ -69,7 +69,7 @@ lemma linkCorank_eq_zero_iff : S.linkCorank γ γ' = 0 ↔ link γ = link γ' :=
     Submodule.eq_of_le_of_finrank_le inf_le_left ((finrank_link γ).trans_le h_le)
   have h_right : link γ ⊓ link γ' = link γ' :=
     Submodule.eq_of_le_of_finrank_le inf_le_right ((finrank_link γ').trans_le h_le)
-  simp_all
+  exact h_left.symm.trans h_right
 
 /-- Let `γ` have cell rank `j`. The codimension in `X₀` of `commonLink γ γ'`, the space of the
 vectors that both links send to one vector of `X₀`, is at most `c⁺ + (j - ϱ)`. Here
@@ -93,7 +93,7 @@ lemma termDisc_eq_zero_iff_of_link_eq (h_cell : S.HasCellRank j γ) (h_cell' : S
   rw [h_linked] at h_rank
   have h_top : 𝔰.ϱ < j.val ↔ 𝔰.ϱ < j'.val := by lia
   rw [h_cell.lt_iff_termDisc_ne_zero, h_cell'.lt_iff_termDisc_ne_zero] at h_top
-  grind
+  exact not_iff_not.1 h_top
 
 /-! ### The congruence -/
 
@@ -130,7 +130,7 @@ lemma abs_norm_det_gram_sub_le {i : ℕ} {b b' : Matrix 𝔰.MiddleIndex (Fin i)
     have h_four : (4 : E) = 2 + 2 := by norm_num
     simp only [C, h_four, add_smul, two_smul, conjTranspose_sub, conjTranspose_add,
       Matrix.sub_mul, Matrix.mul_sub, Matrix.add_mul, Matrix.mul_add, h_gram]
-    grind
+    abel
   have h_pos (w : InfinitePlace E) (a : Matrix 𝔰.MiddleIndex (Fin i) E) :
       ((aᴴ * S.positiveGram * a).map (Φ w)).PosSemidef := by
     simpa [map_conjTranspose] using
@@ -470,8 +470,8 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     rw [mem_isotropicSpan_one]
     rintro ((i | i) | b)
     · exact sub_eq_zero.2 (congrFun (ht'_part.trans ht_part.symm) i)
-    · simp_all
-    · simp_all
+    · exact sub_eq_zero.2 (ht'_z.trans ht_z.symm)
+    · exact sub_eq_zero.2 ((ht'_dual b).trans (ht_dual b).symm)
   have h_snd : γinv *ᵥ t - γinv' *ᵥ t' ∈ isotropicSpan 1 := by
     rw [mem_isotropicSpan_one]
     rintro ((i | i) | b)
@@ -552,7 +552,7 @@ lemma translateByClassReps_mul_classCoord (δ : S.G E) :
       S.classCoord c * finAdeleMatrix (δ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) := by
   rw [coe_translateByClassReps, classCoord, Units.val_mul, Units.val_mul, Matrix.mul_assoc,
     Units.mul_inv, Matrix.mul_one]
-  simp
+  rfl
 
 /-- Let `y` be orthogonal to the frame of `γ` for the split Gram matrix. Then `m y`, with
 `m = S.translateByClassReps c c (γ' * γ⁻¹)`, is orthogonal to the frame of `γ'`, since `m` is an
@@ -699,11 +699,11 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
     rintro (i | i | i)
     · exact neg_mem (mul_mem S.ideleM_mem (ha i))
     · exact hv_int i
-    · simp_all
+    · exact zero_mem _
   have hy_orth : ((frameImage g)ᴴ * J) *ᵥ y = 0 := by
     rw [hy, hJ, frameImage_conjTranspose_mulVec, mulVec_mulVec, mulVec_neg, mulVec_smul,
       neg_add_eq_zero]
-    simp_all
+    exact h_products
   have h_one : γ' * γ⁻¹ ∈ S.termsOver c 1 c := by
     simpa using termsOver.mul h_over' (termsOver.inv h_over)
   have h_cong : IsIntMatrix (Ô E) (S.ideleM⁻¹ • (m - 1)) :=
@@ -768,11 +768,11 @@ lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c
         _ = (kᴴ * (S.latticeMiddle (𝔸f E)).splitGram * k) (𝔰.besselFrame b)
             (𝔰.besselFrame a.castSucc) := rfl
         _ = (S.latticeMiddle (𝔸f E)).splitGram (𝔰.besselFrame b) (𝔰.besselFrame a.castSucc) := by
-          simp_all
+          rw [h_isometry]
         _ = 0 := by cases b using Fin.lastCases <;> simp
     rw [Submodule.mem_comap, LinearMap.smul_apply,
       LinearMap.restrictScalars_apply, mulVecLin_apply, h_zero, smul_zero]
-    simp
+    exact zero_mem _
 
 section PairLattice
 
@@ -899,7 +899,7 @@ lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ 
     rw [pow_mul]
     refine (Finset.prod_le_prod₀ (fun _ _ ↦ by positivity)
       fun v _ ↦ h_near.norm_map_leadingMinor_sq_le l v).trans_eq ?_
-    simp
+    rw [Finset.prod_const, Finset.card_univ]
   have h_disc : S.termDiscNorm γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := h_near.termDiscNorm_le
   have hN : (1 : ℝ) ≤ S.N := Nat.one_le_cast.2 S.N_prime.one_le
   have h_minor : S.minorNorm j γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by

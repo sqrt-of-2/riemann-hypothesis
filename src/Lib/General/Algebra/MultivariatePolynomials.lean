@@ -165,7 +165,7 @@ lemma New.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype
   induction α using (New.wellFounded_lt_of_monotone_finsupp h_mono).induction generalizing γ with
   | _ α ih => ?_
   by_cases! hα : ∀ u : ι, α u < κ u
-  · grind
+  · exact hN α γ hα h_le
   -- Otherwise `X ^ α = X ^ β * X u ^ κ u`, and `X u ^ κ u = ψ u + g u` lowers the cost.
   obtain ⟨u, hu : κ u ≤ α u⟩ := hα
   obtain ⟨β, rfl⟩ : ∃ β : ι →₀ ℕ, α = single u (κ u) + β := exists_add_of_le (single_le_iff.2 hu)

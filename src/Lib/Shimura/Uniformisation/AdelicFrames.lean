@@ -127,7 +127,7 @@ def GU : Subgroup (GL n (𝔸f E)) :=
     rintro g ⟨c, hc, hg⟩ g' ⟨c', hc', hg'⟩
     -- By `IsFrameFor.mul_iff`, `g g'⁻¹` is a frame of `c'⁻¹ • c • 1` if `g'⁻¹` is one of
     -- `c'⁻¹ • 1`, that is, if `g' g'⁻¹ = 1` is one of `c'⁻¹ • c' • 1 = 1`.
-    refine ⟨c'⁻¹ * c, by simp_all, ?_⟩
+    refine ⟨c'⁻¹ * c, by bound, ?_⟩
     simpa [mul_smul, hg.mul_iff, ← hg'.mul_iff, hc'.ne'] using ⟨1, by simp⟩
 
 /-- The monoid of similitudes `g` whose inverse has integral entries, that is, which enlarge the
@@ -158,7 +158,7 @@ def torsionClass {E : Type} [Field E] [NumberField E] : (n → 𝔸f E) →ₗ[�
   Submodule.mkQ _
 
 /-- `E` is a subfield of `ℂ` through the embedding `Φ v₀` at the base place. -/
-instance algebraComplexBasePlace : Algebra E ℂ := (Φ v₀).toAlgebra
+instance : Algebra E ℂ := (Φ v₀).toAlgebra
 
 /-! ### Reflections and the signature condition -/
 

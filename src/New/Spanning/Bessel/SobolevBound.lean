@@ -111,7 +111,7 @@ lemma New.lintegral_besselU_le_of_frameMatrix_le {𝔰 : Shape} {φ : 𝔰.G₁ 
     refine by_contra fun _ ↦ hx fun ⟨(a, b), hab⟩ _ ↦ ?_
     obtain ⟨hu_mem, hu_frame⟩ := mem_besselU0_iff.1 u.prop
     have h_entry : ‖frameMatrix (u * liftUnitriangular x : 𝔰.G₁) a b‖ ≤ R :=
-      hR _ hu₀ _ (mul_mem hu_mem (liftUnitriangular_mem_besselU x)) (by grind) a b
+      hR _ hu₀ _ (mul_mem hu_mem (liftUnitriangular_mem_besselU x)) (by rwa [mul_assoc]) a b
     have h_frame : frameMatrix (u * liftUnitriangular x : 𝔰.G₁) = unitriangularMatrix x := by
       simp [frameMatrix_mul, liftUnitriangular_mem_besselU, hu_frame]
     simpa [h_frame, unitriangularMatrix, hab] using h_entry
@@ -387,7 +387,7 @@ lemma New.RealPlace.lintegral_lintegral_gramSection_le {P c : ℝ} (hP : 1 ≤ P
   calc _ ≤ ∫⁻ Z in Q, J Z := setLIntegral_mono' hQ le_J
     _ ≤ ∫⁻ Z in 𝔰.openCell, J Z := lintegral_mono_set Q_subset
     _ ≤ ∫⁻ γ, χQ γ * w γ := lintegral_gramSection_le (f := fun γ ↦ χQ γ * w γ) h_xw
-    _ ≤ _ := by simp_all
+    _ ≤ _ := by rwa [one_mul] at unfolding
 
 /-- The family `V` of functions on `G₁`, indexed by the words in an alphabet `L`, behaves like the
 iterated right derivatives of `V []`: along a curve `γ` in `G₁` with `γ' = γ X` and `‖X‖ ≤ C` near
@@ -438,7 +438,7 @@ lemma New.RealPlace.sobolev_const_mul_le_pow {P N Λ : ℝ} (hP : 8 ≤ P) (h_no
     2 / (P ^ 8)⁻¹ * (1 + (N * (Λ * P ^ 85)) ^ 2) * (2 * P ^ 2) ≤ P ^ 275 := by
   have one_le : 1 ≤ P := by linarith
   calc
-    _ = 4 * P ^ 10 * (1 + (N * Λ * P ^ 85) ^ 2) := by grind
+    _ = 4 * P ^ 10 * (1 + (N * Λ * P ^ 85) ^ 2) := by rw [div_inv_eq_mul]; ring
     _ ≤ 4 * P ^ 10 * (P ^ 258 + (P ^ 44 * P ^ 85) ^ 2) := by
       gcongr
       exact one_le_pow₀ one_le
@@ -553,7 +553,7 @@ theorem New.RealPlace.lintegral_gramSection_le_of_hasDerivWords {I L : Type}
   -- Sobolev's inequality on a cube of side `P⁻⁸` at `Z`, in the `2 n ^ 2` real coordinates of the
   -- matrix; the integrals over the cube are bounded by `lintegral_lintegral_gramSection_le`.
   have one_le_rank : (1 : ℝ) ≤ 𝔰.r := Nat.one_le_cast.2 card_pos
-  obtain ⟨eight_le, one_le⟩ : 8 ≤ P ∧ 1 ≤ P := by grind
+  obtain ⟨eight_le, one_le⟩ : 8 ≤ P ∧ 1 ≤ P := by constructor <;> linarith
   let cube : Set (𝔰.FrameCoord → ℝ) := Icc 0 fun _ ↦ (P ^ 8)⁻¹
   let Q : Set 𝔰.FrameMatrix := ball Z (P ^ 6)⁻¹
   obtain ⟨e, e_preserving, speed_le, e_mapsTo⟩ := exists_real_coordinates_mapsTo_ball hP Z
@@ -596,7 +596,7 @@ theorem New.RealPlace.lintegral_gramSection_le_of_hasDerivWords {I L : Type}
   let a : ℝ := 2 / (P ^ 8)⁻¹ * (1 + (card L * (Λ * P ^ 85)) ^ 2)
   have cost_le : a * (2 * P ^ 2) ≤ P ^ 275 := sobolev_const_mul_le_pow eight_le (by positivity) hΛ
   calc
-    _ = ∫⁻ ω in B, ‖f [] 0 ω‖ₑ ^ 2 ∂μ := by simp [f, shift, B, μ]
+    _ = ∫⁻ ω in B, ‖f [] 0 ω‖ₑ ^ 2 ∂μ := by simp only [f, shift, B, μ, map_zero, add_zero]
     _ ≤ .ofReal (a ^ card 𝔰.FrameCoord) * (.ofReal ((2 * P ^ 2) ^ (2 * 𝔰.n ^ 2)) * K) :=
       sobolev_trace_cube f hf_meas (by positivity)
         (inv_le_one_of_one_le₀ (one_le_pow₀ one_le))
@@ -836,7 +836,7 @@ theorem New.RealPlace.lintegral_gramSection_integral_le {I : Type} [Fintype I]
   have schur (i : List 𝔰.ConvolutionDerivIndex) (hi : i.length ≤ 2 * 𝔰.n ^ 2) :
       ∫⁻ g, ‖W i g‖ₑ ^ 2 ∂besselQuotMeasure ≤
         .ofReal (P ^ (2 * (2 * 𝔰.n ^ 2))) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
-    have h_len : (i.map Prod.fst).length ≤ 2 * 𝔰.n ^ 2 := by simp_all
+    have h_len : (i.map Prod.fst).length ≤ 2 * 𝔰.n ^ 2 := by rwa [List.length_map]
     refine (V_schur (i.map Prod.fst) h_len (ψ i) (ψ_int i)).trans ?_
     rw [List.length_map]
     exact mul_le_mul'

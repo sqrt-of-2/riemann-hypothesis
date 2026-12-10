@@ -88,7 +88,7 @@ lemma lambdaKResidueClass_nonneg (n : ℕ) : 0 ≤ lambdaKResidueClass d q n := 
 
 variable {d q} in
 /-- For a prime `d` and any `q : ℕ`, the weight `lambdaKResidueClass d q n`, which is
-`Λ(n) (1 - (n/d))` for `n ≡ 1` modulo `q` and `0` otherwise, is at most `2 Λ(n)`, where
+`Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q` and `0` otherwise, is at most `2 Λ(n)`, where
 `Λ = vonMangoldt`. -/
 lemma lambdaKResidueClass_le_two_mul_vonMangoldt (n : ℕ) :
     lambdaKResidueClass d q n ≤ 2 * vonMangoldt n := by
@@ -277,7 +277,7 @@ lemma ofReal_re_logDerivMean_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
   have h_real (x : ℝ) (hx : 1 < x) : (F x).im = 0 := by
     have h_eq : F x =
         (∫ v : ℝ in .Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - x : ℂ) * v)) * (x - 1) := by
-      rw [integral_primeRemainder hd h_cop (by simp_all),
+      rw [integral_primeRemainder hd h_cop (by simpa),
         div_mul_cancel₀ _ (mod_cast (by linarith : 0 < x - 1).ne')]
     rw [h_eq]
     norm_cast
@@ -339,7 +339,7 @@ lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (h�
   convert h_lim using 2 with z
   · ring
   · simp only [m, sum_sub_distrib]
-    grind
+    field [sub_ne_zero.2 hρ₁, sub_ne_zero.2 hρ₁.symm]
 
 /-- **Poles.** Let `d ≡ 7 mod 8` be a prime coprime to `q ≥ 1`, `χ_K = (·/d)` the character of
 `K = ℚ(√-d)`, and `R_q = primeRemainder d q`. The conclusion `IsPolar` says that the transform

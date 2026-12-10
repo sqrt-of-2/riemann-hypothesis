@@ -599,8 +599,8 @@ theorem leGramFibre_gramSectionMeasure : LeGramFiber 𝔰.J₁ 𝔰.frameCols (g
       ENNReal.ofReal (sphereDensity 𝔰.k 1 / 2 ^ (𝔰.ϱ + 1) * gramDiscReal p.1 ^ (𝔰.k - 1)) :=
     h_cell.mono fun p hp ↦ by simp only [density, h_corner, enorm_det_pow_mul_sphereMass hp]
   have h_point : ∀ᵐ p ∂μ, (p.2 * gramSection p.1).val.val * 𝔰.frameCols = tuple t₀ p :=
-    h_cell.mono fun p hp ↦ by simp [tuple, congrGram, ht₀, Matrix.mul_assoc p.2.val.val,
-      dualFrameOfGram_mul_eq_gramSection_mul hp]
+    h_cell.mono fun p hp ↦ by simp only [tuple, congrGram, ht₀, Subgroup.coe_mul, Units.val_mul,
+      Matrix.mul_assoc p.2.val.val, dualFrameOfGram_mul_eq_gramSection_mul hp]
   have h_law : (gramSectionMeasure 𝔰).map (fun g : 𝔰.G₁ ↦ g.val.val * 𝔰.frameCols) =
       (μ.withDensity (density t₀)).map (tuple t₀) := by
     rw [gramSectionMeasure, Measure.map_map (by fun_prop) (by fun_prop),
@@ -631,7 +631,7 @@ theorem lintegral_gramSection_le {f : 𝔰.G₁ → ℝ≥0∞} (hf : Measurable
   have h_const (Z : 𝔰.FrameMatrix) : ratio * (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) =
       sphereDensity 𝔰.k 1 / 2 ^ (𝔰.ϱ + 1) * gramDiscReal Z ^ (𝔰.k - 1) := by
     simp only [ratio, openCellConst]
-    grind
+    field
   rw [← ENNReal.mul_le_mul_iff_right (ofReal_pos.2 h_ratio_pos).ne' ofReal_ne_top]
   calc
     _ = ∫⁻ Z in 𝔰.openCell,

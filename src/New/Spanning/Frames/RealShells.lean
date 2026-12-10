@@ -144,7 +144,7 @@ lemma enorm_formConst_mul_sq [Nonempty I] :
   unfold formConst
   rw [toReal_mul, toReal_pow, toReal_mul, toReal_natCast, toReal_ofReal hv.le, toReal_eNorm,
     Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-  simp_all
+  field_simp
 
 section
 
@@ -293,7 +293,7 @@ lemma floorForm_eq_zero_of_lt {ω : 𝔰.G₁ → ℂ} (hω : ∀ x : 𝔰.G₁,
   have h_le : ‖hF.complexData.floorForm j p q F ω‖ₑ ≤ hF.complexData.headDensity j p q *
       ∫⁻ x, hF.complexData.formIntegrandL1Norm j p q F x ω ∂hF.complexData.groupMeasure :=
     enorm_floorForm_le ω
-  simp_all
+  simpa [h_modulus] using h_le
 
 end Support
 
@@ -358,7 +358,7 @@ lemma hasDeepVector_of_notMem {hL : ρ ≤ L}
     calc (τ ^ 2)⁻¹ ≤ ((2 * T⁻¹) ^ 2)⁻¹ := by
           gcongr
           linarith
-      _ = T ^ 2 / 4 := by grind
+      _ = T ^ 2 / 4 := by field
       _ ≤ realDepth a y (y * x) / π := div_le_div₀ realDepth_nonneg h_depth pi_pos pi_le_four
   refine ⟨a, ha, ?_⟩
   grw [hF.depth_eq, ← h_le, ← ofReal_pow τ_pos.le, ofReal_inv_of_pos (by positivity)]
@@ -416,7 +416,7 @@ private lemma hasDeepVector_of_mem_dyadicShell {hL : ρ ≤ L}
   have one_le_L : 1 ≤ L := one_le_two.trans two_le_L
   -- Pass to real numbers: `L ^ (2400 n²) ≤ τ ^ (400 n²) 2 ^ i` with `0 < τ < 1`.
   lift σ to NNReal using hσ_lt.ne_top with τ
-  have τ_lt : (τ : ℝ) < 1 := by simp_all
+  have τ_lt : (τ : ℝ) < 1 := by exact_mod_cast hσ_lt
   have h_real : L ^ (2400 * 𝔰.n ^ 2) ≤ (τ : ℝ) ^ (400 * 𝔰.n ^ 2) * 2 ^ i :=
     calc L ^ (2400 * 𝔰.n ^ 2) = ((hF.gauge hL).loss ^ (1200 * 𝔰.n ^ 2)).toReal := by
           simp [RealPlaceSizes.gauge, ← pow_mul, zero_le_one.trans one_le_L, ← mul_assoc]
@@ -689,7 +689,7 @@ lemma pi_sq_div_sq_pow_le {m k : ℕ} (e : ℕ) {r : ℝ} (one_le_ρ : 1 ≤ ρ)
     (π ^ 2 / r ^ 2) ^ m ≤ ((π * ρ ^ 24) ^ k * ρ ^ e / (ρ ^ 24 * r) ^ s) ^ 2 := by
   have one_le_base : 1 ≤ π * ρ ^ 24 :=
     one_le_mul_of_one_le_of_one_le (one_le_two.trans two_le_pi) (one_le_pow₀ one_le_ρ)
-  have ratio_eq : π / r = π * ρ ^ 24 / (ρ ^ 24 * r) := by grind
+  have ratio_eq : π / r = π * ρ ^ 24 / (ρ ^ 24 * r) := by field
   calc (π ^ 2 / r ^ 2) ^ m = ((π * ρ ^ 24) ^ m * 1 / (ρ ^ 24 * r) ^ m) ^ 2 := by
         rw [mul_one, ← div_pow, ← div_pow, ← ratio_eq, pow_right_comm]
     _ ≤ ((π * ρ ^ 24) ^ k * ρ ^ e / (ρ ^ 24 * r) ^ s) ^ 2 := by

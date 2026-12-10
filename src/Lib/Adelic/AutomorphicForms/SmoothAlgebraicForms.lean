@@ -184,7 +184,7 @@ lemma Space.IsStd.std_induction {motive : ∀ (s : n → ℤˣ) (V : Space E n s
     motive s V hV := by
   obtain rfl : s = 1 := hV.signs_eq_one
   obtain rfl : V = stdSpace E n := eq_stdSpace V
-  grind
+  exact h
 
 end AlgebraicFormDefs
 
@@ -326,7 +326,7 @@ lemma hcParameter_eq_of_steps (w : Φ) (L : ℕ → ℤ)
   have diff_const (p : ℕ) (hp : p < N) :
       L p - hcParameter κ e N w p = L 0 - hcParameter κ e N w 0 := by
     induction p with
-    | zero => simp
+    | zero => rfl
     | succ p ih =>
       linarith [ih (Nat.lt_of_succ_lt hp), h_step p hp, hcParameter_sub_succ (κ := κ) (e := e) w hp]
   grind
@@ -413,7 +413,7 @@ lemma decreasingPosition_lt_card_of_lt {a : n → ℤ} {i : n} {x : ℤ} (hx : x
     decreasingPosition a i < #{k : n | x < a k} := by
   -- The indices `k` with `a i < a k` satisfy `x < a k`, and so does `i`.
   refine card_lt_card ((Finset.ssubset_iff_of_subset ?_).2 ⟨i, by simp [hx], by simp⟩)
-  grind
+  exact monotone_filter_right _ fun k _ hk ↦ hx.trans hk
 
 /-! ### Consequences of `New.IsHCParam` -/
 
@@ -458,7 +458,7 @@ lemma image_eq :
   simp only [mem_image, mem_univ, true_and, mem_range]
   refine ⟨fun ⟨i, hi⟩ ↦ by simpa only [← hi, eq_comm] using (h w).2 i, fun ⟨p, hp, hy⟩ ↦ ?_⟩
   obtain ⟨i, -, hi, -⟩ := h.exists_decreasingPosition_eq w hp
-  grind
+  exact ⟨i, hi.trans hy⟩
 
 /-- For a parameter `l` of `(κ, e)` and every natural number `c`, the vector `l w` satisfies
 `New.HCParam.HasGap c`: its entries are distinct and of the parity of `card n - 1`, and the gap
@@ -550,7 +550,7 @@ lemma IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
       ∫ x : Φ → USign (1 : n → ℤˣ), ∏ w : Φ, (‖(l w).dsCoeff (x w).val‖ : ℂ) ^ 2 := by
     simp [formalDegree, ← integral_fintype_prod_eq_prod, ← integral_complex_ofReal, volume_pi]
   refine inv_injective (ofReal_injective ?_)
-  simp_all
+  simpa [← prod_inv_distrib] using h_split.trans h_mean
 
 end New
 

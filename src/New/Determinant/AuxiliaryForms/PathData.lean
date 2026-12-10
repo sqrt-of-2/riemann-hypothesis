@@ -446,7 +446,7 @@ lemma sum {X : Type*} [Fintype X] {f : X → R} (hf : ∀ x : X, IsSumOfRootsOfU
   refine ⟨∑ x : X, s x, ?_, fun c hc ↦ ?_, by simp [Multiset.sum_sum, h_sum]⟩
   · simpa [Multiset.card_sum] using sum_le_card_nsmul univ _ N fun x _ ↦ h_card x
   · obtain ⟨x, -, hx⟩ := Multiset.mem_sum.1 hc
-    grind
+    exact h_root x c hx
 
 open Pointwise in
 /-- Let `z` be a sum of at most `N` roots of unity. If a set contains `0` and all multiples of `a`
@@ -774,14 +774,14 @@ lemma card_edges (p : GridPath a₀ b₀ a b) : #(p.edges z) + a₀ + b = a + b�
     have h_new : columnEdge z a b ∉ p.edges z := by
       intro he
       obtain ⟨-, -, h_lower, -, -⟩ := eq_and_le_of_mem_edges he
-      simp_all
+      exact (Nat.lt_succ_self b).not_ge h_lower.2
     rw [edges, card_insert_of_notMem h_new]
     lia
   | @right a b p ih =>
     have h_new : rowEdge z a b ∉ p.edges z := by
       intro he
       obtain ⟨-, -, -, -, h_upper⟩ := eq_and_le_of_mem_edges he
-      simp_all
+      exact (Nat.lt_succ_self a).not_ge h_upper.1
     rw [edges, card_insert_of_notMem h_new]
     lia
 
@@ -842,7 +842,7 @@ lemma card_tuplesOn_edges_le (Γ : TwoGridPath D.m) :
   obtain ⟨z, hz⟩ : ∃ z, (p, q) ∈ (Γ.half z).edges z := by simpa [TwoGridPath.edges] using hpq
   obtain ⟨-, -, -, hp, hq⟩ := GridPath.eq_and_le_of_mem_edges hz
   have hq' : q.2 ≤ (D.m, D.m) := hq.trans ⟨Γ.diagonalIndex_le, le_rfl⟩
-  grind
+  exact ⟨hp.trans hq', hq'⟩
 
 /-- The period of a conjugate form on `Y^j_j` and a form on `Ỹ^j_j` along `U(Y^j_j) → U(Ỹ^j_j)`. The
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th

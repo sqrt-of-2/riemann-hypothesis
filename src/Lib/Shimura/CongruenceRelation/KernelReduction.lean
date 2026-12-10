@@ -91,7 +91,7 @@ lemma point_snd_eq_zero_of_section {K R : Type*} [Field K] [CharZero K] [CommRin
   have hm : RingHom.ker c ∈ (⊥ : Ideal R).minimalPrimes := IsArtinianRing.mem_minimalPrimes bot_le
   -- The derivation preserves this prime, so the derivative of f vanishes at c.
   have h := D.apply_mem_of_mem_minimalPrimes (I := ⊥) (by simp) hm
-    (fun n hn ↦ by simp_all)
+    (fun n hn ↦ by simpa [RingHom.mem_ker] using hn)
     (x := f - algebraMap K R (c f)) (by simp [RingHom.mem_ker])
   change c (D (f - algebraMap K R (c f))) = 0 at h
   rw [map_sub D, D.map_algebraMap, sub_zero] at h
@@ -188,7 +188,7 @@ lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) 
       obtain ⟨u, hu⟩ := h_ker (m • (specOver.map o ≫ ι)) (by simp [hι, nsmul_comp])
       -- every `ℂ`-point of `Spec S` comes from a `V`-algebra map `S → ℂ`
       obtain ⟨o', rfl⟩ := map_bijective.surjective u
-      grind
+      exact ⟨o', hu⟩
     exact (hI o.toRingHom).mpr (hr _ h_fin (by simp [hι]))
   have hI_zero : I ≤ RingHom.ker (RingHom.id S) := fun s hs ↦ by
     by_contra hs_ne
@@ -236,7 +236,7 @@ lemma New.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker {E : Type}
   obtain ⟨-, p, b, hp, hp_mem, hβ_mem, h_coprime, h_level, -⟩ := h_good
   have char_eq : ringChar k = p := ringChar_of_prime_eq_zero hp (by simpa using hp_mem)
   subst char_eq
-  have ker_ne_bot : ker ρ ≠ ⊥ := fun h_bot ↦ hp.ne_zero (by simp_all)
+  have ker_ne_bot : ker ρ ≠ ⊥ := fun h_bot ↦ hp.ne_zero (by simpa [h_bot] using hp_mem)
   refine ⟨⟨hp⟩, ⟨ker_ne_bot, ?_⟩, b, hβ_mem, h_coprime, h_level⟩
   -- `c` is a uniformiser: it generates `ker ρ` modulo its square.
   obtain ⟨c, hc⟩ : ∃ c : NumberField.RingOfIntegers E, ker ρ • ker ρ ⊔ span {c} = ker ρ :=
@@ -246,7 +246,7 @@ lemma New.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker {E : Type}
     simp_all [ker_ne_top]
   refine ⟨c, hc.le (mem_sup_right (mem_span_singleton_self c)), hc_ne_zero, ?_⟩
   -- Nakayama: some `t ≡ 1` modulo `ker ρ` multiplies `ker ρ` into `(c)`.
-  exact Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup .of_finite le_rfl (by grind)
+  exact Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup .of_finite le_rfl (by order)
 
 end GoodPrimeArithmetic
 
@@ -457,7 +457,7 @@ lemma IsLieLine.exists_detects_tangent {R : Type} [CommRing R] [Algebra R k]
         specOver.map v₀ ≫ ι := by
     rw [← hL.scale_comp, smul_smul, mul_comm, eq_sub_of_add_eq' hc, ← add_left_inj, ← comp_add,
       ← hv₀] at hm
-    simp_all
+    exact hm
   have h_scale : ∀ a : S, (v a).fst = (v₀ a).fst ∧ (v a).snd = m * (v₀ a).snd := by
     simpa [sub_smul, mul_smul, smul_sub, h_tors, p, sub_add, specOver.map_comp_assoc,
       cancel_mono, map_bijective.injective.eq_iff, AlgHom.ext_iff, TrivSqZeroExt.ext_iff,
@@ -558,10 +558,10 @@ lemma pow_card_dvd_of_sections {O S B J : Type*} [CommRing O] [IsDomain O] [Comm
       simpa [mem_colon, Ideal.mem_span_singleton] using hρ
     obtain ⟨b, hb⟩ : ϖ ∣ ρ * a := hρ a (ha j (mem_insert_self j s))
     -- The other sections do not kill `ϖ`: else they would kill `ker (θ j)` and equal `θ j`.
-    have hρ_ne (i : J) : θ i ρ ≠ 0 := fun h_zero ↦ hρo (by grind)
+    have hρ_ne (i : J) : θ i ρ ≠ 0 := fun h_zero ↦ hρo (by rw [← hθo i, h_zero, map_zero])
     have hϖ_ne (i : J) (hi : i ∈ s) : θ i ϖ ≠ 0 := by
       intro hϖ_zero
-      suffices h_eq : θ j = θ i from hj (by grind)
+      suffices h_eq : θ j = θ i from hj (by rwa [hθ h_eq])
       ext c
       have h_dvd : θ i ϖ ∣ θ i (ρ * (algebraMap O S (θ j c) - c)) := map_dvd (θ i) (hρ _ (by simp))
       simpa [hϖ_zero, hρ_ne, sub_eq_zero] using h_dvd
@@ -802,7 +802,7 @@ private lemma smul_mem_torsionBySet_of_comp_smul_eq_zero {c t : 𝓞 E}
     (h_dvd : t • ker x.baseHom ≤ Ideal.span {c}) {s : AdelicTorsion E D.Index}
     (hs : e.torsionPoint s ≫ (c • 𝟙 y.groupScheme) = 0) :
     t • s ∈ torsionBySet (𝓞 E) (AdelicTorsion E D.Index) (ker x.baseHom) := by
-  have hc_tors : c • s = 0 := e.injective (by simp_all)
+  have hc_tors : c • s = 0 := e.injective (by simpa [map_smul] using hs)
   -- `a * t` lies in `t w ⊆ (c)`, and `c` kills `s`.
   have h_mem (a : 𝓞 E) (ha : a ∈ ker x.baseHom) :
       a * t ∈ Ideal.torsionOf (𝓞 E) (AdelicTorsion E D.Index) s :=

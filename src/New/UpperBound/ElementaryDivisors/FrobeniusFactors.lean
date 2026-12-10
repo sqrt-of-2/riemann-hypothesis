@@ -226,7 +226,7 @@ lemma substitutionLetterMatrix_map (χ : R →+* O) (h_levi : h ∈ levi W (twoB
     simp only [Matrix.mul_apply, substitutionLetterMatrix, of_apply]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     by_cases h_depth : T.deepIndicator r (b, s) = T.deepIndicator r (x, s)
-    · simp_all
+    · rw [h_depth]
     · simp [T.letterMatrix_inv_apply_eq_zero h_levi h_depth]
   ext b c
   rw [map_apply, substitutionLetterMatrix, of_apply, ← map_apply (f := χ), h_prod]
@@ -288,7 +288,7 @@ lemma _root_.New.adjugate_transpose_mem {ι : Type*} [Fintype ι] [DecidableEq �
     linarith
   · obtain rfl | hi := eq_or_ne i b
     · by_cases hc : π i = c <;> simp [hc, one_mem_graded G]
-    · simp_all
+    · simpa [hi] using hM i (π i)
 
 /-- Let the entries of row `b` of `M` have level `y b` in the filtration `G`. Rows and columns of
 the `n`-th symmetric power of `M` are indexed by exponent vectors of degree `n`, and row `β` has
@@ -320,7 +320,7 @@ lemma _root_.New.reverse_prod_map_range_mem {ι : Type*} [Fintype ι] [Decidable
   | zero =>
     simp only [range_zero, List.map_nil, List.reverse_nil, List.prod_nil, Matrix.one_apply]
     split_ifs
-    exacts [antitone (by grind) (one_mem_graded G), zero_mem _]
+    exacts [antitone (by simpa using hα_zero b) (one_mem_graded G), zero_mem _]
   | succ m ih =>
     simp only [range_succ, List.map_append, List.reverse_append, List.prod_append,
       List.map_singleton, List.reverse_singleton, List.prod_singleton, Matrix.mul_apply]
@@ -431,10 +431,10 @@ lemma mul_defectWeight_eq_indexWeight_mul (ha : (a : ℕ) + 1 = (a' : ℕ)) (i :
     have hq : (T.q : ℝ) - 1 ≠ 0 := (sub_pos.2 T.one_lt_q).ne'
     rw [mul_assoc, h_cancel, ← mul_div_assoc, ← h_num, defectWeight]
     have hq_ne : (T.q : ℝ) ≠ 0 := (zero_lt_one.trans T.one_lt_q).ne'
-    grind
+    field_simp
   -- Both sides vanish outside the rows `a`, `a'`. One of the variables `(a, s)`, `(a', s)` is deep
   -- and the other is not, which gives the two exponents in `defectWeight`.
-  obtain rfl | rfl | ⟨hb, hb'⟩ : b = a ∨ b = a' ∨ (b ≠ a ∧ b ≠ a') := by grind
+  obtain rfl | rfl | ⟨hb, hb'⟩ : b = a ∨ b = a' ∨ (b ≠ a ∧ b ≠ a') := by tauto
   all_goals by_cases h_even : T.isEven s <;>
     simp [rootVar, rootVector, deepIndicator, hlt.ne, hlt.ne', hlt.not_ge, *]
 
@@ -477,7 +477,7 @@ lemma p_dvd_letterConj_pow_sub {Y : Matrix (Fin k) (Fin k) O} {b c : Fin k} :
   let π : O →+* Q := Ideal.Quotient.mk _
   have hp : π T.p = 0 := (eq_zero_iff_dvd _ _).2 dvd_rfl
   have h_add (x y : O) : π ((x + y) ^ T.P ^ d) = π (x ^ T.P ^ d) + π (y ^ T.P ^ d) := by
-    simp [← pow_mul, add_pow_prime_pow_eq T.prime, hp]
+    simp only [← pow_mul, add_pow_prime_pow_eq T.prime, map_add, map_mul, hp, zero_mul, add_zero]
   let f : O →+* Q := RingHom.mk' (π.toMonoidHom.comp (powMonoidHom (T.P ^ d))) h_add
   have hf (x : O) : f x = π (x ^ T.P ^ d) := rfl
   have h_frob (x : W) : f (T.embedding (s - d) x) = π (T.embedding s x) := by
@@ -495,9 +495,9 @@ lemma p_dvd_letterConj_pow_sub {Y : Matrix (Fin k) (Fin k) O} {b c : Fin k} :
     Matrix.ext fun i j ↦ (hf (Z i j)).symm
   have h_cancel : (T.letterConj h s ((T.letterConj h⁻¹ (s - d) Y).map (· ^ T.P ^ d))).map π =
       (Y.map (· ^ T.P ^ d)).map π :=
-    calc _ = A * (B * Y.map f * A) * B := by simp_all
+    calc _ = A * (B * Y.map f * A) * B := by rw [h_outer, h_pow, h_inner]
       _ = A * B * Y.map f * (A * B) := by simp only [mul_assoc]
-      _ = (Y.map (· ^ T.P ^ d)).map π := by simp_all
+      _ = (Y.map (· ^ T.P ^ d)).map π := by rw [hAB, one_mul, mul_one, h_pow]
   rw [← eq_zero_iff_dvd, map_sub, sub_eq_zero]
   exact congrFun₂ h_cancel b c
 
@@ -559,7 +559,7 @@ lemma conjFrobGenericMatrix_mem_gaussFiltration {ω : ZMod N × Fin k × Fin k �
   have h_level : t ≤ 1 := by
     have hp : T.p ≠ 0 := T.prime.ne_zero
     simpa [t, field, mul_comm] using le_of_abs_le (hω (s - d, b, c))
-  have h_le : ⌈t - weight ω μ⌉₊ ≤ 2 := ceil_le.2 (by grind)
+  have h_le : ⌈t - weight ω μ⌉₊ ≤ 2 := ceil_le.2 (by push_cast; linarith)
   have h_mod : C (T.sqrtPrime ^ 2) ∣ M - X (s - d, b, c) ^ T.P ^ d := by
     rw [T.sqrtPrime_sq, map_natCast]
     exact (T.map C).p_dvd_letterConj_pow_sub
@@ -588,7 +588,7 @@ lemma weight_entryWeight (i : ZMod N) (ν : ZMod N × Fin k × Fin k →₀ ℕ)
     simp only [entryWeight, scaledIndexWeight, ite_eq_right (Finset.ne_of_mem_erase hj),
       indexWeight, weight_eq_sum, Finsupp.curry_apply, Int.cast_sum, ← Finset.sum_sub_distrib,
       Finset.mul_sum, Finset.sum_div, nsmul_eq_mul, Int.cast_mul, Int.cast_natCast]
-    grind
+    exact Finset.sum_congr rfl fun v _ ↦ by ring
 
 /-- The scaled index weight of an index at an exponent `m ≤ N` has size at most `1 / P ^ ℓ`. -/
 lemma abs_scaledIndexWeight_le {m : ℕ} (hm : m ≤ N) (b : Fin k) :
@@ -670,7 +670,7 @@ lemma substitutionOperator_conj_mem_gaussFiltration (ha : (a : ℕ) + 1 = (a' : 
   let α (s : ZMod N) (d : ℕ) (b : Fin k) : ℝ :=
     ε * T.scaledIndexWeight ℓ a a' (d + (s - d - i).val) b
   have hα_zero (s : ZMod N) (b : Fin k) : |α s 0 b| ≤ u :=
-    h_scale (T.abs_scaledIndexWeight_le (by grind) b)
+    h_scale (T.abs_scaledIndexWeight_le (by simpa using (ZMod.val_lt _).le) b)
   have hα_sum (s : ZMod N) (d : ℕ) : ∑ b : Fin k, α s d b = 0 := by
     simp [α, scaledIndexWeight, indexWeight, rootVector, ← Finset.mul_sum, ← Finset.sum_mul,
       ← Finset.sum_div]
@@ -687,7 +687,7 @@ lemma substitutionOperator_conj_mem_gaussFiltration (ha : (a : ℕ) + 1 = (a' : 
         mul_left_comm ε] using
         h_scale (T.abs_scaledIndexWeight_sub_scaledIndexWeight_sub_entryWeight_le
           (hd.trans hℓ_le) i b c)
-    grind
+    linarith [le_of_abs_le h_close]
   have h_factor (s : ZMod N) (d : ℕ) (hd : d ≤ ℓ) (b c : Fin k) :
       T.conjFrobGenericMatrix h s d b c ∈
         gaussFiltration (adicFiltration T.sqrtPrime) ω (α s (d + 1) b - α s d c - u) :=
@@ -796,7 +796,7 @@ lemma abs_defect_sub_copyWeight_le (ha : (a : ℕ) + 1 = (a' : ℕ)) (i : ZMod N
   have h_threshold : (2 * c + 2 : ℝ) ≤ defectThreshold k c := by
     have hc : 1 ≤ c := Nat.pos_of_ne_zero fun h_zero ↦ h_coeff (by simp [h_zero])
     exact_mod_cast (by nlinarith [show 2 ≤ k by lia] : 2 * c + 2 ≤ 3 * k * c)
-  grind
+  exact abs_le.2 ⟨by linarith, by linarith⟩
 
 /-! ### Degrees -/
 

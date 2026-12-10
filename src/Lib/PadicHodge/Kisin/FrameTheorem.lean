@@ -137,7 +137,7 @@ lemma equivariant_iff_basisValues {μ : L.Functional} {g : GroupOverGp.G}
   set gA := A.map (fun x : BdR ↦ toGp g • x)
   -- Both sides of the matrix equation are products with the invertible matrix `gA = g • A`:
   -- the left one by `h_cocycle : P * gA = A`, the right one since `g` acts by a ring map.
-  have h_left : basisValues μ' ᵥ* A = basisValues μ' ᵥ* P ᵥ* gA := by simp_all
+  have h_left : basisValues μ' ᵥ* A = basisValues μ' ᵥ* P ᵥ* gA := by rw [vecMul_vecMul, h_cocycle]
   have h_right : toGp g • basisValues μ ᵥ* A = (toGp g • basisValues μ) ᵥ* gA :=
     funext ((toRingHom (Gp p) BdR (toGp g)).map_vecMul A (basisValues μ))
   have h_unit : IsUnit gA := hA.map (toRingHom (Gp p) BdR (toGp g)).mapMatrix
@@ -369,7 +369,7 @@ private lemma phi_pow_smul_n_mem_valueFieldPoints (F : Frame L) (l : ℕ)
       algebraMap BPlus BdR (frobEnd^[l] (F.Z ν i)) ∈ valueField 0 := by
     have h_iter : frobEnd^[l] (F.Z ν i) ∈ k.bicommutant := h_frob.iterate l (F.Z_mem ν i)
     -- `valueField 0` contains the image of `k.bicommutant`: its generators include `b * 1`.
-    exact Subfield.subset_closure (.inr ⟨(⟨_, h_iter⟩, 1), by simp⟩)
+    exact Subfield.subset_closure (.inr ⟨(⟨_, h_iter⟩, 1), by simp [RingHom.map_one]⟩)
   have h_mem : algebraMap Ainf BdR (k.frobE l).val ^ L.jumpBound * μ (φ ^ l • F.n i) ∈
       valueField 0 := by
     rw [F.frobE_pow_mul_apply_smul_n]
@@ -864,7 +864,7 @@ theorem mem_kisinAinf_of_crysForms {x : L.Ambient}
     mem_smul_kisinAinf_of_crysForms tau_pow_dvd_of_dvd_E_pow_mul hx_tau (n := n) fun μ hμ ↦
       (h_val μ hμ).elim fun s hs ↦ mem_span_singleton.mpr ⟨s, by
         rw [map_smul, smul_comm (k.E.val ^ n), hs, Algebra.smul_def, Algebra.smul_def, mul_comm]⟩
-  simp_all
+  rwa [← smul_right_injective L.Ambient (pow_ne_zero N tau_ne_zero) hw_eq]
 
 /-- Crystalline forms separate points of `L.kisinAinf`: if every `μ ∈ L.crysForms` vanishes on
 `x ∈ L.kisinAinf`, then `x = 0`. -/
@@ -970,12 +970,12 @@ lemma pow_smul_gal_sub_mem_span_of_dvd {g : Gp p} {d : BPlus} {m : ℕ} {x : BdR
       d ∣ g • algebraMap Ainf BPlus (k.E.val ^ m) - algebraMap Ainf BPlus (k.E.val ^ m) :=
     hd (k.ainfToBPlus_mem_bicommutant (k.E ^ m))
   obtain ⟨t, ht⟩ := hd hs
-  have h_assoc : F = gF * algebraMap Ainf BdR v := by simp_all
+  have h_assoc : F = gF * algebraMap Ainf BdR v := by rw [hF, hgF, ← map_mul, ← hv]
   have h_x : F * x = algebraMap BPlus BdR s := by rw [hF, ← Algebra.smul_def, hx]
   have h_gx :
       gF * (g • x) = algebraMap BPlus BdR s + algebraMap BPlus BdR d * algebraMap BPlus BdR t :=
     calc gF * (g • x) = g • (F * x) := by simp [hF, hgF, smul_mul', smul_pow']
-      _ = algebraMap BPlus BdR (g • s) := by simp_all
+      _ = algebraMap BPlus BdR (g • s) := by rw [h_x, smul_algebraMap_eq_algebraMap_smul]
       _ = _ := by rw [eq_add_of_sub_eq' ht, map_add, map_mul]
   have h_gF : gF - F = algebraMap BPlus BdR d * algebraMap BPlus BdR r := by
     simpa [hF, hgF, ← IsScalarTower.algebraMap_apply, smul_pow'] using

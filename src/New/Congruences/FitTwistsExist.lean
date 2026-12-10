@@ -83,7 +83,7 @@ lemma New.Selmer.sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ l ∈ T, 
         Finsupp.sum_of_support_subset _ subset_union_right _ (by simp)]
     _ ≤ log b := by
       rw [← log_of_nat_eq_posLog, ← log_of_nat_eq_posLog]
-      exact posLog_le_posLog (by grind) (Nat.cast_le.2 hab)
+      exact posLog_le_posLog (by linarith [a.cast_nonneg (α := ℝ)]) (Nat.cast_le.2 hab)
 
 /-- The sum of `(1 / 2) ^ l * log l` over any finite set `T` of natural numbers
 is bounded above by `2`. -/

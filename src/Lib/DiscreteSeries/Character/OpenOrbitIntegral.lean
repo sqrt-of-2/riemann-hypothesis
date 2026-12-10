@@ -283,7 +283,7 @@ lemma le_norm_weightMinors_twoPowDiagConj (h : ℕ) (u : GL n ℂ) (l f : n → 
   obtain ⟨a, ha⟩ := exists_min_image univ l ⟨i, mem_univ i⟩
   obtain ⟨b, hb⟩ := Finite.exists_le l
   have card_eq : h = #(Ioc (l a) b ∩ Ioc (l i - h) (l i)) := by
-    have h_lt : (h : ℤ) ≤ l i - l j := by grind
+    have h_lt : (h : ℤ) ≤ l i - l j := by rwa [← abs_of_nonneg (sub_nonneg.2 hij)]
     rw [Ioc_inter_Ioc, sup_eq_right.2 ((ha.2 j (mem_univ j)).trans (le_sub_comm.1 h_lt)),
       inf_eq_right.2 (hb i), Int.card_Ioc, sub_sub_cancel, Int.toNat_natCast]
   have expand (v : GL n ℂ) (hv : vᴴ = v.val⁻¹) :
@@ -596,7 +596,7 @@ lemma orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) :
   -- For the signs `1` the group `K` is all of `U(n)`, with the same measure.
   have h_meas : MeasurePreserving (maxCompactU (1 : n → ℤˣ)).subtype (haarK 1) volume :=
     MonoidHom.measurePreserving (by fun_prop)
-      (fun k ↦ ⟨⟨k, mem_maxCompactU.2 (by simp)⟩, rfl⟩)
+      (fun k ↦ ⟨⟨k, mem_maxCompactU.2 (by simp only [mem_blockDiagAlg_one])⟩, rfl⟩)
       (by simp only [measure_univ])
   have K_eq_U : ∫ k : maxCompactU (1 : n → ℤˣ), F k ∂haarK 1 = ∫ k : USign (1 : n → ℤˣ), F k :=
     h_meas.hasLaw.integral_comp (F_cont.comp continuous_subtypeVal).aestronglyMeasurable

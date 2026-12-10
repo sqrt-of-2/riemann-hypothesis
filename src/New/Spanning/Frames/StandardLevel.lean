@@ -378,7 +378,7 @@ lemma IntegralPlace.topEichler_mem_unitaryLevel_one (hT : IsUnimodular P.integer
   have hru : e 𝔰.z • u ∈ intVectors P.integers 𝔰.BesselIndex := fun i ↦ mul_mem (he 𝔰.z) (hu i)
   have hvs : e - z + s • u ∈ intVectors P.integers 𝔰.BesselIndex :=
     fun i ↦ add_mem (hv i) (mul_mem hs (hu i))
-  have h_inv : Ring.inverse (e 𝔰.z) ∈ P.integers := by simp_all
+  have h_inv : Ring.inverse (e 𝔰.z) ∈ P.integers := by rwa [he_last, Ring.inverse_unit]
   have h_int : IsIntMatrix P.integers (Ring.inverse (e 𝔰.z) •
       (vecMulVec (e 𝔰.z • u) (star (e - z) ᵥ* T.splitGram) -
         vecMulVec (e - z + s • u) (star u ᵥ* T.splitGram))) :=
@@ -543,7 +543,7 @@ variable {F : PlaceData ι T (m + 1)} [h : P.IsLargeLatticeData F]
 level. -/
 theorem closePairs_eq : F.closePairs = P.congruentPairs 𝔰 F.levelUnit := by
   obtain ⟨-, -, -, h_close, -⟩ := h.volume_le_and_boxSet_closePairs_positions_eq
-  simp_all
+  exact h_close
 
 /-- An integral unit `α` of `A` has `modulus α ≤ 1`, so `2 ≤ 2 / modulus α`. -/
 lemma two_le_two_div_modulus {α : Aˣ} (hα : α.val ∈ integers) : 2 ≤ 2 / P.modulus α := by
@@ -666,7 +666,7 @@ lemma exists_intGL_mulVec_mem_commonVectors {x y u k : T.G}
     rw [Matrix.mul_assoc, Matrix.sub_mul, Matrix.one_mul, sub_eq_zero] at h_fix
     calc
       _ = (k⁻¹ * y⁻¹).val.val * (u⁻¹.val.val * (N * Y)) := by simp [N, Matrix.mul_assoc]
-      _ = (k⁻¹ * y⁻¹).val.val * (N * Y) := by simp_all
+      _ = (k⁻¹ * y⁻¹).val.val * (N * Y) := by rw [h_fix]
       _ = k⁻¹.val.val * W := by simp [N, W, Matrix.mul_assoc]
   have h_int : IsIntMatrix integers W :=
     (inv_mem hx).1.isIntMatrix.mul (by simp [Matrix.mul_apply, h.isIntMatrix_basisMatrix _, Y,
@@ -719,13 +719,13 @@ lemma exists_isCommonBound {α : Aˣ} (hα : α.val ∈ integers) {S : Size T}
       refine modulus_le_volume fun a ha ↦ ⟨Y *ᵥ (a • star r), h_common _ fun i ↦ ?_, ?_⟩
       · exact mul_mem ha (isAdelic.toIsStarStable.star_mem (hr i))
       · simp [star_dotProduct_star, h_adj, hrt, mul_comm]
-    simp_all
+    simpa [ht] using ENNReal.inv_le_inv.2 h_vol
   · -- test the condition on `c` at the `i`-th column of `Y`
     have h_mem : star (c • u) ⬝ᵥ Y *ᵥ Pi.single i 1 ∈ integers :=
       h.mem_of_mem_productDifferences (hc _ (h_common _ (single_mem_intVectors i)))
     have h_star : c * (Yᴴ *ᵥ u) i = star (star (c • u) ⬝ᵥ Y *ᵥ Pi.single i 1) := by
       rw [h_adj, dotProduct_single, mul_one, Pi.star_apply, star_star, mulVec_smul]
-      simp
+      rfl
     rw [h_star]
     exact isAdelic.toIsStarStable.star_mem h_mem
   · simp only [Size.vecsOfSize, hS]
@@ -768,7 +768,7 @@ def gauge (α : Aˣ := 1) (hα : α.val ∈ integers := by simp)
     -- vectors.
     have h_inv : (α : A) ^ (i + 2) * (α ^ (i + 1))⁻¹.val = α := by
       rw [pow_succ', mul_assoc, ← Units.val_pow_eq_pow_val, Units.mul_inv, mul_one]
-    refine ⟨α ^ (i + 1), by simp_all, fun ω₁ h₁ ω₂ h₂ ↦ ?_⟩
+    refine ⟨α ^ (i + 1), by rwa [Set.mem_ofPred, h_inv], fun ω₁ h₁ ω₂ h₂ ↦ ?_⟩
     rw [closePairs_eq]
     refine ⟨fun k ↦ by simpa [pow_succ', mul_assoc] using mul_mem hα (h₁ k), fun k ↦ ?_⟩
     convert integers.mul_mem hM (integers.sub_mem (h₁ k) (h₂ k)) using 1
@@ -1014,7 +1014,7 @@ theorem le_partialGroupMeasure_boxSet (i l : ℕ) (hl : l + i = 𝔰.ϱ) :
     obtain ⟨h_theta, -, h_norm, -⟩ := h.volume_le_and_boxSet_closePairs_positions_eq
     simp [descConv, floorMeasure]
     grw [← h.mul_le_mconv_boxSet]
-    simp_all
+    simpa [h_norm] using h_theta
   | succ i ih =>
     have h_eta : heisenbergMeasure l F.boxSet = 1 := by
       simpa [floorModulus, ← h.boxSet_eq] using

@@ -487,7 +487,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff [WeilData E] [DecidableEq κ] (h_c
   simp only [(hasSum_σ _).tsum_eq]
   refine ⟨P_int, fun h ↦ (hasSum_σ h).summable, fun γ hγ h ↦ ?_, ?_⟩
   · exact (pairThetaKer (hyperbolicSpace E Unit) (stdSpace E κ) _ 1).swap.theta_rat_mul γ hγ h
-  · grind
+  · rw [hSW g, h_zero, zero_add, zero_terms]
 
 /-! ### The factors at the infinite places and the class sum -/
 

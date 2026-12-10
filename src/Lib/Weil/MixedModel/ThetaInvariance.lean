@@ -466,7 +466,7 @@ lemma slice_omega_radicalElement_zero {z : Matrix p p (𝔸 E)} (hz : zᴴ = z) 
     D.exists_eq_radicalElement_iff.1 ⟨0, z, rfl⟩
   have h_fix (f' : 𝒮 V) : D.zeroTerm (V.ω (D.radicalElement 0 z) f') = D.zeroTerm f' := by
     simpa using D.zeroTerm_omega 1 (h_block.trans adeleMatrix_one.symm) h_frame 1 (by simp) f'
-  have h_coeff : (j / 2 * j⁻¹ : E) = 2⁻¹ := by grind
+  have h_coeff : (j / 2 * j⁻¹ : E) = 2⁻¹ := by field [j_ne_zero]
   calc D.slice x (V.ω (D.radicalElement 0 z) f)
     _ = D.zeroTerm (V.ω (D.radicalElement 0 z) (V.ϱ y f)) := by
       rw [omega_rho, h_point, slice, ContinuousLinearMap.comp_apply]
@@ -496,7 +496,7 @@ V. -/
 noncomputable def thetaStabilizer : Subgroup (U V.J) where
   carrier := {γ : U V.J | ∀ f : 𝒮 V, V.θ (V.ω (V.ratEmbed γ) f) = V.θ f}
   one_mem' f := by simp
-  mul_mem' {γ δ} hγ hδ f := by simp_all
+  mul_mem' {γ δ} hγ hδ f := by rw [map_mul, ← rep_apply_apply, hγ, hδ]
   inv_mem' {γ} hγ f := by simpa [rep_apply_apply] using (hγ (V.ω (V.ratEmbed γ⁻¹) f)).symm
 
 /-- Let V be split by D, with isotropic frames k, l and no middle part. A rational unitary γ that
@@ -566,7 +566,7 @@ lemma exists_theta_boxProd_eq_mul (y : 𝒮 V') :
     have h_act : boxProd signs_comp_refl (V.ϱ (V.vecAtPoint x) f) y =
         (V.sum V').ϱ ((V.sum V').vecAtPoint (x ⊕ᵥ 0)) (boxProd signs_comp_refl f y) := by
       rw [sum_vecAtPoint, rho_boxProd]
-      simp
+      simp [Function.comp_def, ← Pi.zero_def]
     calc ℓ (V.ϱ (V.vecAtPoint x) f)
       _ = (V.sum V').rawTheta
             ((V.sum V').ϱ ((V.sum V').vecAtPoint (x ⊕ᵥ 0)) (boxProd signs_comp_refl f y)) :=

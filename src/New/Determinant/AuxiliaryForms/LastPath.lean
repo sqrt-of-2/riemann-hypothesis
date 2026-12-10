@@ -282,8 +282,8 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
       simp [← h_split, diagramWeight_add]
     have h_term : diagramWeight (rankAt fun _ ↦ n') κ (τ, 0) ≤ boxes κ (card n') := by
       grw [← FitsRanks.refl.sum_diagramWeight_eq_boxes,
-        ← single_le_sum (by simp) (mem_univ (τ, ⟨0, by lia⟩))]
-    grind
+        ← single_le_sum (by simp) (mem_univ (τ, ⟨0, by omega⟩))]
+    grw [Int.natAbs_add_le, Int.natAbs_natCast, h_row, h_term]
   · calc ‖v' ⬝ᵥ (A * b).map (↑) *ᵥ v‖
         ≤ √(weylNormSq v' * weylNormSq (b.map (↑) *ᵥ v)) := by
           simpa only [map_intCast_mul_mulVec] using
@@ -402,7 +402,7 @@ theorem exists_isLiftWeight_isHCParam :
     cases z <;> grind
   refine ⟨κ, e, h_up, h_next, fun j hj ↦ ?_⟩
   induction j with
-  | zero => grind
+  | zero => exact h_param
   | succ j ih =>
     rw [← h_next j]
     exact ((ih (by lia)).paramsCorrespond_iff (h_up j)).1 (h_edge j hj)
@@ -696,7 +696,7 @@ lemma edges_last : (TwoGridPath.last D.m).edges =
 characters of the edges of the last path splits into one factor for each of these edges. -/
 lemma edgeCharProd_last (g : NodeFamily ϑ) : edgeCharProd g (TwoGridPath.last D.m).edges =
     ∏ z : Bool, ∏ j ∈ range D.m, edgeCharProd g {rowEdge z j D.m} := by
-  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp
+  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp [Set.InjOn]
   simp only [edgeCharProd, prod_singleton]
   rw [edges_last, prod_union (by simp [disjoint_left]), prod_image (h_inj false),
     prod_image (h_inj true), Fintype.prod_bool, mul_comm]

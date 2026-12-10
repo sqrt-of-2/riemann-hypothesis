@@ -170,7 +170,7 @@ def besselGroup : Subgroup (G E ε) :=
       -- `(k, j)` if the weight of `k` is at most that of `j`, and `(i, k)` otherwise.
       intro i k j ⟨hj_string, hj_nonneg, hij⟩
       obtain hkj | hjk := le_or_gt (Y.gradeOf k) (Y.gradeOf j)
-      · simp_all
+      · exact .inr ⟨hj_string, hj_nonneg, hkj⟩
       · refine .inl ⟨?_, hj_nonneg.trans hjk.le, hij.trans hjk.le⟩
         -- The weight of `k` is positive, while the vectors of `X` have weight `0`.
         have hk_pos : 0 < Y.gradeOf k := hj_nonneg.trans_lt hjk
@@ -257,7 +257,7 @@ lemma ratCoordMatrix_stdSpace (g : G E (1 : X → ℤˣ)) :
     (stdSpace E X).ratCoordMatrix g = g.adeleMatrix := by
   -- The point of the standard space is the identity.
   change (1 : Matrix X X (𝔸 E)) * g.adeleMatrix * 1 = g.adeleMatrix
-  simp
+  rw [one_mul, mul_one]
 
 namespace Grading
 
@@ -581,7 +581,7 @@ lemma submatrix_inl_ratCoordMatrix_mul {g h : G E ε} (hg : g ∈ Y.besselGroup)
       V.ratCoordMatrix g (Y.indexEquiv (Sum.inl x)) (Y.indexEquiv (Sum.inr a)) *
         V.ratCoordMatrix h (Y.indexEquiv (Sum.inr a)) (Y.indexEquiv (Sum.inl y)) = 0 := by
     obtain h_nonneg | h_nonpos := le_total 0 (Y.gradeOf (Y.indexEquiv (Sum.inr a)))
-    · rw [Y.mem_besselGroup_iff.1 hg _ _ (by simp_all) (by simp),
+    · rw [Y.mem_besselGroup_iff.1 hg _ _ (by rwa [gradeOf_inl]) (by simp),
         Matrix.one_apply_ne (by simp), zero_mul]
     · rw [ratCoordMatrix_inr_inl_eq_zero Y hh a y h_nonpos, mul_zero]
   exact Matrix.ext fun x y ↦ by simp [Matrix.mul_apply, reindex_equiv Y.indexEquiv, h_string]
@@ -709,7 +709,7 @@ lemma ratCoordMatrix_inr (g : Gf E ι) (a b : ι) :
     V.ratCoordMatrix (1, g) a b =
       ((1 : Matrix ι ι (NumberField.InfinitePlace E → ℂ)) a b, V.ratCoordMatrixFin g a b) := by
   -- The finite part is `ratCoordMatrixFin_snd`; the infinite part is that of `V.x * V.x⁻¹ = 1`.
-  have h_inf : ((V.x.val * V.x⁻¹.val) a b).1 = ((1 : Matrix ι ι (𝔸 E)) a b).1 := by simp
+  have h_inf : ((V.x.val * V.x⁻¹.val) a b).1 = ((1 : Matrix ι ι (𝔸 E)) a b).1 := by rw [V.x.mul_inv]
   refine Prod.ext ?_ (by simp [ratCoordMatrixFin_snd (1, g)])
   simpa [ratCoordMatrix_eq, Matrix.mul_apply, Prod.fst_sum, funext_iff, apply_ite,
     Matrix.one_apply] using h_inf
@@ -757,8 +757,8 @@ lemma inclX_inr (h : Gf E X) : Y.inclX (1, h) = (1, Y.inclXFin h) := by
   -- Compare the matrices in rational coordinates, block by block along `Y.indexEquiv`.
   refine V.isEmbedding_ratCoordMatrix.injective (ext ?_)
   simp [reindex_equiv Y.indexEquiv, ratCoordMatrix_inclX, inclXFin, ratCoordMatrix_inr,
-    Matrix.one_apply, ratCoordMatrixFin_snd, Prod.ext_iff, funext_iff, G.adeleMatrix_fst,
-    apply_ite, ite_apply]
+    Matrix.one_apply, ratCoordMatrixFin_snd]
+  aesop
 
 omit [Fintype X] in
 /-- The finite component of an element of the Bessel group lies in `Y.besselFin`. -/

@@ -192,7 +192,7 @@ lemma inf_supportedOn_le :
   have h_zero : weilMatrixCoeff b φ φ (1, 1 * k) = 0 := by
     rw [hF.weilMatrixCoeff_integrated_mul 0 vacVector 1 (one_mem _) (stdLevel_le_localLevel k_int)]
     simp [h_not]
-  simp_all
+  exact h_ne (by rw [mul_one, ← h_zero, one_mul])
 
 /-- Let `b` have a weight and a tame part. If `F` is sharp, a vacuum off `S₀`, then `b ∘ det` is
 trivial on the integral points supported on the places of `S₀ᶜ` and their conjugates. -/
@@ -708,7 +708,7 @@ lemma SiegelWeil.IsSharpFn.isSharp (hΨ : IsSharpFn S T b 𝔪 J Ψ)
       star Ψ ⬝ᵥ Ψ / card (m × n → 𝔪.ResidueRing) := by
     simp [vacuumDatum, ← h_curry, ↓ isConjDisjoint_places, ↓ dataInner_schrodingerOp,
       ↓ localInner_liftFn]
-  refine ⟨?_, (vacuumDatum S T 𝔪 Ψ).property, fun B v hB ↦ ?_, fun g g_off ↦ ?_, by simp_all,
+  refine ⟨?_, (vacuumDatum S T 𝔪 Ψ).property, fun B v hB ↦ ?_, fun g g_off ↦ ?_, by rw [h_norm],
     fun v ↦ hn.imp_right fun ⟨w⟩ ↦ ?_⟩
   · open scoped ComplexOrder in simp [h_norm, dotProduct_star_self_eq_zero, hΨ.ne_zero]
   · -- a vacuum off `𝔪 𝔪̄`
@@ -971,7 +971,7 @@ lemma vacuumSum_pair {k : ℕ} (hν : ν.HasWeight l ψ) (hψ : ψ w = 1) (hψ_s
   have h_level : localLevel Unit ({w, star w} : Set (FinPlace E)) = localLevel Unit {w} :=
     Subgroup.ext fun g ↦ by simp [mem_localLevel]
   rw [vacuumSum_eq_tsum h_unram (2 * k) (r := fun γ : ι ↦ (r γ).val)
-    (fun γ ↦ supportedOn_mono (by simp) (r γ).property) (by simp_all), h_sum.tsum_eq]
+    (fun γ ↦ supportedOn_mono (by simp) (r γ).property) (by rwa [h_level]), h_sum.tsum_eq]
 
 omit [DecidableEq m] in
 /-- The Euler product in rank one. Let `ν` have weight `l` and tame part `ψ`, trivial off the set
@@ -991,7 +991,7 @@ theorem vacuumSum_eq_L_div_eulerProd {k : ℕ} (hν : ν.HasWeight l ψ) {S : Se
   let D : Set (FinPlace E) := S.conjClosure
   have hD_star (w : FinPlace E) : star w ∈ Dᶜ ↔ w ∈ Dᶜ := by simp [D, and_comm]
   have hψ_off (w : FinPlace E) (hw : w ∈ Dᶜ) : ψ w = 1 := hψ w fun h ↦ hw (.inl h)
-  have hk_real : 1 < (k : ℝ) := by simp_all
+  have hk_real : 1 < (k : ℝ) := by exact_mod_cast hk
   let a : FinPlace E → ℂ := heckeCoeff ν⁻¹.baseChange.finPart D
   let ε : FinPlace E → ℂ := Dᶜ.indicator placeSign
   have ha (w : FinPlace E) : ‖a w‖ ≤ 1 := hν.inv.isHeckeOfType.norm_heckeCoeff_le w

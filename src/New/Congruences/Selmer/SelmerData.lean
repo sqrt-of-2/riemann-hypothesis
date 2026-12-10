@@ -108,7 +108,7 @@ def conjDualHom (a : O) :
   zero_mem' _ _ _ := rfl
   add_mem' {η η'} hη hη' g u m := by
     change η (ρ g • u) m + η' (ρ g • u) m = η u _ + η' u _
-    simp_all
+    rw [hη g u m, hη' g u m]
   smul_mem' t η hη g u m := by simpa [smul_comm t] using hη g u (t • m)
 
 /-- The global term of the lattice `O ^ n` with the action `ρ` of `G = Gal(Ω/E)`: the supremum
@@ -391,7 +391,7 @@ lemma IsTiedPrimes.character_tameGenerator_eq_ite (hJ : IsTiedPrimes ℓ S₀ V 
     (x w).1.character (x v).1.tameGenerator = if w = v then Multiplicative.ofAdd 1 else 1 := by
   obtain ⟨h_inertia, h_char, -⟩ := (hJ.isAuxPrimeDataAt v hv).tame_gen
   split_ifs with h_eq
-  · simp_all
+  · rw [h_eq, h_char]
   · -- The character of `w` is unramified at `v`, as `v` is neither `w` nor its conjugate.
     have h_notMem : v ∈ (Set.conjClosure ({w} : Set (FinPlace E)))ᶜ := by
       grind [IsAuxiliary, star_star, hJ.auxiliary]
@@ -438,7 +438,7 @@ lemma IsTiedPrimes.insert_of_isNewAuxiliaryPrime [DecidableEq ι]
       obtain rfl : j = i := of_not_not fun h_ne ↦ by simp [h_ne] at hj
       simpa [idOrConjInv] using And.intro (hl.apply_idOrConjInv_frob true)
         (hl.apply_idOrConjInv_frob false)
-    · simpa [h_old v hv] using hp.frob_of_slope_ne_zero v hv j (by simp_all)
+    · simpa [h_old v hv] using hp.frob_of_slope_ne_zero v hv j (by simpa [h_old v hv] using hj)
 
 end Eligible
 
@@ -541,7 +541,7 @@ lemma map_eq_one_of_mem_sahGroup {C : Type*} [CommGroup C] (χ : Gal(Ω/E) →* 
 lemma ρ_eq_one_of_mem_sahGroup {h : Gal(Ω/E)} (hh : h ∈ T.sahGroup) : T.ρ h = 1 := by
   have h_comm {δ : Gal(Ω/E)} (hδ : T.ρ δ = T.ζ • 1) (g : Gal(Ω/E)) :
       Commute (T.ρ.toHomUnits g) (T.ρ.toHomUnits δ) := Units.ext (by simp [hδ])
-  suffices h ∈ T.ρ.toHomUnits.ker by simp_all
+  suffices h ∈ T.ρ.toHomUnits.ker by simpa [Units.ext_iff] using this
   refine T.sahGroup_le (fun g ↦ ?_) (fun g ↦ ?_) hh <;>
     rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_commute]
   · exact h_comm T.ρ_γ g

@@ -250,8 +250,8 @@ lemma exists_sign_eq_principalIdele_mul_adeleNorm {χ : QZChar Gal(Ω/maximalRea
     simpa [mk_Φ, prod_mul_distrib] using univ.prod_pos fun w _ ↦ ha_sign (Φ w)
   have h_sign_iff : ∏ w, s w = 1 ↔ 0 < ∏ w : InfinitePlace L, Φ w (a.val : L) := by
     rcases Int.units_eq_one_or (∏ w, s w) with h_one | h_neg
-    · simp_all
-    · have h_prod_neg : ∏ w : InfinitePlace L, Φ w (a.val : L) < 0 := by simp_all
+    · simpa [h_one] using h_prod
+    · have h_prod_neg : ∏ w : InfinitePlace L, Φ w (a.val : L) < 0 := by simpa [h_neg] using h_prod
       simpa [h_neg] using lt_asymm h_prod_neg
   have h_mem_ker : b * principalIdele a⁻¹ ∈ f.ker := by
     rw [f.ker.mul_mem_iff_of_index_two h_index, map_inv, inv_mem_iff]
@@ -278,7 +278,7 @@ lemma exists_eq_principalIdele_mul_adeleNorm (b : (𝔸f (maximalRealSubfield L)
     · exact ⟨1, by simp [hb]⟩
     · exact ⟨Pi.mulSingle Classical.ofNonempty (-1), by simp [hb]⟩
   obtain ⟨x, y, -, hxy⟩ := exists_sign_eq_principalIdele_mul_adeleNorm hs
-  grind
+  exact ⟨x, y, hxy⟩
 
 /-- A finite idele `t` of `L` with `t̄ = t` is `x z z̄` with `x ∈ Lˣ` and `z` a finite idele. -/
 lemma exists_eq_principalIdele_mul_mul_star_of_star_eq {t : (𝔸f L)ˣ} (ht : star t.val = t.val) :
@@ -468,7 +468,7 @@ private lemma exists_signs_of_upsilon_eq_one [SplittingChar E] {r : (𝔸 E)ˣ}
           prod_congr rfl fun w _ ↦ by
             simpa [h_real] using (ofReal_div_norm_eq_of_sign (h_r_sign w)).symm
       _ = (υ.val r : ℂ) := (υ_unit r h_mem).symm
-      _ = 1 := by simp_all
+      _ = 1 := by rw [h_one, Circle.coe_one]
   refine ⟨s, Units.ext ?_, h_r_sign⟩
   push_cast
   exact_mod_cast h_prod
@@ -562,7 +562,7 @@ theorem upsilon_eq_quadraticIdeleChar [SplittingChar E] {x : (𝔸 E)ˣ} (hx : s
   · have h_ne : (υ.val x : ℂ) ≠ 1 := fun h_one ↦
       h_mem (isRealTimesNorm_of_upsilon_eq_one hx (Circle.ext (h_one.trans Circle.coe_one.symm)))
     rw [quadraticIdeleChar, ite_eq_right h_mem]
-    grind
+    exact (mul_self_eq_one_iff.mp h_sq).resolve_left h_ne
 
 /-- Let `E` be a CM field with a CM type, and let `υ` be a splitting character of `E`. That is, `υ`
 is a unitary Hecke character with `υ x̄ = (υ x)⁻¹`, and it equals `∏ x_τ / |x_τ|` on ideles whose
@@ -693,7 +693,7 @@ lemma New.nonempty_splittingChar {E : Type} [Field E] [CMType E] [HasEnoughRoots
   have h_phase_mul (x y : (𝔸 E)ˣ) : phase (x * y) = phase x * phase y := by
     simp [phase, mul_div_mul_comm, prod_mul_distrib]
   have h_phase_cont : Continuous fun x : (𝔸 E)ˣ ↦ (⟨phase x, h_phase_mem x⟩ : Circle) := by
-    fun_prop (disch := simp)
+    fun_prop (disch := exact fun x ↦ ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (h_ne x _)))
   let S : (𝔸 E)ˣ →ₜ* Circle :=
     ⟨.mk' (fun x ↦ ⟨phase x, h_phase_mem x⟩) fun x y ↦ Subtype.ext (h_phase_mul x y), h_phase_cont⟩
   let U : Subgroup (𝔸 E)ˣ :=
@@ -893,7 +893,7 @@ lemma eq_one_of_mem_inertiaAbove (g : Gal(Ω/E)) (hg_inertia : g ∈ inertiaAbov
   -- `η` kills `x / x̄`: it is a unit everywhere, and `1` at the places of `I`, because
   -- `v ∉ I.conjClosure`
   apply hη_one
-  · have hx_val : Valued.v (x : LocField v) = 1 := by assumption
+  · have hx_val : Valued.v (x : LocField v) = 1 := by simpa using hx_unit
     exact div_mem (locIdele_mem_idelesUnitOff hx_val)
       (locIdele_mem_idelesUnitOff (by simpa using hx_val))
   · rintro w ⟨hw_I, -⟩

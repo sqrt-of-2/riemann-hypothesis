@@ -132,7 +132,7 @@ abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
 /-- The ring of finite adeles of the number field E. -/
 abbrev 𝔸f : Type _ := FiniteAdeleRing (𝓞 E) E
 
-instance decidableEqInfinitePlace : DecidableEq (InfinitePlace E) := Classical.decEq _
+instance : DecidableEq (InfinitePlace E) := Classical.decEq _
 
 /-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
 adele ring of E when E is totally complex. -/
@@ -180,7 +180,7 @@ lemma FinPlace.q_ne_zero : w.q ≠ 0 := w.q_pos.ne'
 
 /-- The four consequences of `1 < w.q` for the order `w.q` of the residue field at `w`, collected
 for `simp`. -/
-@[simp, nolint simpNF] lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
+@[simp] lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
   ⟨w.q_sub_one_pos, w.q_ne_zero, w.one_le_q, w.q_pos⟩
 
 /-- A chosen uniformiser of the completion of E at the finite place w. -/
@@ -376,9 +376,9 @@ lemma v_locMap_eq_of_isUnit_log (hw : w.comap f = u)
   -- the valuation is raised to a power `e` that divides a unit of `ℤ`, so `e = 1`
   obtain ⟨e, -, h_pow⟩ := exists_v_locMap_eq_pow f hw
   obtain ⟨z, hz⟩ := h_unit
-  have h_mul : IsUnit (e * (v z).log) := by simp_all
+  have h_mul : IsUnit (e * (v z).log) := by simpa [h_pow] using hz
   obtain rfl : e = 1 := by simpa [Int.ofNat_isUnit] using isUnit_of_mul_isUnit_left h_mul
-  simp_all
+  rw [h_pow, pow_one]
 
 /-- For a surjective field homomorphism f, the map of completions preserves the valuation. -/
 lemma v_locMap_eq_of_surjective (hw : w.comap f = u)
@@ -488,7 +488,7 @@ lemma star_mul_self_of_isPrimitiveRoot {n : ℕ} {y : 𝓞 E} (hn : n ≠ 0)
   have hu : IsOfFinOrder u := (hy.isUnit_unit hn).isOfFinOrder hn
   have h_conj : unitsComplexConj E u = u⁻¹ := unitsComplexConj_torsion E ⟨u, hu⟩
   calc star y * y = (unitsComplexConj E u * u : (𝓞 E)ˣ) := rfl
-    _ = 1 := by simp_all
+    _ = 1 := by rw [h_conj, inv_mul_cancel, Units.val_one]
 
 omit [NumberField E] [IsCMField E] in
 /-- If the field `E` contains a primitive 5040-th root of unity, then its integers contain a
@@ -522,7 +522,7 @@ lemma _root_.HasEnoughRootsOfUnity.exists_add_star_eq_one_mul_star_eq_two
   have h_sum : 1 + η + η ^ 2 + η ^ 3 + η ^ 4 + η ^ 5 + η ^ 6 = 0 := by
     simpa [Finset.sum_range_succ] using hη.geom_sum_eq_zero (by norm_num)
   have h_inv : star η * η = 1 := star_mul_self_of_isPrimitiveRoot (by norm_num) hη
-  have h_star : star η = η ^ 6 := by grind
+  have h_star : star η = η ^ 6 := by linear_combination η ^ 6 * h_inv - star η * h_pow
   have h_conj : star (-(η + η ^ 2 + η ^ 4)) = -(η ^ 3 + η ^ 5 + η ^ 6) := by
     simp only [star_neg, star_add, star_pow, h_star]
     grind
@@ -550,8 +550,8 @@ lemma _root_.HasEnoughRootsOfUnity.exists_isUnit_sub_star [HasEnoughRootsOfUnity
   -- `i * ω - star (i * ω) = i * (ω + star ω) = i`, with inverse `-i`
   have h_sub : i * ω - star (i * ω) = i := by
     rw [star_mul', hi_star]
-    grind
-  exact ⟨i * ω, .of_mul_eq_one (-i) (by simp_all)⟩
+    linear_combination i * hω_trace
+  exact ⟨i * ω, .of_mul_eq_one (-i) (by rw [h_sub, mul_neg, hi_sq, neg_neg])⟩
 
 /-- For finite places u, w with ū = w, the homomorphism E_u → E_w of completions induced by
 complex conjugation. -/
@@ -749,7 +749,7 @@ lemma exists_dvd_algebraMap_sub {a : 𝓞 E} (ha : a ≠ 0) (x : Ô E) :
     ∃ b : 𝓞 E, algebraMap (𝓞 E) (Ô E) a ∣ algebraMap (𝓞 E) (Ô E) b - x := by
   -- Apply density modulo the completed principal ideal, then reverse the difference.
   obtain ⟨b, hb⟩ := FiniteAdeleRing.exists_sub_mem_completedIdeal (K := E)
-    (N := Ideal.span {a}) (by simp_all) x
+    (N := Ideal.span {a}) (by simpa only [ne_eq, Ideal.span_singleton_eq_bot] using ha) x
   rw [FiniteAdeleRing.completedIdeal_def, Ideal.map_span, Set.image_singleton,
     Ideal.mem_span_singleton] at hb
   refine ⟨b, ?_⟩
@@ -911,7 +911,7 @@ lemma reduceAt_idem : reduceAt w ⟨idem S, idem_mem_Ô S⟩ = if w ∈ S then 1
   change IsLocalRing.residue (LocInt w) ⟨idem S w, mem_Ô.1 (idem_mem_Ô S) w⟩ = _
   have h_comp : (⟨idem S w, mem_Ô.1 (idem_mem_Ô S) w⟩ : LocInt w) = if w ∈ S then 1 else 0 :=
     Subtype.ext (by simp [apply_ite Subtype.val])
-  simp_all
+  rw [h_comp, apply_ite (IsLocalRing.residue (LocInt w)), map_one, map_zero]
 
 /-- The product of the idempotents supported on `S` and `T` is the idempotent on `S ∩ T`. -/
 lemma idem_mul_idem (T : Set (FinPlace E)) : idem S * idem T = idem (S ∩ T) := by

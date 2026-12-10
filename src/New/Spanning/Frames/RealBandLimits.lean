@@ -21,7 +21,7 @@ bounds `New.HasLocalBounds` read by the sieve, given bounds on the matrix coeffi
 volumes of balls. The place ℂ lies over a real place of the totally real subfield, and the
 docstrings call it a real place.
 
-`New.HasLocalBounds` asks for a system of forms `TauCeti.SieveSystem` on floors `0, …, ϱ + 1`, each
+`New.HasLocalBounds` asks for a system of forms `New.SieveSystem` on floors `0, …, ϱ + 1`, each
 below the top an integral of the next one.
 
 Throughout `F` is the cut of the Bessel function `W`, n = ϱ + 1, k = card κ and r is the rank of G₁.
@@ -804,7 +804,7 @@ lemma exists_hasLocalBounds_of_isCutBessel :
     rw [integral_Φ]
     refine ⟨Φ_integrable, fun ξ_zero ↦ ?_, fun ξ_unit ↦ ?_⟩
     · have ω_eq : ω = 1 := funext fun x ↦ by simp [ω, ξ_zero, wave]
-      simp_all
+      rw [ω_eq, J_floor hi]
     · exact (le_mul_of_one_le_left (norm_nonneg _) one_le_card).trans
         (hF.norm_floorForm_wave_le hi p q ξ_unit.unit)
   · -- The top form is a Gram form, so it is positive semidefinite.

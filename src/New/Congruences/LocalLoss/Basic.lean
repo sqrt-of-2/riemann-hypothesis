@@ -628,7 +628,7 @@ lemma cosetEquivEmbeddings_smul (hj : IsCompletionGroup e j)
     (hj.cosetEquivEmbeddings (g • q) : E →+* ℂ) = complexEmbeddingOf e (q.out⁻¹ * g⁻¹) := by
   conv_lhs => rw [← q.out_eq]
   change complexEmbeddingOf e (g * q.out)⁻¹ = _
-  simp
+  rw [mul_inv_rev]
 
 /-- Let `j : Γ → Gp ℓ` be an open embedding whose image is the group of elements that fix `e E`
 pointwise. The index of this image is the number of distinct complex embeddings

@@ -99,7 +99,7 @@ lemma coeff_prod_rename_copyEmbedding {X R : Type} [CommSemiring R] {k : ℕ}
   have h_exponent : copyExponent α' = copyExponent α := by
     rw [copyExponent]
     simp only [embDomain_eq_mapDomain, hα']
-    simp_all
+    exact (mem_finsuppAntidiag.1 hβ).1
   have h_copy (b : Fin k) : α' b = α b := by
     ext ⟨x, ⟨⟩⟩
     rw [← copyExponent_apply, h_exponent, copyExponent_apply]
@@ -448,7 +448,7 @@ lemma norm_map_mul_intVacuum_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
     calc _ ≤ (D.M : ℝ) ^ (D.f * 12) * ∏ _τ : D.Φ, (lossBase ^ D.lossFactorCount) ^ 2 := by
           push_cast
           gcongr with τ _
-          simp_all
+          exact h_loss τ
       _ = exp (Real.log D.M) ^ (D.f * 12) *
             (exp (Real.log lossBase) ^ D.lossFactorCount) ^ (2 * D.f) := by
           rw [exp_log (Nat.cast_pos.2 (NeZero.pos D.M)), exp_log h_lossBase_pos, prod_const,
@@ -559,9 +559,9 @@ theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : D
       rw [degree_eq_sum, cast_sum, sum_prod_type_right, Fintype.sum_unique, PUnit.default_eq_unit]
       refine (Finset.sum_le_sum (g := fun _ ↦ 2 * D.b) fun τ _ ↦
         (hl τ).2.trans (weight_add_x_pow_le_two_mul_b D τ)).trans ?_
-      simp
+      rw [sum_const, Finset.card_univ, nsmul_eq_mul]
     rify
-    grind
+    linarith [hc i]
   let valLoss : ℝ := ∑ τ : D.Φ, (padicValNat p (D.lossProduct (ν (τ, ()))) : ℝ)
   let valFactorial : ℝ := ∑ τ : D.Φ, (padicValNat p (ν (τ, ()))! : ℝ)
   have h_leastVal : P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 12 ν

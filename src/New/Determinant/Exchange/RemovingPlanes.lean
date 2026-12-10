@@ -517,7 +517,7 @@ lemma RowColExchangeIdentity.congr_second_space
     simpa using exists_thetaLarge_eq_mul_thetaLarge W W V₁ V 1 1 (by simp) 𝔠
   -- The factor `c` for `V` is replaced by `a * c`, which has the same modulus.
   obtain ⟨c, h_norm, h_eq⟩ := h_rel 𝔠
-  refine ⟨a * c, by simp_all, fun z hz ↦ funext fun g ↦ ?_⟩
+  refine ⟨a * c, by simpa [Circle.norm_coe] using h_norm, fun z hz ↦ funext fun g ↦ ?_⟩
   simp [h_move, h_eq z hz, mul_assoc]
 
 /-- The exchange identity `RowColExchangeIdentity W V U μ σ x y ℓ` says: for every split tame
@@ -585,7 +585,7 @@ lemma RowColExchangeIdentity.of_planeConstantTerm_eq {V' : Space E r' t'}
       _ = γ * ((c * κ / γ) •
           thetaSmall W U 𝔠 (realSlice A U 0 y) (stdColDatum 𝔠.semilocalChar w)) g := by
         rw [Pi.smul_apply, smul_eq_mul]
-        grind
+        field
 
 -- Both sides of Poisson's formula descend by the same constant-term argument.
 private theorem RowColExchangeIdentity.descendCone {V' : Space E r' t'}
@@ -684,7 +684,7 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
   -- Strong induction on the number of planes.
   induction' hd : card p using Nat.strongRec with d ih generalizing p n n' r r'
   obtain _ | _ | d := d
-  · simp_all
+  · cases card_ne_zero hd
   · -- One plane: index it by `Unit`.
     let e : Unit ≃ p := equivOfCardEq (by simp [hd])
     obtain ⟨B, _, hBA⟩ := exists_isBaseAdapted_reindex A e

@@ -582,7 +582,7 @@ lemma namedVector_det_star_eq_vacElem (x : GL b (𝔸f E)) :
     (star ⁻¹' 𝔠.ramifiedPlaces) := by
     simp [IsIntMatrix, mem_integralBox, h_reads.mem_iff, vecToMatrix]
   simp only [Pi.smul_apply, boxIndicator, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  grind
+  exact if_congr h_box rfl rfl
 
 omit [WeilData E] in
 /-- If `x` is integral and `x * k` is unitary for some `k` in `GL_b(Ô E)`, then `det x` is a unit at
@@ -820,7 +820,7 @@ lemma thetaOnRealData_mul_real (γ : AutChar E) (F : 𝒮 (W₁.hom V)) (x : Mat
   have h_split : ((g, k * (w, 1)) : G E s × G E t) = (g, k) * (1, w, 1) := by simp
   simp only [h_split, thetaOnRealData, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply, ← rep_apply_apply, pairWeil_integrated_right, sub_eq_add_neg]
-  simp
+  rfl
 
 omit [WeilData E] in
 /-- The inverse of `(y ⊕ y') k` maps the columns `(Y, 0)` to `k⁻¹ (y⁻¹ Y, 0)`. -/
@@ -979,7 +979,7 @@ lemma hasIntegrableTerms_and_centreCoeff_thetaLarge_eq_zero (σ' : b ⊕ b ⊕ n
     (rankTwist 𝔠.character⁻¹ m) 𝔠.semilocalChar ε 1 (stdRowDatum_mem σ' 𝔠.semilocalChar)
       (by simpa using h_std) hv
     (rankTwist_eq_mul_of_splitting (ν := 𝔠.character⁻¹) D) c z q g
-  grind
+  exact ⟨h_int, h_zero t'⟩
 
 /-- Let `D` split `X` as `W₁` plus a hyperbolic space, `V'` have rank `b` and signs `t'`, and `𝔠` be
 a tame character. Let `v'` be a Schwartz vector in the real (Fock) data `PairFock` of `(X, V')` and
@@ -1094,9 +1094,9 @@ lemma exists_centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
     obtain h_supp | ⟨ht', ⟨i, hi⟩, _⟩ := h_vanish_or_signs
     · exact zero_large T h_real h_supp
     refine centreCoeff_eq_zero_of_not_representedBy (.inr i) (fun τ ↦ ?_) hi (by simp [ht'])
-      (rankTwist_eq_mul_of_splitting D) h_unit (by simp_all) int_large
+      (rankTwist_eq_mul_of_splitting D) h_unit (by rwa [← ht']) int_large
     obtain ⟨N, hN⟩ : ∃ N : ℕ, card n = 2 * N := hn
-    suffices (N : ℤ) < negCount (-s) + μ τ by simp_all
+    suffices (N : ℤ) < negCount (-s) + μ τ by simpa [hN]
     linarith [negCount_neg_add s, 𝔠.weight_pos τ]
 
 /-- Let `D` split `X` as `W₁` plus a hyperbolic space, where `W₁` has even rank, and let `D₁` split

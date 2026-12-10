@@ -107,7 +107,7 @@ lemma exists_seriesToCp_eq_and_C_dvd_sub {p : ℕ} [Fact p.Prime] {π : valRingC
     ∃ Ξ : (valRingCp p)⟦X⟧, seriesToCp Ξ = F ∧ C π ∣ Ξ - G := by
   obtain ⟨D, hD⟩ : ∃ D : (valRingCp p)⟦X⟧, seriesToCp D = F - seriesToCp G :=
     mem_range_seriesToCp.2 fun n ↦ (h n).trans π.property
-  refine ⟨D + G, by simp_all, ?_⟩
+  refine ⟨D + G, by rw [map_add, hD, sub_add_cancel], ?_⟩
   rw [add_sub_cancel_right]
   refine (C_dvd_iff_dvd_coeff _ _).2 fun n ↦ valRingCp.dvd_iff_norm_le.2 ?_
   rw [← coeff_seriesToCp, hD]
@@ -153,7 +153,7 @@ lemma add_one_modEq_leastFlatDegree :
   rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hd, -, -⟩
   · have h_eq : p + 1 = p - 1 + 2 := by grind [(Fact.out : p.Prime).pos]
     rw [leastFlatDegree, ite_eq_left hd, hq, h_eq]
-    simp
+    exact Nat.add_modEq_left
   · rw [leastFlatDegree, ite_eq_right hd]
 
 variable [PadicPlace p]
@@ -172,7 +172,7 @@ lemma norm_piPrime_mul_pow_leastFlatDegree_div {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
     have h_eq : ιₚ (piPrime d p) * ϖ ^ 2 / (p * (ϖ ^ (p + 1) / p)) =
         ιₚ (piPrime d p) / ϖ ^ (p - 1) := by
       rw [pow_succ ϖ p, ← pow_sub_one_mul (Fact.out : p.Prime).ne_zero ϖ]
-      grind
+      field
     rw [leastFlatDegree, ite_eq_left hd, hq, h_eq, norm_div, h_norm,
       div_self (norm_ne_zero_iff.2 (pow_ne_zero _ hϖ0))]
   · have h_eq : (p : ℂ_[p]) * ϖ ^ (p + 1) / (p ^ 2 * (ϖ ^ (p + 1) / p)) = 1 := by field
@@ -460,7 +460,7 @@ lemma exists_seriesToCp_eq_exponentSeries_of_ramified {ϖ : ℂ_[p]} {Y : (valRi
   suffices h_coeff : ∀ n : ℕ, ‖coeff n (C.exponentSeries ϖ) -
       (coeff n (l • (Y ^ 2 - half • X ^ 2))).val‖ ≤ ‖ιₚ (piPrime d p)‖ by
     obtain ⟨Ξ, hΞ, h_dvd⟩ := exists_seriesToCp_eq_and_C_dvd_sub (π := piPrimeInt d) h_coeff
-    grind
+    exact ⟨Ξ, l, hΞ, h_dvd⟩
   intro n
   rw [coeff_smul, map_sub, coeff_smul, coeff_X_pow, smul_eq_mul, smul_eq_mul]
   obtain rfl | hn := eq_or_ne n 2
@@ -579,7 +579,7 @@ lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
   have h_local : IsLocalHom (reducePiPrime (p := p) d) :=
     .of_surjective _ Ideal.Quotient.mk_surjective
   rw [← isUnit_map_iff (reducePiPrime d), ← reducePiPrime_eq_iff.2 h_dvd]
-  simp_all
+  exact ha.map _
 
 end Reduction
 
@@ -628,7 +628,7 @@ lemma CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert {ϖ : ℂ_[p]} {Y
   set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p {i : ℕ | Odd i} *
     primePowerSeries (valRingCp p) p {i : ℕ | Even i}
   have hY_pow_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ (p + 1) - P :=
-    C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by simp_all)
+    C_dvd_pow_sub_primePowerSeries_odd_mul_even hY (by rw [primeNorm, ite_eq_left h_inert])
   have h_dvd : PowerSeries.C (piPrimeInt d) ∣ Ξ - l • P :=
     dvd_sub_smul_of_dvd_sub hΞ_congr hY_pow_congr
   refine ⟨Ξ, l, hΞ, ?_, ?_⟩

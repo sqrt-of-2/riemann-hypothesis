@@ -178,7 +178,7 @@ lemma Grading.inclXFin_mem_levelOf {P : Finset (FinPlace E)} {u : unitary (𝔸f
       simp only [scaleAt, diagonal_mul, mul_diagonal]
       split_ifs <;>
         simpa [idele_inv_apply_and_ne_zero, hπ.v_apply, hw, hw_star] using h_small i x x'
-    · grind
+    · exact h_small i x x'
   -- Each entry of `Rᴴ M R` is a sum of products of an entry of `M` with two integral elements.
   simp only [Matrix.mul_apply, Finset.mul_sum, map_sum, map_mul]
   refine Valued.v.map_sum_lt one_ne_zero fun x _ ↦ Valued.v.map_sum_lt one_ne_zero fun x' _ ↦ ?_

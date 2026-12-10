@@ -248,7 +248,7 @@ lemma prod_firstColumnExponent {M : Type} [CommMonoid M] (α : ∀ τ : Φ, n τ
     (firstColumnExponent α).prod f = ∏ τ : Φ, ∏ b : n τ, f (⟨τ, b⟩, 0) (α τ b) := by
   rw [firstColumnExponent, Finsupp.prod_embDomain, Finsupp.prod_fintype _ _ fun x ↦ hf _,
     Fintype.prod_sigma]
-  simp
+  rfl
 
 variable [∀ τ : Φ, DecidableEq (n τ)]
 
@@ -270,8 +270,8 @@ lemma prod_tableauPoly_one_row [CommRing R] {N : Φ → ℕ} (hN : ∀ τ : Φ, 
   · -- Minors of size zero are `1`, and there are no columns of height above one.
     rintro ⟨_ | _ | h, h_lt⟩ h_ne
     · simp [minor]
-    · simp_all
-    · exact prod_eq_one fun j _ ↦ (Fin.cast (hκ τ (h + 2) (by lia) h_lt) j).elim0
+    · exact (h_ne rfl).elim
+    · exact prod_eq_one fun j _ ↦ (Fin.cast (hκ τ (h + 2) (by omega) h_lt) j).elim0
 
 /-- The hook number of a weight with one row at each place is the product of the factorials of the
 row lengths. -/
@@ -325,7 +325,7 @@ lemma weylNormSq_smul (t : ℂ) : weylNormSq (t • ξ) = ‖t‖ ^ 2 * weylNorm
 omit [(τ : Φ) → DecidableEq (n τ)] in
 /-- The squared Gram norm of `σ ∘ (t • ξ)` is `‖σ t‖ ^ 2` times that of `σ ∘ ξ`, for multiplicative
 `σ`. -/
-@[simp, nolint simpNF]
+@[simp]
 lemma weylNormSq_comp_smul {F : Type*} [FunLike F ℂ ℂ] [MulHomClass F ℂ ℂ] (σ : F) (t : ℂ) :
     weylNormSq (σ ∘ (t • ξ)) = ‖σ t‖ ^ 2 * weylNormSq (σ ∘ ξ) := by
   have h_comp : σ ∘ (t • ξ) = σ t • (σ ∘ ξ) := funext fun i ↦ map_mul σ t (ξ i)
@@ -374,7 +374,7 @@ lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)
     rw [h_star, ← eval_toPoly, toPoly_weylEval]
     exact eval_weylKernel_permArray e
   change re (star (weylEval n κ y) ⬝ᵥ weylGramOver *ᵥ weylEval n κ y) = 1
-  simp_all
+  rw [h_form, one_re]
 
 /-- If integral vectors `η T` satisfy `weylGram n κ *ᵥ η T = c • fillingMatrix n κ T` for an
 integer `c` and every basis tensor `T`, then they form a tight frame of scale `c²` for the Gram

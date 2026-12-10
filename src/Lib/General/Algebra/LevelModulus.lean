@@ -413,7 +413,7 @@ lemma New.GaloisRep.aeval_prod_eq_zero_of_mul_pow {K Z : Type*} {n : ℕ} [CommR
       simp only [map_add, map_sum, map_smul, h_image, hST _ (Nat.succ_pos _)]
       simp
     _ = 0 := by simp [hp]
-  simp_all
+  simpa [hp0] using h_smul
 
 /-- Let `g : K →+* A` be a ring map from a commutative ring `K`, let `S`, `T` in `A` commute
 with the image of `g`, and let `α i`, `a i` in `K` with each `a i` invertible. If

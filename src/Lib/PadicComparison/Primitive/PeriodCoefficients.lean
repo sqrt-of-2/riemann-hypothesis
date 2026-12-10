@@ -158,7 +158,7 @@ lemma exists_comp_eq_tau_smul_id {p : ℕ} [ThePrime p] (S : Type*) [CommRing S]
     simp [← tmul_smul, h_comm]
   · -- `u (v 1) = u (1 ⊗ τ) = τ`.
     ext
-    simp
+    simp [Algebra.algebraMap_eq_smul_one]
 
 /-- The zeroth coordinates give a natural map `red b : (S ⊗ W(𝔪)) ⊗ W(b) → b ⊗ (O♭ ⊗ S) ⊗ 𝔪`
 that kills `p` and is reduction modulo `p` for perfect `b`. The same reductions show that `p`

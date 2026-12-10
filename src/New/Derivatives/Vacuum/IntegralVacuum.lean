@@ -80,7 +80,7 @@ lemma exists_norm_gal_torsion_value_le (P : Parameters) : ∃ M : ℝ, ∀ (σ :
   have h_value : σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0) =
       (P.cmCurve.galConjugate σ).twistedTranslate 1 (x' * Ω) (P.cmCurve.galConjugate σ).θ 0 := by
     simpa using congrArg PowerSeries.constantCoeff (h_translate x' hx')
-  simp_all
+  grw [h_value, hM]
 
 /-- Let `E` be a CM field with Weil data (the element `ȷ`, the idele `α` and the splitting character
 that define the Weil representation), let `V` be standard and let `δ` be integral (in the finite
@@ -212,7 +212,7 @@ lemma exists_isThetaProduct (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.
       Nat.cast_mul (P.q₁ s) (P.q₁ s), mul_pow]
     have hq : (P.q₁ s : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (ne _)
     have he0 : (e : ℝ) ≠ 0 := Nat.cast_ne_zero.2 e.ne_zero
-    grind
+    field_simp
   obtain ⟨F, hF, h_int, h_periods⟩ := exists_isResolutionProduct_of_isTightFrame V δ
     (ne ((P.q₁ s * e) ^ 2)) hN (P.isTightFrame_zeta_pow s (P.q₁ s)).repeat_vectors
     (fun _ ↦ (1, 0, 0)) (fun _ ↦ rfl) he h_area'
@@ -221,11 +221,11 @@ lemma exists_isThetaProduct (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.
       mul_div_mul_right _ _ (Nat.cast_ne_zero.2 e.ne_zero)]
   have h_mon : C.monomialSection (1, 0, 0) = C.θ := by
     ext z
-    simp [monomialSection]
+    simp only [monomialSection, Pi.mul_apply, pow_one, pow_zero, Pi.one_apply, mul_one]
   have hδ_E : algebraMap P.K (P.E s) δ = (P.q₁ s * e : P.E s) := by simp [δ]
   -- With these two identities the values and series of `hF` are those of a theta product; the
   -- repeated frame vectors give the powers.
-  refine ⟨F, hF.mem_finitePart, fun γ ↦ ?_, fun γ c ↦ ?_, h_int, by simp_all⟩
+  refine ⟨F, hF.mem_finitePart, fun γ ↦ ?_, fun γ c ↦ ?_, h_int, by rwa [hδ_E] at h_periods⟩
   all_goals
     first
     | rw [hF.theta_translate γ]
@@ -338,7 +338,7 @@ lemma exists_mul_vacElem_integral_bounded (P : Parameters) : ∃ C : ℕ, ∀ s 
         grw [h_card, sq_q₁_pow_card_infinitePlace_le P s, ← Nat.le_ceil M]
       _ = rexp ((⌈M⌉₊ + 2 : ℕ) * N ^ 2) := by
         rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
-        grind
+        exact congrArg rexp (by push_cast; ring)
 
 /-- The constant `C` in the bound `exp (C q₁²)` for the conjugates of the values of the integral
 vacuum of rank one, chosen from `exists_mul_vacElem_integral_bounded`; see `IsVacuumScale`. -/
@@ -576,7 +576,7 @@ lemma norm_gal_periodFactor_div_mul_areaScale_sq (P : Parameters) (s : ℕ) {σ 
           Real.sq_sqrt (by positivity)]
       rw [h_area, periodFactor, map_div₀, norm_mul, norm_div, norm_div, mul_pow, div_pow, div_pow,
         h_as_sq, div_div, div_mul_div_comm, div_mul_eq_mul_div, div_div_eq_mul_div]
-      grind
+      congr 1 <;> ring
     _ = NumberField.rootDiscr (P.E s) / √P.d * π /
           (π * rexp (chowlaSelbergConst P.d) * (2 * π / √P.d)) := by
       rw [P.norm_gal_vacuumRoot s σ, P.area_mul_norm_chowlaSelbergUnit_sq σ]
@@ -632,7 +632,7 @@ lemma map_zetaLinearSeries (σ : Gal(ℂ/K P)) (Ω : ℂˣ) (k : Fin (P.q₁ s))
         starRingEnd_apply, starRingEnd_apply, ← map_star_complex, ← map_star_complex]
       change C (σ (P.periodFactor s) / P.q₁ s * σ (Φ w (star (P.ζ s ^ k.val)))) * X (w, i) = _
       rw [apply_Phi_eq_Phi_placePerm]
-    · simp
+    · rw [(σ : ℂ →+* ℂ).map_zero]
 
 /-- Let `F` be a vector of the finite part, `β` a finite adele of `K` and, for each `x ∈ K`, `U x` a
 neighbourhood of `β x`. For a rational vector `γ` there is `a ∈ K` such that the translates of `F`
@@ -656,7 +656,7 @@ lemma exists_rational_translate_eq {V : Space (P.E s) n ε} {F : 𝒮 V} (hF_mem
       (continuous_mul_const _).continuousAt.preimage_mem_nhds (hU _)
   obtain ⟨a, ha_translate, ha_coord⟩ :=
     denseRange_algebraMap_finAdele.mem_nhds ((h_lc.eventually_eq β).and h_coord)
-  refine ⟨a, ?_, by simp_all⟩
+  refine ⟨a, ?_, by simpa only [map_mul] using ha_coord⟩
   rw [← ha_translate, adeleMap_algebraMap, algebraMap_smul, ← map_smul, algebraMap_smul]
 
 /-- Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for

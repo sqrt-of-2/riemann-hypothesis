@@ -101,7 +101,7 @@ lemma theta_integrated :
     V.θ (V.integrated v f) = ∫ y : NumberField.InfinitePlace E × n → ℂ,
       v y * f (realVec y) ∂normalizedVolume (NumberField.InfinitePlace E × n) := by
   rw [map_integrated_eq_integral_realVec]
-  simp
+  simp only [theta_rho, smul_eq_mul]
 
 end RealData
 
@@ -150,7 +150,7 @@ lemma eq_zero_of_apply_realVec_eq_zero
     have hy0 : (fun i : n ↦ ((0 : NumberField.InfinitePlace E → ℂ), (y i).2)) = 0 :=
       funext fun i ↦ Prod.ext rfl (hy i)
     rw [← realVec_realCoord_add y, hy0, add_zero]
-    simp_all
+    exact h_vanish (realCoord y)
   -- At `V.x⁻¹ • emb a`, adding the vector of the rational `-(a i).2` removes the finite part.
   have h_on_range (a : n → (NumberField.InfinitePlace E → ℂ) × E) : f (V.x⁻¹ • emb a) = 0 := by
     have h_finite (i : n) : ((V.vecAtPoint (-snd ∘ a) + V.x⁻¹ • emb a) i).2 = 0 := by
@@ -303,12 +303,12 @@ lemma realVec_realMatrix_mulVec (y : InfinitePlace E × p → ℂ) :
     change scale * (realMatrix A *ᵥ y) (w, i) = evalInf w ((A *ᵥ realVec y) i)
     have h_scale : evalInf w ∘ realVec y = scale • (fun j : p ↦ y (w, j)) := rfl
     rw [realMatrix_mulVec_apply, (evalInf w).map_mulVec, h_scale, mulVec_smul]
-    simp
+    rfl
   · let evalFinite := RingHom.snd (InfinitePlace E → ℂ) (𝔸f E)
     change (0 : 𝔸f E) = evalFinite ((A *ᵥ realVec y) i)
     have h_zero : evalFinite ∘ realVec y = 0 := rfl
     rw [evalFinite.map_mulVec, h_zero, mulVec_zero]
-    simp
+    rfl
 
 omit [WeilData E] [DecidableEq n] [Fintype p] in
 /-- If `A` has orthonormal columns at the infinite places (and integral finite entries), then
@@ -392,7 +392,7 @@ lemma isMixedLaw_comp_rho
   set w : n₀ → 𝔸 E := D.iCoord *ᵥ y
   set a : p → 𝔸 E := D.lCoord *ᵥ y
   have h_split : y = D.kAdelic *ᵥ b + D.iAdelic *ᵥ w + D.lAdelic *ᵥ a := by
-    simp [b, w, a, ← add_mulVec, D.sum_frame_mul_coord_eq_one]
+    simp only [b, w, a, mulVec_mulVec, ← add_mulVec, D.sum_frame_mul_coord_eq_one, one_mulVec]
   have h_beta_l (u : p → 𝔸 E) :
       (adelicHeisenberg E s).β (D.lAdelic *ᵥ u) y = (adelicHeisenberg E 1).β u b := by
     rw [D.beta_eq_coords]
@@ -407,7 +407,7 @@ lemma isMixedLaw_comp_rho
     simp
   have h_vec : D.kAdelic *ᵥ (-b) + D.lAdelic *ᵥ x + y = D.iAdelic *ᵥ w + D.lAdelic *ᵥ (x + a) := by
     rw [h_split, mulVec_neg, mulVec_add]
-    grind
+    abel
   simp only [ContinuousLinearMap.comp_apply]
   rw [← hk (-b), ← hi w, V.heisenbergRep.mul, V.heisenbergRep.mul, V.heisenbergRep.mul,
     L.map_smul, L.map_smul, L.map_smul, h_beta_k, mulVec_mulVec, D.lCoord_mul_lAdelic, one_mulVec,

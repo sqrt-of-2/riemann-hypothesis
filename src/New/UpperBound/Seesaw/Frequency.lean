@@ -372,7 +372,7 @@ lemma smul_map_stringMapFin_latticePlus_le {r : Gf E ι} (hr : r ∈ Y.besselFin
   have hW₀_mem : ∀ y ∈ V.lattice (r * x.2), W₀ *ᵥ y ∈ V'.lattice (r' * x'.2) := fun y hy ↦ by
     rw [← mulVec_mem_lattice_mul (g := r⁻¹), inv_mul_cancel_left] at hy
     rw [← mulVec_mulVec, ← mulVec_mulVec, mulVec_mem_lattice_mul]
-    grind
+    exact hW_mem _ hy
   have hW₀_deg : HasDegreeGe Y'.gradeOf Y.gradeOf 0 (W₀ - c • (Y.stringMap Y').map Prod.snd) :=
     hasDegreeGe_zero_mul_mul_sub hW_deg (inv_mem hr) hr'
   have h_part (p : ι') (q : ι) : (c • (Y.stringMap Y').map Prod.snd) p q =

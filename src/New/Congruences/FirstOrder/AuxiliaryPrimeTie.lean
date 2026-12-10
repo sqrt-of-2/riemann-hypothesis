@@ -447,7 +447,7 @@ lemma sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel (�
   rw [AddSubmonoidClass.coe_finsetSum, FormEnd.sum_apply,
     sum_eq_single_of_mem univ (mem_univ _) lower_zero]
   calc _ = n₁ • d • c • (Y ∅).val ((heckeAction (A * coef univ)).val y) := by rw [term, compl_univ]
-    _ = n₁ • d • c • n₁ ^ i • (heckeAction (A ^ (i + 1) * coef univ)).val y := by simp_all
+    _ = n₁ • d • c • n₁ ^ i • (heckeAction (A ^ (i + 1) * coef univ)).val y := by rw [on_y]
     _ = n₁ ^ (i + 1) • d • c • (heckeAction (A ^ (i + 1) * coef univ)).val y := by
       rw [smul_comm c, smul_comm d, smul_smul, ← _root_.pow_succ']
 

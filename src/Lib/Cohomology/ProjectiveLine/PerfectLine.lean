@@ -253,7 +253,7 @@ private lemma oneSub_ofPoint (A : PadicTest) (t : CommAlgCat.of OFlat OFlat ⟶ 
       ofPoint (ψ := 𝟭 _) t - ofPoint (ψ := 𝟭 _) t :=
   (freeAb.desc_of (Y := tiltPointsSum pointOrTorus) _ _ A ⟨⟨false⟩, ⟨t⟩⟩).trans (by
     change ofPoint (ψ := 𝟭 _) t - ofPoint (ψ := 𝟭 _) (𝟙 _ ≫ t) = _
-    simp)
+    rw [Category.id_comp])
 
 /-- The operator `1 - Δ` for the twist `discTwist χ` sends the generator of a point `t` of the disc
 `b` to the generator of `t` minus that of `discTwist χ b ≫ t`. -/

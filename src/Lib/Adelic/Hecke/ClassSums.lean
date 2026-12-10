@@ -72,8 +72,8 @@ variable {G W W' : Type*} [Group G]
 /-- The subgroup of k in G with f(gk) = f(g) for all g. -/
 def rightStabilizer (f : G → W) : Subgroup G where
   carrier := {k : G | ∀ g : G, f (g * k) = f g}
-  mul_mem' {a b} ha hb g := by grind
-  one_mem' g := by simp
+  mul_mem' {a b} ha hb g := by rw [← mul_assoc, hb, ha]
+  one_mem' g := by rw [mul_one]
   inv_mem' {a} ha g := by rw [← ha, inv_mul_cancel_right]
 
 @[simp] lemma mem_rightStabilizer {f : G → W} {k : G} :
@@ -440,7 +440,7 @@ lemma classIntegral_map_mul_right [HasFiniteType Γ K] (L : W →+ W') {F : G �
     (hf : f ∈ smoothInvariants Γ) (hF : ∀ g : G, F g = L (f (g * a))) :
     classIntegral Γ K F = L (classIntegral Γ K f) := by
   -- The case of a single summand, translated by `a`, of `classIntegral_sum`.
-  simpa using classIntegral_sum {a} (fun _ ↦ L) id (fun _ ↦ hf) (by grind)
+  simpa using classIntegral_sum {a} (fun _ ↦ L) id (fun _ ↦ hf) (by simpa using hF)
 
 variable (R : Type*) [CommSemiring R] [Module R W]
 
@@ -642,7 +642,7 @@ lemma map_compactMean_of_factor {K : Subgroup G} {φ : V →ₗ[ℂ] W} {g : G}
   obtain ⟨u, hu, h_fix⟩ := h_factor k hk
   -- `g * k = (g * u * g⁻¹) * g * (u⁻¹ * k)`; the first factor lies in `K`, the last fixes `x`.
   calc φ (ρ g (ρ k x)) = φ (ρ (g * u * g⁻¹) (ρ g (ρ (u⁻¹ * k) x))) := by simp
-    _ = φ (ρ g x) := by grind
+    _ = φ (ρ g x) := by rw [hφ _ hu, h_fix]
 
 /-- The mean over `H` lies in `levelSpace ρ H`, the space of `H`-fixed vectors. -/
 lemma compactMean_mem_levelSpace (x : V) : compactMean ρ H x ∈ levelSpace ρ H := by simp

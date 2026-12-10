@@ -104,7 +104,7 @@ lemma IsOpenElement.leadingMinor_ne_zero {c c' : S.Classes} {s : S.ResidueGL}
   obtain ⟨w, hw⟩ := hs
   obtain ⟨δ, hδ, h_red⟩ := exists_leadingMinor_reduceAt_eq hγ l.castSucc
   intro h_zero
-  exact hw l (by simp_all)
+  exact hw l (by rw [← h_red, show δ = 0 from Subtype.ext (by simp [hδ, h_zero]), map_zero])
 
 /-- With `f` the number of infinite places, the factor `(1 + S.b⁻¹ ^ 10) ^ f` of the sieve is at
 most `1 + S.b⁻¹ ^ 9`, because `f ≤ S.b / 1000` by the hypothesis `S.IsAdmissible`. -/
@@ -119,7 +119,7 @@ lemma one_add_inv_pow_ten_pow_le : (1 + S.b⁻¹ ^ 10) ^ Core.numInfPlaces E ≤
     _ = rexp (Core.numInfPlaces E * S.b⁻¹ ^ 10) := (Real.exp_natCast_mul _ _).symm
     _ ≤ rexp (S.b / 1000 * S.b⁻¹ ^ 10) := by grw [S.numInfPlaces_le_div]
     _ = rexp u := by simp [u, field]
-    _ ≤ 1 + S.b⁻¹ ^ 9 := by grind
+    _ ≤ 1 + S.b⁻¹ ^ 9 := by linarith [le_abs_self (rexp u - 1), abs_of_nonneg hu]
 
 /-- For `0 ≤ u ≤ 1 / 1000` one has `(1 + u⁶) ((1 + u⁹)² (1 + u⁶) + u¹⁰) ≤ 1 + u⁴`. With `u = b⁻¹`
 this collects the error factors in `sieve_constant_le`. -/
@@ -171,7 +171,7 @@ lemma prod_poissonConst_eq {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
         S.frameScaleSq v a ^ (kPred + 2 * a.rev)) *
         ∏ a : Fin 𝔰.n, ∏ v : NumberField.InfinitePlace E, S.frameScaleSq v a := by
     rw [Finset.prod_comm (s := univ) (t := univ) (f := fun (a : Fin 𝔰.n) v ↦ S.frameScaleSq v a)]
-    simp [frameScaleProd, hk, ← prod_mul_distrib, ← pow_succ, Nat.succ_sub_succ,
+    simp only [frameScaleProd, hk, ← prod_mul_distrib, ← pow_succ, Fin.val_rev, Nat.succ_sub_succ,
       add_right_comm kPred 1]
   simp only [poissonConst, normalizingConst, prod_range, prod_div_distrib, prod_const, card_univ,
     card_range, prod_mul_distrib, prod_pow, h_prod, div_pow, mul_pow, ← pow_mul, mul_comm _ 2]
@@ -729,14 +729,14 @@ theorem linkSecondMoment_isOpenElement_le :
     intro i j h
     obtain ⟨hc, hc', h_s, h_eq⟩ : c i = c j ∧ c' i = c' j ∧ s i = s j ∧ σ i = σ j := by grind
     have hΛ : Λ i = Λ j := by rw [(h_names i).link_eq, (h_names j).link_eq, h_eq]
-    grind
+    exact Subtype.ext (Subtype.ext (Prod.ext hc (Prod.ext hc' (Prod.ext (Subtype.ext h_s) hΛ))))
   have h_bound : ∑ j : F, ‖classSum j‖ ^ 2 ≤
       (1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg * S.mainSecondMoment *
         S.unipotentCovolume ^ 2 := by
     simpa only [h_sum, ← h_red] using sum_norm_sum_cosetAmplitude_sq_le Sg D h_inj
       (fun j ↦ (h_names j).mem_floorGroup)
       (fun j ↦ (h_names j).frameProducts_top_top) (fun j ↦ (h_names j).sq_lt_norm_sq)
-      (by simp_all)
+      (by simpa only [h_red] using fun j ↦ (hs j).left)
       (fun j ↦ (h_names j).mem_entrySet) hT₀ hT_basis hT_N fun j ↦ (h_names j).isIntegralOff
   refine le_of_eq_of_le ?_ (ENNReal.ofReal_le_ofReal h_bound)
   simp only [ENNReal.ofReal_sum_of_nonneg fun j _ ↦ sq_nonneg ‖classSum j‖,

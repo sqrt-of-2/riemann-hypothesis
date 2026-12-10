@@ -180,7 +180,7 @@ lemma exists_chart_of_pow_mul_eq_neg (f : ℕ+) {x : OC} {e : ℕ} (v : OCˣ) (h
     have hx_unit : IsUnit x := by simpa [hu] using h_unit.map theta
     have hp_unit : IsUnit (p : OC) := by simpa [h] using (hx_unit.pow e).mul v.isUnit
     have hp_nonunit : ¬IsUnit (p : OC) := out
-    simp_all
+    exact hp_nonunit hp_unit
   have h_complete : IsAdicComplete (span {teichmuller p u}) Ainf :=
     isAdicComplete_span_singleton h_nonunit
   obtain ⟨ev, hev⟩ : ∃ ev : (WittFq f)⟦X⟧ →ₐ[WittFq f] Ainf, ev X = teichmuller p u :=
@@ -205,7 +205,7 @@ lemma exists_chart_of_pow_mul_eq_neg (f : ℕ+) {x : OC} {e : ℕ} (v : OCˣ) (h
     associated_of_dvd_dvd (dvd_of_theta_eq_zero_of_untilt_dvd h_ker h_dvd (by simp))
       (theta_eq_zero_iff_xi_dvd.mp h_ker)
   let chart : Chart :=
-    { f := f, seriesMap := ev, unitSeries := A, not_isUnit_z := by simp_all
+    { f := f, seriesMap := ev, unitSeries := A, not_isUnit_z := by rwa [hev]
       varpiFlat := u, e := e, associated_xi := h_assoc, seriesMap_X := hev }
   exact ⟨chart, rfl, .rfl, hu, rfl, .rfl⟩
 
@@ -478,7 +478,7 @@ private lemma powerSeries_ringHom_ext_of_isHausdorff {Λ R : Type*} [CommRing Λ
   have h_f : f X ^ n ∣ f F - f (trunc n F : Λ⟦X⟧) := by simpa using map_dvd f h_tail
   have h_g : f X ^ n ∣ g F - g (trunc n F : Λ⟦X⟧) := by simpa [← hX] using map_dvd g h_tail
   have h_diff := dvd_sub h_f h_g
-  simp_all
+  rwa [h_trunc, sub_sub_sub_cancel_right] at h_diff
 
 /-- Frobenius on the values of a chart acts on the coefficients by Witt Frobenius
 and substitutes `X ^ p` for `X`. -/
@@ -604,7 +604,7 @@ lemma weierstrass_division (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) 
   refine ⟨⟨r, mem_degreeLT.mpr H.degree_lt⟩, (h_iff r).mpr ⟨q, H.eq_mul_add⟩, fun r' hr' ↦ ?_⟩
   obtain ⟨q', hq'⟩ := (h_iff r'.val).mp hr'
   obtain ⟨-, hr_eq⟩ : q = q' ∧ r = r'.val := H.elim hG ⟨mem_degreeLT.mp r'.property, hq'⟩
-  simp_all
+  exact Subtype.ext hr_eq.symm
 
 /-- Every `s` in `S` is congruent modulo `φ^n E` to a combination of `1, z, …, z ^ (N - 1)` with
 coefficients in `Λ`, where `N = p ^ n * e`. -/
@@ -673,7 +673,7 @@ lemma thetaPhiInv_smul (g : Gp p) : ∀ a : Ainf, thetaPhiInv n (g • a) = g �
     -- Write `a = φ b`; the action commutes with `φ`.
     intro a
     obtain ⟨b, rfl⟩ : ∃ b : Ainf, frobEnd b = a := frobEnd_bijective.surjective a
-    simp_all
+    rw [smul_frobEnd, thetaPhiInv_succ, thetaPhiInv_succ, ih b]
 
 /-- An element a of `Ainf` is divisible by φ^n E if and only if it lies in the kernel of θ ∘
 φ^{-n}. -/
@@ -743,7 +743,7 @@ lemma mem_of_fixed_thetaPhiInvS {K : Subalgebra ℚ_[p] ℂ_[p]} {y : PadicAlgCl
     have h_ker : thetaPhiInv n (t.val - (poly w).val) = 0 :=
       frobE_dvd_iff.mp (c.dvd_iff_coe_dvd.mp hw)
     have h_eq : thetaPhiInv n t.val = thetaPhiInv n (poly w).val := (sub_mem_ker_iff _).mp h_ker
-    simp_all
+    exact ⟨w, congrArg (fun z : OC ↦ (z : ℂ_[p])) h_eq.symm⟩
   have h_fg : (c.thetaPhiInvS n).range.toSubmodule.FG :=
     (Submodule.fg_range ((c.thetaPhiInvS n).toLinearMap ∘ₗ poly.restrictScalars ℤ_[p])).of_le
       (forall_mem_range.mpr h_rem)

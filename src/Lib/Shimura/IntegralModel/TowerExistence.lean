@@ -325,10 +325,10 @@ private lemma New.Variety.datumPoint_act_eq_of_level {E : Type} [Field E] [CMBas
     (hg : h.val⁻¹ * g.val ∈ levelGU D.Index D.level ⊓ levelGU D.Index M) :
     U.datumPoint M (a.act g) = U.datumPoint M (a.act h) := by
   refine datumPoint_eq_iff.2 ⟨1, ?_, by simp only [act, ratConj, map_one, one_smul], fun i ↦ ?_⟩
-  · simpa [act] using hg
+  · simpa only [act, map_one, mul_one, mul_inv_rev, mul_assoc, inv_mul_cancel_left] using hg
   · rw [act, act, realVecAction, Units.val_one, Matrix.map_one _ (map_zero _) (map_one _),
       Matrix.mulVecLin_apply, Matrix.one_mulVec, sub_self]
-    simp
+    exact zero_mem _
 
 /-- A map `f` from the closure `C` to the base that translates the complex points by `g` is
 determined by the coset of `g` modulo `levelGU D.Index D.level`: there is one map `u` on all cosets
@@ -427,7 +427,7 @@ private lemma UniversalFamily.GraphClosure.point_comp_proj_towerPairs
   have h_deep : (κ.val⁻¹ * (κ : TowerQuot D M).out) ∈ levelGU D.Index (M : 𝓞 E) := by
     have h := Subgroup.normalCore_le _ (QuotientGroup.eq.1 (κ : TowerQuot D M).out_eq.symm)
     rw [Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv] at h
-    grind
+    exact h
   rw [point_comp_proj]
   apply datumPoint_act_eq_of_level
   simpa only [towerPairs, Submonoid.coe_mul, mul_inv_rev, mul_assoc] using hM _ x.property _ h_deep
@@ -449,7 +449,7 @@ private lemma UniversalFamily.GraphClosure.exists_deck_towerPairs
     rw [← j.1.out_eq, ← QuotientGroup.mk_mul, C.point_comp_proj_towerPairs hM]
     refine congrArg (U.datumPoint j.2.val.1) ?_
     rw [act_mul, ← mul_assoc]
-    simp
+    rfl
 
 open scoped Classical in
 /-- The deck maps `p κ` act freely on complex points: if `p κ` and `p κ'` agree at the point of `x`,
@@ -482,7 +482,7 @@ private lemma UniversalFamily.GraphClosure.eq_of_point_comp_deck_eq
     have h2 := (mul_mem_cancel_left q.property).mp h1
     have h3 := (mul_mem_cancel_left (inv_mem κ.property)).mp h2
     have h4 := (mul_mem_cancel_left κ'.property).mp h3
-    grind
+    rwa [mul_assoc]
   obtain rfl : z = 1 := hN.eq_one_of_mem_levelGU x.isSignedFrame h_aut hz.reflection_eq
   simp only [map_one, one_mul, inv_mul_cancel_left] at h_level_M
   rw [Subgroup.mem_subgroupOf]

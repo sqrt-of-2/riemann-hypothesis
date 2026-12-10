@@ -397,7 +397,7 @@ lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠
   let b : (n → O) ≃ₗ[O] L :=
     ofFinrankEq _ _ (L.finrank_le.antisymm' (g.finrank_le_finrank_of_injective hg))
   obtain ⟨M, N, rfl, hNM⟩ : ∃ M N : Matrix n n O, L = M.toLin'.range ∧ N * M = a • 1 := by
-    refine ⟨(L.subtype ∘ₗ b).toMatrix', (b.symm ∘ₗ g).toMatrix', by simp,
+    refine ⟨(L.subtype ∘ₗ b).toMatrix', (b.symm ∘ₗ g).toMatrix', by simp [LinearMap.range_comp],
       ext_iff_mulVec.2 fun v ↦ ?_⟩
     -- `g` is multiplication by `a`, with values in `L`.
     have hgb : g (b v : n → O) = a • b v := rfl

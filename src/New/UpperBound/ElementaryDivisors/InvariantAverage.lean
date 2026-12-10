@@ -743,7 +743,7 @@ lemma range_dualOperator_monomial_le {α : Fin k × Fin k →₀ ℕ}
   by_cases hj : t < ∑ l : Fin d, ρ (j l)
   · exact schurMap_mulVec_single_mem_largeWeightSubmodule τ hj _
   · rw [dualOperator_monomial_mulVec_single_eq_zero τ η ρ ((not_lt.1 hj).trans_lt hα).ne']
-    simp
+    exact zero_mem _
 
 /-- Let `ψ♯ = dualOperator τ η d ψ` be the matrix on `U = (O ^ k)^{⊗ d}` whose entry at `(i, j)` is
 `η α` times the coefficient in `ψ` of `α = ∏ l, X (j l, i l)` if `τ (i l) = τ (j l)` for all `l`,
@@ -764,7 +764,7 @@ lemma dualOperator_mulVec_single_mem_smul {J : Ideal O} {ψ : MvPolynomial (Fin 
   by_cases hα : t < weight (fun v : Fin k × Fin k ↦ ρ v.1) α
   · exact smul_mem_smul (hψ α hα) (schurMap_mulVec_single_mem_largeWeightSubmodule τ hj _)
   · rw [dualOperator_monomial_mulVec_single_eq_zero τ η ρ ((not_lt.1 hα).trans_lt hj).ne, smul_zero]
-    simp
+    exact zero_mem _
 
 include hW in
 /-- Let `ψ♯ = dualOperator τ η d ψ` be the matrix on `U = (O ^ k)^{⊗ d}` whose entry at `(i, j)` is

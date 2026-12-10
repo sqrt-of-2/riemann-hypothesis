@@ -369,7 +369,7 @@ lemma realConv_holMinorsPi_eq_zero_of_lift_eq_zero (ho : IsPosFirstOrder s O) [W
   have h_scale : realConv φ ψ = fockInner v₀ v₀ • realConv (holMinorsPi s u) ψ := funext fun y ↦ by
     simp [realConv, coeff, ← integral_const_mul, mul_assoc, mul_left_comm (holMinorsPi s u _)]
   have inner_ne : fockInner v₀ v₀ ≠ 0 := eq_zero_of_modelInner_self.mt (by simp [v₀, hQ₀_ne])
-  simp_all
+  exact (smul_eq_zero_iff_right inner_ne).1 (h_scale.symm.trans conv_zero)
 
 /-- Let the characters `c` and `b` define the theta kernel of a hermitian space `S` of signs `s` and
 the standard definite space of rank `card n'`, let `c` have weight `γ'` and trivial tame part

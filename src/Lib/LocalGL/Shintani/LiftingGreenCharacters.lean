@@ -475,7 +475,7 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hP_lab
     _ = (-1) ^ P.natDegree *
         rankInner P.natDegree (labelChar T (P.map (algebraMap k k'))) (mulMoebius B) := by
       simp [rankInner, mulMoebius, ← finMean_const_mul]
-      grind
+      ac_rfl
     _ = finMean fun u : Fin g → k'⟮x⟯ˣ ↦
           (∏ j : Fin g, conj (thetaChar T (Nat.card k'⟮x⟯) (x ^ Nat.card k ^ a j) (u j))) *
             B (simClassOf (LinearMap.mulLeft k' fun j : Fin g ↦ (u j).val)) := h_avg B
@@ -748,9 +748,9 @@ private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} (hL : IsLabe
       have hJ_res : J ∘ inl = ((-1 : ℂ) ^ m • Y'.mulMoebius).evalGL :=
         DescendsTo.iff_comp_inl_eq_evalGL.mp hJ_up
       have hβ_res : β ∘ inl = B.evalGL := DescendsTo.iff_comp_inl_eq_evalGL.mp hβ_up
-      simpa [hJ_res, hβ_res, classInner_evalGL, hN, h_down, h_up] using
-        hJ_down.card_mul_classInner hp hJ.isClassFunction (isClassFunction_of_mem_virtualChars hβ)
-          hβ_down
+      simpa only [hJ_res, hβ_res, classInner_evalGL, Fintype.card_fin, Nat.card_fin, hN, h_down,
+        h_up, mul_one] using hJ_down.card_mul_classInner hp hJ.isClassFunction
+          (isClassFunction_of_mem_virtualChars hβ) hβ_down
     rw [hΦ_res, classInner_evalGL, Fintype.card_fin]
     grind
   have h_self : Nat.card Gal(k'/k) * classInner Φ Φ =

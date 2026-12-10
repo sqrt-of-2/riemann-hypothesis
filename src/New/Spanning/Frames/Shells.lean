@@ -207,7 +207,7 @@ theorem Gauge.IsShell.setLIntegral_formMajorant_le {S : Set T.G} {height τ : �
     calc (Γ.loss ^ (1200 * 𝔰.n ^ 2)) ^ 2 = Γ.loss ^ (2400 * 𝔰.n ^ 2) := by ring
       _ ≤ τ ^ (800 * 𝔰.n ^ 2) * height * height := by
           rw [hτ, hS.inv_height_mul_height, one_mul]
-          grind
+          exact h_remote.le
       _ = (τ ^ (400 * 𝔰.n ^ 2) * height) ^ 2 := by ring
   refine hS.setLIntegral_le hW hj hq fun x hx ↦ ?_
   have h_deep : F.HasDeepVector j p q W x (τ ^ 2)⁻¹ := hS.hasDeepVector x hx τ τ_lt h_root

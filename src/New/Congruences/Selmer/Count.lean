@@ -63,7 +63,7 @@ lemma smul_eq_self_of_reduceModPow_eq_one (ha : a ∣ ℓ ^ M) {g : Gal(Ω/E)}
     (hg : reduceModPow ℓ M T.ρ g = 1) (b : n → QuotSpan a) : T.ρ g • b = b := by
   let := quotSpanModule ha
   change reduceModPow ℓ M T.ρ g • b = b
-  simp_all
+  rw [hg, one_smul]
 
 /-- For `a ∣ ℓ ^ M` the orbit map `g ↦ g • b` of a vector `b` of `T / a` is locally constant, as it
 factors through the action on `T / ℓ ^ M`. -/
@@ -336,7 +336,7 @@ lemma exists_length_localCocycles_tied_le (hp : IsTiedPrimes ℓ S₀ V W N P₀
     _ ≤ relLength (⊤ : Submodule O (n → QuotSpan a)) ⊥ :=
         relLength_le_of_mapsTo (.proj (idOrConjInv side (x w).1.frob)) (fun _ _ ↦ Submodule.mem_top)
           fun c hc hφ ↦ funext (h_detects c hc hφ)
-    _ = length O (n → QuotSpan a) := by simp
+    _ = length O (n → QuotSpan a) := by rw [relLength_bot, length_top]
 
 /-- Let `J` be a set of tied primes, where `V i g` says that `g` acts trivially on `T / ℓ ^ M`, and
 let `M < N` and `a ∣ ℓ ^ M`. Put `S = T.places`. Let `Sel(J) = T.tiedSelmer J J x i a` be the module
@@ -499,7 +499,7 @@ lemma exists_sum_length_localCocycles_tied_le (hp : IsTiedPrimes ℓ S₀ V W N 
     by_cases hv : v ∈ S' \ T.places
     · obtain ⟨B, hB, h_le⟩ := T.exists_length_localCocycles_tied_le (x := x) (i := i) hp ha
         (v := v) (by grind) (mem_sdiff.1 hv).2
-      exact ⟨⟨B, hB⟩, by simp_all, fun _ ↦ h_le⟩
+      exact ⟨⟨B, hB⟩, by aesop, fun _ ↦ h_le⟩
     · exact ⟨⟨placeOver v, v.isPlaceOver_placeOver⟩, by grind⟩
   choose A hA h_tied using h_places
   refine ⟨A, ?_⟩
@@ -552,13 +552,13 @@ theorem exists_length_tiedSelmer_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     exact WithTop.mul_ne_top (ENat.natCast_ne_top _) length_ne_top
   refine (ENat.add_le_add_iff_left h_fin).1 ?_
   calc lenQuot + d • lenQuot + length O (T.tiedSelmer J J x i a)
-      = lenQuot + length O (T.tiedSelmer J J x i a) + d • lenQuot := by grind
+      = lenQuot + length O (T.tiedSelmer J J x i a) + d • lenQuot := by abel
     _ ≤ length O ((T.tiedSetting hp hV hN ha A).cocycles ∅) + d • lenQuot :=
         add_le_add_left (T.length_add_length_tiedSelmer_le hp hV hN ha A) _
     _ ≤ length O (T.dualSelmer hp hV hN ha A R) + lenQuot + ∑ v ∈ S', lenLocal (A v) := h_formula
     _ ≤ length O (T.dualSelmer hp hV hN ha A R) + lenQuot + (d • lenQuot + T.placesTerm) :=
         add_le_add_right h_local _
-    _ = lenQuot + d • lenQuot + (length O (T.dualSelmer hp hV hN ha A R) + T.placesTerm) := by grind
+    _ = lenQuot + d • lenQuot + (length O (T.dualSelmer hp hV hN ha A R) + T.placesTerm) := by abel
 
 end New.Selmer.SelmerDatum
 

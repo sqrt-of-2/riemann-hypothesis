@@ -252,7 +252,7 @@ lemma card_le_of_subset_placesAboveM {T : Finset (FinPlace D.E)} (hT : ↑T ⊆ 
       hT hv
     by_cases hG : D.IsChosen v
     · exact ⟨⟨0, i, v, hG, hi⟩, by simp [place]⟩
-    · exact ⟨⟨1, i, star v, (D.isChosen_star_iff hi).2 hG, by simp_all⟩, by simp [place]⟩
+    · exact ⟨⟨1, i, star v, (D.isChosen_star_iff hi).2 hG, by simpa⟩, by simp [place]⟩
   have card_chosen (i : Fin 2) : Fintype.card (D.ChosenPlace i) = D.f := by
     simpa using D.card_chosenPlace i
   have h_le : #T ≤ #(univ : Finset (Fin 2 × Sigma D.ChosenPlace)) :=
@@ -318,7 +318,7 @@ lemma eq_one {g : AbsGal D} (hg : R g = 1) : u g = 1 := by
 lemma trace_eq (g : AbsGal D) :
     (u g).trace.val = (R g).val.trace := by
   obtain ⟨F, -, hF_u, hF_inv⟩ := h.exists_algHom
-  grind
+  rw [← hF_u, (hF_inv _).2]
 
 end IsLatticeIn
 

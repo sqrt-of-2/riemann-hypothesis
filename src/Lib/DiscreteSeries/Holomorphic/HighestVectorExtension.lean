@@ -102,7 +102,7 @@ theorem New.exists_expU_eq_maxCompactU (k : maxCompactU ε) :
   have h_exp : ∀ z ∈ spectrum ℂ A, cexp (z.arg * I) = z := fun z hz ↦ by
     have h_norm : ‖z‖ = 1 := mem_sphere_zero_iff_norm.1 (subset_circle_of_unitary h_unitary hz)
     have h := norm_mul_exp_arg_mul_I z
-    simp_all
+    rwa [h_norm, Complex.ofReal_one, one_mul] at h
   have h_exp_log : NormedSpace.exp L = A := by
     rw [← CFC.complex_exp_eq_normedSpace_exp,
       ← cfc_comp' (hf := (finite_spectrum A).continuousOn _) cexp, cfc_congr h_exp, cfc_id' ℂ A]
@@ -115,7 +115,7 @@ theorem New.exists_eq_expU_mul_expU (g : USign ε) :
   -- in the polar decomposition `g = k * expU Y` the factor `k` is an exponential too
   obtain ⟨k, _, -, g_eq, Y, exp_Y⟩ := exists_polar g
   obtain ⟨X, exp_X, -⟩ := exists_expU_eq_maxCompactU k
-  grind
+  exact ⟨X, Y, by rw [exp_X, exp_Y, g_eq]⟩
 
 end ExpSurjective
 
@@ -190,11 +190,11 @@ theorem exists_borel_chart (L : Matrix n n ℂ →L[ℝ] Matrix n n ℂ) {E : Ma
         IsBorelMatrix o b ∧ (a ∈ blockDiagAlg ε ∧ b ∈ blockDiagAlg ε) ∧ y = a * b := by
   -- `ψ` is the local inverse of `f`, which maps `0` to `1` with derivative `L + (1 - L) = id`.
   let f (x : Matrix n n ℂ) : Matrix n n ℂ := E (L x) * (1 + (1 - L) x)
-  have f_zero : f 0 = 1 := by grind
+  have f_zero : f 0 = 1 := by dsimp only [f]; rw [map_zero, E_zero, map_zero, add_zero, mul_one]
   have f_deriv : HasStrictFDerivAt f
       (ContinuousLinearEquiv.refl ℝ (Matrix n n ℂ)).toContinuousLinearMap 0 := by
     have first : HasStrictFDerivAt (fun x ↦ E (L x)) (.comp (.id ℝ (Matrix n n ℂ)) L) 0 :=
-      .comp 0 (by simp_all) L.hasStrictFDerivAt
+      .comp 0 (by rw [map_zero]; exact E_deriv) L.hasStrictFDerivAt
     refine (first.mul' (.const_add 1 (1 - L).hasStrictFDerivAt)).congr_fderiv
       (ContinuousLinearMap.ext fun Z ↦ ?_)
     simp_all
@@ -244,7 +244,7 @@ theorem eventually_exists_lowerMask_mul_borel {P Q : Set (Matrix n n ℂ)}
   have h_borel : ∀ᶠ y in 𝓝 1, 1 + (1 - L) (ψ y) ∈ Q :=
     (continuousAt_const.add
       ((1 - L).continuous.continuousAt.comp hψ.continuousAt)).preimage_mem_nhds
-      (by simp_all)
+      (by simpa [hψ_one] using hQ)
   filter_upwards [h_chart, hZ, h_borel] with y hy hZy hby hy_mem
   obtain ⟨hb, ⟨ha_mem, hb_mem⟩, hy_eq⟩ := hy hy_mem
   exact ⟨ψ y, hZy, _, hby, ha_mem, hb_mem, hb, hy_eq⟩
@@ -256,7 +256,7 @@ private lemma diagChar_one (w : n → ℤ) : diagChar w (1 : Matrix n n ℂ) = 1
   simp only [diagChar, Matrix.one_apply_eq, _root_.one_zpow, prod_const_one]
 
 private lemma isBorelMatrix_one : IsBorelMatrix o (1 : Matrix n n ℂ) :=
-  ⟨blockTriangular_one, by simp⟩
+  ⟨blockTriangular_one, by rw [det_one]; exact one_ne_zero⟩
 
 /-- Let `D` be a continuous family of `ℂ`-linear maps from `E` to a Banach space `X`. If
 `t ↦ f (t • Y)` has derivative `D (t • Y) Y` at every real `t`, for all `Y`, then `f` is complex
@@ -326,14 +326,14 @@ theorem exists_analytic_path (hε : ε' = 1 ∨ ε' = ε) (g : USign ε)
   · -- No condition on the path: write `g` as a product of two exponentials.
     obtain ⟨X, Y, rfl⟩ := exists_eq_expU_mul_expU g
     exact ⟨fun t ↦ expU (t • X) * expU (t • Y),
-      by simp,
-      by simp,
+      by dsimp only; rw [zero_smul, zero_smul, expU_zero, mul_one],
+      by dsimp only; rw [one_smul, one_smul],
       fun t ↦ (analytic X t).mul (analytic Y t), fun _ ↦ mem_blockDiagAlg_one⟩
   · -- Here `g` lies in the compact subgroup, so it is the exponential of a block diagonal `X`.
     obtain ⟨X, exp_X, X_mem⟩ := exists_expU_eq_maxCompactU ⟨g, mem_maxCompactU.2 hg⟩
     refine ⟨fun t ↦ expU (t • X),
-      by simp,
-      by simp_all,
+      by dsimp only; rw [zero_smul, expU_zero],
+      by dsimp only; rw [one_smul, exp_X],
       analytic X, fun t ↦ ?_⟩
     rw [mem_blockDiagAlg_iff_commute] at X_mem ⊢
     exact (X_mem.smul_right t).exp_right
@@ -377,7 +377,7 @@ theorem IsHolOfWeight.apply_mul_diagTorus {u : Φ → n → ℤ} {F : (Φ → US
       (fun _ ↦ ⟨mem_blockDiagAlg_one, mem_blockDiagAlg_one⟩)).right
     simpa only [z, Subgroup.coe_mul, Units.val_mul, Pi.mul_def, Pi.one_apply, Matrix.mul_one,
       diagChar_one, prod_const_one, one_mul] using h_eq
-  simp_all
+  rw [← as_unitary, as_triangular]
 
 /-- For injective `o`, weights `u τ` that are dominant within the blocks of `ε'` for the order `o`,
 and invertible `a`, the function `g ↦ ∏ τ, weightMinors (u τ) (a * g τ)`, a product of principal
@@ -442,7 +442,7 @@ theorem HCParam.IsKHighest.apply_triangular (ho : o.Injective) {ρ : GlModule n 
     by_cases h_sign : ε' a = ε' b
     · obtain h_lt | h_gt := (ho.ne hab).lt_or_gt
       · rw [hY_tri h_lt, zero_smul]
-      · simp_all
+      · rw [h_kill a b h_sign (neg_lt_neg h_gt), smul_zero]
     · rw [mem_blockDiagAlg.1 hY_block a b h_sign, zero_smul]
   have row (a : n) : ∑ b : n, Y a b • ρ.E a b x = (u a * Y a a) • x := by
     rw [Fintype.sum_eq_single a (off_diag a), h_weight, smul_smul, mul_comm]
@@ -509,7 +509,7 @@ theorem coef_mul_triangular (h t : USign ε) (ht : IsBorelMatrix o t) :
     (fun s ↦ (deriv_zero s).differentiableAt) (fun s ↦ (deriv_zero s).deriv) 1 0
   have hf1 : f 1 = c (h * t) x := by
     dsimp only [f]
-    simp_all
+    rw [Complex.ofReal_one, sub_self, zero_mul, Complex.exp_zero, one_smul, one_smul, exp_Y]
   have hf0 : f 0 = diagChar u t • c h x := by
     dsimp only [f]
     rw [Complex.ofReal_zero, sub_zero, one_mul, zero_smul, expU_zero, mul_one, diagChar]
@@ -528,7 +528,7 @@ theorem diagChar_smul_coeffMap_eq {h h' : USign ε} {b b' : Matrix n n ℂ} (hb 
   obtain ⟨t, rfl⟩ : ∃ t : USign ε, h * t = h' := mul_left_surjective h h'
   obtain rfl : t * b' = b := by
     rw [Subgroup.coe_mul, Units.val_mul, Matrix.mul_assoc] at h_eq
-    simp_all
+    exact h.val.isUnit.mul_left_cancel h_eq
   have ht : IsBorelMatrix o t := by
     have h_prod := hb.mul hb'.inv
     rwa [mul_nonsing_inv_cancel_right _ _ (isUnit_iff_ne_zero.2 hb'.2)] at h_prod
@@ -574,7 +574,7 @@ lemma HCParam.IsKHighest.apply_lowerLiePart_zero (ho : o.Injective) {ρ : GlModu
   have U_apply : ρ U x = 0 := by
     rw [hx.apply_triangular ho U U_block U_tri]
     simp only [U_diag, mul_zero, sum_const_zero, zero_smul]
-  simp_all
+  rw [eq_lower_sub, map_sub, LinearMap.sub_apply, U_apply, sub_zero]
 
 /-- The matrices `lowerLiePart ε ε' o 0 Z` and `Z` have the same entries below the diagonal for `o`
 inside the blocks of `ε'`. -/
@@ -779,11 +779,11 @@ lemma diagonal_mul_one_add_lowerMask (s : Circle) (Z : Matrix n n ℂ) :
       rw [← zpow_natCast, ← zpow_add₀ (coe_ne_zero s), Int.toNat_of_nonneg (by lia), sub_add_cancel]
     have h_ne : i ≠ j := fun h_eq ↦ h.1.ne (congrArg o h_eq.symm)
     rw [Matrix.one_apply_ne h_ne, zero_add, zero_add, ← h_pow]
-    grind
+    exact mul_right_comm _ _ _
   · simp only [lowerMask_apply, h, ↓reduceIte, mul_zero, add_zero]
     obtain rfl | h_ne := eq_or_ne i j
-    · simp
-    · simp_all
+    · rw [Matrix.one_apply_eq, mul_one, one_mul]
+    · rw [Matrix.one_apply_ne h_ne, mul_zero, zero_mul]
 
 /-- For injective `o` the matrix `1 + lowerMask ε o Z`, which has diagonal entries `1` and off the
 diagonal the entries `Z i j` with `o j < o i` and `ε i = ε j` (others `0`), is invertible and
@@ -818,7 +818,7 @@ lemma eventually_exists_isCircleFactorization (ho : o.Injective) {w : n → ℤ}
         ((continuous_apply j).comp ((continuous_apply i).comp
           ((lowerMask ε o).continuous.comp continuous_fst))))
   have near : ∀ᶠ Z in 𝓝 0, ∀ s ∈ closedBall (0 : ℂ) 1, A Z s ∈ P :=
-    (isCompact_closedBall 0 1).eventually_forall_mem A P (fun s _ ↦ by simp_all) hA_cont
+    (isCompact_closedBall 0 1).eventually_forall_mem A P (fun s _ ↦ by rwa [A_one]) hA_cont
   filter_upwards [eventually_exists_lowerMask_mul_borel ε o near univ_mem] with x hx_chart hx
   obtain ⟨Z, hx_near, b, -, ha_mem, hb_mem, hb, x_eq⟩ := hx_chart hx
   let a : Matrix n n ℂ := 1 + lowerMask ε o Z
@@ -831,8 +831,8 @@ lemma eventually_exists_isCircleFactorization (ho : o.Injective) {w : n → ℤ}
     dsimp only [a]
     simp
   have h_wb : weightMinors w b = diagChar w b := by
-    have h := hw.weightMinors_mul_borel ho (x := 1) (by simp) hb_mem hb
-    simp_all
+    have h := hw.weightMinors_mul_borel ho (x := 1) (by rw [det_one]; exact one_ne_zero) hb_mem hb
+    rwa [Matrix.one_mul, weightMinors_one, one_mul] at h
   have minors_x : weightMinors w x = diagChar w b := by
     rw [x_eq, hw.weightMinors_oppBorel_mul ho det_b ha_mem (isBorelMatrix_one_add_lowerMask ho _),
       h_da, one_mul, h_wb]
@@ -1057,7 +1057,7 @@ theorem circle_mean_weightMinors (ho : o.Injective) {u : Φ → n → ℤ}
   -- `F'` is analytic on a box `V` around `1`, which contains `A s` for `|s| ≤ 1` and small `t`.
   have at_one : AnalyticAt ℂ F' fun _ ↦ 1 := by
     have h1 := (hF' 1 1 (fun _ ↦ isBorelMatrix_one) (fun _ ↦ ⟨one_mem _, one_mem _⟩)).left
-    simp_all
+    simpa only [Pi.one_apply, Submonoid.coe_one, Units.val_one, Matrix.mul_one] using h1
   obtain ⟨T, V, hV, V_analytic⟩ : ∃ (T : Finset Φ) (V : Φ → Set (Matrix n n ℂ)),
       (∀ τ, V τ ∈ 𝓝 1) ∧ Set.pi T V ⊆ {z | AnalyticAt ℂ F' z} :=
     mem_pi'.1 (nhds_pi.ge at_one.eventually_analyticAt)
@@ -1065,7 +1065,7 @@ theorem circle_mean_weightMinors (ho : o.Injective) {u : Φ → n → ℤ}
       IsCircleFactorization ε' o (u τ) (c τ t) A b ∧ ∀ s ∈ closedBall (0 : ℂ) 1, A s ∈ V τ := by
     have c_tendsto : Tendsto (fun t ↦ (c τ t : Matrix n n ℂ)) (𝓝 0) (𝓝 1) := by
       have ht := (c_analytic τ 0).continuousAt.tendsto
-      simp_all
+      rwa [c_zero τ] at ht
     filter_upwards [c_tendsto.eventually (eventually_exists_isCircleFactorization ho (hu τ) (hV τ))]
       with t ht using ht (c_mem τ t)
   filter_upwards [eventually_all.2 factor_near] with t ht

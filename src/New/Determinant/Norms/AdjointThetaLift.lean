@@ -634,7 +634,7 @@ lemma DescentPair.gramFactor_div_card :
           Nat.card (O.ChosenGL r) := by
         rw [gramFactor, ← Nat.cast_mul, stdLevelIndex_levelGroup_mul_card, h_card]
         push_cast [h_count, prod_mul_distrib]
-        grind
+        field_simp [h_card_ne]
     _ = O.chosenFactor * O.twistFactor := by
         rw [chosenFactor, twistFactor, prod_sum_type, prod_div_distrib, Nat.card_pi,
           mul_comm O.rankDiff]

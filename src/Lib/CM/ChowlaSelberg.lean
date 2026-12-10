@@ -175,7 +175,7 @@ lemma exists_latticeModule_eq_scaledIdeal_sq (D : CMLattice d) :
   obtain ⟨𝔠, h𝔠 : ClassGroup.mk0 𝔠 ^ 2 = .mk _ 𝔞⟩ :=
     classGroup_sq_bijective.surjective.comp mk0_surjective (.mk _ 𝔞)
   have h_class : ClassGroup.mk (QuadField d) (FractionalIdeal.mk0 (QuadField d) 𝔠 ^ 2 / 𝔞) = 1 := by
-    simp_all
+    rw [map_div, map_pow, ClassGroup.mk_mk0, h𝔠, div_self']
   obtain ⟨u, hu⟩ := exists_eq_scaledIdeal_mul_of_mk_eq_one h_class (scaledIdeal d (v, 𝔞))
   refine ⟨u * v, 𝔠, ?_⟩
   rw [hD, hu, ← map_mul, Prod.mk_mul_mk, div_mul_cancel]
@@ -236,7 +236,7 @@ lemma exists_finAdele_taylorVia_twistedTranslate_theta (C : CMLattice d)
     rw [h_point]
     simpa [mul_assoc] using h_mem
   rw [D.twistedTranslate_theta_eq_of_isIntegral he hm_ne hΩ h_torsion
-    (hU_int x' (b S * x) hx' (by grind)), h_point]
+    (hU_int x' (b S * x) hx' (by rwa [map_mul])), h_point]
   exact hb S x (hS (mem_singleton_self x))
 
 /-- Data for complex multiplication of theta functions of a CM lattice `C` of `K = ℚ(√-d)`, under

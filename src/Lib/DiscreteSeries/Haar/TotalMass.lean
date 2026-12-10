@@ -90,7 +90,7 @@ lemma exists_unitary_mulVec_eq [DecidableEq κ]
     ∃ u : U (1 : Matrix κ κ ℂ), (u : Matrix κ κ ℂ) *ᵥ ω = v := by
   obtain rfl | hω := eq_or_ne ω 0
   · exact ⟨1, by simpa [eq_comm (b := v)] using h_norm.symm⟩
-  have hv : v ≠ 0 := fun hv ↦ hω (by simp_all)
+  have hv : v ≠ 0 := fun hv ↦ hω (by simpa [hv] using h_norm)
   exact witt_vec ⟨I, by simp⟩ conjTranspose_one isUnit_one hω hv (by simpa using h_norm)
 
 /-- For nonempty `κ` with `k` elements, the map `ω ↦ |ω|²` carries Lebesgue measure on `ℂ ^ κ` to
@@ -215,7 +215,7 @@ theorem HasGramDensity.succ {W : Set (Matrix n' n' ℝ)} {c : ENNReal} (hW : Has
     simp [← card_congr e, field]
   have hF_subset : (fun r : ℝ ↦ ∫⁻ p, F r p).support ⊆ Ioi 0 := fun r hr ↦ by
     obtain ⟨p, hp⟩ : ∃ p, F r p ≠ 0 := by_contra fun h ↦ hr (by simp_all)
-    grind
+    exact (hF_supp r p hp).left
   calc ∫⁻ Y, G (gramCoords 1 Y) = ∫⁻ v : n → ℂ, H ‖star v ⬝ᵥ v‖ := by
         rw [← (measurePreserving_joinCol e).lintegral_comp (by fun_prop), volume_eq_prod,
           lintegral_prod_symm' _ (by fun_prop)]

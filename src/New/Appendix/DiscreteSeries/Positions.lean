@@ -247,9 +247,9 @@ lemma lowersFlag_unique {Y : Matrix n n ℂ} {σ σ' : ℂ}
   obtain ⟨Z, -, hZ⟩ := hP.exists_mul_eq_zero_and_mul_initCols_eq_one
   have h_eq : N = N' :=
     calc N = Z * (initCols v * N) := by rw [← Matrix.mul_assoc, hZ, Matrix.one_mul]
-      _ = Z * (initCols v * N') := by simp_all
+      _ = Z * (initCols v * N') := by rw [← hN, hN']
       _ = N' := by rw [← Matrix.mul_assoc, hZ, Matrix.one_mul]
-  simp_all
+  rw [h_eq]
 
 end IsPosition
 
@@ -259,7 +259,7 @@ coefficients of `v_j` in the images of the `v_{j + 1}` add up to `σ₁` and to 
 `g₁ g₂ - 1` lowers the flag with sum `σ₁ + σ₂`, as `(g₁ - 1) (g₂ - 1)` lowers it by two steps. -/
 lemma LowersFlag.mul {g₁ g₂ : Matrix n n ℂ} {σ₁ σ₂ : ℂ} (h₁ : LowersFlag d v (g₁ - 1) σ₁)
     (h₂ : LowersFlag d v (g₂ - 1) σ₂) : LowersFlag d v (g₁ * g₂ - 1) (σ₁ + σ₂) := by
-  have h_prod : g₁ * g₂ - 1 = g₁ - 1 + (g₂ - 1) + (g₁ - 1) * (g₂ - 1) := by grind
+  have h_prod : g₁ * g₂ - 1 = g₁ - 1 + (g₂ - 1) + (g₁ - 1) * (g₂ - 1) := by noncomm_ring
   rw [h_prod]
   generalize g₁ - 1 = Y₁, g₂ - 1 = Y₂ at h₁ h₂ ⊢
   obtain ⟨N₁, hN₁_tri, hN₁, rfl⟩ := h₁

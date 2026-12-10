@@ -156,7 +156,7 @@ lemma KummerChart.sum_card_algHom_le_finrank (k : KummerChart Γ) (ζ : k.Letter
       (theta (k.letterTeich i) : ℂ_[p]) ≠ (theta (k.letterTeich i') : ℂ_[p]) := fun h_eq ↦ by
     have h_unit : IsUnit (theta (k.letterTeich i : Ainf) - theta (k.letterTeich i' : Ainf)) := by
       simpa using ((PairingSide.isUnit_letterTeich_sub hi).map (algebraMap _ Ainf)).map theta
-    simp_all
+    exact h_unit.ne_zero (sub_eq_zero.2 (Subtype.ext h_eq))
   -- So the sets of embeddings above different letters are disjoint.
   rw [← card_biUnion fun i _ i' _ hi ↦
     disjoint_filter.2 fun g _ hg hg' ↦ theta_ne hi (hg.symm.trans hg')]
@@ -248,7 +248,7 @@ lemma KummerChart.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump [Topologica
   have kills {S : k.PairingSide ⟨O, ζ⟩}
       (h_le : ∀ i, ∀ u ∈ S.jumpSet i, u ≤ ((p - 3) * a : ℕ)) (i : k.Letter) :
       S.KillsCokernel i 0 a :=
-    PairingSide.killsCokernel_of_isUnramified 0 a (by grind) hk hp
+    PairingSide.killsCokernel_of_isUnramified 0 a (by simpa using h_le) hk hp
   have tateDual_le (i : k.Letter) : ∀ u ∈ P.tateDualSide.jumpSet i, u ≤ ((p - 3) * a : ℕ) :=
     fun u hu ↦ by
       have h_near := PairingSide.tateDualSide_jump_near P (hU i) (hU' i) hu
@@ -433,7 +433,7 @@ lemma KummerChart.linearFrob_comp_subtype (h_inj : Injective Γ.overGp.toGp)
     rw [Dpcris, Dpcris, ← map_nearOne k.subgroup.subtype h_inj OverGp.isOpen_range]
     rfl
   rw [linearFrob, linearFrob, Dpcris_eq]
-  simp
+  rfl
 
 /-- For a bijection `toGp : Γ → Gp p` and a potentially crystalline lattice `Y`, the operators
 `linearFrob Y.ρ · 0` on inertia assemble into a monoid homomorphism
@@ -556,7 +556,7 @@ private lemma TameChart.isScaledCupCoboundary_of_isKilledBy (d : TameChart Γ)
       q''.natDegree ≤ q'.natDegree * q.natDegree ∧
       IsKilledBy (Y.tensor L).tateDual.ρ d.tameGen 0 (q''.map (algebraMap ℤ_[p] O)) := by
     simpa only [inv_inv] using exists_isKilledBy_tateDual_tensor hY hL
-      d.isWeilPair_tameGen.inv hq' hq hKq' (by simp_all)
+      d.isWeilPair_tameGen.inv hq' hq hKq' (by rwa [inv_inv])
   have h_window (i : d.Letter) : FitsWindows η (-ε) b W (d.letterJumps ζ U i) :=
     d.fitsWindows_letterJumps ζ hU i
   have h_window' (i : d.Letter) : FitsWindows η ε b W (d.letterJumps ζ U' i) :=

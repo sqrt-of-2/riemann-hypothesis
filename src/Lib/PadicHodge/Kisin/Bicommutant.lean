@@ -58,7 +58,7 @@ lemma eq_zero_of_p_pow_amaxImage {y : BPlus} (h : ∀ n : ℕ, ∃ w ∈ amaxIma
   rw [pow_zero, one_mul] at hy
   have h_dvd (n : ℕ) : (p : Amax) ^ n ∣ b - 0 := by
     obtain ⟨_, ⟨b', rfl⟩, hy'⟩ := h n
-    have h_eq : b = (p : Amax) ^ n * b' := injective_Amax_BPlus (by simp_all)
+    have h_eq : b = (p : Amax) ^ n * b' := injective_Amax_BPlus (by simpa [hy] using hy')
     simp [h_eq]
   rw [hy, eq_of_forall_pow_dvd_sub (p : Amax) h_dvd, map_zero]
 
@@ -294,7 +294,7 @@ lemma mem_bicommutant_of_mul {u v : BPlus} (hv : v ∈ c.bicommutant) (hv_ne : v
   have h_v : G (v * (u * x)) = v * G (u * x) := hv G hG (u * x)
   have h_vu : G (v * u * x) = v * u * G x := hvu G hG x
   apply mul_left_cancel₀ hv_ne
-  grind
+  rw [← h_v, ← mul_assoc, h_vu, mul_assoc]
 
 /-- A unit of `BPlus` in the bicommutant has its inverse there as well. -/
 private lemma exists_bicommutant_mul_eq_one {v : BPlus} (hv : v ∈ c.bicommutant)
@@ -323,7 +323,7 @@ lemma extendedCoord_oneIndex_eq_self {y : BPlus} (hy : y ∈ c.bicommutant) :
   calc c.extendedCoord c.oneIndex y = y * c.extendedCoord c.oneIndex 1 := by
         simpa using c.extendToBPlus_mul (Algebra.linearMap c.S Ainf ∘ₗ
           c.adicBasis.coord c.oneIndex) hy 1
-    _ = y := by simp_all
+    _ = y := by rw [h_ext_one, mul_one]
 
 /-- For a fixed finite index set `F`, if `p ^ k * y = a + p ^ (k + m) * w` with `a ∈ A_inf` and
 `w ∈ amaxImage`, and `p ^ (k + m)` divides `a - ∑ i ∈ F, coord i a • b i` in `A_max`, then
@@ -388,7 +388,7 @@ lemma exists_bicommutant_mul_phi_E_eq_one : ∃ u ∈ c.bicommutant, u * ainfToB
   have h_unit : IsUnit (ainfToBPlus (c.φ c.E)) := by
     -- `ainfToBPlus` is the composite of the maps `Ainf → Amax → BPlus`.
     change IsUnit (algebraMap Amax BPlus (algebraMap Ainf Amax (frobEnd c.E.val)))
-    exact (h_assoc.map (algebraMap Amax BPlus)).isUnit (by simp)
+    exact (h_assoc.map (algebraMap Amax BPlus)).isUnit (by rw [map_natCast]; exact isUnit_p)
   exact c.exists_bicommutant_mul_eq_one (ainfToBPlus_mem_bicommutant (c.φ c.E)) h_unit
 
 /-- Let `ν` in `c.S` have `ξ ∈ (p, ν)` in A_inf, and let `b` be in A_max. For every `M`, the
@@ -413,7 +413,7 @@ lemma exists_pow_mul_extendedCoord_eq_add (ν : c.S) (hν : ∃ b : Ainf, ν.val
   rw [← map_p_pow_mul, h_image, map_add, extendToBPlus_ainfToBPlus,
     c.extendToBPlus_mul _ (pow_mem (ainfToBPlus_mem_bicommutant ν) M)]
   -- `algebraMap c.S Ainf s` is the inclusion `↑s`.
-  simp
+  rfl
 
 /-- For every `y` in S_B = `c.bicommutant` and all large enough `m`, there are `w` in the ring
 `WittFq c.f` of constants of the chart and `x` in S_B with `p ^ m * y = w + z * x`. -/
@@ -473,7 +473,7 @@ lemma dvd_of_dvd_E_pow_mul {y a : Ainf} {k : ℕ} (hy_p : ¬(p : Ainf) ∣ y)
     (h_dvd : ainfToBPlus y ∣ ainfToBPlus (c.E ^ k * a)) : y ∣ a := by
   have h_bplus : ainfToBPlus y ∣ ainfToBPlus (xi ^ k * a) := by
     grw [c.associated_E_xi.dvd] at h_dvd
-    simp_all
+    exact h_dvd
   have h_ainf : y ∣ xi ^ k * a := dvd_of_algebraMap_BPlus_dvd hy_p hy_xi h_bplus
   -- The prime ξ does not divide `y`, since `θ y ≠ 0`.
   have hxi_y : ¬xi ∣ y := mt theta_eq_zero_iff_xi_dvd.mpr hy_theta

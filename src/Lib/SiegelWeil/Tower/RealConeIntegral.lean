@@ -126,7 +126,7 @@ lemma exists_prod_norm_sq_rpow_le {ι K : Type*} [Fintype ι] [NormedDivisionRin
   rw [← finsetProd_rpow _ _ (by simp) z]
   calc ∏ w, (‖a.val w‖ ^ 2) ^ z ≤ ∏ w, (1 + ‖a.val‖) ^ m * c * (1 + log ‖a.val w‖ ^ 2)⁻¹ := by
         gcongr with w
-        simp_all
+        exact h_place w
     _ = (1 + ‖a.val‖) ^ (m * d) * (c ^ d * ∏ w, (1 + log ‖a.val w‖ ^ 2)⁻¹) := by
         rw [prod_mul_distrib, prod_const, card_univ, mul_pow, ← pow_mul, mul_assoc]
 
@@ -155,7 +155,7 @@ lemma exists_fockMoment_lineTermReal_le (N M : ℕ) :
       ≤ (1 + ‖y‖ₑ) ^ M * fockMoment N (lineTermReal A X β a v) := by grw [h_norm]
     _ ≤ C * fockMoment (N + M) v := by
         rw [lineTermReal]
-        grind
+        exact h_slice y v
 
 /-- The `N`-th moment of the cone integrand at `(k, a)` is `(∏ w, ‖a w‖ ^ 2) ^ z` times the moment
 of the line term at `a` of `k v`: the phases and determinants have modulus `1`. On the right the

@@ -206,7 +206,7 @@ lemma arrowProduct_twistedPairWeil (g' : G E ε') (g'' : G E ε'') :
   simp [pairWeil, flipCoords_map_omega, arrowProduct, ← mul_smul, tripleWeil]
   rw [omega_boxProd (g₁ := .onHom (g', g.neg)) (g₂ := .onHom (g', g''))]
   · -- The scalars on the two sides are the same product of character values.
-    grind
+    module
   · -- The matrix of `(g', g.neg ⊕ g'')` on `Hom(V', V⁻ ⊕ V'')` is block diagonal.
     ext i j : 1
     rcases i with i | i <;> rcases j with j | j <;> simp
@@ -224,7 +224,7 @@ lemma injective_arrowTensor :
   obtain ⟨z, _, _⟩ := theta_arrowProduct V V' V''
   refine tensor_eq_zero_of_separating
     (f := fun x ↦ ((V.hom V').θ ∘L (V.hom V').ϱ x).toLinearMap.domRestrict (V.hom V').finitePart)
-    (fun h ↦ Subtype.ext ((V.hom V').data_ext fun x ↦ by simp_all)) t
+    (fun h ↦ Subtype.ext ((V.hom V').data_ext fun x ↦ by simpa [theta_rho] using h x)) t
     fun x ↦ ?_
   -- Write the point `x` as the flip of a point `y`.
   obtain ⟨y, rfl⟩ := (flipCoords star_normNegOne_mul_self rfl (t := ε) (s := ε')).φ.surjective x
@@ -279,7 +279,7 @@ lemma arrowTensor_map_liftWeilFin (p : Gf E ι) (q : Gf E ι') (r : Gf E ι'') :
   -- Both sides are linear in `t`; on pure tensors this is `arrowProduct_twistedPairWeil`.
   induction t with
   | tmul u u' => simp [arrowProduct_twistedPairWeil, arrowTensor]
-  | add u u' hu hu' => simp_all
+  | add u u' hu hu' => simp_all [arrowTensor]
 
 /-- The theta functional of `tripleWeil a b (g, g', k) f` is unchanged when `g` is multiplied on the
 left by a rational point `γ` of `U(V)` and `g'` by a rational point `δ` of `U(V')`. -/

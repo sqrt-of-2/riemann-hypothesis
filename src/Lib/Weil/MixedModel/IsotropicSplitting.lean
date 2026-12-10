@@ -96,10 +96,10 @@ noncomputable def hyperbolicSpace [WeilData E] : Space E (p ⊕ p) (hyperbolicSi
             have hϵ : ϵ + star ϵ = 1 := traceOneAdele_add_star
             simp only [fromBlocks_multiply, Matrix.mul_one, Matrix.mul_smul, ← fromBlocks_one]
             congr 1 <;> match_scalars
-            · grind
-            · simp_all
-            · grind
-            · grind))
+            · linear_combination hϵ - ϵ * hc
+            · linear_combination hc
+            · linear_combination ϵ * star ϵ * hc
+            · linear_combination hϵ - star ϵ * hc))
     gram_point := by
       refine gram_mkAdelicGL ?_ ?_
       · simp [signMatrix, fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, ← ext_iff,
@@ -755,7 +755,7 @@ def radicalElement : G E s :=
     simp [↓coord_mul_frame_mul, iCoord, lCoord, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul,
       Matrix.sub_mul, Matrix.mul_sub]
     -- Each coefficient identity is a ring identity, except the one for `cᴴ * c`.
-    match_scalars <;> first | ring1 | grind
+    match_scalars <;> first | ring1 | linear_combination -(toAdele_half_add_half (E := E))
 
 /-- The unipotent element `radicalElement c b` depends continuously on the pair `(c, b)`. -/
 @[fun_prop]
@@ -812,7 +812,7 @@ lemma levi_conj_radicalElement (a : GL p (𝔸 E)) (g : G E s₀) :
   -- Both sides expand to the same sum of products of frames and coordinates.
   simp [h_pres, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul,
     conjTranspose_nonsing_inv]
-  grind
+  abel
 
 /-- Every `radicalElement c b` is a commutator of a Levi element `m = levi (a, 1)` with a unipotent
 element `u = radicalElement c b'`: `m * u = u * radicalElement c b * m`. -/
@@ -891,11 +891,11 @@ lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
     · -- On `k` both act by `a`.
       rw [Matrix.mul_assoc, D.actsOnFrame_levi, ← Matrix.mul_assoc, D.actsOnFrame_radicalElement,
         Matrix.mul_one]
-      simp_all
+      exact hk
     · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
       rw [Matrix.mul_assoc, D.levi_mul_iAdelic, ← Matrix.mul_assoc, D.radicalElement_mul_iAdelic]
       simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_sub]
-      grind
+      abel
     · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.
       rw [Matrix.mul_assoc, D.levi_mul_lAdelic, ← Matrix.mul_assoc]
       simp [hg, h_form_l, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,

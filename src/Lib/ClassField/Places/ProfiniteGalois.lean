@@ -124,7 +124,7 @@ lemma toAlgAut_surjective : Surjective (toAlgAut Γ K Ω) := by
   -- `x` is fixed by the image of `Γ`, so it lies in `K`.
   have h_fixed (g : Γ) : g • x = x := (mem_fixedField_iff _ _).mp hx (toAlgAut Γ K Ω g) ⟨g, rfl⟩
   obtain ⟨y, rfl⟩ : ∃ y : K, algebraMap K Ω y = x := G.isInvariant.isInvariant x h_fixed
-  simp
+  exact σ.commutes y
 
 /-- The action of a profinite Galois group identifies it with the automorphism group
 equipped with the Krull topology. -/
@@ -280,12 +280,12 @@ lemma fixingSubgroup_fixedFieldOf : fixingSubgroup Γ (fixedFieldOf H : Set Ω) 
   obtain ⟨h_eq, -⟩ := eq_fixingSubgroup_of_isProGalois (K := K) (L := fixedFieldOf H) (V := H)
   have h_range : Set.range (algebraMap (fixedFieldOf H) Ω) = (fixedFieldOf H : Set Ω) :=
     congrArg SetLike.coe (fieldRange_val (fixedFieldOf H))
-  grind
+  rwa [h_range, eq_comm] at h_eq
 
 /-- The fixed field of a closed subgroup `H` has degree the index of `H` (`0` if infinite). -/
 lemma finrank_fixedFieldOf : finrank K (fixedFieldOf H) = H.index := by
   obtain ⟨-, h_index⟩ := eq_fixingSubgroup_of_isProGalois (K := K) (L := fixedFieldOf H) (V := H)
-  simp_all
+  exact h_index.symm
 
 /-- The fixed field of an open subgroup is finite over `K`. -/
 instance finiteDimensional_fixedFieldOf : FiniteDimensional K (fixedFieldOf U) := by

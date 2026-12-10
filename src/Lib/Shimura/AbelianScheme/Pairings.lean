@@ -293,12 +293,12 @@ lemma New.Variety.exists_eq_lift_of_comp_whiskerRight_eq {S : Scheme.{0}} {A A�
   obtain ⟨u', hu'⟩ : ∃ u' : Over.mk s ⟶ A ⊗ A', u'.left = t' := ⟨homMk t' ht', rfl⟩
   have h_image : u ≫ f ▷ A' = u' ≫ f ▷ A' := by
     apply OverMorphism.ext
-    simp_all
+    rw [comp_left, comp_left, hu, hu', same_image]
   have h_fst : (u ≫ fst A A') ≫ f = (u' ≫ fst A A') ≫ f := by simpa using h_image =≫ fst A₁ A'
   have h_snd : u ≫ snd A A' = u' ≫ snd A A' := by simpa using h_image =≫ snd A₁ A'
   refine ⟨s, u ≫ fst A A', u' ≫ fst A A', u ≫ snd A A', h_fst, ?_, ?_⟩
   · rw [lift_comp_fst_snd, hu]
-  · simp_all
+  · rw [h_snd, lift_comp_fst_snd, hu']
 
 variable {k : Type} [Field k]
   {A₀ : Over (Spec ⟨k⟩)} [IsAbelianScheme A₀] [IsIntegral A₀.left] {S : Scheme}

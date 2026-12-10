@@ -67,7 +67,7 @@ lemma _root_.New.CoordChange.exists_theta_omega_map [RingHomInvPair σ σ] (V : 
     rw [← omega_rho, ← D.map_rho, D.φ.apply_symm_apply]
   have h_norm : V.dataInner (V.ω g (D.map V₁.vacElem)) (V.ω g (D.map V₁.vacElem)) = 1 := by simp
   have h_rat (x : n₁ → 𝔸 E) (hx : x ∈ V₁.ratVectors) : g • D.φ.symm x ∈ V.ratVectors :=
-    hΓ (D.φ.symm x) (by simp_all)
+    hΓ (D.φ.symm x) (by rwa [D.φ.apply_symm_apply])
   -- the functional `f ↦ σ (θ_V (ω(g) (D.map f)))`
   let F : Heisenberg.IsVacuum.Model (adelicHeisenberg E s₁) →L[ℂ] ℂ :=
     σ.toSemilinearMap.mkContinuous 1 (by simp) ∘SL V.rawTheta ∘SL (V.ω g ∘SL D.map (V₁ := V₁))

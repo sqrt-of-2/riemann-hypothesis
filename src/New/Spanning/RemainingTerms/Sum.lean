@@ -68,7 +68,7 @@ lemma eq_of_mem_termsOver {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Fi
     (h : γ ∈ S.termsOver c s c') (h' : γ ∈ S.termsOver c s' c') : s = s' := by
   obtain ⟨k : S.latticeStabilizer, rfl, hk : k.val = S.translateByClassReps c c' γ⟩ := h
   obtain ⟨k' : S.latticeStabilizer, rfl, hk' : k'.val = S.translateByClassReps c c' γ⟩ := h'
-  grind
+  rw [Subtype.ext (hk.trans hk'.symm)]
 
 /-- The common lattice of a near pair (two near representative terms over one block whose `s`
 agrees) has discriminant at least `1`. -/
@@ -169,7 +169,7 @@ lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling
   have h_moment_nonneg : 0 ≤ S.cellRankSecondMoment (S.cellRank γ) := cellRankSecondMoment_nonneg _
   rw [termSize, orbitBound, ← levelGauge, mul_pow, Real.sq_sqrt (by positivity)]
   grw [hD]
-  grind
+  exact le_of_eq (by ring)
 
 /-- Let `S` be data of the filling theorem.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'` and `d` the discriminant of its common
@@ -237,7 +237,7 @@ lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (
     ((𝔰.n ^ 3 + 1 : ℕ) : ℝ) ≤ S.tailScale := by
   have hb : 2 ≤ S.b := two_le_b
   calc
-    _ = (𝔰.n : ℝ) ^ 3 + 1 := by simp
+    _ = (𝔰.n : ℝ) ^ 3 + 1 := by norm_cast
     _ ≤ S.b ^ 3 + S.b ^ 3 := by grw [S.succ_le_b, one_le_pow₀ (n := 3) S.one_le_b]
     _ ≤ S.b ^ 4 := by grw [← two_mul, hb, ← pow_succ']
     _ ≤ S.tailScale := pow_le_tailScale (le_mul_of_le_of_one_le (by lia) NeZero.one_le)
@@ -359,7 +359,7 @@ lemma cellRankSecondMoment_le_mainSecondMoment {E : Type} [Field E] [CMType E]
   have hτ : 1 ≤ S.tailScale := one_le_tailScale
   unfold cellRankSecondMoment
   split_ifs
-  · simp
+  · rfl
   · calc
       S.identitySecondMoment / S.tailScale ^ 16 ≤ S.identitySecondMoment :=
         div_le_self h_id (one_le_pow₀ hτ)
@@ -481,7 +481,7 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
   have h_const : S.tailScale * (S.identitySecondMoment / S.tailScale ^ 10) ≤
       S.identitySecondMoment / S.b ^ (𝔰.k * numInfPlaces E) :=
     calc
-      _ = S.identitySecondMoment / S.tailScale ^ 9 := by grind
+      _ = S.identitySecondMoment / S.tailScale ^ 9 := by field_simp
       _ ≤ S.identitySecondMoment / S.tailScale ^ 4 := by
         grw [pow_le_pow_right₀ hτ (by norm_num : 4 ≤ 9)]
       _ = _ := by rw [tailScale_pow_four]
@@ -698,7 +698,7 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
   let diagonal : Set (Piece E 𝔰 × Piece E 𝔰) := Set.range fun Λ ↦ (some Λ, some Λ)
   have h_diagonal : ∑' p : diagonal, product p =
       ∑' Λ, ‖S.amplitudeSum .cut (T ∩ {γ | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ}) c s c'‖ₑ ^ 2 := by
-    refine (tsum_range product fun Λ Λ' h ↦ by grind).trans (tsum_congr fun Λ ↦ ?_)
+    refine (tsum_range product fun Λ Λ' h ↦ by simpa using h).trans (tsum_congr fun Λ ↦ ?_)
     have h_set : T ∩ S.piece ⁻¹' {some Λ} = T ∩ {γ | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ} :=
       Set.ext fun γ ↦ by simp [piece_eq_some_iff, and_assoc]
     simp only [product, part, h_set, sq]

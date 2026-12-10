@@ -115,7 +115,7 @@ lemma negCount_gridSigns_add_lt {i n : ℕ} :
     simpa [negCount_gridSigns_eq_sum] using Finset.card_filter_le (.range (D.r + z.toNat)) _
   have h_block : D.r + z.toNat < D.t - z.toNat := by grind [D.r_add_six_le_t, z.toNat_le]
   rw [card_gridIndex]
-  grind
+  nlinarith [h_neg i, h_neg (i + 1)]
 
 /-- The ranks along a row of the triangle form an arithmetic progression. -/
 lemma card_gridIndex_add_card_gridIndex (n : ℕ) :
@@ -307,7 +307,7 @@ lemma exists_squareLaw_triangleReversedLift {i n : ℕ}
   case chars =>
     intro ϑ p q _ _ h_card
     rw [inv_inv, ← add_assoc]
-    exact D.gridChar_mul_leftPairChar false ϑ hn (by simpa using h_card) (by simp_all)
+    exact D.gridChar_mul_leftPairChar false ϑ hn (by simpa using h_card) (by aesop)
   -- the two middle spaces have equal rank, so the product of `L`-values is empty
   have h_empty (S : Set (FinPlace D.E)) (ν : AutChar D.E) : lValueProd S ν 0 = 1 := by
     simp [lValueProd]
@@ -321,7 +321,7 @@ lemma HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one {c : D.MFoldTwist → �
     D.HasAbsUpToNormPower c 1 := by
   refine .of_norm_sq_eq_mul_card_zpow 1 1 (-k) fun ϑ ↦ ?_
   rw [one_mul, _root_.zpow_neg, _root_.zpow_natCast]
-  grind
+  exact eq_inv_of_mul_eq_one_left (hc ϑ)
 
 /-- The commutation relation in the square with reversed pairs of the triangle `z = false` (the
 twisted one), for `i + n + 1 < D.m`, the number of lifts of the data `D`. The reversed lifts
@@ -516,7 +516,7 @@ lemma exists_triangleLift_reversalScalar_eq (z : Bool)
       (pairWeil_flipScalar (𝔪 := triangleModulus z ϑ) ..)⟩
   refine ⟨η, hη, fun y ↦ ?_⟩
   apply ((D.triangleRep z i (n + 1)).apply_bijective (D.reversalScalar z ϑ (n + 1))).injective
-  simp_all
+  rw [h_law, map_smul, Representation.self_inv_apply, Representation.self_inv_apply]
 
 /-- For `i + n < D.m`, every form `x` at the node `(i, n + 1)` has an image `x'` at the node
 `(i, n)` under the adjoint of the lift `triangleLift`. -/
@@ -680,7 +680,7 @@ theorem exists_isTriangle (z : Bool) :
     D.exists_squareCommutes_triangle z h (h_left_pair i n h.le) (h_left_pair i (n + 1) h)
       (fun ϑ ↦ e ϑ i n) (fun _ ↦ rfl) (fun _ ↦ rfl)
   -- Nonzero weights, commuting squares, adjointness, return to the base and injectivity.
-  refine ⟨d, ⟨fun ϑ n ↦ by simp,
+  refine ⟨d, ⟨fun ϑ n ↦ by exact_mod_cast (NeZero.ne (D.triangleGLCard z ϑ n)),
     fun i n h ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y hy ↦ ?_⟩, ?_⟩
   · grind
   · -- the adjointness holds by the choice of the datum at `n = 0`

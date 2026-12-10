@@ -187,7 +187,7 @@ theorem measurePreserving_mul_mul_add_mul {E : Matrix ι n₁ ℂ} {R : Matrix �
     (hR : Rᴴ * R = 1) (h_orth : Eᴴ * J * R = 0) (h_card : card n₁ + card n₂ = card ι) :
     MeasurePreserving fun p : Matrix n₁ n ℂ × Matrix n₂ n ℂ ↦ J * E * p.1 + R * p.2 := by
   have h_adj : (J * E)ᴴ = Eᴴ * J := by rw [conjTranspose_mul, IsHermitianInvolution.isHermitian.eq]
-  refine measurePreserving_mul_add_mul ?_ hR (by simp_all) h_card
+  refine measurePreserving_mul_add_mul ?_ hR (by rwa [h_adj]) h_card
   simp [h_adj, Matrix.mul_assoc, ← Matrix.mul_assoc J, IsHermitianInvolution.mul_self, hE]
 
 omit [DecidableEq n] in
@@ -300,7 +300,7 @@ theorem LeGramFiber.append {E : Matrix ι n ℂ} {E₁ : Matrix ι n₁ ℂ} {E�
     rw [φ_apply, hermOfReal_gramCoords IsHermitianInvolution.isHermitian]
     simp [π₁, π₂, split, joinCols, gramCoords, skewCoords, Matrix.mul_apply, ← ext_iff]
   have h_base : (gramCoords J E₁, E₁ᴴ * J * E₂, gramCoords J E₂) = φ (gramCoords J E) := by
-    simp [← φ_gram, ← hE, π₁, π₂, split]
+    simp only [← φ_gram, ← hE, π₁, π₂, split, LinearEquiv.symm_apply_apply]
   have h_both : LeFibreMeasure volume (volume.prod volume) (fun Y ↦ φ (gramCoords J Y))
       (φ (gramCoords J E)) ((m ∗ₘ m').map fun g : U J ↦ g.val.val * E) := by
     simpa only [h_base, φ_gram] using h₁.trans h₂ π₂_cont
@@ -390,7 +390,7 @@ theorem LeGramFiber.insert {p q : ι → Prop} [DecidablePred p] [DecidablePred 
   refine h_first.append_vector _ ?_ (h_fix.mono fun g hg ↦
     (mul_inclMatrix g.val.val _).trans (Matrix.ext fun i k ↦ hg i k k.property))
   -- `mulVec_mulVec` would merge `Eᴴ` and `J` before `h_products` applies.
-  simp_all
+  simpa [h_products, -mulVec_mulVec] using h_next
 
 end New
 

@@ -201,7 +201,7 @@ lemma exists_tau_mul_E_eq_mul_epsTilt_pow_sub_one {n : ℕ} (hn : n ≠ 0) :
     rw [← mk_span_eq_iff_dvd_sub, map_prod, map_pow]
     simp only [h_factor, Finset.prod_const, Finset.card_range]
   rw [Finset.prod_range_succ', show (c.frobE 0).val = c.E by simp [frobE]] at hα
-  exact ⟨α, β, by grind⟩
+  exact ⟨α, β, by linear_combination hα - tau * c.E * hβ⟩
 
 /-- `U` over `B⁺` is a period matrix of height `h`, with the unit `v` of `A_inf` as Frobenius
 factor: `U` divides `(E τ) ^ h`; `φ(U) = v U F` with `F` over `S_B` and invertible over `B⁺`; every
@@ -492,7 +492,7 @@ lemma exists_ainfToBPlus_eq_pow_mul :
   have h_lift (i : d) : ∃ a : Ainf, ainfToBPlus a = p ^ (h + 1) * (p ^ m * w i) :=
     exists_Ainf_eq_of_contraction V h _ hV_int hV_desc _ ⟨x, y, w, f, i, hy, hw, rfl⟩
   choose a ha using h_lift
-  exact ⟨a, fun i ↦ by grind⟩
+  exact ⟨a, fun i ↦ by rw [ha, pow_add _ _ m, mul_assoc]⟩
 
 omit [DecidableEq d] hU in
 /-- For a prime `p` (`ThePrime p`), a chart `c` (`Chart`), a finite index type `d`, a matrix
@@ -915,7 +915,7 @@ lemma IsChartOf.exists_mem_bicommutant_of_fixed (hc : IsChartOf c 𝒥.toGp) {b 
   obtain ⟨u, hu, hup⟩ := c.exists_bicommutant_mul_p_eq_one
   -- the witness is `u ^ m * w`
   refine ⟨_, mul_mem (pow_mem hu m) (ainfToBPlus_mem_bicommutant w), ?_⟩
-  have h_pow : (u * p) ^ m • b = b := by simp_all
+  have h_pow : (u * p) ^ m • b = b := by rw [hup, one_pow, one_smul]
   simpa [smul_def, mul_pow, hw, ← IsScalarTower.algebraMap_apply, mul_assoc] using h_pow
 
 /-- Let `c` be a chart for `toGp` (`hc`). The transition matrix of two invertible matrices with
@@ -977,7 +977,7 @@ private lemma mulVec_extendToBPlus_eq_of_hodge_frame {M : GL ι Bmax}
   have h_diag : (diagonal fun j ↦ algebraMap BdRPlus BdR (s j) * (tUnit : BdR) ^ k j) =
       (diagonal fun j ↦ (tUnit : BdR) ^ k j) * diagonal fun j ↦ algebraMap BdRPlus BdR (s j) := by
     rw [diagonal_mul_diagonal]
-    grind
+    exact congrArg diagonal (funext fun j ↦ mul_comm _ _)
   rw [h_diag]
   simp only [← mulVec_mulVec, h_rows]
 

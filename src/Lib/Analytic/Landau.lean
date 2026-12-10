@@ -60,7 +60,7 @@ lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {A β : ℝ} (hβ : 0 <
   have hg : ∀ᵐ u ∂volume.restrict (Ioi u₀), E u * Real.exp u ≤ A * Real.exp (β * u) :=
     ae_restrict_of_forall_mem measurableSet_Ioi fun u (hu : u₀ < u) ↦
       calc E u * Real.exp u ≤ A * Real.exp ((β - 1) * u) * Real.exp u := by grw [hu₀ u hu.le]
-        _ = A * Real.exp (β * u) := by rw [mul_assoc, ← Real.exp_add]; grind
+        _ = A * Real.exp (β * u) := by rw [mul_assoc, ← Real.exp_add]; ring_nf
   have h_sign (x : ℝ) (hx : x ∈ Ioc β 2) (h_neg : meromorphicOrderAt Φ x < 0) :
       0 ≤ (meromorphicTrailingCoeffAt Φ x).re := by
     simpa [(h_res x (hβ.trans hx.1)).2, h_neg] using hr x hx.1

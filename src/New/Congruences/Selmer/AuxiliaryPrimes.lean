@@ -162,11 +162,11 @@ lemma exists_discreteLog [NumberField E] {P : FinPlace E} {q k : ℕ} (hk : P.q 
   refine ⟨lg, hlg_u, fun t ht ↦ by simp [lg, h_residue_one t ht], fun t ht ↦ ?_⟩
   -- The reduced unit part is a power of g whose k-th power is one.
   obtain ⟨e, he⟩ : ∃ e : ℤ, g ^ e = unitPartResidue t := h_gen (unitPartResidue t)
-  have h_residue_pow : unitPartResidue t ^ k = 1 := by grind
+  have h_residue_pow : unitPartResidue t ^ k = 1 := by simpa using h_residue_one _ ht
   have h_dvd : (q * k : ℤ) ∣ e * k := by
     simpa [← he, ← zpow_natCast, ← zpow_mul, ← orderOf_dvd_iff_zpow_eq_one, h_order]
       using h_residue_pow
-  have hk_ne : k ≠ 0 := fun h ↦ P.one_lt_q.ne' (by simp_all)
+  have hk_ne : k ≠ 0 := fun h ↦ P.one_lt_q.ne' (by simpa [h] using hk)
   have hq_dvd : (q : ℤ) ∣ e := Int.dvd_of_mul_dvd_mul_right (Int.natCast_ne_zero.2 hk_ne) h_dvd
   simpa [lg, ← he, h_log, ← orderOf_dvd_iff_zpow_eq_one] using hq_dvd
 

@@ -682,7 +682,7 @@ lemma mem_besselU_iff_toFibers {x : U (S.latticeMiddle (LocProd T)).splitGram} :
     rw [eq_iff_evalFiber_eq blk]
     simp [toFibers_apply, Matrix.one_apply]
   simp only [mem_besselU, h_entry]
-  grind
+  exact ⟨fun hx i a b hab ↦ hx a b hab i, fun hx a b hab i ↦ hx i a b hab⟩
 
 end Groups
 
@@ -881,8 +881,8 @@ theorem exists_option_eq_some_iff (Sg : Finset (S.chosenPlaces 0)) (w : FinPlace
       ne_of_mem_of_not_mem b.prop (S.star_notMem_chosenPlaces a.prop)
     have h_unique (s' : Sg) (hs' : w = s' ∨ star w = s') : s = s' := by grind
     refine ⟨some s, fun s' ↦ ⟨fun h_eq ↦ ?_, fun hs' ↦ congrArg some (h_unique s' hs')⟩⟩
-    simp_all
-  · exact ⟨none, by grind⟩
+    rwa [← Option.some_injective Sg h_eq]
+  · exact ⟨none, by simpa using hw⟩
 
 /-- Let `S` be an admissible filling, `F` a filling datum at `T`, and let the inverse of the level
 `S.ideleM` be integral off `T`. Let `Sg` be a set of chosen places above the first level prime
@@ -945,7 +945,7 @@ theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissib
     exact ⟨fun x hx i hi ↦ (Z i).prop.left (hx i hi), fun x hx i hi ↦ (Z i).prop.right (hx i hi)⟩
   refine ⟨⟨Q fun i ↦ Z i, h_between⟩, fun k hk i _ ↦ ?_, ?_⟩
   · rw [toFibers_toPlaces]
-    simp_all
+    exact hZ_mem i k hk
   -- Multiply the inequalities of the blocks: those of `Sg` give one factor `B` each, the rest `1`.
   have h_gain : ENNReal.ofReal (S.b ^ (6 * 𝔰.k)) ^ #Sg =
       ∏ i : Option Sg, i.elim 1 fun _ ↦ B := by simp [B]

@@ -66,7 +66,7 @@ lemma differentIdeal_eq_span_of_dvd [Algebra K L] [CommRing A] [IsDedekindDomain
   have h_deriv : y = aeval x (minpoly A x).derivative * aeval x g := by simp [← hy]
   have h_mul_dvd : conductor A x * differentIdeal A (𝓞 L) ∣ span {y} := by
     rw [conductor_mul_differentIdeal A K L x hx, h_deriv, ← span_singleton_mul_span_singleton]
-    simp
+    exact dvd_mul_right _ _
   have h_cond : conductor A x * differentIdeal A (𝓞 L) = differentIdeal A (𝓞 L) :=
     (h_mul_dvd.trans h_dvd).antisymm (dvd_mul_left _ _)
   have h_top : conductor A x = ⊤ := by simpa [differentIdeal_ne_bot] using h_cond

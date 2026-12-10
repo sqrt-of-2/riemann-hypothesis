@@ -402,7 +402,7 @@ lemma isSharp_pointDatum :
   let F : M → ℂ := Pi.single x₀ 1
   -- on the support of the datum, the transpose of the inclusion is a left inverse
   have h_left_inv (x : M) (hx : F x ≠ 0) : x₀ᵀ * x = 1 := by
-    obtain rfl : x = x₀ := by grind
+    obtain rfl : x = x₀ := by simpa [F, Pi.single_apply] using hx
     exact inclMatrix_transpose_mul_self .inl
   have h_norm : star F ⬝ᵥ F = 1 := by simp [F]
   rw [← h_norm]

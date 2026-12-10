@@ -726,7 +726,7 @@ lemma Period.dual_reduction_equivariant [IsLocalGalois Γ (fixedFieldOf 𝒥.toG
   have hru (x : L') (y : L) : r x (q y) = u (b x y) := hr x y
   -- Test on `q (g y)`: both sides are `g` applied to the class of `b x y`.
   refine AddMonoidHom.ext ((hq_surj.comp (L.ρ.apply_bijective g).surjective).forall.mpr fun y ↦ ?_)
-  calc r (L'.ρ g x) (q (L.ρ g y)) = u (χ g • b x y) := by grind
+  calc r (L'.ρ g x) (q (L.ρ g y)) = u (χ g • b x y) := by rw [hru, hb]
     _ = unitsRep (𝒥.toGp g) (u (b x y)) :=
         map_cyclotomicGp_smul u (fun _ ↦ nsmul_zmodPowToUnits _) (b x y) (𝒥.toGp g)
     _ = unitsRep (𝒥.toGp g) (r x (V.ρ g⁻¹ (q (L.ρ g y)))) := by simp [← hq_equivariant, hru]

@@ -444,7 +444,7 @@ lemma gramForm_map_weightRep (σ : ℂ →+* ℂ) (γ : U (stdSpace E n).J) (u v
   -- `γ` acts as `x` does in `conjWeylRep`, because embeddings of the CM field commute with
   -- conjugation.
   let x (τ : NumberField.InfinitePlace E) : USign (1 : n → ℤˣ) :=
-    U.map (σ.comp (Φ τ)) (by simp) (by simp) γ
+    U.map (σ.comp (Φ τ)) (by simp) (by simp [stdSpace]) γ
   have h_rep (w : WeylIndex n κ → ℂ) :
       σ ∘ (stdSpace E n).weightRep κ e γ w = conjWeylRep κ e x (σ ∘ w) := by
     rw [map_weightRep]

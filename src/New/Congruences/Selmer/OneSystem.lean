@@ -164,7 +164,7 @@ lemma mapRel_image_cocycleRelations [Mul Γ] (ev : Λ →+* O) (ρ : Γ → Matr
       .single (g * g') 1 - .single g 1 - .single g' ((ρ g).map ev) := by
     simp [mapRel, Finsupp.mapRange_sub']
   simp only [Set.ext_iff, Set.mem_image, cocycleRelations, Set.mem_ofPred_eq]
-  grind
+  aesop
 
 /-- The linear equations that a set `R` of relations imposes on the functions on `Γ` that factor
 through `π : Γ → 𝒢`. The unknowns are the coordinates of the values on `𝒢`, and there is one
@@ -191,7 +191,7 @@ lemma sum_mapDomain_smul_eq_relEval (π : Γ → 𝒢) (ev : Λ →+* O) (w : �
         rw [mapRel, Finsupp.mapDomain_mapRange π f _ _ (map_add ev.mapMatrix),
           Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (by simp),
           Finset.sum_apply, Fintype.sum_prod_type]
-        simp
+        rfl
     _ = _ := congrFun (Finsupp.linearCombination_mapDomain _ _ _) i
 
 /-- A vector `w` solves the linear system `relationMatrix π R`, with entries mapped by `ev`, if and

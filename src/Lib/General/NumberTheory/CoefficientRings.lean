@@ -80,7 +80,7 @@ lemma length_le_of_card_le [Finite X] (h_card : Nat.card X ≤ Nat.card Y) :
     pow_le_pow_iff_right₀ Finite.one_lt_card] at h_card
   rw [← ENat.natCast_toNat (length_ne_top (R := R) (M := X)),
     ← ENat.natCast_toNat (length_ne_top (R := R) (M := Y))]
-  simp_all
+  exact_mod_cast h_card
 
 /-- Let `R` be a local ring with finite residue field, and let `X` and `Y` be `R`-modules. If
 `Nat.card X` divides `Nat.card Y`, then `length R X ≤ length R Y`. Since `Nat.card` is `0` for an

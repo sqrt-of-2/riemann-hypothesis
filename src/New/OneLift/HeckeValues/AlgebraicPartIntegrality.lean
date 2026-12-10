@@ -342,9 +342,9 @@ lemma isIntegralMeasure_integralAlgebraicPart :
     exact mul_mem (mul_kernelPairing_mem_embValRing H ϑ a b hl ⟨j⟩) norm_inv_mem
   · intro ϑ' hQ
     rw [integralAlgebraicPart, algPart, norm_sq_trivialLift_eq_sum H ϑ hQ,
-      show ϑ'.normQ = ϑ.normQ by grind, ← sum_prod_type', sum_div,
+      show ϑ'.normQ = ϑ.normQ by rw [TameChar.normQ, hQ], ← sum_prod_type', sum_div,
       mul_sum]
-    grind
+    exact sum_congr rfl fun x _ ↦ by ring
 
 /-- Let `p = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
 and let `ϑ` be a tame character whose modulus has norm `N = ϑ.normQ`. The number

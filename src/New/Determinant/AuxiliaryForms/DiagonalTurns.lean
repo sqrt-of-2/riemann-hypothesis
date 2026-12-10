@@ -482,9 +482,9 @@ lemma isTurn_diagonalCorner (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1
     · grind
     · obtain rfl | ha := eq_or_ne a j
       · simp
-      · simp_all
+      · simpa [ha] using h_diag a
     · simp
-    · simp_all
+    · rw [update_of_ne hp', update_of_ne hp]
 
 /-- The character of the corner on the diagonal is the inverse product of the characters `edgeChar`
 modulo `𝔪` of the edges `Y^j_j → Y^j_(j+1)` (`columnEdge`) and `Y^j_j → Y^(j+1)_j` (`rowEdge`),
@@ -594,7 +594,7 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
       h_dep
   rw [columnPeriod, ← h_square, mul_sum]
   simp only [f, periodPairing_columnLineKernel_eq hj (h_line _)]
-  grind
+  exact sum_congr rfl fun _ _ ↦ mul_left_comm ..
 
 /-- One turn on the diagonal, at `j < m`. There are numbers `c ϑ ≠ 0` of absolute value
 `turnRatio j j ϑ` up to a constant and a power of `Nm Q`, with `Q` the modulus of the twist `ϑ`,
@@ -647,7 +647,7 @@ theorem exists_transfersPeriods_of_turn {j i : ℕ} (hi : i < D.m) (hj : j < D.m
   · obtain ⟨c, hc, h_transfer⟩ := exists_transfersPeriods_diagonal hj
     refine ⟨c, hc, fun Γ' Γ h_turn ↦ ?_⟩
     obtain ⟨q, rfl, rfl⟩ := h_turn.exists_eq_down_and_eq_right
-    simp_all
+    exact h_transfer q
   · obtain ⟨c, hc, h_transfer⟩ := exists_transfersPeriods_off_diagonal true hij hi
     exact ⟨c, hc, fun Γ' Γ h_turn ↦ (h_transfer Γ' Γ h_turn).mono h_one_le⟩
 

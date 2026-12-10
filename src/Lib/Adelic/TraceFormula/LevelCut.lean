@@ -60,7 +60,7 @@ instance isLevel_cutLevel_lineStabilizer (K : Subgroup (Gf E n)) [IsLevel K] (w 
 lemma commute_offPlace_ofSplitPlace (hw : w.IsSplit) (g : Gf E n) (x : GL n (LocField w)) :
     Commute (offPlace hw g) (ofSplitPlace hw x) := by
   refine (Gf.commute_supportedOn_trivialOn (ofSplitPlace_mem_supportedOn hw x) ?_).symm
-  simp
+  simp [Gf.mem_trivialOn, atPlace_offPlace]
 
 section Algebraic
 
@@ -132,7 +132,7 @@ lemma mem_levelSpace_cutLevel_iff (hK : maxCompactAt n w ≤ K) (hJ : J ≤ loca
   · rintro ⟨k, hk⟩
     have hk_off : offPlace hw k ∈ K := K.mul_mem hk <| K.inv_mem <|
       ofSplitPlace_mem_of_maxCompactAt_le hw hK (mem_stdLevel_iff.1 (IsLevel.le hk) w)
-    simp_all
+    exact hy ⟨offPlace hw k, hk_off, by simp [atPlace_offPlace]⟩
   · rintro ⟨x, hx⟩
     exact hy ⟨ofSplitPlace hw x, ofSplitPlace_mem_of_maxCompactAt_le hw hK (hJ hx), by simp_all⟩
   · rintro ⟨h_off, h_local⟩ ⟨k, hk, hk_local⟩

@@ -200,12 +200,12 @@ private lemma normShift_eq_of_sub_mem {a y : V} (ha : a ∈ B.dualLattice) (hy :
   have s_fixed : h.normShift (y - a) s = s := (mem_thetaSpace_iff_normalizedShift.mp hs).2 _ hy
   have phase : B.riemannPhase (F β a) (y - a) = 1 :=
     h.riemannPhase_eq_one ha (h.map_mem (star β) _ hy)
-  calc h.normShift y s = h.normShift (a + (y - a)) s := by simp
+  calc h.normShift y s = h.normShift (a + (y - a)) s := by rw [add_sub_cancel]
     _ = h.normShift a (h.normShift (y - a) s) := by
       simp only [normShift, h.isAppellHumbert.normalizedShift_normalizedShift
         h.riemannForm_apply_beta_eq_sub,
         phase, one_smul]
-    _ = h.normShift a s := by simp_all
+    _ = h.normShift a s := by rw [s_fixed]
 
 /-- Let `d = star c`, and let `c` and `d` act as the identity on the dual lattice modulo `L`. For
 `a` in the dual lattice and a theta function `t` with the canonical multiplier, the averaged
@@ -235,7 +235,7 @@ private lemma averagedPullback_normShift_of_mem_dualLattice (hd : star c = d)
     _ = h.normShift (F d a) (h.averagedPullback c d t) := by
       rw [averagedPullback_apply, averagedPullback_apply, LinearMap.sum_apply, LinearMap.sum_apply,
         map_sum, pull]
-      grind
+      exact Finset.sum_congr rfl fun z _ ↦ term_comm z
     _ = h.normShift a (h.averagedPullback c d t) :=
       h.normShift_eq_of_sub_mem ha (hd_dual a ha) (h.averagedPullback_mem_thetaSpace hd ht)
 
@@ -259,8 +259,8 @@ private lemma exists_averagedPullback_eq_smul (hd : star c = d)
       have commutes : h.averagedPullback c d (h.normShift a t) =
           h.normShift a (h.averagedPullback c d t) :=
         h.averagedPullback_normShift_of_mem_dualLattice hd hc_dual hd_dual ha t.prop
-      simp_all
-    simp_all
+      rwa [shift_eq_smul, shift_eq_smul, map_smul] at commutes
+    exact (smul_right_injective (V → ℂ) multiplier_ne scaled).symm
   obtain ⟨μ, hμ⟩ : ∃ μ : ℂ, Q = μ • 1 :=
     h.isAppellHumbert.schur_lemma (hp := h.isAmpleType.isPosRiemann) Q_commute
   refine ⟨μ, fun t ht ↦ ?_⟩
@@ -389,7 +389,7 @@ lemma sum_normShift_eq_zero (hd : star c = d) (hd_dual : ∀ a ∈ B.dualLattice
   have comb : F (a * c + b * star c) z.out ∈ L := by
     simpa using add_mem (h.map_mem a _ cz_mem)
         (h.map_mem b _ (map_divLattice_mem (L := L) (F := F) _ z.out))
-  have z_mem : (z.out : V) ∈ L := by simp_all
+  have z_mem : (z.out : V) ∈ L := by simpa [hab] using comb
   exact hz ((h.out_mem_iff_eq_zero _ z).mp z_mem)
 
 omit [IsDomain R] [IsFullRankLattice L] [Module.Finite ℤ R] in
@@ -810,7 +810,7 @@ lemma hasMultiplicativeNorm_of_frequently_hasShiftBound
   -- Fix `c` so large that `c^* B - 2 B` is positive. It is enough to show that no torsion point
   -- distorts sizes: `A.HasShiftBound v w 1` for all `A` and `w`.
   have h_tendsto : Tendsto (fun e : V →L[ℂ] V ↦ pullForm e (B + B)) (nhds 0) (nhds 0) := by
-    refine Continuous.tendsto' ?_ 0 0 (by ext; simp)
+    refine Continuous.tendsto' ?_ 0 0 (by aesop)
     simp only [continuous_clm_apply, pullForm_apply_apply, add_apply]
     fun_prop
   obtain ⟨e, ⟨c, hc_ne, hce, h_ker⟩, h_pos⟩ : ∃ e : V →L[ℂ] V,
@@ -900,9 +900,9 @@ lemma _root_.New.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p 
   have hpi : ¬p ∣ n * i := hp.not_dvd_mul hn (mt (hi.dvd_iff dvd_rfl).mp hn)
   have h_cop_pow_p : IsCoprime ((p : R) ^ k) ((n * i : ℕ) : R) :=
     (hp.coprime_iff_not_dvd.mpr hpi).cast.pow_left
-  have h_cop_ni : IsCoprime c (n * i) := by exact_mod_cast h_cop_pow_p.mono h_dvd dvd_rfl
-  have h_finite : Finite (R ⧸ span {(n * i : R)}) := finiteQuotientOfFreeOfNeBot _ (by
-    simp [hi0, show n ≠ 0 by rintro rfl; simp at hn])
+  have h_cop_ni : IsCoprime c (n * i) := by
+    exact_mod_cast h_cop_pow_p.mono h_dvd dvd_rfl
+  have h_finite : Finite (R ⧸ span {(n * i : R)}) := finiteQuotientOfFreeOfNeBot _ (by aesop)
   have h_unit : IsUnit (Ideal.Quotient.mk (span {(n * i : R)}) c) :=
     (h_cop_ni.map _).isUnit_of_dvd (by simp)
   obtain ⟨m, hm_pos, h_pow⟩ := h_unit.isOfFinOrder.exists_pow_eq_one

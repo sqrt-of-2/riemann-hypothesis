@@ -599,7 +599,7 @@ lemma isLocallyConstant_comp_transpose (hχ : TameLocalChar χ) (hΦΨ : AreMatc
       exact ⟨(exists_eq_invLastRows_iff_isPrimitiveMatrix e _).1 ⟨k, hk, rfl⟩,
         by rwa [transpose_transpose, hΦG hk]⟩
     · obtain ⟨k, hk, hyk⟩ := (exists_eq_invLastRows_iff_isPrimitiveMatrix e yᵀ).2 hy
-      exact ⟨k, ⟨hk, by simp_all⟩, by simp [← hyk]⟩
+      exact ⟨k, ⟨hk, by rwa [hyk, hΦG hk] at hys⟩, by simp [← hyk]⟩
   convert (isClopen_setOf_isPrimitiveMatrix.isOpen.union (IsLocallyConstant.zero s)).sdiff hC
     using 1
   ext y
@@ -630,9 +630,9 @@ lemma mem_sameSectionPairs (hχ : TameLocalChar χ) (hΦΨ : AreMatched (O : Sub
     (transposeGL g) (by simp [mem_intGL]) (by simp [mem_intGL])
   have hj_rowsT : (invLastRows e j)ᵀ = (invLastRows e k)ᵀ * g.val := by simp [hj_rows]
   obtain ⟨i, hi, hji⟩ :=
-    (exists_eq_invLastRows_iff_isPrimitiveMatrix e (invLastRows e j)).2 (by simp_all)
+    (exists_eq_invLastRows_iff_isPrimitiveMatrix e (invLastRows e j)).2 (by rwa [hj_rowsT])
   rw [section_left _ hΦ_prim, section_right Ψ hΨ_prim, ← hj_rowsT, transpose_transpose,
-    hΦΨ.apply_invLastRows_eq_of_isPrimitiveMatrix hi hji (by simp_all), ← hj_cols]
+    hΦΨ.apply_invLastRows_eq_of_isPrimitiveMatrix hi hji (by rwa [hj_cols]), ← hj_cols]
   have hdet : χ g.val.det * χ j.val.det = χ k.val.det * χ u.val.det := by
     simpa [mul_comm] using congrArg χ hj_det
   rw [← mul_assoc, hdet, mul_assoc]

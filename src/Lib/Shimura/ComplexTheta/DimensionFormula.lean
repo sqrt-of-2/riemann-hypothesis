@@ -606,7 +606,7 @@ lemma IsAppellHumbert.thetaSpace_le_of_thetaShift_mem (hf : f ∈ B.thetaSpace �
   have hA_mem : A ∈ W := mem_span.mp hA_mem_span W (Set.range_subset_iff.mpr shift_mem)
   -- Membership in `W` says that the value at `f` lies in `S`.
   have h_value_mem : ((A ⟨f, hf⟩ : B.thetaSpace χ) : V → ℂ) ∈ S := hA_mem
-  simp_all
+  rwa [hA_apply] at h_value_mem
 
 /-- Schur's lemma: for Appell–Humbert data (L, B, χ) with positive Riemann form, a linear
 endomorphism of the theta functions of type (B, χ) that commutes with the twisted
@@ -725,7 +725,7 @@ lemma ThetaTori.mem_thetaSpace_iff_normalizedShift :
   -- Both sides say `f (z + l) = exp (π i E(b l, l)) * exp (B l z + B l l / 2) * f z`.
   simp [canonicalMultiplier, exp_add, normalizedShift, funext_iff, thetaShift_apply, exp_neg,
     fieldEq]
-  grind
+  exact forall₂_congr fun l _ ↦ forall_congr' fun z ↦ by rw [mul_right_comm (cexp _) (cexp (B l z))]
 
 section CanonicalMultiplier
 

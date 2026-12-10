@@ -134,7 +134,7 @@ lemma of_dvd_sub {π : valRingCp p}
       seriesToCp V * expSubst (a • seriesToCp (couplingSum S pr l)) := by
     rw [hV, ← expSubst_add _ (by simp [hG_zero]) (by simp [constantCoeff_couplingSum]), ← smul_add,
       ← map_add, hG, sub_add_cancel]
-  exact ⟨W * V, by grind⟩
+  exact ⟨W * V, by rw [hF, h_exp, map_mul seriesToCp W V, mul_assoc]⟩
 
 /-- Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W`
 integral. If the series `Z_x` are integral without constant term, then `F(ϖ Z)` is an integral

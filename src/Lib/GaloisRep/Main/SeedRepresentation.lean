@@ -263,7 +263,7 @@ lemma New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm {E : Type} [Field E] 
   have h_sq : (2 * QuadField.betaK d - 1) ^ 2 = -(d : 𝓞 (QuadField d)) := QuadField.sqrtNegDInt_sq d
   simp only [star_sub, QuadField.star_betaK, QuadField.sqrtNegDInt, Int.cast_mul, Int.cast_natCast,
     star_mul', star_intCast, star_natCast]
-  grind
+  linear_combination (-2 * (c : 𝓞 (QuadField d))) * h_sq
 
 /-- If `r` satisfies `JumpsRelAt r A OccursIn J` and the Hodge–Tate jumps of `decompRep r A` are
 counted by `k`, then every integer `m` in `J` at the embedding induced by `L.e` lies in
@@ -450,7 +450,7 @@ lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type
       simp [z, Units.ext_iff, starRingEnd_apply]
     calc ψ (y * centralScalar (principalIdele x))
         = ψ (centralScalar (principalIdele x) * y) := congrArg ψ (commute_scalar_GL ..)
-      _ = ξ z (ψ y) := by simp_all
+      _ = ξ z (ψ y) := by rw [hz, hψ_rat z y]
       _ = _ := by simp [z, hξ_centre]
   · -- The norm of a local unit at `w` gives an integral scalar, trivial at the places of `𝔑`.
     obtain ⟨-, -, hw_conj⟩ := hw
@@ -692,7 +692,7 @@ private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [
     simpa [hL_f, π] using (hL _ hw g).symm
   -- `L` intertwines the local actions on `f` and `ψ`, hence the Hecke operators.
   have h_eig : heckeGL π j ψ = t w j • ψ :=
-    calc heckeGL π j ψ = heckeGL π j (L _ hw f) := by simp_all
+    calc heckeGL π j ψ = heckeGL π j (L _ hw f) := by rw [hL_f]
       _ = L _ hw (heckeSplit (rightRegular ℂ (Gf E n) W) w.val.prop j f) :=
         (map_heckeFun _ (isHeckeFunction_basicDoubleCoset j).1 h_equiv).symm
       _ = t w j • ψ := by rw [ht_eig, map_smul, hL_f]
@@ -857,7 +857,7 @@ private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ :
         fixed := fun g ↦ ?_ }
     have h_fix : rightRegular ℂ _ _ (ofSplitPlace hw₁ g.val) f = f := by
       simpa using (mem_sphericalAt_iff hw₁).mp (h_eig _ hw₁ hw₁S hw₁S').left g
-    simp_all
+    exact (hL _ h𝔑_star_w₁ _).trans (by simp only [h_fix, hL_f, MonoidHom.one_apply, one_smul])
   -- `ω` is an algebraic Hecke character, and its base change is unramified at the safe places.
   obtain ⟨hω, h_unr⟩ := centralChar_mem_algHeckeChars_and_charUnramifiedAt h_neat.1 hψ_mem hψ_ne
     hψ_cen hξ_centre

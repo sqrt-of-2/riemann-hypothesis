@@ -373,7 +373,7 @@ variable {A : Type*} [CommRing A] (R : Subring A) {l m : Type*} {n : Type*} (M N
 /-- The R-module R^n of vectors in A^n with all entries in R. -/
 def intVectors (n : Type*) : Submodule R (n → A) where
   carrier := {v : n → A | ∀ i : n, v i ∈ R}
-  add_mem' ha hb i := add_mem (ha i) (hb i)
+  add_mem' := by aesop
   zero_mem' := by simp
   smul_mem' := by simp_all [mul_mem, R.smul_def]
 
@@ -960,7 +960,7 @@ lemma New.exists_mulVec_eq_of_annihilator {F ι α : Type*} [Field F] [Fintype �
   replace huv : P' *ᵥ u - P *ᵥ v = P *ᵥ X - P' *ᵥ Y := by simpa [sub_eq_add_neg] using huv
   refine ⟨v + X, u + Y, ?_, fun b hb ↦ by simp [hv_zero b hb], fun b hb ↦ by simp [hu_zero b hb]⟩
   simp only [mulVec_add]
-  grind
+  linear_combination -huv
 
 end ClimbStep
 

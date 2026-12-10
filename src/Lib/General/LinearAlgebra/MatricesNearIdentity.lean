@@ -97,7 +97,7 @@ lemma frobenius_norm_mul_of_unitary (hX : Xᴴ * X = 1) (Y : Matrix n n ℂ) : �
 
 /-- If `‖X‖ < 1`, then the determinant of `1 + X` is nonzero. -/
 lemma det_one_add_ne_zero (hX : ‖X‖ < 1) : (1 + X).det ≠ 0 := by
-  have h_unit : IsUnit (1 - -X) := isUnit_one_sub_of_norm_lt_one (by simp_all)
+  have h_unit : IsUnit (1 - -X) := isUnit_one_sub_of_norm_lt_one (by rwa [norm_neg])
   simpa [isUnit_iff_isUnit_det] using h_unit
 
 /-- If `‖X‖ < 1`, then `(1 + X)⁻¹` is a right inverse of `1 + X`. -/
@@ -296,11 +296,11 @@ lemma pos_of_mem_spectrum_add_star (h_near : ‖X - 1‖ < 1) {x : ℝ}
     have h := (spectrum.add_mem_iff (r := x - 2) (s := 2) (a := X + star X)).mp (by grind)
     convert h using 2
     simp only [← one_add_one_eq_two, map_add, map_one, star_sub, star_one]
-    grind
+    abel
   have hnorm := spectrum.norm_le_norm_of_mem hshift
   have hlt : ‖(X - 1) + star (X - 1)‖ < 2 := (norm_add_le ..).trans_lt (by rw [norm_star]; linarith)
   rw [Real.norm_eq_abs] at hnorm
-  grind
+  linarith [neg_le_abs (x - 2)]
 
 /-- A matrix `X` at Hilbert–Schmidt distance less than `1` from the identity is accretive, that is,
 `X + Xᴴ` is positive definite. -/

@@ -291,7 +291,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     have h_row (r : Fin N) (hr : r ≠ m) : reduceParahoric m ⟨k.val, hk_mem⟩ m r = 0 := by
       have h_val : v (k.val m r) < 1 := by grind
       simpa [reduceParahoric] using h_val
-    simpa [Y] using apply_sum_colVector hx ⟨k.val, hk_mem⟩ {m} m (by grind)
+    simpa [Y] using apply_sum_colVector hx ⟨k.val, hk_mem⟩ {m} m (by simpa using h_row)
   · -- `Y ∅` is fixed by `P`, so the mean over `P` does not change it.
     have fixed : Y ∅ ∈ levelSpace ρ.ρ (blockParahoric (min m)) :=
       mem_levelSpace.mpr fun k ↦ by simpa [Y] using apply_sum_colVector hx k ∅ m (by simp)
@@ -302,7 +302,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     have h_row (r : Fin N) (hr : r ≠ m) : reduceParahoric m s i r = 0 := by
       simp [s, reduceParahoric, hr.symm]
     have swap_Y : ρ (permGL (swap m i)) (Y {m}) = Y {i} := by
-      simpa [Y, s] using apply_sum_colVector hx s {m} i (by grind)
+      simpa [Y, s] using apply_sum_colVector hx s {m} i (by simpa using h_row)
     have indices : ({j | m ≤ j ∧ {i} ⊆ Iic j} : Finset (Fin N)) = Ici i := by grind
     rw [swap_Y, φ_Y, indices, ← sum_Ioi_add_eq_sum_Ici, mul_sum]
     -- For `j > i` the set `{j, i}` has two elements, which gives one more factor `1 - q⁻¹`.

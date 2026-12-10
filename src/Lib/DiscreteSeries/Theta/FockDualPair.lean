@@ -498,8 +498,8 @@ theorem FockDualPair.IsMatchedPair.swap {l' : HCParam ε'} {l : HCParam ε} {r :
   -- Both the sign of the variable and the centred parameter change sign.
   have h_sign : (T.swap.varSign (c, r) : ℤ) = -T.varSign (r, c) := by
     simp [pairSign, mul_right_comm]
-  have h_neg : T.swap.centeredParam l' c = -T.centeredParam l r := by simp_all
-  exact ⟨by assumption, by rwa [abs_sub_comm, h_sign, h_neg, neg_mul_neg]⟩
+  have h_neg : T.swap.centeredParam l' c = -T.centeredParam l r := by rw [h_param, neg_neg]
+  exact ⟨by rwa [T.swap_swap], by rwa [abs_sub_comm, h_sign, h_neg, neg_mul_neg]⟩
 
 /-- The matching of parameters is symmetric: if `l` and `l'` match for `T`, then `l'` and `l` match
 for `T.swap`, the data with rows and columns exchanged and the sign `σ` negated. -/
@@ -559,7 +559,7 @@ theorem oscRows_E_eq_polarization_sub {a b : R} {P : MvPolynomial ι ℂ} (hab :
 
 /-- The inner product `⟪P, Q⟫ = fockPairing (conj P) Q` on polynomials, the Fischer inner product,
 makes them a normed group. -/
-scoped instance fischerNormedAddCommGroup : NormedAddCommGroup (MvPolynomial ι ℂ) :=
+scoped instance : NormedAddCommGroup (MvPolynomial ι ℂ) :=
   Core.toNormedAddCommGroup
     (cd :=
       ⟨⟨⟨(fockPairing ℂ <| MvPolynomial.map (starRingEnd ℂ) ·)⟩,
@@ -578,7 +578,7 @@ scoped instance fischerNormedAddCommGroup : NormedAddCommGroup (MvPolynomial ι 
 
 /-- The Fischer inner product `⟪P, Q⟫ = fockPairing (conj P) Q` makes the complex polynomials an
 inner product space. -/
-scoped instance fischerInnerProductSpace : InnerProductSpace ℂ (MvPolynomial ι ℂ) := .ofCore _
+scoped instance : InnerProductSpace ℂ (MvPolynomial ι ℂ) := .ofCore _
 
 /-- For the Fischer inner product on complex polynomials, multiplication by `X b` is adjoint to the
 partial derivative `pderiv b`, on either side of the inner product. -/
@@ -603,7 +603,7 @@ instance {j : ℤ} : Module.Finite ℂ (polyDegreeLE (ι := ι) j) :=
 theorem X_mul_mem_polyDegreeLE {c : ι} {k m : ℤ} {Q : MvPolynomial ι ℂ} (hQ : Q ∈ polyDegreeLE k)
     (h_le : k + 1 ≤ m) : X c * Q ∈ polyDegreeLE m := by
   simp_all [polyDegreeLE, mem_restrictSupport_iff, Set.subset_def]
-  grind
+  grind [Finsupp.degree_single]
 
 /-- A partial derivative lowers the bound on the degree by one. -/
 theorem pderiv_mem_polyDegreeLE {c : ι} {k m : ℤ} {Q : MvPolynomial ι ℂ} (hQ : Q ∈ polyDegreeLE k)
@@ -710,7 +710,7 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
   rw [← inner_self_eq_zero (𝕜 := ℂ)]
   calc ⟪Q, Q⟫_ℂ
       = ⟪Q, ∑ c with T.varSign (a, c) = -1,
-          glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P⟫_ℂ := by simp_all
+          glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c)) P⟫_ℂ := by rw [← hQ_sum]
     _ = ∑ c, -⟪A c, P⟫_ℂ := by rw [inner_sum, sum_filter, sum_congr rfl fun c _ ↦ h_term c]
     _ = 0 := by
         rw [sum_neg_distrib, ← sum_inner, hP_perp _ ⟨sum_mem fun c _ ↦ hA_deg c, hA_sum⟩, neg_zero]

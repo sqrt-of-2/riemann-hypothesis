@@ -391,7 +391,7 @@ lemma genIndex_star [hR : IsAdelic R] (a : A) : genIndex (star a) = genIndex a :
   have h_map (b : Aˣ) : σ • star b • L = b • L := AddSubgroup.ext fun x ↦ by
     simpa [L, σ, mem_smul_pointwise_iff_exists, Units.smul_def] using
       ⟨fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, h⟩,
-        fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, by simp_all⟩⟩
+        fun ⟨r, hr, h⟩ ↦ ⟨star r, hR.star_mem hr, by rwa [star_star]⟩⟩
   simp only [← coe_star, genIndex_eq_relIndex_div L hR.isOpen_isCompact.1 hR.isOpen_isCompact.2]
   rw [← relIndex_pointwise_smul σ (star a • L), ← relIndex_pointwise_smul σ L, h_map,
     show σ • L = L by simpa using h_map 1]

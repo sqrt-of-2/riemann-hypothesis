@@ -201,7 +201,7 @@ lemma rankInner_labelChar_mul_constOne (h_eval_one : c.eval 1 ≠ 0) (A : Hall k
       skew P.natDegree (greenTau T P) A * constOne := by
     rw [skew_mul isCuspidal_greenTau hP_irred.natDegree_pos.ne',
       (rankInner_greenTau hP_irred hP_coeff hP_monic).right hP_one, mul_zero, add_zero]
-  simp_all
+  rw [h_skew_mul_constOne, ih hc_one]
 
 open scoped Classical in
 /-- Orthonormality: let T : K → ℂ be an injective multiplicative character of an algebraically
@@ -373,7 +373,7 @@ lemma labelIdem_orthogonal : OrthogonalIdempotents (labelIdem (k := k) n) := by
     have hzero := rankInner_labelChar (faithfulChar k) hc d hd
     rw [ite_eq_right hcd] at hzero
     rw [← classInner_evalGL, ← hV, ← hW, ← he, hV, hnorm] at hzero
-    simp_all
+    exact one_ne_zero hzero
   rw [ite_eq_right hcd, labelIdem_eq_primitiveCentralIdempotent c hc V hV,
     labelIdem_eq_primitiveCentralIdempotent d hd W hW,
     TauCeti.Representation.primitiveCentralIdempotent_mul_primitiveCentralIdempotent,

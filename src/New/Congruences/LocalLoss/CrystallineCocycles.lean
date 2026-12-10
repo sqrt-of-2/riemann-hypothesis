@@ -220,7 +220,7 @@ lemma New.Selmer.two_mul_lt_mul_crystallineLoss_succ (h b : ℕ) :
     le_crystallineLoss_of_pow_dvd ((pow_multiplicity_dvd ℓ _).mul_right _)
   have h_div : 2 * b / ℓ ≤ multiplicity ℓ (2 * b)! := by
     rw [← multiplicity_mul_div_factorial, multiplicity_factorial_mul]
-    simp
+    exact Nat.le_add_left _ _
   calc 2 * b < ℓ * (2 * b / ℓ + 1) := lt_mul_div_succ _ hp.out.pos
     _ ≤ ℓ * (crystallineLoss h b ℓ + 1) := by grw [h_div, h_val]
 
@@ -333,7 +333,7 @@ lemma New.Selmer.fitsWindows_letterJumps {k : KummerChart Γ} {ζ : k.LetterRoot
       (if T (theta (k.letterTeich i)) then b + δ else G + δ) W (k.letterJumps ζ U i) := by
   intro u hu
   obtain rfl | hu := mem_insert.1 hu
-  · grind
+  · exact .inl ⟨by omega, by omega⟩
   obtain ⟨g, h_letter, hu_g⟩ :
       ∃ g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ], g ζ = theta (k.letterTeich i) ∧ u ∈ U g := by
     simpa using mem_biUnion.1 hu
@@ -422,9 +422,9 @@ lemma New.Selmer.LettersReadThick.hasCupExponent_of_le
       (∀ i i' : k.Letter, s (theta (k.letterTeich i)) = s (theta (k.letterTeich i'))) ∧
         8 * k.e ≤ ℓ ^ (ℓ.log (h ^ 3) + 1) := by
     obtain ⟨h_un, h_seven⟩ | ⟨-, h_same⟩ := h_chart.isUnramified_or_sign_eq
-    · simp_all
-    · grind
-  have h_gaps : 1 ≤ ℓ.log (h ^ 3) := Nat.log_pos hp.out.one_lt (by lia)
+    · exact .inl ⟨h_un, h_seven, h_far⟩
+    · exact .inr ⟨fun i i' ↦ h_same _ _, h_pow.trans' (by omega)⟩
+  have h_gaps : 1 ≤ ℓ.log (h ^ 3) := Nat.log_pos hp.out.one_lt (by omega)
   have h_sparse (i : k.Letter) : ∀ a ∈ Icc 1 (ℓ.log (h ^ 3)), ∀ a' ∈ Icc 1 (ℓ.log (h ^ 3)),
       T (theta (k.letterTeich i)) → T (theta (k.letterTeich ((k.letterFrob ^ a) i))) →
         ¬T (theta (k.letterTeich ((k.letterFrob ^ (a + a')) i))) := by
@@ -435,7 +435,7 @@ lemma New.Selmer.LettersReadThick.hasCupExponent_of_le
   have h_exp := k.hasCupExponent_sparse_thick ζ h_open (by lia) hL hU hU' (by lia)
     h_gaps h_sparse h_sign h_depth (h_sizes.differentBound_mul_add_log_le he hK)
   have hK_pos : 0 < K := Nat.pos_of_ne_zero fun h0 ↦ by simp [h0] at hK
-  exact h_exp.mono (by grind)
+  exact h_exp.mono (by nlinarith only [Nat.mul_le_mul_left K h_gaps, hK_pos])
 
 /-- The exponent for large primes `ℓ > Q` and large loss `v ≥ h³`. Let `Γ → G_ℓ` be an open
 embedding and `ℓ ≥ 7`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,

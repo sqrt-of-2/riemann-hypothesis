@@ -381,7 +381,7 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
         (2 ^ (𝔰.k * numInfPlaces E) *
           (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
       grw [pairingBoundConst_le_mul]
-      grind
+      exact le_of_eq (by ring)
     _ ≤ 2 * S.tailScale ^ 2 * S.unipotentCovolume ^ 2 * S.mainSecondMoment := by
       grw [two_pow_mul_pairCountScale_mul_le, IsAdmissible.scaledSiegelConst_le, h_small]
       exact le_of_eq (by field)

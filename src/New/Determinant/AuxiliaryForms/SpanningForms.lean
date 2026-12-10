@@ -181,7 +181,7 @@ lemma norm_mul_det_flipScalar_zpow_le_one {ϑ : D.MFoldTwist} {p : ℕ} [Fact p.
         f u.val
       rw [Matrix.det_unique, Matrix.map_apply]
       congr 1
-    simp_all
+    rw [map_inv, map_pow, map_inv, map_pow, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, h1]
   have hnorm (c : 𝔸f D.E) (v : unitary (𝔸f D.E))
       (hc : c = ((ϑ.normQ * (D.M ^ D.natB * D.q₁) : ℕ) : 𝔸f D.E) * v.val) :
       ‖((D.M ^ D.natB * D.q₁ : ℕ) : ℂ_[p]) * f v.val‖ = ‖f c‖ := by
@@ -434,7 +434,7 @@ private lemma lastPathPeriod_const_le :
           gcongr with j hj
           exact D.card_stdClasses_lastPathLevel_le z
             (Nat.le_of_lt_succ ((mem_range.1 hj).trans_le hk))
-      _ = G ^ k := by simp
+      _ = G ^ k := by rw [prod_const, card_range]
   have hn_le :
       ((L * ∏ z : Bool, ∏ j ∈ range (D.m + (!z).toNat),
           Nat.card (StdClasses (lastPathLevel (1 : D.MFoldTwist) z j)) : ℕ) : ℝ) ≤

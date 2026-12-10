@@ -79,7 +79,7 @@ lemma New.hasStrictFDerivAt_chart_add {G V : Type*} [AddZeroClass G] [NormedAddC
       (fderiv ℂ (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) 0).comp i = ContinuousLinearMap.id ℂ V := by
     have h_eq_id : (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) ∘ i =ᶠ[𝓝 0] id := by
       filter_upwards [h_right] with w hw
-      simp_all
+      simpa [hi] using hw
     have h_deriv : HasFDerivAt (fun p : V × V ↦ φ (ψ p.1 + ψ p.2))
         (fderiv ℂ (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) 0) (i 0) := by
       simpa using h_add.differentiableAt.hasFDerivAt
@@ -168,7 +168,7 @@ private lemma tendsto_norm_natCast_hyperfilter :
 private lemma eventually_natCast_smul_inv_smul {V : Type*} [MulAction ℝ V] (v : V) :
     (fun n : ℕ ↦ (n : ℝ) • ((n : ℝ)⁻¹ • v)) =ᶠ[hyperfilter ℕ] fun _ ↦ v := by
   filter_upwards [(eventually_ne_atTop 0).filter_mono Nat.hyperfilter_le_atTop] with n hn
-  simp_all
+  exact smul_inv_smul₀ (Nat.cast_ne_zero.mpr hn) v
 
 namespace New
 
@@ -208,7 +208,7 @@ private lemma isExpLimit_add [IsTopologicalAddGroup G] (h0 : φ 0 = 0) (ψ_zero 
       (hasFDerivWithinAt_univ.mpr (add_deriv.hasFDerivAt.restrictScalars ℝ)).lim bc_zero univ_mem
         (hb.prodMk_nhds hc)
   · filter_upwards [bc_zero add_mem_C] with n hn
-    simp_all
+    rw [hC_inv _ hn, smul_add]
 
 /-- The main estimate. Let `C` be a closed set containing `0` on which `ψ` inverts `φ` and `φ` is
 continuous, with `φ 0 = 0`, addition read in the chart staying in `C` near `0` and having
@@ -227,7 +227,7 @@ private lemma eventually_norm_sub_le_of_isExpLimit (h0 : φ 0 = 0) {C : Set G}
     exists_chart_nsmul_approx h0 zero_mem hC_inv add_mem_C add_deriv hε
   -- Pass to the limit along the ultrafilter: `C` is closed and `φ` is continuous on it.
   have small : ∀ᶠ v : V in 𝓝 0, (1 + ε) * ‖v‖ < r :=
-    (tendsto_norm_zero.const_mul _).eventually_lt_const (by grind)
+    (tendsto_norm_zero.const_mul _).eventually_lt_const (by simpa using r_pos)
   filter_upwards [small.eventually_nhds] with v hv x ⟨b, hb, hx⟩
   have near : ∀ᶠ n : ℕ in hyperfilter ℕ, (1 + ε) * ‖(n : ℝ) • b n‖ < r := hb.eventually hv
   have x_mem : x ∈ C := C_closed.mem_of_tendsto hx (near.mono fun n hn ↦ (multiples _ n hn).right)
@@ -236,7 +236,7 @@ private lemma eventually_norm_sub_le_of_isExpLimit (h0 : φ 0 = 0) {C : Set G}
   have h_est : ‖φ x - v‖ ≤ ε * ‖v‖ :=
     le_of_tendsto_of_tendsto (hφ_lim.sub hb).norm (hb.norm.const_mul ε)
       (near.mono fun n hn ↦ (multiples _ n hn).left)
-  simp_all
+  exact ⟨hC_inv x x_mem, h_est⟩
 
 omit [TopologicalSpace G] in
 /-- A homomorphism `e : V →+ G` read in the chart is analytic at `0`. Here addition read in the
@@ -360,7 +360,7 @@ lemma exists_lie_exponential [IsTopologicalAddGroup G] [CompactSpace G] (h0 : φ
     refine .of_isLittleO (.of_bound fun ε hε ↦ ?_)
     filter_upwards [isExp_approx hε] with v h_v
     have h_est : ‖φ (e v) - v‖ ≤ ε * ‖v‖ := (h_v (hf v)).right
-    simp_all
+    simpa [h0] using h_est
   have e_analytic : AnalyticAt ℂ (φ ∘ e) 0 :=
     analyticAt_chart_comp_of_hasFDerivAt h0 h_add e e_chart e_deriv
   -- By the inverse function theorem, `e` maps neighbourhoods of `0` onto neighbourhoods of `0`.
@@ -587,7 +587,7 @@ lemma exists_holomorphic_chart (hd : SmoothOfRelativeDimension d A.hom) (x : Com
     simp only [Function.comp_apply, h_inv (hF hy)]
     refine OverMorphism.ext (point_eq_of_ofSection_eq hU h_in hy fun s ↦ ?_)
     obtain ⟨q, rfl⟩ := P.aeval_val_surjective s
-    grind
+    rw [ev_aeval _ h_in, ev_aeval _ hy, h_a]
   · -- Right inverse: `ψ (g z)` has coordinates `g z`, and `c (g z) = z`.
     filter_upwards [hg] with z ⟨hFz, hcz⟩
     simp [(hψ (g z) hFz).2, hcz]
@@ -597,7 +597,7 @@ lemma exists_holomorphic_chart (hd : SmoothOfRelativeDimension d A.hom) (x : Com
     refine ((hE (q := q)).comp hg_an).congr (hg.mono fun z hz ↦ ?_)
     simp [ev_aeval, hψ _ hz.left]
   · -- The coordinates of a holomorphic family are analytic; then use the chain rule.
-    have h_lands : LandsIn (γ' w).left U := by simp_all
+    have h_lands : LandsIn (γ' w).left U := by rwa [hγ]
     have h_an (i : ι) :
         AnalyticAt ℂ (fun z : Q ↦ ofSection (P.val i) (CommRingCat.of ℂ) (γ' z).left) w :=
       (h_hol (isRegularOn_ofSection (P.val i)) h_lands).right
@@ -680,7 +680,7 @@ lemma LineBundle.IsProjEmbedding.compactSpace_complexPoint (hN : N.IsProjEmbeddi
     have hv_coords (c : K) : (((hyperplaneBundle ι).pull Limits.prod.fst).pull
         j).IsHomogeneousCoords (f c).left (c.val : ι → ℂ) := by
       rw [IsHomogeneousCoords.pull_iff, show (f c).left ≫ j = t c from hs c]
-      simp_all
+      exact ht_lifts c
     exact .of_isHomogeneousCoords hN (continuousAt_pi.mp (by fun_prop)) (.of_forall hv_coords)
       fun c ↦ Over.w (f c)
   refine Function.Surjective.compactSpace (f := f) hf fun x ↦ ?_
@@ -713,7 +713,7 @@ private lemma holomorphicAt_of_analyticAt_chart_comp [IsAbelianScheme A]
     (e : (Fin d → ℂ) →+ ComplexPoint A) (he_an : AnalyticAt ℂ (φ ∘ e) 0)
     (he_near : ψ ∘ φ ∘ e =ᶠ[𝓝 0] e) :
     HolomorphicAt (fun z : Fin d → ℂ ↦ (e z).left) 0 := by
-  have hψ_hol_at : HolomorphicAt (fun w ↦ (ψ w).left) ((φ ∘ e) 0) := by simp_all
+  have hψ_hol_at : HolomorphicAt (fun w ↦ (ψ w).left) ((φ ∘ e) 0) := by simpa [hφ0] using hψ_hol
   have h_comp : HolomorphicAt (fun z ↦ (ψ (φ (e z))).left) 0 :=
     .comp (φ := fun w ↦ (ψ w).left) hψ_hol_at he_an
   intro U f hf hU
@@ -724,7 +724,7 @@ private lemma holomorphicAt_of_analyticAt_chart_comp [IsAbelianScheme A]
     h_comp hf hU_comp
   have h_lands_e : ∀ᶠ z in 𝓝 0, LandsIn (e z).left U := by
     filter_upwards [h_in, he_near] with z hz_in hz_eq
-    simp_all
+    rwa [hz_eq] at hz_in
   exact ⟨h_lands_e, h_an.congr (he_near.mono fun z hz ↦ by simp only [hz])⟩
 
 /-- An additive homomorphism `e` into the complex points of an abelian variety `A` whose image has

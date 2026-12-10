@@ -64,7 +64,7 @@ instance {u : Bool} : D.HasLogBound u D.ϱ (D.logX / 2 + (if u then 2 else -4)) 
   have h_mem : (D.ϱ : ℝ) ∈ Set.Icc (D.m / 4 : ℝ) D.m := by
     have h_nat : D.m ≤ 4 * D.ϱ ∧ D.ϱ ≤ D.m := by grind [ten_thousand_le_m]
     simpa [field] using mod_cast h_nat
-  exact .of_mem_Icc (D.m / 4) D.m h_mem (by simp_all)
+  exact .of_mem_Icc (D.m / 4) D.m h_mem (by cases u <;> scale_arith D)
 
 /-- A place w of the modulus Q of ϑ, or the conjugate of one, divides the product `ϑ.normQ` of
 the norms of the places of Q, and divides neither π̄₀π̄₁ (`D.piM`) nor the level N. -/
@@ -597,11 +597,11 @@ lemma isHCParam_paramY : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) :
     simp [paramY, gridParam, h_even]
     by_cases h_head : y + 1 < D.k
     · exact ⟨y, by grind [D.k_le_n D.m], (ite_eq_left h_head).symm⟩
-    · obtain ⟨i, rfl⟩ : ∃ i : ℕ, y = D.k - 1 + i := Nat.exists_eq_add_of_le (by lia)
-      have : i < D.m := by grind
-      exact ⟨D.n i - 1, by grind, (D.sortedParamY_n_sub_one i τ).symm⟩
+    · obtain ⟨i, rfl⟩ : ∃ i : ℕ, y = D.k - 1 + i := Nat.exists_eq_add_of_le (by omega)
+      have hi : i < D.m := by grind [D.r_add_one]
+      exact ⟨D.n i - 1, by grind [D.n_pos i, h_rank i hi], (D.sortedParamY_n_sub_one i τ).symm⟩
   · -- Entry `b` of block `l + 1`.
-    refine ⟨D.n l + b, by grind, ?_⟩
+    refine ⟨D.n l + b, by grind [h_rank l l.isLt], ?_⟩
     rw [D.sortedParamY_block l τ b.isLt]
     simp [paramY, gridParam, h_even, twiceBlockEntry]
     ring
@@ -618,7 +618,7 @@ lemma card_filter_basisNumber {q : D.RowIndex → Prop} [DecidablePred q] (a b :
   have h_lt : ∀ p ∈ Ico a b, p < D.r := fun p hp ↦ (mem_Ico.1 hp).right.trans_le hb
   calc #{x : D.RowIndex | q x}
     _ = #((Ico a b).attachFin h_lt) := card_equiv D.basisNumber (by simp [hq])
-    _ = b - a := by simp
+    _ = b - a := by rw [card_attachFin, card_Ico]
 
 /-- At `τ`, the doubled parameter 2ς = `D.paramW τ` is strictly decreasing in the basis number:
 `D.paramW τ a < D.paramW τ b` exactly when `D.basisNumber b < D.basisNumber a`. -/
@@ -675,7 +675,7 @@ lemma sum_Ioo_posRank_columnCount_descentPair (ϑ : D.TameChar) (τ : D.Φ) (j :
           (D.descentPair ϑ j).colsMinus τ (D.r + D.t - i) := by
       refine sum_subset_zero_on_sdiff (by grind) (fun i hi ↦ ?_) fun i hi ↦ ?_
       · -- For `i ≤ D.posRank j` the count `colsMinus` vanishes at height `r + t - i`.
-        exact D.colsMinus_descentPair_eq_zero ϑ τ j (by grind)
+        exact D.colsMinus_descentPair_eq_zero ϑ τ j (by grind [D.t_odd.pos])
       · -- For `D.posRank j < i` the count `colsPlus` vanishes at height `i`.
         rw [DescentPair.columnCount, mixedWeight, h_card,
           D.colsPlus_descentPair_eq_zero ϑ τ j (mem_Ioo.1 hi).1, zero_add]
@@ -804,11 +804,11 @@ lemma isParam_paramW (τ : D.Φ) (j : D.LiftIndex) :
         D.targetParameter_add_liftWeight_gap j τ (D.basisNumber x)
       rw [CentreSystem.CountsFor, descentCentres_centre,
         ite_eq_right (by simp [descentCentres, gridCentres]), paramW]
-      grind
+      split_ifs at h_far <;> omega
     rw [h_lowering, add_zero, one_mul, signsW,
       CentreSystem.sign_eq_ite_sign_insert (mem_singleton_self _) (notMem_empty _),
         sign_descentCentres]
-    simp_all
+    exact if_congr h_counts.symm rfl rfl
 
 /-- For p < r + t: entry p of the doubled parameter `hcParameter` of `D.descentPair ϑ j` at τ, in
 decreasing order, lowered by 2u − 1 for u = m − j + w_j − (r − 1)/2. With a = `D.posRank j` and
@@ -823,7 +823,7 @@ lemma hcParameter_descentPair_sub (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex
         2 * -(D.liftWeight j τ : ℤ) + D.t - 1 - 2 * (p - D.posRank j : ℕ)
       else 2 * D.targetParameter τ (p - D.t) := by
   rw [D.hcParameter_descentPair ϑ τ j (hp.trans_eq D.card_rowIndex_sum_fin.symm)]
-  grind
+  grind [D.r_add_one, D.r_odd, D.t_odd]
 
 /-- Adding one to the shifted parameter on `V_j` gives exactly the entries of the stem and the
 inserted block of `D.descentCentres τ j`. -/
@@ -938,7 +938,7 @@ lemma fitsParams_descentPair (ϑ : D.TameChar) (j : D.LiftIndex) :
   · -- There are `m - j` vectors of sign -1; above that height `ς_(r-i)` is at least
     -- `-w_j - (t - 1) / 2`.
     have h_above : D.m - j < i := (D.negCount_signsW j).symm.trans_lt hi
-    exact D.colsMinus_descentPair_eq_zero ϑ τ j (by grind)
+    exact D.colsMinus_descentPair_eq_zero ϑ τ j (by grind [j.prop, D.r_add_one, D.k_pos])
 
 end Parameters
 

@@ -281,12 +281,12 @@ private lemma existsUnique_isFixedPair (h_neat : IsNeat n 𝔑)
     (hzP : ∀ j : Fin ν, p.markedPoint j ∈ solutionLattice p.frame z (α j)) :
     ∃! t : GL n E × n,
       IsFixedPair b α p t ∧ (invAutInFrame t.fst p.frame : GL n (𝔸f E) ⧸ levelGU n 𝔑) = γ := by
-  have h_ne : heckeCosetFn b (invAutInFrame z p.frame) ≠ 0 := by simp_all
+  have h_ne : heckeCosetFn b (invAutInFrame z p.frame) ≠ 0 := by rwa [hzγ]
   -- By regularity, the reflection of `p` is the reflection of `z` marked by exactly one `μ`.
   obtain ⟨μ, hμ⟩ : ∃ μ : n, ∀ j : n, p.reflection = markedReflection z j ↔ μ = j := by
     obtain ⟨μ, -, hμ⟩ := (isReflection_markedReflection_and_exists_eq_iff (h_reg h_ne)).right _
       p.isReflection hzℓ
-    simp_all
+    exact ⟨μ, hμ⟩
   refine ⟨(z, μ), ⟨⟨h_ne, (hμ μ).mpr rfl, hzP⟩, hzγ⟩, ?_⟩
   rintro ⟨z', μ'⟩ ⟨ht, htγ⟩
   -- `z * z'⁻¹` fixes the frame modulo the level and the reflection, so it is `1` by neatness.
@@ -520,7 +520,7 @@ lemma Model.isNullHecke_of_isNullFamily [Nonempty n] (h_neat : IsNeat n 𝔑) {h
       c ∈ (fun s ↦ tripleClass 𝔑 (q s.snd.down).frame (r s)) '' S := by
     obtain ⟨p, h_fixed, h_cl_p⟩ := exists_isFixedPair_of_countTerm_ne_zero h_reg α hc
     obtain ⟨s, ⟨hs, h_cl⟩, -⟩ := (h_bij h_fixed).surjOn ⟨(0, 1), rfl⟩
-    grind
+    exact ⟨s, hs, h_cl.trans h_cl_p⟩
   refine ⟨(S_finite.image _).subset (support_subset _), ?_⟩
   -- Sum over the fibres (`finsum_image_eq_zero_of_fibers`): the term of a class divided by the
   -- size of its fibre is the local term of the coincidence divided by `|X.deckGroup i|`.

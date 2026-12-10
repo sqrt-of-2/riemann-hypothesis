@@ -50,7 +50,7 @@ lemma log_pow_div_pow_sub_one_le : log (D.N ^ D.k / (D.N ^ D.k - 1)) ≤ (2 / D.
   have pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
     sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
   calc _ ≤ (D.N ^ D.k : ℝ) / (D.N ^ D.k - 1) - 1 := log_le_sub_one_of_pos (by positivity)
-    _ = 1 / (D.N ^ D.k - 1) := by grind
+    _ = 1 / (D.N ^ D.k - 1) := by field
     _ ≤ 2 / D.N := by
       field_simp
       norm_cast

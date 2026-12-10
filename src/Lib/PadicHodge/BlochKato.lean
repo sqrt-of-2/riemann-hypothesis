@@ -128,8 +128,8 @@ lemma apply_mul [Free ℤ_[p] T] (hc : c ∈ crysCocycles ρ) :
     _ = (tensorAction Bmax (toGp g) (ρ g) y - y) +
           tensorAction Bmax (toGp g) (ρ g) (tensorAction Bmax (toGp h) (ρ h) y - y) := by
         rw [map_sub, tensorAction_tensorAction, ← map_mul, ← map_mul]
-        simp
-    _ = 1 ⊗ₜ c g + tensorAction Bmax (toGp g) (ρ g) (1 ⊗ₜ c h) := by simp_all
+        abel
+    _ = 1 ⊗ₜ c g + tensorAction Bmax (toGp g) (ρ g) (1 ⊗ₜ c h) := by rw [hy g, hy h]
     _ = 1 ⊗ₜ (c g + ρ g (c h)) := by simp [tensorAction, tmul_add]
 
 /-- Saturation of Z_f(T) = `crysCocycles ρ`, the maps c : Γ → T that become coboundaries in Bmax ⊗ T
@@ -144,7 +144,7 @@ lemma mem_of_smul_mem {a : ℤ_[p]} (ha : a ≠ 0) : a • c ∈ crysCocycles ρ
       = algebraMap ℚ_[p] Bmax (a : ℚ_[p])⁻¹ • (1 ⊗ₜ[ℤ_[p]] (a • c) g) := by
         simp [← algebraMap_smul ℚ_[p] a, ha]
     _ = algebraMap ℚ_[p] Bmax (a : ℚ_[p])⁻¹ • (tensorAction Bmax (toGp g) (ρ g) y - y) := by
-        simp_all
+        rw [hy g]
     _ = tensorAction Bmax (toGp g) (ρ g) (algebraMap ℚ_[p] Bmax (a : ℚ_[p])⁻¹ • y) -
           algebraMap ℚ_[p] Bmax (a : ℚ_[p])⁻¹ • y := by
         rw [tensorAction_smul, smul_algebraMap, smul_sub]
@@ -294,7 +294,7 @@ lemma IsPotentiallyCrystalline.exists_hodge_basis {ι : Type*} [Fintype ι] [Dec
       exact funext ((MulSemiringAction.toRingHom (Gp p) BdR (toGp g)).map_mulVec _ b)
     change (repMatrix ρ e g).map (↑) *ᵥ (toGp g • (hodgeMatrix W k *ᵥ b)) =
       hodgeMatrix W k *ᵥ (toGp g • b)
-    simp_all
+    rw [h_smul_mulVec, mulVec_mulVec, h_inv g]
   refine ⟨k, L.symm, h_jumps, ?_, ?_, hW.unit, h_inv⟩
   · -- Clause (b): it suffices to test on the vectors `L b`.
     exact fun g ↦ L.surjective.forall.mpr fun b ↦ by
@@ -472,7 +472,7 @@ variable (h : IsPotentiallyCrystalline ρ) {S : Type} [CommRing S] {V : Discrete
 `Period.dual_reduction_equivariant` (`CrystallineDuality.lean`) and `CupProductBound.lean`. -/
 lemma nsmul_zmodPowToUnits (x : QuotSpan ((p : ℤ_[p]) ^ m)) : p ^ m • zmodPowToUnits m x = 0 := by
   rw [← map_nsmul, Selmer.nsmul_quot_eq_zero, map_zero]
-  simp
+  exact dvd_rfl
 
 include hj h
 
@@ -528,7 +528,7 @@ lemma IsPotentiallyCrystalline.ker_reducedCocycle :
   constructor
   · rintro ⟨b, hb⟩
     have h_smul_eq : (p ^ m : ℤ_[p]) • b = c := funext hb
-    have h_smul_mem : (p ^ m : ℤ_[p]) • b ∈ crysCocycles ρ := by simp_all
+    have h_smul_mem : (p ^ m : ℤ_[p]) • b ∈ crysCocycles ρ := by rwa [h_smul_eq]
     have h_ne : (p ^ m : ℤ_[p]) ≠ 0 := NeZero.out
     exact ⟨b, mem_of_smul_mem h_ne h_smul_mem, hb⟩
   · exact fun ⟨b, _, hb⟩ ↦ ⟨b, hb⟩
@@ -1041,13 +1041,13 @@ lemma IsPotentiallyCrystalline.exists_coboundary_eq_smul (h : IsPotentiallyCryst
     have h_jump : ∃ _ : Unit, jump (overZp ρ) (ofId ℤ_[p] ℂ_[p]) 0 ≠ 0 :=
       exists_jump_of_jointly_injective (fun _ ↦ h) (ρ := 1) (γ := ofId ..) (u := 0)
         (fun () ↦ toSpanSingleton _ _ x) ?_ ?_ ?_
-    · grind
+    · exact h_jump.elim fun _ h_jump_zero ↦ (h_pos 0 h_jump_zero).false
     · -- `x` is invariant, so `a ↦ a • x` is equivariant from the trivial representation
       intro () g a
       have hx_fix : overZp ρ g x = x := sub_eq_zero.mp (congrFun (congrArg Subtype.val hx) g)
       simp_all
     · -- `T` is torsion free and `x ≠ 0`
-      simp_all
+      exact fun a ha ↦ (smul_eq_zero.mp (ha ())).resolve_right hx_ne
     · -- the trivial representation has the jump `0`
       simp [hasJumps_of_cyclotomicGp_zpow 0 ..]
   have h_quot : finrank ℤ_[p] (crysCocycles (overZp ρ) ⧸ d.range) = 0 := by

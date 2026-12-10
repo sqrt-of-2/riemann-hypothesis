@@ -196,7 +196,7 @@ variable {ρ}
 given), the additive map `f ↦ u ∘ f ∘ φ` from continuous 1-cocycles of `ρ` to those of `ρ'`. -/
 abbrev pairMapZ1 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) :
     Z1 ρ →+ Z1 ρ' where
-  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by simp_all)⟩
+  toFun f := ⟨fun g ↦ u (f.val (φ.toMonoidHom g)), f.property.imp (by continuity) (by aesop)⟩
   map_zero' := by bound
   map_add' := by bound
 
@@ -688,7 +688,7 @@ discrete, with action (gf)(x) = g·f(g⁻¹x). -/
 abbrev funModule : DiscreteModule R Γ :=
   of
     { toFun g := LinearMap.pi fun x : Γ ⧸ U ↦ A.ρ g ∘ₗ LinearMap.proj (g⁻¹ • x)
-      map_one' := by ext; simp
+      map_one' := by aesop
       map_mul' := by aesop (add simp mul_smul) }
 
 /-- The Γ-equivariant linear map from A to A-valued functions on Γ/U sending m to the constant

@@ -136,7 +136,7 @@ lemma sign_eq_ite_sign_insert (hc : c ∈ X.centres) (hcB : c ∉ B) :
   rw [sign, sign, h_missing, filter_insert]
   split_ifs
   · rw [card_insert_of_notMem (by simp), pow_succ, mul_neg_one]
-  · simp
+  · rfl
 
 namespace IsSeparated
 
@@ -287,7 +287,7 @@ lemma IsParam.image_eq_union_and_sign_ne_iff (hl : X.IsParam B σ l)
   refine ⟨?_, fun x r h_eq ↦ ?_⟩
   · rw [hl.image_eq, hl'.image_eq, rank_insert hcB, Nat.add_sub_cancel_left, entries_insert, block]
   · rw [hl.sign_eq, hl'.sign_eq, ← h_eq, sign_eq_ite_sign_insert hc hcB]
-    simp
+    split_ifs with h_counts <;> simp [h_counts]
 
 /-- Let X be separated with bound h (`IsSeparated h`), B ⊆ `X.centres`, c a centre outside B with
 `X.isUp c = false`, B' = B ∪ {c}. Let l list 2λ_B and l' list 2λ_B' for one sign σ on spaces of

@@ -299,7 +299,7 @@ lemma exists_map_extClass_comp {S T : ShortComplex (AbFunctor C)} (hS : S.ShortE
   refine ⟨z₁ ≫ β, fun A s w ⟨t, ht, hw⟩ ↦ ?_, ?_⟩
   · obtain rfl : t = z₁.app A s := ConcreteCategory.injective_of_mono_of_preservesPullback _
       (ht.trans (ConcreteCategory.congr_hom (NatTrans.congr_app hz₁ A) s).symm)
-    simp_all
+    exact hw.symm
   · simp [← comp_assoc_of_third_deg_zero,
       ← hS.extClass_naturality hT ⟨z₁, γ, y, hz₁, h_comm.symm⟩, H.push]
 
@@ -641,9 +641,9 @@ lemma isPullback_iff :
   · obtain ⟨z, hv, hq⟩ := (h B).2.2 x w hx
     exact ⟨z, ⟨hq, hv⟩, fun z' ⟨hq', hv'⟩ ↦ (h B).2.1 z' z (hv'.trans hv.symm) (hq'.trans hq.symm)⟩
   · obtain ⟨z, _, huniq⟩ := hu B (q B z₁) (v B z₁) (hc B z₁)
-    simp_all
+    exact (huniq z₁ ⟨rfl, rfl⟩).trans (huniq z₂ ⟨hq.symm, hv.symm⟩).symm
   · obtain ⟨z, ⟨hq, hv⟩, _⟩ := hu B w x hx
-    grind
+    exact ⟨z, hv, hq⟩
 
 /-- The preimage of a subfunctor, with its two natural maps, is a pullback of the inclusion. -/
 lemma isPullback_subfunctor_preimage.{w} {D : Type*} [Category D] {X Z : D ⥤ Type w}

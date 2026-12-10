@@ -420,7 +420,7 @@ private lemma exists_hasHeckePolyAt_scaleRoots_eq {κ' : InfinitePlace E → ℕ
         qPochhammer w.q s (frobValue 1 n w * X) := by
     obtain ⟨-, hF_eigval'⟩ := hasHeckePolynomial_of_heckeSplit hF_spherical ht'
     rw [mul_comm, ← smul_left_inj hF_ne, ← hF_eigval X]
-    simp_all
+    exact (hF_eigval' X).symm
   refine ⟨_, hF_eig, ?_⟩
   -- The constants of `hasHeckePolynomial_formLift` are values of the algebraic characters.
   exact scaleRoots_heckePoly_eq w

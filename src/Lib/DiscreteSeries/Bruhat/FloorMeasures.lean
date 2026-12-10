@@ -136,10 +136,10 @@ lemma heisenbergElem_mem_floorUnipotent : heisenbergElem (T := T) a p ∈ floorU
   refine Subgroup.mem_inf.2 ⟨?_, ?_⟩
   · simp [mem_floorGroup, heisenbergElem, eichlerMap, vecMulVec, Pi.single_apply,
       inclMatrix_val_mulVec, sub_eq_zero, -mulVec_mulVec]
-    grind
+    grind [star_zero]
   · simp [mem_unipotentBelow, heisenbergElem, eichlerMap, vecMulVec, Pi.single_apply,
       inclMatrix_val_mulVec, BesselIndex.level, sub_eq_zero, -mulVec_mulVec]
-    grind
+    grind [star_zero]
 
 variable {a p q}
 
@@ -336,7 +336,7 @@ lemma unipotentBelow_induction {C : ℕ → T.G → Prop} (h_one : C 0 1)
     intro s hs
     have h_eq : s = 1 :=
       eq_one_of_mem_floorGroup_inf ⟨floorGroup_zero.ge (mem_top s), hs⟩ (Or.inl le_rfl)
-    simp_all
+    rwa [h_eq]
   | succ j ih =>
     intro s hs
     -- write `s = γ * ν` with `γ ∈ floorGroup j` and `ν ∈ unipotentBelow j`; then `γ = s * ν⁻¹` lies

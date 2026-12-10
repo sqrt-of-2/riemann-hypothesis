@@ -242,7 +242,7 @@ lemma le_ellVal_one_add_pow_sub_one {ρ : ℚ≥0} (hρ : ρ ≤ 1) {y : intQpBa
     (hy : (ρ : ℝ≥0) ≤ ellVal (y : PadicAlgCl ℓ)) (N : ℕ) :
     (N : ℝ≥0∞) * (ρ : ℝ≥0) ≤ ellVal ((1 + y) ^ ℓ ^ N - 1 : intQpBar ℓ).val :=
   calc (N : ℝ≥0∞) * (ρ : ℝ≥0) ≤ ellVal (∑ i ∈ range (ℓ ^ N), (1 + y) ^ i).val :=
-      le_ellVal_geom_sum hρ (by simp_all) N
+      le_ellVal_geom_sum hρ (by rwa [add_sub_cancel_left]) N
     _ ≤ ellVal ((1 + y) ^ ℓ ^ N - 1).val :=
       dvd_iff_ellVal_le.1 (Dvd.intro _ (geom_sum_mul (1 + y) (ℓ ^ N)))
 
@@ -263,7 +263,7 @@ lemma exists_ellVal_eval_le_gaussVal {ρ : ℚ≥0} (hρ : ρ ≤ 1) {N j : ℕ}
   refine ⟨y, hy, ?_⟩
   calc ellVal (P.eval y).val
       ≤ ellVal ((1 + y) ^ j * P.eval y).val := dvd_iff_ellVal_le.1 (dvd_mul_left _ _)
-    _ = ellVal (R.eval y).val := ellVal_eq_of_lt_ellVal_sub (by simp_all)
+    _ = ellVal (R.eval y).val := ellVal_eq_of_lt_ellVal_sub (by rwa [← AddSubgroupClass.coe_sub])
     _ = gaussVal ρ R := h_generic
 
 end Congruence
@@ -296,7 +296,7 @@ lemma eval_single_groupRingEval_universalChar [Fintype σ] [DecidableEq σ]
   calc MvPolynomial.eval (Pi.single j y) (groupRingEval (universalChar h) a)
       = groupRingEval (fun g ↦ MvPolynomial.eval (Pi.single j y) (universalChar h g)) a :=
         map_groupRingEval (MvPolynomial.aeval (Pi.single j y)).toLinearMap (universalChar h) a
-    _ = groupRingEval (fun g ↦ (lineChar (h j) g).eval y) a := by simp_all
+    _ = groupRingEval (fun g ↦ (lineChar (h j) g).eval y) a := by rw [funext h_line]
     _ = (groupRingEval (lineChar (h j)) a : (intQpBar ℓ)[X]).eval y :=
         (map_groupRingEval (leval y) (lineChar (h j)) a).symm
 
@@ -401,7 +401,7 @@ lemma groupRingEval_element_eq_mul_prod_eulerFactor {ζ : PadicAlgCl ℓ} (hζ :
           (fun v hv ↦ (h_tied.isAuxPrimeDataAt v (mem_of_mem_erase hv)).isFrob)
     _ = groupRingEval ψ (Y.element {P₀}) * ∏ v ∈ J.erase P₀,
           eulerFactor Y.exponents ((Y.twistChar (x v).1.frob : PadicAlgCl ℓ) * ζ) v.q :=
-        congrArg _ (prod_congr rfl fun v hv ↦ by simp_all)
+        congrArg _ (prod_congr rfl fun v hv ↦ by rw [hψ_frob v hv])
 
 open scoped Classical in
 /-- If for each `v ∈ J.erase P₀` the polynomial `R v` evaluates at `ζ - 1` (`ζ ≠ 0`) to
@@ -559,10 +559,10 @@ theorem exists_point_ellVal_universalChar_le {M s₀ : ℕ} {ρ : ℚ≥0} (hM :
     exists_ellVal_eval_le_gaussVal hρ_le h_congr hR_lt
   refine ⟨Pi.single ⟨P₀, h_tied.first_mem⟩ y, fun j ↦ ?_, ?_⟩
   · obtain rfl | hj := eq_or_ne j ⟨P₀, h_tied.first_mem⟩
-    · grind
+    · simpa using hy
     · simp [hj, ellVal_zero]
   · rw [eval_single_groupRingEval_universalChar]
-    grind
+    exact hP.trans hR
 
 end StickelbergerSystem
 

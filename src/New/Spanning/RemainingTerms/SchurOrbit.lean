@@ -83,7 +83,7 @@ lemma frameProducts_eq_of_mem_doubleCoset {δ : S.G E}
   have h_gram : S.frameProducts (u⁻¹⁻¹ * γ * x) =
       (frameMatrix u⁻¹)ᴴ * S.frameProducts γ * frameMatrix x :=
     frameGram_inv_mul_mul hu_bessel hx_bessel
-  simp_all
+  simpa [hu_matrix, hx_matrix] using h_gram
 
 /-- The terms of an orbit lie over the same block `(c, s, c')`: if `γ ∈ S.termsOver c s c'` (its
 translate by the class representatives is integral with residue `s`), then so is every `δ` in the
@@ -304,7 +304,7 @@ lemma frameX₀Part_eichlerShift_inv_mul {p p₀ : S.G E} (hp : S.frameProducts 
     rw [frameX₀Part_unipotentOf_inv_mul, realFrameGram_ratToInf_congr hp₀]
   rw [h_moved, h_base, hq.frameX₀Part_eq, Pi.add_apply, ← of_add_of, Matrix.mul_add,
     conjTranspose_add, Matrix.add_mul]
-  grind
+  abel
 
 /-- Two terms with the same matrix of products differ, in the middle part of the frame, by vectors
 of `X₀`: in the basis of the lattice of `c`, the difference is `S.classCoordX₀ c` times the
@@ -964,7 +964,7 @@ lemma div_tailScale_pow_mul_identitySecondMoment_le_cellRankSecondMoment [S.IsAd
   · grw [← le_self_pow₀ (by bound)
       ((min_eq_right (not_lt.1 h_top)).trans_ne (val_ne_zero_iff.2 hj))]
     rw [show S.tailScale ^ 8 / S.tailScale ^ 32 * S.identitySecondMoment =
-        S.identitySecondMoment / S.tailScale ^ 24 by grind]
+        S.identitySecondMoment / S.tailScale ^ 24 by field_simp]
     gcongr
     lia
 
@@ -975,7 +975,7 @@ lemma b_pow_div_M_sq_le : S.b ^ 13 / (S.M : ℝ) ^ 2 ≤ (S.b ^ 4 * S.M)⁻¹ :=
   have h_pow : S.b ^ 17 ≤ (S.M : ℝ) := (pow_le_pow_right₀ S.one_le_b (by norm_num)).trans S.le_M
   have hM_pos : 0 < (S.M : ℝ) := (pow_pos hb_pos 17).trans_le h_pow
   field_simp
-  simp_all
+  exact h_pow
 
 /-- Let `γ` lie over the block `(c, s, c')` and have cell rank `j ≥ 1`, and let
 `termDiscNorm γ ≤ N ^ f * minorNorm j γ`, so that `maxGauge` equals `minorGauge` at `γ`. Then the

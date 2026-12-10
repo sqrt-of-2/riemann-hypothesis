@@ -186,7 +186,7 @@ lemma mem_framePerp :
     obtain ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, rfl⟩ := Submodule.mem_sup.1 hw
     simp [add_dotProduct, h_one, h_coe]
   simp only [h_split, form_frameImage_coe, orthogonal_frame_iff, mem_isotropicPerp]
-  grind
+  exact and_and_and_comm
 
 /-- For `y` in `(A⁺_γ)^⊥` the link isometry `Υ_γ` sends the `X₀`-part of `y` to the `X₀`-part of
 `γ⁻¹ y`. -/
@@ -342,8 +342,8 @@ lemma finrank_linkedX₀_add_finrank_inf_le (γ γ' : S.G E) :
   have h_sup : finrank E ↥(link γ ⊓ K ⊔ link γ ⊓ link γ') ≤ 𝔰.k + 1 :=
     (Submodule.finrank_mono (sup_le inf_le_left inf_le_left)).trans (finrank_link γ).le
   rw [← Submodule.finrank_sup_add_finrank_inf_eq,
-    show link γ ⊓ K ⊓ (link γ ⊓ link γ') = link γ ⊓ link γ' ⊓ K by grind]
-  lia
+    show link γ ⊓ K ⊓ (link γ ⊓ link γ') = link γ ⊓ link γ' ⊓ K by order]
+  omega
 
 /-- Let the pair `(ζ, 1)` occur at the last index `𝔰.top`: a combination of the frame
 `e_1, …, e_ϱ, z_N` with coefficient `ζ` at `z_N` equals a combination of its image under `γ` with
@@ -371,7 +371,7 @@ lemma HasCellRank.linkedX₀_eq_top {j : Fin (𝔰.ϱ + 2)} (h_rank : S.HasCellR
   -- Here `0 = λ = ζ̄ λ'` with `ζ̄ ≠ 0`, so `λ' = 0`.
   rw [inv_mulVec_z_eq_of_pairOccursAt (h_pairs 𝔰.top hj_le) hy] at hγy_z
   rw [mem_linkedX₀, h_link]
-  grind
+  exact (mul_eq_zero_iff_left (right_ne_zero_of_mul_eq_one hζ)).1 hγy_z
 
 /-- If `gr(γ) = S.termDisc γ` is not zero, then the span `A⁺` of the frame `e_1, …, e_ϱ, z_N` and
 the span `γ A⁺` of its image have the intersection `0`. -/
@@ -550,10 +550,10 @@ lemma CharsAgree.disjoint_flagSpan_coe {j : Fin (𝔰.ϱ + 2)}
   obtain ⟨x', hx', rfl⟩ := mem_flagSpan.1 hw
   obtain ⟨x, hx : frameImage 1 *ᵥ x = frameImage γ *ᵥ x'⟩ := hw'
   by_contra h_ne
-  have hx_ne : x ≠ 0 := fun h ↦ h_ne (by simp_all)
+  have hx_ne : x ≠ 0 := fun h ↦ h_ne (by rw [← hx, h, mulVec_zero])
   obtain ⟨l, hl, -, hx'l : x' l ≠ 0⟩ := h_agree.exists_coords_ne_zero_of_common_vector h_least hx
     hx_ne
-  simp_all
+  exact hx'l (hx' l hl)
 
 /-- Let `gr(γ) = S.termDisc γ` vanish and let `γ` have the cell rank `j`. Then
 `γ A = γ A_{≤j} + I_γ`, where `A = ⟨e_1, …, e_ϱ⟩`, `A_{≤j} = ⟨e_1, …, e_j⟩` and `I_γ = A ∩ γ A`. -/
@@ -598,7 +598,7 @@ theorem hasCellRank_of_add_finrank_eq (hj : j.val + finrank E (commonIsotropic �
   obtain ⟨i, h_rank⟩ := h_agree.exists_hasCellRank h_disc
   have hi : i.val + finrank E (commonIsotropic γ) = 𝔰.ϱ :=
     h_agree.add_finrank_commonIsotropic_eq h_disc h_rank
-  grind
+  rwa [show j = i by omega]
 
 end CharsAgree
 
@@ -678,7 +678,7 @@ theorem charsAgree_mul_mul_iff_of_mem_besselU :
     intro w hw w' hw' h_comm
     have h_conj : a⁻¹ * w * a * δ = δ * (a'⁻¹ * w' * a') :=
       calc a⁻¹ * w * a * δ = a⁻¹ * (w * (a * δ * a'⁻¹)) * a' := by group
-        _ = a⁻¹ * (a * δ * a'⁻¹ * w') * a' := by simp_all
+        _ = a⁻¹ * (a * δ * a'⁻¹ * w') * a' := by rw [h_comm]
         _ = δ * (a'⁻¹ * w' * a') := by group
     rw [← unipotentChar_ratToFin_conj ha hw, ← unipotentChar_ratToFin_conj ha' hw']
     exact hδ _ (mul_mem (mul_mem (inv_mem ha) hw) ha) _ (mul_mem (mul_mem (inv_mem ha') hw') ha')
@@ -702,7 +702,7 @@ lemma isotropicSpan_eq_iff_finrank :
   have h_eq_coe : commonIsotropic γ = isotropicSpan γ :=
     Submodule.eq_of_le_of_finrank_eq (commonIsotropic_le_isotropicSpan_coe γ)
       (h.trans (finrank_isotropicSpan_coe γ).symm)
-  simp_all
+  exact h_eq_one.symm.trans h_eq_coe
 
 variable (S) in
 /-- The set `Γ*` of the rational elements `γ` that have `gr(γ) = S.termDisc γ ≠ 0`, or agree and
@@ -757,7 +757,7 @@ lemma _root_.New.NormOnePairOccursFrom.notMem_remainingTerms
     have h_coe : flagSpan γ 0 ⊔ commonIsotropic γ = isotropicSpan γ :=
       NormOnePairOccursFrom.flagSpan_coe_sup_commonIsotropic (j := 0) h_occurs 𝔰.ϱ.zero_le
     rw [flagSpan_zero, bot_sup_eq] at h_one h_coe
-    simp_all
+    exact h_ne (h_one.symm.trans h_coe)
 
 /-- If `γ` agrees and is not in the set
 `Γ*` of the remaining terms, then a norm-one pair occurs for `γ` from the index `0` on: for one `ζ`

@@ -265,7 +265,7 @@ lemma cellChart_mem_floorGroup {l : ℕ} {c : ℂ} : cellChart 𝔰 l c ∈ floo
   split_ifs with h
   · obtain ⟨rfl, hc⟩ := h
     exact cellBoost_mem_floorGroup (one_le_norm_div_min hc)
-  · simp
+  · exact floorWeyl_mem_floorGroup
 
 /-- The embedding of U(X₀) in G₁ takes its values in the group of the top floor, which fixes the
 basis vectors of all floors below ϱ. -/
@@ -454,7 +454,7 @@ lemma map_orbitPoint_cellLaw_top :
     simp [splitGram, middleGram]
   refine ext_of_lintegral _ fun f hf ↦ ?_
   rw [h_quadric, lintegral_hyperboloidMeasure _ hf]
-  rw [lintegral_map (by grind) (by fun_prop), lintegral_mconv (by fun_prop),
+  rw [lintegral_map (by fun_prop) (by fun_prop), lintegral_mconv (by fun_prop),
     cellLaw, lintegral_map (by fun_prop) (by fun_prop),
     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)]
   simp (disch := fun_prop) only [lintegral_map, Pi.mul_apply]

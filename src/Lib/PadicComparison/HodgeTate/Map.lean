@@ -905,7 +905,7 @@ lemma IsChartCovered.pairRestrictBijective {n : ℕ} {X : CommAlg k ⥤ Type 1}
     refine (existsUnique_congr fun g ↦ and_congr_left ?_).1
       (existsUnique_hom ⟨c, n⟩ D f fun i ↦ (t (a.coordinate i), (ψ (a.coordinate i)).val.snd.snd))
     rintro rfl
-    refine (forall_congr' fun i ↦ ?_).trans ⟨a.lift_unique D.isSquareZero_toGeneric hψ, by simp_all⟩
+    refine (forall_congr' fun i ↦ ?_).trans ⟨a.lift_unique D.isSquareZero_toGeneric hψ, by tauto⟩
     -- compare components; `mulMu` is injective, and `g` acts on `b + e` by `f b + mulMu (g e).1`
     have h_ext : (s ≫ pairAlg.map g) (a.coordinate i) = ψ (a.coordinate i) ↔
         thickeningOver.map g.1 (b i) + mulMu D.test (moduleMap g (single i 1)).1 =

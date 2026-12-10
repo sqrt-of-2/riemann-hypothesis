@@ -178,7 +178,7 @@ lemma exists_jet_mul_prod_X {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeri
     obtain ⟨g, hg_res, hg_jet⟩ := ih
     obtain ⟨B, hB⟩ := hG i
     obtain ⟨g', hg'_deriv, hg'_res⟩ := exists_pderiv_mul_eq_smul hκ hB g
-    refine ⟨g', by grind, fun f ↦ ?_⟩
+    refine ⟨g', by rw [hg'_res, hg_res, prod_cons, mul_comm], fun f ↦ ?_⟩
     rw [prod_cons, ← mul_assoc, hg_jet, jetPairing_mul_X, hg'_deriv, map_smul, card_cons, pow_succ,
       smul_eq_mul, mul_assoc]
 
@@ -237,7 +237,7 @@ lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} 
   have hτ₁ : τ₁ ∈ Φ₀ := by_contra fun h ↦ by simp [h, (one_pos.trans hp).ne'] at h_ne
   obtain ⟨rfl, rfl⟩ : τ₁ = τ ∧ a = e τ :=
     he.eq_of_partner_eq τ hτ τ₁ hτ₁ a h_le ha_odd (congrArg Prod.fst h_pair)
-  simp_all
+  exact hd_eq rfl
 
 /-- Let `Ξ = ∑ l a b • Γ_a ^ p ^ b` be the coupling sum over odd `a`, where `Γ_a` is the sum of all
 `z_τ ^ p ^ a * z_(pr a τ)`, with units `l a 0`, and let `Ξ_τ = ∂Ξ / ∂z_(τ⁺)`, `τ⁺ = pr (e τ) τ`, for

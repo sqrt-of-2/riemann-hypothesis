@@ -78,7 +78,7 @@ omit [Fact N.Prime] in
 places of `P` and `0` elsewhere) fixes it. -/
 lemma idem_mul_residueOverN (y : P → ZMod N) : idem P * residueOverN y = residueOverN y := by
   refine DFunLike.ext _ _ fun w ↦ ?_
-  simp_all
+  by_cases hw : w ∈ P <;> simp [hw]
 
 namespace IsSplitLevel
 
@@ -443,7 +443,7 @@ lemma directDatum_ne_zero_of_mem_mirabolic {g : GL (n ⊕ Unit) (LocProd P)} (hg
   have h_col : (reductionGL k).valᵀ (.inr ()) = lastBasisVector := by
     rwa [Units.smul_def, smul_eq_mulVec, mulVec_single_one] at hk
   rw [directDatum, lastColDatum, liftFn_inclGL, ite_eq_left h_col]
-  simp
+  exact one_ne_zero
 
 /-- Let `g` lie in `mirabolic`, that is, `g` is integral invertible with last column the last basis
 vector modulo `N`. Then its conjugate `D⁻¹ g D` by `D = diagNInv = diag (1, …, 1, N⁻¹)` is an
@@ -463,7 +463,7 @@ lemma exists_inclGL_eq_conj_diagNInv {g : GL (n ⊕ Unit) (LocProd P)} (hg : g �
     exact h_conj (inv_mem hg)
   obtain ⟨k, hk_row, hk⟩ := exists_inclGL_eq
     (f := fun T ↦ if T (.inr ()) = lastBasisVector then 1 else 0) (h_conj hg) h_conj_inv
-  grind
+  exact ⟨k, by simpa using hk_row, hk⟩
 
 /-- Let `g` and `h` lie in `mirabolic`. Then `directDatum`, the indicator of the integral matrices
 whose last column is the last basis vector modulo `N`, is invariant under `T ↦ h⁻¹ T g`. -/
@@ -520,7 +520,7 @@ lemma mirabolic_fix_upOperator
   obtain ⟨k, h_row, hk⟩ := exists_inclGL_eq_conj_diagNInv hg
   have h_last (y : n ⊕ Unit → P → ZMod N) : (reductionGL k • y) (.inr ()) = y (.inr ()) := by
     change (Λ.reductionGL k).val (.inr ()) ⬝ᵥ y = y (.inr ())
-    simp_all
+    rw [h_row, single_one_dotProduct]
   -- Both `k * lastRowColGL y` and `lastRowColGL (k y)` have last column `k y` modulo `N`, so they
   -- differ by an element of `mirabolic`.
   have h_mem (y : n ⊕ Unit → P → ZMod N) (hy : IsUnit (y (.inr ()))) :
@@ -529,7 +529,7 @@ lemma mirabolic_fix_upOperator
     refine mem_mirabolic.2 ⟨(lastRowColGL (reductionGL k • y))⁻¹ * k * lastRowColGL y, ?_, ?_⟩
     · rw [map_mul, map_mul, map_inv, mul_smul, mul_smul, inv_smul_eq_iff,
         lastRowColGL_smul_lastBasisVector hy,
-        lastRowColGL_smul_lastBasisVector (by simp_all)]
+        lastRowColGL_smul_lastBasisVector (by rwa [h_last])]
     · rw [map_mul, map_mul, map_inv, hk, _root_.mul_inv_rev]
       simp only [mul_assoc]
   -- So `g` permutes the terms of the sum that defines `Up`, by `y ↦ k y`.
@@ -539,7 +539,7 @@ lemma mirabolic_fix_upOperator
   rw [toPerm_apply, h_last]
   congr 1
   rw [← π.ρ.inv_apply_eq_iff, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul, ← map_mul]
-  grind
+  exact hφ _ (h_mem y (mem_filter.1 hy).2)
 
 /-- An endomorphism of `π` that commutes with the action of all matrices at `P` commutes with `Up`
 (`upOperator`). -/
@@ -563,7 +563,7 @@ lemma upOperator_mem_ramified (hφ : φ ∈ ramified π) : upOperator π φ ∈ 
 lemma upOperator_pow_mem_ramified (hφ : φ ∈ ramified π) (q : ℕ) :
     (upOperator π ^ q) φ ∈ ramified π := by
   induction q with
-  | zero => simp_all
+  | zero => exact hφ
   | succ q ih => simpa [pow_succ'] using upOperator_mem_ramified ih
 
 end
@@ -706,7 +706,7 @@ lemma mirrorDatum_eq_unitCorner (hφ : φ ∈ ramified π) :
     liftFn_comp_eq_sum_smul _ fun t ↦ if IsUnit t then psiN t else 0]
   refine sum_congr rfl fun t _ ↦ ?_
   split_ifs with ht
-  · simp
+  · rfl
   obtain ⟨w, hw⟩ : ∃ w : P, t w = 0 := by simpa [Pi.isUnit_iff] using ht
   suffices h_zero : L (liftFn fun T ↦ if T (.inr ()) (.inr ()) = t then 1 else 0) φ = 0 by
     simp [h_zero]

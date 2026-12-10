@@ -103,7 +103,7 @@ lemma pow_le_of_submultiplicative {c : ℕ → ℝ} {b : ℝ} (hb : 0 < b) (hc :
   obtain ⟨M, hM⟩ := Filter.eventually_atTop.1
     (hsub.eventually_rpow_lt_of_rpow_lt hc hn.ne' ((hroot hn).2 h))
   obtain ⟨q, hq, h_large_q⟩ := h_large (max M 1)
-  grind
+  exact h_large_q.not_gt ((hroot (by omega : 0 < q)).1 (hM q (by omega)))
 
 variable {p : ℕ} [Fact p.Prime]
 

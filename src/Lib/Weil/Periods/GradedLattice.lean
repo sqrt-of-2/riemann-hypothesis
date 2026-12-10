@@ -173,7 +173,7 @@ private lemma exists_intGL_gram_eq_of_isUnimodular [HasEnoughRootsOfUnity E 5040
   -- agree on the basis vectors satisfying `P`, so Witt's theorem gives an `n` that fixes them.
   classical
   obtain ⟨m, hm, hm_gram⟩ := exists_orthonormal_Ô hG₀_unim
-  have hk_gram : k⁻¹.valᴴ * (k.valᴴ * k.val) * k⁻¹.val = 1 := gram_inv_of_gram_eq (by simp)
+  have hk_gram : k⁻¹.valᴴ * (k.valᴴ * k.val) * k⁻¹.val = 1 := gram_inv_of_gram_eq (by rw [mul_one])
   have hG₀ : m⁻¹.valᴴ * 1 * m⁻¹.val = G₀ := gram_inv_of_gram_eq hm_gram
   let p : {i : ι // P i} → ι := Subtype.val
   obtain ⟨κ, hκ, hκ_col⟩ : ∃ κ ∈ stdLevel E ι,
@@ -190,9 +190,9 @@ private lemma exists_intGL_gram_eq_of_isUnimodular [HasEnoughRootsOfUnity E 5040
     gram_mul_of_gram_eq hk_gram (gram_mul_of_gram_eq hκ_gram hG₀)
   have hn_col (i : ι) {j : ι} (hj : P j) : n.val i j = (1 : Matrix ι ι (𝔸f E)) i j :=
     calc n.val i j = (k⁻¹.val * (κ.val.val * m⁻¹.val.submatrix id p)) i ⟨j, hj⟩ := rfl
-      _ = (k⁻¹.val * k.val.submatrix id p) i ⟨j, hj⟩ := by simp_all
+      _ = (k⁻¹.val * k.val.submatrix id p) i ⟨j, hj⟩ := by rw [hκ_col]
       _ = (k⁻¹.val * k.val) i j := rfl
-      _ = (1 : Matrix ι ι (𝔸f E)) i j := by simp
+      _ = (1 : Matrix ι ι (𝔸f E)) i j := by rw [k.inv_mul]
   exact ⟨n, mul_mem (inv_mem hk) (mul_mem hκ (inv_mem hm)), hn_gram, hn_col⟩
 
 /-- Let `w : ι → ℤ` be weights, and let `G`, `G'`, `G₀`, and `n` be matrices over `𝔸f E` such that

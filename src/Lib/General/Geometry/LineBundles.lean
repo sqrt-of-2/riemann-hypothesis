@@ -108,9 +108,9 @@ open scoped Classical in
 `s` along `t` if `t` lands in `U`, and `0` otherwise. -/
 def PointFn.ofSection : Γ(X, U) →ₙ+* PointFn X where
   toFun s _ t := if h : LandsIn t U then evalSection t h s else 0
-  map_mul' x y := by ext A t; by_cases h : LandsIn t U <;> simp [h]
-  map_zero' := by ext; simp
-  map_add' x y := by ext A t; by_cases h : LandsIn t U <;> simp [h]
+  map_mul' := by aesop
+  map_zero' := by aesop
+  map_add' := by aesop
 
 variable (X ι) in
 /-- A line bundle on X as an open cover U_i with transition functions g_ij regular on U_i ∩ U_j,
@@ -533,7 +533,7 @@ lemma exists_ofSection_glue (p : Y ⟶ X) [Flat p] [Surjective p] [QuasiCompact 
   obtain ⟨tU, htU⟩ := ht.exists_lift
   have value : tU ≫ d = specMap (FreeCommRing.lift ![f a A t]) := by
     rw [← lift_snd t tU htU.symm, assoc, fac,
-      hq a A (Limits.pullback.lift t tU htU.symm) (by simp_all), lift_fst]
+      hq a A (Limits.pullback.lift t tU htU.symm) (by rwa [landsIn_preimage, lift_fst]), lift_fst]
   -- The value of `d^* T` at `tU` is the value of `T` at `tU ≫ d`, which is `f a A t` by `value`.
   rw [← htU, ofSection_topIso_hom, ofSection_appTop, value, ofSection_ΓSpecIso_inv]
   simp
@@ -551,7 +551,7 @@ lemma exists_ofSection :
     ∃ s : Γ(X, U), ∀ (A : CommRingCat) (t : Spec A ⟶ X), LandsIn t U → ofSection s A t = f A t := by
   -- this is descent along the identity of `X`, with the cover of `X` by one open
   simpa using exists_ofSection_glue (𝟙 X) isOpenCover_top (fun _ ↦ f)
-    (fun _ ↦ by simpa [IsRegularOn] using hf) (by simp)
+    (fun _ ↦ by simpa [IsRegularOn] using hf) (by simp +contextual)
 
 /-- If `f` is regular on `U`, its pull-back along `p : Y ⟶ X` is regular on the preimage of `U`. -/
 lemma pull : (f.pull p).IsRegularOn (p ⁻¹ᵁ U) := by aesop_cat
@@ -590,7 +590,7 @@ lemma ext_of_dominant_of_isOpenCover [IsSchemeTheoreticallyDominant p]
       ofSection_appLE p le_rfl s in_U, ofSection_appLE p le_rfl s' in_U,
       hs _ (Y.fromSpecStalk x ≫ p) in_U, hs' _ (Y.fromSpecStalk x ≫ p) in_U]
     exact h a _ _ in_U ha
-  simp_all
+  rw [← hs A t ht, ← hs' A t ht, sections_eq]
 
 /-- Let `p : Y ⟶ X` be quasi-compact and scheme-theoretically dominant, and let `M` be a line
 bundle on `Y`. Functions `f`, `g` regular on `U` agree at the points of `U` if their pull-backs
@@ -759,7 +759,7 @@ lemma IsSection.isFrame_of_eq_mul [Surjective p] {r : κ → PointFn X}
     have hxa : LandsIn (x ≫ p) (L.opens a) := by simpa using ha
     have hxi : LandsIn (x ≫ p) (M.opens i) := by simpa using hx
     rw [landsIn_preimage, landsIn_basicOpen hxi, hc B _ hxi, h_eq i a B x hxi hxa]
-    simp_all
+    exact (u_unit (i, a) B x (by simp [hxi, hxa])).mul (s_unit a B (x ≫ p) hxa)
   have h_le : M.opens i ≤ X.basicOpen c := p.surjective.forall.2 h_preimage
   rw [← hc A t ht]
   exact (landsIn_basicOpen ht c).1 (ht.mono h_le)
@@ -888,7 +888,7 @@ lemma exists_eq_mul (hs : L.IsSection s) :
       LandsIn t (L.opens a) → ofSection c A t = inverse (u a A t) * s a A t := by
     simpa using exists_ofSection_glue (𝟙 X) (U := ⊤) L.isOpenCover
       (fun a A t ↦ inverse (u a A t) * s a A t)
-      (fun a ↦ ((inv_regular a).mul (s_regular a)).mono (by simp)) (by grind)
+      (fun a ↦ ((inv_regular a).mul (s_regular a)).mono (by simp)) (by simpa using h_agree)
   refine ⟨c, fun i A t hi ↦ ?_⟩
   rw [Pi.mul_apply, Pi.mul_apply, hc i A t hi, mul_right_comm,
     inverse_mul_cancel _ (hu.2 i A t hi), one_mul]

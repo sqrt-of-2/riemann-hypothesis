@@ -253,7 +253,7 @@ lemma HodgeTest.hom_ext {f g : P ⟶ Q} (h_ring : f.1 = g.1)
   obtain ⟨a', m'⟩ := g
   obtain rfl : a = a' := h_ring
   obtain rfl : m = m' := (basisFun P.baseAlg P.Index).ext fun i ↦ by simpa using h_basis i
-  simp
+  rfl
 
 /-! ### Hodge cohomology, scaling, localisation and base change -/
 

@@ -705,7 +705,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass :
           ((U γ).image fun u : ℤ ↦ -u - 1) :=
     fitsWindows_and_image_neg_sub_one hJ.t_le (h_mem (σ γ)) (hU γ)
   set x : ℕ := if c = none then 1 else D.t
-  obtain ⟨hx_le, hx_pos⟩ : x ≤ D.t ∧ 0 < x := by grind
+  obtain ⟨hx_le, hx_pos⟩ : x ≤ D.t ∧ 0 < x := by have := D.t_odd.pos; lia
   obtain ⟨n, rfl, h_tame⟩ | ⟨rfl, rfl⟩ := h_type
   · -- Tame case, `ℓ = D.levelPrime n`. As `ℓ ≡ 1` modulo the conductor, all `g` read the same
     -- embedding.

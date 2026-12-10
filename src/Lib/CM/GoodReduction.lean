@@ -119,7 +119,7 @@ lemma QuadField.linearIndependent_mul_basis [PrimeSevenModEight d]
     simpa [Algebra.smul_def, quadGen, h_two] using
       congrArg (fun y : 𝔠.val ↦ ((y : QuadField d) : ℂ)) h_repr
   have h_real : quadGen d = m * a + n := mul_right_cancel₀ (b := (b 1 : ℂ))
-    (by simp [b.ne_zero]) (by grind)
+    (by simp [b.ne_zero]) (by linear_combination h_omega - m * ha)
   simpa [quadGen, NeZero.ne] using congrArg im h_real
 
 /-- For `d` a prime ≡ 7 mod 8 and `K = ℚ(√-d)`, every nonzero fractional ideal 𝔠 of K has a multiple
@@ -334,7 +334,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] {x y : K}
 /-- The difference of two integral elements of an ultrametric normed field is integral. -/
 lemma norm_sub_le_one (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x - y‖ ≤ 1 := by
   simpa [sub_eq_add_neg] using
-    (IsUltrametricDist.norm_add_le_max x (-y)).trans (max_le hx (by simp_all))
+    (IsUltrametricDist.norm_add_le_max x (-y)).trans (max_le hx (by rwa [norm_neg]))
 
 /-- Suppose the sums `s c + s' c + s₀ c` and products `s c * s' (next c)` have norm at most one
 and `s (next c) * s₀ (next c) = -s c` for every `c` in a finite type. Then every `s c` has norm
@@ -360,7 +360,7 @@ lemma scaledDisc_t : C.scaledDisc C.t = C.a₁ ^ 4 - 64 := by
 lemma one_sub_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
     1 - b = quadGen d ∨ 1 - b = conj (quadGen d) := by
   rw [conj_quadGen] at hb ⊢
-  grind
+  obtain rfl | rfl := hb <;> simp
 
 variable [PrimeSevenModEight d]
 
@@ -416,7 +416,7 @@ lemma mul_mem_iff_of_halfIdeal (hb : b = quadGen d ∨ b = conj (quadGen d)) {e 
   constructor
   · rintro ⟨l, hl, m, _, rfl⟩
     -- Modulo `Λ`, multiplication by `b` sends the point `m / 2` to `0` or to `b t`.
-    obtain h | h := C.mul_mem_or_mul_sub_t_mem hb (m / 2) (by simp_all)
+    obtain h | h := C.mul_mem_or_mul_sub_t_mem hb (m / 2) (by rwa [add_halves])
     · exact .inr (by simpa [div_mul_eq_mul_div, mul_div_assoc] using add_mem hl h)
     · have h_eq : l + b / 2 * m + b * C.t =
           l + b * (m / 2 - C.t) + (b * C.t + b * C.t) := by ring
@@ -442,7 +442,7 @@ lemma scaledDisc_two_isogeny (hb : b = quadGen d ∨ b = conj (quadGen d)) {c : 
     have h_two : c * C.t + c * C.t ∈ D.Λ := by simpa only [← mul_add, hD] using Or.inr C.two_t_mem
     have h_cases : (1 - b) * (c * C.t) ∈ D.Λ ∨ (1 - b) * (c * C.t - D.t) ∈ D.Λ :=
       D.mul_mem_or_mul_sub_t_mem hb' (c * C.t) h_two
-    grind
+    simpa only [mul_sub (1 - b), mul_left_comm (1 - b) c, h_notMem, false_or] using h_cases
   have h_dual : C.scaledDisc (b * C.t) * D.scaledDisc ((1 - b) * D.t) = 2 ^ 12 := by
     rw [← scaledDisc_congr h_notMem h_point]
     exact (C.isOrderTwo_mul_t hb).scaledDisc_mul_of_isogeny h₂ C.isOrderTwo_t
@@ -453,7 +453,7 @@ lemma scaledDisc_two_isogeny (hb : b = quadGen d ∨ b = conj (quadGen d)) {c : 
   refine ⟨h_dual, mul_right_cancel₀ h_ne ?_⟩
   have h_prod : D.scaledDisc (b * D.t) * D.scaledDisc ((1 - b) * D.t) * D.scaledDisc D.t =
       -2 ^ 12 := (D.scaledDisc_sum_prod hb).2
-  grind
+  linear_combination h_prod + h_dual
 
 /-- The lattice of `C` is a multiple of a fractional ideal in the class `𝒞`. -/
 def IsInClass (𝒞 : ClassGroup (𝓞 (QuadField d))) : Prop :=

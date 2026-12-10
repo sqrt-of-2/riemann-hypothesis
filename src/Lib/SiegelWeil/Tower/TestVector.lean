@@ -162,7 +162,7 @@ lemma signMatrix_mulVec_framePoint (h : D.IsAdapted 1 b) (a : InfinitePlace E ×
   simp only [signMatrix_eq_posProj_sub, sub_mulVec, one_mulVec, posProj_mulVec_framePoint h,
     midpoint_self]
   simp only [framePoint, mulVec_sub]
-  grind
+  abel
 
 /-- The difference of two points `L a + I z + K c` (`framePoint h a z c`) is the point of the
 differences of their coordinates. -/
@@ -170,7 +170,7 @@ lemma framePoint_sub (h : D.IsAdapted 1 b) (a a' c c' : InfinitePlace E × r →
     (z z' : InfinitePlace E × n' → ℂ) :
     framePoint h a z c - framePoint h a' z' c' = framePoint h (a - a') (z - z') (c - c') := by
   simp only [framePoint, mulVec_sub]
-  grind
+  abel
 
 /-- The columns of `L`, `K` and `I` of an adapted splitting are orthonormal, so the inner product of
 the points `L a + I u + K a` and `L c + I z + K c` (both `framePoint`) is `2 ⟨a, c⟩ + ⟨u, z⟩`. -/
@@ -390,7 +390,7 @@ lemma detVector_apply (k : ℕ) (m : InfinitePlace E → ℕ) (F : InfinitePlace
         (detPolyMatrix s t F w σ).det =
         star (principalMinor (posCoordMatrix s t F u w) (t · = σ)) := by
     rw [RingHom.map_det, h_block, ← principalMinor, principalMinor_conjTranspose]
-    simp
+    rfl
   simp [detVector, detPoly, polyVector_apply, eval_rename, h_minor]
 
 omit [CMType E] [DecidableEq n] in
@@ -421,7 +421,7 @@ lemma aeval_det_detPolyMatrix (F : InfinitePlace E → Matrix n r ℂ) {g : GInf
       simp [smul_eq_C_mul]
     simp [detPolyMatrix, Matrix.mul_apply, toSquareBlockProp, h_var, Finset.mul_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
-    grind
+    exact Fintype.sum_congr _ _ fun i ↦ Fintype.sum_congr _ _ fun j ↦ by ring
   rw [aeval_rename, AlgHom.map_det, h_matrix, det_mul, ← AlgHom.map_det, ← RingHom.mapMatrix_apply,
     ← RingHom.map_det, mul_comm]
   rfl
@@ -649,7 +649,7 @@ theorem coneIntegrand_detVector (β : Bool) (z : ℝ) {k : ℕ}
         (normSq (a.val w) ^ (k + m w) : ℝ) := by
     have h_sq : (a.val w / ‖a.val w‖) ^ 2 * star (a.val w) ^ 2 = normSq (a.val w) := by
       rw [← mul_pow, div_mul_eq_mul_div, star_def, mul_conj', normSq_eq_norm_sq, ofReal_pow]
-      grind
+      field_simp [piUnits_val_apply_ne_zero]
     rw [hμ w, ofReal_pow, ← h_sq, mul_pow, ← pow_mul, ← pow_mul]
     norm_cast
   rw [coneIntegrand,
@@ -711,7 +711,7 @@ theorem exists_integral_coneIntegrand_detVector (β : Bool) {z : ℝ} (hz : 0 < 
     have h_exp : ρ = fun p ↦ Real.exp (Real.log (ρ p)) :=
       funext fun p ↦ (Real.exp_log (hρ_pos p)).symm
     rw [h_exp]
-    exact integral_exp_pos (by grind)
+    exact integral_exp_pos (by rwa [← h_exp])
   refine ⟨c * ((∫ p, ρ p ∂Measure.haar.prod Measure.haar : ℝ) : ℂ)⁻¹, ?_⟩
   simp only [h_smul, h_integrand]
   rw [integral_smul, integral_smul_const, ← Complex.coe_smul, smul_smul, mul_assoc,

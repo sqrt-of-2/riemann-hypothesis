@@ -376,7 +376,7 @@ lemma eq_one_of_levi_mem_radical {p : (𝔸 E)ˣ × G E t}
   obtain ⟨a, g⟩ := p
   obtain ⟨c, b, h_eq⟩ := (mem_radicalSubgroup_iff X _).1 hp
   -- Compare the two diagonal blocks that determine `a` and `g`.
-  have h_mat : (lineLevi X (a, g)).adeleMatrix = (X.radicalElement c b).adeleMatrix := by simp_all
+  have h_mat : (lineLevi X (a, g)).adeleMatrix = (X.radicalElement c b).adeleMatrix := by rw [h_eq]
   have ha : a = 1 := by
     simpa [lineLevi, Splitting.levi, radicalElement, ← ext_iff, Matrix.one_apply, Matrix.mul_assoc,
       G.adeleMatrix_ofMatrix, Matrix.mul_add, coord_mul_frame_mul, coord_mul_frame, Matrix.add_mul,
@@ -438,7 +438,7 @@ lemma mem_lineStabilizer_iff (g : G E t') :
       simp [splittingLine, Subgroup.smul_def, Units.smul_def, smul_span]
     simp only [h_span, h_frame, ← V'.vecAtPoint_injective.eq_iff, ← ratEmbed_mulVec_vecAtPoint]
     simp only [Units.smul_def, LinearMap.map_smulₛₗ, funext_iff, Pi.smul_apply, smul_eq_mul]
-    exact exists_congr fun _ ↦ forall_congr' fun _ ↦ by grind
+    exact exists_congr fun _ ↦ forall_congr' fun _ ↦ by rw [mul_comm, eq_comm]
   simp only [lineStabilizer, Space.Γ, Subgroup.mem_map, MonoidHom.mem_range, h_rat]
   grind
 
@@ -556,7 +556,7 @@ lemma exists_integral_lineStabilizer :
     (h_cocpt := isCocompact_lineStabilizer_subgroupOf X)
   refine ⟨c, hc, fun F hF h_rad h_stab ↦ h_unfold F hF (fun n hn h ↦ ?_) h_stab⟩
   obtain ⟨x, y, rfl⟩ := (mem_radicalSubgroup_iff X n).1 hn
-  simp_all
+  exact h_rad x y h
 
 section Lines
 
@@ -654,11 +654,11 @@ lemma splittingLine_mem_orbit {h : G E t'}
   obtain ⟨⟨x, rfl⟩, hx⟩ : ∃ x : (fun x : r' → E ↦ E ∙ x) ⁻¹' {y},
       constTermAt A (replicateCol Unit x.val) (pairWeil W' V' a b (g, h) f) ≠ 0 :=
     not_forall.1 fun h_all ↦ hy (by simp only [lineSum, h_all, tsum_zero])
-  have hx_ne : x ≠ 0 := fun hx_zero ↦ hx (by simp_all)
+  have hx_ne : x ≠ 0 := fun hx_zero ↦ hx (by simpa [hx_zero] using h_zero)
   have hx_iso : (replicateCol Unit x)ᴴ * V'.J * replicateCol Unit x = 0 :=
     by_contra fun h_ne ↦ hx (ite_eq_right h_ne)
   obtain ⟨γ, hγ⟩ : ∃ γ : U V'.J, γ.val.val * replicateCol Unit x = X.k :=
-    V'.witt (.of_ne_zero hx_ne) ⟨_, X.gram_lk⟩ (by simp_all)
+    V'.witt (.of_ne_zero hx_ne) ⟨_, X.gram_lk⟩ (by rw [hx_iso, X.gram_kk])
   have h_col : γ • x = X.k.col () := congrArg (fun M ↦ M.col ()) hγ
   exact ⟨γ, by simp [splittingLine, ← h_col, Subgroup.smul_def, Units.smul_def, smul_span]⟩
 

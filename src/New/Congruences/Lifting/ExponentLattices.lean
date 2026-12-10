@@ -517,7 +517,7 @@ lemma valueAt_mem_hodgeFil_of_mem_ainfLattice (hμ : μ ∈ L.formsOfType (i.ste
       ((hodgeFil (-u)).restrictScalars Ainf).comap (μ ∘ₗ L.letterProj (i.stepBack a)) :=
     span_le.2 (range_subset_iff.2 hμ.2)
   have h_letter : L.letterProj (i.stepBack a) ((φ ^ a)⁻¹ • x) = (φ ^ a)⁻¹ • x :=
-    mem_letterPart_iff_letterProj.1 (phi_pow_smul_mem_letterPart_iff.1 (by simp_all))
+    mem_letterPart_iff_letterProj.1 (phi_pow_smul_mem_letterPart_iff.1 (by simpa))
   rw [valueAt_def, ← h_letter]
   exact h_span (smul_mem_ainfLattice (φ ^ a)⁻¹ hx)
 
@@ -862,7 +862,7 @@ lemma valueAt_mem_of_hodgeFil_le (W : Submodule BdRPlus BdR)
   obtain ⟨y, hy⟩ : ∃ y : BdRPlus, algebraMap BdRPlus BdR y = valueAt a μ (r • x) := by
     simpa using mem_hodgeFil.1 (h_all 0)
   obtain rfl : y = 0 := Adic.eq_zero_of_forall_pow_dvd fun n ↦
-    algebraMap_mem_hodgeFil_iff_xi_pow_dvd.1 (by simp_all)
+    algebraMap_mem_hodgeFil_iff_xi_pow_dvd.1 (by simpa only [← hy] using h_all n)
   -- Since `r ≠ 0`, the value on `x` is 0 as well, and `0 ∈ W`.
   simp_all
 

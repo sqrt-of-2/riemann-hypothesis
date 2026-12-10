@@ -167,13 +167,13 @@ lemma denseRange_frob_pow_mul_inertia {φ : Γ}
     (hφ : IsFrob A (residueCard K A) φ) :
     DenseRange fun p : ℕ × inertiaGroup Γ A ↦ φ ^ p.1 * (p.2 : Γ) := by
   obtain ⟨-, h_dense, -⟩ := L.frobenius_spec
-  simp_all
+  exact h_dense hφ
 
 /-- Every element of `A` (as `New.valRingBelow Ω A`) is integral over `New.valRingBelow K A`. -/
 lemma isIntegral_valRingBelow (x : valRingBelow Ω A) :
     IsIntegral (valRingBelow K A) (x : Ω) := by
   obtain ⟨-, -, h_int⟩ := L.frobenius_spec
-  grind
+  exact h_int x
 
 end New.IsLocalGalois
 
@@ -471,7 +471,7 @@ private lemma index_le_of_isFrob_pow_mem {V : OpenSubgroup Γ} {σ : Γ}
     have h_coset : ((σ ^ (m % f) : Γ) : Γ ⧸ (V : Subgroup Γ)) =
         ((σ ^ m * (g : Γ) : Γ) : Γ ⧸ (V : Subgroup Γ)) := by
       simp [mod_def, h_ine g.property, h_pow, pow_sub, mul_div_le, pow_mul, pow_mem]
-    grind
+    simpa using h_coset
   simpa [Subgroup.index] using card_le_card_of_surjective
     (fun i : Fin f ↦ ((σ ^ i.val : Γ) : Γ ⧸ (V : Subgroup Γ))) (Quotient.ind h_cover)
 

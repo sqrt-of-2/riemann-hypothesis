@@ -333,7 +333,7 @@ private lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E]
       DoubleCoset.mk toFinGL.range (GU E n ⊓ V) (toFinGL Y * y) := by
   have h_GU : r⁻¹ * y ∈ GU E n := ⟨1, one_pos, hr.mul_iff.mp (by simpa using hy)⟩
   have h_V : r⁻¹ * y ∈ V := QuotientGroup.eq.mp h_coset
-  exact (DoubleCoset.eq ..).mpr ⟨toFinGL Y, ⟨Y, rfl⟩, r⁻¹ * y, ⟨h_GU, h_V⟩, by simp⟩
+  exact (DoubleCoset.eq ..).mpr ⟨toFinGL Y, ⟨Y, rfl⟩, r⁻¹ * y, ⟨h_GU, h_V⟩, by simp [mul_assoc]⟩
 
 /-- There are a finite set `F` of rational forms and a compact set `Cf` of finite adelic matrices
 such that every signed frame `x` is a left `GL_n(E)`-translate of a frame `y ∈ Cf` for some
@@ -469,15 +469,15 @@ def definiteForms.rep : Representation ℂ (heckeAlgebra n ℂ 𝔑) (definiteFo
           simp
         refine ⟨fun γ x ↦ ?_, fun x hx ↦ ?_⟩
         · rw [h_act, h_act, mul_assoc]
-          simp_all
+          exact hφ_equivariant_support.1 γ (x * g)
         · rw [h_act]
           have h_not : ¬IsSignedFrame (x * g) 1 := by
             rw [isSignedFrame_mul_iff (x := x) (ℓ := 1) 1 hg.1, map_one, one_mul, ratConj, map_one,
               map_one, one_smul]
-            simp_all
-          simp_all
+            exact hx
+          exact hφ_equivariant_support.2 (x * g) h_not
       · have h_lev := ha_fixed hφ_level
-        simp_all
+        rwa [MonoidHom.comp_id] at h_lev
 
 variable (n) in
 /-- The definite classes: the double cosets `GL n E \ GL n (𝔸f E) / K`, with `K = levelGU n 𝔑`,
@@ -617,7 +617,7 @@ lemma finite_support_countTerm_definite (a : heckeAlgebra n ℂ 𝔑)
     refine (finite_iUnion fun j ↦ ((h_fibre j).prod finite_univ).image (Prod.mk j)).subset ?_
     rintro ⟨j, y, μ⟩ h_ne
     rw [mem_preimage, Function.mem_support, countTerm_orbit] at h_ne
-    simp_all
+    exact mem_iUnion.mpr ⟨j, (y, μ), ⟨left_ne_zero_of_mul h_ne, mem_univ μ⟩, rfl⟩
   exact finite_of_finite_preimage h_triples (support_countTerm_subset_range_orbit a w)
 
 /-- Let the level `𝔑` be neat. A definite frame `g` lies in exactly one coset `y x_j K`, where
@@ -734,12 +734,12 @@ lemma trace_definiteForms_eq_finsum_countTerm {a : heckeAlgebra n ℂ 𝔑}
       exact Finset.sum_congr rfl fun μ _ ↦ countTerm_orbit a w j y μ
     rw [h_sum]
     by_cases h_coeff : heckeCosetFn a (j.frame⁻¹ * toFinGL y * j.frame) = 0
-    · simp_all
+    · rw [h_coeff, zero_mul, zero_mul]
     · have h_separable : (y⁻¹).val.charpoly.Separable :=
         ha (x := j.frame) (by simpa only [invAutInFrame, inv_inv] using h_coeff)
       rw [← hw y⁻¹ h_separable, inv_inv]
   rw [trace_definiteForms_eq_finsum_definiteClass ξ hN a, h_orbits]
-  simp_all
+  simp_rw [h_term]
 
 end New.Variety
 

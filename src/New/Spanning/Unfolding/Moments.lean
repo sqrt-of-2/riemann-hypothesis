@@ -509,7 +509,7 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [HasEnoughRootsOfUni
   calc #{s : S.ResidueGL | s ∈ S.reducedImage besselS} • hilbertSchmidtNorm D ^ 2
     _ ≤ ∑ s with s ∈ S.reducedImage besselS,
         hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 :=
-      card_nsmul_le_sum _ _ _ fun s hs ↦ by grind
+      card_nsmul_le_sum _ _ _ fun s hs ↦ by rw [h_eq s (mem_filter.1 hs).2]
     _ ≤ ∑ s with ∃ t ∈ S.reducedImage besselS, s (0 + 1) = t (0 + 1),
         hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 :=
       sum_le_sum_of_subset_of_nonneg (monotone_filter_right _ fun s _ hs ↦ ⟨s, hs, rfl⟩)
@@ -661,7 +661,7 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le
          (∑ t : G i, x.coeff t • P' (φ t)) ^ 2
     _ ≤ ∑ s : S.ResidueGL with s ∈ S.reducedImage besselS, ‖∑ t : G i,
       x.coeff t • f (s * φ t)‖ ^ 2 :=
-      card_nsmul_le_sum _ _ _ fun s hs ↦ by simp_all
+      card_nsmul_le_sum _ _ _ fun s hs ↦ by rw [h_value (mem_filter.1 hs).2]
     _ ≤ ∑ s : S.ResidueGL, ‖∑ t : G i, x.coeff t • f (s * φ t)‖ ^ 2 := by grw [← subset_univ]
     _ ≤ ∑ s : S.ResidueGL, ‖f s‖ ^ 2 := h_conv
     _ = ∑ s : S.ResidueGL with s ∈ Ω, hilbertSchmidtNorm (P' s) ^ 2 := by
@@ -926,7 +926,7 @@ lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace
     intro s t hst
     refine Set.disjoint_left.mpr fun z hs ht ↦ hst <| hσ <| (hF.reduction_eq_iff _ _).2 ?_
     have h := mul_mem hs.out (inv_mem ht.out)
-    simp_all
+    rwa [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] at h
   -- The integral of `|a|²` over these cosets is at most `massIntegral K = ∫ |a|²`; bound this by
   -- `IsLargeLatticeData.massIntegral_le_main_add_error` with `Q = 2`, and by
   -- `2⁻¹ ^ n ≤ groupMeasure(K)`.
@@ -1012,12 +1012,12 @@ theorem sum_norm_reducedCharMean_sq_le [WeilData E] [ok : S.IsAdmissible] :
   have h_sq : F.groupMeasure.real K ^ 2 * ∑ s, ‖S.reducedCharMean s‖ ^ 2 ≤
       F.groupMeasure.real K ^ 2 * 2 := by
     have h_inj : Function.Injective fun s : S.ResidueGL ↦ S.reduction (σ s) := fun s t hst ↦ by
-      simp_all
+      simpa [hσ] using hst
     simpa only [S.integral_extendedBesselChar_conj_eq hF, hσ,
       norm_smul_of_nonneg measureReal_nonneg, mul_pow,
       ← mul_sum, mul_comm (2 : ℝ)] using S.sum_sq_norm_integral_extendedBesselChar_conjugate_le
         (T := T) subset_rfl hF h_inj
-  simp_all
+  exact le_of_mul_le_mul_left h_sq (pow_pos hK_pos 2)
 
 attribute [local instance low] Fintype.ofFinite in
 /-- **The trace.** Let `S` be admissible filling data for a unitary group `G` over the CM field `E`,
@@ -1201,7 +1201,7 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le [W
   calc hilbertSchmidtNorm ((1 - e 0 * e 1) ∘ₗ P) ^ 2
       ≤ hilbertSchmidtNorm ((1 - e 0) ∘ₗ P) ^ 2 + hilbertSchmidtNorm ((1 - e 1) ∘ₗ P) ^ 2 :=
         hilbertSchmidtNorm_one_sub_mul_comp_sq_le h_proj (e 1) P
-    _ ≤ 4 * (S.b ^ 4)⁻¹ * S.sourceDim := by grind
+    _ ≤ 4 * (S.b ^ 4)⁻¹ * S.sourceDim := by linarith [h_prime 0, h_prime 1]
 
 /-- **Good forms.** Let `S` be admissible filling data (`Filling`, `IsAdmissible`) for a unitary
 group `G` over the CM field `E`, which carries Weil data (a primitive `5040`-th root of unity and a

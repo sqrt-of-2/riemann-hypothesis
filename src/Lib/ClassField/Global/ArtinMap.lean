@@ -49,7 +49,7 @@ private lemma inverse_smul_asIdeal {K L : Type*} [Field K] [Field L] [Algebra K 
   rw [Ideal.pointwise_smul_eq_comap]
   let ρ := MulSemiringAction.toRingAut Gal(L/K) (NumberField.RingOfIntegers L)
   change u.asIdeal.comap (ρ σ⁻¹)⁻¹ = u.asIdeal.comap (ρ σ)
-  simp
+  rw [map_inv, inv_inv]
 
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]
 
@@ -117,8 +117,8 @@ lemma q_eq_and_comap_ne_self_of_decompGroup_le (h_dec : decompGroup Γ A ≤ U) 
         Gal(L/K) v.asIdeal u.asIdeal).mp h_card
     have h_mem : σ⁻¹ ∈ MulAction.stabilizer Gal(L/K) u.asIdeal := by
       rw [MulAction.mem_stabilizer_iff, inverse_smul_asIdeal]
-      simp_all
-    simp_all
+      exact congrArg IsDedekindDomain.HeightOneSpectrum.asIdeal h_fix
+    simpa [h_bot] using h_mem
 
 /-- Let `A` be a place of `Ω` over `v`. The values of a character `χ` on the local symbols at `v`
 are its values on the decomposition group of `A`. -/
@@ -159,7 +159,7 @@ lemma artinAt_units_trivial_iff_inertiaGroup_le :
   · -- An element of the inertia group is the symbol of a unit.
     obtain ⟨x, hx_unit, hx_art⟩ := h.exists_localArtin_eq_of_mem_inertiaGroup hg
     rw [mem_ker_iff_abelianLift_eq_one, ← h.artinAt_eq_of_localArtin_eq hx_art]
-    simp_all
+    exact h_unit x hx_unit
   · -- The symbol of a unit is the class of an element `g` of inertia, which `χ` kills.
     obtain ⟨g, hg_ine, hg_art⟩ := h.exists_mem_inertiaGroup_localArtin_eq (Γ := Γ) hx
     rw [h.artinAt_eq_of_localArtin_eq hg_art, ← mem_ker_iff_abelianLift_eq_one]
@@ -273,7 +273,7 @@ lemma artinMap_map_adeleNorm {Γ' : Type} [Group Γ'] [TopologicalSpace Γ'] [Mu
   -- the restriction along `j`; they agree on ideles with one component, hence everywhere
   -- (`mem_of_locIdele_mem`).
   obtain ⟨φ, hφ⟩ : ∃ φ : Γ' →ₜ* Γ, ∀ (s : Γ') (z : Ω), j (φ s • z) = s • j z :=
-    exists_galois_restrict Γ Γ' j fun s x ↦ by simp_all
+    exists_galois_restrict Γ Γ' j fun s x ↦ by rw [hj, smul_algebraMap]
   -- `φ g'` and `g` act in the same way on `Ω`.
   obtain rfl : φ g' = g := G.faithful.1 fun z ↦ j.injective ((hφ g' z).trans (hg z).symm)
   refine abelianization_ext fun χ ↦ ?_

@@ -206,7 +206,7 @@ lemma abelianLift_artinAt_eq_toHom_iff_of_tame {ξ : QZChar Gal(Ω/ℚ)} {v : Fi
   have h_sym : abelianLift ξ (artinAt Gal(Ω/ℚ) v (ideleAt v (principalIdele x))) = toHom ξ s :=
     congrArg (abelianLift ξ) (h_over.artinAt_eq_of_localArtin_eq hs_art)
   calc abelianLift ξ (artinAt Gal(Ω/ℚ) v (ideleAt v (principalIdele x))) = toHom ξ g
-        ↔ toHom ξ s = toHom ξ g := by simp_all
+        ↔ toHom ξ s = toHom ξ g := by rw [h_sym]
     _ ↔ cyclotomicCharMod Ω v.q s.val = cyclotomicCharMod Ω v.q g := by
         rw [(toHom ξ).eq_iff, ← ker, hξ, ← MonoidHom.eq_iff]
     _ ↔ k = (cyclotomicCharMod Ω v.q g).val := by rw [Units.ext_iff, h_cyc]
@@ -369,7 +369,7 @@ lemma exists_reciprocity_character {A : ClosurePlace} {v : FinPlace K} (hA : IsP
       (∀ y : Kˣ, abelianLift χ (artinMap Γ (principalIdele y)) = 1) ∧
       ∀ a : ℕ, l.Coprime a → a • m • χ.val σ ≠ 0 := by
   obtain ⟨p, hp, hp_odd, h_isUnit, h_order⟩ :=
-    exists_prime_dvd_orderOf hl.ne_zero (one_lt_pow (n := 2 * m) (by simp_all) v.one_lt_q)
+    exists_prime_dvd_orderOf hl.ne_zero (one_lt_pow (n := 2 * m) (by simpa) v.one_lt_q)
   have : Fact p.Prime := ⟨hp⟩
   -- Twice the character `χ` that cuts out the `p`-th roots of unity satisfies the law: its value
   -- on the symbol of `y` is that of `χ` on the symbol of `y * y`, whose norm is positive.
@@ -472,7 +472,7 @@ lemma abelianLift_artinAt_eq_of_cyclicClass_eq {ξ χ : QZChar Γ} {x y : Kˣ}
     v.isPlaceOver_placeOver.abelianLift_artinAt_principal (Γ := Γ) ψ z
   apply Multiplicative.toAdd.injective
   apply (v.isPlaceOver_placeOver.isLocalGalois_decompGroup Γ).isClassOfInvariant_classOfInvariant.1
-  grind
+  rw [h_inv, h_inv, h_eq]
 
 /-- The characters `χ : Γ → ℚ/ℤ` that satisfy the reciprocity law over `K`: `χ` kills the Artin
 symbol of the finite idele of every `y ∈ Kˣ`. -/

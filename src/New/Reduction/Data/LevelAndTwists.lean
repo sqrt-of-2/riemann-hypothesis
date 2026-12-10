@@ -222,7 +222,7 @@ lower end satisfies `m log b ≤ log N₋ ≤ 24 m log b`, for the number `m = D
 `log b = D.logB`. -/
 lemma logLevelTarget_mem_Icc : D.logLevelTarget ∈ Icc (D.m * D.logB) (24 * D.m * D.logB) := by
   have h_one_le_weight (τ : D.Φ) : (1 : ℝ) ≤ D.weight τ := D.le_of_hasLogBound
-  have h_two_le_m : 2 ≤ D.m := by grind
+  have h_two_le_m : 2 ≤ D.m := by linarith [D.ten_thousand_le_m]
   exact P.logLevelMin_mem_Icc h_two_le_m D.le_of_hasLogBound
     (fun τ ↦ ⟨h_one_le_weight τ, D.weight_le_b τ⟩) D.M_mem_Icc D.le_of_hasLogBound
 

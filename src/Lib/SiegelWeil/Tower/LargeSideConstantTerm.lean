@@ -200,7 +200,7 @@ theorem integrable_theta_cone [IsBaseAdapted A] [IsBaseAdapted X]
     obtain ⟨B, Q, C, h_decay⟩ := pairTheta_decay_of_onto W V ψ ψ _ 𝔠.readsAt.disjoint_star
       (𝔠.readsAt.isSchwartzBruhat h_std) (fun _ h ↦ h_support h) 0
     refine ⟨Q, |C * W.height g ^ B|, abs_nonneg _, fun h w hw ↦ ?_⟩
-    calc _ ≤ C * (Fock.fockMoment Q w).toReal * W.height g ^ B := by grind
+    calc _ ≤ C * (Fock.fockMoment Q w).toReal * W.height g ^ B := by simpa using h_decay w g h hw
       _ ≤ _ := by grw [mul_right_comm, le_abs_self (C * _)]
   obtain ⟨φ, hφ_int, hφ⟩ : ∃ φ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ,
       Integrable φ (haar.prod haar) ∧
@@ -277,7 +277,7 @@ theorem theta_lineTerm_levi (hn : 2 ∣ card n) {u : (𝔸 E)ˣ} (hu : u = 1 ∨
       ν.baseChange.val (a * u) * (ideleAbs (a * u) ^ e : ℝ) := by
     rw [← mul_div_assoc, ← ofReal_pow, ← ofReal_mul, h_module]
     simp [circleChar_inv_apply, field]
-  grind
+  rw [h_move, ← mul_assoc, h_factor, mul_right_comm]
 
 /-- Poisson's formula on the line over all `ξ ∈ E`. Let `E` be a CM field with Weil data, let `A`
 and `X` split a hyperbolic plane off `W'` and `V'`, and let `rk W = card n` be even. For a
@@ -308,12 +308,12 @@ private lemma tsum_lineValue_poisson_all (hn : 2 ∣ card n) {f : 𝒮 (W'.hom V
     -- `tsum_lineTerm` is Poisson's formula for the line terms of `F`.
     calc _ = (ideleAbs a ^ (card r + 1) : ℝ) *
           ∑' ξ : E, θ (W.hom V) (lineTerm A X true (toAdele ξ) F) := (h_levi true).symm
-      _ = _ := by rw [tsum_lineTerm A X false]; simp_all
+      _ = _ := by rw [tsum_lineTerm A X false]; exact h_levi false
   have h_ne : (ν.baseChange.val a : ℂ) * (ideleAbs a ^ (e : ℝ) : ℝ) ≠ 0 :=
     mul_ne_zero (Circle.coe_ne_zero _) (ofReal_ne_zero.2 (rpow_pos_of_pos ideleAbs_pos _).ne')
   rw [rpow_add_one ideleAbs_pos.ne', add_zero, ofReal_mul, poissonVariable_true] at h_poisson
   -- Cancel the common factor `ν̃(a) |a| ^ e`.
-  grind
+  exact mul_left_cancel₀ h_ne (by linear_combination h_poisson)
 
 /-- Poisson's formula on the line. Let `E` be a CM field with Weil data, let `A` and `X` split a
 hyperbolic plane off `W'` and `V'`, and let `rk W = card n` be even. Let
@@ -853,7 +853,7 @@ theorem exists_zetaIntegral (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n) (hn : 2
   let vol : ℝ := ρ.real (idelesUnitOff (K := E) ∅)
   have h_vol : 0 < vol := measureReal_idelesUnitOff_empty_pos ρ
   refine ⟨fun β ↦ |cUnfold| * ‖(lineConst β).val‖ * vol, fun β ↦ ?_, fun 𝔠 ↦ ?_⟩
-  · simp_all
+  · exact mul_pos (mul_pos (abs_pos.2 h_cUnfold) (norm_pos_iff.2 (lineConst β).ne_zero)) h_vol
   obtain ⟨γ, hγ, hγ_factor⟩ := h_lineConst 𝔠
   obtain ⟨c, hc_abs, hc⟩ := exists_lineFinFactor_uniformizer_eq 𝔠
   let K : (𝔸 E)ˣ := shiftIdele c
@@ -911,7 +911,7 @@ theorem exists_planeConstantTerm_eq_thetaLarge (σ' : b ⊕ r' ≃ n') (σ : b �
   · rw [norm_mul, norm_mul, h_coeff, norm_real, norm_of_nonneg (by positivity), lSharp]
     ring
   · obtain ⟨𝒵, -, h_term, h_zeta_eq⟩ := h_coeff_zeta v hv y hy u g hu
-    grind
+    rw [h_term, hz, h_zeta_eq β (z + 1) (by simp)]
 
 /-- One plane: let `z = rk V - rk W / 2 ≥ 0`, with `rk W = card n` even. For a Schwartz vector `v'`
 and integral `y`, the constant term along `A` of the theta integral of `(W', V')` is `γ` times the

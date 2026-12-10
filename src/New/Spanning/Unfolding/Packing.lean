@@ -101,7 +101,7 @@ lemma IsBoxPartitionOfUnity.mem_frameBox {c : S.Classes}
   grw [hω.mem_frameBox_besselLength y v hy a, h_size, frameBoxRadius, ← mul_assoc, ← pow_add]
   -- Exponents of `b`: `27 + 6 n + 2 ≤ 37 n`.
   gcongr
-  grind
+  linarith only [S.ten_pow_five_le_varrho]
 
 /-- The cutoff `S.classCutoff c` of a class `c` is a cutoff for the rational unipotent elements
 fixing the frame, times the indicator of the reduced points. If it is not zero at `y` and
@@ -215,7 +215,7 @@ lemma norm_Φ_frameProducts_sub_le [S.IsAdmissible]
         le_mul_of_one_le_left (norm_nonneg _) ht
     _ = S.N * ‖inner ℂ (frameVector y b) (toEuclideanLin 𝔰.J₁ (F γ - F γ'))‖ := by
         rw [h_sub, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_div, Nat.abs_cast]
-        grind
+        field
     _ ≤ S.N * (‖frameVector y b‖ * ‖F γ - F γ'‖) := by grw [norm_inner_J₁_le]
 
 /-- For a term `γ` over `(c, s, c')`, the coordinates along the `e_a` of the images `γ f_b` of the
@@ -266,8 +266,8 @@ lemma norm_Φ_sub_mul_norm_basisScale_div_le {γ γ' : S.G E}
   rw [Fintype.sum_eq_single a, h_triangular a le_rfl, ite_eq_left rfl, mul_one, Matrix.sub_apply]
   intro x hx
   rcases hx.lt_or_gt with h_lt | h_gt
-  · grind
-  · simp_all
+  · rw [h_triangular x h_lt.le, ite_eq_right hx.symm, mul_zero]
+  · rw [Matrix.sub_apply, h_later x h_gt, sub_self, map_zero, zero_mul, zero_mul]
 
 variable [S.IsAdmissible]
 
@@ -326,7 +326,7 @@ lemma frameImage_eq_frameImage_one_of_close {g : S.G E} {d : S.Classes} {r : S.R
   have h_exp : S.b ^ (23 * 𝔰.ϱ) * S.b ^ (6 * 𝔰.n + 2) ≤ S.frameBoxRadius := by
     rw [frameBoxRadius, ← pow_add]
     gcongr
-    grind
+    linarith only [S.ten_pow_five_le_varrho]
   set ε : ℝ := ‖Φ v (g.val (Sum.inl a) (𝔰.besselFrame b) -
     (1 : S.G E).val (Sum.inl a) (𝔰.besselFrame b))‖
   calc ε ≤ ε * (S.b ^ (23 * 𝔰.ϱ) *
@@ -512,7 +512,7 @@ lemma tsum_le_of_le_classCutoff_mul {c : S.Classes} {s : S.ResidueGL} {α : Type
   · -- The frames are those of the terms `γ p` with `p` in the support.
     have h_range : range frame =
         (fun g : S.G E ↦ frameImage (g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)) '' (γ '' A) := by
-      grind
+      rw [image_image, image_eq_range]
     rw [h_range]
     exact encard_image_frameImage_le hR
       (forall_mem_image.2 fun p hp ↦ ⟨s, k p, h_over p hp⟩) (forall_mem_image.2 h_size)

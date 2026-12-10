@@ -244,7 +244,7 @@ private lemma charpoly_sum_kronecker_eq_of_perm {ι κ L : Type} [Fintype ι] [D
     simp [e_γ, Φ, mul_comm, hγ, basis, Finsupp.single_apply, eq_inv_smul_iff, eq_comm,
       Matrix.sum_apply, toMatrix_apply]
   have : Module.Finite ℝ (L →ₗ[ℤ] ℝ) := Module.Finite.of_basis γ
-  simp_all
+  rw [h_mat_b, h_mat_γ, Φ.charpoly_toMatrix, Φ.charpoly_toMatrix]
 
 omit [NeZero l] in
 /-- Let the finite `𝔽_l[Δ]`-module `V` be projective in Higman's sense: some additive `τ` has

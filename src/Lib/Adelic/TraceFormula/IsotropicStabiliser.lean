@@ -90,7 +90,7 @@ lemma gram_mul_eq_of_mem_dilationGroup {ν : U J} (hν : (ν, 1) ∈ dilationGro
     {v w : Matrix n n E} (hv : Xᴴ * (J * v) = 0) (hw : Xᴴ * (J * w) = 0) :
     wᴴ * (J * (ν * v)) = wᴴ * (J * v) := by
   obtain ⟨-, h_gram⟩ := hν
-  simp_all
+  exact h_gram v w hv hw
 
 /-- An isometry `ν` with `(ν, 1)` in the dilation group of `X` fixes the columns of `X`, so it lies
 in the stabiliser of their span. -/
@@ -127,7 +127,7 @@ lemma exists_mul_mul_eq_of_orthogonal_left :
   obtain ⟨e, b, h_one⟩ := h.spans
   refine ⟨e, fun v hv ↦ ?_⟩
   calc Y * (e * v) = (Y * e + b * (Xᴴ * J)) * v := by simp [add_mul, mul_assoc, hv]
-    _ = v := by simp_all
+    _ = v := by rw [h_one, one_mul]
 
 /-- In an isotropic frame `(J, X, Y)`, every vector orthogonal to the columns of `Y` is a
 combination of those of `X`, with coefficients given by one matrix `c`: `Yᴴ J v = 0` implies
@@ -149,7 +149,7 @@ lemma mem_spanStabilizer_iff {γ : U J} :
   · rintro ⟨r, hr⟩
     rw [hr, ← mul_assoc J, ← mul_assoc, gram_eq_zero_symm h.isHermitian h.orthogonal, zero_mul]
   · obtain ⟨c, hc⟩ := h.exists_mul_mul_eq_of_orthogonal_right
-    grind
+    exact fun h_orth ↦ ⟨c * (γ * X), (hc _ h_orth).symm⟩
 
 /-- In an isotropic frame `(J, X, Y)`, where `X` spans `A` and `Y` spans `A^⊥`, an isometry `γ`
 that keeps `A` also keeps `A^⊥`: it maps the columns of `Y` into the orthogonal of `A`. -/

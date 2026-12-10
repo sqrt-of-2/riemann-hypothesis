@@ -288,7 +288,7 @@ lemma exists_mul_pow_mem_formSpan_of_isSection {k ι : Type} [CommRing k] [Finit
   obtain ⟨Q, hQ, hQP⟩ :=
     exists_homogenization (N := m + P.totalDegree) (isHomogeneous_X k j) P le_add_self
   have hQ_val : aeval x Q = t (fun _ ↦ i) B ξ * x j ^ P.totalDegree :=
-    calc aeval x Q = aeval (fun l ↦ x j * y l) Q := by grind
+    calc aeval x Q = aeval (fun l ↦ x j * y l) Q := by rw [← h_cocycle]
       _ = x j ^ (m + P.totalDegree) * aeval y Q := hQ.eval₂_const_mul _ y (x j)
       _ = t (fun _ ↦ i) B ξ * x j ^ P.totalDegree := by
         rw [hQP (aeval y) (by simp [y, transition_self _ _ _ _ hj]), ht_i, pow_add, mul_right_comm]

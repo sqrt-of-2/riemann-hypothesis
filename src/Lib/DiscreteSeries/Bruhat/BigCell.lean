@@ -67,7 +67,7 @@ private lemma group_cancel_sides {y y' v v' w₁ w₂ σ τ : G}
   rw [inv_mul_eq_iff_eq_mul] at h
   simp only [← mul_assoc] at h
   replace h := mul_right_cancel h
-  grind
+  rwa [mul_assoc w₁, mul_assoc y] at h
 
 private lemma group_eq_inv_mul_of_one_mul {w₁ w₂ σ τ y' : G}
     (hw : w₁ = w₂) (h : w₁ * (σ * y') = 1 * (w₂ * τ)) : y' = σ⁻¹ * τ := by
@@ -189,7 +189,7 @@ theorem leadingMinor_weylElem_mul_of_last_entry (hσ : σ ∈ floorGroup 𝔰.ϱ
   have h_diag : snoc (fun a : Fin 𝔰.ϱ ↦ (p a).val) (p 𝔰.ϱ).val = fun a : Fin 𝔰.n ↦ (p a).val :=
     funext (lastCases (snoc_last ..) (fun a ↦ snoc_castSucc ..))
   rw [h_diag, leadingMinor, submatrix_diagonal _ _ (castLE_injective l.is_le), det_diagonal]
-  simp
+  rfl
 
 /-- If the Gram matrix of the form is unimodular over the subring `R` (hermitian and in `GL(R)`),
 then an isometry whose matrix has its entries in `R` lies in `GL(R)`. -/
@@ -286,10 +286,10 @@ lemma exists_pivot_mul_eq_one {R : Subring A} (hT : IsIntMatrix R T.splitGram) {
       weylElem, mul_weylOn_apply]
     simp only [floorOf.eq_1, lt_self_iff_false, false_and, ↓reduceIte]
     split_ifs with h_eq
-    · grind
+    · subst h_eq; rfl
     · rw [apply_eq_one_apply_of_mem_floorGroup hσ (eStar c) (inl j)
         (.inl ⟨lt_of_le_of_ne hc (Fin.val_ne_of_ne h_eq), c.is_lt⟩), Matrix.one_apply_ne]
-      simp
+      exact fun h ↦ Sum.inr_ne_inl h
   have h_entry (b : Fin (j + 1)) : M b (last j) = if b = last j then x else 0 := by
     change Z (b.castLE j.is_lt).castSucc j.castSucc = _
     rw [h_col (b.castLE j.is_lt) b.is_le]
@@ -415,7 +415,7 @@ theorem exists_integral_big_cell_decomp (hγ : γ.val ∈ intGL 𝔰.BesselIndex
     -- `w_p σ` is integral and has the same minors as `γ`, so the pivot is a unit of `R`
     rw [leadingMinor_frameGram_besselU_mul hu hu'] at h_one
     have w_int : (weylElem j p : T.G).val ∈ intGL 𝔰.BesselIndex R :=
-      weylOn_mem_intGL hT fun a ha ↦ by simp_all
+      weylOn_mem_intGL hT fun a ha ↦ by rw [Ring.inverse_unit]; exact p_int a ha
     obtain ⟨y, hy, h_pivot⟩ : ∃ y ∈ R, σ.val (eStar j) (inl j) * y = 1 :=
       exists_pivot_mul_eq_one hT.isIntMatrix hσ (mul_mem w_int σ_int).isIntMatrix hd h_one
     let x : Aˣ := Units.mkOfMulEqOne (σ.val (eStar j) (inl j)) y h_pivot
@@ -458,7 +458,7 @@ theorem exists_big_cell_decomp {A : Type} [Field A] [StarRing A] [TraceOne A] {T
     ⟨_, trivial, mul_inv_cancel₀ (h_minor l.succ)⟩
   obtain ⟨u, hu, u', hu', p, σ, hσ, h_eq, -⟩ :=
     exists_integral_big_cell_decomp h_unimodular (h_all γ.val) h_inv (last 𝔰.ϱ)
-  grind
+  exact ⟨u, hu, u', hu', p, σ, hσ, h_eq⟩
 
 /-- Let `y'` be in the unipotent group `𝖴`, let `σ`, `τ` fix all hyperbolic pairs, and let
 `w_p σ y' = y w_q τ`, where `w_p` sends `e_a` to `p a • e*_a`. Then the column of `y` at `e*_b`,
@@ -584,10 +584,10 @@ theorem big_cell_factors_mem_intGL [IsHermitianUnit T.splitGram]
     refine ⟨∏ a : Fin (l + 1), ((p a)⁻¹ : Aˣ).val, prod_mem fun a _ ↦ hp (a.castLE l.is_lt), ?_⟩
     rw [leadingMinor_frameGram_besselU_mul hu hu', leadingMinor_weylElem_mul hσ,
       ← Finset.prod_mul_distrib]
-    simp
+    exact Finset.prod_eq_one fun a _ ↦ (p a).mul_inv
   obtain ⟨v, hv, v', hv', q, τ, hτ, h_eq, v_int, v'_int, τ_int, -⟩ :=
     exists_integral_big_cell_decomp hT h_int h_minor (last 𝔰.ϱ)
   obtain ⟨-, rfl, rfl, rfl⟩ := big_cell_factors_unique hσ hτ hu hu' hv hv' h_eq
-  simp_all
+  exact ⟨v_int, τ_int, v'_int⟩
 
 end New.Filling

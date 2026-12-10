@@ -53,7 +53,7 @@ lemma New.isCMField_intermediateField {E L : Type*} [Field E] [NumberField E] [I
   have h_le : K.toSubfield ≤ TauCeti.NumberField.maximalRealOrCMSubfield L := by simp
   obtain h_real | h_cm := TauCeti.NumberField.le_maximalRealOrCMSubfield_iff.mp h_le
   · exact (IsTotallyComplex.not_isTotallyReal (K := K) h_real).elim
-  · simp_all
+  · exact h_cm
 
 /-! ## A CM criterion via a conjugation on the field -/
 

@@ -43,7 +43,7 @@ Notions from other files:
 * `New.Data.EdgeTuple`: a matrix modulo `𝔪` for each pair of nodes. A `NodeFamily` of invertible
   matrices acts on it by `New.Data.tupleAction`; `New.Data.edgeCharProd` is the product of the
   characters of the edges at the determinants of such a family.
-* `TauCeti.GridPath.formMap`: the composite of the maps by the matrices of a tuple along a path.
+* `New.GridPath.formMap`: the composite of the maps by the matrices of a tuple along a path.
 -/
 
 @[expose] public section
@@ -382,8 +382,8 @@ lemma formRep_formMap_column_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : N
     have hu : g (z, 0, b + 1) = (gridModulus ϑ).reductionGL u := by
       dsimp only [u]
       split_ifs with h
-      · grind
-      · simp
+      · rw [h, hg_end, map_one]
+      · exact (reductionGL_liftMod _).symm
     have h_edge (x : D.GridForm z 0 (b + 1)) :
         (D.gridSpace 0 z 0 b).formRep (D.gridKernel z 0 b true) k.val
             (transposedMove (tupleAction g S (columnEdge z 0 b)) x) =
@@ -519,7 +519,7 @@ edges between these two nodes. -/
 lemma columnPointDatum_congr {z : Bool} {b : ℕ} {S S' : EdgeTuple ϑ}
     (hS : ∀ i ∈ Ico b D.m, S (columnEdge z 0 i) = S' (columnEdge z 0 i)) :
     columnPointDatum z b S = columnPointDatum z b S' :=
-  prod_congr rfl fun i hi ↦ by simp_all
+  prod_congr rfl fun i hi ↦ by rw [hS i hi]
 
 /-- A value of `Ψ¹` is `0` or `1`, so it is a sum of at most one root of unity. -/
 lemma isSumOfRootsOfUnity_firstPointDatum (S : EdgeTuple ϑ) :
@@ -629,7 +629,7 @@ lemma transposedChain_one_true_eq_transposedChain {b : ℕ} (ϑ : D.MFoldTwist) 
         simp only [gridChar, Bool.not_true, Bool.cond_false]
       dsimp only [pointTransposedLift, triangleGLCard, triangleModulus, triangleTwist,
         Bool.cond_true, Bool.cond_false]
-      simp_all
+      rw [h_char]
     rw [transposedChain_of_lt 1 hb, transposedChain_of_lt ϑ hb, ih, h_step]
 
 /-- Let `ϑ` be an m-fold twist (`MFoldTwist`), `y'` a conjugate form on `Y_m` and `φ` a form on
@@ -672,7 +672,7 @@ lemma pairing_transposedChain_eq_sum {ϑ : D.MFoldTwist}
     rw [sum_tuplesOn_union h_disjoint, sum_comm]
     simp only [h_datum, h_formMap_false, p.formMap_congr (h_glue_true _ _), LinearMap.coe_sum,
       Finset.sum_apply, LinearMap.smul_apply, map_sum, map_smul, smul_eq_mul, mul_sum, mul_assoc]
-    grind
+    exact sum_congr rfl fun _ _ ↦ sum_congr rfl fun _ _ ↦ mul_left_comm _ _ _
   rw [show (TwoGridPath.first D.m).edges = p.edges false ∪ p.edges true from rfl, h_sum,
     transposedChain_one_true_eq_transposedChain ϑ zero_le, transposedChain_eq_sum zero_le,
       transposedChain_eq_sum zero_le,
@@ -706,7 +706,7 @@ lemma map_eq_one_and_edgeChar_eq_one_of_mem_nodeLevel {ϑ : D.MFoldTwist} {z : B
       (D.gridModulus 1).charOfTamePart (gridTamePart 1 false b)
         ((D.gridModulus 1).reductionGL k₀).val.det :=
     (gridChar_det (ϑ := ϑ) false b Unit 1 k₀).symm.trans (gridChar_det (ϑ := 1) false b Unit 1 k₀)
-  simp_all
+  exact ⟨hk, by simp [h_char, hk₀]⟩
 
 /-- Let `g` be a family of invertible matrices modulo `gridModulus ϑ`, one at each node, whose
 members on the first path (the nodes `(z, 0, i)`, `i ≤ D.m`) lie in `nodeLevel`: they are `1` for
@@ -786,7 +786,7 @@ lemma firstPathDatum_invariant {ϑ : D.MFoldTwist} {g : NodeFamily ϑ} (hg : IsA
     obtain rfl | hi := hi.eq_or_lt
     · rw [LevelCosets.out_zero, LevelCosets.out_zero, dite_eq_right (lt_irrefl _),
         dite_eq_right (lt_irrefl _), inv_one, one_mul, mul_one]
-      grind
+      exact hg_end z
     · rw [LevelCosets.out_zero, LevelCosets.out_zero, dite_eq_left hi, dite_eq_left hi,
         ← QuotientGroup.eq]
       exact (QuotientGroup.out_eq' (σ x (z, ⟨i, hi⟩))).trans
@@ -802,10 +802,10 @@ lemma firstPathDatum_invariant {ϑ : D.MFoldTwist} {g : NodeFamily ϑ} (hg : IsA
         update_self, update_self, hg_diag 0, ← MonoidHom.map_mul (blockInlGL (D.gridDiagEquiv 0)),
         ← MonoidHom.map_inv (blockInlGL (D.gridDiagEquiv 0)),
         ← MonoidHom.map_mul (blockInlGL (D.gridDiagEquiv 0)), h_zero, MonoidHom.map_one]
-      simp
+      exact one_mem _
     · rw [Pi.mul_apply, Pi.inv_apply, Pi.mul_apply, LevelCosets.family, LevelCosets.family,
         update_of_ne h_corner, update_of_ne h_corner]
-      grind
+      exact h_coset z i hi
   rw [← firstPointDatum_invariant h_level (tupleAction (σ x).family S)]
   simp only [← mul_assoc, ← edgeCharProd_mul, ← tupleAction_mul, mul_inv_cancel, one_mul]
 
@@ -841,11 +841,11 @@ lemma isPathDatum_firstPathDatum (ϑ : D.MFoldTwist) :
     -- Some translate of `Ψ¹` is nonzero at `S`, and translation keeps split injectivity.
     obtain ⟨x, -, hx⟩ := exists_ne_zero_of_sum_ne_zero hS
     obtain ⟨z, i, hi, rfl⟩ := mem_edges_first.1 he
-    obtain rfl : z = false := by grind
+    obtain rfl : z = false := by simpa [IsVerticalEdge] using h_vertical
     have h_false : columnPointDatum false 0 (tupleAction x.family S) ≠ 0 :=
       left_ne_zero_of_mul (right_ne_zero_of_mul hx)
     obtain ⟨L, hL⟩ : HasLeftInv (tupleAction x.family S (columnEdge false 0 i)) :=
-      hasLeftInv_of_edgePointDatum_ne_zero (prod_ne_zero_iff.1 h_false i (by simp_all))
+      hasLeftInv_of_edgePointDatum_ne_zero (prod_ne_zero_iff.1 h_false i (by simpa))
     refine ⟨(x.family (false, 0, i)).val * L * (x.family (false, 0, i + 1))⁻¹.val, ?_⟩
     -- Conjugate the equation of the left inverse `L` by the matrix at `(0, i)`.
     simpa only [tupleAction, Matrix.mul_assoc, Matrix.mul_one, ← Units.val_mul, mul_inv_cancel,

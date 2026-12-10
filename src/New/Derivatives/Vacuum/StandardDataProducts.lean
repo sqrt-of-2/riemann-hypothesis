@@ -259,7 +259,7 @@ lemma intVacuum_eq_sum_smul_vacElem {V : Space (E P s) n ε} {Y : Type} [Fintype
       (M⁻¹ * (c i * V.vacElem (finVec (x i)))) • intVacuum V := by
     simp only [intVacuum, Space.smul_apply]
     module
-  simp [h_term, ← Finset.sum_smul, ← Finset.mul_sum, h_sum, inv_mul_cancel₀ hM]
+  simp only [h_term, ← Finset.sum_smul, ← Finset.mul_sum, h_sum, inv_mul_cancel₀ hM, one_smul]
 
 variable {V : Space (E P s) n ε} [PadicPlace p]
 
@@ -343,7 +343,7 @@ lemma exists_intVacuum_eq_sum_of_isThetaFunction [V.IsStd] {b : ℕ} (hb : p.Cop
   · rw [← map_nsmul, ← mem_idealLattice, smul_sub, ← Nat.cast_smul_eq_nsmul (P.E s) b (pt x.1)]
     exact sub_mem (nsmul_mem (hperiod x.2) b) (hpt x.1)
   · simp only [h_vacuum, Fintype.sum_prod_type, Finset.smul_sum, mul_smul, sub_eq_add_neg, map_add]
-    simp_all
+    exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by rw [hr (i, j)]
 
 end VacuumExpansion
 
@@ -407,7 +407,7 @@ def thetaMultiples {J : Type} [Fintype J] (μ : J → InfinitePlace (P.E s) × n
   zero_mem' := ⟨0, zero_mem (P.cmCurve.multiSeriesRing μ), by simp⟩
   add_mem' := by
     rintro g g' ⟨H, hH, hg⟩ ⟨H', hH', hg'⟩
-    exact ⟨H + H', add_mem hH hH', by grind⟩
+    exact ⟨H + H', add_mem hH hH', by rw [map_add, map_add, hg, hg', mul_add]⟩
   smul_mem' := by
     rintro a g ⟨H, hH, hg⟩
     refine ⟨ιₚ a • H, P.cmCurve.smul_mem_multiSeriesRing a.property hH, ?_⟩

@@ -413,7 +413,7 @@ lemma map_skewMeasure_mul_unit (hu : star u.val = u) :
            (u * β.val) := by
           rw [star_mul', star_mul', hu, skewAdjoint.star_val_eq]
           ring
-      _ = u * β.val := by simp
+      _ = u * β.val := by rw [element_add_star, one_mul]
   rw [funext h_skewPart, map_skewMeasure_hermitianMul u hu, rpow_neg, one_div]
 
 /-! ### Properties of the chart and of disintegrations -/

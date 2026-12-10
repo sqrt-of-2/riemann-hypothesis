@@ -99,7 +99,7 @@ lemma New.GaloisRep.exists_place_apart {ℓ : ℕ} {E : Type} {D : ℕ} [ThePrim
       ∃ x : FinPlace E, x.below (QuadField D) = z.below (QuadField D) ∧
         x ≠ y ∧ star x ≠ y ∧ x ≠ u ∧ star x ≠ u := z_split.exists_place_above_ne y u
   -- `x` lies above `ℓ`, so some `ℓ`-adic embedding `θ` induces it.
-  have hℓ_below : ↑ℓ ∈ (x.below (QuadField D)).asIdeal := by simp_all
+  have hℓ_below : ↑ℓ ∈ (x.below (QuadField D)).asIdeal := by simpa [x_below] using hz
   have hx : ↑ℓ ∈ x.asIdeal := by simpa using hℓ_below
   obtain ⟨θ, hθ⟩ : ∃ θ : Ω →+* PadicAlgCl ℓ, (intQpBar ℓ).comap θ = placeOver x :=
     exists_comap_intQpBar_eq (x.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.mpr hx)
@@ -108,19 +108,19 @@ lemma New.GaloisRep.exists_place_apart {ℓ : ℕ} {E : Type} {D : ℕ} [ThePrim
   let σ : E →+* ℂ := RingHom.comp ιℓ.symm (θ.comp (algebraMap E Ω))
   have hσ : ιℓ.toRingHom.comp σ = θ.comp (algebraMap E Ω) := RingHom.ext fun a ↦ by simp [σ]
   have x_induced : InducesPlacePair (l := ℓ) x (NumberField.InfinitePlace.mk σ) :=
-    inducesPlacePair_mk x σ (by grind)
+    inducesPlacePair_mk x σ (by rw [inducedPrime, hσ, h_place])
   -- An infinite place induces one place up to conjugation, and `u` is neither `x` nor `star x`.
   have u_not_induced : ¬InducesPlacePair (l := ℓ) u (NumberField.InfinitePlace.mk σ) := by
     rintro (hu | hu) <;> obtain hx' | hx' := x_induced
-    · simp_all
+    · exact x_ne_u (star_injective (hx'.symm.trans hu))
     · exact star_ne_u (star_eq_iff_star_eq.mp (hu.symm.trans hx'))
-    · simp_all
-    · simp_all
+    · exact star_ne_u (hx'.symm.trans hu)
+    · exact x_ne_u (hx'.symm.trans hu)
   exact ⟨x, θ,
     { placeOfEmb_eq := h_place
       inducesPlacePair := x_induced
       not_inducesPlacePair := u_not_induced
-      isSplitPrimeToDisc := by simp_all
+      isSplitPrimeToDisc := by rwa [x_below]
       below_eq := x_below
       ne_left := x_ne_y
       star_ne_left := star_ne_y
@@ -203,7 +203,7 @@ lemma New.GaloisRep.exists_attached_of_isApproximatingMonoid {ℓ : ℕ} {E : Ty
     filter_upwards [r_frob i, hd] with p h_char ⟨_, _, h_pair⟩
     simp [trace_eq_neg_charpoly_coeff, h_char, h_pair]
   have fst_mem : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (d p (a - 1)).val.fst ∈ L :=
-    hd.mono fun p ⟨_, h_mem, h_pair⟩ ↦ by simp_all
+    hd.mono fun p ⟨_, h_mem, h_pair⟩ ↦ by rwa [h_pair]
   have trace_tendsto (g : Gal(Ω/E)) (i : (η : Set.Ioi 0) × Fin (s η)) :
       (mostFrobeniiAt E g).Tendsto (fun p : FrobeniusDatum E ↦ (d p (a - 1)).val.snd i)
         (nhds (r i g).val.trace) :=
@@ -285,9 +285,9 @@ lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [C
     lia
   by_cases hσ : σ = Φ τ
   · refine ⟨_, h_free.const_add_mul (a - 1 - κ.2 τ) one_ne_zero, fun i ↦ Multiset.mem_map.2
-      ⟨i, Multiset.mem_range.2 i.isLt, (ite_eq_left hσ).trans (by grind)⟩⟩
+      ⟨i, Multiset.mem_range.2 i.isLt, (ite_eq_left hσ).trans (by linarith [h_sum i])⟩⟩
   · refine ⟨_, h_free.const_add_mul (κ.2 τ) (neg_ne_zero.2 one_ne_zero), fun i ↦ Multiset.mem_map.2
-      ⟨i, Multiset.mem_range.2 i.isLt, (ite_eq_right hσ).trans (by grind)⟩⟩
+      ⟨i, Multiset.mem_range.2 i.isLt, (ite_eq_right hσ).trans (by linarith [h_sum i])⟩⟩
 
 /-- Let `v` be a split place, `V` an open subgroup, and `ϑ` a character of the matrices `≡ 1`
 modulo `v` that is trivial on those `≡ 1` modulo `v ^ 2`. There are a level `K` and a character
@@ -325,7 +325,7 @@ lemma New.GaloisRep.exists_isLevel_of_localCongruence_hom {E : Type} {a : ℕ} [
   have χ_off (k : K.toSubgroup) (k_v : atPlace v k.val = 1) : χ k = 1 := by simp [χ, k_v, ϑ_one]
   have j_mem (j : localCongruence (Fin a) v 0) : ofSplitPlace v_split j.val ∈ K.toSubgroup := by
     have j_int : j.val ∈ localIntGL (Fin a) v := j.prop.1
-    simp_all
+    simpa [mem_K] using j_int
   exact ⟨K.toSubgroup, χ, ⟨inf_le_right, K.isOpen'⟩, χ_near, K_off, χ_off,
     fun j ↦ ⟨⟨_, j_mem j⟩, rfl, by simp [χ]⟩⟩
 
@@ -462,7 +462,7 @@ private lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [C
   · rintro k ⟨k_int, k_off⟩
     obtain ⟨k_v, k_S⟩ : atPlace v k = 1 ∧ ∀ w ∈ S, atPlace w k = 1 := by simpa using k_off
     have k_mem : k ∈ K := (K_off k k_int k_v).2 (S_level ⟨k_int, mem_trivialOn.2 k_S⟩)
-    simp_all
+    exact ⟨k_mem, χ_off ⟨k, k_mem⟩ k_v⟩
   · intro w v_ne star_v_ne x_ne_w star_x_ne_w le_H
     obtain ⟨w_off, star_w_off⟩ := S_min w x_ne_w star_x_ne_w le_H
     have star_w_ne : star w ≠ v := fun h ↦ star_v_ne (star_eq_iff_star_eq.mp h)
@@ -482,7 +482,7 @@ private lemma New.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} 
         (stdLevel E (Fin a) ⊓ trivialOn (Fin a) U) := by
     rintro g hg ⟨k, k_off⟩
     obtain ⟨k_mem, χ_k⟩ := hK.exists_mem_of_trivialOn k k_off
-    simp_all
+    simpa [χ_k] using hg ⟨k, k_mem⟩
   have : Module.Finite ℂ (levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) :=
     (stdSpace E (Fin a)).finite_formTranslation_levelSpace μ hK.isLevel.isOpen χ
   refine le_span_isSphericalOff _ le_sph fun y hy y_off star_off j g hg ↦ ?_

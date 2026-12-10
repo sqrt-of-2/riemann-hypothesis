@@ -92,7 +92,7 @@ lemma HasCellRank.exists_isotropic_inter_vector (hj : S.HasCellRank j γ) (d : F
     have hx_top : x 𝔰.top = 0 := (hx 𝔰.top h_low).trans (snoc_last ..)
     have h_last : star (y 𝔰.top) * y 𝔰.top = star (x 𝔰.top) * x 𝔰.top :=
       star_mul_last_eq_of_frameImage_eq hxy
-    have hy_top : y 𝔰.top = 0 := by simp_all
+    have hy_top : y 𝔰.top = 0 := by simpa [hx_top] using h_last
     have h_frame : γ⁻¹.val.val *ᵥ frameImage 1 *ᵥ x = frameImage 1 *ᵥ y :=
       (frameImage_mulVec _ x).symm.trans hxy.symm
     refine ⟨x, y, hx_top, hy_top, fun a ha ↦ ?_, h_frame⟩
@@ -205,7 +205,7 @@ lemma linkMatrix_mul_toCols₁ : linkMatrix γ * u.toCols₁ = 0 :=
 /-- The first columns of an orthogonal lift lie in `A`. -/
 lemma toCols₁_eq_fromRows : u.toCols₁ = fromRows u.toCols₁.toRows₁ 0 := by
   ext (a | a | a) y
-  · simp
+  · rfl
   · simpa [linkMatrix, Matrix.mul_apply, Matrix.one_apply] using
       congrFun₂ hu.linkMatrix_mul_toCols₁ (inl a) y
   · simpa [Matrix.mul_apply, Matrix.one_apply, splitGram, apply_ite star] using
@@ -352,7 +352,7 @@ lemma submoduleIndex_colLattice_dvd_preimageLattice {μ : Type}
     choose w hw using h_span
     have h_eq : M * (of w)ᵀ = P := ext_col hw
     obtain ⟨y, rfl⟩ := hx_span
-    exact ⟨(of w)ᵀ *ᵥ y, by simp_all⟩
+    exact ⟨(of w)ᵀ *ᵥ y, by rw [mulVecLin_apply, mulVec_mulVec, h_eq, mulVecLin_apply]⟩
   exact ⟨y, hx_int, rfl⟩
 
 /-- Let `k` be finite-adelic, acting on the standard lattice with Gram matrix
@@ -402,7 +402,7 @@ lemma torsionIndex_dvd_submoduleIndex
   have h_class (y : Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ → 𝔸f E) : isotropicFramePair k *ᵥ y =
       ι *ᵥ l *ᵥ isotropicFramePair k *ᵥ y + B *ᵥ P *ᵥ y := by
     simp only [mulVec_mulVec, ← add_mulVec]
-    grind
+    rw [← hl h_orth]
   -- For `y` with `isotropicFramePair k *ᵥ y` integral, the correction in `I` is in the lattice of
   -- the `e_a` and `k e_a`.
   have h_correction {y : Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ → 𝔸f E}

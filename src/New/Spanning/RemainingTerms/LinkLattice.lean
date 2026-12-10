@@ -159,7 +159,7 @@ lemma IsOrthogonalLift.exists_mul_classOf_eq_and_linkMatrix_mul_eq [Fintype τ]
     hl (classCoord_orthogonal hu.toCols₁_mul_toCols₂ a)
   refine ⟨fromRows (-(a.val * (l * t))) 1, ?_, ?_⟩
   · rw [h_split, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one, ← Matrix.mul_assoc _ a.val]
-    grind
+    exact eq_neg_add_of_add_eq h_class.symm
   · rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_fromRows]
     simp
 
@@ -504,7 +504,7 @@ lemma exists_lifts_linkDiscSq_le [Fintype τ] [HasEnoughRootsOfUnity E 5040] [De
     gcongr
     exact_mod_cast h_le
   · unfold w
-    simp_all
+    exact_mod_cast h_ne
 
 section IndicesPos
 
@@ -523,7 +523,7 @@ lemma isotropicRowsIndex_mul_torsionIndex_ne_zero :
       (Fin (Module.finrank E (link γ))) E, HasLeftInv v ∧ colSpan v = link γ :=
     exists_hasLeftInv_colSpan_eq (link γ)
   obtain ⟨-, -, -, h_ne⟩ := exists_lifts_linkDiscSq_le hγ hj hv_inv hv_span
-  simp_all
+  exact_mod_cast h_ne
 
 /-- For a term of cell rank `j`, the index `isotropicRowsIndex` at `h_c⁻¹ γ h_c'` is finite, hence
 positive. -/
@@ -558,7 +558,7 @@ lemma maxGauge_pos :
       (Nat.cast_pos.2 (isotropicRowsIndex_inv_pos hγ hj))
   have h_top : 0 < (S.N : ℝ) ^ numInfPlaces E * S.minorNorm j γ := by positivity
   rw [hj.maxGauge_eq]
-  simp_all
+  exact div_pos (lt_sup_of_lt_right h_top) h_indices
 
 end IndicesPos
 

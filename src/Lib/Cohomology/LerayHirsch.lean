@@ -196,7 +196,7 @@ lemma truncMap.exact_of_exact {S : AbFunctor C} {ξ : H M N e} {ζ : H S M n}
     have h_idem : degreeTrunc d (m + e) (degreeTrunc d (m + e) a) = degreeTrunc d (m + e) a := by
       ext i k
       by_cases h : k + d i < m + e <;> simp [degreeTrunc, h]
-    simp_all
+    simpa [hy] using h_idem
   · -- Conversely `ζ` kills what comes from `ξ`, component by component.
     simp [← hy, Finsupp.ext_iff, h_exact.apply_apply_eq_zero]
 
@@ -255,7 +255,7 @@ lemma lerayHirsch.devissage :
   have h_id_zero : 𝟙 (Φ.obj S) = 0 := by simpa using Φ.congr_map hS
   have h_tgt : ∀ n : ℕ, Subsingleton (H (Φ S) F n) := subsingleton_of_id_eq_zero h_id_zero F
   -- a map between groups with one element is bijective
-  exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
+  aesop
 
 end
 

@@ -379,8 +379,8 @@ lemma exists_boundsSelmer_and_eval_dvd {d : FinPlace E → AuxPrimeData E (ℓ ^
     exact length_le_of_relLength_le h_untie (hG_bound O' e x)
   -- The claim is the image of `h_dvd` under `f`.
   refine ⟨P, hP_bound, ?_⟩
-  simpa [Polynomial.hom_eval₂, MvPolynomial.eval₂_comp_left, Polynomial.eval_map, Function.comp_def,
-    RingHom.comp_apply, x, a] using map_dvd f h_dvd
+  simpa only [map_mul, Polynomial.hom_eval₂, MvPolynomial.eval₂_comp_left, Polynomial.eval_map,
+    MvPolynomial.eval_map, Function.comp_def, RingHom.comp_apply, x, a] using map_dvd f h_dvd
 
 /-- Let `P` bound, at all points `x`, the length of the Selmer module `Sel(x)` modulo `ℓ ^ M` of the
 twist of `T` at `x`, unramified outside `S ∪ J ∪ J̄` and with the relations `T.classRelations`
@@ -502,7 +502,7 @@ lemma twistedLengthLe_pointChar {O : CoeffRing ℓ} (T : SelmerDatum ℓ S₀ g�
     simp only [value, CoeffRing.normLength_addVal_eval₂ hO, map_sub, map_one]
   have h_level : O'.normLength (addVal O'.val (ℓ ^ M)) = M := by simp
   have h_lt' : addVal O'.val value < addVal O'.val (ℓ ^ M) :=
-    (CoeffRing.normLength_mono (O := O')).reflect_lt (by grind)
+    (CoeffRing.normLength_mono (O := O')).reflect_lt (by rwa [h_val, h_level])
   have h_len : T.divisibleLength J (inclusion hO).toRingHom (pointChar lam ζ' hζ'_pow) ≤
       addVal O'.val value :=
     T.divisibleLength_pointChar_le hP _ hζ'_pow h_lt'

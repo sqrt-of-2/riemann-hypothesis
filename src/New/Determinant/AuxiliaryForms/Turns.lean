@@ -321,7 +321,7 @@ lemma columnFourier_congr {S S' : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
   funext v' y
   refine sum_congr rfl fun v _ ↦ congrArg _ (hΨ'.dependsOn fun e he ↦ ?_)
   -- The tuples of `S, y, v` and of `S', y, v` agree on every old edge.
-  obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by grind
+  obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
   · simp [oldTuple]
   · simp [hc.oldTuple_low]
   · simp [hc.oldTuple_apply_of_mem _ _ he, h_eq e he]
@@ -356,7 +356,7 @@ lemma columnFourier_tupleAction (hc : c.IsTurn ϑ w)
       Ψ' (tupleAction g' (c.oldTuple S y v)) = Ψ' (c.oldTuple (tupleAction g S)
         ((c.sumGL g)⁻¹.val * y * k.val) ((c.sndGL g)⁻¹.val * v)) := by
     refine hΨ'.dependsOn fun e he ↦ ?_
-    obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by grind
+    obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
     · -- On `Ṽ' → W₂` the equation holds entry by entry in the two blocks of columns.
       simp [tupleAction, oldTuple, h_ext, h_snd, ← Matrix.ext_iff, ← map_inv, Matrix.mul_apply,
         reindex_equiv c.sndEquiv, reindex_equiv c.lowEquiv, toRows₂, Matrix.one_apply]

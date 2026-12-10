@@ -322,7 +322,7 @@ lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSpli
   have ha : IsLabel (card ρ) a := hc.scaleRoots _
   have ha_sqfree : Squarefree a := by
     obtain ⟨-, h_sqfree, -⟩ := ha
-    grind
+    exact h_sqfree
   let ε : {i // b i = 0} ≃ ρ := (Equiv.subtypeEquivRight h_block).trans e.toEquivRange.symm
   let π : parabolic b →* GL ρ (ResField w) := (reindexGL ε).toMonoidHom.comp (blockHom b 0)
   have h_par (k : intGL n Valued.v.integer) (hk : reduceGL k ∈ parabolic b) :

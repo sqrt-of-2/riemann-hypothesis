@@ -68,7 +68,7 @@ lemma IsTargetBounded.pairWeil_one_left {W : Space E n s} {V : Space E a t} {f :
   have h_norm : ‖pairTheta W V α' β' (pairWeil W V α β (1, k) f) (g, h)‖ =
       ‖pairTheta W V α' β' f (g, h * k)‖ := by
     simp [pairTheta, pairWeil, rep_apply_apply, ← map_mul, Circle.norm_coe]
-  simp_all
+  exact h_norm.trans_le (h_bound α' β' g (h * k))
 
 /-- The theta integral is homogeneous in the datum. -/
 lemma thetaIntegral_smul (α β : AutChar E) (c : ℂ) (f : 𝒮 (W.hom V)) (x : G E s) :
@@ -141,8 +141,8 @@ lemma thetaLarge_translate_mul (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n) (v : Pai
   let k := atPlaces 𝔠.ramifiedPlaces g⁻¹
   have h_trans : (fun y ↦ Φ (y * k.val)) ∈ schwartzBruhat Set.univ :=
     schwartzBruhat.comp hΦ (fun y ↦ y * k⁻¹.val) (fun y ↦ by simp) (Set.mapsTo_univ _ _)
-  have h_char :
-      (rankTwist 𝔠.character⁻¹ n).spaceChar (card a) = 𝔠.character⁻¹.baseChange * υ ^ card b := by
+  have h_char : (rankTwist 𝔠.character⁻¹ n).spaceChar (card a) = 𝔠.character⁻¹.baseChange * υ ^ card
+    b := by
     rw [← spaceChar_rankTwist (n := n) hn]
     simp [AutChar.spaceChar, ← card_congr σ, pow_add, mul_assoc, mul_comm (υ ^ card a)⁻¹]
   -- `pairWeil` undoes the translation; its scalar combines with the factor `χ (det g_S⁻¹)`

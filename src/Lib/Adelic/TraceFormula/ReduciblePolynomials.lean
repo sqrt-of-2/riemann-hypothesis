@@ -55,13 +55,13 @@ lemma exists_isCoprime_mul_of_not_irreducible {F : Type} [Field F] {R : F[X]} (h
   obtain ⟨Q, hQ_monic, hQ_irred, hQ_dvd⟩ := R.exists_monic_irreducible_factor h_not_unit
   obtain ⟨i, A, h_not_dvd, rfl⟩ : ∃ (i : ℕ) (A : F[X]), ¬Q ∣ A ∧ R = Q ^ i * A :=
     WfDvdMonoid.max_power_factor h_monic.ne_zero hQ_irred
-  have hi : i ≠ 0 := fun hi ↦ h_not_dvd (by simp_all)
+  have hi : i ≠ 0 := fun hi ↦ h_not_dvd (by simpa [hi] using hQ_dvd)
   refine ⟨Q ^ i, A, (hQ_irred.coprime_iff_not_dvd.2 h_not_dvd).pow_left,
     mt (isUnit_pow_iff hi).1 hQ_irred.not_isUnit, fun h_unit ↦ ?_, rfl⟩
   obtain rfl : A = 1 := ((hQ_monic.pow i).of_mul_monic_left h_monic).isUnit_iff.1 h_unit
-  obtain rfl | hi_gt : i = 1 ∨ 1 < i := by lia
-  · simp_all
-  · grind
+  obtain rfl | hi_gt : i = 1 ∨ 1 < i := by omega
+  · exact h_red (by simpa using hQ_irred)
+  · exact h_pow Q i hi_gt (mul_one _)
 
 namespace Space
 

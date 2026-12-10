@@ -196,9 +196,9 @@ lemma conjTranspose_mul_one_add_smul_vecMulVec {R n : Type*} [CommRing R] [StarR
     (1 + A • vecMulVec ρ (star ρ))ᴴ * (1 + A • vecMulVec ρ (star ρ)) = 1 := by
   -- The projection `Q = ρ ρ*` is hermitian and idempotent.
   set Q : Matrix n n R := vecMulVec ρ (star ρ) with hQ
-  have h_adj : Qᴴ = Q := by simp_all
+  have h_adj : Qᴴ = Q := by rw [hQ, conjTranspose_vecMulVec, star_star]
   have h_sq : Q * Q = Q := by rw [hQ, vecMulVec_mul_vecMulVec, hρ, one_smul]
-  have h_sum : star A + A + star A * A = 0 := by grind
+  have h_sum : star A + A + star A * A = 0 := by grind [star_one]
   calc (1 + A • Q)ᴴ * (1 + A • Q)
     _ = 1 + (star A + A + star A * A) • Q := by
       simp [h_adj, add_mul, mul_add, smul_smul, h_sq, add_smul, add_assoc, mul_comm]
@@ -327,7 +327,7 @@ lemma neighbourMatrix_apply_of_notMem [DecidableEq X] [DecidableEq X'']
     {w : FinPlace E} (hw : w ∉ P) (hw_star : star w ∉ P) (i m : PairIndex X X'') :
     evalAt w (neighbourMatrix X X'' P π i m) = if i = m then 1 else 0 := by
   rw [neighbourMatrix_apply, map_add, map_mul, neighbourScale_apply_of_notMem hw hw_star]
-  simp
+  split_ifs <;> simp
 
 /-- The coefficient `neighbourCoeff X X'' P π m` attached to each column `m` of `neighbourMatrix`
 has component `0` at every place `w` outside `P` and its conjugate. -/
@@ -523,7 +523,7 @@ lemma commute_neighbourMatrix_diagonal (hP : IsSplitLevel P N)
   ext i m : 1
   rw [mul_diagonal, diagonal_mul]
   simp only [neighbourMatrix, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
-  grind
+  grind [h_scale i, h_scale m]
 
 /-- The diagonal matrix of the factors `κ`, each of which has norm one, as a finite point of the
 unitary group. -/
@@ -797,7 +797,7 @@ lemma latticeUnitary_smul_of_mem_vanishingAbove (hπ : IsSplitSquarefree P (N : 
       star_idem_mul_self (P : Set (FinPlace E)), idem_mul_star hπ.isConjDisjoint]
   ext1 i
   simp only [latticeUnitary_smul, kroneckerOne_smul, coe_neighbourUnitary, neighbourMatrix_mulVec]
-  grind
+  grind [h_scale (lastSource, i.2), h_scale (lastTarget, i.2)]
 
 /-- Let `π` be split squarefree for `N` at `P`. Let `κ` be row factors that are `1` or a fixed adele
 `δ` of norm one, with denominators bounded by `β` and `β̄` (`IsScalingAtM`). Off `P` and its
@@ -954,7 +954,7 @@ lemma existsUnique_add_neighbourTranslation_mem [Fact N.Prime] (hP : IsSplitLeve
     simp only [← h_conj, latticeUnitary_smul, ← hz, mem_integralBox, add_mul, ← star_idem,
       idem_conjClosure_eq_add_star hπ.isConjDisjoint,
       add_mem_cancel_left (idem_mul_neighbour_add_translation_mem hπ hz_idem y _)]
-  simp_all
+  exact ⟨y₀, (h_iff y₀).2 rfl, fun y hy ↦ ((h_iff y).1 hy).symm⟩
 
 omit [Fintype X] [Fintype X'] [Fintype X''] [DecidableEq X] [DecidableEq X'] [DecidableEq X''] in
 /-- Under `hπ`, the translations `n y = neighbourTranslation X X'' y` are supported above `N`:

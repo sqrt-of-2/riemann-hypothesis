@@ -190,7 +190,7 @@ private lemma smul_schrodingerOpAt_directDatum_mem_standardData (x : D.Translati
   let δ' : 𝓞 D.E := star (algebraMap (𝓞 P.K) (𝓞 D.E) δ)
   have hN_mem : (D.N : 𝓞 D.E) * (1 : ℕ) ∈ 𝔪.ideal := h𝔪 (by simpa using natCast_level_mem)
   have hδ'_mem : δ' ∈ 𝔪.ideal := by
-    suffices ∀ w ∈ D.nonInducedPlaces, δ' ∈ w.asIdeal from h𝔪 (by simp_all)
+    suffices ∀ w ∈ D.nonInducedPlaces, δ' ∈ w.asIdeal from h𝔪 (by simpa)
     simpa [δ', nonInducedPlaces] using hδ_mem
   -- `Θ` is given by the function `Ψ` modulo `𝔪` that tests the last column at each place.
   let Ψ : (D.X (j + 1) × D.X j → 𝔪.ResidueRing) → ℂ := fun T ↦
@@ -295,7 +295,7 @@ lemma lift_schrodingerOpAt_comp (j : ℕ) (v : (D.homX j).finitePart)
     simp only [Matrix.coe_units_inv, liftKernel_ω, pairWeilFinite_schrodingerOpAt,
       ↓spaceChar_rankTwist, ↓card_X, smul_smul, div_mul_mul_cancel, mul_inv_cancel, one_smul]
   rw [h_datum, ← (D.liftKernel ϑ j).lift_equivariant (embedGL g)]
-  simp
+  simp [Units.smul_def]
 
 section LiftAtN
 

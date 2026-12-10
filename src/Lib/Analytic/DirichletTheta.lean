@@ -98,7 +98,7 @@ lemma cpow_smul_gaussianThetaSeries (s : ℂ) (ht : 0 < t) :
   have h_sqrt : (√t : ℂ) = t ^ (2⁻¹ : ℂ) := by simp [sqrt_eq_rpow, ofReal_cpow ht.le]
   rw [TauCeti.gaussianThetaSeries_def, h_sqrt, smul_eq_mul, smul_eq_mul, ← mul_assoc,
     ← cpow_add _ _ (ofReal_ne_zero.2 ht.ne')]
-  grind
+  ring_nf
 
 /-- The Mellin transform of `θ(u) = u ^ (1/2) ∑_{n ≥ 1} c(n) w(n u)` at `s - 1/2` is that of the sum
 at `s`. -/
@@ -216,7 +216,7 @@ lemma hasSum_mul_gaussianMonomial_of_classes (Φ : ZMod q → ℂ) {S : ZMod q �
     have h_arg : ((ZMod.cast a + q * m : ℤ) : ℝ) * t = (m + a.val / q) * (q * t) := by
       have hq : (q : ℝ) ≠ 0 := NeZero.ne _
       simp [field]; ring
-    simp_all
+    rw [Function.comp_apply, ite_eq_left h_mod, h_mod, h_arg]
   simpa using hasSum_sum fun (a : ZMod q) (_ : a ∈ Finset.univ) ↦ h_range a
 
 /-- If `∑_n e^(2πi a n / q) w(n / (q t)) = i ^ j q t S a` for every class `a` modulo `q`, where `w`
@@ -234,7 +234,7 @@ lemma hasSum_invDFT_mul_gaussianMonomial (Φ : ZMod q → ℂ) {S : ZMod q → �
     rw [← zsmul_eq_mul', AddChar.map_zsmul_eq_zpow, stdAddChar_apply, toCircle_apply,
       ← Complex.exp_intCast_mul]
     push_cast
-    grind
+    ring_nf
   have h_value : (∑ a : ZMod q, Φ a * (I ^ j.val * (q * t : ℝ) * S a)) / q =
       I ^ j.val * t * ∑ a : ZMod q, Φ a * S a := by
     have hq : (q : ℂ) ≠ 0 := NeZero.ne _
@@ -242,7 +242,7 @@ lemma hasSum_invDFT_mul_gaussianMonomial (Φ : ZMod q → ℂ) {S : ZMod q → �
   rw [← h_value]
   refine ((hasSum_sum fun a _ ↦ (h_dual a).mul_left (Φ a)).div_const q).congr_fun fun n ↦ ?_
   simp only [invDFT_apply, h_char, smul_eq_mul, Finset.mul_sum, Finset.sum_mul, Finset.sum_div]
-  grind
+  exact Finset.sum_congr rfl fun a _ ↦ by ring
 
 /-- For a Dirichlet character `χ ≠ 1` modulo `q` of parity `j ∈ {0, 1}`, primitive or not, Poisson
 summation in the classes modulo `q` gives `t |∑ χ(n) w(n t)| = |∑ 𝓕⁻ χ(n) w(n / (q t))|` for

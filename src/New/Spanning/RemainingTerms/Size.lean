@@ -291,7 +291,7 @@ lemma tsum_ite_representative_eq_one {c c' : S.Classes}
     have h_same : DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent c') γ =
         DoubleCoset.mk _ _ ((a : S.classUnipotent c) * γ * (b : S.G E)⁻¹) :=
       (DoubleCoset.eq ..).mpr ⟨_, a.prop, _, b⁻¹.prop, rfl⟩
-    simp_all
+    exact (congrArg ρ h_same.symm).trans h_rep
   simp_rw [rep_eq, ← tsum_prod]
   let a₀ : (S.classUnipotent₀ c).subgroupOf (S.classUnipotent c) := ⟨⟨u, hu.1⟩, hu⟩
   rw [tsum_eq_single (a₀, (⟨u', hu'⟩ : S.classUnipotent c')⁻¹) ?_]
@@ -363,7 +363,7 @@ theorem enorm_integral_besselKernel_le [S.IsAdmissible] {γ : S.G E} (h_near : S
     have hω_ne : ω z ≠ 0 := fun h_zero ↦ hz (by simp [φ, h_zero])
     have h_kernel_ne : S.besselKernel .cut γ z ≠ 0 := by simp_all
     obtain ⟨h_cut, -⟩ := inCut_of_besselKernel_ne_zero h_kernel_ne v
-    simp_all
+    exact ω_box z v hω_ne h_cut
   obtain ⟨-, h_integral_le⟩ := BesselSystem.enorm_integral_pairKernel_cut_le S.besselSystem h_pos
     (mem_frameBox_of_mem_boxedPoints y₀_boxed) (mem_frameBox_of_mem_boxedPoints γy₀_boxed)
     h_radius φ_meas φ_le φ_inv φ_box
@@ -374,7 +374,7 @@ theorem enorm_integral_besselKernel_le [S.IsAdmissible] {γ : S.G E} (h_near : S
   simp only [h_kernel, ← Complex.coe_smul]
   refine h_integral_le.trans ?_
   gcongr with z
-  simp_all
+  exact φ_enorm_le z
 
 /-- The chosen representative of the double coset `U⁰_c γ U⁰_c'` is of the form `u * γ * v` with
 `u ∈ U⁰_c` and `v ∈ U⁰_c'`. -/
@@ -439,7 +439,7 @@ lemma toReal_smul_besselKernel_eq_zero [S.IsAdmissible] [HasEnoughRootsOfUnity E
   have h_kernel : S.besselKernel .cut γ y ≠ 0 := right_ne_zero_of_smul hy
   obtain ⟨δ, hδ, h_same⟩ := exists_isNearRepresentative_of_besselKernel_ne_zero (c := c) (c' := c')
     h_kernel fun h_zero ↦ hy (by simp [h_zero])
-  simp_all
+  exact h_none δ hδ h_same
 
 /-- For a near term `γ ∈ S.termsOver c s c'` with `S.termDisc γ ≠ 0`, a box partition of unity
 `ω` for `c` whose cut-removal tail is at most `S.unipotentCovolume * (S.b ^ (k³ f))⁻¹ / 2` gives an
@@ -565,7 +565,7 @@ lemma enorm_amplitudeSum_le_orbitBound_top (hT : S.IsStable T)
     obtain ⟨-, h_maximal⟩ := hρ ⟦γ⟧
     have h_none (δ : S.G E) (hδ : S.IsNearRepresentative c c' δ) :
         DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent c') δ ≠ DoubleCoset.mk _ _ γ.val :=
-      fun h_same ↦ h_nearRep (by simp_all)
+      fun h_same ↦ h_nearRep (by simpa [h_rep] using h_maximal h_same (fun _ ↦ hδ) hδ)
     simp [ω, toReal_smul_besselKernel_eq_zero h_none]
 
 omit [S.IsAdmissible] [HasEnoughRootsOfUnity E 5040] in

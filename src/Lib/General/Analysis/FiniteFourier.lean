@@ -166,7 +166,7 @@ lemma Exchange.exists_matrixFourier_eq_mul_inv_det (hχ : IsPrimitiveMulChar χ)
   obtain ⟨γ, h_norm, h_fourier⟩ := hψ.exists_traceFourier_eq_mul_inv_det (n := a) h_prim
   have h_card : Fintype.card (Matrix a a R) = Fintype.card R ^ Fintype.card a ^ 2 := by
     rw [Fintype.card_congr Matrix.of.symm, Fintype.card_fun, Fintype.card_fun, ← pow_mul, sq]
-  refine ⟨γ, by simp_all, ?_⟩
+  refine ⟨γ, by rw [h_norm, h_card, Nat.cast_pow], ?_⟩
   simpa only [matrixFourier, AddChar.traceFourier_apply] using h_fourier
 
 end New

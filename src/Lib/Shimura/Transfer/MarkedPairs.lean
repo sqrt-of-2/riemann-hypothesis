@@ -169,7 +169,7 @@ lemma exists_eq_markedReflection_iff_of_ratConj_eq (hy_sep : y.val.charpoly.Sepa
       simp +contextual [← diagonal_smul, Pi.single_apply]
     simp [smul_sub, hy_diag, ← smul_mul', h_ρ, smul_comm (ρ i)]
   · rw [h_eig, smul_left_cancel_iff, sub_left_inj, diagonal_injective.eq_iff]
-    exact ⟨fun h ↦ by simpa [Pi.single_apply] using congrFun h i, fun h ↦ by simp_all⟩
+    exact ⟨fun h ↦ by simpa [Pi.single_apply] using congrFun h i, fun h ↦ by rw [h]⟩
 
 /-- For `y` with separable characteristic polynomial, each `markedReflection y i` is a reflection
 (`isReflection_markedReflection`), and a reflection `J` fixed by conjugation with Φ_{v₀}(y) equals

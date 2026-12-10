@@ -200,7 +200,7 @@ private lemma New.Period.sum_thetaBdR_mul_apply_eq_ite_of_mem_span {p : ℕ} [Th
     obtain ⟨l, hl : k l = k', rfl⟩ := h
     have h_coord_l : thetaBdR (((↑W⁻¹ : Matrix ι ι BdRPlus) *ᵥ z) l) =
         thetaBdR ((jumpProjector w k *ᵥ (↑W⁻¹ : Matrix ι ι BdRPlus) *ᵥ (↑) ∘ ε.repr x) l) := by
-      simp_all
+      rw [h_coord]
     rw [← ε.sum_repr x, map_sum]
     simpa [-toRingHom_ofId, hβW, hl, jumpProjector, mulVec, dotProduct, smul_def, diagonal,
       apply_ite, ite_apply, mul_comm] using h_coord_l
@@ -322,7 +322,7 @@ private lemma New.Period.exists_coeffRing_norm_bound_of_overGp {p : ℕ} [ThePri
     rw [← hs]
     exact CoeffRing.exists_mem_of_mem_adjoin s
   obtain ⟨κ, hκ, h_bound⟩ := exists_norm_thetaBdR_mul_le R he_ne_zero
-  grind
+  exact ⟨R, κ, hκ, hR, fun hy ↦ h_bound hy⟩
 
 /-- Hodge–Tate projectors of lattices with jumps in `[0, n]` have bounded denominators (`𝒥` maps `Γ`
 to `Gp p` with open image). Some `t ∈ ℂ_p`, depending on `Γ`, `n`, `w` only, serves each crystalline
@@ -462,7 +462,7 @@ lemma matrix_eq_zero_of_relation_of_limit (F : Filter I) [NeBot F]
       simp [hy_rel]
     simpa [err, ← hM_eq θ, sum_mul, mul_sum, mul_assoc, S.sum_comm] using h_rel
   -- The sum of errors is constant with value `tr (M * r g)` and tends to zero.
-  simp_all
+  exact (tendsto_const_nhds_iff.mp (h_lim.congr h_const)).trans sum_const_zero
 
 end New.GaloisRep
 
@@ -553,8 +553,8 @@ lemma isCrystallineUpTo_tateTwistHom {d : ℕ} {σ : PadicRep Gal(Ω/E) ℓ}
   refine ⟨h_twist, fun γ k hk ↦ ?_⟩
   have h_shift : (k - d).natAbs ≤ d := h_bound γ _ <| by
     rw [← jump_twist_cyclotomicGp _ (viaGroupRing_tateTwistHom (d := d))]
-    grind
-  lia
+    simpa using hk
+  omega
 
 end Chart
 
@@ -859,7 +859,7 @@ private lemma sum_coeff_smul_groupRingHom_eq_zero (h : IsTraceLimit r A F a ρ) 
     have h_read_x := lift_lsmul_sum_lTensor (n := n) (hq θ) (hu₁ θ x) (Y θ) (Q θ x) v f
     rw [hMx, map_zero] at h_read_x
     rw [zero_mulVec]
-    grind
+    exact h_read_x.symm
   · -- For `r` the weighted sum does not depend on `θ`.
     have h_indep :
         ∑ N ∈ range n, lTensor Amax (P.coeff N • applyVec (u₀ θ) v) (Y θ N) =

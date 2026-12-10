@@ -318,7 +318,7 @@ lemma New.analyticOnNhd_integral_mul_rpow {T : X → ℂ} {N : X → ℝ} {s t :
   · exact continuousOn_of_dominated (fun z _ ↦ h_meas z) h_dom h_bound
       (.of_forall fun a ↦ .const_mul (.const_cpow (by fun_prop) (.inl (h_ne a))) (T a))
   · -- Use holomorphy of dominated integrals, then restrict to the real line.
-    have h_near : ∀ᶠ w in nhds (z : ℂ), w.re ∈ Icc s t := continuous_re.tendsto z (by simp_all)
+    have h_near : ∀ᶠ w in nhds (z : ℂ), w.re ∈ Icc s t := continuous_re.tendsto z (by simpa)
     exact (analyticAt_integral h_bound h_meas (h_near.mono h_strip)).restrictScalars.comp
       (ofRealCLM.analyticAt z)
 

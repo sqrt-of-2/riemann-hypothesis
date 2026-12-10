@@ -113,11 +113,11 @@ def padicModel (M : Matrix (WeylIndex n κ.1) (WeylIndexFamily (fun _ ↦ n) κ'
     have h_add : ιℓ ∘ (f + g) x.1 = ιℓ ∘ f x.1 + ιℓ ∘ g x.1 :=
       funext fun i ↦ map_add ιℓ (f x.1 i) (g x.1 i)
     rw [h_add, mulVec_add, mulVec_add]
-    simp
+    rfl
   map_smul' c f := funext fun x ↦ by
     have h_smul : ιℓ ∘ (c • f) x.1 = ιℓ c • ιℓ ∘ f x.1 := funext fun i ↦ map_mul ιℓ c (f x.1 i)
     rw [h_smul, mulVec_smul, mulVec_smul]
-    simp
+    rfl
 
 /-- For a rational point `γ`, applying `ιℓ` turns the action of `γ` on vectors of weight `κ` into
 multiplication by the matrix `weylRep` at `padicComponents` of the finite adelic image of `γ`. -/
@@ -433,7 +433,7 @@ lemma inducesPlacePair_mk (σ : E →+* ℂ) (h : inducedPrime σ = w) :
     -- `isConj_complexConj` is stated with `complexConj E`, which is `starRingEnd E` by unfolding
     rw [weightEmbedding, comp_assoc, show starRingEnd E = (complexConj E : E →+* E) from rfl,
       ← isConj_complexConj]
-    grind
+    exact (congrArg inducedPrime hσ).trans h
 
 /-- An element supported at `w` and its conjugate has component `1` over `τ`, unless `w` lies above
 `l` and `τ` induces `w` or its conjugate. -/
@@ -543,7 +543,7 @@ lemma GaloisRep.exists_padicModel_hecke_contraction (j : ℕ) :
     have h_coeff : P.coeff j = c * t (N - j) := by rw [hP, coeff_heckePoly, Fintype.card_fin]
     rw [LinearMap.smul_apply, LinearMap.smul_apply, h_hecke, h_coeff, map_mul, map_intCast,
       mul_smul, mul_smul, Int.cast_smul_eq_zsmul]
-    simp
+    exact smul_comm _ _ _
 
 attribute [local fun_prop] Continuous.if_const
 
@@ -560,7 +560,7 @@ lemma map_mem_uniformClosure_of_bound {X Y k : Type} [NormedField k] {S : Set (X
   refine ⟨L ψ, (map_span_le ..).mpr hS ⟨ψ, hψ, rfl⟩, fun y ↦ ?_⟩
   calc ‖L φ y - L ψ y‖ = ‖L (φ - ψ) y‖ := by simp
     _ ≤ C * (ε / C) := h_bound _ _ (div_pos hε hC) h_near y
-    _ = ε := by grind
+    _ = ε := by field
 
 open scoped Classical in
 omit [PadicIso l] in
@@ -773,7 +773,7 @@ lemma padicModel_mem_uniformClosure {K : Subgroup (Gf E (Fin N))} (hK : IsLevel 
       exists_padicModel_eq_transporterLinearMap_weylRep_coeff κ hθ T c y a b β ξ
     dsimp only [z, ContinuousMap.coe_mk]
     rw [← h_eq]
-    exact hD ν φ.val φ.2 hν_off (fun τ hτ ↦ by simp_all) M hM
+    exact hD ν φ.val φ.2 hν_off (fun τ hτ ↦ by simpa [hν_on τ hτ] using h_free ⟨τ, hτ⟩) M hM
 
 end New
 

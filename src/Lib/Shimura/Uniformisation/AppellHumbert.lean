@@ -109,7 +109,7 @@ lemma New.induction_on_double {V : Type*} [SeminormedAddCommGroup V] [NormedSpac
   induction z using (measure fun z : V ↦ ⌊‖z‖ / r⌋₊).wf.induction with
   | h z ih =>
     by_cases hz : ‖z‖ < r
-    · simp_all
+    · exact h_small z hz
     · have h := h_double _ (ih _ (floor_norm_half_div_lt hr hz))
       rwa [← two_smul ℝ, smul_smul, mul_inv_cancel₀ two_ne_zero, one_smul] at h
 
@@ -203,7 +203,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
     obtain ⟨h_ne, hg_an, -⟩ := h_small hz
     have h_an : AnalyticAt ℂ (fun y : V ↦ exp (g y) / (Φ 0 y / Φ z y)) z :=
       hg_an.cexp.div (Φ_an z) (div_ne_zero h_ne (Φ_ne z).self_of_nhds)
-    refine ⟨by simp_all, h_an.congr ?_⟩
+    refine ⟨by rw [hσ z hz]; exact div_ne_zero (exp_ne_zero _) h_ne, h_an.congr ?_⟩
     filter_upwards [tendsto_norm (gt_mem_nhds hz)] with y (hy : ‖y‖ < r)
     rw [Pi.mul_apply, hσ y hy, div_div_eq_mul_div, div_mul_eq_mul_div]
   · exact ne_zero_and_analyticAt_mul_double (Φ_ne x) (c_ne x) (c_an x) σ_double h_ne h_an
@@ -288,7 +288,7 @@ private lemma exists_linear_logDeriv_of_periodic :
       (((W_an 0).differentiableAt.inv (W_ne 0)).smul
         ((W_an 0).fderiv.differentiableAt.clm_comp (differentiableAt_const _)))
       (a := (2 : ℂ)) (by simp) (fun x ↦ by simpa only [two_smul] using P_double x)
-  exact ⟨fderiv ℂ P 0, fun x y ↦ by simp_all⟩
+  exact ⟨fderiv ℂ P 0, fun x y ↦ by simpa only [← P_lin] using hP x y⟩
 
 end PeriodicDoubling
 
@@ -311,12 +311,12 @@ private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [Norm
   refine (hasFDerivAt_comp_add_left x).1 ?_
   have g_add (y : V) : g (x + y) = g x ^ 2 * (W (x, y) * (W (l + x, y) * g (x - y))⁻¹) := by
     field_simp [W_ne, g_ne]
-    grind
+    linear_combination h_eq x y
   have g_sub : HasFDerivAt (fun y : V ↦ g (x - y)) (-fderiv ℂ g 0) x := by
     have g_zero : HasFDerivAt g (fderiv ℂ g 0) (x - x) := by
       simpa only [sub_self] using g_diff.hasFDerivAt
     exact (g_zero.comp x ((hasFDerivAt_id x).const_sub x)).congr_fderiv
-      ((ContinuousLinearMap.comp_neg _ _).trans (by simp))
+      ((ContinuousLinearMap.comp_neg _ _).trans (by rw [ContinuousLinearMap.comp_id]))
   have T_add : T (l + x, x) = T (l, 0) + T (x, x) := by rw [← map_add, Prod.mk_add_mk, zero_add]
   have h_inv := (hasDerivAt_inv (mul_ne_zero (W_ne _) (g_ne _))).comp_hasFDerivAt x
     ((hT (l + x) x).mul g_sub)
@@ -637,7 +637,7 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
         (((σ_an z).mul (h_coord j z)).congr ((Φ_ne z).mono fun w hw ↦ ?_)).differentiableAt,
       fun l hl z ↦ ?_⟩
     · dsimp only [θ, Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
-      grind
+      rw [mul_div_assoc', mul_right_comm, mul_div_cancel_right₀ _ hw]
     · dsimp only [θ, χ, Pi.smul_apply, smul_eq_mul]
       rw [σ_add l hl z, map_add e z l, hL l hl, add_zero, exp_add, mul_comm (exp (B l z)),
         ← mul_assoc (σ l / σ 0 / _), div_mul_cancel₀ _ (exp_ne_zero (B l l / 2))]

@@ -112,7 +112,7 @@ lemma enorm_integral_prod_compProd_sq_le {Y E : Type*} [MeasurableSpace Y] [Norm
   have h_supp' (y : Y) (hy : ∫ w : W, ∫ z : Z, f ((y, w), z) ∂η (y, w) ∂ν ≠ 0) : y ∈ S := by
     obtain ⟨w, hw⟩ := exists_ne_zero_of_integral_ne_zero hy
     obtain ⟨z, hz⟩ := exists_ne_zero_of_integral_ne_zero hw
-    grind
+    exact h_supp ((y, w), z) hz
   rw [Measure.integral_compProd hf_int, integral_prod _ h_fibre]
   grw [enorm_integral_sq_le h_fibre.integral_prod_left.aestronglyMeasurable h_supp',
     setLIntegral_le_lintegral]
@@ -358,7 +358,7 @@ lemma exists_inl_inl_eq_of_injective {η : Type} (e : (η ⊕ ι) ⊕ B ≃ κ)
   · grind
   · simp_all
   · have h_eq : (inr (inr k) : ι ⊕ (B' ⊕ B)) = inr (inl i) := h_inj hk
-    simp_all
+    exact absurd (inr_injective h_eq) inr_ne_inl
 
 omit [TopologicalSpace A] [MeasureSpace A] P in
 /-- The product v* J y for v = `blockChart e' p'` and y = `blockChart e p`, two charts with the same
@@ -410,9 +410,9 @@ lemma IsSolvedIn.exists_blockChart (h : IsSolvedIn blk ρ R M)
   -- Each inner index is a free index `j i`, and `f` lists the free indices.
   have h_free (i : ι) : ∃ k : η₀, e₀ (inl k) = inner i := by
     obtain ⟨k | k, hk⟩ := e₀.surjective (inner i)
-    · grind
+    · exact ⟨k, hk⟩
     · have h_eq : (inr k : ι ⊕ B) = inl i := h_inj hk
-      simp_all
+      exact absurd h_eq inr_ne_inl
   choose j hj using h_free
   have hj_inj : Function.Injective j := .of_comp (f := e₀ ∘ inl) <| by
     simpa [Function.comp_def, hj] using h_inj.comp inl_injective

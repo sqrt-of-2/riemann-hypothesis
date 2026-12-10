@@ -321,7 +321,7 @@ lemma expand_pow_cyclotomic {p N : ℕ} (hp : p.Prime) (hpN : p ∣ N) (k : ℕ)
     -- One more factor `p`: substituting `X ^ p` in `cyclotomic M` gives `cyclotomic (M p)` for
     -- `p ∣ M = N p ^ k`.
     rw [pow_succ', expand_mul, ih, cyclotomic_expand_eq_cyclotomic hp (hpN.mul_right _)]
-    grind
+    ring_nf
 
 /-- Substitution identity `cyclotomic q₁ = (cyclotomic q₀)(X ^ towerDeg s)` for
 `q₁ = q₀ * towerDeg s`, proved by factoring `towerDeg s` into powers of `2` and `3`

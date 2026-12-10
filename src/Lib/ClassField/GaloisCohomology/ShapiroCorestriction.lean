@@ -97,7 +97,7 @@ lemma funModule_apply_one (u : U.toSubgroup) (F : (M.funModule U).V) :
     (M.funModule U).ρ u F ⟦1⟧ = (M.restrictTo U).ρ u (F ⟦1⟧) := by
   -- Both sides are `u` applied to a value of `F`; the arguments agree as `u⁻¹` fixes the coset `U`.
   refine congrArg (_ ∘ F) ?_
-  simp
+  simp [QuotientGroup.eq]
 
 /-- The Shapiro map on continuous 1-cocycles, Z¹(Γ, Fun(Γ/U, M)) → Z¹(U, M): restrict to U and
 evaluate at the trivial coset. -/
@@ -147,7 +147,7 @@ lemma shapiro_H0 (F : (M.funModule U).H0) :
   · rw [← funModule_apply_one, h_inv]
   · -- `F x = F (x.out • U) = x.out • F U`, by the invariance of `F` under `x.out`.
     have h_at : M.ρ x.out (F.val (x.out⁻¹ • x)) = F.val x := congrFun (h_inv x.out) x
-    simp_all
+    simpa [← Quotient.mk_smul_out] using h_at
 
 /-- Shapiro's lemma in degree one, injectivity. If the restriction to `U` of a 1-cocycle `F` with
 values in the functions `Γ ⧸ U → M`, evaluated at the coset `U`, is the coboundary of `m`, then
@@ -200,7 +200,7 @@ lemma shapiroH2_injective : Injective (M.shapiroH2 U) := by
     h_cocycle_at (s x) (t x g) (t (g⁻¹ • x) k) - h_cocycle_at g (s (g⁻¹ • x)) (t (g⁻¹ • x) k)
   -- Unfold `b` and rewrite by these identities; then all terms cancel.
   simp only [b, hc_at, h_ρ_st, h_st, h_t_mul, map_sub, map_add, mul_inv_rev, mul_smul]
-  grind
+  abel
 
 /-! ### Corestriction and restriction of classes in `H²` -/
 
@@ -246,7 +246,7 @@ lemma cyclicClass_corestrictH0 (χ : ↥(QZChar Γ))
     -- right (the Shapiro image evaluates there).
     change (χ.val p.fst).carry (χ.val p.snd) • (w : M.V) =
       (χ.val p.fst).carry (χ.val p.snd) • F.val ⟦1⟧
-    simp_all
+    rw [h_F_one]
   -- The sum of the values of `F` is the norm of `w`, which is `v`.
   have h_sum : cyclicClass M.ρ χ v = (M.sum U).mapH2 (cyclicClass (M.funModule U).ρ χ F) := by
     refine congrArg (Quotient.mk _) (Subtype.ext (funext fun p ↦ ?_))
@@ -257,7 +257,7 @@ lemma cyclicClass_corestrictH0 (χ : ↥(QZChar Γ))
 killed by the index [Γ : U]. -/
 lemma index_smul_eq_zero_of_resH2 {x : M.H2} : M.resH2 U x = 0 → U.index • x = 0 := by
   intro h_res
-  rw [← mapH2_sum_eq_index_smul U 0 x (by simp_all), map_zero]
+  rw [← mapH2_sum_eq_index_smul U 0 x (by rw [h_res, map_zero]), map_zero]
 
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 /-- Let `w = k • r` be a `Γ`-invariant element of `M`, and `U` a subgroup of `Γ` that fixes `r`
@@ -329,7 +329,7 @@ lemma resH2_subgroupOf_eq_zero_symm {U V : Subgroup Γ} {α : M.H2} :
       (pairMapH2 swap LinearMap.id) ((M.restrictTo V).resH2 (U.subgroupOf V) (M.resH2 V α)) := by
     induction α using QuotientAddGroup.induction_on
     rfl
-  simp_all
+  rw [h_comp, h_zero, map_zero]
 
 /-- In a finite group `G`, let `K` be a subgroup of prime-power order `l ^ n` for a prime `l`
 dividing the index `K.index`. Then `K` lies as a normal subgroup of relative index `l` in a
@@ -409,7 +409,7 @@ lemma mem_of_prime_step (S : AddSubgroup M.H2) {α : M.H2} {W : OpenSubgroup Γ}
         (M.restrictTo U).resH2 V (M.resH2 U (α - s)) = 0 → ∃ s' ∈ S, M.resH2 U (α - s') = 0) :
     α ∈ S := by
   -- Suppose that a prime `l` divides the order of `α` modulo `S`.
-  suffices addOrderOf (mk' S α) = 1 by simp_all
+  suffices addOrderOf (mk' S α) = 1 by simpa
   refine (addOrderOf (mk' S α)).eq_one_iff_not_exists_prime_dvd.mpr fun l l_prime l_dvd ↦ ?_
   -- Take a maximal `l`-subgroup `K` of `Γ ⧸ W` on whose preimage some `α - s` dies.
   let Dies (U : Subgroup Γ) : Prop := ∃ s ∈ S, M.resH2 U (α - s) = 0

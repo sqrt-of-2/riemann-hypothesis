@@ -24,9 +24,9 @@ ideal whose traces are controlled.
 * `TauCeti.exists_ribet_element_of_tied_rows_of_blocks` supplies the tied-row determinant
   calculation after viewing the coefficient algebra as an `O`-subalgebra.
 * `New.Selmer.exists_ribet_element_of_tied_rows`: Ribet's element for a matrix of tied rows, for
-  representations `u x` (`x : Y`) of `O[G]` and a ring `A` with an algebra map to the functions
-  `Y → L` whose image contains the constants from `O` and, as functions of `x`, the coefficients of
-  the characteristic polynomials of the group elements.
+  representations `u x` (`x : Y`) of `O[G]` and an algebra `S` of functions `Y → L` that contains
+  the constants from `O` and, as functions of `x`, the coefficients of the characteristic
+  polynomials of the group elements.
 -/
 
 @[expose] public section
@@ -85,7 +85,7 @@ lemma exists_family_algHom_charpoly_mem {A : Type*} [CommRing A] [Algebra A (Y �
     have h_eval : (u x (.single g 1)).map (algebraMap O L) =
         (ρ (.single g 1)).map (Pi.evalRingHom (fun _ ↦ L) x) := by
       ext i j
-      simp_all
+      exact (hρ x g i j).symm
     change ((u x (.single g 1)).map (algebraMap O L)).charpoly.coeff k =
       (ρ (.single g 1)).charpoly.coeff k x
     rw [h_eval, charpoly_map, Polynomial.coeff_map, Pi.evalRingHom_apply]
@@ -108,7 +108,7 @@ lemma Selmer.exists_mul_eq_algebraMap_det {A Λ : Type*} [CommRing A] [Ring Λ]
     rw [← hD, RingHom.map_det, RingHom.map_det, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply]
     congr 1
     ext i j
-    simp_all
+    exact hρw x i j
   · rw [map_mul ρ, hv, Algebra.algebraMap_eq_smul_one]
 
 private lemma Selmer.det_mem_of_coeff_mem_aux {A : Type*} [CommRing A] [Algebra A (Y → L)]
@@ -136,7 +136,7 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
     (fun x : Y ↦ algebraMap O L (u x w).det) ∈ S := by
   obtain ⟨D, hD⟩ := Selmer.det_mem_of_coeff_mem_aux u κ hκ (fun g k ↦ ⟨⟨_, h_coeff g k⟩, rfl⟩) w
   rw [← hD]
-  simp
+  exact D.property
 
 /-- Ribet's element for a matrix of tied rows. Let `u x` (`x : Y`) be representations of `O[G]`, and
 let `S` be an algebra of functions `Y → L` that contains the constants from `O` and, as functions of

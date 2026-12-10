@@ -258,7 +258,7 @@ lemma New.Adic.ringHom_ext_of_approx {p : ℕ} {A R : Type*} [CommRing A] [CommR
   obtain ⟨b, hb, c, hc⟩ := h_approx a n
   have h_diff : F a - G a = (p : R) ^ n * (F c - G c) := by
     simp [sub_eq_iff_eq_add.mp hc, hb, mul_sub]
-  simp_all
+  exact ⟨F c - G c, h_diff⟩
 
 namespace New
 
@@ -302,7 +302,7 @@ def adicMap (h : I ≤ comap f J) : AdicCompletion I R →+* AdicCompletion J S 
 lemma evalₐ_adicMap (h : I ≤ comap f J) (n : ℕ) (x : AdicCompletion I R) :
     evalₐ J n (adicMap f h x) = quotientMap (J ^ n) f (by grw [h, le_comap_pow]) (evalₐ I n x) := by
   rw [adicMap, evalₐ_liftRingHom]
-  simp
+  rfl
 
 /-- For a ring map `f : R → S` carrying `I` into `J`, the induced map `adicMap f h` of adic
 completions sends the image of `x : R` to the image of `f x`. -/
@@ -500,7 +500,7 @@ lemma comap_span_pow_smul_le (β : F →ₗ[S] M) {a : S} (t : S)
       grind [smul_sub, map_smul, pow_succ', mul_smul]
     -- By `h_div`, either `t = 0`, and `x = a • u'`, or `β c - t ^ n • v` is a multiple of `a`.
     obtain rfl | ⟨w, hw⟩ := h_div _ _ hrel
-    · simp
+    · exact ⟨0, u', by simp⟩
     -- Now `β c = t ^ n • v + a • w`, so `c = t ^ n • m + a • m'` by induction.
     obtain ⟨m, m', rfl⟩ := ih (x := c) ⟨v, w, by simp [hw]⟩
     exact ⟨m, u' + t • m', by module⟩
@@ -597,7 +597,7 @@ lemma Lift.exists_adicBasis {I : Ideal S} {p z : S} (hI : I = Ideal.span {p, z})
       comap β (I ^ (n + n) • ⊤) ≤ Submodule.comap (lapply i) (I ^ n • (⊤ : Submodule S S)) :=
     fun _ hf ↦ smul_top_le_comap_smul_top _ _ (comap_pow_add_smul_le hI β hz hp coef₁ n hf)
   choose coord h_coord using fun i : s ↦ exists_adic_extension I β (lapply i) dense (cont i)
-  exact ⟨⟨s, (↑), coord, dense, h_coord⟩, by simp_all⟩
+  exact ⟨⟨s, (↑), coord, dense, h_coord⟩, by simpa⟩
 
 end AdicExtension
 
@@ -647,7 +647,7 @@ variable {X Y S : Type*} [AddCommGroup X] [AddCommGroup Y] [CommSemiring S] [Mod
 lemma nsmulRange.map_mem (f : X →ₗ[S] Y) {n : ℕ} {x : X} :
     x ∈ nsmulRange n X → f x ∈ nsmulRange n Y := by
   rintro ⟨a, rfl⟩
-  simp
+  exact ⟨f a, (map_nsmul f n a).symm⟩
 
 /-- For a module X over a commutative semiring S and natural numbers p and k, the submodule
 (p)^k · X is the subgroup p^k X of multiples. -/

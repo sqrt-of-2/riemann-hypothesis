@@ -528,7 +528,7 @@ lemma LValueData.fitsParams_descentPair (X : LValueData E n) : X.descentPair.Fit
       X.descentPair.detExp := by simp [funext_iff, DescentPair.detExp, Exchange.negCount]
   -- The other conditions are clear on a line (only columns of height `1` occur).
   exact
-    { paramsCorrespond := by simp_all
+    { paramsCorrespond := by simpa [← h_detExp] using h_correspond
       numbering_eq := by simp
       colsPlus_eq_zero τ i h_gt := by
         have h_ne : i ≠ 1 := h_gt.ne'

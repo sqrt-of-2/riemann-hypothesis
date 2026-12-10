@@ -146,7 +146,7 @@ lemma pointFn_ext {Z : Type} {X : Scheme} {ξ : Z → (Spec (CommRingCat.of ℂ)
   -- On `U` both `f` and `g` are given by sections of the structure sheaf.
   obtain ⟨s, hs⟩ := hf.exists_ofSection
   obtain ⟨s', hs'⟩ := hg.exists_ofSection
-  suffices h_eq : s - s' = 0 by grind
+  suffices h_eq : s - s' = 0 by rw [← hs A t ht, ← hs' A t ht, sub_eq_zero.1 h_eq]
   by_contra hs_ne
   -- On a reduced scheme a nonzero section is invertible on a nonempty open set.
   have h_nonempty : (X.basicOpen (s - s') : Set X).Nonempty := by
@@ -200,7 +200,7 @@ lemma exists_map_of_coords {Z ι : Type} {S : Scheme} {η : Z → (Spec (CommRin
     ⟨(p z).left x, by rw [← Scheme.Hom.comp_apply, h_pt z, Scheme.Hom.comp_apply]⟩
   have h_dense_pre : Dense (f ⁻¹' range j) := h_dense.mono (range_subset_iff.2 fun z ↦ h_mem z _)
   obtain ⟨d, rfl⟩ := exists_lift_of_dense_preimage j f h_dense_pre
-  exact ⟨homMk d (by simp_all),
+  exact ⟨homMk d (by rw [← hf_over, ← hj_over, Category.assoc]),
     fun z ↦ OverMorphism.ext (by simp [← cancel_mono j, h_pt z]), by simp [pull_comp]⟩
 
 end IsSeparatingFamily

@@ -156,9 +156,9 @@ def extension : ShortComplex (AbFunctor C) where
       naturality _ _ f := by
         ext y
         · change G.map f y = G.map f y + D.component f 0
-          simp
+          rw [(D.component f).hom.map_zero, add_zero]
         · change 0 = F.map f 0
-          simp }
+          exact (F.map f).hom.map_zero.symm }
   g :=
     { app _ := ofHom (AddMonoidHom.snd ..)
       naturality _ _ _ := by
@@ -290,7 +290,7 @@ noncomputable def contraction : ExteriorAlgebra T M →ₛₗ[a] ExteriorAlgebra
 @[simp]
 lemma contraction_one : contraction φ 1 = 0 := by
   dsimp only [contraction, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply]
-  simp
+  rw [(exteriorMap φ).map_one, contractLeft_one, map_zero]
 
 /-- For semilinear φ: M→T'×M', the map of exterior algebras ΛM→ΛM' induced by the second
 component M→M' of φ. -/
@@ -315,7 +315,7 @@ lemma contraction_ι_mul (m : M) (x : ExteriorAlgebra T M) :
   dsimp only [contraction, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply]
   rw [(exteriorMap φ).map_mul, exteriorMap_iota, contractLeft_ι_mul, map_sub, map_smul, map_mul,
     ExteriorAlgebra.map_apply_ι, map_snd_exteriorMap]
-  simp
+  rfl
 
 /-- The graded Leibniz rule for `contraction φ` along the ring map `exteriorMapSnd φ`. The sign
 when the contraction passes `x` comes from the grade involution `exteriorMap s`, induced by the

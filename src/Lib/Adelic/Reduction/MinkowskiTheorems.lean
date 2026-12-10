@@ -575,7 +575,7 @@ theorem _root_.New.exists_basis_frameLength_le_two_zpow (y : GL n (𝔸 E)) :
         simp only [mul_pow, prod_mul_distrib, prod_const, card_univ, len, ← e.prod_comp]
         rw [pow_mul 2, ← pow_mul]
         ring
-    _ ≤ 4 ^ (f * card n) * (2 * (f * card n) * rootDiscr E) ^ (f * card n) := by simp_all
+    _ ≤ 4 ^ (f * card n) * (2 * (f * card n) * rootDiscr E) ^ (f * card n) := by gcongr
     _ = (8 * (f * card n) * rootDiscr E) ^ (f * card n) := by rw [← mul_pow]; ring
 
 open MeasureTheory ENNReal Set
@@ -680,7 +680,7 @@ lemma New.Core.exists_eq_zero_of_zpow_mul_mem {E : Type*} [Field E] [CMType E] {
     gcongr
     exacts [mod_cast N.lt_two_pow_self.le, one_le_two]
   have h_one : (2 : ℝ) ^ e ≤ 1 := zpow_le_one_of_nonpos₀ one_le_two (by lia)
-  have ha_mem : a ∈ F := by simpa using h_multiple 1 (by grind)
+  have ha_mem : a ∈ F := by simpa using h_multiple 1 (by simpa using h_one)
   exact hN ⟨N * a, h_multiple N (by simpa using h_scale), a, ha_mem,
     mul_div_cancel_right₀ (N : E) ha_ne⟩
 

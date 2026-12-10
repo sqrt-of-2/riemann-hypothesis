@@ -72,7 +72,7 @@ lemma New.isIntegral_sum_erase_div_four {X : Type*} [AddCommGroup X] [Fintype X]
   refine .sum _ (forall_mem_image.2 fun y hy ↦ ?_)
   have hy_ne : y ≠ 0 := ne_of_mem_erase hy
   -- The map `f` is odd and `orbit x` is the orbit `x`, `f x`, `f² x`, `f³ x` of `x` under `f`.
-  have h_odd (x : X) : f (-x) = -f x := by grind
+  have h_odd (x : X) : f (-x) = -f x := by rw [← h_sq x, h_sq (f x)]
   have orbit_map (x : X) : orbit (f x) = orbit x := by grind
   have orbit_neg (x : X) : orbit (-x) = orbit x := by grind
   have : f 0 = 0 := h_tors _ (by grind)
@@ -117,7 +117,7 @@ lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
   have rational : r ^ b • z = ((r ^ a + r ^ b) / -4 : ℚ) := by
     rw [sum_eq, c_neg] at h_eq
     push_cast [zsmul_eq_mul]
-    grind
+    linear_combination (-1 / 4 : ℂ) * h_eq
   -- Off zero the orbits have four elements and F is constant on them: z is a sum of values of F.
   have integral : IsIntegral ℤ z := New.isIntegral_sum_erase_div_four h_tors h_sq h_inv h_order
   -- A rational algebraic integer is an integer.
@@ -819,9 +819,9 @@ lemma glMultiplier_mul_of_map_evalAt_eq_one
     simpa [← evalAt_apply, RingHom.map_det] using
       hx.v_det_eq ((saturatingElem y).property.map_evalAt w)
   obtain hb | hb' := h_supp w
-  · have h_comp : (b * b').map (evalAt w) = b'.map (evalAt w) := by simp_all
+  · have h_comp : (b * b').map (evalAt w) = b'.map (evalAt w) := by rw [map_mul, hb, one_mul]
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb]
-  · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by simp_all
+  · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by rw [map_mul, hb', mul_one]
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb']
 
 omit [WeilData E] in
@@ -911,7 +911,7 @@ lemma IsSaturating.setOf_mulVec_mem_stdLattice (h : IsSaturating (Ô E).matrix g
   · have h_gx : (g.val * u.val) *ᵥ u⁻¹.val *ᵥ x ∈ stdLattice E ι :=
       IsIntMatrix.mulVec h.mul_val_mem hx
     have h_x : u.val *ᵥ u⁻¹.val *ᵥ x ∈ stdLattice E ι := IsIntMatrix.mulVec h.val_mem hx
-    simp_all
+    exact ⟨by simpa using h_gx, by simpa using h_x⟩
 
 /-- For `g` in `GL_ι(𝔸_f)` with multiplier `Δ_f g` (`New.glMultiplier`), the set of `x` in `Ô^ι`
 with `g x` in `Ô^ι` has volume `(‖Δ_f g‖ ^ 2)⁻¹` for `New.latticeMeasure`, the Haar measure giving

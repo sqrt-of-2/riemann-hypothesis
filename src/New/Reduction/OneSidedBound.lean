@@ -87,7 +87,7 @@ lemma eventually_exists_data_scales (P : Parameters) {ε : ℝ} (hε : 0 < ε) (
     exact (Set.mem_Icc.1 D.m_mem).1
   · have h_sq : (x : ℝ) ^ (ε / 6) = (x : ℝ) ^ (ε / 12) * (x : ℝ) ^ (ε / 12) := by
       rw [← rpow_add (by positivity)]
-      grind
+      ring_nf
     nlinarith
 
 /-- Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of the parameters `P`, and let
@@ -114,7 +114,7 @@ lemma eventually_abs_primeRemainder_exp_le (P : Parameters) {ε : ℝ} (hε : 0 
       _ = (x : ℝ) ^ (-(ε / 12 * B)) := by
         rw [← rpow_mul_natCast hx_pos.le, rpow_neg hx_pos.le, one_div]
       _ ≤ (x : ℝ) ^ (-2 : ℝ) := rpow_le_rpow_of_exponent_le hx_ge h_exp
-  grind
+  exact (hx_bound l hl).imp h_small.trans' h_small.trans'
 
 /-- The one-sided bound at integers. Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of
 the parameters `P`, and let `0 < ε < 1/100`. Let
@@ -145,8 +145,8 @@ lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 
   have h_main_exponent :
       ((x : ℝ) ^ ε) ^ 6 / (x : ℝ) ^ (1 / 2 : ℝ) = (x : ℝ) ^ (-1 / 2 + 6 * ε) := by
     rw [← rpow_mul_natCast hx_pos.le, ← rpow_sub hx_pos]
-    grind
-  calc primeRemainder P.d P.q₀ x = primeRemainder P.d P.q₀ D.x := by simp_all
+    ring_nf
+  calc primeRemainder P.d P.q₀ x = primeRemainder P.d P.q₀ D.x := by rw [hx_eq]
     _ ≤ P.q₀.totient * D.logB ^ 6 / D.m + |primeRemainder P.d P.q₀ D.x₁| +
         D.logB * |primeRemainder P.d 1 D.x₁| := D.primeRemainder_le
     _ ≤ P.q₀.totient * (2 * (x : ℝ) ^ ε) ^ 6 / (x : ℝ) ^ (1 / 2 : ℝ) + (x : ℝ) ^ (-2 : ℝ) +
@@ -163,7 +163,7 @@ lemma primeRemainder_sub_primeRemainder_floor_le {d : ℕ} [Fact d.Prime] {q : �
   calc primeRemainder d q y - primeRemainder d q ⌊y⌋₊ ≤ 13 * ((y - ⌊y⌋₊) / ⌊y⌋₊) :=
         (le_abs_self _).trans (abs_primeRemainder_sub_le (by linarith) h_le)
     _ ≤ 13 * (1 / (y / 2)) := by gcongr; linarith [Nat.self_sub_floor_lt_one y]
-    _ = 26 / y := by grind
+    _ = 26 / y := by field
 
 /-- For `y ≥ 2` and `-1 ≤ t ≤ 0` we have `⌊y⌋ ^ t ≤ 2 y ^ t`, since `y / 2 ≤ ⌊y⌋`. -/
 lemma natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : -1 ≤ t) (ht_le : t ≤ 0) :
@@ -174,10 +174,10 @@ lemma natFloor_rpow_le_two_mul_rpow {y t : ℝ} (hy : 2 ≤ y) (ht_ge : -1 ≤ t
     _ = y ^ t / 2 ^ t := div_rpow hy_pos.le zero_le_two t
     _ ≤ y ^ t / 2 ^ (-1 : ℝ) := by
         gcongr
-        simp
+        exact one_le_two
     _ = 2 * y ^ t := by
         rw [rpow_neg_one]
-        grind
+        field
 
 /-- If `q₀ > 0` is even and `d ≡ q₀ / 2 - 1` modulo `q₀`, then `q₀` divides `2 (d + 1)` but not
 `d + 1`. This is the form of the congruence in `Parameters`. -/
@@ -218,7 +218,7 @@ theorem eventually_primeRemainder_le_mul_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ 
     _ ≤ C * (2 * y ^ t) + 26 * y ^ t := by
         gcongr
         exact natFloor_rpow_le_two_mul_rpow hy ht_ge ht_le
-    _ = (128 * q₀.totient + 32) * y ^ t := by grind
+    _ = (128 * q₀.totient + 32) * y ^ t := by dsimp [C]; ring
     _ ≤ (128 * q₀.totient + 32) * y ^ (-1 / 2 + ε) :=
       mul_le_mul_of_nonneg_left (rpow_le_rpow_of_exponent_le hy_one (add_le_add le_rfl hδε))
           (by positivity)
@@ -255,6 +255,6 @@ theorem grh : DirichletLNonvanishingRightOfHalf := by
       h_criterion_bound _ hρ_ne hβρ
   -- Inducing multiplies `L(s, χ)` by finitely many factors `1 - χ(p) p ^ (-s)`.
   rw [LFunction_changeLevel _ χ h_pole] at h_induced_nonvanishing
-  simp_all
+  exact left_ne_zero_of_mul h_induced_nonvanishing
 
 end New

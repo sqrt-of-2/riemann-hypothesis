@@ -88,11 +88,11 @@ lemma New.Selmer.mul_prod_pow_sub_pow_dvd {ℓ : ℕ} [ThePrime ℓ] {t y h : �
     n * ∏ k ∈ {a}ᶜ, ((u ^ a.val).val - (u ^ k.val).val) ∣ ℓ ^ (y * h) := by
   have h_lt (b k : Fin t) (hkb : k < b) : (u ^ b.val).val - (u ^ k.val).val ∣ ℓ ^ h := by
     rw [← Nat.sub_add_cancel hkb.le, pow_add, Units.val_mul, ← sub_one_mul, Units.mul_right_dvd]
-    grind
+    exact hu _ ⟨Nat.sub_pos_of_lt hkb, by omega⟩
   have h_ne (k : Fin t) (hk : k ∈ ({a}ᶜ : Finset (Fin t))) :
       (u ^ a.val).val - (u ^ k.val).val ∣ ℓ ^ h := by
     rcases (show k ≠ a by simpa using hk).lt_or_gt with hlt | hgt
-    · simp_all
+    · exact h_lt a k hlt
     · simpa using (h_lt k a hgt).neg_left
   calc
     n * ∏ k ∈ {a}ᶜ, ((u ^ a.val).val - (u ^ k.val).val) ∣
@@ -206,7 +206,7 @@ lemma exists_apply_eq_prod_mul {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
           (cyclotomicCharMod Ω (ℓ ^ ν) γ).val ^ a.val)) * ψ g := by
   set c : (ZMod (ℓ ^ ν))ˣ := cyclotomicCharMod Ω (ℓ ^ ν) γ with hc
   induction s using Finset.induction with
-  | empty => grind
+  | empty => exact ⟨g, hg, by simp⟩
   | insert a s ha ih =>
     -- Conjugation by `γ` followed by the power `c⁻¹` multiplies a map of exponent `d` by `c ^ d`.
     obtain ⟨b, hb, hbψ⟩ := ih
@@ -254,9 +254,9 @@ lemma exists_separating_element {ν t : ℕ} (hν : 0 < ν) (γ : Gal(Ω/E)) (e 
   refine ⟨u, hu, fun i ↦ ?_, ?_⟩
   · rw [huψ (hψ i)]
     by_cases hi : ty i = e
-    · simp_all
+    · exact mul_eq_zero_of_right _ (hg_zero i hi)
     · exact mul_eq_zero_of_left (prod_eq_zero (i := ty i) (by simpa using hi) (sub_self _)) _
-  · grind
+  · rw [huψ hψ₀, hg₀, mul_one]
 
 /-- Let `δ, g` have trivial cyclotomic character, let `u` fix `μ_{ℓ^ν}`, and let `f`, with values in
 `ℤ/ℓ^ν`, satisfy `f (a * b) = f a + f b` whenever `a` has trivial cyclotomic character and `b` fixes
@@ -506,7 +506,7 @@ lemma TriangleEntry.exists_mayFollow {ν t y h : ℕ} {γ g : Gal(Ω/E)} (hν : 
   exact ⟨⟨x₀, hx₀, T₀, ψ₀⟩,
     { isKummerMap := hψ₀, familyPrimes_subset := hT₀, notMem_span := h_notMem
       two_mul_dvd := h_dvd
-      apply_eq_zero := fun i ↦ by simp_all
+      apply_eq_zero := fun i ↦ by rw [hψx i, hψu i, mul_zero]
       even_apply := h_even
       primeBelowPlus_ne := fun i ↦ (h_avoid i).1, notMem_earlier := fun i ↦ (h_avoid i).2
       notMem := h_notMem₀, mem := hW₀ }⟩

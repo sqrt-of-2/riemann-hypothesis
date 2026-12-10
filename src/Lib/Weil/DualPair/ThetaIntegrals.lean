@@ -465,7 +465,7 @@ lemma IsTargetBounded.isAutFunction_thetaIntegral (hf : IsTargetBounded S T f) :
   · -- on a compact set `K` the kernel is bounded by a constant: dominated convergence
     obtain ⟨D, hD⟩ := S.exists_mul_height_pow_le hK C
     have h_dom (g : G E s) (hg : g ∈ K) (h : G E s') : ‖pairTheta S T α β f (g, h)‖ ≤ D :=
-      (h_bound α β g h).trans (hD g 1 (one_mem _) (by grind))
+      (h_bound α β g h).trans (hD g 1 (one_mem _) (by simpa using hg))
     exact continuousOn_of_dominated (by fun_prop) (fun g hg ↦ .of_forall (h_dom g hg))
       (integrable_const D) (.of_forall (by fun_prop))
   · -- the kernel itself is left invariant under the rational points

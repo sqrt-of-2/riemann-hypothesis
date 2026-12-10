@@ -74,7 +74,7 @@ private lemma gradedLatticeBasis_eq_scaled_filling :
   simp [h_unit, ← ext_iff, filling, besselLatticeBasis, fromBlocks_multiply, scalarFin,
     ← Unitary.star_eq_inv, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
     fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
-  grind
+  and_intros <;> grind
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
 `New.Filling.Fits`. -/
@@ -565,7 +565,7 @@ lemma filling_reduction_surjective : Function.Surjective D.filling.reduction := 
   let lift : stdLevel D.E D.shape.BesselIndex := liftResidue (w := D.chosenPlace) (Sigma.uncurry x)
   obtain ⟨h_mem, h_reduction⟩ := (D.filling_fits.reduction_finiteEquiv_iff lift.val x).mpr
     ⟨lift.property, reduceFamily_liftResidue (w := D.chosenPlace) (Sigma.uncurry x)⟩
-  grind
+  exact ⟨⟨D.filling_fits.finiteEquiv lift.val, h_mem⟩, h_reduction⟩
 
 /-- The main second moment of the filling data, divided by their identity second moment, is
 `d (N ^ k - 1) ^ f mass_k / (deg mass_r |Ū|)`. Here `d` and `deg` are the number of coordinates and
@@ -583,11 +583,11 @@ lemma mainSecondMoment_div_identitySecondMoment_eq :
     _ = D.filling.sourceDim / (Nat.card (D.filling.reducedImage besselS) *
         (D.filling.besselDegree * mass D.E D.r)) := by
       rw [mainSecondMoment, identitySecondMoment, h_rank]
-      grind
+      field_simp
     _ = _ := by
       rw [sourceDim, card_reducedImage_besselS, Nat.cast_mul, Nat.cast_mul,
         card_classes_eq_card_mul_pow_mul_mass]
-      grind
+      field_simp
 
 /-- Up to a factor `b ^ (± k f / 4)`, the ratio of the main second moment to the identity second
 moment is `(M b ^ (-15 / 2)) ^ (k f) d ((k - 1)!) ^ f`. Here `b` is the weight at the `b`-places of
@@ -630,7 +630,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
       D.f * ((i + 1 / 2) * log D.rootDisc + log i.factorial - (i + 1) * log (2 * π)))| ≤
         log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := D.abs_sum_log_mass_ratio_sub_le
   have first_factorial : D.f * ∑ i ∈ Ico (D.k - 1) D.k, log i.factorial =
-      D.f * ∑ i ∈ {D.k - 1}, log i.factorial := by simp
+      D.f * ∑ i ∈ {D.k - 1}, log i.factorial := by rw [D.k.Ico_pred_singleton k_pos]
   -- The remaining terms are small against `f k log b`.
   have rest_small :
       |D.f * (D.m - 1) * (D.ϱ * log (D.M * D.rootDisc / 2 / π) + log (√D.rootDisc / 2 / π)) -
@@ -653,7 +653,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     sum_singleton, ← sum_mul, ← Nat.cast_sum _ (·), ↓sum_range_sub (log <| mass D.E ·)] at *
   push_cast (disch := apply D.nat_le_of_hasLogBound) [Nat.cast_choose_two, ← add_assoc,
     m_eq_two_mul_varrho_add_two] at *
-  grind
+  constructor <;> linarith
 
 /-- For admissible data `D`, the ratio of the main second moment to the identity second moment lies
 between `b ^ (11 k f)` and `(M / b ^ 6) ^ (k f)`. Here `b = D.b` is the weight at the `b`-places,

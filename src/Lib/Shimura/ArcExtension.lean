@@ -380,14 +380,14 @@ lemma exists_sections_of_translation_stable [Finite κ] [IsPosRiemann B] {n : �
   have hp_ne : (⟨_, h_coord_theta p⟩ : B.thetaSpace χ) ≠ 0 := fun h0 ↦
     hθ (congrFun (congrArg Subtype.val h0) 0)
   obtain ⟨γ, hγ, h_scale⟩ := h.isAppellHumbert.exists_proportional_orbit_lattice
-    (fun j ↦ ⟨f j, hf j⟩) (fun k ↦ ⟨_, h_coord_theta k⟩) i p c hn h_torsion (by simp_all) hp_ne hc_unit
+    (fun j ↦ ⟨f j, hf j⟩) (fun k ↦ ⟨_, h_coord_theta k⟩) i p c hn h_torsion (by simpa) hp_ne hc_unit
   have h_iff (M : Submodule O (L.H0 O)) (hM : ∀ a ∈ B.dualLattice, ∀ r ∈ M, Φ a r ∈ M) :
       (∀ k : κ, coordSection h.isLinearSystem k ∈ M) ↔
         ∀ j : ι, ∃ r ∈ M, ∀ (i : κ) (z : V), θ z i ≠ 0 →
           r.val i (CommRingCat.of ℂ) (atGeneric u.expMap z) = γ * f j z / θ z i := by
     have h_stable (a : V) (ha : a ∈ B.dualLattice) :
         ∀ x ∈ M.map T, c a • B.thetaShift a x ∈ M.map T :=
-      fun _ ⟨r, hr, hx⟩ ↦ ⟨_, hM a ha r hr, by grind⟩
+      fun _ ⟨r, hr, hx⟩ ↦ ⟨_, hM a ha r hr, by rw [hc a ha, hx]⟩
     simpa [← hT_coord, hT_inj.eq_iff, hT_iff, -Subtype.exists] using h_scale _ h_stable
   choose r hrN hr using (h_iff N hΦN).mp hN
   refine ⟨γ, hγ, fun j ↦ ⟨r j, hrN j⟩, hr,

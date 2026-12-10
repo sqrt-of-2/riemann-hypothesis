@@ -190,7 +190,7 @@ theorem sq_le_norm_det_blockDiagPart (g : USign ε) [Nonempty n] :
     -- `(x + x⁻¹) / 2 = cosh (log x) ≥ 1` for the positive eigenvalue `x`
     have h_cosh := one_le_cosh (log (ev x))
     rw [cosh_log (hz.eigenvalues_pos x)] at h_cosh
-    grind
+    rwa [abs_of_nonneg (by linarith), inv_mul_eq_div]
   rw [h_norm, h_det]
   calc
     (‖z.val.val‖ / 2) ^ 2 ≤ ((‖z.val.val‖ + ‖z.val.val‖⁻¹) / 2) ^ 2 := by bound

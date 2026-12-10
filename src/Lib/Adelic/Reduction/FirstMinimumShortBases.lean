@@ -270,7 +270,7 @@ def dilationGroup {J : Matrix n n R} : Subgroup (U J × Rˣ) :=
           simp [M, hk_scale, Matrix.mul_assoc, Units.smul_def, hv]
         -- So neither `k⁻¹` nor `g` changes the pairing with `w`.
         change wᴴ * (J * (M (g * k⁻¹) * v)) = wᴴ * (J * v)
-        grind
+        rw [M_mul, mul_assoc, hg_form _ w h_orth hw, ← hk_form _ w h_orth hw, h_cancel]
 
 namespace Space
 
@@ -358,7 +358,7 @@ lemma vecAtPoint_move (g : G E s) (ξ : n → E) :
     (V.move g).vecAtPoint ξ = g⁻¹.adeleMatrix *ᵥ V.vecAtPoint ξ := by
   change (g⁻¹.adeleMatrix * V.x⁻¹.val) *ᵥ (toAdele ∘ ξ) = g⁻¹.adeleMatrix *ᵥ V.x⁻¹.val *ᵥ
     (toAdele ∘ ξ)
-  simp
+  rw [mulVec_mulVec]
 
 /-- For a rational isometry `γ` of `V` and `g` in `G`, the coordinates of `γ y` at `γ g` are the
 coordinates of `y` at `g`. Here `γ` enters `G` as x⁻¹γx, with x the point of `V`
@@ -386,9 +386,9 @@ lemma baseLattice_move_ratEmbed_mul (γ : U V.J) (g : G E s) :
     simp [baseLattice, move_ratEmbed_mul_vecAtPoint_mulVec]
   ext z
   refine ⟨fun hz ↦ ⟨((γ⁻¹ : U V.J) : Matrix n n E) *ᵥ z, ?_, by simp [mulVec_mulVec]⟩, ?_⟩
-  · exact (h_mem_iff _).1 (by simp_all)
+  · exact (h_mem_iff _).1 (by simpa [mulVec_mulVec] using hz)
   · rintro ⟨y, hy, rfl⟩
-    simp_all
+    exact (h_mem_iff y).2 hy
 
 /-- For a space `V` = (J, x), a rational isometry `γ` of J (an element of `U V.J`), `g` in the
 adelic unitary group `G E s` of the standard form (diag(s) at the infinite places, 1 at the finite
@@ -506,7 +506,7 @@ lemma exists_smul_mulVec_mem_latticeBall {Ω : Set (Gf E n)} (hΩ : IsCompact Ω
     simp [k, vecAtPoint_move, ← ratEmbed_mulVec_vecAtPoint, ← G.adeleMatrix_mul, funext_iff]
   have h_entries : ∀ i j : n, (c : 𝔸f E) * (k i j).2 ∈ Ô E := h_integral _ ⟨_, h_mem, rfl⟩
   obtain ⟨h_lattice, h_length⟩ := mem_and_norm_le_of_vecAtPoint _ _ _ k c h_norm h_crd
-  simp_all
+  exact ⟨h_lattice h_entries hy, h_length⟩
 
 section FormBounds
 
@@ -657,7 +657,7 @@ lemma firstMinimum_pos : 0 < V.firstMinimum := by
   refine hl_pos.trans_le (le_firstMinimum_iff.2 ⟨hl_one, fun y hy hy_ne ↦ ?_⟩)
   obtain h_short | h_long := le_total ‖V.archCoords y‖ 1
   · exact hl_least _ (Set.mem_insert_of_mem _ ⟨y, ⟨⟨hy, h_short⟩, hy_ne⟩, rfl⟩)
-  · grind
+  · exact hl_one.trans h_long
 
 end New.Space
 
@@ -794,7 +794,7 @@ lemma firstMinimum_le_norm_of_inner_int {d : 𝓞 E} (hd : d ≠ 0)
   obtain ⟨a, h_norm, h_trace⟩ := V.exists_norm_eq_archCoords_and_trace_eq_inner hd
     fun ξ hξ ↦ let ⟨k, hk⟩ := h_int ξ hξ; ⟨k, by simpa using hk⟩
   rw [h_norm]
-  refine V.firstMinimum_le (fun i ↦ ?_) fun h0 ↦ hx_ne (by simp_all)
+  refine V.firstMinimum_le (fun i ↦ ?_) fun h0 ↦ hx_ne (by simpa [h0] using h_norm)
   -- It remains to see that `d • a` is in the lattice, which holds as ξᴴJa has integral trace for
   -- ξ in the lattice.
   refine V.smul_mem_baseLattice_of_trace_int h_diff (fun ξ hξ ↦ ?_) i

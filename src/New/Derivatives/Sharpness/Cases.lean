@@ -163,7 +163,7 @@ lemma isIntegralAbove_resolutionVectors {w : J → D.E} {c : J → ℕ}
     apply (New.Φ (1 : D.Φ)).injective
     simp only [map_mul, map_natCast, cast_mul D.q₁, phi_resolutionVectors, P.phi_algebraMap,
       show ((star D.piMBar : 𝓞 P.K) : ℂ) = conj (D.piMBar : ℂ) by simp, ← piMBar_mul_conj]
-    grind
+    field [D.coe_piMBar_ne_zero]
   rw [h_eq]
   exact h_int.mul (RingOfIntegers.isIntegral_coe (star D.piMBar)).algebraMap
 
@@ -198,7 +198,7 @@ degree `ν`, a multi-index over the places `τ ∈ D.Φ`. -/
 lemma leastValLE_six_zero_of_inert {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M) (h_inert : chiK P.d p = -1) (ν : D.Φ × Unit →₀ ℕ) :
     P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 6 ν 0 := by
-  have h_nonsplit : chiK P.d p ≠ 1 := by simp_all
+  have h_nonsplit : chiK P.d p ≠ 1 := by norm_num [h_inert]
   -- `∑ c_i τ(u_i) 𝔰 u_i† z = 𝔰 z_τ`, with integral coefficients `c_i τ(u_i)`
   let a (x : D.Φ × Unit) (i : J) : valRingCp p :=
     c i * ⟨ιₚ (New.Φ x.1 (D.resolutionVectors w i x.2)),
@@ -226,7 +226,7 @@ lemma exists_hasNormalForm_resolutionForms {w : J → D.E} {c : J → ℕ}
       (∀ e : ℕ, Odd e → IsUnit (lam e 0)) ∧
       HasNormalForm (partnerExponents P.d p) (P.partner D.towerExp p) ϖ lam
         (P.cmCurve.thetaProd (P.resolutionForms D.towerExp w) c) := by
-  have h_nonsplit : chiK P.d p ≠ 1 := by simp_all
+  have h_nonsplit : chiK P.d p ≠ 1 := by norm_num [h_inert]
   obtain ⟨ϖ, lam, hϖ, h_lam_unit, h_form⟩ := P.exists_hasNormalForm D.towerExp h_nonsplit
   have hΘ : HasNormalForm (partnerExponents P.d p) (P.partner D.towerExp p) ϖ lam
       (P.cmCurve.thetaProd (daggerForms (D.resolutionVectors w)) c) := by
@@ -593,7 +593,7 @@ lemma leastValLE_twelve_localPrimeSumTotal_of_le (D : Data P) {p : ℕ} [hp : Fa
   have h_exponent (τ : D.Φ) (e' : ℕ) (h_near : D.IsNearPair p τ e') : e' = e τ :=
     h_near.exponent_unique hp.out hk (he τ (h_mem h_near))
   have h_floor (τ : D.Φ) (e' : ℕ) (h_near : D.IsNearPair p τ e') : j τ = l (τ, ()) / p ^ e' := by
-    grind
+    rw [h_exponent τ e' h_near, hj_mem τ (h_mem h_near)]
   set ν' : D.Φ × Unit →₀ ℕ := powerDegree p Φ₀ e j
   set ν'' : D.Φ × Unit →₀ ℕ := partnerDegree (P.partner D.towerExp p) Φ₀ e j
   obtain ⟨η, h_decomp⟩ :=

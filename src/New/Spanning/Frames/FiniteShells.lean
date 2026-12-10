@@ -325,7 +325,7 @@ theorem lintegral_shells_le {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGrou
         exact le_of_eq (by ring)
     _ ≤ min 1 e ^ r * Z.massRatio * Γ.loss ^ (10 ^ 9 * 𝔰.n ^ 4) := by
         gcongr
-        · simp
+        · exact Γ.one_le_loss
         · lia
 
 /-- Let `F` be a large lattice datum, let `Z` be a group with `F.congruenceSubgroup` ≤ `Z` ≤ K,
@@ -431,7 +431,7 @@ theorem exists_unit_formIntegrandL1Norm_sq_le {F : PlaceData ι T (m + 1)} (Z : 
     refine ⟨ξ, β, hβ, ?_, by simp,
       fun x hx ↦ Γ.formIntegrandL1Norm_sq_le_of_heads h_cut hj hp_head hx hi hξ, ?_⟩
     · have hβξ : β.val * ξ ∈ integers := hξ_size
-      grind
+      rwa [mul_comm]
     · simp [ENNReal.mul_inv_cancel, pow_le_one']
 
 /-- If `ξ`, `w` are units of `A` with `w` and `ξ w` in `R = P.integers`, then `P.modulus w` is at
@@ -566,7 +566,7 @@ theorem modulus_le_inv_of_le_cardQuot {A : Type} [SemilocalField A] [StarRing A]
     rintro rfl
     -- `1` lies in the image of the whole ring, which is the set of `x` with `c⁻¹ * x` integral.
     have h_one : (1 : A) ∈ {x : A | c⁻¹.val * x ∈ integers} := hI_eq.le ⟨1, Submodule.mem_top, rfl⟩
-    simp_all
+    exact hc_inv (by simpa using h_one)
   rw [ENNReal.le_inv_iff_le_inv, ← hI_card]
   exact_mod_cast hQ_le I h_proper hI_ne
 
@@ -589,7 +589,7 @@ theorem modulus_le_volume_nonunits {A : Type} [SemilocalField A] [StarRing A] [P
   rintro ⟨-, v, hv : v⁻¹.val ∈ integers, hcv : (v : A) = c * a⟩
   have h_inv : c⁻¹.val = a * v⁻¹.val := by grind [Units.mul_inv]
   have h_mem : a * v⁻¹.val ∈ integers := mul_mem ha hv
-  simp_all
+  exact hc_inv (by rwa [h_inv])
 
 /-- Let `F` be a large lattice datum with level unit `g` and congruence subgroup
 K(g) = `F.congruenceSubgroup`, let `Z` be an integral group that contains K(g), and let `e` bound

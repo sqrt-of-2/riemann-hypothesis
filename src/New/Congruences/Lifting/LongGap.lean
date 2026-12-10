@@ -96,7 +96,7 @@ lemma JumpLattice.frobEUnit_zpow_smul_mem_withOrders_shiftedStdOrders (m : ℤ)
   frobEUnit_zpow_smul_mem_withOrders 0 m hx (by grind)
 
 lemma JumpLattice.shiftedStdOrders_zero : shiftedStdOrders l (fun _ : ℤ ↦ (0 : ℤ)) = stdOrders l :=
-  funext₂ fun a u ↦ by simp
+  funext₂ fun a u ↦ by simp [shiftedStdOrders]
 
 /-- The constants modulo `E ^ A` are stable under multiplication by the unramified Witt vectors
 `W(𝔽_{p^f})`. -/
@@ -176,7 +176,7 @@ lemma JumpLattice.mem_withOrders_of_expansion_mem (hl : 0 < l) {ξ : ℕ → L.A
       simpa only [zpow_neg_one, inv_smul_smul] using
         frobEUnit_zpow_smul_mem_withOrders_shiftedStdOrders (-1) h_exp
     have h_index : ∀ u : ℤ, (if o u ≤ (N + 1 : ℕ) then 0 else A : ℤ) ≤
-        (if o u + -1 ≤ N then 0 else A : ℤ) := by simp
+        (if o u + -1 ≤ N then 0 else A : ℤ) := by aesop
     exact mem_withOrders_shiftedStdOrders_of_le (ih (fun n ↦ hξ (n + 1)) (by grind) hy'_exp) h_index
 
 /-- The forms of `L` are the `A_inf`-linear maps `μ : W(C^♭) ⊗ L → B_dR` that are equivariant on
@@ -245,8 +245,8 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
     {y ∈ L.valueFieldPoints (L.frobKisinAinf l) |
       ∀ μ ∈ L.forms, ∀ g : k.subgroup, toGp g • μ y - μ y ∈ hodgeFil A}
   have hx_span : p ^ (4 * δ) • x ∈ span k.S almostFixed :=
-    frame_theorem.pow_smul_mem_span_of_mem_valueFieldPoints l A δ (by simp_all)
-      (by simp_all) x h_points
+    frame_theorem.pow_smul_mem_span_of_mem_valueFieldPoints l A δ (by rwa [he, mul_one])
+      (by rwa [he, one_mul]) x h_points
   obtain ⟨m, r, v, h_sum⟩ : ∃ (m : ℕ) (r : Fin m → k.S) (v : Fin m → almostFixed),
       ∑ a : Fin m, r a • (v a : L.Ambient) = p ^ (4 * δ) • x := mem_span_set'.1 hx_span
   let b : Fin m → L.Ambient := fun a ↦ L.letterProj i (v a)

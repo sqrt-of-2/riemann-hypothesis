@@ -100,7 +100,7 @@ lemma exists_divQuot_eq {a : O} (ha : a ≠ 0) {y : DivisibleQuot O} (hy : a •
     ∃ x : QuotSpan a, divQuot a x = y := by
   obtain ⟨e, he⟩ := exists_divQuot_torsionEquiv ha
   obtain ⟨x, hx⟩ := e.surjective ⟨y, hy⟩
-  grind
+  exact ⟨x, (he x).symm.trans (congrArg Subtype.val hx)⟩
 
 /-- A finite family in the fraction field modulo the ring has a common nonzero denominator. -/
 lemma exists_common_denominator {ι : Type*} [Finite ι] (x : ι → DivisibleQuot O) :

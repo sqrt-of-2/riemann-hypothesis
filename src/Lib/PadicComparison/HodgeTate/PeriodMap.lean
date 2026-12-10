@@ -435,7 +435,7 @@ lemma New.Variety.exists_hasHodgeTateWeight {p h : ℕ} {R : CommRingCat} {E k :
         e (algebraMap R Ω r) := by
       rw [he_compat, ← algebraMap_apply R E Ω r]
       -- `I.e` is `e`: the instance `I` was taken apart above
-      simp
+      rfl
     exact congrArg (algebraMap (PadicAlgCl p) ℂ_[p]) h_e
   -- By the valuative criterion, points over `c[1/p]` of a proper scheme extend uniquely to `c`.
   let B {n : ℕ} (Z' : Over (Spec R)) [IsProper Z'.hom] :=

@@ -186,7 +186,7 @@ lemma exists_chainDeterminant_one_div_eq :
   refine ⟨e, fun ϑ ↦ ?_⟩
   obtain ⟨-, -, h_ratio⟩ := h_factor ϑ
   rw [← inv_div, h_ratio, mul_inv, inv_pow, ← prod_inv_distrib]
-  simp
+  simp only [inv_div]
 
 /-- Multiplying the `m` single-lift Gram determinant ratios
 `D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j` over `1 ≤ j ≤ m` adds their height bounds,

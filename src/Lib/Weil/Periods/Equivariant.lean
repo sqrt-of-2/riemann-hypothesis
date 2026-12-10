@@ -109,7 +109,7 @@ lemma leviPart_snd_eq_one {r : Y.besselGroup} (hr : (r : G E ε).2 = 1) : (Y.lev
   have h_inv_mem : ((r : G E ε) * (Y.inclX (Y.leviPart r))⁻¹)⁻¹ ∈ Y.unipotent :=
     inv_mem (Y.mul_inv_inclX_leviPart_mem r)
   have h_snd : ((r : G E ε) * (Y.inclX (Y.leviPart r))⁻¹)⁻¹.2 = (Y.inclX (Y.leviPart r)).2 := by
-    simp_all
+    rw [_root_.mul_inv_rev, inv_inv, Prod.snd_mul, Prod.snd_inv, hr, inv_one, mul_one]
   have h_mem : Y.inclX (1, (Y.leviPart r).2) ∈ Y.unipotent := by
     rw [inclX_mk_one_snd, ← h_snd]
     exact Y.mk_one_snd_mem_unipotent h_inv_mem

@@ -94,7 +94,7 @@ lemma mem_zmultiples_of_index_prime [V.Normal] {β x : (unitsModule Γ).H2} (h_p
     have tate := tate_index_formula_norm l (finrank_fixedFieldOf (QZChar.ker ψ)) ⊤ ⊤
       (comap_top _).symm (fun _ _ _ ↦ mem_top _) (fun _ _ ↦ ⟨1, mem_top _⟩) qk_ne
     rw [qK_eq, qk_eq, relIndex_top_right] at tate
-    exact Nat.eq_of_pow_sub_one_mul_eq_mul_pow h_prime.one_lt (by simp_all) tate
+    exact Nat.eq_of_pow_sub_one_mul_eq_mul_pow h_prime.one_lt (by rwa [← qk_eq]) tate
   -- So `z` is a power `y ^ m` modulo `N`, and applying `f` gives `(ψ, z) = m • (ψ, y)`.
   obtain ⟨m, hm⟩ : ∃ m : ℤ, (y : kˣ ⧸ N) ^ m = z := mem_zpowers_of_prime_card card_eq
     fun hy ↦ hβ_ne <| ofAdd_eq_one.mp ((congrArg f hy).trans f.map_one)
@@ -118,11 +118,11 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
   let β' : ((unitsModule Γ).restrictTo U).H2 := V'.index • (unitsModule Γ).resH2 U β
   -- `β` restricted to `U` is split by `V_U`, and then by `V'` inside `W`.
   have hβ_U : ((unitsModule Γ).restrictTo U).resH2 V_U ((unitsModule Γ).resH2 U β) = 0 :=
-    resH2_subgroupOf_eq_zero_symm (by simp_all)
+    resH2_subgroupOf_eq_zero_symm (by rw [hβ, map_zero])
   have dies : ((unitsModule Γ).restrictTo U).resH2 W β' = 0 := by
     dsimp only [β']
     rw [map_nsmul]
-    exact index_smul_eq_zero_of_resH2 V' (resH2_subgroupOf_eq_zero_symm (by simp_all))
+    exact index_smul_eq_zero_of_resH2 V' (resH2_subgroupOf_eq_zero_symm (by rw [hβ_U, map_zero]))
   have index_eq : V.index = V'.index * U.index * W.index := by
     -- `V'.index` is by definition the relative index of `V` (inside `U`) in `W`.
     change V.index = ((V : Subgroup Γ).subgroupOf U).relIndex W * U.index * W.index
@@ -133,7 +133,7 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
     intro hβ'_zero
     have h_kill : (V'.index * U.index) • β = 0 := by
       rw [mul_nsmul]
-      exact index_smul_eq_zero_of_resH2 U (by grind)
+      exact index_smul_eq_zero_of_resH2 U (by rwa [map_nsmul])
     have h_pos : 0 < V'.index * U.index :=
       Nat.pos_of_ne_zero (mul_ne_zero index_ne_zero_of_finite index_ne_zero_of_finite)
     refine Nat.not_dvd_of_pos_of_lt h_pos ?_ (hβ_order _ h_kill)
@@ -144,7 +144,7 @@ lemma mem_zmultiples_of_resH2_eq_zero [V.Normal] {β x : (unitsModule Γ).H2}
     mem_zmultiples_of_index_prime W (L := (of_finite U).isLocalGalois) hW_prime dies β'_ne hxs
   refine ⟨s + j • V'.index • β,
     add_mem hs (zsmul_mem (nsmul_mem (AddSubgroup.mem_zmultiples β) _) _), ?_⟩
-  grind
+  rw [← sub_sub, map_sub, ← hj, map_zsmul, map_nsmul, sub_self]
 
 /-! ### The class attached to an element of `ℚ/ℤ` -/
 

@@ -143,7 +143,7 @@ jumps of `r` at `g`, with multiplicity, are given by the embedding `σ = ιℓ�
 λ is the highest weight of `κ` at the place of `σ`. -/
 lemma hasJumpsAt : HasJumpsAt r A (jumps κ N) := by
   obtain ⟨-, h_jumps, -⟩ := h_compat
-  grind
+  exact h_jumps
 
 /-- Suppose `r` satisfies `IsCompatibleAt f N w r A`, the local conditions at the place `A` of `Ω`
 for the function `f` of weight `κ` on the unitary group in rank `N`. Suppose also that `w` is split
@@ -156,7 +156,7 @@ lemma polyKillsAt {hw : star w ≠ w} {Q : Polynomial ℂ} (hQ : HasHeckePolyAt 
     {s : Gal(Ω/E)} (hs : IsFrob A w.q s⁻¹) :
     PolyKillsAt r A s (Q.map ιℓ.toRingHom) := by
   obtain ⟨-, -, h_kills⟩ := h_compat
-  simp_all
+  exact h_kills hw Q hQ s hs
 
 end IsCompatibleAt
 
@@ -433,7 +433,7 @@ lemma New.GaloisRep.Attached.exists_det_eq_avatar {E : Type} [Field E] [CMType E
       θ.eventually_avatar_frob] with y ⟨hw, hQ⟩ h_av
     have h_coeff : heckeCoeff θ.val.1 ∅ y.place = -(P y.place).coeff 0 := by
       simpa [heckeCoeff] using hθ.apply_uniformizer hw _ (v_uniformizer y.place) hQ
-    grind
+    rw [h_av, h_coeff, map_neg]
   simpa [Matrix.det_fin_one, Matrix.trace_fin_one] using
     (tendsto_nhds_unique_of_eventuallyEq (tendsto_mostFrobeniiAt fun s ↦ (θ.avatar s).val)
       (hr.tendsto_trace g) (h_frob.filter_mono inf_le_left)).symm

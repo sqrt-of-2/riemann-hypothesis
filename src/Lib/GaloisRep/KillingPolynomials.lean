@@ -105,10 +105,10 @@ lemma exists_factor_charpoly [IsDomain R] [IsIntegrallyClosed R]
     z.minpoly_dvd_charpoly.trans (charpoly_map y (algebraMap R F)).dvd
   have h_lifts : minpoly F z ∈ lifts (algebraMap R F) := by
     obtain ⟨g, hg⟩ := IsIntegrallyClosed.eq_map_mul_C_of_dvd F y.charpoly_monic h_dvd
-    exact (mem_lifts _).mpr ⟨g, by simp_all⟩
+    exact (mem_lifts _).mpr ⟨g, by simpa [h_monic.leadingCoeff] using hg⟩
   obtain ⟨p, hp, hp_deg, hp_monic⟩ := lifts_and_natDegree_eq_and_monic h_lifts h_monic
   obtain ⟨q, hq⟩ : p ∣ y.charpoly :=
-    (map_dvd_map (algebraMap R F) (IsFractionRing.injective R F) hp_monic).mp (by simp_all)
+    (map_dvd_map (algebraMap R F) (IsFractionRing.injective R F) hp_monic).mp (by rwa [hp])
   -- The image of `p(y)` over `F` is `p(z)`, a value of the minimal polynomial of `z`.
   have hz_root : (ofId R F).mapMatrix (p.aeval y) = 0 := by
     rw [← aeval_algHom_apply, ← Polynomial.aeval_map_algebraMap F, hp, minpoly.aeval]
@@ -159,7 +159,7 @@ private lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmall
       diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C := by
     ext i j
     simp [y, hψ_X, LaurentPolynomial.algebraMap_apply]
-  have : ψ (powMinor y m a) = 0 := by simp_all
+  have h_zero : ψ (powMinor y m a) = 0 := by rw [map_powMinor, h_subst, h_vanish a]
   -- The monomials of the minor have one degree `≤ (n + 1) ^ 2`, so by freeness the substitution
   -- keeps them apart.
   have h_deg : ∑ i : Fin m, (i : ℕ) ≤ (n + 1) ^ 2 := by
@@ -250,8 +250,8 @@ lemma inv_scalar_on_blocks (hm_le : m ≤ n + 1)
     simp [ite_apply, apply_ite]
   set Φ : (MvPolynomial (Fin n) k)[X] ≃ₐ[k] MvPolynomial (Option (Fin n)) k :=
     (optionEquivLeft k (Fin n)).symm with hΦ
-  have hp_ne : Φ p ≠ 0 := by rintro h; simp_all [Φ]
-  have hq_ne : Φ q ≠ 0 := by rintro h; simp_all [Φ]
+  have hp_ne : Φ p ≠ 0 := by aesop
+  have hq_ne : Φ q ≠ 0 := by aesop
   -- Total degrees add, that of `α` is at most that of `p`, and that of `q` is at least
   -- `q.natDegree`; so `α` has degree at most `p.natDegree`.
   have hα_p : ∑ i, α i ≤ (Φ p).totalDegree := calc

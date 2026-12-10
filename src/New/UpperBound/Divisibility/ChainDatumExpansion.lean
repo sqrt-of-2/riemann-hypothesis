@@ -146,7 +146,7 @@ lemma gluedDoubleLiftDatum_translateDatum {t : D.Translations}
         (D.homX (2 * i + 1)).heisenbergFinPart
           (poleRow (D.InitIndex (2 * i + 1 + 1)) y + t (2 * i + 1))
           (D.translateDatum 0 (2 * i + 1)) := by
-  simp [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply,
+  simp only [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply, map_tmul,
     D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
       fun k w hw _ ↦ poleColumn_apply_eq_zero _ k w hw,
     D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
@@ -225,8 +225,8 @@ lemma card_gluingClasses_le : Fintype.card D.GluingClasses ≤ D.N ^ (D.f * D.m 
   apply (Nat.le_div_iff_mul_le two_pos).2
   have hm : D.m = 2 * (D.ϱ + 1) := D.m_eq_two_mul_varrho_add_two
   calc D.f * (D.ϱ + 1) * D.n (D.ϱ + 1) * 2
-    _ = D.f * D.m * D.n (D.ϱ + 1) := by grind
-    _ ≤ D.f * D.m * D.n D.m := Nat.mul_le_mul_left _ (D.n_mono (by lia))
+    _ = D.f * D.m * D.n (D.ϱ + 1) := by rw [hm]; ring
+    _ ≤ D.f * D.m * D.n D.m := Nat.mul_le_mul_left _ (D.n_mono (by omega))
 
 /-- The tensor `⊗ⱼ translateDatum t j` of the translates of the integral vacuum by `t`, grouped by
 double lifts and not glued. -/
@@ -425,8 +425,8 @@ lemma isInvariant_plainTensor : (plainTensor Ψ).IsInvariant ϑ := by
   calc TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1) (plainTensor Ψ)
     _ = pr (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
           (gluedTensor Ψ)) := by
-      simp [← h_pr, pr, gluedTensor, gluedVacuum, Finsupp.sum, twoKernelAction,
-        TensorProduct.map_map, h_comm]
+      simp only [← h_pr, pr, gluedTensor, gluedVacuum, Finsupp.sum, map_sum, map_smul,
+        TensorChain.map_pure, twoKernelAction, TensorProduct.map_map, h_comm]
     _ = plainTensor Ψ := by rw [hΨ.isInvariant b hb, h_pr]
 
 /-- Here `D` is admissible data with scale `x = D.x` and prime level `N`. `ϑ` is a twist: a

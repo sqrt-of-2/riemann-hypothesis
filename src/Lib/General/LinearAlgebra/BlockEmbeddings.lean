@@ -99,7 +99,7 @@ identity matrix. -/
 lemma inclMatrix_transpose_mul_self [DecidableEq r] (u : r ↪ n) :
     (inclMatrix R u)ᵀ * inclMatrix R u = 1 := by
   rw [inclMatrix_transpose_mul, inclMatrix, submatrix_submatrix]
-  simp
+  exact submatrix_one_embedding u
 
 variable [Fintype r]
 
@@ -143,7 +143,7 @@ lemma extendGL_mul_inclMatrix :
 lemma submatrix_extendGL :
     (u.extendGL _ g).val.submatrix u u = g.val := by
   ext i j
-  simp
+  exact u.coe_extendGL_apply_apply g i j
 
 end ExtendGL
 

@@ -358,7 +358,7 @@ lemma exists_mul_map_eq_frobenius_smul {F : Matrix d d BPlus} {u : BPlus}
   choose b hb using h_col
   have hQb : Q * bᵀ.map (↑) = (1 : Ainf) ^ h • (v⁻¹ • 1) * φ • Q := ext_col hb
   rw [one_pow, one_smul] at hQb
-  grind
+  exact ⟨bᵀ, hQb⟩
 
 /-- Galois step of the frame theorem. Let `U` be a period matrix of height `h` with `U Z = E ^ h Q`.
 For `g` satisfying `c.FixesThetaZ` (this holds when `g` fixes `S` pointwise; the Frobenius factor

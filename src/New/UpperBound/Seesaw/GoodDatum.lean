@@ -57,7 +57,7 @@ lemma chosenRatio_mul_star : D.chosenRatio * star D.chosenRatio = 1 :=
     _ = D.chosenIdele * ↑D.chosenIdele⁻¹ * star (D.chosenIdele * ↑D.chosenIdele⁻¹ : 𝔸f D.E) := by
       simp only [chosenRatio, star_mul', star_star]
       ring
-    _ = 1 := by simp
+    _ = 1 := by rw [Units.mul_inv, star_one, mul_one]
 
 section AboveN
 
@@ -93,7 +93,7 @@ lemma v_star_piM_mul_chosenRatio (w : FinPlace D.E) :
     _ = Valued.v ((star β * star (↑D.chosenIdele⁻¹ : 𝔸f D.E)) w) *
           Valued.v ((D.chosenIdele : 𝔸f D.E) w) := by
       rw [chosenRatio, ← mul_assoc, FiniteAdeleRing.mul_apply, map_mul]
-    _ = Valued.v (β w) := by simp_all
+    _ = Valued.v (β w) := by rw [h_conj, one_mul, hβ]
 
 /-- Let `η = normNegOne` be the chosen unit of norm `-1`, `α` the idele of the Weil data and
 `c = D.chosenIdele`. The idele `flipScale = η̄ ᾱ / α` times `a / ā`, for `a = D.ideleA = α / c̄`,
@@ -592,6 +592,6 @@ lemma exists_isAdmissibleCombination_gluedVacuum :
     .pure (v := fun i x ↦ C i • gluedTranslate D.N D.piNPlaces x)
       (A := fun j ↦ translations (D.X (j + 1) × D.X j) ϑ.normQ (star (D.piM : 𝔸f D.E)))
       (D.residueMatrixCount ^ 4) 1 (D.ϱ + 1) fun i hi ↦ hC i (Nat.le_of_lt_succ hi) ϑ y hy
-  simp_all
+  simpa only [h_pure, h_den, abs_one, one_pow] using h_tensor
 
 end New.Data

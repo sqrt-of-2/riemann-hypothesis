@@ -16,7 +16,7 @@ The finite half of the input of the sieve `New.Filling.sieve`.
   set `T` of places as one ring `LocProd T`. There is a subgroup `Z` of the unitary group over it
   that contains the components at `T` of the integral elements fixing given vectors at a set `Sg` of
   chosen places, and for which the forms `New.Floors.PlaceData.floorForm` and the density
-  `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `TauCeti.SieveSystem`.
+  `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `New.SieveSystem`.
 
 The subgroup is that of `New.Filling.IsFillingData.exists_intermediateGroup_norm_floorForm_div_le`,
 which bounds the form of floor `0`: it saves the power `b ^ (6 * 𝔰.k)` of the base `b` of the
@@ -30,7 +30,7 @@ Notions from other files:
 * `New.Floors.PlaceData.massIntegral`: `ϰ(Z) = ∫ |∫_Z phase(y x y⁻¹) dy| ^ 2 dx`.
 * `New.Floors.PlaceData.IntermediateGroup.massRatio`: `vol(Z) vol(K(g)) / unipotentMass ^ 2`, where
   `vol` is `New.Floors.PlaceData.groupMeasure` and `Z` lies between `K(g)` and the integral points.
-* `TauCeti.SieveSystem`: the recursion, positivity, continuity and bounds that the sieve asks of a
+* `New.SieveSystem`: the recursion, positivity, continuity and bounds that the sieve asks of a
   family of forms at a place.
 
 ## Relation to the literature

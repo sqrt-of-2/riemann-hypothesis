@@ -456,7 +456,7 @@ lemma Lift.rankPart_mulMoebius_mul_constOne {m : ℕ} (h : Lift R F F') :
       (rankPart m (F'.mulMoebius * constOne)) :=
     rankPart_of_hasCommonLift (h.mulMoebius.mul lift_constOne m)
   obtain h_even | h_odd := m.even_or_odd
-  · simp_all
+  · simpa [h_even] using h_part
   · simpa [h_odd] using Lift.zero.sub h_part
 
 omit [Finite k] in
@@ -503,7 +503,7 @@ lemma exists_norm_char_semidirect {S : Type*} [Monoid S] (α : Gal(k'/k) →* Mu
     _ = ∏ l ∈ range (orderOf σ), ν ((α σ ^ l) s.left) := by
       simp [← IsCyclic.image_range_orderOf h_gen, prod_image, pow_injOn_Iio_orderOf]
     _ = ν (s ^ orderOf σ).left := h_pow _
-    _ = ν γ := by simp_all
+    _ = ν γ := by rw [hγ, left_inl]
 
 end CharacterLifts
 
@@ -677,7 +677,7 @@ private lemma descendsTo_induceClassFn_of_rankInner_eq (φ : k' ⊗[k] L →ₐ[
       -- `inl γ` lies over `1`, whose order is one
       map_apply := by simp [hρ]
       pow_orderOf := by simp
-      map_conj := by simp
+      map_conj := by simp [← map_inv, ← map_mul]
       -- the kernel of `rightHom` is the image of `inl`
       mem_range_of_conj := by simp +contextual [hρ, range_inl_eq_ker_rightHom] }
   have h_comm (t : (k' ⊗[k] L)ˣ) :
@@ -762,7 +762,7 @@ private lemma exists_lift_greenCuspidal_add_eq_zero {I : Hall k'}
     ∃ (J : Hall k) (J' : Hall k'),
       Lift ℤ J J' ∧ ∀ c : SimClass k, c.dim < N → (greenCuspidal k θ + J : Hall k) c = 0 := by
   induction N with
-  | zero => grind
+  | zero => exact ⟨constOne, constOne, .lift_constOne, nofun⟩
   | succ N ih =>
     obtain ⟨J, J', hJ, hJ_vanish⟩ := ih
     refine ⟨((greenCuspidal k θ).mulMoebius - (J * constOne - J).mulMoebius) * constOne,
@@ -776,7 +776,7 @@ private lemma exists_lift_greenCuspidal_add_eq_zero {I : Hall k'}
       Hall.mul_apply_eq_zero_of_dim_lt hJ_vanish (one_sub_constOne_pow_apply_eq_zero 1) c hc
     rw [pow_one, mul_sub, mul_one, add_mul, greenCuspidal_mul_constOne] at h0
     simp only [sub_eq_add_neg, Hall.add_apply, Hall.neg_apply, mulMoebius] at h0 ⊢
-    grind
+    linear_combination moebius c * h0
 
 /-- For a multiplicative character `θ` of `K`, let `β_θ = New.Hall.brauerLift k θ` send a matrix
 over `k` to the sum of `θ` over the roots of its characteristic polynomial, with multiplicity. Then
@@ -803,7 +803,7 @@ lemma exists_lift_brauerLift [IsAlgClosed K] : ∃ B : Hall k', Lift ℤ (brauer
       refine ⟨Φ, hΦ, fun σ hσ s γ hs hγ ↦ (hΦ_J σ hσ s γ hs hγ).trans ?_⟩
       have h0 := hJ0 (simClassOf (Matrix.toLin' γ.val)) (by simp)
       simp only [Hall.evalGL, Hall.add_apply, Hall.neg_apply] at h0 ⊢
-      grind
+      linear_combination h0
   exact ⟨C * constOne, by
     simpa only [neg_mul, greenCuspidal_mul_constOne, neg_neg] using hC.mul .lift_constOne⟩
 

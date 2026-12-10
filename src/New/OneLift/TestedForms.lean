@@ -441,7 +441,7 @@ lemma innerAt_formAction (σ : ℂ ≃+* ℂ) (g : O.ChosenGL r) (x y : O.FormV)
   calc innerAt σ (O.formAction g x) (O.formAction g y)
       = (σ.symm (star (σ c)) * c) • B (T x.toSmoothForm) (T y.toSmoothForm) := by
         rw [hB_eq, h_act, h_act, map_smulₛₗ₂, LinearMap.map_smul, smul_smul]
-        simp
+        rfl
     _ = innerAt σ x y := by rw [h_unit, one_smul, hB_inv, hB_eq]
 
 /-- An operator f on forms on V that commutes with the action `New.DescentPair.formAction` of
@@ -514,7 +514,7 @@ lemma orthogonal_range_heckePolyOnForms_le_ker {w : FinPlace E} (hw : star w ≠
   obtain ⟨A', h_adj, h_comm⟩ := O.exists_adjoint_heckePolyOnForms_comm hw hw_off X 1
   have h_orth : innerAt 1 u (O.heckePolyOnForms hw hw_off X (A' u)) = 0 :=
     inner_left_of_mem_orthogonal (mem_range_self _ (A' u)) hu
-  exact eq_zero_of_innerAt_self 1 _ (by simp_all)
+  exact eq_zero_of_innerAt_self 1 _ (by rw [h_adj, ← h_comm, h_orth])
 
 /-- The squared norm ‖v‖²_σ = `normSqAt v σ`, defined as the class sum of the squared Gram norms of
 the vectors σ(v(g)), is the real part of σ(⟨v, v⟩_σ), where ⟨v, v⟩_σ = `innerAt σ v v`. -/

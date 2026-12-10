@@ -202,7 +202,7 @@ lemma New.Variety.cancels_frobPow_comp_of_spec_map_comp_eq {p : ℕ} [ThePrime p
           ofHom (Ideal.Quotient.lift 𝔮 (ρ.comp β.hom) h_ρβ_eq_zero) := by
       ext r
       -- Both ring maps send `r` to `ρ (β r) ^ p ^ a i`.
-      simp
+      aesop
     rw [← hβ]
     simp only [Category.assoc, ← Spec.map_comp_assoc, h_ring_eq]
   simp_rw [h_point]
@@ -841,7 +841,7 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p : ℕ} [ThePrime p] {R : 
   obtain ⟨hP, _, h_smul, hx_zero⟩ := exists_crysPeriodAlgebra hN
   have h_ker (r : R) (hr : r ∈ 𝔭) : integersToPdQuotient.comp σ r = 0 := by
     have h_dvd := map_dvd integersToPdQuotient (hx_dvd r hr)
-    simp_all
+    rwa [map_pow, hx_zero, zero_pow M.succ_ne_zero, zero_dvd_iff] at h_dvd
   let ℓ : k →+* Amax ⧸ pdIdeal Amax := Ideal.Quotient.lift 𝔭 (integersToPdQuotient.comp σ) h_ker
   obtain ⟨g, hg, hg_unique⟩ := hP.existsUnique_witt_lift (cast_eq_zero k p) ℓ
   algebraize [g]

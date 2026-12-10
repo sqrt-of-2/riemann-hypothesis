@@ -352,7 +352,7 @@ theorem exists_mul_height_pow_le (hK : IsCompact K) (C : ℝ) :
   obtain ⟨C', hC'_one, hC'⟩ := V.exists_height_le_mul hK
   refine ⟨|C| * (C' * V.height 1) ^ B, fun g _ ⟨γ, hγ⟩ hg ↦ ?_⟩
   -- As `γ * g ∈ K`, the height of `g` is comparable to the height of `1`.
-  have h_ht : V.height g ≤ C' * V.height 1 := hC' γ 1 g (by simp_all)
+  have h_ht : V.height g ≤ C' * V.height 1 := hC' γ 1 g (by simpa [hγ] using hg)
   have h_nonneg : 0 ≤ V.height g := (height_pos g).le
   grw [le_abs_self C, h_ht]
 
@@ -461,7 +461,7 @@ lemma isRapid_of_isCocompact (hF : Continuous F) (h_inv : V.Γ.FixesLeft F)
   refine ⟨D, fun g ↦ ?_⟩
   obtain ⟨γ, hγ, hγg⟩ := h_cover g
   calc
-    ‖F g‖ * V.height g ^ B = ‖F (γ * g)‖ * V.height g ^ B := by grind
+    ‖F g‖ * V.height g ^ B = ‖F (γ * g)‖ * V.height g ^ B := by rw [h_inv γ hγ]
     _ ≤ C * V.height g ^ B := mul_le_mul_of_nonneg_right (hC _ hγg) (pow_pos (height_pos g) B).le
     _ ≤ D := hD g γ hγ hγg
 

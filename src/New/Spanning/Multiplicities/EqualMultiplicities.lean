@@ -398,7 +398,7 @@ theorem finrank_goodForms_inf_eigenPart_eq (q : FinPlace D.E × ℕ → ℂ) :
   have h_trace := D.trace_heckeOnGood_eq V V' T
   rw [D.trace_heckeOnGood_eq_finrank V (h_proj V (by simp +contextual [F, top_inf_eq])),
     D.trace_heckeOnGood_eq_finrank V' (h_proj V' (by simp +contextual [F, top_inf_eq]))] at h_trace
-  simp_all
+  exact_mod_cast h_trace
 
 /-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. An eigensystem
 `q` that does not occur in the good forms of `V'` does not occur in those of `V`. -/

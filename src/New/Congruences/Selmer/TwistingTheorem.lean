@@ -197,7 +197,7 @@ lemma SelmerDatum.apply_γ_eq_one {E O n : Type} [Field E]
   have hvQ : v ∉ Q := fun hQv ↦ by grind
   have hv'Q : star v ∉ Q := fun hQv' ↦ by
     obtain ⟨-, -, -, hv_notMem⟩ := hQ (star v) hQv'
-    simp_all
+    exact hv_notMem (by rwa [star_star])
   exact hψ.eq_one_of_mem_inertiaAbove T.γ ⟨v, by simp [Set.conjClosure, hvQ, hv'Q], hγ⟩
 
 variable {P : Parameters} {D : Data P}
@@ -336,7 +336,7 @@ lemma exists_selmerData_isTorsionLevel {I : Type} [Finite I] {r : I → Type}
     simp [hc]
   have hβ_lt (i : I) : O.normLength (T i).β + 1 < (c + 2 : ℕ) := by
     grw [hβ_le i]
-    simp
+    exact_mod_cast (c + 1).lt_succ_self
   have h_room (i : I) : 2 * Fintype.card (r i) * addVal O (ℓ ^ (c + 2)) + 1 ≤
       (2 * D.r * (c + 2) : ℕ) * addVal O ℓ + 1 := by
     rw [addVal_pow, nsmul_eq_mul, ← mul_assoc]

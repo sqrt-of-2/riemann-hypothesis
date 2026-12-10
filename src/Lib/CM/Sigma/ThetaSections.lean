@@ -155,7 +155,7 @@ lemma multiplier_eq_neg_sigmaSign (hz : z ∈ C.Λ) :
   have h_phase : C.hermitianForm.riemannPhase z C.t =
       cexp (Real.pi * I * C.hermitianForm.riemannForm z (C.t + C.t)) := by
     simp [riemannForm_def]
-    grind
+    ring_nf
   rw [multiplier, h_add, h_sign, h_phase, neg_one_mul, neg_mul, neg_neg]
 
 /-- For a point `l` of the lattice `Λ` of `C`, the twisted translation of degree `1` by `l` is
@@ -195,7 +195,7 @@ lemma theta_neg (z : ℂ) : C.θ (-z) = C.θ z := by
       cexp (-C.hermitianForm C.t z) * C.σ (z + C.t) by
     simpa [-hermitianForm_apply, θ, thetaShift_apply, exp_add, exp_neg, t_notMem, fieldEq] using h
   rw [neg_add_eq_sub, ← neg_sub z, sigma_neg, h_period, two_mul, exp_add, exp_neg]
-  grind
+  field
 
 /-- For z outside the lattice Λ, θ(z)² = (℘(z) − ℘(t))·σ(z)², with σ the sigma function of Λ, t the
 point of order two of C and θ the twisted translate of σ by t with θ(0) = 1. -/
@@ -279,7 +279,7 @@ lemma weierstrass_equation :
   have h_sq : (2 * C.translatedY z + C.a₁ * C.translatedX z) ^ 2 =
       C.translatedX z * (4 * C.translatedX z ^ 2 + C.a₁ ^ 2 * C.translatedX z + 4) := by
     rw [← deriv_translatedX, C.deriv_translatedX_sq hz]
-  grind
+  linear_combination h_sq / 4
 
 /-- Addition formula: if z + t ∉ Λ, then θ(z + w)θ(z − w) = θ(z)²(θ(w)² − x(z)σ(w)²) for all complex
 w, where x(z) = ℘(z + t) − ℘(t) is `translatedX` and σ is the sigma function of Λ. -/
@@ -324,7 +324,7 @@ lemma exists_mul_sigma_sq_eq_translatedX_mul_theta_sq :
   -- Fix one argument at −t/2, where σ is nonzero and the formula is valid.
   let u := -(C.t / 2)
   have half_notMem : C.t / 2 ∉ C.Λ := fun h ↦ C.t_notMem (by simpa using add_mem h h)
-  have hu : u + C.t ∉ C.Λ := by grind
+  have hu : u + C.t ∉ C.Λ := by rwa [show u + C.t = C.t / 2 by dsimp [u]; ring]
   have hσ : C.σ u ≠ 0 := fun h ↦ half_notMem (by simpa [u] using (sigma_eq_zero_iff.mp h))
   refine ⟨C.translatedX u * C.θ u ^ 2 / C.σ u ^ 2, fun z hz ↦ ?_⟩
   have hzu := C.theta_add_mul_theta_sub hz u
@@ -364,7 +364,7 @@ lemma sigma_sq_eq_translatedX_mul_theta_sq {z : ℂ} (hz : z + C.t ∉ C.Λ) :
       C.isOpen_setOf_add_t_notMem (show (0 : ℂ) + C.t ∉ C.Λ by simpa using C.t_notMem)
   have h_two : K * 2 = 2 := by
     simpa (disch := fun_prop) [show C.translatedX 0 = 0 by simp [translatedX]] using h_second
-  simp_all
+  linear_combination hK z hz - C.σ z ^ 2 / 2 * h_two
 
 /-- The square of θ in terms of the translate of the curve coordinate x by t. -/
 lemma theta_sq_eq_translatedX_add_t_mul_sigma_sq {z : ℂ} (hz : z ∉ C.Λ) :
@@ -471,14 +471,14 @@ lemma mul_mem_or_mul_sub_t_mem (hz_quadGen : z = quadGen d ∨ z = conj (quadGen
   have e_eq (y : ℂ) (hy : y + y ∈ C.Λ) (hzy : z * y ∉ C.Λ) : e (z * (y + y)) = -1 := by
     have hχ : C.multiplier (z * (y + y)) = 1 := C.multiplier_quadGen_mul hz_quadGen hy
     rw [multiplier, sigmaSign, ite_eq_right (by grind)] at hχ
-    grind
+    linear_combination -hχ
   have hxt : x - C.t + (x - C.t) ∈ C.Λ := by
     simpa only [sub_add_sub_comm] using sub_mem hx C.two_t_mem
   have h_split : e (z * (x + x)) = e (z * (x - C.t + (x - C.t))) * e (z * (C.t + C.t)) := by
     rw [show z * (x + x) = z * (x - C.t + (x - C.t)) + z * (C.t + C.t) by ring]
     simp [e, mul_add, exp_add]
   rw [e_eq x hx hzx, e_eq _ hxt hzxt, e_eq _ C.two_t_mem hzt] at h_split
-  grind
+  norm_num at h_split
 
 /-- Let d be a prime ≡ 7 mod 8. For z in Λ, the multiplier χ(z) is the canonical one
 `New.ThetaTori.canonicalMultiplier` for multiplication by ω̄, that is χ(z) = exp(πi E(ω̄z, z)), with
@@ -498,7 +498,7 @@ lemma multiplier_eq_canonicalMultiplier (hz : z ∈ C.Λ) :
   have h_alt : C.hermitianForm.riemannForm (conj (quadGen d) * z) (quadGen d * z) =
       C.hermitianForm.riemannForm (conj (quadGen d) * z) z := by
     rw [eq_sub_of_add_eq h_sum]
-    simp
+    simp [↓riemannForm_def, -hermitianForm_apply]
   rw [h_sum, h_alt, C.multiplier_quadGen_mul (.inl rfl) hz, C.multiplier_quadGen_mul (.inr rfl) hz,
     one_mul, one_mul] at h_add
   simpa [ThetaTori.canonicalMultiplier] using h_add
@@ -543,7 +543,7 @@ lemma multiplier_mul_of_isIsogeny {C' : CMLattice d} {a : ℂ} {N : ℕ}
   have h_exponent : (n' : ℝ) = n * N := by
     rw [hn, hn', norm_mul, div_mul_eq_mul_div, div_eq_div_iff
       (mul_ne_zero two_ne_zero (area_pos _).ne') (mul_ne_zero two_ne_zero (area_pos _).ne')]
-    grind
+    linear_combination 2 * ‖l‖ ^ 2 * √(d : ℝ) * h_area
   rw [hχ, hχ', show n' = n * N by exact_mod_cast h_exponent, zpow_mul, zpow_natCast]
 
 /-- Let C, C′ be CM data for a prime d ≡ 7 mod 8, with aΛ ⊂ Λ′ and a·ā·area(Λ) = N·area(Λ′), N
@@ -737,7 +737,7 @@ lemma exists_mul_eq_of_mem_sections {e : ℕ} (D : CMLattice e) (u : ℂ) {m k :
       pow_ne_zero m (mul_ne_zero (C.isAppellHumbert_multiplier.ne_zero hl) (exp_ne_zero _))
     have h_div (u v : ℂ) : j ^ (m + k) * u / (j ^ m * v) = j ^ k * (u / v) := by
       rw [pow_add, mul_assoc, mul_div_mul_left _ _ hj_ne, mul_div_assoc]
-    have h_iff : g (z + l) = 0 ↔ g z = 0 := by simp_all
+    have h_iff : g (z + l) = 0 ↔ g z = 0 := by rw [g_add l hl, ← hj, mul_eq_zero_iff_left hj_ne]
     by_cases hz : g z = 0
     · simp only [c, ite_eq_left hz, ite_eq_left (h_iff.2 hz),
         C.deriv_add_of_mem_sections hf hl (h_zero z hz), C.deriv_add_of_mem_sections hg hl hz,

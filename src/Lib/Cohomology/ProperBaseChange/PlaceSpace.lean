@@ -200,10 +200,10 @@ lemma mem_fractionGraph {c : C} :
     have h_key : r * numerator t = denominator t * r' := by
       ext j
       change (r j : j.PlaceField) * (algebraMap P _ t * denominator t j) = denominator t j * r' j
-      grind
+      rw [h_fst, ← mul_assoc, mul_comm]
     refine h_unit.mul_left_cancel ?_
     calc f r * f (numerator t) = f (denominator t) * f r' := by rw [← map_mul, h_key, map_mul]
-      _ = f r * (f (denominator t) * c) := by grind
+      _ = f r * (f (denominator t) * c) := by rw [h_snd, mul_left_comm]
   · -- `f (denominator t)` divides `f (numerator t)` and is coprime to it, so it is a unit: the
     -- witness is `denominator t`, `numerator t`
     intro h

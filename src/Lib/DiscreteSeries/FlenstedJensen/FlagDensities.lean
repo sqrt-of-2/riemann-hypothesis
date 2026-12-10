@@ -95,7 +95,7 @@ lemma IsBorelMatrix.unitary_eq_of_mul_eq (ho : o.Injective) (ε : n → ℤˣ) {
     ht.exists_eq_diagonal_exp ho
   have h_one (i : n) : cexp (θ i * I) = 1 := by
     simpa [hθ, hb.diag_ne_zero ho] using eq_coe_norm_of_nonneg (h_pos i).le
-  simp_all
+  exact Subtype.ext (Units.ext (by simp [hθ, h_one]))
 
 /-- Let `o` be injective and `b` triangular. If `y` vanishes at all entries further below the
 diagonal than `(i, j)`, then conjugation by `b` multiplies the entry `(i, j)` of `y` by
@@ -243,7 +243,7 @@ lemma abs_det_lowerLiePart (ho : o.Injective) (ε : n → ℤˣ) (hb : IsBorelMa
     (T_apply (i, j) q).trans
       (skewCoords_lowerLiePart_conj_single ho ε hb hd ε' i j q (Prod.Lex.monotone_fst _ _ hq))
   have h_tri : T.IsUpperTriangular := fun p q (hq : q < p) ↦ by
-    grind
+    rw [hT p.1 p.2 q hq.le, single_apply_of_ne _ _ _ _ _ (Prod.ext_iff.not.1 hq.ne), mul_zero]
   have h_abs (i j : n) : |T (i, j) (i, j)| = if o i < o j then d j / d i else d i / d j := by
     simp [hT, apply_ite abs, abs_div, abs_mul, abs_unit_intCast, abs_of_pos (hd_pos _)]
   calc |T.det| = ∏ i : n, ∏ j : n, if o i < o j then d j / d i else d i / d j := by

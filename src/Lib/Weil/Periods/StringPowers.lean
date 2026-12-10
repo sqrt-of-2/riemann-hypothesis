@@ -193,7 +193,7 @@ lemma stringMapFin_stringSum (t : ℕ → 𝔸f E) :
     _ = Y'.stringSum t := by
       -- The term for `i = s - 1` vanishes in `Y'`.
       refine (Finset.sum_subset (by simp) fun i _ hi ↦ ?_).symm
-      simp [Y'.stringPower_eq_zero (show s - 1 ≤ i by grind)]
+      simp [Y'.stringPower_eq_zero (show s - 1 ≤ i by simpa using hi)]
 
 end StringMapFin
 

@@ -184,7 +184,7 @@ private lemma exists_reduction_of_height_le_two_pow {Ω : Set (G E t)}
       ∀ y ∈ l, ∀ τ : InfinitePlace E, ‖((y τ : GL n' ℂ) : Matrix n' n' ℂ)‖ ≤ 2 := by
   induction k generalizing g with
   | zero =>
-    obtain ⟨γ, hγ, h_mem⟩ := h_mahler g (by grind)
+    obtain ⟨γ, hγ, h_mem⟩ := h_mahler g (by simpa using hg)
     refine ⟨γ, hγ, [], rfl, by simpa [mul_def] using h_mem, fun τ ↦ ?_, by simp⟩
     simpa using (IsStarProjection.one _).norm_le
   | succ k ih =>

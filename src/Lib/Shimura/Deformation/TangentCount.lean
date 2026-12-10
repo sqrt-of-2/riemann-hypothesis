@@ -381,7 +381,7 @@ private lemma apply_eq_zero_of_apply_universal_eq_zero {B : Type} [CommRing B] [
   obtain ⟨ψ, hψ⟩ := h_fac π _ h_red
   have h_diff : f C (y - placeTorsionMap (ofId k C) (placeTorsionMap π y)) l = 0 := by
     rw [← hψ, hf, h_zero, map_zero]
-  simpa [hf (ofId k C), h_const] using h_diff
+  simpa only [map_sub, LinearMap.sub_apply, hf (ofId k C), h_const, map_zero, sub_zero] using h_diff
 
 /-- Under `IsLocalParameter`, if `f₀ : placeTorsion x B →ₛₗ[x.baseHom] B` is natural at `u`, has
 vanishing dual-number component `(s (f₀ u)).snd = 0`, and has vanishing `τ ^ q ^ j`-coefficients for

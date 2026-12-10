@@ -365,7 +365,7 @@ theorem continuous_realConv (h_level : HasLevel F K) (hα : Integrable α) :
       fun _ : G E s ↦ C := by
     refine .of_bound fun ε hε ↦ ?_
     filter_upwards [eventually_norm_realConv_sub_le K hα hε] with z hz
-    simp_all
+    exact hz C hF h_level g fun x _ ↦ hC (g * (x, 1))
   rw [ContinuousAt, ← tendsto_sub_nhds_zero_iff, ← map_mul_left_nhds_one g]
   exact Filter.tendsto_map' (h_small.tendsto_zero_of_tendsto tendsto_const_nhds)
 

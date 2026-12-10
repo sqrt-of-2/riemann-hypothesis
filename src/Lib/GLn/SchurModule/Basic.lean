@@ -559,7 +559,7 @@ lemma minor_mem_nabla {h : ℕ} {τ : Φ} {I : Fin h → m} (hI : ∀ s : Fin h,
   calc aeval (borelMul c b y) (minor R I)
       = (of fun s t : Fin h ↦ borelMul c b y (I s, t)).det := h_minor _
     _ = (∏ i ∈ range h, b (τ, i, i)) * Y.det := by rw [h_block, det_mul, hB_det, mul_comm]
-    _ = (∏ i ∈ range h, b (τ, i, i)) * aeval y (minor R I) := by grind
+    _ = (∏ i ∈ range h, b (τ, i, i)) * aeval y (minor R I) := by rw [h_minor]
 
 omit [∀ τ : Φ, Fintype (n' τ)] in
 /-- Colour the row `(τ, a)` by `τ` (the colouring `fst`). If `f` is a Borel semi-invariant of
@@ -579,7 +579,7 @@ lemma rowSubst_mem_nabla {f : MatrixPoly ((τ : Φ) × n' τ) R} (hf : f ∈ nab
   have h_comm : zy (borelMul fst b y) = borelMul fst b (zy y) := by
     ext x
     simp [zy, borelMul, smul_sum, sum_mul, sum_comm (γ := n _)]
-  simp_all
+  rw [h_subst, h_comm, hf, h_subst]
 
 /-! ### Substitution and the Fock pairing -/
 

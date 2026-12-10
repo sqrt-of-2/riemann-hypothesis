@@ -407,7 +407,7 @@ lemma matrixFourier_nextDatum_fromBlocks {R a b n : Type} [CommRing R] [Fintype 
     _ = (∑ η : Matrix n a R, p (-η) * ψ (A * η).trace) * ψ D.trace *
           ((∑ s : Matrix n b R, ψ (C * s).trace) / card (Matrix n b R)) := by
         simp only [sum_div, mul_sum, sum_mul]
-        grind
+        exact sum_congr rfl fun s _ ↦ sum_congr rfl fun η _ ↦ by ring
     _ = _ := by simp [h_neg, sum_addChar_trace_mul hψ, ite_div]
 
 /-- The value of `L` at the block matrix `(ι | (η, s; 0, d))` with corner block `d : Matrix T T R`.
@@ -523,7 +523,7 @@ lemma SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum {R : Type} [CommRing R
     mul_left_cancel₀ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
       (by linear_combination hL.sum_eq_nextDatum q)
   rw [h_rule, h_transform p hL.left_mul]
-  grind
+  field
 
 end New.Exchange
 

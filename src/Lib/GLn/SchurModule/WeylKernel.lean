@@ -241,7 +241,7 @@ lemma ext_weylEval [IsDomain R] {M : Type*} [AddCommGroup M] [Module R M] [Modul
   have h_poly : P L = P L' := funext_set (fun _ ↦ s) (fun _ ↦ hs_infinite) fun y hy ↦ by
     by_cases hD : eval y (detPow R n d) = 0
     · simp [h_value, hD]
-    · simp_all
+    · rw [h_value, h_value, h_agree y (fun p ↦ hy p (Set.mem_univ p)) hD]
   exact (linearIndependent_nablaBasis_mul_detPow d).eq_coords_of_eq h_poly i
 
 section
@@ -377,7 +377,7 @@ lemma toPoly_weylEval : toPoly n κ (weylEval n κ y) = weylKernel n κ y := by
     simp [A, K, mem_nabla, aeval_eq_eval₂Hom, ← coeff_map, map_weylKernel, weylKernel_borelMul,
       comp_def]
   have hc (i : WeylIndexFamily n κ) : c i ∈ nablaFamily ℤ n κ :=
-    coord_mem_of_coeff_mem _ 0 (by simp_all) h_coeff i
+    coord_mem_of_coeff_mem _ 0 (by simpa [detPow_zero] using hK) h_coeff i
   have h_gram (i : WeylIndexFamily n κ) : ∑ j, weylGram n κ i j • nablaBasis ℤ n κ j = c i :=
     sum_coords_nablaBasis (hc i)
   -- Put `y` in for the variables `Y` of the coefficients.
@@ -416,7 +416,7 @@ lemma GL.weylGram_eq_submatrix {Ψ : Type} [Fintype Ψ] [DecidableEq Ψ] (κ : �
   simp [toPoly, rowSubst, e, weylKernel, highestPoly, reindex_equiv p.symm,
     reindex_equiv (p.piCongrLeft' _).symm, tableauPoly, minor, AlgHom.map_det, Matrix.map,
     linearCombination_apply, mulVec, dotProduct, weylEval, h_basis, h_eval] at h ⊢
-  simp_all
+  exact h
 
 omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Mapping the coefficients of `toPoly n κ ξ` along a ring homomorphism `φ` gives the polynomial
@@ -489,7 +489,7 @@ lemma weylGramOver_posDef :
   have h_left : Q.map (Int.cast : ℤ → ℂ) * F = 1 :=
     (Matrix.map_mul (f := Int.castRingHom ℂ)).symm.trans (by simp [hQ])
   have h_inj : Injective F.mulVec := LeftInverse.injective (g := (Q.map Int.cast).mulVec) fun ξ ↦ by
-    simp_all
+    rw [mulVec_mulVec, h_left, one_mulVec]
   have h_real : Fᵀ = Fᴴ := Matrix.ext fun i T ↦ by simp [F]
   rw [weylGramOver_eq_transpose_mul, h_real]
   exact PosDef.conjTranspose_mul_self F h_inj

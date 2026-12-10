@@ -247,7 +247,7 @@ lemma _root_.New.Floors.sum_indicator_mul_le_of_inv_mul_mem {G i α : Type*} [Gr
       hθ' (h_sep θ' θ (by simpa [mul_assoc] using mul_mem (inv_mem h_mem') hθ))
     rw [Fintype.sum_eq_single θ fun θ' hθ' ↦ indicator_of_notMem (h_other θ' hθ') _,
       indicator_of_mem hθ]
-    simp_all
+    exact h_le θ hθ
   · simp [indicator_of_notMem (not_exists.1 h_mem _)]
 
 /-- Let `F` be a large lattice datum and `R` a positive semidefinite matrix. Let the elements `l θ`
@@ -265,7 +265,7 @@ lemma sum_headSumNormSq_le_fiberPairing [h : P.IsLargeLatticeData F] {R : Matrix
   -- on which the integrand is the term of `θ`, and these cosets are disjoint.
   obtain _ | ⟨⟨θ₀⟩⟩ := isEmpty_or_nonempty i
   · rw [univ_eq_empty, sum_empty, mul_zero]
-    simp
+    exact zero_le
   obtain ⟨l₀, hl₀, rfl⟩ : ∃ l₀ ∈ T.floorGroup 𝔰.ϱ, orbitPoint 𝔰.top l₀ = e := ⟨l θ₀, hl θ₀⟩
   -- `l₀ = β θ * l θ` with `β θ` in `besselH`. For `g` in `besselH` with `g * β θ` in
   -- `F.congruenceSubgroup`, the scaled orbital integrals at `g * l₀` are those at `l θ`.
@@ -659,7 +659,7 @@ lemma continuous_lastEntryDensity [h : P.IsLargeLatticeData F] [IsOpenUnits A]
       ∂P.normFiberMeasure 𝔰.κ (lastEntrySphereIndex π (z.1 𝔰.ϱ : A)) = lastEntryDensity π Z z.1 z.2
   refine congrArg _ (integral_congr_ae ?_)
   filter_upwards [ae_vectorOfLastEntry_mem_lastVectorQuadric hN F.two_le_card _] with x hx
-  grind
+  rw [h_pairing, ← Φ_eq _ hx, ← h_add, hΦ]
 
 /-- Let `π * star π = N`, and let `F` be a large lattice datum of `latticeMiddleGram 𝔰 N`. The fiber
 pairing at `vectorOfLastEntry π t x = x - N⁻¹ t z` is integrable in `x` for

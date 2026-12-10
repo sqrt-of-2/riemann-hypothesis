@@ -335,7 +335,7 @@ lemma ae_vectorOfLastEntry_mem_lastVectorQuadric (hN : π * star (π : A) = N)
   have h_norm : star (vectorOfLastEntry π t x) ⬝ᵥ J *ᵥ vectorOfLastEntry π t x = J 𝔰.z 𝔰.z :=
     calc
       _ = star x ⬝ᵥ x - ↑(π * star π)⁻¹ * t * star t := h_form
-      _ = -N := by grind
+      _ = -N := by rw [h_sphere, sub_sub_cancel_left]
       _ = J 𝔰.z 𝔰.z := by simp [J, splitGram, latticeMiddleGram]
   exact ⟨h_vanish, h_norm⟩
 
@@ -530,7 +530,7 @@ theorem integral_floorQuadricMeasure_top {f : (𝔰.BesselIndex → A) → ℂ} 
   simp only [h_sphere]
   refine ⟨G_int.const_mul _, ?_⟩
   rw [integral_const_mul, ← Complex.real_smul, ← integral_smul_measure]
-  grind
+  exact h_fubini
 
 end HyperbolicBasis
 

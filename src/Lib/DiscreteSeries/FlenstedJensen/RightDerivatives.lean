@@ -217,7 +217,7 @@ def rightDerivMatrix : GlModule n (smoothMatrixFunctions n E) where
       map_add' X Y := by
         ext f
         simp [mulRightDeriv, unitaryLiePart, smul_sub, mul_add, add_mul]
-        grind
+        module
       map_smul' := fun ⟨a, b⟩ X ↦ by
         -- Write the scalar as `a + b * I` and expand.
         ext f

@@ -98,7 +98,7 @@ lemma twistedNorm_conj (τ : G →* G) (p : ℕ) {y : G} (hy : τ^[p] y = y) (δ
       have h_factor : τ^[k] (y⁻¹ * δ * τ y) = (τ^[k] y)⁻¹ * τ^[k] δ * τ^[k + 1] y := by simp
       rw [twistedNorm_succ, twistedNorm_succ, ih, h_factor]
       group
-  simp_all
+  rw [h_partial, hy]
 
 /-- If `τ` maps the subgroup `K` into itself, then the twisted norm of every `δ ∈ K` lies in `K`. -/
 lemma twistedNorm_mem {K : Subgroup G} (τ : G → G) (p : ℕ) (hK : ∀ k ∈ K, τ k ∈ K) {δ : G}
@@ -257,7 +257,7 @@ lemma bijective_pow_of_ne_one_of_prime_finrank [IsGalois E E']
     orderOf_eq_prime (by rw [← h_card, pow_card_eq_one']) hσ
   refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun i j h_pow_eq ↦ ?_, ?_⟩
   · exact Fin.ext (pow_injOn_Iio_orderOf (by simp [h_order]) (by simp [h_order]) h_pow_eq)
-  · simp_all
+  · rw [h_card, Nat.card_fin]
 
 variable [IsCMField E']
 

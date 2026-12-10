@@ -326,7 +326,7 @@ lemma exists_places_above_one_side {S : Set (FinPlace E)} (h_split : ∀ w ∈ S
   · rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hvu⟩
     have h_pair_eq : belowPair E u = belowPair E v := by simp [belowPair, hvu, Sym2.eq_swap]
     obtain rfl : u = v := hV_inj_pair hu hv h_pair_eq
-    grind
+    exact h_split _ (hV hu) hvu.symm
   · rintro w (hw | hw)
     · grind
     · obtain ⟨v, hv, hvw | hvw⟩ := h_cover (star w) hw
@@ -409,7 +409,7 @@ lemma mem_localLevel_placesAbove_image {V : Set (FinPlace E')} {g : Gf E' n} :
     · exact hgV u huV
     · exact hgA u ⟨hu, huV⟩
   rintro u (hu | hu)
-  · grind
+  · exact h_fibre u hu
   · have h_star_below : (star u).below E ∈ FinPlace.below E '' V := by rwa [below_star]
     exact atPlace_star_mem_iff.1 (h_fibre (star u) h_star_below)
 
@@ -528,7 +528,7 @@ lemma isMatchingPairAbove_of_mem_biInvariantPairs {μ : (𝔸f E)ˣ →* ℂˣ} 
   have h_at_V : a⁻¹ * δ ∈ localLevel n V := by
     simpa [twistedNorm, mul_div_assoc] using div_mem (inv_mem haV) h_rest
   have h_at_A : a⁻¹ * δ ∈ localLevel n A := mul_mem (inv_mem haA) hδ
-  simp_all
+  exact hB.2 ⟨h_at_V, h_at_A⟩
 
 section OneSidePlaces
 
@@ -649,10 +649,10 @@ lemma exists_isHeckeStableMatching {μ : (𝔸f E)ˣ →* ℂˣ} (hσ : σ ≠ 1
       hV_inj hV_side hx
   · obtain ⟨u, rfl, hu_conj⟩ : ∃ u : FinPlace E', u.below E = w ∧ u ∈ V.conjClosure := by
       obtain ⟨v, hv, hvw⟩ | ⟨v, hv, hvw⟩ := hV_conj.le (.inl hw)
-      · grind
+      · exact ⟨v, hvw, .inl hv⟩
       · have h_below : (star v).below E = w := by rw [below_star, hvw, star_star]
-        have h_star_star : star (star v) ∈ V := by simp_all
-        grind
+        have h_star_star : star (star v) ∈ V := by rwa [star_star]
+        exact ⟨star v, h_below, .inr h_star_star⟩
     obtain ⟨-, h_over⟩ := h_matched _ hw
     obtain ⟨-, h_moved⟩ := h_over u rfl
     exact ⟨u, rfl, isHeckeStableAt_biInvariantPairs hV_inj hV_side hu_conj

@@ -85,7 +85,7 @@ lemma decompGroup.val_smul (hσ : σ ∈ decompGroup Γ A) (x : Ω) :
   -- The equivalent valuation obtained by applying `σ` satisfies the same equality, and `σ` fixes
   -- the base element. Cancel the positive power to compare the original valuations.
   have h_conj : A.valuation (σ • (x ^ n)) = A.valuation (σ • algebraMap K Ω r) :=
-    h_equiv.eq_iff.mpr (by simp_all)
+    h_equiv.eq_iff.mpr (by simpa only [Valuation.map_pow] using h_pow)
   rw [smul_pow', smul_algebraMap, Valuation.map_pow, ← h_pow] at h_conj
   exact (pow_left_inj₀ zero_le zero_le hn.ne').mp h_conj
 
@@ -158,7 +158,7 @@ lemma eq_of_pow_eq_of_val_sub_lt {x y : Ω} (h_pow : x ^ N = y ^ N)
 ideal are equal. -/
 lemma eq_of_val_sub_lt_one (hN : A N = 1) {x y : Ω} (hx : x ^ N = 1) (hy : y ^ N = 1)
     (h_lt : A (x - y) < 1) : x = y :=
-  eq_of_pow_eq_of_val_sub_lt (hx.trans hy.symm) (by simp_all) (h_lt.trans_eq hN.symm)
+  eq_of_pow_eq_of_val_sub_lt (hx.trans hy.symm) (by rw [hy, map_one]) (h_lt.trans_eq hN.symm)
 
 end
 
@@ -370,7 +370,7 @@ instance isOpen_ker_cyclotomicCharMod : Fact (cyclotomicCharMod (Γ := Γ) Ω N)
   -- the kernel contains the open stabiliser of a primitive `N`-th root of unity `ζ`
   obtain ⟨ζ, hζ⟩ : ∃ ζ : Ω, IsPrimitiveRoot ζ N := prim
   refine ⟨isOpen_mono (fun g (hg : g • ζ = ζ) ↦ ?_) (G.isOpen_stabilizer ζ)⟩
-  simpa using cyclotomicCharMod_eq_of_isPrimitiveRoot (g := g) (a := 1) hζ (by simp_all)
+  simpa using cyclotomicCharMod_eq_of_isPrimitiveRoot (g := g) (a := 1) hζ (by simpa)
 
 variable (Ω N)
 

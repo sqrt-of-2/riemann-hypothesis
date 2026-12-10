@@ -87,7 +87,7 @@ lemma eq_of_sub_mem (hy : IsRepresentativeSystem y K H) {i j : ι} (h_mem : y i 
 lemma exists_mem_iff_eq (hy : IsRepresentativeSystem y K H) :
     ∃ i₀ : ι, ∀ i : ι, y i ∈ H ↔ i = i₀ := by
   obtain ⟨i₀, hi₀, h_unique⟩ : ∃! i, y i ∈ H := by simpa using hy.existsUnique 0 (zero_mem K)
-  exact ⟨i₀, fun i ↦ ⟨h_unique i, fun h ↦ by simp_all⟩⟩
+  exact ⟨i₀, fun i ↦ ⟨h_unique i, fun h ↦ by rwa [h]⟩⟩
 
 /-- A system of representatives of `K` modulo `H` has `[K : H ⊓ K]` elements. -/
 lemma card_eq_relIndex (hy : IsRepresentativeSystem y K H) : Nat.card ι = H.relIndex K := by
@@ -115,12 +115,12 @@ lemma sum_character (hy : IsRepresentativeSystem y K H) [Fintype ι] {ψ : A →
     ∑ i : ι, ψ (y i) = if ∀ x ∈ K, ψ x = 1 then (Fintype.card ι : ℂ) else 0 := by
   split_ifs with h
   · simp [h _ (hy.mem _)]
-  · obtain ⟨a, ha, ha_ne⟩ : ∃ a ∈ K, ψ a ≠ 1 := by grind
+  · obtain ⟨a, ha, ha_ne⟩ : ∃ a ∈ K, ψ a ≠ 1 := by simpa using h
     have h_congr : ∀ x ∈ K, ∀ x' ∈ K, x - x' ∈ H → ψ x = ψ x' := fun x _ x' _ h_sub ↦ by
       rw [← sub_add_cancel x x', h_add, h_triv _ h_sub, one_mul]
     have h_shift : ψ a * ∑ i : ι, ψ (y i) = ∑ i : ι, ψ (y i) := by
       simpa only [h_add, ← Finset.mul_sum] using hy.sum_add_left h_congr ha
-    grind
+    exact (mul_left_eq_self₀.1 h_shift).resolve_left ha_ne
 
 /-- If `[K : H ⊓ K]` is finite, `K` has a finite system of representatives modulo `H`. -/
 lemma exists_of_relIndex_ne_zero (h_index : H.relIndex K ≠ 0) :
@@ -168,7 +168,7 @@ lemma IsThetaFunction.sum_signedShift [DecidableEq n]
     IsThetaFunction (idealLattice E n) (∑ j : Γ, signedShift (-γ j) F) := by
   have h_periodic : ∀ x ∈ idealLattice E n, ∀ x' ∈ idealLattice E n, x - x' ∈ Y →
       signedShift (-x) F = signedShift (-x') F := fun x hx x' hx' h ↦ by
-    rw [show -x = -x' + -(x - x') by grind,
+    rw [show -x = -x' + -(x - x') by abel,
       signedShift_add (neg_mem hx') (neg_mem (sub_mem hx hx')), hF.signedShift_eq _ (neg_mem h)]
   refine ⟨.sum fun j _ ↦ ?_, fun a ha ↦ ?_⟩
   · rw [signedShift_apply]
@@ -215,7 +215,7 @@ lemma relIndex_star_smul_inv_smul (hδ_ne : δ ≠ 0) (hN : δ * star δ = N) :
   calc _ = (δ • star δ • idealLattice E n).relIndex (δ • δ⁻¹ • idealLattice E n) :=
         (AddSubgroup.relIndex_map_map_of_injective (f := DistribSMul.toAddMonoidHom (n → E) δ)
           _ _ (smul_right_injective _ hδ_ne)).symm
-    _ = _ := by simp_all
+    _ = _ := by rw [h_small, smul_inv_smul₀ hδ_ne]
 
 end
 
@@ -331,7 +331,7 @@ lemma card_representatives_idealLattice
       hγ.card_eq_relIndex, relIndex_mul_relIndex_idealLattice hδ hN_ne hN]
   have h_card : Fintype.card Γ = N ^ Fintype.card (InfinitePlace E × n) :=
     Nat.mul_self_inj.1 (by rw [← pow_add, ← two_mul, ← h_mul, h_eq])
-  simp_all
+  exact ⟨h_eq.trans h_card, h_card⟩
 
 /-- Let `F` be a theta function (entire, fixed by the signed translations) for `δ̄ 𝔞₀ⁿ`, `δ ≠ 0`,
 with `𝔞₀ⁿ = idealLattice E n`, and let `y`, `γ` run over representatives of `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ` and

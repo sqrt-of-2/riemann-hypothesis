@@ -370,7 +370,7 @@ lemma form_mulVec_mulVec (g : U J) (x y : n → R) :
 /-- For invertible J and a matrix M with MᴴJM = J, the element of U(J) with matrix M. -/
 @[simps! coe_val]
 def of (hJ : IsUnit J) M (h : Mᴴ * J * M = J) : U J :=
-  ⟨(isUnit_of_mul_isUnit_right (by simp_all : IsUnit (Mᴴ * J * M))).unit, mem_unitaryGroupOf_iff.2 h⟩
+  ⟨(isUnit_of_mul_isUnit_right (by rwa [h] : IsUnit (Mᴴ * J * M))).unit, mem_unitaryGroupOf_iff.2 h⟩
 
 /-- For a ring homomorphism f commuting with the involutions and carrying J to J', the
 homomorphism U(J) → U(J') applying f to each entry. By default `simp` proves both conditions. -/
@@ -405,7 +405,7 @@ lemma exists_map_eq_of_entries {f : R →+* S} (hf : ∀ x : R, f (star x) = sta
     ∃ k : U J, map f hf hJJ k = g := by
   choose M hM using h
   obtain ⟨k, -, hk⟩ := mem_range_map hf hinj hJ hJJ (M := .of M) (ext hM)
-  grind
+  exact ⟨k, hk⟩
 
 /-- For x in GL_n(R) with xᴴJx = J', the isomorphism U(J') ≅ U(J), g ↦ x g x⁻¹. -/
 @[simps! apply_coe symm_apply_coe]
@@ -418,7 +418,7 @@ def conj (x : GL n R) {J} {J' : Matrix n n R} (h : x.valᴴ * J * x = J') : U J'
         (mem_unitaryGroupOf_iff.1 g.property)) h⟩
   left_inv g := by simp [mul_assoc]
   right_inv g := by simp [mul_assoc]
-  map_mul' g k := by simp
+  map_mul' g k := by simp [mul_assoc]
 
 /-- For J with unit determinant, the determinant as a homomorphism from U(J) to the group of
 elements u of R with uū = 1. -/

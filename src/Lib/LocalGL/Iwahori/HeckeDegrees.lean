@@ -509,7 +509,7 @@ lemma card_echelonRows_mem_residueKer (hg : g ∈ partialCosets r (j + 1)) :
     rw [mem_partialCosets_iff_residueKer hg_basic]
     refine ⟨fun h u hu ↦ h u hu r (Nat.lt_succ_self r), fun h u hu i hi ↦ ?_⟩
     obtain hi | hi := Nat.lt_succ_iff_lt_or_eq.mp hi
-    · simp_all
+    · exact h_low u hu i hi
     · rw [Fin.ext hi]
       exact h u hu
   have h_dim : finrank (ResField w) (residueKer (transposeGL g).val) = j + 1 :=
@@ -763,8 +763,8 @@ lemma IsExponent.apply_partialHecke (hϖ : v ϖ.val = exp (-1))
         mul_div_cancel₀ _ (pow_ne_zero _ hq)] at h_count
       have h_div := congrArg (· / (w.q : ℂ) ^ j) h_count
       rw [mul_div_cancel_left₀ _ (pow_ne_zero _ hq), mul_div_right_comm] at h_div
-      simp_all
-    rw [h_rec, ih, ih, List.drop_eq_getElem_cons (i := r) (by grind)]
+      exact eq_add_of_sub_eq' h_div.symm
+    rw [h_rec, ih, ih, List.drop_eq_getElem_cons (i := r) (by simpa using hr)]
     -- `e_{j+1}(y_r ::ₘ s) = e_{j+1}(s) + y_r e_j(s)` and `(j + 1).choose 2 = j.choose 2 + j`
     simp [esymm, sum_map_mul_left, Nat.choose, ← cons_coe, pow_add, div_eq_mul_inv]
     ring
@@ -850,7 +850,7 @@ lemma mem_partialCosets_invTransposeGL_iff (hϖ : v ϖ.val = exp (-1)) {i : ℕ}
   -- Dualizing twice recovers the original lattice. For the converse, exchange the two indices.
   refine ⟨inv_mul_invTransposeGL_mem_partialCosets hϖ h_sum, fun h ↦ ?_⟩
   have hc_inv : invTransposeGL c = c⁻¹ := Units.ext (Matrix.diagonal_transpose _)
-  have h_back := inv_mul_invTransposeGL_mem_partialCosets hϖ (i := j) (by grind) h
+  have h_back := inv_mul_invTransposeGL_mem_partialCosets hϖ (i := j) (by rwa [Nat.add_comm j i]) h
   rwa [map_mul, map_inv, hc_inv, inv_inv, ← mul_assoc, inv_mul_cancel, one_mul,
     show invTransposeGL (invTransposeGL g) = g from invTransposeGL.symm_apply_apply g] at h_back
 

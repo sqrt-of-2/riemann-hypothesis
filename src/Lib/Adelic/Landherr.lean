@@ -139,19 +139,19 @@ private lemma exists_finAdele_norm_eq_norm_one_add_mul (x : 𝔸f E) :
       d = x * (1 - x) - e * (x * (1 - x) - (1 + x)) ∧ x * (1 - x) = d * p ∧ 1 + x = d * q := by
     obtain ⟨e, he, ⟨p, -, hp⟩, -, q, -, hq⟩ := by
       simpa [-IsIdempotentElem.mul_one_sub_self] using isValuationPair_Ô (x * (1 - x)) (1 + x)
-    grind
+    exact ⟨e, _, p, q, he, rfl, hp, hq⟩
   -- As `(2 - x) (1 + x) - x (1 - x) = 2` is a unit, so is `d`, with inverse `z`.
   obtain ⟨t, ht⟩ : ∃ t : 𝔸f E, t * 2 = 1 :=
     mod_cast (isUnit_natCast_finAdele (E := E) two_ne_zero).exists_left_inv
   set z : 𝔸f E := t * ((2 - x) * q - p)
-  have hz : z * d = 1 := by grind
+  have hz : z * d = 1 := by linear_combination ht - t * (2 - x) * hq + t * hp
   refine ⟨z * (x * (1 - e) - star e), z * (x * (1 - star e) + e), ?_, ?_⟩
   · -- The second bracket minus `x` times the first is `d`.
     linear_combination (-1 : 𝔸f E) * hz + z * hd
   · -- Both brackets have norm `x x̄ (1 - e) (1 - ē) + e ē`, because `e` and `ē` are idempotent.
     have he_star : star e * star e = star e := by rw [← star_mul, he]
     simp only [star_mul', star_sub, star_add, star_one, star_star]
-    grind
+    linear_combination star z * z * (x + star x) * (he_star + he)
 
 /-- Let `E` be a CM field and `σ` an adele of `E`, written as a `1 × 1` matrix. Then there are
 adeles `a` and `b = 1 + σ a` of the same norm: `ā a = b̄ b`. -/
@@ -160,8 +160,8 @@ lemma Core.exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) :
   -- At a complex place take `a = b = (1 - x)⁻¹`, or `a = -1/2`, `b = 1/2` if `x = 1`.
   have h_inf (x : ℂ) : ∃ a b : ℂ, 1 + x * a = b ∧ star a * a = star b * b := by
     by_cases hx : x = 1
-    · exact ⟨-2⁻¹, 2⁻¹, by grind, by simp⟩
-    · exact ⟨(1 - x)⁻¹, (1 - x)⁻¹, by grind, rfl⟩
+    · exact ⟨-2⁻¹, 2⁻¹, by norm_num [hx], by simp⟩
+    · exact ⟨(1 - x)⁻¹, (1 - x)⁻¹, by field [sub_ne_zero.2 (Ne.symm hx)], rfl⟩
   have h_fin (x : 𝔸f E) : ∃ a b : 𝔸f E, 1 + x * a = b ∧ star a * a = star b * b :=
     exists_finAdele_norm_eq_norm_one_add_mul x
   choose a b hab using h_inf
@@ -277,7 +277,7 @@ private lemma Core.conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [
     (1 + u * ρ)ᴴ * D * (1 + u * ρ) = D + c • (u * ρ + (u * ρ)ᴴ + ρᴴ * ρ) := by
   simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, ← Matrix.mul_assoc D u,
     ← Matrix.mul_assoc uᴴ u, h_column, h_row, hu]
-  grind
+  abel
 
 /-- Let `J` be hermitian, `c * c = 1`, `wᴴ (c J) w = 1`, and let `J'` be `J` projected to the
 orthogonal complement of `w`. For a matrix `A` there is `A'`, namely `A` with its columns projected
@@ -420,7 +420,7 @@ lemma Space.exists_x_eq_and_ratEmbed_conj_eq (V W : Space E n s) :
   have h_unitary : V.x⁻¹ * (a.map toAdele * W.x) ∈ U (stdForm E s) :=
     mem_unitaryGroupOf_iff.2 <| gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_point)
       (gram_mul_of_gram_eq (by simp [← ha, Matrix.mul_assoc]) W.gram_point)
-  refine ⟨a, G.toUnitary.symm ⟨_, h_unitary⟩, ha, by simp, fun γ ↦ ?_⟩
+  refine ⟨a, G.toUnitary.symm ⟨_, h_unitary⟩, ha, by simp [mul_assoc], fun γ ↦ ?_⟩
   simp [ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
 
 end New
@@ -510,7 +510,7 @@ lemma U.hasse_principle_coboundary [IsCMField E']
   have hs_mat : s.1.1.map a = (u * (galoisGf σ u)⁻¹).1.1 := congrArg (fun x : Gf E' n ↦ x.1.1) hs
   have h_fixed_adelic : (u.val⁻¹ * g.map a).map (adeleMap σ) = u.val⁻¹ * g.map a := by
     have hg_adelic : (u⁻¹).val.val * (s.val.val * g.val.map (σ : E' →+* E')).map a =
-        (u⁻¹).val.val * g.val.map a := by simp_all
+        (u⁻¹).val.val * g.val.map a := by rw [hg]
     -- `using!` identifies the inverse in `Gf E' n` with that in `GL n (𝔸f E')`.
     exact Units.ext <| by simpa [a, hs_mat, comp_def, mul_assoc] using! hg_adelic
   obtain ⟨y, hy⟩ : ∃ y : GL n (𝔸f E), y.map (adeleMap (algebraMap E E')) = u.val⁻¹ * g.map a :=

@@ -138,7 +138,7 @@ lemma map_J_inv :
     rw [V.gram_point, stdForm_mul_self]
   have h_right_inv : V.J.map toAdele * (V.x.val * stdForm E s * V.x.valᴴ) = 1 := by
     rw [← mul_assoc, mul_eq_one_comm]
-    grind
+    simpa only [mul_assoc] using h_gram_mul_stdForm
   exact left_inv_eq_right_inv V.map_J_inv_mul_map_J h_right_inv
 
 /-- The Gram matrix `V.J` of a space `V` is Hermitian. -/

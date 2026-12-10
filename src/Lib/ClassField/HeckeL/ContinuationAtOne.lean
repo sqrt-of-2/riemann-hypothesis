@@ -267,7 +267,7 @@ lemma ne_one [IsCMField K] (hn : n ≠ 0) : ψ ≠ 1 := by
     F y₀ = (y₀ w / ‖y₀ w‖ : ℂ) ^ n w := Fintype.prod_eq_single w fun u hu ↦ by simp [y₀, hu]
     -- The factor at `w` is `exp (π i / n w) ^ n w = exp (π i) = -1`.
     _ = -1 := by simp [y₀, log, norm_exp, ← exp_intCast_mul, mul_div_cancel₀, hw]
-  grind
+  norm_num [h_val_one] at h_val_neg
 
 open HeightOneSpectrum UniqueFactorizationMonoid in
 /-- Let `ψ` satisfy `IsHeckeOfType ψ n`. The values `heckeCoeff ψ S` at the primes extend to a
@@ -519,7 +519,7 @@ lemma exists_radius_tent_integral_ne_zero {χ : (mixedEmbedding.mixedSpace K)ˣ 
   have hr_one : r < 1 := by
     by_contra! h_le
     obtain ⟨u, -, hu⟩ := h_ball (a := 0) (by simpa using h_le)
-    simp_all
+    exact u.ne_zero hu
   refine ⟨r, hr, hr_one, fun ρ hρ ↦ ?_⟩
   -- The tent of radius `ρ` is supported in the ball, which is compact in the units.
   have h_compact : IsCompact (val ⁻¹' Metric.closedBall (1 : mixedEmbedding.mixedSpace K) r) :=
@@ -887,17 +887,17 @@ lemma continuousOn_eulerProd (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : 
     simp_all
   refine continuousOn_extendFrom (by simp) fun s hs ↦ ?_
   obtain rfl | hs := (Set.mem_Ici.mp hs).eq_or_lt
-  · grind
+  · exact ⟨F 1, hE_lim⟩
   · exact ⟨E s, (hE_cont hs).continuousWithinAt⟩
 
 /-- Let `ψ ≠ 1` be the finite part of a Hecke character of type `n` (`IsHeckeOfType ψ n`), and let
 `S` be a finite set of finite places. For some natural number `m`, the coefficients `heckeCoeff ψ S`
 (the values of `ψ` at uniformisers) have mean `-m` over the primes of degree one outside `S`
-(`TauCeti.HasPrimeDensity`: for `s → 1⁺`,
-`∑ heckeCoeff ψ S v * q ^ (-s) = -m * log (1 / (s - 1)) + O(1)`). If `m = 0`, the partial
-`L`-function `eulerProd (heckeCoeff ψ S)` has no zero on real `s ≥ 1`, where its value at `s = 1`
-is the limit of the Euler product as `s → 1⁺`. In the proof, `m` is the order of vanishing at `1` of
-a function analytic at `1` that agrees with the `L`-function for `s > 1` near `1`. -/
+(`HasPrimeDensity`: for `s → 1⁺`, `∑ heckeCoeff ψ S v * q ^ (-s) = -m * log (1 / (s - 1)) + O(1)`).
+If `m = 0`, the partial `L`-function `eulerProd (heckeCoeff ψ S)` has no zero on real `s ≥ 1`, where
+its value at `s = 1` is the limit of the Euler product as `s → 1⁺`. In the proof, `m` is the order
+of vanishing at `1` of a function analytic at `1` that agrees with the `L`-function for `s > 1` near
+`1`. -/
 lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : ψ ≠ 1) :
     ∃ m : ℕ, (m = 0 → ∀ s : ℝ, 1 ≤ s → eulerProd (heckeCoeff ψ S) s ≠ 0) ∧
       TauCeti.HasPrimeDensity (heckeCoeff ψ S) (-m) := by

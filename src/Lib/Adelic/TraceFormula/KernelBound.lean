@@ -219,7 +219,7 @@ lemma mulVec_eq_self_of_norm_sub_one_le {x : G E s} {γ : U V.J} {b : ℕ}
   refine (firstMinimum_le h_mem (sub_ne_zero.2 h_ne)).not_gt ?_
   calc ‖(V.move x).archCoords (γ.val.val *ᵥ y - y)‖
       ≤ ((b + 1) * V.height x ^ 2)⁻¹ * (b * V.height x) := h_norm.trans (by gcongr)
-    _ < (V.height x)⁻¹ := by field_simp; simp
+    _ < (V.height x)⁻¹ := by field_simp; exact lt_add_one _
     _ = (V.move x).firstMinimum := by rw [Space.height, inv_inv]
 
 omit [Nonempty n] in

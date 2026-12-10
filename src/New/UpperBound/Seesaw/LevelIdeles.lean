@@ -73,7 +73,7 @@ lemma v_alpha_mul_star_eq_ideleA_norm_mul_M :
     rw [← Units.val_mul, ideleA, div_mul_cancel]
   have h_piM_mul_star : ((D.piM * star D.piM : 𝓞 D.E) : D.E) = D.M := by
     rw [D.piM_mul_star]
-    simp
+    rfl
   -- `D.chosenIdele` has the valuations of `D.piM`, whose norm is `M`.
   have h_norm : v ((D.chosenIdele * star D.chosenIdele.val) w) = w.valuation D.E (D.M : D.E) := by
     simp [← h_piM_mul_star, v_chosenIdele]
@@ -149,7 +149,7 @@ lemma spansLattice_gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
   change ∃ g ∈ intGL (D.Y k) (Ô D.E), (D.spaceY k).xFin.val =
     gradedLatticeBasis (D.indexEquivY k hk_lt) D.ideleA D.piNIdele (D.latticeScale k) * g.val
   obtain ⟨g, -, h_xFin⟩ := D.exists_spaceY_xFin_eq k hk_lt
-  grind
+  exact ⟨g, g.property, h_xFin⟩
 
 /-- Let `ϑ` be a tame character: an automorphic character of `U(1)` of weight `0` whose tame part, a
 family of characters of the residue fields, is trivial outside the finite set of places `ϑ.Q`. Let

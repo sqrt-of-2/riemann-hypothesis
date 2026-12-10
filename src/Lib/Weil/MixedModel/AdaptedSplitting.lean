@@ -236,7 +236,7 @@ instance : IsBaseAdapted D.symm where
   isOrthoIntegral := by
     -- Exchanging `k` and `l` permutes the columns of the adelic frame.
     convert hD.isOrthoIntegral.submatrix_cols (Sum.map Sum.swap id) using 1
-    ext i ((j | j) | j) <;> rfl
+    aesop
 
 /-- For an adapted splitting `D`, the adelic matrices `D.kAdelic` (the frame `k` in standard
 coordinates) and `D.lCoord` have integral entries: they lie in the ring `O` of adeles whose finite
@@ -282,7 +282,7 @@ lemma exists_isBaseAdapted_reindex (e : Unit ≃ p) :
     splittingOfGram ((ratFrame D).submatrix id ε) h_gram (by rw [card_congr e, D.card_eq])
   refine ⟨A', ⟨?_⟩, rfl, rfl⟩
   convert hD.isOrthoIntegral.submatrix_cols ε using 1
-  ext i ((j | j) | j) <;> rfl
+  aesop
 
 /-- Column equivalence regrouping the frame `(l, k, i)` of a splitting with `p ≃ n₁ ⊕ q` planes
 into the `n₁` outer planes followed by the `q` inner planes and `V`. -/

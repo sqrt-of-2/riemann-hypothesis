@@ -180,7 +180,7 @@ lemma IsTraceNondeg.of_span_piMatrix [CharZero k]
     simpa using LinearMap.congr_fun h_lin y
   have idem_zero : f' (c * a) = 0 :=
     Matrix.IsIdempotentElem.eq_zero_of_trace_eq_zero (idem.map f') (trace_zero c)
-  grind
+  rw [← hb, map_mul, idem_zero, mul_zero]
 
 /-! ### Intertwiners between algebra maps -/
 
@@ -513,7 +513,7 @@ lemma Selmer.IsLatticeIn.charpoly_eq_map (h_lattice : IsLatticeIn r u) (g : G) :
     h_lattice
   -- Conjugation by `P` does not change the characteristic polynomial.
   have h_conj : (↑(P⁻¹ * r g * P) : Matrix n n (PadicAlgCl ℓ)).charpoly = (r g).val.charpoly := by
-    simp
+    rw [Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj']
   rw [← h_conj, hP g]
   simpa using charpoly_map (u g) (O.val.val : O.val →+* PadicAlgCl ℓ)
 

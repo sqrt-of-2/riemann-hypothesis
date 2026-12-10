@@ -160,7 +160,7 @@ lemma norm_pow_sub_conj_partner_le {e : ℕ} (he : e ∈ partnerExponents P.d p)
       have h_zero : modPiPrime (toValRing (P.sqrtNegDInE s)) = 0 := by
         rw [h_mod_eq_zero, h_coe, coe_sqrtNegDInE, phi_algebraMap, QuadField.sqrtNegD_coe, piPrime,
           ite_eq_left h_eq]
-      simp_all
+      rw [h_zero, mul_zero]
     · simp [h_inert, h_odd.neg_one_pow]
   have h_frob : modPiPrime (toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α))) =
       modPiPrime (toValRing α) ^ p ^ e := by
@@ -168,13 +168,13 @@ lemma norm_pow_sub_conj_partner_le {e : ℕ} (he : e ∈ partnerExponents P.d p)
       chiK_ne_one_of_mem_partnerExponents he (P.chiK_eq_one_of_dvd h_dvd)
     simpa using (forall_map_galOfPlaceInt_eq_pow_iff hp_not_dvd (modPiPrime.comp toValRing) e
       (.inr ⟨rfl, rfl⟩ : IsIdOrConjWithSign (starRingAut (R := 𝓞 (P.E s))) (-1))).2
-      ⟨by simp, h_sqrt⟩ (star α)
+      ⟨by rw [neg_one_mul], h_sqrt⟩ (star α)
   have h_partner : (toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α)) : ℂ_[p]) =
       ιₚ (conj (Φ (P.partner s p e τ) α)) := by
     rw [h_coe, coe_galOfPlaceInt, ← phi_mul, coe_star_ringOfIntegers, map_star_complex, partner,
       mul_comm τ, starRingEnd_apply]
   rw [← h_partner]
-  exact (h_mod_eq_zero (toValRing α ^ p ^ e - _)).1 (by simp_all)
+  exact (h_mod_eq_zero (toValRing α ^ p ^ e - _)).1 (by rw [map_sub, map_pow, h_frob, sub_self])
 
 /-- Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s`
 adjoined, `s` being the level in the tower of these fields. Let `e` be in
@@ -268,7 +268,7 @@ lemma piPrimeInt_dvd_sum_linearSeries_sub_coupling {n J : Type} [Fintype n] [Fin
     simp only [coupling, MvPowerSeries.coupling_def, ← h_identity, mul_sum, sum_mul, smul_eq_C_mul,
       map_mul, map_natCast]
     rw [sum_comm]
-    grind
+    exact sum_congr rfl fun j _ ↦ sum_congr rfl fun x _ ↦ by ring
   rw [h_coupling, ← sum_sub_distrib]
   refine dvd_sum fun j _ ↦ ?_
   rw [← mul_sub, ← sub_mul]
@@ -439,7 +439,7 @@ lemma rescale_thetaProd_eq_mul_expSubst {κ : ℂ_[p]} {W Ξ : PowerSeries (valR
         seriesToCp (W.subst (linearSeries (μ i))) *
           expSubst (κ • seriesToCp (Ξ.subst (linearSeries (μ i)))) := by
     have h_subst : PowerSeries.HasSubst (seriesToCp (linearSeries (μ i))) :=
-      .of_constantCoeff_zero (by simp)
+      .of_constantCoeff_zero (by simp [hL])
     rw [rescale_subst_linearSeries_coe, h_theta, PowerSeries.subst_mul h_subst,
       seriesToCp_subst (hL i), seriesToCp_subst (hL i), ← PowerSeries.subst_smul h_subst]
     -- It remains that substitution into an exponential is substitution into the exponent.

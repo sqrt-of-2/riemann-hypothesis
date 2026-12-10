@@ -145,7 +145,7 @@ lemma columnDatum_mul_ite_eq_ite_mem_rowStabilizer (e : r ↪ N) {F : Matrix N a
   · -- If `z` satisfies both conditions without being in the group, it is not invertible.
     have h_det (h_rows : w * z.map φ = w) : χ z.det = 0 := χ.map_nonunit fun h_unit ↦ by
       obtain ⟨Z, rfl⟩ := (isUnit_iff_isUnit_det z).2 h_unit
-      grind
+      exact hz ⟨Z, (h_mem Z).2 ⟨h_fixes, h_rows⟩, rfl⟩
     simp +contextual [columnDatum_submatrix_of_fixesColsOff χ φ w h_fixes, h_det]
   · grind
   · simp

@@ -175,7 +175,7 @@ export RealComplexForm (pullForm pullForm_apply_apply riemannForm thetaShift the
 @[fun_prop, local simp]
 lemma differentiable_thetaShift {f : V → ℂ} (hf : Differentiable ℂ f) :
     Differentiable ℂ (B.thetaShift u f) :=
-  .mul (by simp) (hf.comp (differentiable_id.add_const u))
+  .mul (by fun_prop) (hf.comp (differentiable_id.add_const u))
 
 lemma riemannForm_pullForm (u v : V') :
     riemannForm (B.pullForm φ) u v = B.riemannForm (φ u) (φ v) :=
@@ -201,7 +201,7 @@ lemma eq_zero_of_forall_fourierChar_eq_one {W : Type*} [AddCommMonoid W] [Module
   by_contra h_ne
   obtain ⟨x, hx⟩ := φ.surjective h_ne 2⁻¹
   have h : (-1 : ℂ) = 1 := by simpa [hx, mul_right_comm _ _ (2⁻¹ : ℂ)] using h_exp x
-  grind
+  norm_num at h
 
 @[simp]
 lemma thetaShift_zero : B.thetaShift 0 f = f := by simp [funext_iff, thetaShift_apply]
@@ -363,7 +363,7 @@ lemma le_dualLattice : L ≤ B.dualLattice := by
   refine ⟨k, ofReal_injective (mul_left_cancel₀ two_pi_I_ne_zero ?_)⟩
   rw [riemannForm_swap l m] at hk
   push_cast at hk ⊢
-  grind
+  linear_combination hk
 
 /-- For Appell–Humbert data, if n • a and m • b lie in L, then exp(πi E(a, b)) is a root of unity
 of order dividing 2nm. -/

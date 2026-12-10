@@ -193,7 +193,7 @@ lemma IsSectionLift.pull_eq_of_coordSection {L' : LineBundle X'.left ι}
           rw [h_coord, H0_smul, coordSection_val]
       _ = u (i, j) A t * (L.pull f).transition j k A t := hΦ (coordSection h k) i j A t hi hj
   -- at `k = i` this says `α = u (i, j) * transition j i`; cancel the unit `u (i, j)`
-  have h_unit : IsUnit (u (i, j) A t) := hu_unit (i, j) A t (by simp_all)
+  have h_unit : IsUnit (u (i, j) A t) := hu_unit (i, j) A t (by tauto)
   rw [← h_unit.mul_right_inj, ← h_val, ← mul_assoc, ← h_val, L'.transition_self i A t hi, mul_one]
 
 /-- Let `L` be a linear system on `X`, `F : Y ⟶ X`, and `s j` sections of `N` indexed like the
@@ -324,7 +324,7 @@ lemma IsSectionLift.exists_eq_smul {Ψ : L.H0 R → L'.H0 R'} [AddObj X']
       (preimage (t ≫ X'.hom)).hom (PointFn.ofSection c _ zero) = PointFn.ofSection c B t := by
     simp [zero, ← isRegularOn_ofSection _ _, hX c _ _ t]
   rw [Category.comp_id] at hi ⊢
-  have h_lands : LandsIn t ((L'.mul (L.pull f).inv).opens (i, a)) := by simp_all
+  have h_lands : LandsIn t ((L'.mul (L.pull f).inv).opens (i, a)) := by tauto
   simp [hconst, hΦ s i a B t hi ha, hΨ s i a B t hi ha, hc (i, a) B t h_lands, mul_assoc]
 
 /-- A lift along a quasi-compact, scheme-theoretically dominant morphism `f` is injective: a section
@@ -602,7 +602,7 @@ lemma pull_eq_of_picClass_eq [Finite H] (h_const : HasConstFunctions A.hom)
     have h_rel_T : (b 1 s * b (-1) 0) • U 1 s (U (-1) 0 (T v)) =
         (b 1 s * b (-1) 0) • U 1 (s + s) (U (-1) 0 (U 1 s (T v))) := by
       rw [← mul_apply_eq_comp, ← h.mul_neg_one_zero_mul h_span U_coord s]
-      simp
+      rfl
     simpa only [hb, map_smul, smul_smul, mul_comm] using h_rel_T
   have hU_one (s t : H) : U 1 s (coordSection hN t) = c s t • coordSection hN (s + t) := by
     simpa using U_coord 1 s t

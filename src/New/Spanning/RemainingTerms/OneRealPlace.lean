@@ -210,7 +210,7 @@ lemma RealPlace.conjTranspose_realFrameGram_mulVec {γ : 𝔰.G₁} {x x' : Fin 
     simp [Matrix.mul_assoc, isHermitian.eq]
   · have h_form := U.form_mulVec_mulVec γ (𝔰.frameCols *ᵥ x') (𝔰.frameCols *ᵥ x')
     simp only [h_shared, form_frameCols_mulVec, neg_inj, Complex.ofReal_inj] at h_form
-    simp_all
+    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h_form.symm
 
 /-- An element `y` preserves the form `J₁`, so `J₁ y = (y⁻¹)ᴴ J₁`. -/
 lemma RealPlace.J₁_mul_coe (y : 𝔰.G₁) : 𝔰.J₁ * y.val.val = y⁻¹.val.valᴴ * 𝔰.J₁ := by
@@ -426,7 +426,7 @@ theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
     _ = ‖((N * incl)ᴴ * P).det‖ / ‖(inclᴴ * P).det‖ := by
       rw [← norm_star, ← det_conjTranspose]
       simp [← Matrix.mul_assoc, det_mul _ (inclᴴ * P)⁻¹, div_eq_mul_inv]
-    _ = _ := by simp_all
+    _ = _ := by rw [h_image, h_subframe_products]
 
 /-- The products of the frame with the basis of the span of `γ e₁, …, γ e_i, γ z` that is dual to
 the subframe `e₁, …, e_i, z`, in terms of the matrix `Z` of the products of the two frames. -/
@@ -546,8 +546,8 @@ lemma isNegativeBasis (h : IsTriangularBasis hi y Z ω L)
   obtain ⟨h_products, h_norm⟩ :
       (realFrameGram γ)ᴴ *ᵥ x = Pi.single 𝔰.top (-x' 𝔰.top) ∧ ‖x' 𝔰.top‖ = ‖x 𝔰.top‖ :=
     conjTranspose_realFrameGram_mulVec h_shared
-  have hx' : x' 𝔰.top = 0 := by simp_all
-  have h_orth : Zᴴ *ᵥ x = 0 := by simp_all
+  have hx' : x' 𝔰.top = 0 := by rwa [hx, norm_zero, norm_eq_zero] at h_norm
+  have h_orth : Zᴴ *ᵥ x = 0 := by rw [← hZ, h_products, hx', neg_zero, Pi.single_zero]
   simp [h.products_eq, dualProducts, ← mulVec_mulVec, h_orth]
 
 /-- The vectors `y⁻¹ ω_l` of a triangular basis are orthonormal in the `-1` eigenspace `V₋` of
@@ -605,7 +605,7 @@ lemma norm_det_eq_mul_norm_last (h : IsTriangularBasis hi y Z ω L) :
   rw [det_of_isLowerTriangular L h.triangular, prod_univ_castSucc, norm_mul,
     det_of_isLowerTriangular (L.submatrix castSucc castSucc) fun a b hab ↦
       h.triangular _ _ (castSucc_lt_castSucc_iff.2 hab)]
-  simp
+  simp only [submatrix_apply]
 
 end RealPlace.IsTriangularBasis
 
@@ -664,7 +664,7 @@ lemma norm_det_mul_le_volumeRatio (h : IsTriangularBasis hi y Z ω L)
       Matrix.mul_sub, Matrix.mul_sub, h.gram_eq_neg_one]
     simp only [K, conjTranspose_neg, conjTranspose_mul, conjTranspose_conjTranspose,
       isHermitian.eq, Matrix.mul_assoc]
-    grind
+    abel
   have h_negative : (-K + (-K)ᴴ - (1 + vᴴ * v)).PosSemidef := by
     simpa only [h_expand, hω', imageBasis, Matrix.mul_assoc] using
       posSemidef_neg_gram_mul_frameCols γ
@@ -680,10 +680,10 @@ lemma norm_det_mul_le_volumeRatio (h : IsTriangularBasis hi y Z ω L)
       h.conjTranspose_subframeCols_mul_J₁_mul_eq hδ, det_neg, h_factor]
     simp only [det_mul _ L, det_mul _ _⁻¹, det_conjTranspose, det_nonsing_inv, Ring.inverse_eq_inv,
       norm_mul, norm_pow, norm_neg, norm_one, one_pow, norm_star, norm_inv]
-    grind
+    field_simp
   calc
     _ = ‖(subframeBlock hi Z).det‖ * ‖(1 + vᴴ * v).det‖ := by rw [det_one_add_mul_comm]
-    _ ≤ ‖(subframeBlock hi Z).det‖ * (2 ^ (i + 1) * ‖(-K).det‖) := by simp_all
+    _ ≤ ‖(subframeBlock hi Z).det‖ * (2 ^ (i + 1) * ‖(-K).det‖) := by grw [h_ostrowski]
     _ = _ := by
       rw [h_det]
       field_simp
@@ -905,7 +905,7 @@ lemma norm_last_sq_eq_one_add_dotProduct_differenceX₀ :
       (ω'ᴴ * 𝔰.J₁ * (ω' - ω) + (ω'ᴴ * 𝔰.J₁ * (ω' - ω))ᴴ) := by
     simp only [conjTranspose_mul, conjTranspose_sub, conjTranspose_conjTranspose, isHermitian.eq,
       Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
-    grind
+    abel
   have h_entry : (-1 : ℂ) =
       ((differenceX₀ hi γ Z ω L)ᴴ * differenceX₀ hi γ Z ω L) (last i) (last i) -
         (‖L (last i) (last i)‖ ^ 2 : ℝ) := by
@@ -913,9 +913,9 @@ lemma norm_last_sq_eq_one_add_dotProduct_differenceX₀ :
     rw [h.gram_eq_neg_one, ← h.gram_differenceX₀ hZ, Matrix.sub_apply, Matrix.add_apply,
       Matrix.add_apply, conjTranspose_apply, h_orth, h_self, Matrix.neg_apply, one_apply_eq,
       star_zero] at h_eq
-    grind
+    linear_combination h_eq
   change _ = 1 + ((differenceX₀ hi γ Z ω L)ᴴ * differenceX₀ hi γ Z ω L) (last i) (last i)
-  grind
+  linear_combination h_entry
 
 end LowerLevels
 

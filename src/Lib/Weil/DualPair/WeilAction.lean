@@ -428,7 +428,7 @@ lemma realWeil_polyVector_of_mem_blockDiagAlg (P : MvPolynomial ι ℂ) :
       polyVector ε (aeval (fun i : ι ↦ ∑ j : ι, A i j • X j) P) y := by
     rw [polyVector_apply, polyVector_apply, ← h_gauss (u⁻¹ • y), smul_inv_smul, funext (h_coord y),
       ← aeval_eq_eval, ← aeval_eq_eval, comp_aeval_apply]
-    simp
+    simp only [map_sum, map_smul, aeval_X, smul_eq_mul]
   have h_delta : (realAction ε).Δ u = realMultiplier u := rfl
   ext y
   rw [weilRep_apply_of_vacuum_smul _ _ _ h_gauss, h_delta, Heisenberg.IsVacuum.smul_apply,

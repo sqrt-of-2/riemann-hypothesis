@@ -164,7 +164,7 @@ lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fint
     {m : I → ℕ} {M : ℕ} (h_frame : IsTightFrame w m M) (k : ℕ) :
     IsTightFrame w (fun i : I ↦ k * m i) (k * M) := by
   refine ⟨h_frame.finiteImage_mem, fun σ τ ↦ ?_⟩
-  simp [mul_assoc, ← mul_sum, h_frame.sum_mul_conj, mul_zero]
+  simp only [Nat.cast_mul, mul_assoc, ← mul_sum, h_frame.sum_mul_conj, mul_ite, mul_zero]
 
 namespace Parameters
 
@@ -554,7 +554,7 @@ lemma jetSeries_eq_prod_of_entireTheta_smul (hf : f ∈ V.finitePart) {I : Type*
       (taylorAtZero (G i)).subst ((μ i ⬝ᵥ v) • (PowerSeries.X : PowerSeries ℂ)) := by
     have h_form : line (linearSeries (μ i)) = (μ i ⬝ᵥ v) • PowerSeries.X := by
       rw [h_line, linearSeries, ← coe_substAlgHom hXv, map_sum]
-      simp [subst_X hXv, smul_smul, ← sum_smul, dotProduct]
+      simp only [map_smul, coe_substAlgHom, subst_X hXv, smul_smul, ← sum_smul, dotProduct]
     rw [← h_form, h_line, h_line]
     exact subst_comp_subst_apply
       (hasSubst_of_constantCoeff_zero fun _ ↦ constantCoeff_linearSeries (μ i)) hXv _
@@ -586,7 +586,7 @@ variable {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n] {ε :
 /-- The period `cmPeriod` lies in the lattice `cmPeriod 𝓞_K` of the curve `cmCurve`. -/
 lemma cmPeriod_mem_cmCurve_lattice : (P.cmPeriod : ℂ) ∈ P.cmCurve.Λ :=
   latticeModule_cmCurve.ge (mem_scaledIdeal.2
-    ⟨1, (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩, by simp⟩)
+    ⟨1, (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩, by rw [OneMemClass.coe_one, mul_one]⟩)
 
 /-- The values of the character `selfDualAddChar` of the finite adeles have finite order, so their
 images under a multiplicative map `ι` to a normed field have norm one. -/
@@ -636,7 +636,7 @@ lemma resolutionLinearForm_realImage {P : Parameters} {s : ℕ} {n I : Type} (b 
   refine sum_congr rfl fun τ _ ↦ ?_
   rw [_root_.smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul, h_coord]
   have h_ne : (P.areaScale : ℂ) ≠ 0 := P.areaScale.ne_zero
-  grind
+  field_simp
 
 /-- Let `x`, `y` in `P.E s` have integral finite images `α⁻¹ x`, `α⁻¹ y` (`finiteImage id`). Then
 multiplying `a ∈ C.Λ` by `x† y = ∑ τ, Φ τ y * conj (Φ τ x)` gives an element of the CM lattice
@@ -699,7 +699,7 @@ lemma IsResolutionProduct.jetSeries_translate {F : 𝒮 V} [hV : V.IsStd]
       mul_sum]
     refine sum_congr rfl fun y _ ↦ ?_
     simp only [resolutionFormCoeff]
-    grind
+    split_ifs <;> ring
   have hf : ∀ i : I × n, Differentiable ℂ (f i) := hF.differentiable
   exact jetSeries_eq_prod_of_entireTheta_smul (rho_finVec_mem_finitePart _ hF.mem_finitePart)
     (fun i ↦ by fun_prop) h_prod
@@ -740,7 +740,7 @@ lemma IsResolutionProduct.norm_iota_apply_le_one {F : 𝒮 V} {x : I × n → �
     rw [show (N * L : ℕ) * resolutionShift b w γ i = δ * -(b * conj (δ : ℂ) * t) by
       simp only [t, resolutionShift, Nat.cast_mul, ← hN, map_mul, map_natCast]
       rw [mul_neg, mul_neg, mul_neg, mul_sum, mul_sum, mul_sum, mul_sum]
-      grind]
+      exact congrArg Neg.neg (sum_congr rfl fun τ _ ↦ by ring)]
     exact C.mul_mem_of_quadInt ⟨δ, rfl⟩ (neg_mem h_period)
   rw [← hx]
   exact C.hasIntegralValues_monomialSection (x i) _ ⟨N * L, mul_ne_zero hN_ne hL, h_torsion⟩

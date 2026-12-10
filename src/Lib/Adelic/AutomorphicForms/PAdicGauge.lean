@@ -113,7 +113,7 @@ lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
   -- The finite component of the product of `γ` and `(1, h)` is `V.embFin γ * h`.
   replace h_int : V.embFin γ * h * g ∈ stdLevel E n := by simpa [embFin] using h_int
   replace h_conj : d * (V.embFin γ * h * g) * d⁻¹ ∈ stdLevel E n := by simpa [embFin] using h_conj
-  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simp_all
+  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa [Gf.trivialOn] using hh
   refine ⟨γ, mem_localLevel.2 fun w hw ↦ ?_, mem_localLevel.2 fun w hw ↦ ?_⟩
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_int w
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_conj w
@@ -266,7 +266,7 @@ lemma weylGauge_le_one_iff_forall_rep [IsLevel K] {p : ℕ} [Fact p.Prime] [Padi
   rw [levelSpace_smoothFormRep_apply φ.property, weylGauge_smul, h_norm, one_mul,
     weylGauge_mul_of_mem_integralAbove _ (stdLevel_le_localLevel (IsLevel.le k.property)),
     weylGauge_embFin, weylGauge_le_one_iff _ (hr_int c)]
-  simp_all
+  exact h c
 
 /-- For a level K (an open subgroup of the stabiliser of the standard lattice) and χ with values of
 finite order, the delta form attached to χ, x, v (the form supported on the double coset of x that

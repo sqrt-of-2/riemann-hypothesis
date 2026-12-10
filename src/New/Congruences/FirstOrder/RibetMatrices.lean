@@ -314,7 +314,7 @@ lies in the tie ideal. -/
 lemma mem_tiedRows_of_forall_eq_zero {r : ι → (MvPolynomial J O)[G]}
     (h_zero : ∀ x : Y, polyAction J (u x) (rowValue J gen r) = 0) :
     r ∈ tiedRows u gen p τ φ ε ρ₀ :=
-  mem_tiedRows_of_polyAction_eq u (zero_mem _) (by simp_all)
+  mem_tiedRows_of_polyAction_eq u (zero_mem _) (by simpa only [map_zero] using h_zero)
 
 /-- The cocycle rule. Let `u x` (`x : Y`) be matrix representations of the monoid `G` over `O`, with
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`). Then the row of
@@ -515,7 +515,7 @@ lemma exists_mem_tiedRows_polyActionAtZero_eq {r ι : Type} [Fintype r] [Decidab
       polyActionAtZero J ρ (t j) = polyActionAtZero J ρ (coordRows J ι (z γ) j) := by
   have h_one (A : Matrix r r O) : c₁ • (y • A - A) = A :=
     calc c₁ • (y • A - A) = (c₁ * (y - 1)) • A := by rw [mul_smul, sub_smul, one_smul]
-      _ = A := by simp_all
+      _ = A := by rw [hc₁, one_smul]
   refine ⟨(MonoidAlgebra.single γ (1 : MvPolynomial J O) - 1) • normalizerRow z γ a c₁,
     sub_one_smul_normalizerRow_mem_tiedRows u hz γ a c₁ γ, fun j ↦ ?_⟩
   simp [normalizerRow, polyActionAtZero_single, hργ, h_one, mul_add, sub_mul, map_smul]
@@ -725,9 +725,9 @@ lemma exists_mem_fittingIdeal_character [DVR O] [Fintype J] [LinearOrder J] [Dec
   refine exists_mul_prod_X_mem_fittingIdeal hp (h_cost _ h_cocycle) h_smul h_gen
     (fun j ↦ h_tie (j, true)) (fun j ↦ h_tie (j, false)) fun j hj i hij ↦ ?_
   -- An earlier variable `X i` has type `e`, or it lies in the colon ideal.
-  have hj_type : ty j = e := by grind
+  have hj_type : ty j = e := by simpa using hj
   obtain h_eq | h_lt : ty i = e ∨ ty i < e := ((ty.mono hij.le).trans_eq hj_type).eq_or_lt
-  · simp_all
+  · exact .inl (by simp [h_eq])
   · exact .inr fun w ↦ mem_sup_right (smul_mem_smul (X_mem_colon_nonDivisorIdeal h_lt) mem_top)
 
 /-- Complete the rows `L k` (`k : κ`) to a square matrix by, for each `w : W`, the row with entry
@@ -752,7 +752,7 @@ lemma det_map_polyChar_tame_rows {κ : Type} [Fintype κ] [DecidableEq κ] [Fint
         apply_ite (polyChar J ξ)]
     · simp [hP]
     · rfl
-    · simp_all
+    · rfl
   rw [h_blocks, det_fromBlocks_zero₁₂, det_diagonal, map_prod]
 
 /-- The matrices for the characters `ξ e`: weights `w e i` (`coeff`) and matrices `B e i`

@@ -100,7 +100,7 @@ lemma fockMoment_realHeisenbergOp_le (y : ι → ℂ) :
       simp [← ofReal_norm, Heisenberg.norm_eq_one]
     _ ≤ ∫⁻ x, ((1 + ‖y‖ₑ) * (1 + ‖x‖ₑ)) ^ N * ‖v x‖ₑ ∂normalizedVolume ι := by
       gcongr with x
-      simp_all
+      exact h_weight x
     _ = (1 + ‖y‖ₑ) ^ N * fockMoment N v := by
       simp [fockMoment, mul_pow, mul_assoc, lintegral_const_mul']
 
@@ -181,7 +181,7 @@ lemma fockMoment_integral_le : fockMoment N (integral ν F) ≤ ∫⁻ t : Y, fo
         simp only [fockMoment, h_apply]
         grw [eNorm_integral_le_lintegral_eNorm]
       _ = ∫⁻ y, ∫⁻ t, (1 + ‖y‖ₑ) ^ N * ‖F t y‖ₑ ∂ν ∂normalizedVolume ι :=
-        lintegral_congr fun y ↦ (lintegral_const_mul' _ _ (by simp)).symm
+        lintegral_congr fun y ↦ (lintegral_const_mul' _ _ (by finiteness)).symm
       _ = _ := (lintegral_lintegral_swap (by measurability)).symm
   · simp [fockMoment, integral_undef hF]
 
@@ -243,12 +243,12 @@ lemma pow_mul_realVac_mul_realVac_mul_exp_le (y w : ι → ℂ) :
   have h_norm_u (i : ι) : ‖u i‖ ^ 2 = (‖y i‖ - ‖w i‖) ^ 2 := by simp [u, ← ofReal_sub, sq_abs]
   have h_sum_u : ∑ i, ‖u i‖ ^ 2 = ∑ i, ‖w i‖ ^ 2 + ∑ i, ‖y i‖ ^ 2 - 2 * ∑ i, ‖y i‖ * ‖w i‖ := by
     simp only [h_norm_u, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-    grind
+    exact sum_congr rfl fun i _ ↦ by ring
   have h_sq :
       ‖realVac w‖ * ‖realVac y‖ * rexp ‖Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w‖ ≤
         ‖realVac u‖ := by
     simp only [norm_realVac, ← Real.exp_add, Real.exp_le_exp]
-    grind
+    linarith only [h_s_le, h_sum_u]
   have h_tri : 1 + ‖w‖ ≤ (‖u‖ + 1) * (1 + ‖y‖) := by
     have h_norm_w_le : ‖w‖ ≤ ‖y‖ + ‖u‖ := by
       simpa [u, Pi.norm_def, ← ofReal_sub] using norm_le_insert (‖y ·‖) (‖w ·‖)
@@ -538,7 +538,7 @@ lemma New.Fock.exists_norm_realHeisenbergOp_polyVector_le {ι : Type*} [Fintype 
         linarith only [norm_nonneg z]
       rw [Heisenberg.Rep.mul, map_smul, norm_smul, Heisenberg.norm_eq_one, one_mul]
       grw [h_bound Q t ℓ ht ht_le hℓ, h_norm]
-      · grind
+      · exact le_of_eq (by ring)
       · positivity [hC Q]
     calc ‖ℓ (realHeisenbergOp z (polyVector ε P)) -
            ℓ (realHeisenbergOp y (realHeisenbergOp z (polyVector ε P)))‖
@@ -567,13 +567,13 @@ lemma New.Fock.exists_enorm_le_mul_fockMoment_of_norm_sub_le {ι : Type*} [Finty
       _ ≤ C * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by simpa using h_bound t ℓ ht ht_lt.le (h_diff ht_lt) z
       _ ≤ (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
         gcongr
-        simp
+        exact le_add_of_nonneg_right (norm_nonneg _)
   · calc ‖ℓ (realHeisenbergOp z vacVector)‖
       _ ≤ ‖(vacVector : fockSpace ε)‖ * ‖ℓ‖ * 1 * 1 := by
         grw [ℓ.le_opNorm, Heisenberg.Rep.norm_map, mul_one, mul_one, mul_comm]
       _ ≤ (C + ‖(vacVector : fockSpace ε)‖) * ‖ℓ‖ * t ^ N * (1 + ‖z‖) ^ N := by
         gcongr
-        · simp_all
+        · exact le_add_of_nonneg_left hC
         · exact one_le_pow₀ ht_ge
         · exact one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg z))
 

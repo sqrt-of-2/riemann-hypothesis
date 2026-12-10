@@ -159,8 +159,8 @@ lemma single_sub_single_mem_leadingMonomials (l : n → ℤ) {a b : n} (h_lt : l
   obtain rfl | rfl : γ = Pi.single a 1 ∨ γ = Pi.single b 1 := by
     contrapose! hγ
     simp [hγ.1.symm, hγ.2.symm]
-  · simp
-  · simp_all
+  · exact ⟨Pi.single_nonneg.2 zero_le_one, .inl rfl⟩
+  · exact ⟨Pi.single_nonneg.2 zero_le_one, .inr h_level⟩
 
 variable {ε : n → ℤˣ} (l : HCParam ε) (r : ℤˣ → ℤˣ → Prop) [DecidableRel r]
   {ν : n → ℤ} {P Q : ℂ[n → ℤ]} (w : Perm n)
@@ -256,7 +256,7 @@ lemma eq_of_torusEval_eq (h_eval : ∀ x : n → Circle, torusEval x P = torusEv
   have h_value (R : ℂ[n → ℤ]) (t : UnitAddTorus n) :
       Finsupp.linearCombination ℂ mFourier R.coeff t = torusEval (fun a ↦ (t a).toCircle) R := by
     simp [torusEval_eq_sum, Finsupp.sum, Finsupp.linearCombination, mFourier, toCircle_zsmul]
-  exact ext (h_indep (ContinuousMap.ext fun t ↦ by simp_all))
+  exact ext (h_indep (ContinuousMap.ext fun t ↦ by rw [h_value, h_value, h_eval]))
 
 /-- Weierstrass approximation on a torus: Laurent polynomials are uniformly dense in the
 continuous complex functions on (S¹)ⁿ. -/
@@ -295,7 +295,7 @@ lemma torusEval_comp_eq_mul_iff {c : ℂ} :
   have h_coeff (ν : n → ℤ) : P'.coeff ν = P.coeff (ν ∘ w) := rfl
   calc (∀ x : n → Circle, torusEval (x ∘ w) P = c * torusEval x P)
     _ ↔ ∀ x : n → Circle, torusEval x P' = torusEval x (c • P) := by simp [torusEval_comp_perm, P']
-    _ ↔ P' = c • P := ⟨eq_of_torusEval_eq, fun h _ ↦ by simp_all⟩
+    _ ↔ P' = c • P := ⟨eq_of_torusEval_eq, fun h _ ↦ by rw [h]⟩
     _ ↔ ∀ ν : n → ℤ, P.coeff (ν ∘ w) = c * P.coeff ν := by
       simp [← coeff_inj, Finsupp.ext_iff, h_coeff]
 
@@ -454,7 +454,7 @@ lemma exists_sign_isKDominant {l : HCParam ε} (hl : l.Injective) (γ : n → �
     have h_neg : t γ = -t γ := by
       simpa [show γ ∘ swap i j = γ from funext (apply_swap_eq_self hγ), hij] using
         ht (swap i j) (funext (apply_swap_eq_self hε)) γ
-    grind
+    simpa using self_eq_neg.1 h_neg
   -- Otherwise `γ` is injective on each class of `ε`, and sorting makes it strictly monotone.
   obtain ⟨w, hw, h_mono⟩ := exists_perm_comp_eq_and_apply_le_apply hl γ
   have h_strict (a b : n) (hε : ε a = ε b) (hab : l a < l b) : (γ ∘ w) a < (γ ∘ w) b := by
@@ -558,7 +558,7 @@ lemma prod_weightMinors_toSquareBlock (k : maxCompactU ε) :
       simp_rw [weightMinors_eq_det_zpow_mul_prod (h_ne _) _ _ (h_bounds ·.val), prod_mul_distrib,
         prod_zpow]
       rw [prod_comm]
-    _ = A.det ^ (-N) * ∏ t ∈ Ioc (-N) N, principalMinor A (t ≤ ν ·) := by simp_all
+    _ = A.det ^ (-N) * ∏ t ∈ Ioc (-N) N, principalMinor A (t ≤ ν ·) := by simp_rw [h_det, h_minor]
     _ = weightMinors ν A :=
       (weightMinors_eq_det_zpow_mul_prod k.val.val.det_ne_zero _ _ h_bounds).symm
 
@@ -667,7 +667,7 @@ lemma filter_lt_eq_map_Iio
   simp only [mem_filter, mem_univ, true_and, mem_map]
   constructor
   · rintro ⟨rfl, h_lt⟩
-    exact ⟨(q (ε b)).symm ⟨b, rfl⟩, by grind, by simp⟩
+    exact ⟨(q (ε b)).symm ⟨b, rfl⟩, by simpa [← hq] using h_lt, by simp⟩
   · rintro ⟨i, hi, rfl⟩
     exact ⟨(q τ i).property.symm, (hq τ i j).2 (mem_Iio.1 hi)⟩
 

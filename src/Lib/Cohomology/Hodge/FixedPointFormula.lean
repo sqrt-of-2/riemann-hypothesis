@@ -268,7 +268,7 @@ lemma EtaleChart.tangent_mem_range_of_jet :
     intro φ ψ h_eq
     have hg : g φ = g ψ := h_uniq ((hg_base φ).trans (hg_base ψ).symm) (by simp_all)
     apply h_inj
-    simp_all
+    rw [h_jet_eq φ, h_jet_eq ψ, hg]
   let D : T ≃ₗ[k] (Fin d → k) :=
     L.linearEquivOfInjective hL (hT.trans (Module.finrank_fin_fun k).symm)
   refine ⟨fun w hw ↦ ?_, D, fun φ α hα ↦ ?_⟩
@@ -281,7 +281,7 @@ lemma EtaleChart.tangent_mem_range_of_jet :
       apply A.injective
       simp_all
     obtain rfl : g φ = α := h_uniq ((hg_base φ).trans h_base_eq.symm) ((hL_coord φ).trans hφ)
-    simp_all
+    exact ⟨φ, h_jet_eq φ⟩
   · obtain rfl : α = g φ := A.injective _ (hα.trans (h_jet_eq φ))
     exact hL_coord φ
 
@@ -291,8 +291,8 @@ lies in a chart `A` and whose tangent vectors in distinct directions are distinc
 lemma EtaleChart.mem_range_jetTangent_of_injective
     (w : (restrictAlg E k ⋙ X).obj (CommAlgCat.of k k[ε]))
     (hw : (restrictAlg E k ⋙ X).map SqZeroExt.fst w = (restrictAlg E k ⋙ X).map SqZeroExt.fst v) :
-    w ∈ range (jetTangent v) :=
-  (A.tangent_mem_range_of_jet hT v hv h_inj).left w hw
+    w ∈ range (jetTangent v) := by
+  exact (A.tangent_mem_range_of_jet hT v hv h_inj).left w hw
 
 /-- Let `v` be a jet of `X` with values in `k ⊕ T*`, where `T` has dimension `d`, whose base point
 lies in a chart `A` and whose tangent vectors in distinct directions are distinct. Then there is a
@@ -301,8 +301,8 @@ linear isomorphism `D : T ≃ kᵈ` such that every `α` representing `jetTangen
 lemma EtaleChart.exists_linearEquiv_coordinate_jetTangent :
     ∃ D : T ≃ₗ[k] (Fin d → k), ∀ (φ : T) (α :
       A.coordRing ⟶ (restrictAlg E k).obj (CommAlgCat.of k k[ε])),
-      X.map α A.point = jetTangent v φ → (fun i : Fin d ↦ (α (A.coordinate i)).snd) = D φ :=
-  (A.tangent_mem_range_of_jet hT v hv h_inj).right
+      X.map α A.point = jetTangent v φ → (fun i : Fin d ↦ (α (A.coordinate i)).snd) = D φ := by
+  exact (A.tangent_mem_range_of_jet hT v hv h_inj).right
 
 end
 
@@ -693,7 +693,7 @@ private lemma map_pointMap_map_scaledGraph_eq_smul_symbolClass {E : Type}
   calc H.map _ e d (HodgeH.map ρ (H.map _ q d δ.baseChange))
     _ = H.map _ ((e ≫ sqZeroExt.whiskerLeft ρ) ≫ q) d δ.baseChange :=
       (map_comp ..).symm.trans (map_comp ..).symm
-    _ = H.map _ (β ≫ sqZeroExt.whiskerLeft (r.whiskerLeft γ)) d δ.baseChange := by simp_all
+    _ = H.map _ (β ≫ sqZeroExt.whiskerLeft (r.whiskerLeft γ)) d δ.baseChange := by rw [h_square]
     _ = H.map _ (β ≫ sqZeroExt.whiskerLeft (r.whiskerLeft γ')) d symbolClass :=
       (map_comp ..).trans ((congrArg _ δ_bc).trans (map_comp ..).symm)
     _ = m • H.map _ (e ≫ sqZeroExt.whiskerLeft τ) d symbolClass := h_symbol
@@ -893,7 +893,7 @@ lemma exists_diagonal_pointClass [hX : HasAtlas d X] :
           ∑ w ∈ s, pointClass d w := by
     -- The identity matrix has determinant `1` and relates `du - dc` to itself.
     have ratio_one (w : W.obj (of k k)) : HasJacobianRatio (E := k) (constMap z) u d 1 1 w :=
-      fun A _ ↦ ⟨1, Matrix.det_one, fun v α γ _ _ _ ↦ by simp⟩
+      fun A _ ↦ ⟨1, Matrix.det_one, fun v α γ _ _ _ ↦ by rw [one_smul, Matrix.one_mulVec]⟩
     obtain ⟨h_pts, h_sum⟩ := hδ (E := k) (constMap z) u s 1 1 hs fun w _ ↦ ratio_one w
     exact ⟨h_pts, h_sum.trans (Finset.sum_congr rfl fun w _ ↦ one_smul _ _)⟩
   -- For `u = 𝟙 X` the only coincidence is `z`.
@@ -918,7 +918,7 @@ lemma exists_diagonal_pointClass [hX : HasAtlas d X] :
 lemma exists_isPointSum_singleton [HasAtlas d X] (z : X.obj (of k k)) :
     ∃ ξ : HodgeH (relFreeAb (offPoints {z})) d, IsPointSum {z} 1 ξ := by
   obtain ⟨δ, hδ⟩ := exists_diagonal_pointClass (d := d) (X := X)
-  simp_all
+  exact (hδ z).1
 
 /-- If `X` has an atlas of dimension `d`, the class of every `k`-point `z` of `X` is the pull-back
 of one class `δ` on `X × X` along `x ↦ (z, x)`. -/
@@ -937,7 +937,7 @@ lemma map_pointClass_eq_sum_of_isCoincidenceSet [HasAtlas d X] {z : X.obj (of k 
     (s : Finset (W.obj (of k k))) (hs : IsCoincidenceSet (constMap z) u s) :
     HodgeH.map (freeAb.map u) (pointClass d z) = ∑ w ∈ s, pointClass d w := by
   obtain ⟨δ, hδ⟩ := exists_diagonal_pointClass (d := d) (X := X)
-  grind
+  exact (hδ z).2.2 u s hs
 
 omit [CharZero k] in
 /-- Let `z`, `z'` be two `k`-points of `X` at which every map from `X` to the affine line takes
@@ -971,7 +971,7 @@ lemma map_constMap_eq_of_forall_affine_eq {z z' : X.obj (of k k)}
           mk₀ (freeAb.map (sqZeroExt.whiskerLeft (constMap (W := 𝟙_ (CommAlg k ⥤ Type 1)) w)) ≫
             homEquiv₀ x) := by
       dsimp only [H.map]
-      simp
+      rw [bilinearComp_apply_apply, mk₀_comp_mk₀]
     refine (map_mk₀ z).trans ((congrArg mk₀ ?_).trans (map_mk₀ z').symm)
     refine eval_bij.1 (ULift.down_injective (formBasis.ext_elem fun i ↦ ?_))
     -- On the pairs `(A, 0)` the class `x` is a natural map from `X A` to forms; its `i`-th

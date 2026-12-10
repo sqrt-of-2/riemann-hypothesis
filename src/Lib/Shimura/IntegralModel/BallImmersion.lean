@@ -339,7 +339,7 @@ lemma holomorphicAt_point (C : U.GraphClosure γ ν) {f : AnalyticFamily D}
     rw [← comp_left, C.point_comp_proj, h_act]
   obtain ⟨h_hol, -⟩ := isHolomorphicImmersionAt_datumPoint (U := U) (𝔪 := (γ j).1)
     (f := f.heckeTranslate (γ j).2) (P := P) p hp
-  simp_all
+  simpa only [h_component] using h_hol
 
 /-- Let `C` be the cover (the reduced closure of the points `C.point a`) and `z` a point of
 `C.scheme`. There are a valuation subring `V` of `ℂ`, an arc `α : Spec V ⟶ C.scheme`, a point `b`

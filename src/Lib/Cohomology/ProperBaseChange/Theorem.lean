@@ -582,7 +582,7 @@ lemma New.Variety.ResiduePlace.isTestCohomEquiv_closedFiber_killingPlaces {ℓ :
     ?_
   · -- A point of the preimage is a place with a property, so the inclusion is injective.
     rintro _ ⟨⟨_⟩⟩ ⟨⟨_⟩⟩ ⟨⟩
-    simp
+    rfl
   · ext C x
     constructor
     · rintro ⟨y, rfl⟩
@@ -601,7 +601,7 @@ lemma New.Variety.ResiduePlace.isZeroLocusFamily_killingPlaces {Y : PointFunctor
     -- the elements with the value `0` form an additive submonoid `N`
     let N : AddSubmonoid P := (placeGraph x).toAddSubmonoid.comap (AddMonoidHom.inl P A)
     change (sSup c).toAddSubmonoid ≤ N ↔ ∀ a ∈ c, a.toAddSubmonoid ≤ N
-    simp
+    simp [sSup_eq_iSup, Submodule.iSup_toAddSubmonoid]
   subsingleton_of_mem_top {A x} hx :=
     subsingleton_of_zero_eq_one (placeGraph_unique (hx 1 Submodule.mem_top) (one_mem _))
 
@@ -959,8 +959,8 @@ private lemma map_unitPoints_ι_add_eq_zero {T : TestRing} {a : R ⟶ of T.obj}
   have h_disj (B : CommRingCat) (k : (P e ⊓ P (1 - e)).toFunctor.obj B) : (0 : B) = 1 := by
     obtain ⟨hk_e, hk_one_sub⟩ := k.property
     have h_prod_eq : (1 - e) * (b + c) * ((1 - (1 - e)) * (b + c)) = 0 := by
-      have h_e : (1 - e) * e = 0 := by simp_all
-      grind
+      have h_e : (1 - e) * e = 0 := by rw [sub_mul, one_mul, he.eq, sub_self]
+      rw [sub_sub_cancel, mul_mul_mul_comm, h_e, zero_mul]
     have h_unit := (hk_e _ rfl).mul (hk_one_sub _ rfl)
     rwa [← map_mul, h_prod_eq, map_zero, isUnit_zero_iff] at h_unit
   -- A point of `U {b + c}` that kills `d` lies in `P d`, and the points that kill `e` or `1 - e`
@@ -969,7 +969,7 @@ private lemma map_unitPoints_ι_add_eq_zero {T : TestRing} {a : R ⟶ of T.obj}
       (hy : IsUnit (baseRingMap (fiberProd.snd s (reprMap a)) y (b + c)))
       (hd : baseRingMap (fiberProd.snd s (reprMap a)) y d = 0) : y ∈ (P d).obj B := by
     rintro _ rfl
-    simp_all
+    rwa [map_mul, map_sub, map_one, hd, sub_zero, one_mul]
   have h_dense : IsCohomDense (locConstCoeff ⟨ZMod ℓ⟩)
       (((P e ⊔ P (1 - e)).preimage (U {b + c}).ι).whisker testIncl) := by
     -- the structure map `T → B` of a point, as a morphism of test rings
@@ -991,8 +991,8 @@ private lemma map_unitPoints_ι_add_eq_zero {T : TestRing} {a : R ⟶ of T.obj}
       (h₁ : g₁ y = 0) (h₂ : g₂ y = 0) : y = 0 :=
     (map_eq_zero_iff _ hg).mp (Prod.ext h₁ h₂)
   refine eq_zero_of_prod h_restrict_inj ?_ ?_
-  · exact (H.map_map ..).trans (map_unitPoints_ι_eq_zero_of_forall_dvd (by grind) hc)
-  · exact (H.map_map ..).trans (map_unitPoints_ι_eq_zero_of_forall_dvd (by grind) hb)
+  · exact (H.map_map ..).trans (map_unitPoints_ι_eq_zero_of_forall_dvd (by simpa using h_c_dvd) hc)
+  · exact (H.map_map ..).trans (map_unitPoints_ι_eq_zero_of_forall_dvd (by simpa using h_b_dvd) hb)
 
 /-- For a class `x` on `W_T`, the ideal of the `b ∈ T` such that `x` vanishes on the points of
 `W_T` at which `b` becomes a unit. -/
@@ -1204,7 +1204,7 @@ private lemma isProperOver_botLocusBaseChange {p : X ⟶ reprBy (CommRingCat.of 
   refine
     { diagonal_closed := fun C x y ↦ ?_
       valuative_cover := ⟨of (T ⧸ J), ⟨_, (h_mem _).mpr mk_ker.ge⟩, fun O z hz ↦ ?_⟩ }
-  · simp_all
+  · exact (h_sep C x.val y.val).imp fun _ h_iff C' f ↦ Subtype.ext_iff.trans (h_iff C' f)
   · obtain ⟨f, hf⟩ : ∃ f : T ⟶ of O, XA.map (f ≫ ofHom O.subtype) a = z.val := ha O z.val hz
     have h_ker : J ≤ RingHom.ker (f ≫ ofHom O.subtype).hom := (h_mem _).mp (by simp_all)
     exact ⟨ofHom (Ideal.Quotient.lift J f.hom fun _ hb ↦ Subtype.ext (h_ker hb)),
@@ -1298,7 +1298,7 @@ lemma IdealFamily.isDetectedAtPoints_of_proper [InvertsPrime A ℓ]
         (h : IsOpen z' ∧ (z' = Set.univ → e x = 0)) (hz : ∀ P, P ∈ z ↔ P ∈ z') :
         IsOpen z ∧ (z = Set.univ → x = 0) := by
       obtain rfl : z' = z := (Set.ext hz).symm
-      simp_all
+      exact ⟨h.1, fun h_univ ↦ (zero_iff e x).mp (h.2 h_univ)⟩
     refine h_transfer (hs.isOpen_zero_set_and_eq_zero isUnit_prime ⟨of _, c.property⟩) fun P ↦ ?_
     -- `Iff.rfl`: the residue map of `residueTest c P` and the algebra map to the residue field at
     -- `P` agree only after unfolding definitions.

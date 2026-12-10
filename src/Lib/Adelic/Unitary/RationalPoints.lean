@@ -136,7 +136,7 @@ lemma ext {V V' : Space E n s} (h : V.x = V'.x) : V = V' := by
   -- `map_J` expresses the image of `J` over the adeles by the point alone.
   have hJ : V.J = V'.J := Matrix.map_injective toAdele.injective (by simp only [map_J, h])
   cases V
-  simp_all
+  congr
 
 /-- `g` is a rational point of `V` (an element of `V.Γ`) if and only if all entries of the adelic
 matrix `x g x⁻¹`, for the point `x` of `V`, are images of elements of `E` under the diagonal

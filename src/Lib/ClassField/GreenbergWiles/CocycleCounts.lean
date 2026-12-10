@@ -273,7 +273,7 @@ private lemma torsion_le_ker_of_map_act_eq {z : G} {n : ℕ}
   obtain ⟨a, ha, h_act⟩ := exists_act_torsion_eq_nsmul l z hy
   have h_na : (n : ZMod l) = a := h_cyc.symm.trans ha
   have h_eigen : V.ρ z (x y) = n • x y := calc
-    V.ρ z (x y) = x (a • y) := by grind
+    V.ρ z (x y) = x (a • y) := by rw [← hx, h_act]
     _ = n • x y := by rw [map_nsmul, ← cast_smul_eq_nsmul (ZMod l), ← h_na, cast_smul_eq_nsmul]
   exact (injective_iff_map_eq_zero _).mp h_inj_sub _ (by simp [h_eigen])
 
@@ -677,7 +677,7 @@ private lemma New.DiscreteModule.trivializedCocycles.map_range_eq_top_of_hasFewC
   have hW_max : Nat.card W ^ k ≤ Nat.card (W.trivializedCocycles X I) :=
     (h_squeeze (u := const) ⟨const_injective, const.toLinearMap.exact_map_mkQ_range, h_mkQ_surj⟩ hF
       (h_proj F hF hF_proj)).right
-  grind
+  exact (h_squeeze hses hW hW_max).left
 
 /-- Lifting by corestriction. Let `B` be an open subgroup of finite index prime to `l` that contains
 the conjugation-stable set `I`. Let `π : W → W₂` be onto, with `I` fixing `W` and `l` killing `W₂`,
@@ -816,7 +816,7 @@ private lemma New.IsLargeLevel.SplitPlaces.map_range_eq_top_of_central {K R ι :
     have h_card : Nat.card (F.trivializedCocycles (PlaceAboveLevel N) I') = Nat.card F ^ k :=
       (S.card_trivialized_restrict_of_isHigmanProjective hz hfix hUB hzB U' le_rfl
         (fun g ↦ S.cyclotomicCharMod_eq_one g) hF hhig).right
-    simp_all
+    exact h_card.ge
   have hWB : (W.restrictTo B).FiniteKilledFixedInj l U' z' 1 :=
     ⟨hW.finite, hW.nsmul_eq_zero, fun g hg ↦ hW.trivialOn g hg, hW.injective⟩
   have hI (g : Gal(Ω/K)) (hg : g ∈ I) : g ∈ B ∧ ∀ t : Gal(Ω/K), t⁻¹ * g * t ∈ I :=
@@ -869,7 +869,7 @@ theorem New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central {K R ι : Type} [
       dvd_level := hlr.trans s.dvd_level,
       cyclotomicCharMod_eq_one g hg := cyclotomicCharMod_eq_one_of_dvd hlr
         (s.cyclotomicCharMod_eq_one g hg) }
-  refine devissage_induction rfl U U (fun g hg ↦ ⟨0, by simp_all⟩) (fun W hW hW' ↦ ?_)
+  refine devissage_induction rfl U U (fun g hg ↦ ⟨0, by simpa⟩) (fun W hW hW' ↦ ?_)
     (fun hses _ h₁ h₂ ↦ (hasFewCocycles_of_isShortExact hses h₁ h₂).1) V hV
   have h_count : Nat.card (W.trivializedCocycles (PlaceAboveLevel N) I) =
       Nat.card W ^ (Fintype.card ι + 1) :=

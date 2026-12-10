@@ -251,7 +251,7 @@ paired with the identity of G_p, the Frobenius φ. -/
 def frobEnd : A →+* A := toRingHom FrobGal A (Multiplicative.ofAdd 1, 1)
 
 /-- `W(R)` is a `ℤ_p = W(𝔽_p)`-algebra for every ring `R` of characteristic `p`. -/
-instance padicIntAlgebraWittVector : Algebra ℤ_[p] (WittVector p R) :=
+instance : Algebra ℤ_[p] (WittVector p R) :=
   ((WittVector.map (castHom dvd_rfl R)).comp (equiv p).symm).toAlgebra
 
 /-- For an `A`-algebra `S`, the Witt vectors `W(S)` are a `W(A)`-algebra through `W` of the
@@ -265,7 +265,7 @@ instance actOFlat : MulSemiringAction FrobGal OFlat := by
   -- `(n, g)` acts by the map induced by `g` on the tilt, followed by `x ↦ x ^ p ^ n`
   apply actionOfHoms _
     fun m ↦ (iterateFrobenius _ p m.1.toAdd).comp (PreTilt.map p (toRingHom _ _ m.2))
-  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by ext; simp, RingHom.ext_iff]
+  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by aesop, RingHom.ext_iff]
   · have hab (a b : Gp p) :
         toRingHom (Gp p) OC (a * b) = (toRingHom (Gp p) OC a).comp (toRingHom (Gp p) OC b) := by
       aesop (add simp mul_smul)
@@ -318,7 +318,7 @@ lemma OFlat.coeff_smul_eq : Perfection.coeff (ModP OC p) p n (g • x) =
     Ideal.Quotient.mk (Ideal.span {(p : OC)}) (g • x.untiltRoot n) :=
   (congrArg _ (smul_oFlat_eq_preTiltMap g x)).trans <| by
     rw [← PreTilt.coeff_def, PreTilt.coeff_map, ← x.mk_untiltRoot n, ModP.map_mk]
-    simp
+    rfl
 
 open algebraMap
 
@@ -349,7 +349,7 @@ instance [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (Wit
 lemma OFlat.frobEnd_apply : frobEnd x = x ^ p := by
   -- `φ = (ofAdd 1, 1)` acts by the identity of `G_p` on the tilt followed by `x ↦ x ^ p`
   have h_frob : frobEnd x = PreTilt.map p (toRingHom (Gp p) OC 1) x ^ p ^ 1 := rfl
-  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by ext; simp]
+  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by aesop]
 
 variable {G : Type*} [Group G] [MulSemiringAction G OFlat] [MulSemiringAction FrobGal S]
 
@@ -479,7 +479,7 @@ lemma untilt_ofAdd_smul (n : ℕ) (g : Gp p) (t : OFlat) :
     ((Multiplicative.ofAdd n, g) • t).untilt = (g • t.untilt) ^ p ^ n := by
   -- `(n, g)` acts on `O^♭` by the map that `g` induces on the tilt, then by `x ↦ x ^ p ^ n`
   change (PreTilt.map p (toRingHom (Gp p) OC g) t ^ p ^ n).untilt = _
-  simp
+  rw [map_pow, PreTilt.untilt_natural, toRingHom_apply]
 
 /-- The untilt of `m • t` is `(m.2 • t^♯) ^ p ^ m.1`, where `m = (m.1, m.2)` in `ℕ × G_p`. -/
 lemma untilt_frobGal_smul : (m • t).untilt = (m.2 • t.untilt) ^ p ^ m.1.toAdd := by
@@ -608,7 +608,7 @@ lemma toWittResidue_tau : toWittResidue tau = 0 := by
   have h_res : residue OFlat epsRoot = 1 := by
     have h_zero : residue OFlat (epsRoot - 1) = 0 := by
       rwa [← residue_ne_zero_iff_isUnit, not_not] at h_coeff
-    grind
+    rwa [map_sub, map_one, sub_eq_zero] at h_zero
   have h_teich : toWittResidue (teichmuller p epsRoot) = teichmuller p (residue OFlat epsRoot) :=
     map_teichmuller p (residue OFlat) epsRoot
   simp [tau, h_teich, h_res]

@@ -110,7 +110,7 @@ lemma IsSmallTwist.mono {ε ε' : ℝ≥0} {Q : Finset (FinPlace E)} {ψ : Gal(�
     length_le i := (hψ.length_le i).mono (by gcongr)
     ellVal_value_le k := (hψ.ellVal_value_le k).trans (by gcongr)
     sum_le_of_isTameGenerator A hA γ hγ :=
-      (hψ.sum_le_of_isTameGenerator A hA γ hγ).trans (by simp_all) }
+      (hψ.sum_le_of_isTameGenerator A hA γ hγ).trans (by gcongr) }
 
 namespace IsSmallTwist
 
@@ -229,7 +229,7 @@ lemma exists_mem_inertiaAbove_twist_eq (v : X.auxPrimes) {w : FinPlace E}
       ⟨star v.val, rfl, conjPlace A, hA.conjPlace_star, inv_mem hg.conjPlace_conjGal⟩
     have h_conj : X.twist hζ (idOrConjInv false g) = X.twist hζ g :=
       (X.isFromU1_twist hζ).apply_idOrConjInv false g
-    grind
+    exact ⟨idOrConjInv false g, h_mem, h_conj.trans h_value⟩
 
 /-- Let `X` be twist polynomials, with auxiliary primes `X.auxPrimes` and homomorphisms `λ_u` from
 `Gal(Ω/E)` to `ℤ / ℓ ^ N`, one for each prime `u` of `X.auxPrimes`. Let `ζ u` be `ℓ ^ N`-th roots of
@@ -403,7 +403,7 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
         ellVal (eval (x' p) (Ppow p)).val + ε :=
     h_roots σ (ι × Set.Icc 1 m) Ppow x' h_card hx'_val h_sum
   refine ⟨ζ, hζ, hζ_far, fun i j hj ↦ ?_⟩
-  simp_all
+  simpa only [h_eq, eval_Ppow, add_sub_cancel] using hζ_val (i, ⟨j, hj⟩)
 
 /-- For finitely many Selmer data `T i` (on lattices `O ^ n i`, indexed by `ι`) and Stickelberger
 systems `Y k` (indexed by `κ`) over a CM number field `E` inside the algebraic closure `Ω` of `ℚ`

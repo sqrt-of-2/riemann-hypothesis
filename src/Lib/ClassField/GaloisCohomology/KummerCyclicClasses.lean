@@ -218,7 +218,7 @@ lemma card_mul_dvd_of_pairingAnnihilator_le (e : QZ ≃+ C)
 /-! ### Hom modules and cup products -/
 
 /-- Additive maps between two groups carry the discrete topology. -/
-instance topologicalSpaceAddMonoidHom : TopologicalSpace (A →+ B) := ⊥
+instance : TopologicalSpace (A →+ B) := ⊥
 
 instance : DiscreteTopology (A →+ B) := ⟨rfl⟩
 
@@ -289,12 +289,12 @@ lemma cupProduct_flip {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S]
   have h_expand : b (x (g * h)) (y (g * h)) = b (x g) (y g) + b (x g) (N.ρ g (y h))
       + b (M.ρ g (x h)) (y g) + W.ρ g (b (x h) (y h)) := by
     simp only [hx_mul, hy_mul, map_add, AddMonoidHom.add_apply, h_equivariant]
-    grind
+    abel
   -- the coboundary condition at `(g, h)`, with both cup products written out
   change b.flip (y g) (M.ρ g (x h)) - -b (x g) (N.ρ g (y h))
       = W.ρ g (-b (x h) (y h)) - -b (x (g * h)) (y (g * h)) + -b (x g) (y g)
   rw [AddMonoidHom.flip_apply, h_expand, map_neg]
-  grind
+  abel
 
 end New
 
@@ -417,7 +417,7 @@ lemma mk_eq_neg_cyclicClass_ofZModCocycle {n : ℕ} [NeZero n]
   suffices h_coeff : (ξ.val h).val • (unitsRep g a - a) +
       (ofZMod n (ξ.val g)).carry (ofZMod n (ξ.val h)) • n • a =
     (ξ.val h).val • unitsRep g a - (ξ.val g + ξ.val h).val • a + (ξ.val g).val • a by
-    simp_all
+    simpa [hz, ofZModCocycle, hξ_cocycle, ← ha] using h_coeff
   linear_combination (norm := module) carry_eq (ξ.val g) (ξ.val h) • a
 
 include K
@@ -481,7 +481,7 @@ lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
     hμ_inj (by grind)
   refine ⟨a, ⟨invFun μ ∘ c.val, continuous_bot.comp hc_cont, fun g h ↦ ?_⟩, ha, fun b hb g ↦ ?_⟩
   · -- The cocycle condition for the trivial action on `ℤ/n` says that `f` is a homomorphism.
-    simp_all
+    simpa only [comp_apply, Representation.trivial_apply] using h_log_mul g h
   · -- Another root `b` differs from `a` by a root of unity, so it has the same coboundary.
     have h_diff : unitsRep g (a - b) = a - b := h_fix g _ (by simp [smul_sub, ha, hb])
     grind
@@ -612,10 +612,10 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   -- `D` kills the constant left side of `ha`, so `D ∘ a` is a 1-cocycle, hence a coboundary.
   have Da_cocycle (g l : Γ) : D (a (g * l)) = D (a g) + N.ρ g (D (a l)) := by
     funext q
-    have hD_ha : D (fun _ ↦ z.val (g, l)) q = D (N.ρ g (a l) - a (g * l) + a g) q := by simp_all
+    have hD_ha : D (fun _ ↦ z.val (g, l)) q = D (N.ρ g (a l) - a (g * l) + a g) q := by rw [ha g l]
     linear_combination (norm :=
       (simp [N, D, smul_eq, mul_assoc, sub_eq_zero]
-       grind)) hD_ha
+       abel)) hD_ha
   -- Hilbert 90 for `U`, with Shapiro's lemma.
   obtain ⟨ε, hε : ∀ g : Γ, D (a g) = N.ρ g ε - ε⟩ :=
     hilbert90_funModule (K := K) U ⟨D ∘ a, by fun_prop, Da_cocycle⟩
@@ -647,7 +647,7 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   have ha_γ : z.val (g, l) = N.ρ g (a l) γ - a (g * l) γ + a g γ := congrFun (ha g l) γ
   linear_combination (norm :=
     (simp [N, c, characterCarry, χ_eq, sub_eq_zero]
-     grind)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
+     abel)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
 
 include K in
 /-- A symbol that vanishes is a norm. Let `Γ` be the profinite Galois group of the extension `Ω/K`
@@ -690,7 +690,7 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
     -- `ha g l` and the carry cocycle at `(g, l, l⁻¹ • g⁻¹ • q)`
     linear_combination (norm :=
       (simp [z, N, h_q, hw_fixed, mul_smul, sub_smul]
-       grind)) -ha g l - carry_cocycle g l (l⁻¹ • g⁻¹ • q) • w.val
+       abel)) -ha g l - carry_cocycle g l (l⁻¹ • g⁻¹ • q) • w.val
   obtain ⟨η, hη : ∀ g : Γ, z g = N.ρ g η - η⟩ :=
     hilbert90_funModule (K := K) U ⟨z, by fun_prop, z_cocycle⟩
   -- The point mass at the identity has sum `w`. Subtracting `D η` makes it invariant,
@@ -698,12 +698,12 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
   let δ : Γ ⧸ U.toSubgroup → M := Pi.single 1 w.val
   have h_invariant : δ - D η ∈ N.H0 := by
     refine fun g ↦ funext fun q ↦ ?_
-    have hD_hη : D (z g) q = D (N.ρ g η - η) q := by simp_all
+    have hD_hη : D (z g) q = D (N.ρ g η - η) q := by rw [hη g]
     -- The difference of the carry in `z g` gives exactly the two translated point masses.
     linear_combination (norm :=
       (simp [z, N, D, c, δ, Pi.single_apply, smul_eq, mul_assoc, apply_ite (M.ρ g),
         hw_fixed, sub_smul]
-       grind)) hD_hη - (carry_step g (g⁻¹ • q)) • w.val
+       abel)) hD_hη - (carry_step g (g⁻¹ • q)) • w.val
   obtain ⟨y, hy⟩ : ∃ y : ↥(M.restrictTo U.toSubgroup).H0,
       (fun q : Γ ⧸ U.toSubgroup ↦ M.ρ q.out y) = δ - D η :=
     shapiro_H0 U ⟨_, h_invariant⟩
@@ -740,7 +740,7 @@ lemma QZChar.cyclicClass_spec (χ : ↥(QZChar Γ)) :
     have h_zero : QZChar.comap (subgroupIncl U) χ = 0 :=
       Subtype.ext (funext fun u : U.toSubgroup ↦ u.property)
     rw [cyclicClass_corestrictH0 U χ y hy 0, smul_zero]
-    simp_all
+    rw [h_zero, map_zero, map_zero, AddMonoidHom.zero_apply]
 
 variable [IsAlgClosed Ω] [Module.Finite K L] [Algebra.IsSeparable K L]
 

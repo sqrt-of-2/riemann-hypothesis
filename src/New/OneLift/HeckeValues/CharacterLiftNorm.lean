@@ -465,7 +465,7 @@ private lemma petersson_constThetaLift_self [WeilData E] (h_rank : 2 < Fintype.c
           fockInner v (realPairWeil O.detExp (fun τ ↦ -(X.rowLength τ : ℤ)) (x, 1) v) *
             O.W.petersson (fun _ ↦ 1) fun g : G E O.signs ↦
               rallisSeries (card n) O.charV X.places.conjClosureᶜ (fun _ ↦ 1) (g * (x, 1)) :=
-    (X.isSharp_blockDatum.petersson_lift_eq_integral (by simp_all) O.charW O.detExp v h_one h_one
+    (X.isSharp_blockDatum.petersson_lift_eq_integral (by simpa) O.charW O.detExp v h_one h_one
       fun _ _ _ ↦ rfl).right
   -- Translations fix `1`, so its series is the constant `σ`; the real points fix `v`.
   have h_series (x : GInf E O.signs) : O.W.petersson (fun _ ↦ 1) (fun g : G E O.signs ↦
@@ -546,7 +546,7 @@ lemma LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card 
       eulerProd (K := E) placeSign k *
         ∏ w ∈ S, (1 - placeSign w * (w.q : ℂ) ^ (-((k : ℝ) : ℂ))) := by
     obtain ⟨-, -, h_eq⟩ := eulerProd_erase norm_placeSign_le S
-    simp_all
+    exact h_eq k (mod_cast hk)
   rw [← hS_eq, h_erase, prod_map, prod_sum_type, ← prod_mul_distrib]
   refine congrArg _ (Finset.prod_congr rfl fun i _ ↦ ?_)
   simp [cpow_neg, placeSign_factor_mul (X.apart.star_ne i i), ← pow_mul', h_rank]
@@ -592,7 +592,7 @@ lemma LValueData.inner_trivialLift_self_eq_L [WeilData E]
   rw [X.trivialLift_eq_smul_thetaLift, inner_smul_left, inner_smul_right, map_natCast,
     X.inner_thetaLift_constForm_self (by lia), h_euler, h_index,
     ← X.blockMeanSquare_mul_relIndex_mul_prod_eq_pow, Set.top_eq_univ, Set.top_eq_univ]
-  grind
+  field_simp
 
 end New
 

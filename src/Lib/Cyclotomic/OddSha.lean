@@ -214,11 +214,11 @@ lemma exists_detecting_points_cocycles :
   obtain ⟨k, hk⟩ : ∃ k : ℕ, l ^ k • z = 0 :=
     ⟨n, funext₂ fun g i ↦ nsmul_quot_eq_zero dvd_rfl (z g i)⟩
   induction k generalizing z with
-  | zero => grind
+  | zero => simpa using hk
   | succ k ih =>
     -- `M • z` is killed by `l ^ k` and vanishes at the points, so it is `0`
     have h_eq : l ^ k * M = N * l * l ^ (k + 1) := by ring
-    have h_kill : l ^ k • M • z = 0 := by grind
+    have h_kill : l ^ k • M • z = 0 := by rw [smul_smul, h_eq, mul_smul, hk, smul_zero]
     have hMz : M • z = 0 := ih _ (nsmul_mem hz M) (fun g hg ↦ by simp [h_zero g hg]) h_kill
     obtain ⟨h_coc, h_unr, -, h_lc⟩ := mem_selmerModule_iff.mp hz
     -- on `G_K` the twist acts trivially on elements killed by `M`
@@ -254,7 +254,7 @@ lemma exists_detecting_points_cocycles :
     have hz_c : z c = 0 := h_zero c (by simp [c])
     calc z g = z (r x * c) := congrArg z (div_mul_cancel g c).symm
       _ = z (r x) + z c := h_add x c
-      _ = 0 := by simp_all
+      _ = 0 := by rw [hz_x, hz_c, add_zero]
 
 open Matrix.Module in
 /-- Few points in the kernel of the cyclotomic character detect. Let `E ⊆ ℚ(μ_N)` be a number
@@ -358,7 +358,7 @@ private lemma four_mul_totient_smul_eq_zero_of_sum_eq {E : Type} [Field E] [Numb
     (4 * φ N) • x = 0 := by
   ext g u
   -- Compare `g` with `c = conjGal g`: `φ(N) (x c - x g) = φ(N) (x g - x c)`, and `x c = -x g`.
-  have hx_sum : x g () + x (conjGal g) () = 0 := by simp_all
+  have hx_sum : x g () + x (conjGal g) () = 0 := by rw [hx_odd g, Pi.neg_apply, add_neg_cancel]
   have h_even_sum : ∑ ψ : Ψ, z ψ (ι (conjGal g)) = ∑ ψ : Ψ, z ψ (ι g) :=
     Fintype.sum_congr _ _ fun ψ ↦ h_even ψ g
   rw [h_sum, h_sum, conjGal_conjGal] at h_even_sum
@@ -438,7 +438,7 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
   have h_lift_comm (u g : Gal(Ω/ℚ)) : ∃ w : Gal(Ω/E), ι w = conj u (conj cmConj g * g⁻¹) := by
     have h_mem : conj u (conj cmConj g * g⁻¹) ∈ cycloGalGroup N := by
       simp [mul_left_comm, mul_assoc]
-    simp_all
+    exact h_lift _ h_mem
   choose b hb using h_lift_comm
   refine ⟨σ, b, fun x hx ↦ ?_⟩
   obtain ⟨h_above, h_minus, h_selmer⟩ := mem_shaOdd.mp hx
@@ -576,7 +576,7 @@ lemma New.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Fie
   refine length_shaOdd_le_addVal_pow h_kill (fun g : s ↦ (g : Gal(Ω/E))) h_card_le
     fun z hz h_van ↦ ?_
   obtain ⟨-, -, h_selmer⟩ := mem_shaOdd.mp hz
-  grind
+  exact h_detect z h_selmer fun g hg ↦ h_van ⟨g, hg⟩
 
 /-- Let `E ⊆ ℚ(μ_N)` be a CM field, `e ≠ 0`, `N + e + 3 ≤ y`, and `l` a prime with `y ^ 2 < l`; let
 `O`, the integers of a finite extension of `ℚ_l`, have enough roots of unity for the characters mod

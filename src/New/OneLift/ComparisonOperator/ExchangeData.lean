@@ -97,7 +97,7 @@ lemma New.Rows.span_piM {P : Parameters} (D : Data P) :
     mem_prod_finPlace_iff D.isConjApart_chosenPlace.injective]
   simp only [h_places, Set.forall_mem_range]
   -- The image of `x` reduces to `0` at a place exactly if the place contains `x`.
-  simp
+  exact forall_congr' fun i ↦ by simp
 
 /-! ## The trivial modulus, the carrier φ° and the coefficients 𝖺 -/
 
@@ -288,8 +288,8 @@ lemma carrierChar_hasWeight :
     D.chiZero_hasWeight.mul (hasWeight_upsilonU1_zpow upsilonExp)
   -- the weights agree because `κ_j = κ_0 + j Δ`
   have liftWeight_eq (σ : D.Φ) : (D.liftWeight j σ : ℤ) = D.liftWeight 0 σ + j * D.gap := by grind
-  simpa [liftWeight_eq, upsilonExp, Pi.add_def, ← sub_sub, neg_add_eq_sub, sub_right_comm] using
-    h_mul
+  simpa only [liftWeight_eq, upsilonExp, Pi.add_def, one_mul, ← sub_sub, neg_add_eq_sub,
+    sub_right_comm] using h_mul
 
 /-- The character ν″ = μ_j⁰ϑ·υ^{j + ⌊(t+k−1)/2⌋} of [U(1)], with μ_j⁰ϑ = `New.Data.liftChar` the
 character of the j-th lift. -/
@@ -826,7 +826,7 @@ theorem New.Rows.exists_int_weylRep_invariant_fockPoly_eq_smul_monomial {P : Par
   -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
   -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
   let ι (c : D.Φ × n × Unit) : (Σ _ : D.Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
-  have hι : Injective ι := fun c c' h ↦ by grind
+  have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
   let δ : (Σ _ : D.Φ, n) × ℕ →₀ ℕ := (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain ι
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : D.Φ, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=

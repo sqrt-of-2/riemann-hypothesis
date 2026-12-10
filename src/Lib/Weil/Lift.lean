@@ -254,7 +254,7 @@ theorem isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r] [De
       ∀ c : {c : r // s c = η}, f c = o c := exists_equiv_fin_eq_card_filter_lt hl ho η
   choose u hu hu_neg using h_number_rows
   choose f hf using h_number_cols
-  have hu_rev (a : n) (η : ℤˣ) : u (-η) a = (u η a).rev := Fin.ext (by grind)
+  have hu_rev (a : n) (η : ℤˣ) : u (-η) a = (u η a).rev := Fin.ext (by rw [← hu, hu_neg])
   -- Row `i` and column `i` of a layer of sign `η` are those at place `i` in the two orders. Place
   -- `i < p` exists among the columns of sign `η` by `hk_cols`, as `k η p ≠ 0` for a layer.
   have h_place (t : Σ η : ℤˣ, Σ p : Fin (card n), Fin (k η p)) (i : Fin t.2.1) : ∃ (a : n) (c : r),
@@ -263,7 +263,7 @@ theorem isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r] [De
     have hp : p ≤ card {c : r // s c = η} := not_lt.1 fun h ↦ copy.pos.ne' (hk_cols η p h p.is_lt)
     refine ⟨(u η).symm ⟨i, i.is_lt.trans p.is_lt⟩, (f η).symm ⟨i, i.is_lt.trans_le hp⟩,
       fun b ↦ by rw [symm_apply_eq, Fin.ext_iff, eq_comm], fun d ↦ ?_⟩
-    simp [Subtype.coe_eq_iff, symm_apply_eq, Fin.ext_iff, hf, eq_comm (a := o d)]
+    simp only [Subtype.coe_eq_iff, symm_apply_eq, Fin.ext_iff, hf, exists_prop, eq_comm (a := o d)]
   choose ρ κ hρ hκ using h_place
   have h_rows := isLayering_staircase_rows hk_fit hν hu hu_rev hρ fun t i ↦ ((hκ t i _).1 rfl).1
   refine h_rows.isJointHighest_of_eq_prod_det (isLayering_staircase_cols ho hκ) ?_
@@ -642,7 +642,7 @@ theorem integral_mul_lift_eq_lift_piTensor
   have h_target : S.lift Θ (V.integrated (piTensor v) f) y g =
       L g (V.integrated (piTensor fun w ↦ p w (v w)) f) := by
     rw [← hL, lift_piTensor_integratedRep hp hΦ hΩ_left Θ hΘ hy]
-  grind
+  simpa only [h_translate, h_target] using h_mean
 
 omit [WeilData E] [Nonempty n'] in
 /-- Let `s`, `t` be the signs of two real unitary groups over the infinite places of `E`. At each
@@ -912,7 +912,7 @@ lemma IsEdge.isForm_star_lift_swap [WeilData E] {γ γ' : NumberField.InfinitePl
   have h_conj : S.IsForm (star (star e))
       (star (lift (pairThetaKer S T a b).swap (integrated (S.hom T) Φ f) (star y'.val))) :=
     (h_swap (conjForm rfl y')).right.conj
-  simp_all
+  rwa [star_star] at h_conj
 
 open MvPolynomial NumberField CompactlySupported in
 /-- Let Φ be an edge e → e' for the real Weil representation of weights γ, γ'; that is, Φ is a half
@@ -972,7 +972,7 @@ lemma IsEdge.exists_petersson_lift_eq_mul [WeilData E] {γ γ' : InfinitePlace E
       S.petersson (star y.val) (lift K.swap χ (star y'.val)) = T.petersson y' (lift K χ y) := by
     simpa only [petersson, starRingEnd_apply, Pi.star_apply, star_star] using
       (K.integral_mul_lift_eq_integral_mul_lift_swap hy (star_mem_rapidFunctions hy')).symm
-  simp_all
+  exact ⟨h_lift, by rw [h_transpose, h_transpose, h_lift]⟩
 
 namespace IsArrow
 

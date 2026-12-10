@@ -336,7 +336,7 @@ lemma exists_upIntegrand_bound :
   have h_le : ∃ (B N : ℕ) (C : ℝ), ∀ w g h, fockMoment N w ≠ ⊤ →
       ‖K w g h‖ ≤ C * (fockMoment N w).toReal * (U₁.sum U₂).height g ^ B := by
     simpa only [pow_zero, mul_one] using pairTheta_modDatum_decay_of_rightInv (U₁.sum U₂) A γ b
-      (Ψ := Pi.single x 1) h𝔪 (by grind) 0
+      (Ψ := Pi.single x 1) h𝔪 (by simpa using hx) 0
   exact exists_integrable_kernel_bound hf₁ hf₂ ν₀ (K := K) h_le fun w ↦ by fun_prop
 
 /-- Let `𝔪` have at least one prime divisor (`𝔪.places` nonempty), and let `x` be a matrix modulo
@@ -390,7 +390,7 @@ lemma integrable_downIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ 
   have h_le : ∃ (B N : ℕ) (C : ℝ), ∀ v g h, fockMoment N v ≠ ⊤ →
       ‖K v g h‖ ≤ C * (fockMoment N v).toReal * (U₁.sum U₂).height g ^ B := by
     simpa only [pow_zero, mul_one] using pairTheta_modDatum_decay A' (U₁.sum U₂) b γ
-      (Ψ := Pi.single y 1) h𝔪 (by grind) 0
+      (Ψ := Pi.single y 1) h𝔪 (by simpa using hy) 0
   obtain ⟨N, D, h_bound⟩ :=
     exists_integrable_kernel_bound (A := A') hf₁ hf₂ ν₀ (K := K) h_le fun v ↦ by fun_prop
   exact (h_bound w (hw N)).left
@@ -607,7 +607,7 @@ lemma formLift_comp_eq_smul {X₁ X₂ : Type*} [NormedAddCommGroup X₁] [Norme
   have h_second := h₂.formRep_formLift_of_eq_smul hω₂ (formLift K₁ e₁ e φ₁ f)
   simp only [map_one, one_apply_eq_self] at h_first h_second
   rw [h_first, map_smul, smul_smul, hc] at h_second
-  simp_all
+  exact h_second
 
 /-- Let `U₁`, `U₂`, `A` be hermitian spaces, `I` a set and, for `i` in `I`, let `(a₁ i, b₁ i)`,
 `(a₂ i, b₂ i)` be the characters of `[U(1)]` on the pairs `(U₁, A)`, `(U₂, A)`. Let these pairs be
@@ -715,7 +715,7 @@ lemma integral_integral_sum_downIntegrand (h₁ : IsPairEdge b₁' a₁' (star e
 
 lemma ne_zero_of_norm_sq_eq {c : ℂ} {r : ℝ} (h : ‖c‖ ^ 2 = r) (hr : r ≠ 0) : c ≠ 0 := by
   rintro rfl
-  simp_all
+  exact hr (by simpa using h.symm)
 
 variable (e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂') in
 /-- A family of squares with the same real data. The corners are spaces `U₁`, `U₂`, `A`, `A'` with
@@ -923,7 +923,7 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul :
       (spaceChar_mul_spaceChar_eq_iff h_card h_even).1 (hb₂ i)]
   have h𝔪 (i : I) : Nonempty (𝔪 i).places := by
     obtain ⟨h_places, -⟩ := h_tame i
-    simp_all
+    exact h_places
   -- One character `ν₀` relates both pairs: `b₂ * ν₀ = b₁` on `A` and `b₁' * ν₀ = b₂'` on `A'`.
   let ν₀ (i : I) : AutChar E := b₁ i / b₂ i
   have hν₀ (i : I) : b₂ i * ν₀ i = b₁ i := mul_div_cancel (b₂ i) (b₁ i)
@@ -1113,9 +1113,9 @@ lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
       right_mul := fun g y ↦ ?_
       sum_eq_of_areMatched := fun Ψ Ψ' hΨ ↦ ?_ }⟩
   · have h_map : Θ i (g.val * x) = χ i g.val.det • Θ i x := h_left i g x
-    simp_all
+    rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
   · have h_map : Θ' i (y * g.val) = χ i g.val.det • Θ' i y := h_right i g y
-    simp_all
+    rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
   · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := h_part Ψ Ψ' hΨ
     simpa using congrArg (fun L ↦ l (L f)) h_map
 

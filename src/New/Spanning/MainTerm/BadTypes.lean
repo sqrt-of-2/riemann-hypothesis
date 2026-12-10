@@ -44,7 +44,7 @@ private lemma New.isAllowedPolynomial_iff {k : Type*} [Field k] {M r : ℕ} {c :
     IsAllowedPolynomial M r c ↔ c.natDegree = r ∧ TauCeti.SecondMoment.IsAllowedLabel M c := by
   simp only [IsAllowedPolynomial, IsLabel, TauCeti.SecondMoment.isAllowedLabel_iff,
     TauCeti.SecondMoment.isLabel_iff]
-  grind
+  tauto
 
 /-- Over a finite field, a primitive polynomial already has the label properties
 of monicity, squarefreeness and nonzero constant coefficient. -/

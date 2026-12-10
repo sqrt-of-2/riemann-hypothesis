@@ -81,7 +81,7 @@ lemma finite_boundedNonzeroIntegers : S.boundedNonzeroIntegers.Finite := by
   rintro δ ⟨-, h_int, h_le⟩
   refine ⟨h_int, fun φ ↦ Real.le_sqrt_of_sq_le ?_⟩
   rw [← InfinitePlace.apply, ← mk_Φ (InfinitePlace.mk φ), InfinitePlace.apply]
-  simp_all
+  exact h_le _
 
 /-- There are finitely many quotients of two elements of `boundedNonzeroIntegers`. -/
 lemma finite_quotient_boundedNonzeroIntegers :
@@ -137,7 +137,7 @@ theorem exists_places_integralOff (T₀ : Finset Eˣ) :
     refine frequently_atTop.2 fun T ↦ ⟨T ∪ T.image star, Finset.subset_union_left, ⟨?_⟩⟩
     intro w hw
     rcases Finset.mem_union.1 hw with hw | hw
-    · simp_all
+    · exact Finset.mem_union_right _ (Finset.mem_image_of_mem star hw)
     · obtain ⟨v, hv, rfl⟩ := Finset.mem_image.1 hw
       simp_all
   -- The other conditions ask finitely many adeles to be integral off `T`.
@@ -210,8 +210,8 @@ theorem exists_isIntegralOff_toPlaces_eq (y : U (S.latticeMiddle (LocProd T)).sp
     have h_right (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (LocProd T)) :
         φ (M * J.map (evalPlaces T)) = φ M * J := by
       ext i j : 1
-      simp [hφ, Matrix.mul_apply, mul_comm (M _ _), mul_comm (adeleOfLocal T _),
-        adeleOfLocal_evalPlaces_mul]
+      simp only [hφ, Matrix.mul_apply, _root_.map_sum, Matrix.map_apply, mul_comm (M _ _),
+        mul_comm (adeleOfLocal T _), adeleOfLocal_evalPlaces_mul]
     have h_star (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (LocProd T)) : φ Mᴴ = (φ M)ᴴ := by
       ext i j : 1
       simp only [hφ, conjTranspose_apply, adeleOfLocal_star]
@@ -264,12 +264,12 @@ theorem mem_unitaryLevel_iff {u : (𝔸f E)ˣ} (hu : u⁻¹.val ∈ integralOff 
     simp [unitaryLevel, mem_intGL, IsIntMatrix, mem_Ô_iff T, Units.smul_def, forall_and,
       Matrix.one_apply, Subgroup.copy, h_entry, h_inv_entry, -Sum.forall, -coe_units_inv]
     -- The two sides are now the same conditions on entries, in another order.
-    grind
+    tauto
   -- Off `T` the congruence modulo `u` follows from integrality, as `u⁻¹` is integral there.
   have h_cong (hx : S.IsIntegralOff T x) :
       IsIntMatrix (integralOff T) (u⁻¹.val • (x.val.val - 1)) :=
     (hx.isIntMatrix.sub .one).smul hu
-  simp_all
+  rw [h_split, and_iff_left_of_imp h_cong]
 
 /-- A finite adelic point `x` lies in the group `K` of integral points if and only if it is integral
 off `T` and its projection to `T` is integral. -/
@@ -299,7 +299,7 @@ lemma exists_isAddHaarMeasure_skewAdjoint [WeilData E] [T.StarStable] {i τ : Lo
   let B : Set (skewAdjoint (LocProd T)) := {b : skewAdjoint (LocProd T) | b.val ∈ O}
   let ν : Measure (skewAdjoint (LocProd T)) :=
     addHaarMeasure ⟨⟨B, isCompact_O.preimage_val isClosed_skewAdjoint⟩, 0,
-      isOpen_O.preimage_val.interior_eq.ge (by simp)⟩
+      isOpen_O.preimage_val.interior_eq.ge (by simp [O.zero_mem])⟩
   have hν : ν B = 1 := addHaarMeasure_self
   let π : skewAdjoint (LocProd T) × skewAdjoint (LocProd T) →+ LocProd T :=
     .mk' (fun p ↦ τ * i * p.1.val + p.2.val) fun p q ↦ by simp [mul_add, add_add_add_comm]
@@ -307,7 +307,7 @@ lemma exists_isAddHaarMeasure_skewAdjoint [WeilData E] [T.StarStable] {i τ : Lo
     refine fun x ↦ ⟨(skewPart (-i * x), skewPart (star τ * x)), ?_, by simp⟩
     change τ * i * (-i * x - star (-i * x)) + (star τ * x - star (star τ * x)) = x
     simp only [star_mul', star_neg, star_star, h_skew]
-    grind
+    linear_combination τ * (x + star x) * h_sq + x * h_tr
   have h_pre : π ⁻¹' (O : Subring (LocProd T)) = B ×ˢ B := by
     ext ⟨a, b⟩
     let x : LocProd T := τ * i * a + b
@@ -316,7 +316,7 @@ lemma exists_isAddHaarMeasure_skewAdjoint [WeilData E] [T.StarStable] {i τ : Lo
     -- The trace of `x = π (a, b)` gives back `a`, so `x ∈ O` forces `a ∈ O`, then `b ∈ O`.
     have h_trace : a = -i * (x + star x) := by
       simp only [x, star_add, star_mul', h_skew, skewAdjoint.star_val_eq]
-      grind
+      linear_combination -(τ + star τ) * a.val * h_sq - a.val * h_tr
     have ha : a.val ∈ O :=
       mem_of_eq_of_mem h_trace (mul_mem (neg_mem hi) (add_mem hx (IsStarStable.star_mem hx)))
     exact ⟨ha, (add_mem_cancel_left (mul_mem (mul_mem hτ hi) ha)).1 hx⟩
@@ -406,7 +406,7 @@ lemma ofReal_genIndex_le_enorm_prod_sq (x : LocProd T) :
       rw [genIndex_eq_inv_prod_norm, Finset.prod_inv_distrib]
     _ ≤ ENNReal.ofReal (∏ w : T, (1 + √(‖x w‖⁻¹ - 1)) ^ 2) := by
       gcongr with w
-      simp_all
+      exact h_real _
     _ ≤ ‖∏ w : T, (1 + √(‖x w‖⁻¹ - 1)) ^ 2‖ₑ := Real.ofReal_le_eNorm _
     _ = _ := by rw [Finset.prod_pow, eNorm_pow]
 

@@ -358,7 +358,7 @@ lemma dualIndex_lt_dualIndex_mul_of_det_inv_notMem {T : Matrix p p E} {γ r : Ma
   rw [dualIndex, dualIndex, hC_mul]
   generalize siegelBracket T γ = C at hγ hunit ⊢
   obtain ⟨⟨hrH_unit, hC_unit⟩, hr_unit⟩ : (IsUnit rᴴ.det ∧ IsUnit C.det) ∧ IsUnit r.det := by
-    simp_all
+    simpa only [det_mul, IsUnit.mul_iff] using hunit
   have h_inv : (rᴴ * C * r)⁻¹.det = Ring.inverse r.det * (C⁻¹.det * Ring.inverse rᴴ.det) := by
     simp [det_nonsing_inv, Ring.mul_inverse_rev]
   have h_det : C⁻¹.det = (rᴴ * r).det * (rᴴ * C * r)⁻¹.det := by
@@ -644,7 +644,7 @@ omit [WeilData E] in
 lemma actsOnFrame (hD : D.kAdelic = A.iAdelic * B.kAdelic) : D.ActsOnFrame P.blockPoint P.γ := by
   have h_blocks : A.ActsOnFrame P.blockPoint P.lineScalar ∧ D.ActsOnFrame P.blockPoint P.γ := by
     simpa [comp_kAdelic, fromCols_ext_iff, fromCols_mul_fromBlocks, ← hD] using P.actsOnFrame_comp
-  simp_all
+  exact h_blocks.2
 
 omit [WeilData E] in
 /-- Invertibility of the frame transformation determinant. Under the adelic factorisation
@@ -754,7 +754,7 @@ lemma isIntMatrix_of_shiftedMean_ne_zero (hK : HasLevel f (stdLevel E n ⊓ supp
     dualIndex_lt_of_actsOnFrame hκ h_frame h_flag (P.isUnit_det hD)
       (isUnit_det_siegelBracket hT (P.isUnit_det hD)) (Q.isIntMatrix_siegelBracket hK hf hD hQ)
       fun h_neg ↦ h_not (by simpa using h_neg.neg)
-  grind
+  exact (h_min Q hQ).not_gt h_lt
 
 /-- Periods. Let `A` split a hyperbolic plane off the hermitian space `W`, let `B` split the
 complement `W₀` along an isotropic frame, and let the isotropic frame of `D` be the image in `W` of

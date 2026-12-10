@@ -98,7 +98,7 @@ lemma eq_zero_of_heckePolyOp_eq_zero {F : G E t → ℂ} {w : FinPlace E} {X : �
     calc _ = ∏ j ∈ range (card m), (1 + w.q ^ j * ‖X‖) := by
           simpa [← Complex.ofReal_inj, heckePolyCoeff, card_ResField] using
             q_binomial_submodule m (ResField w) ⊤ (-‖X‖)
-      _ ≤ exp (∑ j ∈ range (card m), w.q ^ j * ‖X‖) := prod_one_add_le_exp_sum _ (by simp)
+      _ ≤ exp (∑ j ∈ range (card m), w.q ^ j * ‖X‖) := prod_one_add_le_exp_sum _ (by bound)
       _ ≤ exp (1 / 2) := by grw [← sum_mul, h_geom, h_half]
       _ < 2 := (lt_log_iff_exp_lt two_pos).1 (by linarith [log_two_gt_d9])
   -- Isolate the term `U = ⊥` of the relation at `g / cosetRep ⊥`.
@@ -340,7 +340,7 @@ lemma exists_norm_theta_sub_zeroTerm_le (D : W'.Splitting W Unit) (χ : AutChar 
   obtain ⟨d, hd⟩ := h_basis h
   have h_pair (h_high : 2 < W'.height g) : IsShortPair g' h ℓ Ψ d.val D.k c
       (2 / W'.height g) (c * (2 / W'.height g)) :=
-    { short_target := by simp_all
+    { short_target := by simpa [h_height] using hd
       short_source := h_frame h_high
       mul_le := le_rfl
       isotropic := .inr D.gram_kk

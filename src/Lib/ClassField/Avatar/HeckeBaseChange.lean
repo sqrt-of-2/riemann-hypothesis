@@ -174,7 +174,7 @@ theorem L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν
       fun v : FinPlace E ↦ Complex.log (1 + -(c v * (v.q : ℂ) ^ (-s : ℂ)))
   unfold AutChar.L eulerProd
   simp only [h_coeff, h_sum]
-  grind
+  rfl
 
 include hψ_w hψ_star
 
@@ -444,7 +444,7 @@ lemma Variety.exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHecke
     ext
     rw [← map_pow, coeff_mul_C]
     simp +contextual [coeff_heckePoly, c, apply_ite, pow_sub₀, field]
-  · simp_all
+  · simpa [θ_val] using μ_frob s hs
 
 end HeckeTwist
 

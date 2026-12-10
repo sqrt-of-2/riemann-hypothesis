@@ -228,7 +228,7 @@ include hW_open hW_pos
 /-- Let `W` be an open subgroup of the finite ideles (`hW_open`) containing the principal ideles of
 the totally positive elements (`hW_pos`), and `f` a character of the quotient by `W`, written
 additively (so `f = 0` is the trivial character). The mean of `f` at the uniformiser ideles
-(`TauCeti.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
+(`New.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
 otherwise, for some natural number `m`. -/
 lemma New.exists_hasPrimeDensity_addChar_uniformizer (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
     ∃ m : ℕ,

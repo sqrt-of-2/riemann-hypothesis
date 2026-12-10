@@ -451,7 +451,7 @@ lemma smul_schrodingerOp_mem_standardData {ε : n → ℤˣ}
     A q
       (absNorm (span {(N : 𝓞 (P.E s))}) ^ card n) False 0
       (V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (intVacuum V)) :=
-    isAdmissibleCombination_schrodingerOp V 𝔪 (by grind) hΨ nofun (by simp [intVacuum])
+    isAdmissibleCombination_schrodingerOp V 𝔪 (by simpa using hNq) hΨ nofun (by simp [intVacuum])
   -- A place above `l` does not divide `q`, so these translates are standard data for `N`.
   have h_translate : ∀ y ∈ A, V.finHeisenbergOp y (intVacuum V) ∈ standardData (p := l) V N := by
     refine fun y hy ↦ Submodule.subset_span ⟨y, ?_, rfl⟩
@@ -570,7 +570,7 @@ lemma isAdmissibleCombination_vacuumDatum_indicator (y₀ : Matrix n' n 𝔪.Res
   -- Only the vector of the entries of `y₀` contributes to the sum.
   have h_other (x : n' × n → 𝔪.ResidueRing) (hx : x ≠ matrixToVec y₀) : vecToMatrix x ≠ y₀ := by
     rintro rfl
-    simp_all
+    exact hx (matrixToVec_vecToMatrix x).symm
   rw [sum_eq_single (matrixToVec y₀) fun x hx ↦ by simp [h_other x hx]]
   simp [vecToMatrix_matrixToVec]
 

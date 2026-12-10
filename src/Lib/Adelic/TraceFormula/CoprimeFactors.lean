@@ -167,7 +167,7 @@ lemma semiconjBy_radicalHom_sub (hε : IsIdempotentElem ε) {e : Matrix n n k}
     SemiconjBy (radicalHom hε (ofAdd (ε - e))).val ε e := by
   have h_mem : ε - e ∈ upperBlocks ε := mem_upperBlocks_iff.mpr
     ⟨by rw [mul_sub, hε.eq, h_range], by rw [sub_mul, hε.eq, h_fix, sub_self]⟩
-  have h_idem : e * e = e := by grind
+  have h_idem : e * e = e := by rw [← h_range, mul_assoc, ← mul_assoc e, h_fix, ← mul_assoc, hε.eq]
   rw [SemiconjBy, coe_radicalHom_mul_idempotent, coe_radicalHom_of_mem hε h_mem, mul_add, mul_sub,
     h_fix,
     h_idem, mul_one, add_sub_cancel]
@@ -343,7 +343,7 @@ lemma exists_finset_card_eq_natDegree (hA : ¬IsUnit A) (hB : ¬IsUnit B) (hy : 
   have h_sum : A.natDegree + B.natDegree = (Finset.univ : Finset n).card := by
     rw [← natDegree_mul hA_ne hB_ne, ← hy, charpoly_natDegree_eq_dim, Finset.card_univ]
   obtain ⟨T, -, hT⟩ := Finset.exists_subset_card_eq (Nat.le.intro h_sum)
-  grind
+  exact ⟨T, by grind, by grind, hT⟩
 
 end Projector
 
@@ -543,7 +543,7 @@ lemma exists_testFunction_eq_indicator {ε : Matrix n n (LocField w)} (hε : IsI
   rw [hΨ]
   by_cases h_zero : φ.val (ofSplitPlace hw g * y * (ofSplitPlace hw g)⁻¹) = 0
   · rw [h_zero, mul_zero, Set.indicator_apply_eq_zero.2]
-    simp_all
+    exact fun _ ↦ h_zero
   by_cases hg : g ∈ iwasawaSet hε (LocInt w).toSubring
   · obtain ⟨k, hk, r, hr, rfl⟩ := hg
     set x : Gf E n := ofSplitPlace hw r * y * (ofSplitPlace hw r)⁻¹ with hx
@@ -774,7 +774,7 @@ theorem eq_zero_of_coprime_factors (hAB : IsCoprime A B) (hA : ¬IsUnit A) (hB :
     hI.eq_zero_of_isImage h_slice (isOpen_localIntGL w) (isCompact_localIntGL w) Measure.haar
       h_integral h_image
   rw [map_smul, hI.map_compactMean] at h_zero
-  simp_all
+  simpa [h_vol] using h_zero
 
 end Place
 

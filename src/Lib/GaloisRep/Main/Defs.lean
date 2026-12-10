@@ -271,7 +271,7 @@ def mostFrobenii : Filter (FrobeniusDatum E) where
     obtain ⟨O', hO'O, hO', hO'_ne, hY_ev⟩ := hY O hO hO_ne
     refine ⟨O', hO'O.trans hOV, hO', hO'_ne, ?_⟩
     filter_upwards [hX_ev, hY_ev] with w hwX hwY A s hp hA hs hsO'
-    grind
+    exact ⟨hwX A s hp hA hs (hO'O hsO'), hwY A s hp hA hs hsO'⟩
 
 /-- The filter of most Frobenii tending to `g`: `New.mostFrobenii` on data `(w, A, s)`, refined by
 the condition that `s` lies near `g`. -/

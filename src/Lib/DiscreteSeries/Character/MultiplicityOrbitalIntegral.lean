@@ -130,7 +130,7 @@ lemma mean_coefficient_lowering (hν : IsKDominant ε (-l) ν)
   -- Extend `j ↦ φ (rightRegularL2 j (ι y))` from `K` to a function `Φ` analytic at `1`, and
   -- differentiate it in two ways.
   have h_mem : Matrix.single c a 1 ∈ blockDiagAlg ε := mem_blockDiagAlg.2 fun i j hij ↦
-    single_apply_of_ne (h := fun ⟨hi, hj⟩ ↦ hij (by simp_all)) ..
+    single_apply_of_ne (h := fun ⟨hi, hj⟩ ↦ hij (by rw [← hi, ← hj, hε])) ..
   let Φ (g : Matrix n n ℂ) : ℂ :=
     ∫ k : maxCompactU ε, weightMinors ν (g * k⁻¹) * y.val.val (x * k) ∂haarK ε
   have Φ_an : AnalyticAt ℂ Φ 1 := IsAnalyticFamily.analyticAt_integral _
@@ -154,9 +154,9 @@ lemma mean_coefficient_lowering (hν : IsKDominant ε (-l) ν)
     simp +contextual [Φ, hν.weightMinors_oppBorel_mul hg.neg.injective,
       GeneralLinearGroup.det_ne_zero, mul_assoc, integral_const_mul]
   have h_tri : fderiv ℂ Φ 1 (Matrix.single c a 1) = (if c = a then (ν c : ℂ) else 0) * Φ 1 :=
-    fderiv_eq_of_borel_equivariant ε hΦ (o := -l) (by simp_all) hε.symm id h_equivariant fun _ ↦ rfl
+    fderiv_eq_of_borel_equivariant ε hΦ (o := -l) (by simpa) hε.symm id h_equivariant fun _ ↦ rfl
   have Φ_one : φ (hg.toL2 y) = Φ 1 := by simpa using Φ_K 1
-  simp_all
+  rw [← h_lie, h_tri, Φ_one]
 
 /-- Let `l = 2λ` have a large gap and let `ν` be `K`-dominant in the order of `-l`. Let `φ` be the
 mean `w ↦ ∫_K conj (weightMinors ν k) * ⟪ι u, rightRegularL2 x (rightRegularL2 k w)⟫`, where
@@ -204,7 +204,7 @@ lemma exists_isKHighest_inner_eq_mean_coefficient
   -- so `⟪z (s ⊔ t) - z s, y⟫ = 0`, and `⟪z (s ⊔ t), y⟫ = φ (ι y)` by `hz`
   have h_zero : ⟪(z (s ⊔ t)).val - (z s).val, y⟫_ℂ = 0 := inner_eq_zero_symm.1 (h_perp y hy)
   rw [inner_sub_left, hz hy le_sup_right, sub_eq_zero] at h_zero
-  simp_all
+  exact h_zero
 
 omit hg in
 /-- The mean `w ↦ ∫_K conj (weightMinors ν k) * ⟪hg.toL2 l.dsGenerator, rightRegularL2 x
@@ -1038,7 +1038,7 @@ private lemma New.Orbital.isOrbitalLaurent_linearCombination_alternant (hl : l.I
     calc
       _ = torusEval x (l.rootProd Eq) * h (diagTorusK x) := by
         simpa [h_eq] using hXY.torusEval_linearCombination_alternant _ a 1 x
-      _ = _ := by grind
+      _ = _ := by rw [h_apply, map_mul, mul_assoc]
   · -- The coefficient of `x ^ γ` is the `L²(K)` inner product of `virtualChar ε s ν γ` with `h`.
     -- Rewrite the sum with `coeff_eq` before `simp` unfolds `Finsupp.sum`.
     intro γ

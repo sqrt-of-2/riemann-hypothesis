@@ -113,7 +113,7 @@ lemma IsSeriesGenerator.norm_coeff_two_le_one {p : ℕ} [Fact p.Prime] {B : Subr
 /-- For a series `g` without constant term, `exp g * exp (-g) = 1`. -/
 lemma expSubst_mul_expSubst_neg_eq_one {p : ℕ} [Fact p.Prime] {g : ℂ_[p]⟦X⟧}
     (hg₀ : constantCoeff g = 0) : expSubst g * expSubst (-g) = 1 := by
-  have h_neg : constantCoeff (-g) = 0 := by simp_all
+  have h_neg : constantCoeff (-g) = 0 := by rw [map_neg, hg₀, neg_zero]
   rw [← expSubst_add _ hg₀ h_neg, add_neg_cancel, expSubst, subst_zero_eq_C_constantCoeff,
     constantCoeff_exp, map_one, map_one]
 
@@ -146,7 +146,7 @@ lemma deriv_theta_sq {z : ℂ} (hz : z + C.t ∉ C.Λ) : deriv C.θ z ^ 2 =
       C.θ z ^ 2 * (2 * deriv (deriv C.θ) 0 - C.translatedX z * 2) := by
     simp (disch := fun_prop) [C.deriv_theta_zero, C.theta_zero, sigma_apply_zero, deriv_sigma_zero]
   rw [funext (C.theta_add_mul_theta_sub hz), h_right] at h_left
-  grind
+  linear_combination (1 / 2 : ℂ) * h_left
 
 variable {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
@@ -168,7 +168,7 @@ lemma constantCoeff_negLogTheta : constantCoeff C.negLogTheta = 0 := by
 /-- The Taylor expansion of `θ` is the formal exponential of `-C.negLogTheta`. -/
 lemma taylorVia_theta_eq_expSubst : taylorVia ιₚ C.θ = expSubst (-C.negLogTheta) := by
   rw [negLogTheta, neg_neg]
-  simp
+  exact (subst_exp_logOf C.constantCoeff_taylorVia_theta).symm
 
 /-- Logarithmic derivative identity for `θ` in `ℂ_p[[X]]`, expressing the derivative of
 `taylorVia ιₚ C.θ` via `-log θ`. -/
@@ -221,7 +221,7 @@ lemma derivative_derivative_negLogTheta : d⁄dX (d⁄dX C.negLogTheta) =
   have h_const : 2 * coeff 2 C.negLogTheta = c := by
     simpa [coeff_derivative, translatedX, one_add_one_eq_two, mul_comm] using
       congrArg (coeff 0) h_eq
-  simp_all
+  rw [h_const, h_eq]
 
 /-- If `g = -log θ` and `x` is the Taylor series of `translatedX`, then
 `x_{k+1} = (k+3)(k+2) g_{k+3}`, since the constant in `g'' = g''(0) + x` drops out. -/
@@ -278,7 +278,7 @@ lemma coeff_two_taylorVia_translatedX : coeff 2 (taylorVia ιₚ C.translatedX) 
     simpa only [coeff_derivative, Nat.cast_one, one_add_one_eq_two, two_mul, map_add, coeff_C_mul,
       h1, C.isSeriesGenerator_translatedY.coeff_one, mul_zero, add_zero, one_mul] using
       congrArg (coeff 1) (C.derivative_taylorVia_translatedX ιₚ)
-  simp_all
+  exact mul_right_cancel₀ two_ne_zero h_two
 
 /-- For an integer `a` of `K = ℚ(√-d)` and `g = -log θ`, the series
 `exp (a ā g(z) - g(a z)) = θ(a z) / θ(z) ^ (a ā)` lies in `integralSeriesRing`, the ring `𝒪[[y]]` of
@@ -303,7 +303,7 @@ lemma mem_integralSeriesRing_of_mem_normPairClosure {F : ℂ_[p] → ℂ_[p] →
   refine C.isSeriesGenerator_translatedY.isClosed.closure_subset
     (map_mem_closure (f := F.uncurry) hF h_pair ?_)
   rintro x ⟨a, ha, rfl⟩
-  simp_all
+  exact h_base a ha
 
 variable [PrimeSevenModEight d]
 
@@ -356,7 +356,7 @@ lemma mul_coeff_two_negLogTheta_mem_valRingCp {a : ℂ} (ha : a ∈ quadInt d) :
     C.isSeriesGenerator_translatedY.norm_coeff_two_le_one
       (C.expSubst_sub_rescale_mem_of_mem_quadInt ha) h_exp_one
   -- An element of `valRingCp p` is by definition one of norm at most `1`.
-  simp_all
+  rwa [h_exp_two, h_two] at h_norm
 
 /-- Let `d` be a prime congruent to `7` modulo `8` and `g = -log θ`. At every `p`-adic place,
 the product of `√-d` with the quadratic coefficient `g''(0) / 2` is integral. -/

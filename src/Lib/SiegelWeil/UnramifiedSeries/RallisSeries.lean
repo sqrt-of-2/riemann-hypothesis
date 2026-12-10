@@ -191,7 +191,7 @@ lemma hasSum_integral_mul_rallisSeries {Z : Type*} [MeasurableSpace Z]
     refine integral_mono (h_int q).norm ((hf.norm.mul_const C).const_mul _) fun z ↦ ?_
     simp only [term, norm_mul]
     gcongr
-    simp_all
+    exact hC _
   have h_summable : Summable fun q ↦ ∫ z, ‖term q z‖ ∂μ :=
     ((summable_norm_vacuumCoeff h_rank b A).mul_right _).of_nonneg_of_le
       (fun q ↦ integral_nonneg fun z ↦ norm_nonneg _) h_le

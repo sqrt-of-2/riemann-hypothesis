@@ -5,7 +5,7 @@ public import Lib.Weil.DualPair.Defs
 public import Lib.Weil.Fock.WeightedNorms
 import Lib.Adelic.Adeles.StrongApproximation
 import Lib.Adelic.Unitary.RationalPoints
-import Mathlib.Topology.Sheaves.Presheaf
+import Lib.Cohomology.Etale.Basic
 
 /-!
 # Short isotropic vectors and means of theta functionals over isotropic subspaces
@@ -235,7 +235,7 @@ lemma map_schrodingerOp_eq_zero_of_invariant {P : Set (FinPlace E)} (hP : Set.Is
       Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm] using h_supp y hy
   have h_col : (fun x : n' × n ↦ ((shiftMatrix s X Y *ᵥ Pi.single (i, j) 1) x).2) = K i j :=
     funext fun x ↦ by simp [K, shiftMatrix, stdForm]
-  exact ⟨shiftMatrix s X Y *ᵥ Pi.single (i, j) 1, ⟨Pi.single (i, j) 1, rfl⟩, by simp_all⟩
+  exact ⟨shiftMatrix s X Y *ᵥ Pi.single (i, j) 1, ⟨Pi.single (i, j) 1, rfl⟩, by rwa [h_col]⟩
 
 end Supports
 
@@ -268,7 +268,7 @@ lemma Space.mem_adelicPoints_span_range_iff (z : ι → n → E) (x : n → 𝔸
     le_antisymm (Submodule.span_le.2 (Submodule.image_span_subset_span _ _))
       (Submodule.span_mono (Set.image_mono Submodule.subset_span))
   rw [h_span, ← Set.range_comp, Submodule.mem_span_range_iff_exists_fun]
-  simp
+  rfl
 
 /-- There is `R > 0` such that, for every nonzero natural number `M`, every adele is congruent
 modulo `E` to `M` times an adele with integral finite part and infinite components of modulus at
@@ -375,7 +375,7 @@ lemma Space.isContPeriodic_ratPoints {V : Space E n s} {Z : Submodule E (n → E
   refine ⟨by fun_prop, ?_⟩
   rintro y ⟨γ, hγ, hy⟩ x
   simp only [Submodule.coe_add, rho_add_of_mem_adelicPoints h_iso y.prop x.prop]
-  grind
+  rw [← hy, h_inv γ hγ]
 
 /-- Let `V` be a hermitian space over the CM field `E` with Weil data. Let `Z` be a subspace of
 `E^n` that is isotropic for the form `J` of `V`. Let `Λ` be a bounded (continuous linear) functional

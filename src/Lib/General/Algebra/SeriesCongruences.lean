@@ -61,7 +61,7 @@ noncomputable def primePowerSeries : R⟦X⟧ :=
 lemma map_primePowerSeries {S : Type*} [CommRing S] (f : R →+* S) :
     (primePowerSeries R p I).map f = primePowerSeries S p I := by
   ext n
-  simp [primePowerSeries, apply_ite f]
+  simp only [primePowerSeries, coeff_map, coeff_mk, apply_ite f, map_one, map_zero]
 
 /-- In characteristic `p` the `p`-th power of `∑_{i even} z ^ p ^ i` is `∑_{i odd} z ^ p ^ i`. Here
 `primePowerSeries R p I` is the series `∑_{i ∈ I} z ^ p ^ i`. -/
@@ -143,13 +143,13 @@ private lemma injective_restrictedDeg (S : Set ℕ) :
 and `e + j` the larger of the numbers `i` and `i'`. -/
 lemma pow_add_pow_eq_iff {i i' e j : ℕ} :
     p ^ i + p ^ i' = (p ^ e + 1) * p ^ j ↔ (i, i') = (e + j, j) ∨ (i, i') = (j, e + j) := by
-  refine ⟨fun h ↦ ?_, by grind⟩
+  refine ⟨fun h ↦ ?_, by rintro (⟨⟨⟩⟩ | ⟨⟨⟩⟩) <;> ring⟩
   wlog h_le : i' ≤ i generalizing i i' with h_symm
-  · grind
+  · simpa [and_comm, or_comm] using h_symm ((add_comm _ _).trans h) (le_of_not_ge h_le)
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, i = k + i' := Nat.exists_eq_add_of_le' h_le
   have h_mul : (p ^ k + 1) * p ^ i' = (p ^ e + 1) * p ^ j := by grind
   obtain ⟨⟩ : (k, i') = (e, j) := injective_pow_add_one_mul_pow hp h_mul
-  simp
+  exact .inl rfl
 
 open scoped Classical in
 /-- For `2 ≤ p` the coefficient of degree `(p ^ e + 1) p ^ j` in the product of
@@ -178,7 +178,7 @@ has coefficient `1` in degree `(p ^ e + 1) p ^ j`. -/
 lemma coeff_primePowerSeries_odd_mul_even {e : ℕ} (he : Odd e) (j : ℕ) :
     coeff ((p ^ e + 1) * p ^ j)
       (primePowerSeries R p {i : ℕ | Odd i} * primePowerSeries R p {i : ℕ | Even i}) = 1 := by
-  have h_ne : (e + j, j) ≠ (j, e + j) := by grind
+  have h_ne : (e + j, j) ≠ (j, e + j) := by simpa using he.pos.ne'
   rw [coeff_primePowerSeries_mul hp, sum_pair h_ne]
   grind
 
@@ -187,7 +187,7 @@ lemma coeff_primePowerSeries_odd_mul_even {e : ℕ} (he : Odd e) (j : ℕ) :
 lemma coeff_primePowerSeries_univ_sq (e j : ℕ) :
     coeff ((p ^ e + 1) * p ^ j) (primePowerSeries R p Set.univ ^ 2) = if e = 0 then 1 else 2 := by
   rw [sq, coeff_primePowerSeries_mul hp]
-  grind
+  split_ifs with he <;> simp [he]
 
 section Sums
 open WithPiTopology
@@ -240,7 +240,7 @@ lemma hasSum_primePowerSeries_univ_sq_sub {half : R} (h_half : 2 * half = 1) (l 
     (fun e _ j ↦ ?_) fun n hn ↦ ?_
   · simp only [coeff_smul, map_sub, coeff_primePowerSeries_univ_sq hp, coeff_X_pow, h_two,
       smul_eq_mul, ite_and]
-    grind
+    split_ifs <;> grind
   · obtain rfl | h_ne := eq_or_ne n 2
     · exact ⟨0, Set.mem_univ 0, 0, (h_two.2 ⟨rfl, rfl⟩).symm⟩
     rw [coeff_smul, map_sub, coeff_smul, coeff_X_pow, ite_eq_right h_ne, smul_zero, sub_zero,
@@ -292,7 +292,7 @@ lemma continuous_subst_of_constantCoeff_eq_zero [Finite σ] [TopologicalSpace R]
     have h_lt : m.degree < d.degree := by simpa using h_not_mem
     have h_zero : coeff m (d.prod fun x k ↦ Z x ^ k) = 0 :=
       coeff_of_lt_order ((Nat.cast_lt.2 h_lt).trans_le (degree_le_order_prod_pow hZ d))
-    simp_all
+    exact hd (by simp only [h_zero, smul_zero])
   refine continuous_pi fun m ↦ (continuous_congr (h_coeff m)).2 ?_
   exact continuous_finsetSum _ fun d _ ↦ (continuous_coeff R d).mul continuous_const
 

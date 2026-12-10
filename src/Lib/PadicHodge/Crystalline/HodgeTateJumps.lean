@@ -296,7 +296,7 @@ lemma exists_isHodgeFrame (Γ : Type*) [Group Γ] [OverGp Γ p] {F : Filter Γ} 
         U.map (fun x : BdR ↦ toGp g • x) *
           ((Y : Matrix ι ι (PadicAlgCl p)).map (toGp g)).map ((↑) : PadicAlgCl p → BdR) := by
       simp [← ext_iff, Matrix.mul_apply, smul_sum]
-    grind
+    rw [h_smul, hY, ← mul_assoc, hg]
   have det_ne : W.det ≠ 0 := by
     intro h_zero
     apply (hU.map detMonoidHom).ne_zero
@@ -308,7 +308,7 @@ lemma exists_isHodgeFrame (Γ : Type*) [Group Γ] [OverGp Γ p] {F : Filter Γ} 
       fun h_zero ↦ (LinearMap.bot_lt_ker_of_det_eq_zero h_zero).not_ge h_ker
     rw [LinearMap.det_toLin'] at h_det
     rw [isUnit_iff_isUnit_det, BdRPlus.isUnit_iff, AlgHom.map_det]
-    simp_all
+    exact h_det
   -- The kernel is stable under the twisted action (`isHodgeTateFrame_of_hodgeMatrix`), so by
   -- `le_of_hodgeTate_stable` it is zero unless it contains an algebraic, integral, fixed vector
   -- `a` with `a i = 1` for some `i` and supported where the weight is `k i`.
@@ -316,7 +316,7 @@ lemma exists_isHodgeFrame (Γ : Type*) [Group Γ] [OverGp Γ p] {F : Filter Γ} 
   refine le_of_hodgeTate_stable hF_nhds (fun i : ι ↦ -k i) (LinearMap.ker (toLin' (W.map thetaBdR)))
     ⊥ (fun v (hv : W.map thetaBdR *ᵥ v = 0) ↦ ?_) ?_
   · refine h_inv.mono fun g hg ↦ ((isHodgeTateFrame_of_hodgeMatrix hg).mulVec_twist v).trans ?_
-    simp_all
+    rw [hv, smul_zero, mulVec_zero]
   intro a i a_ker (a_int : ∀ x : ι, a x ∈ intQpBar p) a_supp a_one a_fix
   -- By `exists_dvdNotUnit_det_of_mem_ker_thetaBdR`, such a kernel vector yields a factorisation
   -- with strictly dividing determinant, contradicting the minimality of `det W`.
@@ -438,7 +438,7 @@ lemma top_le_span_fixed
   refine (L.map_span_le _ _).2 (fun y hy ↦ subset_span (R := BdR) ?_) h_mem
   have hy_fix : ∀ᶠ g : Γ in nearOne Γ, tensorAction Bmax (toGp g) (ρ g) y = y := hy
   filter_upwards [h_equivariant y, hy_fix] with g hg hfix
-  simp_all
+  rw [hg, hfix]
 
 /-- For `toGp` with open image and `R` algebraic over ℤ_p, the Hodge–Tate frame of a potentially
 crystalline `ρ` along `γ`: an invertible matrix `P` over `ℂ_[p]` and integers `k i` such that (a)
@@ -527,7 +527,7 @@ def hodgeTateMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : T' →ₛ�
   toFun f :=
     ⟨f.val ∘ₛₗ i, fun x ↦ by
       filter_upwards [hi, f.property (i x)] with g h_equiv h_weight
-      simp_all⟩
+      simpa [h_equiv] using h_weight⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -694,7 +694,7 @@ lemma jump_twist_cyclotomicGp (c : ℤ)
   -- period.
   rw [sub_eq_add_neg]
   exact jump_twist_of_period (fun g ↦ (χ g ^ c).val • (1 : R)) one_ne_zero
-    (.of_forall fun g ↦ by simp) fun g x ↦ by simp_all
+    (.of_forall fun g ↦ by simp) fun g x ↦ by rw [smul_one_smul, h_twist g x]
 
 end
 
@@ -743,7 +743,7 @@ lemma top_le_span_pullback {m : ι → Type _}
     rintro ⟨i, l⟩
     -- The pull-back of the coordinate form `l` of `S i`, read in `ℂ_[p]` through `δ i`.
     exact ⟨_, h_pull i ((δ i).toSemilinearMap.comp ((finBasis R (S i)).coord l)), rfl⟩
-  simp_all
+  exact (map_le_map_iff_of_injective (evalOnBasis e).injective ⊤ W).1 (le_top.trans h_top)
 
 include h_indep h_potCrys h_equiv in
 /-- Let `toGp` have open image, R be a domain algebraic over Z_p, and each S_i be finite free and
@@ -837,7 +837,7 @@ instance : RingHomCompTriple (algebraMap (ℤ_[p]) R) (toRingHom γ) (toRingHom 
 variable [Module.Finite ℤ_[p] R]
 
 /-- The ℤ_p-algebra maps R → ℂ_p, finitely many as R is finite over ℤ_p, form a `Fintype`. -/
-instance fintypeAlgHomPadicComplex : Fintype (R →ₐ[ℤ_[p]] ℂ_[p]) := ofFinite _
+instance : Fintype (R →ₐ[ℤ_[p]] ℂ_[p]) := ofFinite _
 
 omit [Algebra.IsAlgebraic ℤ_[p] R] in
 /-- A domain R that is finite free over ℤ_p has rank_{ℤ_p} R embeddings into ℂ_p over ℤ_p. -/

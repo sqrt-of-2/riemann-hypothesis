@@ -406,14 +406,14 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
     have h_above : O.chosenPlace i ∈ placesAboveM D := ⟨l, hv⟩
     obtain ⟨h_fin, -⟩ := hR.local_conditions _ (by simp_all) hA
     obtain ⟨-, -, h_dual⟩ := isFiniteTypeAt_and_hasJumpsAt_of_conjPlace hR.toIsConjSelfDual
-      (A := conjPlace A) (by simp_all)
-    exact h_dual s (by simp_all) _ (by simpa only [conjPlace_conjPlace] using h_kill hR)
+      (A := conjPlace A) (by simpa only [conjPlace_conjPlace] using h_fin)
+    exact h_dual s (by simpa) _ (by simpa only [conjPlace_conjPlace] using h_kill hR)
   · -- For the tame generator `a` is prime to the order of a root `x`, so `T x ^ a = 1` forces
     -- `x = 1`, which is not a root of the scaled type polynomial.
     obtain ⟨x, hx, hx_image⟩ : ∃ x ∈ roots, ιℓ ((T ^ a) x) = 1 := mem_map.1 h_one
     have hxa : x ^ a = 1 := by
       obtain rfl | ha := eq_or_ne a 0
-      · simp
+      · exact pow_zero x
       · apply IsFaithfulMulChar.injective (T := T)
         simpa only [map_pow, ← T.pow_apply' ha, map_one] using ιℓ.map_eq_one_iff.1 hx_image
     obtain rfl : x = 1 := (pow_eq_one_iff_of_coprime (h_coprime hs_gen)).1 ⟨hxa, by simp_all⟩
@@ -439,7 +439,7 @@ lemma exists_inertiaGroup_isInertiaSpectrum (m : Type) [Fintype m] [DecidableEq 
   -- The places above `D.levelPrime l` that are not chosen are the conjugates of chosen ones.
   wlog h_chosen : D.IsChosen v generalizing v A with at_chosen
   · obtain ⟨γ, -, hγ⟩ :=
-      at_chosen (by simp_all) hA.conjPlace_star ((D.isChosen_star_iff hv).2 h_chosen)
+      at_chosen (by simpa) hA.conjPlace_star ((D.isChosen_star_iff hv).2 h_chosen)
     use ⟨conjGal γ.val⁻¹, conjGal_mem_inertiaGroup_iff.1 (by simp)⟩, h_chosen.elim
     intro s hs
     obtain ⟨μ, hμ, h_one⟩ := hγ (conjGal s⁻¹) (inv_mem hs).conjPlace_conjGal
@@ -566,13 +566,13 @@ lemma eventually_span_eq_top_and_exists_scalar_of_tame_pair {R : GalRep ℓ D.E 
   -- conjugation by a Frobenius `φ` raises `R s` to the `q`-th power
   obtain ⟨φ, hφ⟩ := hA.exists_isFrob (AbsGal D)
   have h_frob : R s ^ w.q = R (φ * s * φ⁻¹) :=
-    ((hA.tame_inertia R (h_fin.1 h_val) hN (by simp_all) s).2 w.q φ hφ).symm
+    ((hA.tame_inertia R (h_fin.1 h_val) hN (by simpa only [map_pow] using hRN) s).2 w.q φ hφ).symm
   filter_upwards [CoeffRing.eventually_mem h_ord.norm_eq_one.le] with 𝒪 h_mem u hu
   -- the image of the lattice `u` spans all matrices over `𝒪`, and `φ ^ card r` acts by a scalar
   obtain ⟨h_span, α, hα⟩ :=
     hu.span_range_eq_top_of_map_pow_eq_map_conj (ζ := ⟨ζ, h_mem⟩) (φ := φ⁻¹) h_frob h_dist
       h_eigen h_fix
-  refine ⟨h_span, φ ^ card r, l, α, ?_, by simp_all⟩
+  refine ⟨h_span, φ ^ card r, l, α, ?_, by rwa [inv_inv] at hα⟩
   simp only [map_pow, Units.val_pow_eq_pow_val, hφ.cyclotomicChar_eq ℓ h_val, D.q_eq_levelPrime hlw]
 
 /-- Let `c` be a lift setting for the descent pair `O` and the twist `ϑ`, and let

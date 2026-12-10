@@ -95,7 +95,7 @@ lemma eventually_hasPadding {E : Type} [Field E] [NumberField E] [IsCMField E] (
   obtain ⟨n, hn⟩ : ∃ a : Fin (Module.finrank ℤ (𝓞 E)) → ℤ, b.equivFun.symm a = ∑ l : Fin (1 + d),
     (1 - star (v l) * v l) := b.equivFun.symm.surjective (∑ l, (1 - star (v l) * v l))
   have hn_star : star (b.equivFun.symm n) = star (∑ l : Fin (1 + d), (1 - star (v l) * v l)) := by
-    simp_all
+    rw [hn]
   let zeros : ℕ := (∑ i, (n i * n i).natAbs) + 1
   -- A large `r` is `m + (1 + d + (d + zeros) + 3)` for some `m`.
   rw [← map_add_atTop_eq_nat (1 + d + (d + zeros) + 3), eventually_map]
@@ -322,7 +322,7 @@ lemma pel_good_of_safe {d : ℕ} {E : Type} [Field E] [CMBase E]
   · have h_star_mem : star (betaK d - b) ∈ u.asIdeal := by
       simpa [u, ← h_eq, h_star, mapRingHom_algebraMap_eq] using hbP
     exact IsPrime.notMem_of_isCoprime_of_mem h_coprime hb h_star_mem
-  · grind
+  · exact h_conj𝔑 P' h_eq h𝔑P
 
 section
 
@@ -381,7 +381,7 @@ lemma coprime_card_of_le_torsionBySet {m : Type} [Fintype m] {s : ℕ} {c : 𝓞
   have hκ_neg_one : Ideal.Quotient.mk P κ = -1 := by simp_all
   have hκ_zero : Ideal.Quotient.mk P κ = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.dvd_span_singleton.mp hPκ)
-  simp_all
+  exact neg_ne_zero.mpr one_ne_zero (hκ_neg_one.symm.trans hκ_zero)
 
 section
 
@@ -442,7 +442,7 @@ end
 CM type. -/
 private lemma re_Φ_eq_zero_of_star_eq_neg {E : Type} [Field E] [CMType E] {ξ : E}
     (hξ_star : star ξ = -ξ) (v : InfinitePlace E) : (Φ v ξ).re = 0 := by
-  have h_conj : (Φ v (star ξ)).re = (Φ v (-ξ)).re := by simp_all
+  have h_conj : (Φ v (star ξ)).re = (Φ v (-ξ)).re := by rw [hξ_star]
   exact self_eq_neg.mp (by simpa using h_conj)
 
 /-- If `Φ v` and `Φ v₀` restrict to different embeddings of `QuadField d`, the two restrictions
@@ -456,7 +456,7 @@ private lemma conjugate_comp_eq_of_comp_ne {d : ℕ} {E : Type} [Field E] [CMBas
   have h_mk : InfinitePlace.mk ((Φ v).comp (algebraMap (QuadField d) E)) =
       InfinitePlace.mk ((Φ v₀).comp (algebraMap (QuadField d) E)) := by
     subsingleton
-  simp_all
+  exact (mk_eq_iff.mp h_mk).resolve_left h_ne
 
 /-- A finite place `w` whose norm divides `s` does not contain a natural number `N` prime to `s`:
 otherwise `N` and the norm of `w`, which lies in `w`, would be coprime elements of `w`. -/

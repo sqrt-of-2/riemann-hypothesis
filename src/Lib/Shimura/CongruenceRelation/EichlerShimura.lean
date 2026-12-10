@@ -71,7 +71,7 @@ def frobEnd : U ⟶ U where
     have h_hom : f ≫ ofHom (frobPow (hU_char Y (U.map f x)) j) =
         ofHom (frobPow (hU_char X x) j) ≫ f :=
       CommRingCat.hom_ext <| RingHom.ext fun b ↦ (map_pow f.hom b (p ^ j)).symm
-    simp_all
+    rw [h_hom]
 
 /-- The absolute Frobenius acts trivially on ℓ-adic cohomology. Let p = 0 in every ring B in which
 U has a point (`hU_char`). Then the endomorphism `New.Variety.ellAdicCohom.frobEnd` of U, which
@@ -86,7 +86,7 @@ lemma ellAdicPull_frobEnd (hU_char : ∀ B : CommRingCat, U B → (p : B) = 0) (
     { app A := ⟨ofHom (frobPow (hU_char _ A.val) j)⟩
       naturality _ _ _ := by
         ext
-        simp }
+        exact (map_pow ..).symm }
   -- it acts trivially on the coefficients, since it fixes every prime ideal
   have h_coef : Functor.whiskerRight η (ellAdicCoeff (ℓ := ℓ)) ≫ 𝟙 _ = 𝟙 _ := by
     ext A ⟨⟨y⟩⟩

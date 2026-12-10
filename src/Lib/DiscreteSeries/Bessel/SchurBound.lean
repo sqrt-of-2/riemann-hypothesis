@@ -39,7 +39,7 @@ Notions from other files:
 * `New.convolve F x`: The function `y ↦ ∫ x a⁻¹ • F (y * a)`.
 * `New.IsIdempotentKernel ψ`: `ψ` is continuous and integrable, `ψ g⁻¹ = conj (ψ g)`, `ψ 1 ≠ 0`,
   and `ψ * δ_t * ψ = (ψ t⁻¹ / ψ 1) ψ`.
-* `ρ.cutoffMeasure volume`: A measure on `G` against which a left `S`-invariant function has the
+* `New.orbitMeasure ρ volume`: A measure on `G` against which a left `S`-invariant function has the
   same integral as on `S \ G`.
 
 ## Relation to the literature

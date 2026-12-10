@@ -103,7 +103,7 @@ lemma New.Data.abs_targetParameter_sub_lowestKType_le_and_eq {P : Parameters} (D
       grind [targetParameter_eq]
   -- `entrySign 0 0 i` depends only on the parity of `i`
   have h_sign (i i' : ℕ) : entrySign 0 0 i = entrySign 0 0 i' ↔ i % 2 = i' % 2 := by
-    have : (-1 : ℤˣ) ≠ 1 := by simp
+    have h_ne : (-1 : ℤˣ) ≠ 1 := by decide
     rw [entrySign_eq_ite, entrySign_eq_ite]
     grind
   have h_L : L = ∑ i ∈ Finset.range N, count (ν y) i := by
@@ -271,7 +271,7 @@ lemma New.Exchange.integrable_translatedCoeff_and_integral_norm_le {E : Type*} {
       Integrable (D w) ∧
       ∫ r : USign s, D w r ≤
         16 ^ A * volume.real {r : USign s | ‖(inl s (1 : Unit → ℤˣ) r).val.val - 1‖ ≤ 1} :=
-    DiscreteSeries.integral_decay_le volume DiscreteSeries.isProperMap_inl (by simp_all) (g w)⁻¹
+    DiscreteSeries.integral_decay_le volume DiscreteSeries.isProperMap_inl (by simpa) (g w)⁻¹
   -- the coefficient decays with exponent `2 A`: one half gives `t⁻¹ ^ A`, the other half `D`
   have pointwise (r : GInf E s) :
       ‖ψ r‖ ≤ (∏ w : NumberField.InfinitePlace E, B w * D w (r w)⁻¹) * t⁻¹ ^ A := by
@@ -433,7 +433,7 @@ lemma IsLastColumn.le_norm_archCoords_sub {V : Space E n s}
       -- the coordinates at the place `p.1` are stretched by `|a|`, which is at least `R`
       simpa [archCoords, -algebraMap_smul, abs_of_nonneg hR_nonneg] using
         mul_le_mul_of_nonneg_right (hR_le p.1) (norm_nonneg _)
-    _ = ‖Zx.archCoords (y - y')‖ := by simp_all
+    _ = ‖Zx.archCoords (y - y')‖ := by rw [hw]
 
 end LastColumn
 
@@ -846,7 +846,7 @@ lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [F
     -- if the columns agreed, `γ⁻¹ * γ'` would lie in the image of `inlLine E s`, so `γ = γ'`
     have y_ne : y γ ≠ y γ' := by
       intro y_eq
-      have hγ' : V.IsLastColumn γ' (y γ) := by simp_all
+      have hγ' : V.IsLastColumn γ' (y γ) := by simpa only [y_eq] using hy γ'
       exact h_ne (Subtype.ext (hC.leftQuotientEquiv.symm.injective
         (QuotientGroup.eq.2 ((hy γ).inv_mul_mem_range hγ'))))
     rw [← map_sub]

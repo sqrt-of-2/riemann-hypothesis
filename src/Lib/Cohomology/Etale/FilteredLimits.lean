@@ -448,8 +448,8 @@ lemma continuousUpTo_locConstCoeff (hL : ∀ j : J, IsTest (L j)) :
   · -- Transport the claim along `locConstClass` to the continuity of locally constant functions.
     have h_locConst : IsFilteredColimit ((locConstSpec Λ).mapCocone (colimit.cocone L)) :=
       isFilteredColimit_locConstSpec (colimit_exists_rep L) fun i x hx ↦ by
-        have := ((isColimit L).eq_iff' x 0).mp (by simp_all)
-        simp_all
+        have h_eq := ((isColimit L).eq_iff' x 0).mp (by rwa [map_zero])
+        simpa only [map_zero] using h_eq
     obtain ⟨h_kill, h_surj⟩ := h_locConst
     refine ⟨fun j x hx ↦ ?_, fun y ↦ ?_⟩
     · obtain ⟨x, rfl⟩ := (h_acyclic (hL j)).right 0 x
@@ -751,7 +751,7 @@ def pullbackOver : Over Y ⥤ Over X where
           apply Subtype.ext
           refine Prod.ext rfl ?_
           change f.left.app B' (Z.left.map g x.val.2) = Z'.left.map g (f.left.app B x.val.2)
-          simp }
+          exact ConcreteCategory.congr_hom (f.left.naturality g) x.val.2 }
 
 instance pullbackOver_isRightAdjoint : (pullbackOver s).IsRightAdjoint where
   exists_leftAdjoint :=

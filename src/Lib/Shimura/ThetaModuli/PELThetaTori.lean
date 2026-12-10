@@ -487,7 +487,7 @@ classes that multiplication by `m` sends into `S`. -/
 lemma nsmul_mem_latticeOver {m : ℕ} (hm : m ≠ 0) :
     m • u ∈ x.latticeOver S ↔ u ∈ x.latticeOver (S.comap (nsmulAddMonoidHom m)) := by
   -- Every rational vector is `m` times a rational vector, and `m` cancels.
-  have hm_cast : (m : E) ≠ 0 := by simp_all
+  have hm_cast : (m : E) ≠ 0 := by exact_mod_cast hm
   refine (MulAction.surjective₀ hm_cast).exists.trans ?_
   simp only [mem_classLattice]
   refine exists_congr fun y ↦ and_congr ?_ ?_
@@ -497,7 +497,7 @@ lemma nsmul_mem_latticeOver {m : ℕ} (hm : m ≠ 0) :
   · rw [Nat.cast_smul_eq_nsmul E]
     simp only [AddMonoidHom.comp_apply, AddMonoidHom.coe_ofClass, map_nsmul]
     rw [← Nat.cast_smul_eq_nsmul ℝ, ← Nat.cast_smul_eq_nsmul ℝ m u]
-    simp_all
+    exact smul_right_inj (Nat.cast_ne_zero.mpr hm)
 
 /-- The lattice over `S`, as an additive subgroup, is the image under `x.realEquiv ∘ toRealVectors`
 of the rational vectors whose class lies in `S`. -/
@@ -554,7 +554,7 @@ lemma riemannForm_intAction_rescaledBeta (u w : V) :
     simp [reindex_equiv x.realEquiv, intAction, riemannForm_eq, polarisationForm,
       ← map_star_complex,
       ← Pi.smul_def, -smul_eq_mul, ← coe_star_ringOfIntegers, -mul_re, Matrix.mulVec_smul]
-  simp_all
+  rw [h_adj u w, h_star, map_sub, map_one, _root_.sub_apply, one_apply_eq_self, map_sub]
 
 /-- The multiplier χ is a semicharacter of every subgroup of the lattice over `D.lagrangian`. -/
 lemma isAppellHumbert_of_le {L : Submodule ℤ V} (hL : L ≤ x.latticeOver D.lagrangian) :

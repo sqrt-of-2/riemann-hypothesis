@@ -61,7 +61,7 @@ open DoubleCoset MeasureTheory Subgroup IsLocallyConstant
 variable (A G W : Type*) [Group G] [CommSemiring A] [AddCommMonoid W] [Module A W]
 
 /-- A representation in `Rep A G` may be applied to a group element as a function. -/
-scoped instance repCoeFun : CoeFun (Rep A G) (G → Module.End A ·) := ⟨(·.ρ)⟩
+scoped instance : CoeFun (Rep A G) (G → Module.End A ·) := ⟨(·.ρ)⟩
 
 /-- The right regular representation of G on functions G → W: (g·F)(x) = F(xg). -/
 @[simps! apply_apply]
@@ -76,8 +76,8 @@ variable {A G W} (π : Representation A G W) (Γ K H : Subgroup G)
 with π(k)v = χ(k)v for all k in K. -/
 def levelSpace (χ : K →* A := 1) : Submodule A W where
   carrier := {v : W | ∀ k : K, π k v = χ k • v}
-  add_mem' hv hw k := by simp_all
-  zero_mem' k := by simp
+  add_mem' hv hw k := by rw [map_add, hv k, hw k, smul_add]
+  zero_mem' k := by rw [map_zero, smul_zero]
   smul_mem' a v hv k := by rw [map_smul, hv k, smul_comm]
 
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
@@ -125,7 +125,7 @@ lemma exists_eq_map_mul_rep_mul (e : Δ →* G) (K : Subgroup G)
       g = e γ * r c * k := by
   -- `g` and the representative of its class lie in the same double coset
   obtain ⟨_, ⟨γ, rfl⟩, k, hk, hg⟩ := DoubleCoset.eq.1 (hr ⟦g⟧)
-  grind
+  exact ⟨⟦g⟧, γ, ⟨k, hk⟩, hg⟩
 
 /-- Let e : Δ → G be a homomorphism and r a system of representatives of e(Δ)\G/K, and let Δ act
 freely at the point r(d)K of G/K. Then e(γ) r(d)K = r(c)K only for c = d and γ = 1. -/

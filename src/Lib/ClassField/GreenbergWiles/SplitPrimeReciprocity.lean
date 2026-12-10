@@ -76,7 +76,7 @@ def trivializedCocycles : AddSubgroup ((X → V) × (G → V)) :=
     rintro p ⟨hp, hp_triv, hp_zero⟩ q ⟨hq, hq_triv, hq_zero⟩
     refine ⟨hp.add hq.neg, fun g x ↦ ?_, fun g hg ↦ by simp [hp_zero g hg, hq_zero g hg]⟩
     simp [hp_triv, hq_triv]
-    grind
+    abel
 
 variable {X I V} in
 /-- Membership in `New.DiscreteModule.trivializedCocycles`, written out. -/
@@ -120,7 +120,7 @@ lemma exact_map (hι_inj : Injective ι) (hι_exact : Exact ι π) : Exact (map 
     · simpa [comp_def, leftInverse_invFun hι_inj _] using
         (continuous_of_discreteTopology (f := invFun ι)).comp h_cont
     · simpa [ι.isIntertwining] using h_triv g y
-    · grind
+    · simpa using h_zero g hg
   · rintro ⟨p, hp⟩
     rw [← hp]
     ext y <;> exact hι_exact.apply_apply_eq_zero _
@@ -163,7 +163,7 @@ lemma snd_mem_Z1 [Nonempty X] {p : (X → V) × (G → V)} (hp : p ∈ V.trivial
   obtain ⟨y⟩ : Nonempty X := inferInstance
   have h_two_ways : f ((g * k) • y) + z (g * k) = f ((g * k) • y) + (z g + V.ρ g (z k)) := by
     rw [← h_triv, map_mul, mul_apply_eq_comp, h_triv, map_add, h_triv, mul_smul, add_assoc]
-  simp_all
+  exact add_left_cancel h_two_ways
 
 /-- Let the points `x i` represent the orbits of `G` on `X`, and let `z` be a cocycle that vanishes
 on `I`. If `m i` trivialises `z` on the stabiliser of `x i` for each `i`, then `z` has a
@@ -380,7 +380,7 @@ lemma IsLargeLevel.SplitPlaces.apply_inertia_eq_zero (hA : IsPlaceOver A v) {i :
     rw [← hg]
     exact hτ.conj g
   have h_add (σ : G) (hσ : σ ∈ inertiaGroup G (s.valuationSubring i)) (σ' : G) :
-      z.val (σ * σ') = z.val σ + z.val σ' := by simp_all
+      z.val (σ * σ') = z.val σ + z.val σ' := by rw [hz_cocycle, h_triv σ hσ]
   have hm : ↑m ∉ (s.v i).asIdeal := fun hm_mem ↦
     s.level_notMem i (Ideal.mem_of_dvd _ s.dvd_level.natCast hm_mem)
   obtain ⟨c, hc⟩ : ∃ c : ℕ, z.val (g * τ * g⁻¹) = c • z.val γ :=
@@ -449,7 +449,7 @@ lemma exists_kummer_root (h_cyc : ∀ g : G, cyclotomicCharMod Ω m g = 1) (χ :
   have hr_fix (g : G) : unitsRep g (m • r) = m • r := by
     simp [← add_eq_of_eq_sub (hr g), ← map_nsmul, ZMod.natCast_self]
   obtain ⟨x, hx⟩ := (ofBase_bijective G (K := K)).surjective ⟨m • r, hr_fix⟩
-  grind
+  exact ⟨r, x, (congrArg Subtype.val hx).symm, hr⟩
 
 /-- A Kummer map for `U`: an additive map `κ` from the `U`-invariants of `Ωˣ` to the characters
 `U → ℤ/m` with `ζ ^ κ x q = q r / r` whenever `r ^ m = x`. -/
@@ -566,7 +566,7 @@ private lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero
   · exact s.apply_inertia_eq_zero (h_place u).isPlaceOver_below hi (hγ i) ⟨_, z_cts, z_mul⟩
       h_triv (h_zero i) hq
   · exact hP_zero _
-      ((s.mem_inertia_iff _).2 ⟨_, by simp_all, h_new, _, (h_place u).isPlaceOver_below, hq⟩)
+      ((s.mem_inertia_iff _).2 ⟨_, by simpa, h_new, _, (h_place u).isPlaceOver_below, hq⟩)
 
 /-- Artin's law for the character `χ = κ y / m` of an `N`-unit `y` of the field `F` of `U` and an
 element `x` of `F` with an `m`-th root `r`. Let `r` be fixed by the complex conjugations in `U`, by

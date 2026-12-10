@@ -291,7 +291,7 @@ instance [SMul (FrobGroup Γ) R] [SMulDistribClass (FrobGroup Γ) R WittCFlat] :
     induction x using DiagTensor.induction with
     -- both sides are pure tensors with second factor `ρ.ρ (FrobGroup.snd m) t`
     | h_mk a t => exact congrArg (mk · _) (smul_distrib_smul m r a)
-    | h_add x y hx hy => simp_all
+    | h_add x y hx hy => rw [smul_add, smul_add, smul_add, smul_add, hx, hy]
 
 /-- The map `1 ⊗ f` sends the pure tensor `a ⊗ t` to `a ⊗ f t`. -/
 @[simp]
@@ -410,7 +410,7 @@ lemma pow_smul_eq_zero {m : ℕ}
     (d : DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ))) : p ^ m • d = 0 := by
   induction d using DiagTensor.induction with
   | h_mk x c => rw [← map_nsmul, Selmer.nsmul_quot_eq_zero dvd_rfl, map_zero]
-  | h_add d e hd he => simp_all
+  | h_add d e hd he => rw [nsmul_add, hd, he, add_zero]
 
 /-- The map `x ↦ x ⊗ 1` from `W(C^♭)` onto `W(C^♭) ⊗ ℤ_p/p^m(1)`. -/
 private def oneTmul (m : ℕ) (x : WittCFlat) :

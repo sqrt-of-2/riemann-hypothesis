@@ -242,7 +242,7 @@ private lemma even_of_isIntegral_sub_mul_I_div_two {p q : ℤ}
     rw [eq_intCast, eq_div_iff four_ne_zero, mul_comm] at hm
     exact_mod_cast hm
   obtain ⟨a, rfl | rfl⟩ := Int.even_or_odd' p
-  · simp
+  · exact even_two_mul a
   · obtain ⟨b, rfl | rfl⟩ := Int.even_or_odd' q <;> lia
 
 /-- Let the CM field `E` contain a primitive root of unity of order `5040`, hence a square root of

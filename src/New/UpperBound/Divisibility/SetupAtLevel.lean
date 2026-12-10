@@ -126,7 +126,7 @@ lemma directDatum_ne_zero_iff {j : ℕ} (M : Matrix (D.X j) (D.X j) (LocProd D.n
         lastBasisVector b := by
     simp only [directDatum, lastColDatum, funext_iff (α := D.X j), transpose_apply, liftFn_apply,
       of_apply, ne_eq, dite_eq_right_iff, not_forall]
-    simp
+    exact exists_congr fun _ ↦ by split_ifs <;> simp [*]
   simp [h_lift, mem_O_locProd, reduction_eq_iff, D.isSplitLevel_nonInducedPlaces.v_natCast,
     div_le_one₀, ZMod.val_one, ← forall_and, forall_comm (β := D.nonInducedPlaces),
     -Subtype.forall, -ZMod.natCast_val]
@@ -253,11 +253,11 @@ lemma mem_levelX_of_mem_mirabolic {j : ℕ} {g : Gf D.E (D.X j)}
     ⟨D.inf_supportedOn_le_chosenLevel natCast_level_mem ⟨h_std, h_supp⟩, fun w hw ↦ ?_⟩
   obtain hw_mem | hw_star : w ∈ D.nonInducedPlaces ∨ star w ∈ D.nonInducedPlaces :=
     (natCast_mem_iff w).1 (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
-  · simp_all
+  · exact h_row w hw_mem hw
   · -- If `w̄ ∈ Σ_N`, use the condition on `g⁻¹` at `w̄`.
     specialize h_row_inv (star w) hw_star
     rw [star_star, inv_inv] at h_row_inv
-    simp_all
+    exact h_row_inv hw
 
 /-- The representation `ρ = D.formRepAtN 0` is the action of matrices at `Σ_N` on algebraic
 automorphic forms for the unitary group of the hermitian space `X_0`, by right translation after

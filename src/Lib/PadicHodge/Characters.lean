@@ -198,7 +198,7 @@ lemma avatar_localArtin {A : ValuationSubring Ω} {v : IsDedekindDomain.HeightOn
       adeleExtension (ιℓ.toRingHom.comp σ) (locIdele v x) ^ θ.infinityType σ = 1 := by
     rcases eq_or_ne (inducedPrime σ) v with rfl | hσ
     · -- The place induced by `σ` lies above `p`, so the exponent is zero.
-      simp_all
+      rw [hv.resolve_left (not_not.2 (natCast_mem_placeOfEmb _)) σ rfl, zpow_zero]
     · -- At the place induced by `σ` the idele has component `1`.
       -- (Without excluding the last simp lemma `adeleExtension` does not unfold.)
       simp [adeleExtension, locIdele_apply_of_ne hσ, -RingEquiv.toRingHom_eq_coe]
@@ -354,7 +354,7 @@ lemma twist_apply_eq_one (h_twist : ∀ g : Gal(Ω/E), (r' g).val = (μ g).val �
     {s : Gal(Ω/E)} (hr : r s = 1) (hμ : (GeneralLinearGroup.scalar (Fin 1)).comp μ s = 1) :
     r' s = 1 := by
   have hμ_one : (μ s).val = 1 := by simpa [GeneralLinearGroup.ext_iff] using hμ
-  exact Units.ext (by simp_all)
+  exact Units.ext (by rw [h_twist, hr, hμ_one, one_smul])
 
 /-- If `r` and the character `μ`, read as a representation by `1 × 1` matrices, are of finite type
 at `A` (trivial on inertia near `1` away from `ℓ`, potentially crystalline above `ℓ`), so is the
@@ -444,7 +444,7 @@ lemma jump_twist [OverGp (decompGroup Gal(Ω/E) A) ℓ] {γ : PadicAlgCl ℓ →
       γ (μ t.val).val * f x = (χ t ^ (-u)).val • toGp t • f x := by
     filter_upwards [hf x] with t ht
     have h_scalar : decompRep r₁ A t x = (μ t.val).val • x := by simp [r₁]
-    simp_all
+    rwa [h_scalar, map_smulₛₗ] at ht
   exact jump_twist_of_period _ hx h_period (by simp [h_twist])
 
 variable [PadicIso ℓ]
@@ -661,7 +661,7 @@ lemma exists_unramified_period [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T
     have z_fixed : frobGen • z = z := by
       simpa [mul_smul, hz, y_eq, hy.mul_right_inj, ← mul_assoc] using smul_y_eq 1 m
     obtain ⟨o, ho⟩ := exists_one_tmul_eq_of_frobenius_smul_eq z_fixed
-    grind
+    exact ⟨o, by rw [hz, ho, mul_comm]⟩
   refine ⟨y, hy, stable, fun s k hs ↦ ?_⟩
   -- `φ ^ k s` acts trivially on the Witt vectors of the residue field of `O^♭`,
   -- so its factor `o` is `1`
@@ -675,7 +675,7 @@ lemma exists_unramified_period [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T
   -- `φ ^ k * (1, s) = (ofAdd k, s)` fixes `y`, so `s • y = α ^ k * y`
   have h_mul : frobGen ^ k * ((1, s) : FrobGal) = (ofAdd k, s) := by simp [frobGen, ← ofAdd_nsmul]
   change ((1, s) : FrobGal) • y = _
-  grind
+  rw [← smul_y_eq k (1, s), h_mul, weil_fix]
 
 /-- If `‖1 - b‖ < 1` and `f ≠ 0`, then `b ∈ ℚ̄_p` has an `f`-th root `a` with `‖1 - a‖ < 1`. -/
 lemma exists_root_near_one {b : PadicAlgCl p} {f : ℕ} (hf : f ≠ 0) (hb : ‖1 - b‖ < 1) :
@@ -951,7 +951,7 @@ lemma eventually_eq_one_of_finite_image_inertia (hμ : Continuous μ)
 private lemma isOpenEmbedding_toGp (L : PadicPlaceEmbedding E A ℓ) :
     Topology.IsOpenEmbedding L.toGp := by
   obtain ⟨-, h_open, -⟩ := L.inducesPlace
-  grind
+  exact h_open
 
 /-- The form of `eventually_eq_one_of_finite_image_inertia` along a chart L at A: the character is
 trivial at the s near 1 in the decomposition group for which (`L.toGp s`, 0) is a Weil pair. -/
@@ -982,7 +982,7 @@ lemma polyKillsAt_X_sub_C_of_finite_image_inertia (hμ : Continuous μ)
   refine ⟨fun _ ↦ ?_, fun {L} _ k hk ↦ ?_⟩
   · have h_scalar : ((scalar m).comp μ s).val =
         algebraMap (PadicAlgCl ℓ) (Matrix m m (PadicAlgCl ℓ)) (μ s).val := rfl
-    simp_all
+    rw [map_sub, aeval_X, aeval_C, h_scalar, sub_self]
   · -- The decomposition group acts by the scalars `μ t`, and `μ` is trivial on inertia near `1`.
     have h_scalar (t : decompGroup Gal(Ω/E) A) (x : m → PadicAlgCl ℓ) :
         decompRep ((scalar m).comp μ) A t x = (μ t).val • x := by simp
@@ -1138,7 +1138,7 @@ lemma AvatarCompatAt.isSphericalAbove_of_unramified {θ : AlgHeckeChar E} (h_av 
     obtain ⟨x, hx, -, hs_poly⟩ := h_kill s 0 zero_le_one (inv_mem hs)
     simpa [h_unr.apply_locIdele_eq_zpow x, hx] using hs_poly
   · -- A Frobenius element comes from a uniformiser.
-    obtain ⟨x, hx, -, hs_poly⟩ := h_kill s 1 le_rfl (by grind)
+    obtain ⟨x, hx, -, hs_poly⟩ := h_kill s 1 le_rfl (by simpa using hs)
     simpa [h_unr.apply_locIdele_eq_zpow x, hx, heckeCoeff] using hs_poly
 
 end New.GaloisRep

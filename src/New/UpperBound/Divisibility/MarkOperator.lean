@@ -153,10 +153,10 @@ theorem exists_orbit_of_mem_aPlaces {P : Parameters} {p : ℕ} (D : Data P) [Fac
     rw [h_range, inducedPlace_eq_or_star_iff h_inert]
     constructor
     · rintro ⟨k, rfl⟩
-      simp_all
+      exact ⟨(h_aPlace_iff _).2 (dvd_mul_right o k), o * k, rfl⟩
     · rintro ⟨h_mem, i, rfl⟩
       obtain ⟨k, rfl⟩ := (h_aPlace_iff i).1 h_mem
-      simp
+      exact ⟨k, rfl⟩
 
 section Ring
 

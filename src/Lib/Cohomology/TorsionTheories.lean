@@ -223,7 +223,7 @@ lemma exists_isTensorClass [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2) :
         (extClass_sign_comm (shortExact_abTensor_restrictAlong φ h_exact) y)
         (extClass_sign_comm (shortExact_abTensor_restrictAlong φ h_exact₁) y)
         (naturality (abTensor.flip.map (φ.whiskerLeft u)) (DirectSum.of _ a y))
-    | zero => simp
+    | zero => simp only [map_zero, AddMonoidHom.zero_apply]
     | add y y' hy hy' => simp only [map_add, AddMonoidHom.add_apply, hy, hy']
   · intro D instD φ S instS
     rw [TotalH.map_map]
@@ -405,7 +405,7 @@ lemma Comparison.HasUniversalPoints.on_elements {E' : C' ⥤ Type 1} {u : E' ⟶
     exact f.map_val
   refine ⟨⟨g, hg_el⟩, ⟨hg_x, ?_⟩, ?_⟩
   · ext
-    simp_all
+    exact hg_comp
   · rintro g' ⟨hg'_x, hg'_comp⟩
     ext
     exact h_uniq g'.hom ⟨hg'_x, congrArg (·.hom) hg'_comp⟩
@@ -906,7 +906,7 @@ lemma Theory.isCohomDense_botLocus : IsCohomDense (I.zerosCoeff Θ.functor) I.bo
       have h_at : (I.toZerosCoeff Θ.functor).app d (Θ.functor.map f x) =
         (I.toZerosCoeff Θ.functor).app d 0 :=
         (add_zero _).symm.trans (congrArg (fun w ↦ w.app d (.of ⟨⟨f⟩, hd⟩)) hx)
-      simp_all
+      exact h_at
     | succ n => exact injective_of_subsingleton _
   · -- on the sieve of the maps that kill `I.ideal c`, classes in `I.zerosCoeff Θ.functor` come from
     -- `Θ.functor`, and those extend to `c` by `Θ.restrict_surjective`

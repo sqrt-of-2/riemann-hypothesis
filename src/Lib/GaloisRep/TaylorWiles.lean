@@ -335,8 +335,8 @@ instance : FiniteDimensional ℂ (D.formsOfLevel L) := by
       V.formTranslation κ k f =
           V.formTranslation κ (componentOn n D.places k * componentOn n (.conjClosure D.places)ᶜ k)
             f := by
-        simp_all
-      _ = χ ⟨k, hk_K⟩ • f := by grind
+        rw [h_split]
+      _ = χ ⟨k, hk_K⟩ • f := by rw [map_mul, mul_apply_eq_comp, h_fix, h_char]
   exact .of_fg ((Finite.iff_fg.mp h_fin).of_le h_le)
 
 /-- Only finitely many systems of eigenvalues have level `L`. -/
@@ -388,8 +388,8 @@ lemma formsOfLevel_le_levelSpace :
   -- plain translation.
   refine fun f ⟨_, hf_lev⟩ ↦ mem_levelSpace.mpr fun ⟨k, hk⟩ ↦ ?_
   -- Both facts follow from `hk`.
-  have hk_off : k ∈ trivialOn n D.places := by simp_all
-  have hk_lev : k ∈ levelOf L ⊥ := inf_trivialOn_le_levelOf (by simp_all)
+  have hk_off : k ∈ trivialOn n D.places := by simp_all [trivialOn]
+  have hk_lev : k ∈ levelOf L ⊥ := inf_trivialOn_le_levelOf (by simp_all [trivialOn])
   have h_fix : D.repOff k f = f := by simpa using mem_levelSpace.mp hf_lev ⟨k, hk_lev⟩
   -- The level acts through the trivial character: the right side is `1 • f`.
   calc

@@ -212,7 +212,7 @@ private lemma coe_integralInverse_mul_eq (x : n × r → 𝔸f E)
   change ((O.genIdele.val • L.point⁻¹.val.val) *
     (idem (O.levelModulus 2).places • vecToMatrix x)) i j = _
   rw [Matrix.smul_mul, Matrix.mul_smul]
-  simp
+  rfl
 
 /-- Because `L.point` is `1` at every twist place `l`, the residue of `L.point⁻¹ * x` at `inr l`
 agrees with the residue of `x` at `inr l`. -/
@@ -251,7 +251,7 @@ private lemma idem_mul_inv_mul_mem_of_reducedInverse_mul_eq (x : n × r → 𝔸
     rw [← RingHom.map_mul, reduction_levelModulus_eq_zero_iff]
     change O.genIdele⁻¹.val ^ 2 * (O.genIdele.val * O.genIdele.val) ∈ Ô E
     rw [sq, mul_mul_mul_comm, Units.inv_mul, mul_one]
-    simp
+    exact one_mem _
   have h_mul : O.chosenModulusSq.reduction (O.genIntAdele *
       (L.integralInverse * levelIntMatrix x hx) i j) = 0 := by
     rw [RingHom.map_mul, ← reducedInverse_mul_reduction_eq (L := L) (levelIntMatrix x hx) i j,
@@ -679,7 +679,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
   have hM_red : (O.levelModulus 1 false).reduction (M : Ô E) = 0 := by
     rw [← map_natCast (algebraMap (NumberField.RingOfIntegers E) (Ô E)), reduction_algebraMap,
       Ideal.Quotient.eq_zero_iff_mem]
-    grind
+    exact hM
   -- `A` is integral because `ϖ A` vanishes modulo `ϖ` (on `S`, via `M`) and `ϖ² A` vanishes
   -- modulo `ϖ²` (off `S`, via `hk`).
   have hA (i : n) (j : l) : A i j ∈ Ô E := by

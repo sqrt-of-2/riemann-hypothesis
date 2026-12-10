@@ -215,7 +215,7 @@ private noncomputable def semilinearPairing (W : ModuleCat ℚ_[ℓ]) :
         { toFun φ := φ x
           map_add' _ _ := rfl
           map_smul' _ _ := rfl }
-      map_add' x y := by ext φ; simp
+      map_add' x y := by ext φ; exact map_add φ x y
       map_smul' a x := by
         ext φ
         simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, smul_eq_mul,

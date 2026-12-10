@@ -253,10 +253,10 @@ lemma exists_eichler_classUnipotent [HasEnoughRootsOfUnity E 5040] (c : S.Classe
     Matrix.mul_assoc, Matrix.mul_apply]
   intro b b' h_case
   obtain h_ne | h_row := h_case
-  · grind
+  · obtain rfl | hb := eq_or_ne b a <;> simp [*, Ne.symm h_ne]
   · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
     simp [h_dual, h_X₀, h_z, h_isotropic]
-    grind
+    aesop
 
 /-- For each vector `f_b` of the frame `e_1, …, e_ϱ, z` there is a rational linear form that is
 integral on the lattice of the class `c`, spanned over `Ô` by the columns of `classBasis c`, takes
@@ -315,7 +315,7 @@ lemma exists_classUnipotent_frameMatrix_eq [HasEnoughRootsOfUnity E 5040] (c : S
   have h_free (j : 𝔰.BesselIndex) (hj : ¬RealPlace.IsFreeEntry (a, j)) : ((x : E) • l) j = 0 := by
     have h_range : j ∉ range 𝔰.indexX₀ := by
       rintro ⟨i, rfl⟩
-      simp_all
+      exact hj trivial
     have h_ne : j ≠ 𝔰.besselFrame b := by
       rintro rfl
       induction b using Fin.lastCases <;> simp_all
@@ -540,7 +540,7 @@ lemma existsUnique_mul_unitriangular_mem {R : Type*} [CommRing R] {n : ℕ}
   have h_unique : ∃! γ : Γ, entry (x * γ) ∈ univ.pi fun _ ↦ D :=
     existsUnique_mul_mem_box deg entry entry_injective Γ (fun _ ↦ L) _ (fun _ ↦ hD) h_elementary
       (fun γ p _ ↦ h_mem γ p.val.1 p.val.2 p.property) h_transl x
-  grind
+  exact (existsUnique_congr h_box).1 h_unique
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
   {D : Set (InfinitePlace E → ℂ)}
@@ -566,7 +566,7 @@ lemma ratTriangle_eq_sum {u : S.G E} (hu : u ∈ besselU) (y : InfinitePlace E �
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   have h_scale : S.basisScale v (𝔰.besselFrame b) ≠ 0 := S.basisScale_ne_zero v _
   rw [ratTriangle, h_entry, Pi.mul_apply]
-  grind
+  field
 
 /-- The action of `S.classUnipotent c` on the frame, embedded into the group of upper
 unitriangular matrices over `InfinitePlace E → ℂ` via `RingHom.pi Φ`. -/

@@ -97,7 +97,7 @@ lemma exists_isTameGeneratorFor (h : IsPlaceOver B v) : ∃ γ : G, IsTameGenera
   -- so some `γ` in inertia carries `y` to `ζ * y`
   obtain ⟨γ, hγ, hγy⟩ := h_galois.exists_inertia_smul_eq_of_pow_eq hπ_local (pos m) hy_pow same_pow
   have h_act : unitsRep (γ : G) y = ζ + y := Additive.toMul.injective (Units.ext hγy)
-  exact ⟨γ, hγ, π, y, h.isUniformizer_iff.2 hπ, hy, by grind⟩
+  exact ⟨γ, hγ, π, y, h.isUniformizer_iff.2 hπ, hy, by rw [h_act, add_sub_cancel_right]⟩
 
 /-- The places of Ω above N and infinity: valuation subrings in which N has valuation below 1,
 together with the infinite places. -/
@@ -414,7 +414,7 @@ def liftToSubgroup (B : OpenSubgroup G) (Q : OpenNormalSubgroup B.1) (hUB : U.1.
       φ θ := ⟨_, hUB (h_conj θ)⟩
       isFrob θ := ⟨?_, hUQ (h_conj θ)⟩
       mem_inertia_iff g := (s.mem_inertia_iff g).trans ⟨?_, ?_⟩
-      inertiaGroup_le hN hC _ hg := hUQ (s.inertiaGroup_le (by simp_all) hC.isPlaceOver_below hg)
+      inertiaGroup_le hN hC _ hg := hUQ (s.inertiaGroup_le (by simpa) hC.isPlaceOver_below hg)
       principal_sup_idelesUnitOff F hF h_le :=
         have : NumberField (F.restrictScalars K) := hF
         s.principal_sup_idelesUnitOff (F.restrictScalars K) fun _ ha ⟨g, hg⟩ ↦
@@ -439,7 +439,7 @@ def liftToSubgroup (B : OpenSubgroup G) (Q : OpenNormalSubgroup B.1) (hUB : U.1.
   · -- Every prime above `s.v i` is chosen: if `a` carries `C` to `s.valuationSubring i`, it is
     -- `w (i, a)`.
     rintro ⟨v, hN, hv, C, hC, hg⟩
-    refine ⟨_, by simp_all, fun ⟨i, hi⟩ ↦ ?_, C, hC.isPlaceOver_below, hg⟩
+    refine ⟨_, by simpa, fun ⟨i, hi⟩ ↦ ?_, C, hC.isPlaceOver_below, hg⟩
     obtain ⟨a, ha⟩ := hC.isPlaceOver_below.exists_smul G (hi ▸ s.isPlaceOver i)
     -- The place of index `(i, a)` is the translate of `C` by `(σ a)⁻¹ * a ∈ B`.
     exact hv ⟨(i, a), (hw _).unique
@@ -541,7 +541,7 @@ lemma linearIndependent_sUnit_log {S : Set (FinPlace K)} [Fintype S]
   have h_infinite : A.toBlocks₂₂.det ≠ 0 := fun h_zero ↦ by
     simp [det_mul_row, h_zero, regulator_ne_zero, finrank_pos.ne'] at h_reg
   rw [← A.fromBlocks_toBlocks, h_lower, det_fromBlocks_zero₂₁]
-  simp_all
+  exact mul_ne_zero h_finite h_infinite
 
 variable [Algebra K Ω] [MulSemiringAction G Ω] [IsProGalois G K Ω]
 

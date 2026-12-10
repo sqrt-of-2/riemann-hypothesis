@@ -59,7 +59,7 @@ at most `exp (e l)` under `ι.iso` for every pair `ι` of a prime `l = ι.prime`
 lemma _root_.TauCeti.PrimePadicIso.HeightLe.of_le {e : ℕ → ℝ}
     (h_sum : ∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → ∑ l ∈ T, e l ≤ c)
     (h_norm : ∀ ι : PrimePadicIso, ‖ι.iso (y ι)‖ ≤ exp (e ι.prime)) : HeightLe y c :=
-  .of_mul_le (α := 0) one_ne_zero (by simp) e (by grind) (by grind)
+  .of_mul_le (α := 0) one_ne_zero (by simp) e (by simpa using h_norm) (by simpa using h_sum)
 
 /-- Let `H` be an algebraic number of degree `n` and `F` an algebraically closed normed field of
 characteristic zero with the cardinality of `ℂ`. If `‖ι H‖ ≤ exp b` for all isomorphisms

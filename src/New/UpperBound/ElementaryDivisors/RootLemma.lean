@@ -87,8 +87,8 @@ power `max(⌈t⌉, 0)`. -/
 @[simp] def adicFiltration (w : R) (t : ℝ) : AddSubgroup R where
   carrier := {x : R | w ^ ⌈t⌉₊ ∣ x}
   add_mem' := Dvd.dvd.add
-  zero_mem' := by simp
-  neg_mem' := by simp
+  zero_mem' := by simp only [Set.mem_ofPred_eq, dvd_zero]
+  neg_mem' := by simp only [Set.mem_ofPred_eq, dvd_neg, imp_self, implies_true]
 
 /-- Membership in the adic filtration: `x ∈ adicFiltration w t` if and only if `w ^ ⌈t⌉₊ ∣ x`. -/
 lemma mem_adicFiltration_iff {w : R} {t : ℝ} {x : R} : x ∈ adicFiltration w t ↔ w ^ ⌈t⌉₊ ∣ x :=
@@ -261,7 +261,7 @@ private lemma one_lt_cast_card [NeZero N] : (1 : ℝ) < D.card := by
 lemma cast_card_pos [NeZero N] : (0 : ℝ) < D.card :=
   one_pos.trans D.one_lt_cast_card
 
-lemma varX_snd : (D.varX s).2 = s := rfl
+@[simp] lemma varX_snd : (D.varX s).2 = s := rfl
 
 @[simp] lemma varY_snd : (D.varY s).2 = s := rfl
 
@@ -289,7 +289,7 @@ lemma varX_snd : (D.varX s).2 = s := rfl
 lemma var_cases (z : Fin k × ZMod N) : z = D.varY D.letter ∨ z = D.varX D.letter ∨
     (∃ s : ZMod N, s ≠ D.letter ∧ (z = D.varY s ∨ z = D.varX s)) ∨ D.IsFixed z := by
   by_cases hz : D.IsFixed z
-  · simp_all
+  · exact .inr (.inr (.inr hz))
   have h_fst : z.1 = D.fst ∨ z.1 = D.snd := by
     by_contra h
     exact hz ⟨fun h1 ↦ h (.inl h1), fun h2 ↦ h (.inr h2)⟩
@@ -338,7 +338,7 @@ lemma sign_varY_eq_one_or_neg_one (s : ZMod N) :
 
 @[simp] lemma crossSign_varY : D.crossSign (D.varY s) =
     if s = D.letter then 0 else (D.sign (D.varY s) : R) := by
-  simp [crossSign]
+  simp only [crossSign, varY_snd, swapVar_varY, sign_varX, Int.cast_zero, add_zero]
 
 namespace IsFixed
 
@@ -686,14 +686,14 @@ lemma shiftCoeff_aeval_swapTransvection_X [NeZero N]
       MvPolynomial.uniqueAlgEquiv_symm_apply]
     ring
   · -- `z = X_i`
-    simp
+    simp [monomial_eq]
   · -- `z = Y_s` with `s ≠ i`, for both signs
     rcases D.sign_varY_eq_one_or_neg_one s with h_sign | h_sign <;>
       simp [h_sign, hs, monomial_eq, card, frobPower, pow_add, ZMod.natCast_self,
         MvPolynomial.uniqueAlgEquiv_apply, Polynomial.taylorAlgHom_apply,
         MvPolynomial.uniqueAlgEquiv_symm_apply] <;> ring
   · -- `z = X_s` with `s ≠ i`
-    simp
+    simp [hs, monomial_eq, pow_add]
   · -- `z` lies off the root
     simp [hz.swapVar_eq, hz.sign_eq_zero, hz.poleOrder_eq_zero, hz.crossSign_eq_zero, monomial_eq]
 
@@ -895,7 +895,7 @@ lemma eq_of_mapDomain_merge_eq {T : FrobeniusCycle N W R} {D : T.RootAt k}
   have h_exponent : β (D.varY D.letter) = α (D.varY D.letter) := by
     simpa [card, T.prime.ne_zero] using h_sum
   refine add_right_cancel (b := Finsupp.single (D.varX D.letter) (α (D.varY D.letter))) ?_
-  grind
+  rw [← h_merge_add α, ← h_merge, ← h_exponent, h_merge_add β]
 
 /-- Put `i = D.letter`. In each letter `s`, `X_s = D.varX s` and `Y_s = D.varY s` are the two
 variables of the root. The weights `D.poleOrder` are `q P_s` at `X_s` and `0` at the other
@@ -1184,6 +1184,6 @@ lemma FrobeniusCycle.weight_defectWeight_nonpos_of_least {a a' : Fin k} {K : Typ
     (T.sqrtPrime_sq.trans (CharP.cast_eq_zero K _))
   exact T.defect_nonpos_of_extreme_term i (c := height) (l := 0) (fun s ↦ by norm_num [h_step])
     (by simpa only [cast_zero, zero_add] using h_least)
-    (by simp_all)
+    (by simpa only [w_zero, zero_add, pow_one, zero_dvd_iff, ne_eq] using hα)
 
 end New

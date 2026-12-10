@@ -141,7 +141,7 @@ lemma liftWeight_add (j : ℕ) (τ : D.Φ) (i : ℕ) :
 /-- Consecutive lift weights differ by `D.gap`:
 `D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap`. -/
 lemma liftWeight_succ (j : ℕ) (τ : D.Φ) : D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap := by
-  grind
+  rw [liftWeight_add, one_mul]
 
 /-- Every lift weight `D.liftWeight j τ` is at least `D.halfGap`. -/
 lemma halfGap_le_liftWeight (j : ℕ) (τ : D.Φ) :
@@ -196,7 +196,7 @@ lemma two_mul_weightX {p : ℕ} :
   obtain ⟨s, _⟩ : Odd D.t := D.t_odd
   -- The ranks `k`, `t + 1` and `n_j` are even, so both terms on the right are odd.
   simp only [weightX, paramX, twiceBlockEntry]
-  grind
+  split_ifs <;> omega
 
 /-- Row `p` at the place `τ` of the diagram `μ_{j+1}^+ = μ(X_j) + κ_{j+1} - n_{j+1} / 2` of lift
 `j + 1`, the theta lift from forms on `U(X_j)` to forms on `U(X_{j+1})`. Here `μ(X_j)` is the weight
@@ -314,12 +314,12 @@ lemma liftDiagram_eq_sum_columnCount (j : ℕ) (τ : D.Φ) (p : ℕ) :
   induction j with
   | zero =>
     rcases le_or_gt (D.n 0) p with hp | hp
-    · simp_all
+    · exact h_short 0 hp
     · rw [D.liftDiagram_zero τ (hp.trans_eq D.n_zero), D.sum_columnCount_Ioo_succ 0 τ hp, n_zero,
         Nat.cast_add, cast_sum_columnCount_Ioo_k, cast_columnCount_k]
   | succ j ih =>
     rcases le_or_gt (D.n (j + 1)) p with hp | hp
-    · simp_all
+    · exact h_short (j + 1) hp
     · rw [D.liftDiagram_succ j τ hp, ih, D.sum_columnCount_Ioo_succ (j + 1) τ hp, Nat.cast_add,
         cast_columnCount_n_succ]
 
@@ -357,7 +357,7 @@ lemma liftDiagram_le {j : ℕ} (τ : D.Φ) (hj : j < D.m) (p : ℕ) :
   have : D.liftWeight (j + 1) τ = D.liftWeight 1 τ + j * D.gap := by grind
   have h_gap : (j * D.gap : ℤ) ≤ D.m * D.gap := by gcongr
   -- Compare the two bounds in the three ranges of rows.
-  grind
+  grind [h_count j, D.k_pos]
 
 /-- The weight `μ(X_j)` at `τ` has `D.columnCount τ u` columns of each height `u < n_j`, and its
 last entry is `D.lastEntry j τ`: for `p < n_j` the entry `p` is the last entry plus the number of

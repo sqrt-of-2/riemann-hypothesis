@@ -240,7 +240,7 @@ private lemma exists_first_auxPrimeData {W : Set Gal(Ω/E)}
   have hg₀R : g₀ ∈ inertiaAbove (R \ (.conjClosure (∅ : Finset (FinPlace E)) ∪
       placesDividing E ℓ)) := by
     obtain ⟨v, ⟨hvS, hvℓ⟩, hv⟩ := hg₀
-    exact ⟨v, ⟨hS₀ v hvS, by grind⟩, hv⟩
+    exact ⟨v, ⟨hS₀ v hvS, by simpa using hvℓ⟩, hv⟩
   obtain ⟨P₀, hP₀, h_prime, l, hl_near, -, hl_anti⟩ :=
     exists_isAuxPrimeDataAt N ∅ hR (Subgroup.subset_normalClosure hg₀R) hW
   obtain ⟨hP₀R, hP₀R'⟩ : P₀ ∉ R ∧ star P₀ ∉ R := not_or.1 hP₀
@@ -273,7 +273,7 @@ lemma exists_isTiedPrimes_singleton {O ι : Type} [CommRing O] {W : Set Gal(Ω/E
       char_frob_eq_ite := by simp +contextual
       first_frob_mem := hl_near
       first_slope := rfl
-      notMem_placesDividing := by grind
+      notMem_placesDividing := by simpa using h_norm
       frob_of_slope_ne_zero := by simp }⟩
 
 variable {O ι : Type} [CommRing O] [PadicIntegerRing O ℓ]
@@ -482,7 +482,7 @@ lemma length_tiedSelmer_pow_le {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
   refine h_le.trans ?_
   obtain rfl | hk₀ := eq_or_ne k 0
   · have : Subsingleton (QuotSpan (ϖ ^ 0)) := Ideal.Quotient.subsingleton_iff.2 (by simp)
-    simp
+    exact length_eq_zero.trans_le zero_le
   · exact T.length_tiedSelmer_le_of_isUnit hJ hV hN ((pow_dvd_pow ϖ hk).trans he) (h_unit hk₀)
       (h_le_frobInTameImage k (mem_Icc.2 ⟨Nat.one_le_iff_ne_zero.2 hk₀, hk⟩))
 
