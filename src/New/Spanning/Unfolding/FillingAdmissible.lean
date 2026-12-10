@@ -579,8 +579,6 @@ lemma mainSecondMoment_div_identitySecondMoment_eq :
   have h_rank : D.shape.r = D.r := D.card_rowIndex
   have card_image_ne_zero : (Nat.card (D.filling.reducedImage besselH) : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.2 Nat.card_pos.ne'
-  have h_dim : (D.filling.sourceDim : ℝ) ≠ 0 :=
-    Nat.cast_ne_zero.2 (Nat.mul_pos Fintype.card_pos Fintype.card_pos).ne'
   calc
     _ = D.filling.sourceDim / (Nat.card (D.filling.reducedImage besselS) *
         (D.filling.besselDegree * mass D.E D.r)) := by

@@ -157,7 +157,6 @@ lemma inner_normalizedCellIntegral_eq_of_last_entry [Nonempty I]
   simp only [normalizedCellIntegral, normalizedOrbitalIntegral, hq, inner_smul_left_eq_smul,
     inner_smul_right_eq_smul, hσ, cellChart_mem_floorGroup,
     inner_besselOrbitalIntegral _ hF.isCut_complexData F.continuous_toFun head_p head_q]
-  congr 2
   -- On the right-hand side, multiply both variables on the left by `k`, which commutes with the
   -- Weyl elements.
   have translate (r : ℕ → ℂˣ) (τ y : 𝔰.G₁) :

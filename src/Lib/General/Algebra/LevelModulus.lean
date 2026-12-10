@@ -364,7 +364,6 @@ lemma New.exists_annihilating_polynomial_of_isUnit {K B : Type*} [CommRing K] [C
   obtain ⟨u, rfl⟩ := hy
   obtain ⟨p, hp, hzero⟩ := Algebra.IsIntegral.isIntegral (R := K) (↑u⁻¹ : B)
   refine ⟨p.reverse, by simpa using hp.leadingCoeff, ?_⟩
-  let : Invertible (↑u⁻¹ : B) := u⁻¹.invertible
   simpa only [invOf_units, Units.val_inv_eq_inv_val, inv_inv, aeval_def] using
     (Polynomial.eval₂_reverse_eq_zero_iff (algebraMap K B) (↑u⁻¹ : B) p).2 hzero
 

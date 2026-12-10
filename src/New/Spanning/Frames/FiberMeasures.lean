@@ -156,7 +156,6 @@ lemma isClosedEmbedding_vectorOfLastEntry :
         vectorOfLastEntry π t x =
           (0 : Fin 𝔰.ϱ → A) ⊕ᵥ ((x ⊕ᵥ fun _ : Unit ↦ -(π * star π)⁻¹ * t) ⊕ᵥ 0) := by
       simp [vectorOfLastEntry]
-    ext i
     simp [proj, h_std]
   have h_cont : Continuous proj := by fun_prop
   exact h_left.isClosedEmbedding h_cont (by fun_prop)

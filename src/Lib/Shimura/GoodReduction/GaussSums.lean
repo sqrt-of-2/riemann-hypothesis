@@ -390,7 +390,6 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
   -- sum over `h.MulKernel κ` times a Gaussian integral over `V`, divided by the covolume of `L`.
   -- The integral is `1 / conj (det (M κ) * det c̄)`, with `M κ` the matrix of `B x (κ y)`; the
   -- Gauss sum and `det (M κ)` have real fourth powers.
-  have : DiscreteTopology L.toAddSubgroup := (inferInstance : DiscreteTopology L)
   borelize V
   -- `μ` is Lebesgue measure on `V` in the coordinates `e` of a basis `b`, divided by `π ^ dim V`.
   let b : Basis (Fin (finrank ℂ V)) ℂ V := finBasis ℂ V

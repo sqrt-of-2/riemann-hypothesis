@@ -347,7 +347,6 @@ lemma thetaShift_comm (u v : V) :
     B.thetaShift u (B.thetaShift v f) = B.riemannPhase u v • B.thetaShift v (B.thetaShift u f) := by
   rw [hB.thetaShift_thetaShift, hB.thetaShift_thetaShift v u, add_comm v u, smul_smul,
     riemannForm_swap u v, RealComplexForm.riemannPhase, coe_fourierChar_eq_exp, ← exp_add]
-  congr 2
   push_cast
   ring
 

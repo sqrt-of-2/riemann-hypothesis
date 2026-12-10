@@ -278,7 +278,6 @@ lemma norm_translatedYThetaCube_le (w : ℂ) :
 /-- The monomial `θ^a (σ²)^b G^c` (`monomialSection`) is at most `h ^ (a + 2b + 3c)`. -/
 lemma norm_monomialSection_le (x : ℕ × ℕ × ℕ) (w : ℂ) :
     ‖ιₚ (C.monomialSection x w)‖ ≤ C.naiveHeight w ^ monomialDeg x := by
-  obtain ⟨a, b, c⟩ := x
   have hσ : ‖ιₚ (C.σ w)‖ ≤ C.naiveHeight w := C.norm_sigma_le_naiveHeight w
   have hθ : ‖ιₚ (C.θ w)‖ ≤ C.naiveHeight w := C.norm_theta_le_naiveHeight w
   have hG : ‖ιₚ (C.translatedYThetaCube w)‖ ≤ C.naiveHeight w ^ 3 :=

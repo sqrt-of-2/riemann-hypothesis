@@ -481,8 +481,7 @@ theorem IsStationary.period_lower_bound_of_surjective
   have : IsFiniteMeasureOnCompacts (ν.map f) :=
     ν.isFiniteMeasureOnCompacts_map_of_isProperMap hf_proper
   obtain ⟨h_int, h_vol⟩ := hP.integrable_periodIntegrand_and_measure_le h_steep hB h_sign_inl
-    h_weight_inl
-    h_weight_nonneg h_weight_le hl_gap hk_gap hl_le hk_le hβ h_card hh (ν.map f)
+    h_weight_inl h_weight_nonneg h_weight_le hl_gap hk_gap hl_le hk_le hβ h_card hh (ν.map f)
   -- The image `g'` in `U(η)` and the sum `σ` are determined by `g`.
   have h_snd (s : S) : hP.inducedHom (f s) = (j s).2 := hP.inducedHom_eq (h_induces s)
   have h_sum (s : S) : positionSum (f s) = σ s :=
@@ -598,8 +597,8 @@ lemma lowersFlag_conj_inl_sub_one :
 lemma inducesOn_conj_inl_sub_one :
     InducesOn 0 v i₀
       (((w * U.inl ε 1 g * w⁻¹ : USign (Sum.elim ε 1)) : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) - 1)
-      ((g : Matrix n n ℂ) - 1) := by
-  exact ⟨0, by simpa using ((mul_frame_blocks_iff hw).mp (conj_inl_sub_one_mul w g)).1⟩
+      ((g : Matrix n n ℂ) - 1) :=
+  ⟨0, by simpa using ((mul_frame_blocks_iff hw).mp (conj_inl_sub_one_mul w g)).1⟩
 
 end ConjInl
 

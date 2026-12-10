@@ -337,7 +337,6 @@ lemma gauss_sum_sq_le [Fintype n] (b : selfAdjoint (𝔸f E)) (Γ : 𝔸f E) :
   -- Weyl differencing: the squared modulus of `∫ F` is the integral of the autocorrelation `corr`.
   let L : Set (n → 𝔸f E) := ↑(stdLattice E n)
   let F (w : n → 𝔸f E) : ℂ := ψf E ((2⁻¹ : E) * (b.val * (star w ⬝ᵥ w - Γ)))
-  have F_cont : Continuous F := continuous_ψf.subtypeVal.comp (by fun_prop)
   let corr (d : n → 𝔸f E) : ℂ := ∫ w in L, starRingEnd ℂ (F w) * F (w + d)
   -- `corr d = 0` unless all `d i` are in `K`.
   let Kn : Set (n → 𝔸f E) := univ.pi fun _ : n ↦ (K : Set (𝔸f E))

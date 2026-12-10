@@ -134,6 +134,4 @@ lemma ColengthDvd.of_det_dvd [PreValuationRing O] [Fintype ι] [DecidableEq ι]
     (h_le : LinearMap.range A.mulVecLin ≤ L) : ColengthDvd (⊤ : Submodule O (ι → O)) L z :=
   Submodule.colengthDvd_iff.mp (Submodule.ColengthDvd.of_det_dvd h_dvd h_le)
 
-/-! ### Comparison with lengths -/
-
 end New

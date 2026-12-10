@@ -83,7 +83,6 @@ attribute [local aesop simp] selfDualChar ideleM splitGram middleGram latticeMid
 `R'`: `S.latticeMiddle R` is the middle block of this matrix and `splitGram` the whole matrix. -/
 lemma map_splitGram_latticeMiddle (f : R →+* R') :
     (S.latticeMiddle R).splitGram.map f = (S.latticeMiddle R').splitGram := by
-  ext i j
   aesop (add simp [fromBlocks_map, fromCols_map, fromRows_map, Function.swap, diagonal_apply,
     Matrix.one_apply, apply_ite])
 
@@ -380,12 +379,10 @@ lemma isUnimodular_latticeMiddleGram [StarRing A] (𝔰 : Shape) {N : A} (hN : N
   let inv : Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex A :=
     latticeMiddleGram 𝔰 0 + diagonal (Pi.single (inl 𝔰.k₀) N)
   have h_inv : latticeMiddleGram 𝔰 N * inv = 1 := by
-    ext i j
     aesop (add simp [inv, latticeMiddleGram, Matrix.mul_apply, diagonal, Matrix.one_apply,
       Function.swap])
   -- hermitian, as `N` is fixed by `star`; the entries of both matrices are `0`, `±1`, `±N`
   have h_herm : (latticeMiddleGram 𝔰 N)ᴴ = latticeMiddleGram 𝔰 N := by
-    ext i j
     aesop (add simp [latticeMiddleGram, diagonal, Function.swap])
   have h_mem (a b : 𝔰.MiddleIndex) : latticeMiddleGram 𝔰 N a b ∈ R ∧ inv a b ∈ R := by
     aesop (add simp [latticeMiddleGram, diagonal, Function.swap])
@@ -677,7 +674,7 @@ section Density
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔰 : Shape}
 
 /-- The element `1 / 2` of the finite adeles has trace one. -/
-noncomputable instance : TraceOne (𝔸f E) where
+noncomputable instance traceOneFiniteAdeles : TraceOne (𝔸f E) where
   element := (2⁻¹ : E)
   element_add_star := by norm_num [← map_add]
 

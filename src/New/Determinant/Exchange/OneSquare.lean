@@ -1002,7 +1002,6 @@ theorem equivariant_and_exists_sum_eq_of_areMatched :
         AreMatched ⊤ σ (χ i) Ψ Ψ' →
           ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
             (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x := by
-  intro Θ Θ'
   -- Both products of characters of `U₁` and `U₂` are the character `rankTwist ν⁻¹` of `W`, whose
   -- inverse is tame for `(𝔪, χ)`.
   have h_card : card (n₁ ⊕ n₂) = card n' + card n := by simp [← card_congr σ, add_comm]

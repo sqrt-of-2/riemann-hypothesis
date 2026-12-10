@@ -280,12 +280,6 @@ lemma weilRep_eq_integral :
   simp only [MeasurableEquiv.smul_apply, inv_smul_smul]
   simp [weilRep, Rep.integrated_apply, Rep.moveBy]
 
-/-- The value at `x` of the Weil operator of `g` on `v` is Δ(g) ∫ v(y) β(g • y, x) e(x − g • y)
-dμ(y). -/
-lemma weilRep_apply_eq_integral :
-    weilRep A g v x = A.Δ g * ∫ y : W, v y * (H.β (g • y) x * e (x - g • y)) ∂μ := by
-  simp [weilRep, integrated_apply_eq_integral]
-
 /-- Let `A` be a multiplier action of `G` on the vacuum datum (`H`, `μ`, `e`) with cocycle 1 and
 multiplier `A.Δ`, and let ω = `weilRep A` be its Weil representation on the model space of `e`. If
 `g` preserves the vacuum function, that is e(g • y) = e(y) for all `y`, then `g` acts by

@@ -238,7 +238,6 @@ lemma New.Exchange.norm_dsCoeff_translate_le {n : Type} {s : n → ℤˣ} [Finty
       pow_le_pow_left₀ (by positivity) h_div _
     _ = (2 * (‖α.val.val‖ * ‖ω.val.val‖) ^ 2 * (2 / ‖x.val.val‖) * ‖x.val.val‖⁻¹) ^ A := by
       rw [pow_mul]
-      congr 1
       ring
     _ = (2 * (‖α.val.val‖ * ‖ω.val.val‖) ^ 2) ^ A * (2 / ‖x.val.val‖) ^ A * ‖x.val.val‖⁻¹ ^ A := by
       rw [mul_pow _ ‖x.val.val‖⁻¹, mul_pow _ (2 / ‖x.val.val‖)]
@@ -834,7 +833,6 @@ lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [F
   have S_nonneg : 0 ≤ S := (norm_nonneg _).trans (hS x)
   -- `reps` represents the cosets, `supp` those meeting the level condition, `base` is that of `1`
   obtain ⟨reps, hC, one_mem⟩ := ((inlLine E s).range.subgroupOf Z.Γ).exists_isComplement_left 1
-  have : Countable reps := reps.to_countable.to_subtype
   let supp : Set reps := {γ : reps | ∃ k : G E s, (transl γ k).2 ∈ principalLevel (n ⊕ Unit) a}
   obtain ⟨k, hk⟩ :
       ∃ k : supp → G E s, ∀ γ : supp, (transl γ (k γ)).2 ∈ principalLevel (n ⊕ Unit) a :=

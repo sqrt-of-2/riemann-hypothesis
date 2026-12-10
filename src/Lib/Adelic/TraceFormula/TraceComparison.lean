@@ -365,8 +365,7 @@ lemma map_embFin_centralizer_le {s' : n → ℤˣ} (W : Space E n s') {y : GL n 
   -- `a` is an isometry of `V` or `W` exactly if its conjugate by the frame is unitary.
   have ha' : a ∈ U W.J := by
     rw [mem_unitaryGroupOf_iff, star_eq_conjTranspose, ← W.mem_U_one_iff_gram_eq gram_xFin,
-        ← h_conj a h_comm,
-      V.mem_U_one_iff_gram_eq gram_xFin]
+      ← h_conj a h_comm, V.mem_U_one_iff_gram_eq gram_xFin]
     exact mem_unitaryGroupOf_iff.1 ha
   refine ⟨⟨a, ha'⟩, mem_centralizer_singleton_iff.2 (Subtype.ext h_comm.symm), ?_⟩
   simp [Gf.val_ext_iff, coe_embFin, h_conj a h_comm]

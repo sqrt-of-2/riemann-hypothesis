@@ -598,9 +598,8 @@ lemma IsPointwiseSurjective.isCover {F : AbFunctor D} (hp : IsPointwiseSurjectiv
     IsCover F p := by
   -- `range p` is all of `Y`, so its inclusion is an isomorphism
   have : IsIso (range p).ι := (range p).eq_top_iff_isIso.1 (by
-    ext x x_1 : 3
-    simp_all only [range_obj, Set.mem_range, top_obj, Set.mem_univ, iff_true]
-    apply hp : range p = ⊤)
+    ext x y : 3
+    simpa using hp x y : range p = ⊤)
   exact .of_isIso _
 
 end CechDescent

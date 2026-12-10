@@ -88,7 +88,6 @@ lemma point_snd_eq_zero_of_section {K R : Type*} [Field K] [CharZero K] [CommRin
     ⟨ρ, AlgHom.ext hρ⟩
   -- Over an Artinian algebra the kernel of a field point is a minimal prime.
   have : IsArtinianRing R := IsArtinianRing.of_finite K R
-  have : Nontrivial K := GroupWithZero.toNontrivial
   have : (RingHom.ker c).IsPrime := RingHom.ker_isPrime c
   have hm : RingHom.ker c ∈ (⊥ : Ideal R).minimalPrimes :=
     IsArtinianRing.mem_minimalPrimes bot_le
@@ -380,7 +379,6 @@ lemma exists_isLieLine {R : Type} [CommRing R] [IsLocalRing R] [Algebra R k]
       (eq_zero_iff_factors_zero_section.trans (.symm eq_zero_iff_factors_zero_section))
   -- `h_lin`: on tangent vectors the coordinates are additive and turn `a • ·` into `m a`
   obtain ⟨h_zero, h_lin⟩ := h_jac (φ := ofHom (algebraMap R k[ε])) rfl
-  have : IsSqZeroExt (ofHom (fstHom k k k).toRingHom) := isSqZeroExt_fstHom
   replace h_lin := h_lin (ψ := ofHom (fstHom k k k).toRingHom)
   -- `Z a` is the unique tangent vector with coordinates `a Y ε`
   have h_exu (a : k) : ∃! v, r ≫ v = 0 ∧ tangentCoords z (p v) = (Y · • inr a) := by

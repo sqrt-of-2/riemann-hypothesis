@@ -134,7 +134,6 @@ lemma formRep_transposedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ} (
     -- As `(u, 1)` fixes the datum, `u` fixes every transposed lift.
     have h_datum := D.pairWeil_gridChar_modDatum_eq_self z ϑ i hu (u' := 1) (map_one _)
     simp only [pointTransposedLift, LinearMap.smul_apply, map_smul]
-    apply congrArg ((triangleGLCard z ϑ i : ℂ) • ·)
     simpa using! h_arrow.formRep_formLift_of_eq_smul (c := 1)
       ((h_datum _ _).trans (one_smul ℂ _).symm) x
   rw [transposedChain_of_lt ϑ hi_lt, LinearMap.comp_apply, h_pointLift_fixed]

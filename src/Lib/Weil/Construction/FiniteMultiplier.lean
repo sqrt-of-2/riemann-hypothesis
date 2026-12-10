@@ -794,7 +794,6 @@ lemma glMultiplier_map_star (γ : GL ι (𝔸f E)) :
   change IsSaturating (Ô E).matrix (γ.map (starRingEnd (𝔸f E)))
     (GeneralLinearGroup.map (starRingEnd (𝔸f E)) u) at h_star
   rw [h_star.glMultiplier_eq, hu.glMultiplier_eq, ← chiFin_star]
-  congr 1
   rw [GeneralLinearGroup.map_det]
   rfl
 

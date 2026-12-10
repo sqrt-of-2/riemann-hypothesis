@@ -358,8 +358,6 @@ lemma labelIdem_orthogonal : OrthogonalIdempotents (labelIdem (k := k) n) := by
   obtain _ | ⟨hc, hd⟩ := em' (IsLabel (Fintype.card n) c ∧ IsLabel (Fintype.card n) d)
   · -- If `c` or `d` is not a label of degree `|n|`, one factor is `0`.
     aesop (add simp labelIdem)
-  let : Invertible (Nat.card (GL n k) : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.2 Nat.card_pos.ne')
   obtain ⟨V, hV_simple, hV⟩ := hc.isIrreducibleChar_labelChar (n := n) (faithfulChar k)
   have := FDRep.isIrreducible_of_simple V
   by_cases hcd : c = d

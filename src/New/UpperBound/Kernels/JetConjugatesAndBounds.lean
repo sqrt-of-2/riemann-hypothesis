@@ -191,7 +191,6 @@ theorem New.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : T
   · intro f hf
     refine Submodule.span_induction ?_ (by simp) (by simp +contextual) (by simp +contextual)
       (h_span hf)
-    rintro _ ⟨w, rfl⟩ x
     simp [hL, hχ, rho_finVec_rho_finVec, mul_left_comm stdLattice.half, mul_assoc]
   · intro f hf
     refine Submodule.span_induction ?_ (by simp [IsJetConjugate])

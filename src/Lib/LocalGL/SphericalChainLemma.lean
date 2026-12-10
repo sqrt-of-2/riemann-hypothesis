@@ -145,13 +145,8 @@ lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
   let c₀ (_ : Fin N) : (LocField w)ˣ := ϖ⁻¹
   let c₁ (i : Fin N) : (LocField w)ˣ := if i = 0 then 1 else ϖ⁻¹
   have single_eq : mulSingle 0 ϖ = c₀⁻¹ * c₁ := by
-    subst h_sum
-    simp_all only [Int.reduceNeg, mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall,
-      MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
-      invTransposeGL_mem_intGL, SetLike.coe_mem, implies_true, ρ', c₀, c₁]
-    ext x_1 : 3
-    simp_all only [Int.reduceNeg, Pi.mul_apply, Pi.inv_apply, inv_inv, mul_ite, mul_one, mul_inv_cancel]
-    grind
+    ext i : 1
+    by_cases hi : i = 0 <;> simp [c₀, c₁, hi]
   have dual₀ (i : ℕ) {j : ℕ} (h_sum : 0 + (i + j) = N) :
       partialHecke ρ' 0 j x = ρ.ρ (diagGL c₀) (partialHecke ρ.ρ 0 i x) := by
     simpa [ρ', c₀] using partialHecke_dual hϖ hx i h_sum
@@ -214,7 +209,6 @@ lemma New.Patching.partialHecke_hyperplane_count_dual {ϖ : (LocField w)ˣ}
     a (partialHecke ρ.ρ 0 N x) = partialHecke ρ.ρ 1 (N - 1) x ∧
     -- (c)
     (partialHecke ρ.ρ 0 N x = 0 → x = 0) := by
-  intro a
   exact ⟨fun i j h_sum ↦ compactMean_apply_inv_partialHecke_one_succ hx hϖ h_sum,
     apply_inv_partialHecke_zero_top hx hϖ, eq_zero_of_partialHecke_zero_top hx hϖ⟩
 

@@ -331,12 +331,6 @@ variable {p : ℕ} [ThePrime p] {T T' T'' A A' : Type} [AddCommGroup T] [Module 
   [CommRing A'] [Algebra ℤ_[p] A] [Algebra ℤ_[p] A']
   (b : T →ₗ[ℤ_[p]] T' →ₗ[ℤ_[p]] T'')
 
--- A shortcut instance: without it, the instance searches for `FaithfulSMul Ainf _` in later files
--- do not finish.
-open scoped Classical in
-/-- The ideals of `OFlat` (the tilt `O^♭`) are linearly ordered. -/
-noncomputable instance : LinearOrder (Ideal OFlat) := by infer_instance
-
 /-- The `A`-bilinear map `(A ⊗ T) × (A ⊗ T') → A ⊗ T''` obtained from a `ℤ_p`-bilinear map
 `b : T × T' → T''` by extension of scalars. -/
 noncomputable def baseChangePairing : A ⊗[ℤ_[p]] T →ₗ[A] A ⊗[ℤ_[p]] T' →ₗ[A] A ⊗[ℤ_[p]] T'' :=
@@ -659,10 +653,8 @@ noncomputable def coordAction : Representation ℤ_[p] Γ (ι → B) where
   toFun g := ((repMatrix ρ e g).map (algebraMap ℤ_[p] B)).mulVecLin ∘ₗ
     actionRep ℤ_[p] (ι → B) toGp g
   map_one' := by
-    simp_all
-    ext i x x_1 : 3
-    simp_all only [coe_comp, coe_single, Function.comp_apply, DistribSMul.toLinearMap_apply, Pi.smul_apply, one_smul,
-      FunLike.coe_one_eq_id, id_eq]
+    ext : 3
+    simp
   -- `Gp p` fixes the entries of `repMatrix ρ e g`, which come from `ℤ_[p]`
   map_mul' := by simp [LinearMap.ext_iff, mul_smul, mulVec_eq_sum, Finset.smul_sum]
 

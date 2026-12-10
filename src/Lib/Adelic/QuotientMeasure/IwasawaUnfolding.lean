@@ -164,7 +164,6 @@ lemma integral_tsum_block
     ∑' y : D, ∫ x : G, k y x ∂Γ.quotMeasure μ = ∫ x : G, ∑' y : C, k y x ∂S.quotMeasure μ := by
   subst Γ
   obtain ⟨action, hC, hD, hk⟩ := exists_range_action_on_block hi hC hD hk
-  let := action
   obtain ⟨hD_norm, hC_norm⟩ := identDistrib_tsum_block (μ := μ) (k := fun y x ↦ ‖k y x‖ₑ)
     hS hC hD (fun T ↦ Measurable.tsum fun y : T ↦ (hk_meas y).eNorm)
     (fun γ y x ↦ congrArg eNorm (hk γ y x))

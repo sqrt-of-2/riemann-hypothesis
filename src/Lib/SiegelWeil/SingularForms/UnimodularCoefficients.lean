@@ -119,8 +119,6 @@ private lemma exists_continuousAddEquiv_selfAdjoint_prod (a : GL Unit (𝔸 E)) 
           first | rw [← map_zero (toAdele (E := E))] | rw [← map_one (toAdele (E := E))]
           exact congrArg (toAdele (E := E)) (by field_simp [j_ne_zero]; ring)
       map_add' x₁ x₂ := by
-        obtain ⟨⟨p₁, hp₁⟩, ⟨q₁, hq₁⟩⟩ := x₁
-        obtain ⟨⟨p₂, hp₂⟩, ⟨q₂, hq₂⟩⟩ := x₂
         simp only [AddSubgroup.coe_add, smul_add]
         abel }
   refine ⟨e, fun x ↦ ?_⟩

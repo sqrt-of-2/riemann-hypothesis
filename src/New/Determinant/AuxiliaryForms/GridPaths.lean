@@ -280,7 +280,7 @@ lemma Turn.exists_corner {i j : ℕ} {z : Bool}
   cases h_turn with
   | @inner _ w a b q r hΓ =>
     have hab : a + 1 ≤ Γ.diagonalIndex ∧ Γ.diagonalIndex ≤ b := r.le_and_le
-    grind <;> cases hs <;> first | exact ⟨q, r, hΓ, rfl⟩ | lia
+    grind
   | diagonal q => grind
 
 /-- A turn at `(j, j)` takes place on the diagonal: both halves reach `(j, j + 1)`, and their last

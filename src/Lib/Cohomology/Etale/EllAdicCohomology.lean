@@ -130,8 +130,7 @@ def ellAdicCohom.galoisAction (X : Over (Spec R)) (n : ℕ) :
       map_mul' g g' := LinearMap.ext fun x ↦ by
         let tr (h : Ω ≃ₐ[R] Ω) :
             ((geomPoints R Ω).op.obj ⟨X⟩).unop ⟶ ((geomPoints R Ω).op.obj ⟨X⟩).unop :=
-          baseChangeTransition (pointsToBase X.hom) (CommRingCat.ofHom h)
-            (by ext r; simp)
+          baseChangeTransition (pointsToBase X.hom) (CommRingCat.ofHom h) (by ext r; simp)
         have h_tr : tr g ≫ tr g' = tr (g * g') := by
           ext B z
           exact baseChangeOf.ext rfl fun _ ↦ rfl
@@ -150,8 +149,7 @@ lemma ellAdicCohom.map_galoisAction {X Y : Over (Spec R)} (f : X ⟶ Y) (g : Γ)
     ((geomPoints R Ω).op.map f.op).unop
   let tr (Z : Over (Spec R)) :
       ((geomPoints R Ω).op.obj ⟨Z⟩).unop ⟶ ((geomPoints R Ω).op.obj ⟨Z⟩).unop :=
-    baseChangeTransition (pointsToBase Z.hom) (CommRingCat.ofHom g_aut)
-      (by ext r; simp)
+    baseChangeTransition (pointsToBase Z.hom) (CommRingCat.ofHom g_aut) (by ext r; simp)
   have h_comm : fm ≫ tr Y = tr X ≫ fm := by
     ext B z
     exact baseChangeOf.ext rfl fun _ ↦ rfl

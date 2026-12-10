@@ -73,9 +73,6 @@ namespace New.QZ
 lemma isAddTorsion : IsAddTorsion QZ :=
   AddCircle.isAddTorsion_rat (p := (1 : ℚ))
 
-/-- Every element of `ℚ/ℤ` is the class of a rational number. -/
-lemma mk_surjective : Surjective mk := mk'_surjective (AddSubgroup.zmultiples 1)
-
 /-- The group homomorphism from `ℚ/ℤ`, written multiplicatively, to `ℂˣ` sending the class of `x`
 to `exp (2 π i x)`. -/
 def expUnit : Multiplicative QZ →* ℂˣ :=

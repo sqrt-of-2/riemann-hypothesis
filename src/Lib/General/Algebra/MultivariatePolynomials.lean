@@ -365,8 +365,6 @@ lemma New.Variety.multivariate_hensel {A : Type*} [CommRing A] [HenselianLocalRi
     simp [origin.map_det, hjac]
   let π : Away Z.jacobian →ₐ[A] ResidueField A := liftAlgHom Z.jacobian hunit
   -- Lift the closed-fibre point over the Henselian pair and restrict to the equations.
-  have : Algebra.Etale A (Away Z.jacobian) :=
-    Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mpr inferInstance
   obtain ⟨τ, -⟩ := (TauCeti.HenselianRing.comp_bijective (maximalIdeal A)).surjective π
   let σ : Q →ₐ[A] A := τ.comp (algHom A Q (Away Z.jacobian))
   refine ⟨fun i ↦ σ (Z.val i), fun i ↦ ?_⟩

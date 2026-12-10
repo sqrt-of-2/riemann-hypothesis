@@ -87,7 +87,6 @@ lemma mem_zmultiples_of_index_prime [V.Normal] {β x : (unitsModule Γ).H2} (h_p
   -- Tate's formula for the norm from `K = fixedFieldOf (ker ψ)` gives `#(kˣ ⧸ N) = [Γ : ker ψ]`.
   have card_eq : Nat.card (kˣ ⧸ N) = (QZChar.ker ψ).index := by
     set l : ℕ := (QZChar.ker ψ).index
-    have : NeZero l := ⟨h_prime.ne_zero⟩
     obtain ⟨qk_ne, qk_eq⟩ := cokerKerIndex_local_units L l (topEquiv (G := kˣ)).toAdditive
     have qK_eq := (cokerKerIndex_local_units h_ext.isLocalGalois l
       (topEquiv (G := (fixedFieldOf (QZChar.ker ψ))ˣ)).toAdditive).2

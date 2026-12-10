@@ -391,7 +391,6 @@ variable {E : Type} [Field E] [CMBase E] {R : Subalgebra (𝓞 E) E}
 
 private lemma ModuliPoint.act_eq_self {n : Type} [Fintype n] [DecidableEq n]
     (a : ModuliPoint E n ν) {g : GUPlus E n} (hg : g.val = 1) : a.act g = a := by
-  cases a
   simp only [act, hg, mul_one, Pi.one_apply, map_one, one_smul]
 
 private lemma ModuliPoint.act_mul {n : Type} [Fintype n] [DecidableEq n]

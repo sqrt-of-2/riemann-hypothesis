@@ -929,7 +929,7 @@ lemma FrobeniusCycle.pieriStepMap_mem_defectCone_iff {a' : Fin k}
   cases h_even : T.isEven i <;>
     simp only [h_even, cast_pow, Bool.false_eq_true, ↓reduceIte, pieriStepMap_apply, Pi.one_apply,
       Equiv.Perm.coe_one, id_eq, neg_mul, one_mul, neg_sub, tsub_le_iff_right, sub_add_cancel]
-  grind <;> linarith
+  grind
 
 /-- For a Frobenius cycle `T` with `q = T.P ^ N`, the cone `T.defectCone a 0` of Pieri's
 inequalities fills the part `∏ (q - 1) / (q ^ (l + 1) - 1)`, over `l < k`, of the volume of every

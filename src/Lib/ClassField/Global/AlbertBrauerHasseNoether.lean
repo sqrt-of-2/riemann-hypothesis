@@ -35,8 +35,6 @@ and deduces the Albert–Brauer–Hasse–Noether theorem.
   (`New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem`).
 * `New.exists_hasPrimeDensity_addChar_uniformizer`: the values of a character `f` of the quotient by
   `W` at the `ϖ_v` have mean `1 - m` if `f` is trivial and `-m` otherwise, for some `m : ℕ`.
-* `New.exists_localNorm_of_abelianLift_artinAt`: an element of a completion with trivial local
-  symbol is a local norm.
 * `New.albert_brauer_hasse_noether`: a class in H²(Γ, Ωˣ) is zero if it dies at every finite place
   and over a finite extension in which the real places stay real.
 
@@ -442,34 +440,6 @@ lemma abelianLift_artinMap_adeleNorm (y : (𝔸f L)ˣ) :
     abelianLift χ (artinMap Γ (Units.map (adeleNorm K L) y)) = 1 := by
   rw [abelianLift_artinMap_eq_finprod, finprod_eq_one_of_forall_eq_one fun _ ↦
     abelianLift_artinAt_eq_one_of_mem_closure adeleNorm_mem_closure]
-
-/-- The kernel of the local symbol consists of local norms. Let L be the field cut out by χ, let w
-be a finite place of L over the place v = `w.below K` of K, and let x be a unit of the completion
-K_v of K at v with `χ (artinAt Γ v x)` trivial. Then there is a unit y of the completion
-`LocField w` of L at w whose local norm to K_v is x. -/
-lemma exists_localNorm_of_abelianLift_artinAt {w : FinPlace L} {x : (LocField (w.below K))ˣ}
-    (hx : abelianLift χ (artinAt Γ (w.below K) x) = 1) :
-    ∃ y : (LocField w)ˣ, localNorm K w y = x := by
-  rw [w.isPlaceOver_placeOver.isPlaceOver_below.abelianLift_artinAt] at hx
-  -- Inside the decomposition group, `χ` kills exactly the elements that come from `Gal(Ω/L)`.
-  have h_ker (g : decompGroup Γ (placeOver w)) :
-      (χ : Γ → QZ) g = 0 ↔ ∃ g' : decompGroup (ker χ) (placeOver w), (ker χ).subtype g' = g := by
-    simp_all
-    obtain ⟨val, property⟩ := χ
-    obtain ⟨val_1, property_1⟩ := g
-    simp_all only
-    apply Iff.intro
-    · intro a
-      apply Exists.intro
-      · exact property_1
-      · simp_all only [MulAction.mem_stabilizer_iff]
-        exact a
-    · intro a
-      obtain ⟨w_1, h⟩ := a
-      exact w_1
-  exact (w.isPlaceOver_placeOver.isNormCompatible (ker χ).subtype 1 (fun _ _ ↦ rfl)
-    (IsScalarTower.algebraMap_apply K L Ω)).exists_localNorm_eq
-    (χ := QZChar.comap (subgroupIncl _) χ) h_ker hx
 
 open InfinitePlace Subgroup Finset Nat SUnit DiscreteModule MulSemiringAction Function
 

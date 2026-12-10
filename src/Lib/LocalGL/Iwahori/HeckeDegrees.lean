@@ -217,10 +217,8 @@ over `i < j`, the number of cosets in `K t K / K`. -/
   have hM_tri (c : C) : (∀ i j : Fin N, j < i → v (unitriangularOfClasses c i j) < 1) ∧
       ∀ i : Fin N, v (unitriangularOfClasses c i i - 1) < 1 := by
     refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩
-    · simp only [unitriangularOfClasses, of_apply, hij.asymm, ↓reduceDIte,
-        diagonal_apply_ne _ hij.ne', ZeroMemClass.coe_zero, map_zero, _root_.zero_lt_one]
-    · simp only [unitriangularOfClasses, of_apply, lt_irrefl i, ↓reduceDIte, diagonal_apply_eq,
-        Pi.one_apply, OneMemClass.coe_one, sub_self, map_zero, _root_.zero_lt_one]
+    · simp [unitriangularOfClasses, hij.asymm, one_apply_ne hij.ne']
+    · simp [unitriangularOfClasses]
   have h_lift (c : C) : ∃ g ∈ proIwahori, g.val = unitriangularOfClasses c :=
     exists_proIwahori_coe_eq (unitriangularOfClasses c)
       (fun i j ↦ (if h : i < j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).2)
@@ -598,10 +596,8 @@ private lemma exists_proIwahori_row_eq (r : Fin N) :
   have hM_tri (u : Fin N → ResField w) :
       (∀ i k : Fin N, k < i → v (M u i k) < 1) ∧ ∀ i : Fin N, v (M u i i - 1) < 1 := by
     refine ⟨fun i k hk ↦ ?_, fun i ↦ ?_⟩
-    · simp only [M, of_apply, hk.le, true_or, ↓reduceIte, diagonal_apply_ne _ hk.ne',
-        ZeroMemClass.coe_zero, map_zero, _root_.zero_lt_one]
-    · simp only [M, of_apply, le_refl, true_or, ↓reduceIte, diagonal_apply_eq, Pi.one_apply,
-        OneMemClass.coe_one, sub_self, map_zero, _root_.zero_lt_one]
+    · simp [M, hk.le, one_apply_ne hk.ne']
+    · simp [M]
   have h_lift (u : Fin N → ResField w) : ∃ g ∈ proIwahori, g.val = M u :=
     exists_proIwahori_coe_eq (M u)
       (fun i k ↦ (if k ≤ i ∨ i ≠ r then diagonal 1 i k else (u k).out : LocInt w).2) (hM_tri u)

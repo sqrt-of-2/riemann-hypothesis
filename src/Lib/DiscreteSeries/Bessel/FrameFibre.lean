@@ -181,8 +181,6 @@ theorem lintegral_eq_unipotent_coords {K : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ)
   -- translate `a` and split it into its skew-hermitian and hermitian parts.
   let F (a : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℂ) (b : Matrix (Fin 𝔰.ϱ) 𝔰.κ ℂ) : ℝ≥0∞ :=
     K (𝔰.dualCols + (𝔰.isotropicCols * a + 𝔰.definiteCols * -bᴴ))
-  have := Measure.IsAddHaarMeasure.isNegInvariant_of_regular
-    (volume : Measure (Matrix 𝔰.κ (Fin 𝔰.ϱ) ℂ))
   have h_rows : MeasurePreserving
       fun x : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℂ × Matrix (Fin 𝔰.ϱ) 𝔰.κ ℂ ↦ fromRows x.1 (-x.2ᴴ) :=
     measurePreserving_fromRows.comp ((MeasurePreserving.id volume).prod

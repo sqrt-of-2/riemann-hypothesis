@@ -196,6 +196,17 @@ macro_rules
       try split_ifs
       all_goals linarith))
 
+/-- `scale_arith_only D` is `scale_arith D` after clearing every hypothesis but `D`, which keeps
+`linarith` fast when the context holds many unrelated facts. -/
+syntax "scale_arith_only " ident : tactic
+
+macro_rules
+  | `(tactic| scale_arith_only $D) => `(tactic| (
+      clear_aux_decl
+      clear * - $D
+      repeat clear ‹_›
+      scale_arith $D))
+
 /-- The inequalities of `New.Data.scale_inequalities'` that `scale_grind` uses, with numerals of
 at most `1000`. -/
 lemma scale_inequalities_small :
@@ -447,17 +458,13 @@ lemma hasLogLower_of_le [D.HasLogLower G l'] (hGF : G ≤ F) : D.HasLogLower F l
 
 section
 
--- The default proof of `l < l'` first clears all hypotheses but `D`, which keeps `grind` fast.
+-- The default proof `scale_arith_only D` of `l < l'` first clears all hypotheses but `D`.
 variable [D.HasLogUpper F l] [D.HasLogLower G l'] [D.HasLogUpper A l] [D.HasLogLower B l']
 
 include D
 /-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F < G`. -/
 protected lemma lt_of_hasLogBound
-    (h_exp : l < l' := by
-      clear_aux_decl
-      clear * - D
-      repeat clear ‹_›
-      scale_arith D) :
+    (h_exp : l < l' := by scale_arith_only D) :
     F < G :=
   calc F ≤ |F| := le_abs_self F
     _ ≤ exp l := D.hasLogUpper_iff.1 inferInstance
@@ -466,29 +473,17 @@ protected lemma lt_of_hasLogBound
 
 /-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F ≤ G`. -/
 protected lemma le_of_hasLogBound
-    (h_exp : l < l' := by
-      clear_aux_decl
-      clear * - D
-      repeat clear ‹_›
-      scale_arith D) :
+    (h_exp : l < l' := by scale_arith_only D) :
     F ≤ G := (D.lt_of_hasLogBound h_exp).le
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A < B`. -/
 lemma nat_lt_of_hasLogBound
-    (h_exp : l < l' := by
-      clear_aux_decl
-      clear * - D
-      repeat clear ‹_›
-      scale_arith D) :
+    (h_exp : l < l' := by scale_arith_only D) :
     A < B := cast_lt.mp (D.lt_of_hasLogBound h_exp)
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A ≤ B`. -/
 lemma nat_le_of_hasLogBound
-    (h_exp : l < l' := by
-      clear_aux_decl
-      clear * - D
-      repeat clear ‹_›
-      scale_arith D) :
+    (h_exp : l < l' := by scale_arith_only D) :
     A ≤ B := (D.nat_lt_of_hasLogBound h_exp).le
 
 end

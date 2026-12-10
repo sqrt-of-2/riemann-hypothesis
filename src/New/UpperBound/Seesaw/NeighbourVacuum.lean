@@ -127,8 +127,7 @@ conjugates. -/
 lemma star_neighbourTranslation_dotProduct_eq_zero :
     star (neighbourTranslation X X'' y) ⬝ᵥ x = 0 := by
   rw [← idem_conjClosure_smul_neighbourTranslation hπ, star_smul, star_idem_conjClosure,
-    smul_dotProduct,
-    ← dotProduct_smul, mem_vanishingAbove.1 hx, dotProduct_zero]
+    smul_dotProduct, ← dotProduct_smul, mem_vanishingAbove.1 hx, dotProduct_zero]
 
 /-- Let `N = π π̄` with `π` a uniformiser at the places of `P`, none conjugate to another, and a
 unit elsewhere (`hπ`). The matrix `neighbourTranslation X X'' y`, made from residues `y` modulo

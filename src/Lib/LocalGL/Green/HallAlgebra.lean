@@ -603,7 +603,6 @@ lemma blockAverage_mul :
     | ⟨⟨A, B⟩, y, s⟩ => ⟨a ∘ₗ s.out - s.out ∘ₗ b + y,
       comap (LinearEquiv.skewProd 1 1 s.out).toLinearMap (g' := blockTriangularEnd a b y)
         (by
-          rintro ⟨w, v⟩
           simp only [coprod_apply, LinearMap.prod_apply, LinearMap.coe_add, Function.prod_apply,
             Pi.add_apply, LinearMap.sub_apply, coe_comp, Function.comp_apply, LinearMap.zero_apply,
             Prod.mk_add_mk, add_zero, LinearEquiv.coe_coe, LinearEquiv.skewProd_apply,

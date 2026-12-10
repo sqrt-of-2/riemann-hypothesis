@@ -99,6 +99,7 @@ variable {A}
 namespace IntegralPlace
 
 /-- The ring of integers of the finite place: the compact open subring O of A. -/
+@[nolint unusedArguments]
 abbrev integers [IntegralPlace A] : Subring A := O
 
 variable [P : IntegralPlace A]

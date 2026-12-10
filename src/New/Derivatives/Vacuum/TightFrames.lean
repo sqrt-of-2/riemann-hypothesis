@@ -565,7 +565,6 @@ lemma jetSeries_eq_prod_of_entireTheta_smul (hf : f ∈ V.finitePart) {I : Type*
   calc line (V.jetSeries c f)
     _ = taylorAtZero fun t : ℂ ↦ entireTheta f (c • t • v) := by
       rw [h_line, taylor_line_eq_subst_jetSeries hf]
-      congr 1; ext p
       simp only [linearSeries, Fintype.sum_unique, PowerSeries.X]
     _ = taylorAtZero fun x : ℂ ↦ ∏ i, G i (μ i ⬝ᵥ v * x) := by
       simp only [h_prod, dotProduct_smul, smul_eq_mul, mul_comm]
@@ -975,7 +974,6 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
   generalize hb : a / conj (δ : ℂ) = b
   have hδ : conj (δ : ℂ) ≠ 0 := right_ne_zero_of_mul (hN.trans_ne (Nat.cast_ne_zero.2 hN_ne))
   obtain rfl : a = b * conj (δ : ℂ) := (div_eq_iff hδ).1 hb
-  obtain rfl : ε = 1 := hV.signs_eq_one
   let A (i : I × n) : (InfinitePlace (P.E s) × n → ℂ) →L[ℂ] ℂ :=
     resolutionLinearForm (b / P.areaScale) w i
   let B : RealComplexForm (InfinitePlace (P.E s) × n → ℂ) :=

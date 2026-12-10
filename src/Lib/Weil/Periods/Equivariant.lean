@@ -179,7 +179,6 @@ omit [Fintype X] in
 /-- The function `Y.unipotentChar` on `G E ε` is continuous. -/
 @[fun_prop]
 lemma continuous_unipotentChar : Continuous Y.unipotentChar := by
-  have h_mat : Continuous V.ratCoordMatrix := V.isEmbedding_ratCoordMatrix.continuous
   exact continuous_subtypeVal.comp (continuous_stdAddChar.comp (by fun_prop))
 
 omit [Fintype X] in

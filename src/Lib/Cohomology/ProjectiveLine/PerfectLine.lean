@@ -396,9 +396,6 @@ private lemma bijective_glueLinear :
       (glueLinear ⟨false⟩ x, glueLinear ⟨true⟩ x) := by
   -- The inverse sends `(a, w)` to `(a + w₋, a - w₊)`, where `w₊` and `w₋(T⁻¹)` are the parts of
   -- `w` of exponent `≥ 0` and `< 0`.
-  have {B : Type} [CommRing B] [Algebra OFlat B] :
-      ZeroHomClass (OFlat[ℚ≥0] →ₐ[OFlat] B) OFlat[ℚ≥0] B :=
-    RingHomClass.toAddMonoidHomClass.toZeroHomClass
   let split : (ℚ →₀ OFlat) →ₗ[OFlat] OFlat[ℚ≥0] × OFlat[ℚ≥0] :=
     Finsupp.linearCombination OFlat fun t : ℚ ↦
       if 0 ≤ t then (0, -single t.toNNRat 1) else (single (-t).toNNRat 1, 0)

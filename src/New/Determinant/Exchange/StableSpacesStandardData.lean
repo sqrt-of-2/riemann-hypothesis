@@ -676,11 +676,9 @@ lemma New.Exchange.IsEquivariantLift.partialMean_shear
     let Ψ' (y : Matrix m b (LocProd 𝔠.ramifiedPlaces)) : ℂ :=
       Ψ (y + (x⁻¹.adeleMatrix * u).map (componentsAt 𝔠) *
         ((c * x.adeleMatrix).map (componentsAt 𝔠) * y))
-    Ψ' ∈ M ∧ A.partialMean B D T (𝒟 Ψ') x = A.partialMean B D T (𝒟 Ψ) (ν⁻¹ * x) := by
-  intro Ψ'
-  obtain ⟨h_mem, h_shift⟩ : Ψ' ∈ M ∧ ∀ y : G E r, 𝒟 Ψ' (y * x) = 𝒟 Ψ (y * (ν⁻¹ * x)) :=
-    h_lift.apply_shear hΨ hν hc x
-  exact ⟨h_mem, by simp only [partialMean, centerCoeff, ← mul_assoc, h_shift]⟩
+    Ψ' ∈ M ∧ A.partialMean B D T (𝒟 Ψ') x = A.partialMean B D T (𝒟 Ψ) (ν⁻¹ * x) :=
+  (h_lift.apply_shear hΨ hν hc x).imp_right fun h_shift ↦ by
+    simp only [partialMean, centerCoeff, ← mul_assoc, h_shift]
 
 /-- Let `𝒟` be an equivariant lift on `M`. Let `A` split one isotropic line off `X`, `B` split `b`
 planes off what remains and `D` split `X` over `W₁`, and let the adelic isotropic frame `kAdelic` of

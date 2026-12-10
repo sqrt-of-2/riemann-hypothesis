@@ -238,8 +238,6 @@ private lemma exists_openNormalSubgroup_forall_zmod_eq_zero (G' : OpenSubgroup G
         ∀ g ∈ G'', y g = 0 := by
   -- The continuous homomorphisms `G' → ℤ / m` that are unramified outside the primes above `S`
   -- form a finite set `Y`.
-  let : TopologicalSpace (ZMod m) := ⊥
-  have : DiscreteTopology (ZMod m) := ⟨rfl⟩
   let H : Subgroup Gal(Ω/E) := G'.toSubgroup
   let V : DiscreteModule ℤ H := .of (.trivial ℤ H (ZMod m))
   let S' : Set (FinPlace (fixedFieldOf H)) := FinPlace.below E ⁻¹' S

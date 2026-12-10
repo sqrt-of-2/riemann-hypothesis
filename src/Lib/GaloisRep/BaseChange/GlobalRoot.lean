@@ -711,11 +711,6 @@ theorem exists_mem_coe_eq_norm_aeval_of_forall_det_aeval_mem {R A : Type*} [Comm
   rw [Algebra.norm_eq_matrix_det b, ← aeval_algHom_apply]
   simp_all
 
-/-- The finite idele of `y` in `Lˣ` is the image of `y` in the finite adeles. -/
-private lemma New.coe_principalIdele {L : Type*} [Field L] [NumberField L] (y : Lˣ) :
-    ((principalIdele y : (𝔸f L)ˣ) : 𝔸f L) = algebraMap L (𝔸f L) y :=
-  rfl
-
 /-- The Hasse principle at one prime factor `q`, for the step `E'/E` with character `μ` and `σ` of
 prime order `p`. Here `θ` presents the adeles of the CM field `L = E'[X] / (q)` as adelic
 polynomials modulo `q`, and `T c = z * σ c`. Here `θ (f̄(v)) = star (θ f)`, `θ z` is a unit with

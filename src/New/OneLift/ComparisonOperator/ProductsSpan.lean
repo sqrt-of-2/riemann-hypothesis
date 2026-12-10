@@ -353,7 +353,6 @@ lemma flatKernelWeight_antiholomorphicWeight_bounds (o : D.CarrierIndex → ℤ)
     grind [reducedHalfGap]
   · have h_le : D.m ≤ card (FirstFactorIndex j) := by grind [card_firstFactorIndex j]
     grw [← two_mul_card_detIndex_add_le j w]
-    norm_cast
     cases i <;> simp [antiholomorphicWeight, -card_sum] <;> grind
 
 /-- The character `carrierChar j` of the kernels on `(S, W̃)` and `(S, W̃ ⊕ W♭)` has weight

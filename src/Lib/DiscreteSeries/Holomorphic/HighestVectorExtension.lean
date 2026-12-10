@@ -239,7 +239,6 @@ theorem eventually_exists_lowerMask_mul_borel {P Q : Set (Matrix n n ℂ)}
   have h_mem (Z : Matrix n n ℂ) : 1 + L Z ∈ blockDiagAlg ε :=
     add_mem (one_mem _) (mem_blockDiagAlg.2 fun i j h_sign ↦ by simp [L, h_sign])
   have h_idem (Z : Matrix n n ℂ) : lowerMask ε o (L Z) = lowerMask ε o Z := by
-    ext i j
     simp +contextual [L]
   obtain ⟨ψ, ⟨hψ, hψ_one⟩, h_chart⟩ :=
     exists_borel_chart ε o L (E := fun Z ↦ 1 + Z) (.const_add 1 (hasStrictFDerivAt_id 0))

@@ -146,7 +146,6 @@ unchanged. -/
 lemma rowShear_mul_eq_self_of_vecMul_eq_zero {v : r → R} {l : n → R} {x : Matrix n r R}
     (hlx : l ᵥ* x = 0) :
     rowShear ι v l * x = x := by
-  ext a b
   simp [rowShear, Matrix.add_mul, vecMulVec_mul, hlx]
 
 /-- The matrix `rowShear ι v l` is block upper triangular with first block `1 + v λ`, where
@@ -215,7 +214,7 @@ lemma mem_hyperplaneGroup {l : r → k} {s : GL r k} :
     s ∈ hyperplaneGroup l ↔ ∃ v : r → k, (s : Matrix r r k) = 1 + vecMulVec v l := .rfl
 
 /-- Over a finite field the group of the invertible `1 + v λ` is finite. -/
-instance [Finite k] (l : r → k) : Fintype (hyperplaneGroup l) := .ofFinite _
+instance fintypeHyperplaneGroup [Finite k] (l : r → k) : Fintype (hyperplaneGroup l) := .ofFinite _
 
 /-- If the row `λ = l` is not zero and `χ ≠ 1`, the sum of `χ(det s)⁻¹` over the invertible matrices
 `s = 1 + v λ` is zero. -/
@@ -843,7 +842,6 @@ lemma finite_range_levelTranslate (i : ℕ) (z : n × r → 𝔸f E) :
     refine continuous_pi fun p ↦ ?_
     simp only [leftMul_apply, matrixToVec, Matrix.mul_apply]
     fun_prop
-  have : CompactSpace (stdLevel E n) := isCompact_iff_compactSpace.1 isCompact_stdLevel
   have h_class : (Set.range fun k : stdLevel E n ↦ C (leftMul E r n k z)).Finite :=
     ((isLocallyConstant_cosetIndicator_factorialIdele i).comp_continuous h_cont).range_finite
   refine ((Set.finite_range O.residueLevelChar).image2 (fun c Ψ ↦ star c • Ψ) h_class).subset

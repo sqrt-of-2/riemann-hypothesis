@@ -139,10 +139,6 @@ private lemma isotropicCols_mul_apply {m : Type*} (N : Matrix (Fin 𝔰.ϱ) m �
       simp only [inclMatrix, submatrix_apply, id_eq, Matrix.one_apply, reduceCtorEq, ↓reduceIte,
         zero_mul]
 
-private lemma continuousMul_G₁ : ContinuousMul 𝔰.G₁ := inferInstance
-
-private lemma continuousInv_G₁ : ContinuousInv 𝔰.G₁ := inferInstance
-
 /-- The measure on `R` unfolds 𝖴∖G₁ to G₁: for measurable `f ≥ 0`, the integral of `f (x s y)` over
 `s` in `R` and then over `y` in G₁ for `besselQuotMeasure`, which computes integrals over 𝖴∖G₁,
 is the integral of `f` over G₁. -/
@@ -151,10 +147,6 @@ lemma lintegral_unfold_besselGraphMeasure {x : 𝔰.G₁} (f : 𝔰.G₁ → ENN
       f (x * (s.val.fst * y)) ∂𝔰.besselGraphMeasure ∂besselQuotMeasure := by
   -- Write `s = k * u` with `k` in `H` and `u` in `𝖴`. The integrals over `u` and `y` unfold to one
   -- over the whole group, where left invariance removes `x * k`; and `H` has total mass `1`.
-  have : ContinuousMul 𝔰.G₁ := continuousMul_G₁
-  have : MeasurableSMul₂ (𝔰.middleGram (1 : ℂ)).besselU 𝔰.G₁ := ⟨by fun_prop⟩
-  have : SMulInvariantMeasure (𝔰.middleGram (1 : ℂ)).besselU 𝔰.G₁ volume :=
-    ⟨fun c s _ ↦ measure_preimage_mul volume c.val s⟩
   have hf_kg : Measurable fun p : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) ↦
       f (x * (embedH p.2 * p.1)) := by fun_prop
   have h_orbit :
@@ -761,7 +753,6 @@ lemma norm_dsCoeffInFrame_le (h_gap : l.HasLargeGap excess) {j : ℕ} (hj : j �
 `c_λ(x⁻¹ s y) π(s)⁻¹ v` with `c_λ = l.dsCoeffInFrame`, is jointly continuous in `y` and `s`. -/
 lemma continuous_besselIntegrand (h_cont : Continuous rep) :
     Continuous (besselIntegrand l rep x v).uncurry := by
-  have : ContinuousMul 𝔰.G₁ := continuousMul_G₁
   change Continuous fun q : 𝔰.G₁ × 𝔰.besselGraph ↦
     l.dsCoeffInFrame (x⁻¹ * (q.snd.val.fst * q.fst)) •
       wave (-simpleRootSum q.snd.val.fst) • WithLp.toLp 2 ((rep q.snd.val.snd⁻¹).val *ᵥ v.ofLp)
@@ -926,8 +917,6 @@ lemma convolve_besselAverage (h_cont : Continuous rep) (hv_norm : ‖v‖ = 1)
     (h_gap : l.HasLargeGap excess) :
     convolve (besselAverage l rep x v) (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) =
       besselAverage l rep x v := by
-  have : ContinuousMul 𝔰.G₁ := continuousMul_G₁
-  have : ContinuousInv 𝔰.G₁ := continuousInv_G₁
   funext y
   -- The double integral converges, by the covering bound and the integrability of the kernel.
   have h_ker_cont : Continuous fun a : 𝔰.G₁ ↦ (l.formalDegree : ℂ) * l.dsCoeffInFrame a⁻¹ :=
@@ -1005,7 +994,6 @@ lemma formalDegree_mul_integral_norm_sq_besselAverage (h_cont : Continuous rep) 
     (h_gap : l.HasLargeGap excess) :
     ((l.formalDegree * ∫ y : 𝔰.G₁, ‖besselAverage l rep x v y‖ ^ 2 ∂besselQuotMeasure : ℝ) : ℂ) =
       ⟪v, besselAverage l rep x v x⟫_ℂ := by
-  have : ContinuousMul 𝔰.G₁ := continuousMul_G₁
   -- Insert the integral for one factor of `⟪W y, W y⟫`, unfold, and use that `e_λ` reproduces `W`
   -- at the point `x`.
   set W : 𝔰.G₁ → EuclideanSpace ℂ I := besselAverage l rep x v

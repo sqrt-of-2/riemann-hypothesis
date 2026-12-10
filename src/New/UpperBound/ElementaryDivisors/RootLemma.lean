@@ -109,10 +109,8 @@ def gaussFiltration (F : ℝ → AddSubgroup R) (c : σ → ℝ) (t : ℝ) :
   add_mem' hf hg α := by
     simpa only [AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply] using
       add_mem (hf α) (hg α)
-  zero_mem' := by
-    simp
-  neg_mem' := by
-    simp
+  zero_mem' := by simp
+  neg_mem' := by simp
 
 private lemma gaussFiltration_eq (F : ℝ → AddSubgroup R) (c : σ → ℝ) :
     gaussFiltration F c = TauCeti.gaussFiltration F c :=
@@ -264,7 +262,7 @@ private lemma one_lt_cast_card [NeZero N] : (1 : ℝ) < D.card := by
 lemma cast_card_pos [NeZero N] : (0 : ℝ) < D.card :=
   one_pos.trans D.one_lt_cast_card
 
-@[simp] lemma varX_snd : (D.varX s).2 = s := rfl
+lemma varX_snd : (D.varX s).2 = s := rfl
 
 @[simp] lemma varY_snd : (D.varY s).2 = s := rfl
 
@@ -277,8 +275,6 @@ lemma cast_card_pos [NeZero N] : (0 : ℝ) < D.card :=
 
 @[simp] lemma varY_inj {t : ZMod N} : D.varY s = D.varY t ↔ s = t :=
   ⟨congrArg Prod.snd, congrArg D.varY⟩
-
-@[simp] lemma swapVar_snd : (D.swapVar z).2 = z.2 := rfl
 
 /-- Swapping the two root variables is an involution. -/
 @[simp] lemma swapVar_swapVar : D.swapVar (D.swapVar z) = z :=
@@ -408,7 +404,6 @@ lemma defectWeight_eq [NeZero N] {T : FrobeniusCycle N W R} (D : T.RootAt k) (z 
   change ((if z = D.varY z.2 then (T.P : ℝ) ^ (1 + (z.2 - 1 - D.letter).val) else 0) -
     if z = D.varX z.2 then (T.P : ℝ) ^ (z.2 - D.letter).val else 0) / (D.card - 1) = _
   rw [one_add_val_sub_one_sub, zeroOrder, poleOrder]
-  congr 1
   split_ifs <;> simp [card, frobPower, T.prime.ne_zero]
 
 /-- The matrix `!![0, 1; -1, x]` in the rows and columns `a`, `a'`, with `x = -r` if `i` is even and
@@ -701,7 +696,6 @@ lemma shiftCoeff_aeval_swapTransvection_X [NeZero N]
         D.sign z • (C (T.frobeniusError D.letter r (z.2 - D.letter).val) * X z)) := by
   rw [polyAction_swapTransvection_X, map_zsmul, map_zsmul, ← smul_sub]
   unfold shiftCoeff mainSubst crossSubst frobeniusError
-  congr 1
   rcases D.var_cases z with rfl | rfl | ⟨s, hs, rfl | rfl⟩ | hz
   · -- `z = Y_i`
     simp [monomial_eq, card, ZMod.natCast_self,

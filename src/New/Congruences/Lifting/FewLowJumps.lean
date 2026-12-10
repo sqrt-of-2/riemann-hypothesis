@@ -879,7 +879,6 @@ lemma isSafeMoveFst_of_negativeWindowDepth {k : KummerChart Γ} {O : k.Coeffs} {
   rcases l with _ | _ | m
   · -- At the level `0` the depth `b i + W + a + η` exceeds the pole of `x`.
     change 0 < 0 + min (o 0 u) 0 + (b i + W + a + η)
-    have h_far : 2 * (a + η + W) < b i := hb_gt i
     simp only [o, improvedOrders, raisedOrdersAtZero, ite_true]
     obtain h_low | h_pos | h_neg := low_or_far_of_fitsWindows (hT_window i) hu <;> lia
   · change 0 < z 0 (-u - v - 1) + min (o (0 + 1) u) (o 0 u) + negativeWindowDepth a η W (b i) 1 v

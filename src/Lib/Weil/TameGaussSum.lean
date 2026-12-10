@@ -136,7 +136,7 @@ structure IntegralFrame (F : Type*) [SemilocalField F] (m n p : Type) [Fintype m
 variable {F : Type _} [SemilocalField F] {m n p a : Type} [Fintype m] [DecidableEq m] [Fintype n]
 
 /-- Selecting rows of `M` and then multiplying by `N` selects the same rows of `M * N`. -/
-@[simp] lemma submatrix_id_mul {c : Type*} (f : c → a) (M : Matrix a n F) (N : Matrix n p F) :
+lemma submatrix_id_mul {c : Type*} (f : c → a) (M : Matrix a n F) (N : Matrix n p F) :
     M.submatrix f id * N = (M * N).submatrix f id := rfl
 
 variable [DecidableEq n] [Fintype p] [DecidableEq p]

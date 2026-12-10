@@ -510,7 +510,6 @@ lemma IsPotentiallyCrystalline.comp_mem_Z1 {c : Γ → T} (hc : c ∈ crysCocycl
     exact (k.ge ⟨y, rfl⟩ : q ((p : ℤ_[p]) ^ m • y) = 0)
   refine ⟨crysCocycles.continuous_comp hj h q h_kill hc, ?_⟩
   -- The cocycle identity of `c`, pushed forward by the equivariant `q`.
-  intro g g'
   simp [apply_mul hc, e]
 
 /-- For an additive map q: T → V that is equivariant (`e`) and has kernel p^m T (`k`), the additive

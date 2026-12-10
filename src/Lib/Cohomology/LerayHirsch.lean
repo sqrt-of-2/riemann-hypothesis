@@ -255,9 +255,7 @@ lemma lerayHirsch.devissage :
   have h_id_zero : 𝟙 (Φ.obj S) = 0 := by simpa using Φ.congr_map hS
   have h_tgt : ∀ n : ℕ, Subsingleton (H (Φ S) F n) := subsingleton_of_id_eq_zero h_id_zero F
   -- a map between groups with one element is bijective
-  simp_all only [Multiset.bijective_iff_map_univ_eq_univ, Finset.univ_unique, default_eq_zero, Finset.singleton_val,
-    Multiset.map_singleton, map_zero, Multiset.singleton_inj]
-  rfl
+  exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
 end
 

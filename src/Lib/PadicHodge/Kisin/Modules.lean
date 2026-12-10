@@ -245,13 +245,7 @@ into the A_inf-span of the 1 ⊗ y, y in L) with μ(φ^n x) in B_dR^+ for all n 
 def kisinAinf : Submodule Ainf L.Ambient :=
   saturateBy (Submonoid.powers tau) L.ainfLattice ⊓
     { carrier := {x : Ambient | ∀ n : ℕ, ∀ μ ∈ L.forms, μ (φ ^ (n + 1) • x) ∈ hodgeFil 0}
-      add_mem' := by
-        intro a_1 b a_2 a_3
-        simp_all only [mem_ofPred_eq, smul_add, map_add]
-        intro n μ a_4
-        apply AddMemClass.add_mem
-        · simp_all only
-        · simp_all only
+      add_mem' ha hb n μ hμ := by simpa [smul_add] using add_mem (ha n μ hμ) (hb n μ hμ)
       zero_mem' := by simp
       smul_mem' := by simp_all [frobGroup_smul_smul, smul_of_tower_mem] }
 
@@ -266,19 +260,8 @@ def crysForms : Set L.Functional :=
 of B_dR that contains the image of S. -/
 def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient where
   carrier := {x ∈ Q | ∀ μ ∈ L.forms, μ x ∈ valueField 0}
-  add_mem' := by
-    intro a_1 b a_2 a_3
-    simp_all only [mem_ofPred_eq, map_add]
-    obtain ⟨left, right⟩ := a_2
-    obtain ⟨left_1, right_1⟩ := a_3
-    apply And.intro
-    · apply AddMemClass.add_mem
-      · simp_all only
-      · simp_all only
-    · intro μ a_2
-      apply AddMemClass.add_mem
-      · simp_all only
-      · simp_all only
+  add_mem' ha hb :=
+    ⟨add_mem ha.1 hb.1, fun μ hμ ↦ by simpa using add_mem (ha.2 μ hμ) (hb.2 μ hμ)⟩
   zero_mem' := by simp
   smul_mem' s x hx := by
     obtain ⟨hx_mem, hx_val⟩ := hx

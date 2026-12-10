@@ -284,9 +284,7 @@ theorem IsMatch.exists_isMatchedPair_of_outer (hm : IsMatch T l l') {r r' : R} {
     simpa [IsKDominant] using hm.hasGap_row.isKDominant_lowestKType
   obtain ⟨c₀, h_pair₀, h_sign⟩ := hm.exists_isMatchedPair_of_relWeight_ne_zero h_ne
   obtain rfl : c₀ = c := hm.col_eq_of_isMatchedPair h_pair₀ h_pair
-  -- By `h_dom` the weight moves in the direction of its sign.
-  have h_mono : T.varSign (r, c₀) * T.relWeight l r ≤ T.varSign (r, c₀) * T.relWeight l r' := by
-    grind
+  -- By `h_dom` the weights of `r` and `r'` have the same sign.
   have h_same_sign : (T.relWeight l r').sign = (T.relWeight l r).sign := by grind
   obtain ⟨c', h_pair', h_sign'⟩ :=
     hm.exists_isMatchedPair_of_relWeight_ne_zero (r := r') (by grind)

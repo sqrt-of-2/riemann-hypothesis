@@ -145,8 +145,6 @@ lemma PadicTest.bijective_generic_points {Y : Over (Spec R)} [IsProper Y.hom] (c
     exact ⟨l.l, l.fac_left, l.fac_right⟩
   choose l hl_left hl_right using lift
   -- `Y` is quasi-compact, so the points `l i` come from a point `x` in the product `c.ProdRing`.
-  have (i : c.Index) : IsLocalRing (CommRingCat.of (c.Cell i)) :=
-    ValuationRing.isLocalRing (c.Cell i)
   obtain ⟨x, hx⟩ := pointsPi_surjective (CommRingCat.of <| c.Cell ·) Y.left l
   have hx_eq (i : c.Index) : Spec.map (π i) ≫ x = l i := congrFun hx i
   have hx_over : x ≫ Y.hom = a := by
@@ -451,7 +449,6 @@ lemma finite_padic_cohomology (n : ℕ) :
   -- The primitive comparison, after a choice of embedding of `Ω` in `ℂ_p`, gives the finiteness of
   -- `Hⁿ(Y_Ω, 𝔽_p)` (its acyclicity hypothesis is supplied for the zero module); finiteness
   -- modulo `p` lifts to `ℤ_p` by `finite_H_ellAdicCoeff`.
-  have : Module.IsTorsionFree ℚ ℂ_[p] := DivisionSemiring.to_moduleIsTorsionFree
   let alg_Ω : Algebra Ω ℂ_[p] := (IsAlgClosed.lift : Ω →ₐ[ℚ] ℂ_[p]).toAlgebra
   obtain ⟨-, h_finite_mod_p, -⟩ :=
     finite_and_primitive_comparison Ω (isAcyclicOnPerfect_almostCoeff (N := Unit) (by simp)) Y

@@ -81,7 +81,8 @@ variable {ι κ J A k K : Type} [CommRing A] [Field k] (φ : A →+* k) {d : ℕ
 
 variable [Finite J] in
 /-- In finitely many variables there are finitely many exponents of total degree `d`. -/
-instance : Fintype (degree ⁻¹' {d} : Set (J →₀ ℕ)) := (finite_of_degree_eq d).fintype
+instance fintypeDegreePreimage : Fintype (degree ⁻¹' {d} : Set (J →₀ ℕ)) :=
+  (finite_of_degree_eq d).fintype
 
 /-! ### A degree bound for monomial ideals -/
 
@@ -315,7 +316,6 @@ lemma IsCutOut.ncard_diff_leadingExponents_le [Finite J]
   -- Choose `σ j` standard (not leading) monomials `e b` independent modulo `I₀`, and points `a`
   -- at which their minor is nonzero. Suppose that a standard monomial `m` is not among them.
   let std : Set (J →₀ ℕ) := degree ⁻¹' {r ^ j} \ (leadingExponents φ T o).carrier
-  have h_fin : Finite std := (finite_of_degree_eq (r ^ j)).sdiff
   have h_div : imageMod I₀ (homogeneousSubmodule J k (r ^ j)) =
       imageMod I₀ (restrictSupport k std) :=
     imageMod_homogeneousSubmodule_eq φ T o (fun _ hm ↦ hm) φ h_reduce

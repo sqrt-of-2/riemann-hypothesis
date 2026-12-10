@@ -298,7 +298,7 @@ lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq_one (hπ : IsUniformizer A π.va
   obtain ⟨y₁, rfl⟩ := exists_pow_nat_eq y (n ^ M)
   rw [← pow_mul] at hy
   have hN : A.valuation ↑(n ^ M * n) = 1 := by
-    simp_all only [Subtype.forall, ne_eq, pow_eq_zero_iff', Nat.pow_eq_zero, not_and, Decidable.not_not, not_imp,
+    simp_all only [Subtype.forall, ne_eq, pow_eq_zero_iff', not_and, Decidable.not_not, not_imp,
         Nat.cast_mul, Nat.cast_pow, map_mul, map_pow, one_pow, mul_one]
   obtain ⟨y₁_ne, ⟨N_ne⟩⟩ := ne_zero_of_tame_root hN hy
   -- An `r` that fixes `y₁` fixes every `x` in the fixed field of `f.ker`, so by Galois theory it

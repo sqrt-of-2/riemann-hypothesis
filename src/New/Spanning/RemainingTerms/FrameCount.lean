@@ -355,7 +355,6 @@ lemma HasCellRank.exists_frameImage_one_mulVec_eq
   obtain ⟨-, h_minor, -⟩ := h
   have h_det : Y.det ≠ 0 := by rwa [det_paddedLeading]
   have h_adj : Y.det • Y⁻¹.col k = Y.adjugate.col k := by
-    ext i
     simp [Matrix.inv_def, h_det]
   exact ⟨Y.det • w, by rw [← h_adj, mulVec_smul, mulVec_smul, hw]⟩
 

@@ -738,8 +738,7 @@ lemma algFormRep_conj_block_eq_self {Ξ : O.FormV} (L : DividedLattice O) (k : s
       inclMatrix (ResField (O.placeAt (inr i))) O.incl = inclMatrix _ O.incl := by
     rw [map_one, Units.val_one, transpose_one, Matrix.one_mul]
   simpa using algFormRep_conj_block_apply_eq_self Ξ V.ε L.mem_supportedOn h_incl h_col h_row k
-    h_mem'
-    h_fixY
+    h_mem' h_fixY
 
 /-- Slices of false lifts are orthogonal to theta kernels. Let `O` be a descent pair `(W, I_n)`, and
 let `V` split `I_n = I_N ⊕ I_l` with the indices of `W` and those of a further index type `ι`

@@ -113,7 +113,6 @@ lemma _root_.New.DescentPair.exists_smul_mem_integralForms_maximal {φ : O.FormV
   obtain ⟨x₁, hx₁⟩ : ∃ x : StdClasses K × WeylIndex n O.columnCount, φ (s x.1) x.2 ≠ 0 := by
     by_contra! h
     exact hφ (levelSpace_ext_doubleCosets hs_mk fun q ↦ funext fun i ↦ h (q, i))
-  have : Nonempty (StdClasses K × WeylIndex n O.columnCount) := ⟨x₁⟩
   obtain ⟨x, h_max⟩ :=
     Finite.exists_max fun y : StdClasses K × WeylIndex n O.columnCount ↦ ‖ι.ιₚ (φ (s y.1) y.2)‖
   have hx : 0 < ‖ι.ιₚ (φ (s x.1) x.2)‖ := lt_of_lt_of_le (by simpa using hx₁) (h_max x₁)

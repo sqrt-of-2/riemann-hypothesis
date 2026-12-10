@@ -335,7 +335,8 @@ A submodule of a complex normed space is a normed space over ℂ, for the semino
 that comes from its normed group structure.
 -/
 
-noncomputable instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (V : Submodule ℂ E) :
+noncomputable instance normedSpaceSubmoduleComplex {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] (V : Submodule ℂ E) :
     @NormedSpace ℂ V _ NormedAddCommGroup.toSeminormedAddCommGroup := V.normedSpace
 
 /-! ## Analytic functions vanishing on the image of a submersion -/

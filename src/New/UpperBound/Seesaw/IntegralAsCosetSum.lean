@@ -148,9 +148,6 @@ lemma lintegral_indicator_inv_coverMultiplicity {S A J : Subgroup (Gf E ι)} [hA
       NNReal) ∂η =
       {x : Gf E ι ⧸ J | coverMultiplicity S A T x ≠ 0}.indicator 1 t := by
   have : DiscreteTopology (Gf E ι ⧸ J) := discreteTopology hJ.isOpen
-  let _ : MulAction S (Gf E ι ⧸ J) := inferInstance
-  let _ : SMul S (Gf E ι ⧸ J) := SemigroupAction.toSMul
-  let _ : HSMul S (Gf E ι ⧸ J) (Gf E ι ⧸ J) := instHSMul
   set R : Set S := {u | u⁻¹ • t ∈ T}
   have hR_meas : MeasurableSet R := ((isOpen_discrete (T : Set (Gf E ι ⧸ J))).preimage
     ((continuous_subtypeVal.comp continuous_inv).smul continuous_const)).measurableSet

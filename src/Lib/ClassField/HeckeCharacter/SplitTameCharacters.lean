@@ -356,6 +356,7 @@ abbrev namedVector (Ψ : Matrix n' n F → ℂ) (_h_read : ReadsAt A π) : 𝒮 
 
 /-- The datum in 𝒮(Hom(S,T)) with real part v, the function Ψ of the components at the places A read
 through π, and the vacuum elsewhere. -/
+@[nolint unusedArguments]
 abbrev localDatum (Ψ : Matrix n' n F → ℂ) (r : ReadsAt A π) : 𝒮 (S.hom T) :=
   (S.hom T).integrated v (delta% namedVector S T Ψ r)
 

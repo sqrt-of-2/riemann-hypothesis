@@ -59,7 +59,8 @@ variable {p : ℕ} [ThePrime p] {S : Type} [CommRing S] [Algebra Ainf S] [Algebr
   (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K ≅ Ψ)
 
 /-- An `𝔽_p`-algebra `b` is a `ℤ_[p]`-algebra through reduction modulo `p`. -/
-noncomputable local instance : Algebra ℤ_[p] b := .compHom _ (constantCoeff.comp (fromPadicInt p))
+noncomputable local instance padicIntAlgebraReduction : Algebra ℤ_[p] b :=
+  .compHom _ (constantCoeff.comp (fromPadicInt p))
 
 local instance : IsScalarTower ℤ_[p] (ZMod p) b := .of_compHom ..
 
@@ -275,7 +276,6 @@ private lemma wittLocConstToPeriodAlg_isBijective (hS : IsCompleteTorsionFree S)
     (IsReductionMod.comp_algebraMap hq).comp_wittLocConstBaseChange A
   -- The cohomology with coefficients `ℤ_p` has finite rank, by `h_finite`.
   have h_rank (n : ℕ) : Module.rank ℤ_[p] (H N ellAdicCoeff n) < Cardinal.aleph0 :=
-    have : Module.Finite ℤ_[p] (H N ellAdicCoeff n) := h_finite n
     Module.rank_lt_aleph0 ℤ_[p] (H N ellAdicCoeff n)
   exact hN.isBijective_of_isReductionMod (Θ := wittLocConst p) isCompleteTorsionFree_padicInt hS
     h_witt (X := oFlatLocConst ⋙ periodAlg S) (wittLocConstToPeriodAlg S)

@@ -198,7 +198,6 @@ lemma IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero {ℓ : ℕ} [ThePri
     c ∈ selmerModule ρ S L (QuotSpan (ℓ ^ e : Λ)) := by
   -- Only the places `v = w j` and `v = star (w j)` off `S` have to be removed.
   refine mem_selmerModule_of_eq_zero_on_inertiaAbove hc Set.Subset.rfl fun v hv ↦ ?_
-  have hv_new : v ∈ Set.conjClosure (Set.range w) := (hT hv.1).resolve_left hv.2
   obtain ⟨j, hvj⟩ : ∃ j : J, v = w j ∨ v = star (w j) := by grind [star_star]
   obtain ⟨h_off, -, A, hA, hτ⟩ := hw j
   -- Such a place is not above `ℓ` (`star_mem_placesDividing`), so the cyclotomic character and

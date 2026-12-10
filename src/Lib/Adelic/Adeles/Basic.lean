@@ -132,7 +132,7 @@ abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
 /-- The ring of finite adeles of the number field E. -/
 abbrev 𝔸f : Type _ := FiniteAdeleRing (𝓞 E) E
 
-instance : DecidableEq (InfinitePlace E) := Classical.decEq _
+instance decidableEqInfinitePlace : DecidableEq (InfinitePlace E) := Classical.decEq _
 
 /-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
 adele ring of E when E is totally complex. -/
@@ -181,7 +181,7 @@ lemma FinPlace.q_ne_zero : w.q ≠ 0 := w.q_pos.ne'
 
 /-- The four consequences of `1 < w.q` for the order `w.q` of the residue field at `w`, collected
 for `simp`. -/
-@[simp] lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
+@[simp, nolint simpNF] lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
   ⟨w.q_sub_one_pos, w.q_ne_zero, w.one_le_q, w.q_pos⟩
 
 /-- A chosen uniformiser of the completion of E at the finite place w. -/
@@ -427,7 +427,8 @@ lemma adeleMap_apply (hw : w.comap f = u) (x : 𝔸f K) :
 
 variable [IsCMField E]
 
-instance : StarRing (𝓞 E) := starRingOfInvolution (ringOfIntegersComplexConj E) (by aesop_cat)
+instance starRingRingOfIntegers : StarRing (𝓞 E) :=
+  starRingOfInvolution (ringOfIntegersComplexConj E) (by aesop_cat)
 
 @[simp, norm_cast] lemma coe_star_ringOfIntegers (x : 𝓞 E) : star x = star x.val := rfl
 
@@ -445,7 +446,7 @@ lemma map_star_CM [IsCMField K] [IsCMField L] (x : K) : f (star x) = star (f x) 
 instance : InvolutiveStar (FinPlace E) where
   star := comap (starRingEnd (𝓞 E)) star_involutive.surjective
   star_involutive w := by
-    ext x_1 : 2
+    ext : 2
     simp
 
 /-- The finite place w of the CM field E is split over the maximal real subfield: it differs
@@ -835,8 +836,8 @@ finite adeles, extends that of the CM field `E` along the diagonal embedding `to
 @[simp]
 lemma star_toAdele [PlaceEmbedding E] (x : E) : star (toAdele (x : E)) = ↑(star x) := by
   ext : 1
-  · ext x_1 : 1
-    simp_all only [Prod.fst_star, Pi.star_apply, toAdele_apply_fst, Complex.star_def, map_star_complex]
+  · ext : 1
+    simp [map_star_complex]
   · simp
 
 /-- The integral finite adeles are stable under complex conjugation. -/
@@ -985,7 +986,6 @@ noncomputable instance : StarRing (Ô E) := starRing ⟨_, star_mem_Ô⟩
 lemma coe_star_Ô (x : Ô E) : (star x : Ô E) = star x.val := rfl
 
 /-- The valuation of a conjugate adele at a place is that of the adele at the conjugate place. -/
-@[simp]
 lemma v_star_apply : v (star x w) = v (x (star w)) := by simp
 
 /-- Conjugate places have residue fields of the same order. -/

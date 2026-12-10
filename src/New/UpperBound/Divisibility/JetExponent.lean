@@ -345,7 +345,6 @@ lemma posPart_sub_weight_le_posPart_longRow (hp : D.IsSmallNonsplit p) (S : Fins
   swap
   · simp only [h_aPlace, mem_inter, false_and, and_false, ite_false, add_zero]
     positivity
-  have h_nonneg : (0 : ℝ) ≤ D.weight τ' := Nat.cast_nonneg _
   simp only [IsCollision, ← hτ', mem_inter, h_aPlace, he, posPart_def, longRow]
   by_cases τ ∈ S
   · -- A removed row: only the surplus at `e = 1` is to be absorbed.

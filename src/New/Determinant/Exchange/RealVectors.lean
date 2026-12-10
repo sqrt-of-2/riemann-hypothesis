@@ -105,8 +105,6 @@ private lemma realSlice_symm_zero_eq_of_slice_eq (D : X.Splitting W₁ b) [IsBas
   -- Both sides are integrals of slices for `volume`, which is a multiple of the Haar measure
   -- `vacuumMeasure` moved by `star g`, for the change of frame `g`.
   let g : GL (a × b) (𝔸 E) := adaptedHomBasis b V'
-  have : MeasurableConstSMul (GL (a × b) (𝔸 E)) (a × b → 𝔸 E) :=
-    ContinuousConstSMul.toMeasurableConstSMul
   let ν : Measure (a × b → 𝔸 E) :=
     (DomMulAct.mk (star g) : (GL (a × b) (𝔸 E))ᵈᵐᵃ) • (vacuumMeasure : Measure (a × b → 𝔸 E))
   obtain ⟨c, hc⟩ : ∃ c : NNReal, volume = c • ν := ⟨_, isAddLeftInvariant_eq_smul volume ν⟩

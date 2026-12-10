@@ -87,7 +87,6 @@ lemma New.exists_local_root_near_one (Γ : Type*) {L Ω : Type} [Group Γ] [Topo
     [hLocal : IsLocalGalois Γ L A] {l : ℕ} {a : L} {r : A.ValueGroup} (hr : r ≠ 0)
     (hr_lt : r < A.valuation l) (ha : A.valuation (algebraMap L Ω a - 1) ≤ A.valuation l * r) :
     ∃ x : L, a = x ^ l ∧ A.valuation (algebraMap L Ω x - 1) ≤ r := by
-  have h_alg_closed : IsAlgClosed Ω := hLocal.toIsAlgClosed
   obtain ⟨z, hz_pow, hz⟩ := exists_root_near_one A hr ha
   have val_z : A.valuation z = 1 := by
     simpa using map_eq_of_sub_lt _ ((hz.trans_lt hr_lt).trans_le (by simp))

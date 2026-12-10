@@ -213,7 +213,6 @@ lemma slice_realHeisenbergOp_vacElem_apply (h : D.IsAdapted 1 b) (a : InfinitePl
   rw [h_slice, heisenbergOp_apply, vacElem_apply, framePoint_sub]
   simp only [realHeisenberg, realVac, signMatrix_mulVec_framePoint h, star_framePoint_dotProduct h,
     signMatrix_one, one_mulVec, ← exp_add]
-  congr 1
   simp only [star_add, star_sub, star_neg, add_dotProduct, dotProduct_add, sub_dotProduct,
     dotProduct_sub, neg_dotProduct, dotProduct_neg]
   ring
@@ -656,7 +655,6 @@ theorem coneIntegrand_detVector (β : Bool) (z : ℝ) {k : ℕ}
   rw [coneIntegrand,
     realPairWeil_detVector hn m hμ _ fun w ↦ mem_maxCompactU.1 (κ.prop.1 w trivial),
     lineTermReal_detVector, smul_smul, ← Complex.coe_smul]
-  congr 1
   simp only [ofReal_mul, ofReal_prod, ← h_phase, prod_mul_distrib]
   ring
 

@@ -557,7 +557,6 @@ lemma existsUnique_lift_of_etale_polyEval (h_et : (polyEval x).Etale) {π : B �
   algebraize [polyEval x, polyEval b, polyEval (ζ ∘ x)]
   let ζ' : R →ₐ[MvPolynomial (Fin d) k] A := ⟨ζ.hom, map_aeval_of_forall_eq ζ fun i ↦ rfl⟩
   let π' : B →ₐ[MvPolynomial (Fin d) k] A := ⟨π.hom, map_aeval_of_forall_eq π hb⟩
-  have : FormallyEtale (MvPolynomial (Fin d) k) R := h_et.formallyEtale
   obtain ⟨s, hs, h_unique⟩ := existsUnique_algHom_lift ζ' π' h_surj ⟨2, h_sq⟩
   refine ⟨ofHom (s.restrictScalars k), ⟨hom_ext (ext fun r ↦ AlgHom.congr_fun hs r), fun i ↦ ?_⟩,
     fun t ⟨ht, htb⟩ ↦ ?_⟩

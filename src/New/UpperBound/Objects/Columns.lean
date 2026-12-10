@@ -489,8 +489,6 @@ lemma sum_translate_eq_gluedDatum [hP : IsSplitLevel P N] (hS : IsSplitLevel S N
     simp +contextual [diagN, funext_iff, apply_ite, p, idem_apply]
   have h_int (x : 𝔸f E) : evalPlaces P x ∈ O ↔ j * x ∈ Ô E := by
     simp [j, mem_O_locProd, idem_mul_mem_Ô]
-  have h_norm (i : n') : star (residueOverN (b i)) * residueOverN (b i) = 0 :=
-    hS.star_residueOverN_mul_self (b i)
   have hj_idem : j * j = j := idem_mul_self _
   have hp_mul : p * (N + 1 - p) = N := by grind [idem_mul_self]
   -- Each term is a character value on a set given by integrality conditions, and zero off it.

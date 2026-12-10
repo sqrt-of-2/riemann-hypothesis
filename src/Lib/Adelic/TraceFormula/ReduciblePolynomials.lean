@@ -209,7 +209,6 @@ lemma geometricSide_translate (S : Set E[X]) (g : Gf E n) (φ : TestFunction (Gf
   have h_term (γ : U V.J) (x : G E s) :
       V.polyTerm k (TestFunction.translate (g, g) φ) S γ x = V.polyTerm k φ S γ (x * (1, g)) := by
     simp [kernelTerm, TestFunction.translate_apply, mul_assoc]
-  have : IsScalarTower V.Γ (G E s) (G E s) := ⟨fun δ x y ↦ mul_assoc δ.val x y⟩
   have h_inv : ∀ (δ : V.Γ) (x : G E s),
       ∑' γ : U V.J, V.polyTerm k φ S γ (δ • x) = ∑' γ : U V.J, V.polyTerm k φ S γ x := by
     rintro ⟨_, δ₀, rfl⟩ x

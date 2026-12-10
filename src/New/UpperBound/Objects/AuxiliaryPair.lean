@@ -924,7 +924,6 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
     · exact Or.inr (h_fits.colsMinus_eq_zero w j (by lia))
   · -- The weight on the rows is the lowest K-type of `O.paramV w`: unfold both and split the sum
     -- over the minors of sign `-1`, using that the orders of `± O.paramV w` are reverse.
-    have h_lt : decreasingPosition (O.paramV w) a < card n := by simp [decreasingPosition_paramV]
     have h_split :
         ∑ i ∈ Ico 1 (card n - decreasingPosition (O.paramV w) a), (O.colsMinus w i : ℤ) +
             ∑ i ∈ Ico (decreasingPosition (-O.paramV w) a + 1) (card n), (O.colsMinus w i : ℤ) =

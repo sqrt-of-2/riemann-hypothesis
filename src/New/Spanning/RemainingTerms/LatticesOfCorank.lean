@@ -809,7 +809,6 @@ theorem sum_discriminant_inv_le [HasEnoughRootsOfUnity E 5040] {S : Filling E �
       ENNReal.ofReal_le_ofReal (S.mul_rootDiscr_pow_le_tailScale_pow_div l)
     _ = ENNReal.ofReal ((S.N ^ 𝔰.k / S.b) ^ numInfPlaces E *
           (S.tailScale ^ (l + 1) / S.N ^ (𝔰.k * numInfPlaces E))) := by
-      congr 1
       rw [div_pow, ← pow_mul]
       field_simp
     _ ≤ ENNReal.ofReal

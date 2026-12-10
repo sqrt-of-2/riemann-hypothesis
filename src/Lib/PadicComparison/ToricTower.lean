@@ -495,30 +495,11 @@ def periodicSeq : Subalgebra R (ℕ → R) where
 @[local simp]
 def periodicSeq.shift : periodicSeq R →ₐ[OFlat] periodicSeq R where
   toFun f := ⟨f.val ∘ Nat.succ, f.property.mono (by grind [Periodic])⟩
-  map_one' := by
-    simp_all only [OneMemClass.coe_one, one_comp]
-    rfl
-  map_mul' := by
-    intro x y
-    simp_all only [MulMemClass.coe_mul]
-    obtain ⟨val, property⟩ := x
-    obtain ⟨val_1, property_1⟩ := y
-    simp_all only
-    rfl
-  map_zero' := by
-    simp_all only [ZeroMemClass.coe_zero, zero_comp]
-    rfl
-  map_add' := by
-    intro x y
-    simp_all only [AddMemClass.coe_add]
-    obtain ⟨val, property⟩ := x
-    obtain ⟨val_1, property_1⟩ := y
-    simp_all only
-    rfl
-  commutes' := by
-    intro r
-    simp_all only [Subalgebra.coe_algebraMap]
-    rfl
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+  commutes' _ := Subtype.ext rfl
 
 open periodicSeq Multiplicative NeZero NNRat IsCell Submonoid Equiv MonoidalCategory
 

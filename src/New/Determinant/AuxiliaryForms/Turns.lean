@@ -695,7 +695,6 @@ lemma edgeChar_columnEdge_mul_rowEdge (ϑ : D.MFoldTwist) :
       (gridModulus ϑ).charOfTamePart ((squarePair ha hb).tamePart * ϑ.tamePart ^
         ((if z then a else b) + 1)) := by
   rw [edgeChar, edgeChar, ← charOfTamePart_gridModulus_mul]
-  congr 1
   -- One of the two tame parts carries a power of the twist, the other the trivial twist.
   have h_one : (1 : D.Twist).tamePart = 1 := rfl
   cases z <;> simp [squarePair, liftTamePart, TameChar.pow, h_one, zpow_add, mul_assoc, mul_comm,

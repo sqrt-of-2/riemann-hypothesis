@@ -573,7 +573,6 @@ lemma smul_eq_of_frameChar_eq [WeilData E] {T : Set (FinPlace E)} {x x' : Matrix
       (r * (invDifferentIdele E * (e • x) p q - invDifferentIdele E * (e • x') p q)) = 1 := by
     rw [← div_eq_one.2 (congrFun h_char_eq (Pi.single (p, q) r)), frameChar, frameChar,
       ← map_sub_eq_div]
-    congr 1
     simp only [single_dotProduct, matrixToVec, Matrix.smul_apply, smul_eq_mul, ← he]
     ring
   exact (invDifferentIdele E).mul_right_inj.1

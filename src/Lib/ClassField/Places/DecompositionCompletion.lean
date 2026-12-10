@@ -217,7 +217,7 @@ private lemma injective_of_emb_smul_eq {H : Subgroup (Gp p)} {f : H → Γ}
   intro g g' h_eq
   have h_agree (x : Ω) : (g : Gp p) • ι x = (g' : Gp p) • ι x :=
     calc (g : Gp p) • ι x = ι (f g • x) := (hf g x).symm
-      _ = ι (f g' • x) := by simp_all
+      _ = ι (f g' • x) := by rw [h_eq]
       _ = (g' : Gp p) • ι x := hf g' x
   have h_agree_all : ∀ y : PadicAlgCl p, (g : Gp p) • y = (g' : Gp p) • y :=
     (denseRange_emb_padicAlgCl ι).eq h_agree

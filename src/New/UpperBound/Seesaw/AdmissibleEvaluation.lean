@@ -428,8 +428,8 @@ lemma conjTranspose_latticeLift_mulVec_mem (hP : IsSplitLevel P N) (hκ : IsScal
     {n : ℕ} {y : (ι ⊕ ι'') × ι' → 𝔸f E}
     (hy : y ∈ weightedTranslations n fun i : (ι ⊕ ι'') × ι' ↦ selfOrConj β i.1) :
     (D.latticeLift P π u κ)ᴴ *ᵥ y ∈ weightedTranslations n
-      fun j : PairIndex X X'' × (X' ⊕ Unit) ↦ selfOrConj β j.1 * κ j.1 := by
-  exact conjTranspose_mulVec_mem_weightedTranslations h_int hy fun i j w h_ne ↦
+      fun j : PairIndex X X'' × (X' ⊕ Unit) ↦ selfOrConj β j.1 * κ j.1 :=
+  conjTranspose_mulVec_mem_weightedTranslations h_int hy fun _ _ _ h_ne ↦
     mul_eq_zero_of_left (D.evalAt_neighbourLift_eq_zero hP hκ h_match h_ne) _
 
 end

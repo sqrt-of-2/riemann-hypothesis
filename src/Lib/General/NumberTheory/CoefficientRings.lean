@@ -73,10 +73,6 @@ too, since `Nat.card X` is positive and `Nat.card` is `0` for an infinite type. 
 lemma length_le_of_card_le [Finite X] (h_card : Nat.card X ≤ Nat.card Y) :
     length R X ≤ length R Y := by
   have : Finite Y := Nat.finite_of_card_ne_zero (Nat.card_pos.trans_le h_card).ne'
-  have : IsArtinian R X := isArtinian_of_finite
-  have : IsNoetherian R X := isNoetherian_of_finite R X
-  have : IsArtinian R Y := isArtinian_of_finite
-  have : IsNoetherian R Y := isNoetherian_of_finite R Y
   -- both cardinalities are powers of the size of the residue field: compare the exponents
   rw [TauCeti.natCard_eq_pow_length_toNat (A := R) (M := X),
     TauCeti.natCard_eq_pow_length_toNat (A := R) (M := Y),

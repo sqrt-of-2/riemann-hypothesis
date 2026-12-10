@@ -194,7 +194,6 @@ lemma IsNearPairOverAgreeingBlock.termSize_mul_le {E : Type} [Field E] [CMType E
   have h_one_le_d : 1 ≤ d := hq.one_le_pairDiscriminant
   obtain ⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, -, h_over, h_over'⟩ := hq
   have hD₀ : 0 ≤ D := (cellRankSecondMoment_nonneg _).trans hD
-  have h_pairCountScale_pos : 0 < S.pairCountScale := pairCountScale_pos
   have hG : 0 < G := levelGauge_pos h_over h_cell
   have hG' : 0 < G' := levelGauge_pos h_over' h_cell'
   refine le_of_sq_le_sq ?_ (by positivity)
@@ -226,7 +225,6 @@ lemma IsNearPairOverAgreeingBlock.ofReal_termSize_mul_le {E : Type} [Field E] [C
         .ofReal (S.pairDiscriminant c c' γ γ' ^ 𝔰.k)⁻¹ := by
   set l : ℕ := 𝔰.k - finrank E (commonLink γ γ')
   have hτ : 0 < S.tailScale := zero_lt_one.trans_le one_le_tailScale
-  have h_pairCountScale_pos : 0 < S.pairCountScale := pairCountScale_pos
   have h_one_le_disc : 1 ≤ S.pairDiscriminant c c' γ γ' := hq.one_le_pairDiscriminant
   have h_const : S.tailScale ^ 4 * D / η ^ 𝔰.k / S.pairCountScale ≤
       B / (S.tailScale ^ (l + 2) * S.pairCountScale) :=

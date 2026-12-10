@@ -319,7 +319,6 @@ lemma New.Exchange.exists_isometry_fock_functional_eq_zero (τ : InfinitePlace E
   let C : Subgroup (maxCompactU s) := stabilizer (maxCompactU s) (u.val.val * x)
   have hC : IsClosed (C : Set (maxCompactU s)) := isClosed_singleton.preimage
     (f := fun c : maxCompactU s ↦ c.val.val.val * (u.val.val * x)) (by fun_prop)
-  have : CompactSpace C := isCompact_iff_compactSpace.mp hC.isCompact
   let ρ : C →* PairFock E t s →L[ℂ] PairFock E t s := (realPairWeil μ 0).comp <|
     (MonoidHom.inr _ _).comp <| (MonoidHom.mulSingle _ τ).comp <|
       (maxCompactU s).subtype.comp C.subtype
@@ -482,7 +481,6 @@ lemma New.Exchange.centreCoeff_eq_zero_of_not_representedBy {r : m → ℤˣ} {�
   have : CompactSpace C := isCompact_iff_compactSpace.1 hC
   have : IsClosed (C : Set S) := hC.isClosed
   let κ : Measure C := (haar (Set.univ : Set C))⁻¹ • haar
-  have : κ.IsMulRightInvariant := isMulRightInvariant_smul _
   -- as right translation by `C` keeps the Haar measure of `S`, it suffices that the term has mean
   -- zero over `C`
   have h_mean (k : S) (h : G E s) : ∫ c : C, D.thetaTerm Y δ δ f g x (↑(k * c) * h) ∂κ = 0 := by

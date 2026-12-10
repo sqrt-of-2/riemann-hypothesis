@@ -287,15 +287,8 @@ lemma modKernel_sum_right (b' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing �
         (renameRowsCols Sum.inl id P * renameRowsCols Sum.inr id P') g (G.sum (h, h')) =
       modKernel S T a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h' :=
   -- The point of `T.sum V` and `G.sum (h, h')` are block diagonal along the identity splitting.
-  modKernel_block_right S (T.sum V) a b 𝔪 signs_comp_refl (by
-    simp_all only [Equiv.coe_refl, submatrix_id_id]
-    obtain ⟨val, property⟩ := a
-    obtain ⟨val_1, property_1⟩ := b
-    obtain ⟨val_2, property_2⟩ := b'
-    obtain ⟨fst, snd⟩ := g
-    obtain ⟨fst_1, snd_1⟩ := h
-    obtain ⟨fst_2, snd_2⟩ := h'
-    rfl) (by simp_all only [G.adeleMatrix_sum, Equiv.coe_refl, submatrix_id_id]) b' Ψ Ψ' P P' g
+  modKernel_block_right S (T.sum V) a b 𝔪 signs_comp_refl rfl (by simp [G.adeleMatrix_sum]) b' Ψ Ψ'
+    P P' g
 
 /-- For a modulus 𝔪, a function Ψ on `n' × n` matrices over O_E/𝔪 and a polynomial P in variables
 indexed by (infinite place, row, column), the theta kernel θ^{S,T}_{a,b}[Ψ,P](g,h) = θ(ω_{a,b}(g,h)
@@ -549,10 +542,8 @@ lemma Rows.modKernelStdSpace_block {T : Space E n' s'} {a b : AutChar E} {𝔪 :
         (U.block ε (h, h')) =
       modKernelStdSpace T a b 𝔪 Ψ P g h * modKernelStdSpace T a b' 𝔪 Ψ' P' g h' := by
   -- The signs, the point of `stdSpace E n` and the matrix of `U.block ε (h, h')` split along `ε`.
-  have h_signs : (1 : n → ℤˣ) ∘ ε = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ) := by simp_all only [one_comp, Sum.elim_one_one]
-  refine modKernel_block_right T (stdSpace E n) a b 𝔪 h_signs ?_ ?_ b' Ψ Ψ' P P' g
-  · simp
-  · aesop (add simp (reindex_equiv ε)) (add simp [Matrix.one_apply])
+  refine modKernel_block_right T (stdSpace E n) a b 𝔪 (by simp) (by simp) ?_ b' Ψ Ψ' P P' g
+  aesop (add simp (reindex_equiv ε)) (add simp [Matrix.one_apply])
 
 end New
 

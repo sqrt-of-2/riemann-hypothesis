@@ -348,11 +348,6 @@ lemma lowerCosetRep_mem_doubleCoset (hz : z i = 1) :
   exact mem_doubleCoset.2
     ⟨_, conj_lineElement_mem_lineStabilizer_iff.2 h_mem, 1, one_mem _, by simp [lowerCosetRep]⟩
 
-omit [Fintype n] [DecidableEq n] in
-/-- If two vectors with `i`-th coordinate `1` are proportional, they are equal. -/
-lemma eq_of_eq_smul_of_apply_eq_one {z z' : n → ResField w} {c : ResField w} (hz : z i = 1)
-    (hz' : z' i = 1) (h_eq : z' = c • z) : z = z' := by simp_all
-
 /-- For `ξ i = 1` and `k` in `GL_n(𝒪)`, the coset `k⁻¹ diag (ϖ, 1, …, 1) J_line` is that of the
 representative `raiseCosetRep i ξ` exactly when `ξ` is a multiple of the `i`-th row of `k` modulo
 `w`. Here `J_line` is the stabiliser of the line of `e_i` modulo `w`. -/

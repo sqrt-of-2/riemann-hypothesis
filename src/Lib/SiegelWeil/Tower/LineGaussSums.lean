@@ -438,7 +438,6 @@ lemma stdRowDatum_frameAt_lineTermSplitting (X : V'.Splitting V Unit) [IsBaseAda
         (vecToMatrix (((lineTermSplitting A X β).frameAt 1 (lineTermBasis W V)).map πf *ᵥ
           (πf ∘ w ⊕ᵥ z ⊕ᵥ matrixToVec y))) =
       stdColDatum χ 1 (G * triangularForm σ β (π a.2) p y z * R) := by
-  intro w R G πf
   -- It suffices to compare the two matrices. Insert the Kronecker form of the frame of the line
   -- term (`↓`: before its factors are rewritten) and multiply out the blocks.
   refine congrArg (stdColDatum χ 1) ?_

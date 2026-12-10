@@ -281,7 +281,6 @@ theorem exists_isAddFundamentalDomain_columnLattice {𝔰 : Shape} (ι : Type) [
   -- In the coordinates of the standard real basis `e`, the euclidean product of two lattice points
   -- is half the trace of an algebraic integer of `E`, hence an integer.
   let L : Submodule ℤ (InfinitePlace E → ι → 𝔰.κ → ℂ) := (S.columnLattice ι c).toIntSubmodule
-  have : DiscreteTopology L := inferInstanceAs (DiscreteTopology (S.columnLattice ι c))
   have : IsZLattice ℝ L := ⟨span_columnLattice⟩
   let e : Basis (Σ _ : InfinitePlace E, Σ _ : ι, Σ _ : 𝔰.κ, Fin 2) ℝ
       (InfinitePlace E → ι → 𝔰.κ → ℂ) :=

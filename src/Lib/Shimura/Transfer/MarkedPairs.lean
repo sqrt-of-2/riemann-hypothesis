@@ -99,7 +99,6 @@ private lemma exists_conj_diagonal_markedReflection (hy_sep : y.val.charpoly.Sep
   -- The Lagrange polynomial takes the value `±1` at each listed root.
   have h_eval : aeval (ρ : n → ℂ) (interpolate univ ρ fun j : n ↦ if j = i then 1 else -1) =
       fun j : n ↦ Pi.single i (2 : ℂ) j - 1 := by
-    ext j
     simp only [aeval_pi_apply, coe_aeval_eq_eval, eval_interpolate_univ_node]
     grind
   rw [markedReflection_eq_aeval, hy_diag, aeval_smul, aeval_algHom_apply, h_eval,

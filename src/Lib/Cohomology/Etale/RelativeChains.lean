@@ -158,10 +158,9 @@ def locallyZero (F N : AbFunctor C) (A : C) : AddSubgroup (N.obj A) :=
     ⟨0, IsCohomDense.of_top_le fun _ _ _ ↦ map_zero (N.map _).hom⟩
     -- a difference dies where both sections die, and that intersection is dense
     fun _ hs _ ht ↦ (hs.inf ht).mono fun _ _ h_both ↦ (N.map _).hom.ker.add_mem h_both.1 (by
-      simp_all only [Set.mem_ofPred_eq, Subfunctor.min_obj, Subfunctor.preimage_obj, Functor.comp_obj, Set.mem_inter_iff,
-        Set.mem_preimage, yoneda_obj_obj, neg_mem_iff, mem_ker]
-      obtain ⟨left, right⟩ := h_both
-      exact right)
+      simp_all only [Set.mem_ofPred_eq, Subfunctor.min_obj, Subfunctor.preimage_obj,
+        Functor.comp_obj, Set.mem_inter_iff, Set.mem_preimage, yoneda_obj_obj, neg_mem_iff, mem_ker]
+      exact h_both.2)
 
 /-- If every section of N is locally zero for F (`New.Variety.locallyZero`), then Ext^n(N, F) = 0
 for all n. -/
@@ -238,14 +237,7 @@ abbrev permutedPairs {ι : Type*} (f : ι → (V' ⟶ V'')) (p : V' ⟶ V) : Sub
   -- the maps of `cech p 1` act on both points at once, so they keep the condition
   map := by
     delta cech
-    intro U_1 V_1 i
-    simp_all only [Nat.reduceAdd, Fin.isValue, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, Set.preimage_ofPred_eq,
-      NatTrans.naturality_apply, Set.ofPred_subset_ofPred, forall_exists_index, Subtype.forall, Fin.forall_fin_two,
-      true_and, and_true, and_imp, forall_const]
-    intro a a_1 x h_1
-    apply Exists.intro
-    · intro i_1
-      rfl
+    aesop
 
 /-- Transfer. Let `f i : V' → V''` (`i` in a finite type `ι`), `p : V' → V` and `p' : V'' → V`
 satisfy `f i ≫ p' = p`. Then there are `Q` and `m : ℤ[V'] → Q`, `l : Q → ℤ[V]`, `ν : Q → ℤ[V'']`

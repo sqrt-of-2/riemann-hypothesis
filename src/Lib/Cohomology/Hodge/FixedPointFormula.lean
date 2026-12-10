@@ -295,8 +295,8 @@ lies in a chart `A` and whose tangent vectors in distinct directions are distinc
 lemma EtaleChart.mem_range_jetTangent_of_injective
     (w : (restrictAlg E k ⋙ X).obj (CommAlgCat.of k k[ε]))
     (hw : (restrictAlg E k ⋙ X).map SqZeroExt.fst w = (restrictAlg E k ⋙ X).map SqZeroExt.fst v) :
-    w ∈ range (jetTangent v) := by
-  exact (A.tangent_mem_range_of_jet hT v hv h_inj).left w hw
+    w ∈ range (jetTangent v) :=
+  (A.tangent_mem_range_of_jet hT v hv h_inj).left w hw
 
 /-- Let `v` be a jet of `X` with values in `k ⊕ T*`, where `T` has dimension `d`, whose base point
 lies in a chart `A` and whose tangent vectors in distinct directions are distinct. Then there is a
@@ -305,8 +305,8 @@ linear isomorphism `D : T ≃ kᵈ` such that every `α` representing `jetTangen
 lemma EtaleChart.exists_linearEquiv_coordinate_jetTangent :
     ∃ D : T ≃ₗ[k] (Fin d → k), ∀ (φ : T) (α :
       A.coordRing ⟶ (restrictAlg E k).obj (CommAlgCat.of k k[ε])),
-      X.map α A.point = jetTangent v φ → (fun i : Fin d ↦ (α (A.coordinate i)).snd) = D φ := by
-  exact (A.tangent_mem_range_of_jet hT v hv h_inj).right
+      X.map α A.point = jetTangent v φ → (fun i : Fin d ↦ (α (A.coordinate i)).snd) = D φ :=
+  (A.tangent_mem_range_of_jet hT v hv h_inj).right
 
 end
 

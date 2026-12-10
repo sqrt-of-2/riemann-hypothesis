@@ -325,7 +325,6 @@ private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [Norm
   ext v
   simp only [smul_apply, add_apply, sub_apply, neg_apply, Function.comp_apply, Pi.mul_apply,
     smul_eq_mul, T_add, sub_self]
-  have := W_ne (l + x, x)
   have := g_ne 0
   field_simp
   ring
@@ -503,7 +502,6 @@ private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpa
       have hq : exp (q x x) ^ 2 * exp (q z z) ^ 2 =
           exp (q (x - z) (x - z)) * exp (q (x + z) (x + z)) := by
         rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, ← exp_add]
-        congr 1
         simp only [map_sub, map_add, sub_apply, add_apply, Nat.cast_ofNat]
         ring
       rw [show (σ x ^ 4 * (exp (q x x) * C (e x) (e x)) *
@@ -511,9 +509,6 @@ private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpa
           (σ x * σ z) ^ 8 * (C (e x) (e x) * C (e z) (e z)) ^ 2 *
             (exp (q x x) ^ 2 * exp (q z z) ^ 2) by ring, hq]
       have := σ_ne x; have := σ_ne z; have := σ_ne (x - z); have := σ_ne (x + z)
-      have := C_ne (e x) (e z); have := C_ne (e (x - z)) (e (x - z))
-      have := C_ne (e (x + z)) (e (x + z))
-      have := exp_ne_zero (q (x - z) (x - z)); have := exp_ne_zero (q (x + z) (x + z))
       field_simp
     refine exists_linear_logDeriv_of_periodic (L := L) W_ne W_an fun x y l hl ↦ ?_
     rw [h_ratio x (y + l), h_ratio x y]

@@ -251,20 +251,8 @@ lemma inv_scalar_on_blocks (hm_le : m ≤ n + 1)
     simp [ite_apply, apply_ite]
   set Φ : (MvPolynomial (Fin n) k)[X] ≃ₐ[k] MvPolynomial (Option (Fin n)) k :=
     (optionEquivLeft k (Fin n)).symm with hΦ
-  have hp_ne : Φ p ≠ 0 := by
-    simp_all only [det_mul, det_diagonal, Function.comp_apply, ne_eq, mul_eq_zero, not_or, map_mul,
-      EmbeddingLike.map_eq_zero_iff, y, Φ]
-    obtain ⟨left, right⟩ := h_det
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all
-  have hq_ne : Φ q ≠ 0 := by
-    simp_all only [det_mul, det_diagonal, Function.comp_apply, ne_eq, mul_eq_zero, not_or, map_mul,
-      EmbeddingLike.map_eq_zero_iff, y, Φ]
-    obtain ⟨left, right⟩ := h_det
-    apply Aesop.BuiltinRules.not_intro
-    intro a
-    simp_all
+  have hp_ne : Φ p ≠ 0 := by rintro h; simp_all [Φ]
+  have hq_ne : Φ q ≠ 0 := by rintro h; simp_all [Φ]
   -- Total degrees add, that of `α` is at most that of `p`, and that of `q` is at least
   -- `q.natDegree`; so `α` has degree at most `p.natDegree`.
   have hα_p : ∑ i, α i ≤ (Φ p).totalDegree := calc

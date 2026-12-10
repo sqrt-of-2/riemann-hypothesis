@@ -107,7 +107,6 @@ lemma index_range_pow_eq {Y : Type} [CommGroup Y] {n t : ℕ}
       q ≠ 0 ∧ q = t) :
     let f := (powMonoidHom n : Y →* Y)
     f.range.index ≠ 0 ∧ f.range.index = t * Nat.card f.ker := by
-  intro f
   obtain ⟨h_coker_ne, h_coker_eq⟩ := h_coker
   rw [cokerKerIndex_natCast_eq_index_range_powMonoidHom_div] at h_coker_ne h_coker_eq
   obtain ⟨h_index_ne, h_ker_ne⟩ := div_ne_zero_iff.1 h_coker_ne

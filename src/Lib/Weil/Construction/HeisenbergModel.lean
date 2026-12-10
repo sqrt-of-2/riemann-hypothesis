@@ -32,10 +32,8 @@ by a Heisenberg representation `ρ`. The file proves superposition and Schur's l
 * `New.Heisenberg.IsVacuum.Model`: integrable v with v x = ∫ v y β(y, x) e(x - y), a Banach space
   for the L¹ norm, with the representation `New.Heisenberg.IsVacuum.heisenbergRep`, the vector
   `New.Heisenberg.IsVacuum.vacElem` and the form `New.Heisenberg.IsVacuum.modelInner`.
-* `New.Heisenberg.IsVacuum.eq_smul_one_of_commute`,
-  `New.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner`: Schur's lemma. A bounded operator that
-  commutes with the representation is a scalar, and an invariant form given as an integral of
-  bounded forms is a multiple of the inner product.
+* `New.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner`: Schur's lemma. An invariant form
+  given as an integral of bounded forms is a multiple of the inner product.
 
 ## Relation to the literature
 
@@ -136,10 +134,7 @@ end New.Heisenberg
 end Heisenberg
 
 /-!
-## First properties of cocycles, representations and vacua
-
-* `New.Heisenberg.IsVacuum.integral_norm_sq_eq_one`, `New.Heisenberg.IsVacuum.norm_le_one`: a vacuum
-  has `L²` norm one and is bounded by one.
+## First properties of cocycles and representations
 -/
 
 section HeisenbergBasic
@@ -248,9 +243,6 @@ def moveBy : H.Rep X where
   mul := by simp [A.beta_smul, mul]
   norm_map := by simp [norm_map]
   cont := by fun_prop
-
-@[simp]
-lemma moveBy_one : R.moveBy A 1 = R := by simp [moveBy]
 
 end New.Heisenberg.Rep
 

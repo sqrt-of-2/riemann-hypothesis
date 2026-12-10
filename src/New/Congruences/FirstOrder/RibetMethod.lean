@@ -24,9 +24,9 @@ ideal whose traces are controlled.
 * `TauCeti.exists_ribet_element_of_tied_rows_of_blocks` supplies the tied-row determinant
   calculation after viewing the coefficient algebra as an `O`-subalgebra.
 * `New.Selmer.exists_ribet_element_of_tied_rows`: Ribet's element for a matrix of tied rows, for
-  representations `u x` (`x : Y`) of `O[G]` and an algebra `S` of functions `Y → L` that contains
-  the constants from `O` and, as functions of `x`, the coefficients of the characteristic
-  polynomials of the group elements.
+  representations `u x` (`x : Y`) of `O[G]` and a ring `A` with an algebra map to the functions
+  `Y → L` whose image contains the constants from `O` and, as functions of `x`, the coefficients of
+  the characteristic polynomials of the group elements.
 -/
 
 @[expose] public section
@@ -104,7 +104,6 @@ lemma Selmer.exists_mul_eq_algebraMap_det {A Λ : Type*} [CommRing A] [Ring Λ]
     (w : O[G]) (w' : Λ) (hρw : ∀ (x : Y) (i j : σ), ρ w' i j x = algebraMap O L (u x w i j)) :
     ∃ D : A, (algebraMap A (Y → L) D = fun x : Y ↦ algebraMap O L (u x w).det) ∧
       ∃ v : Λ, ρ (v * w') = algebraMap A (Matrix σ σ (Y → L)) D := by
-  let _ := instAL
   obtain ⟨v, D, hD, hv, -⟩ := exists_adjugate_of_charpoly_mem ρ h_charpoly w'
   refine ⟨D, funext fun x ↦ ?_, v, ?_⟩
   · change Pi.evalRingHom (fun _ : Y ↦ L) x (algebraMap A (Y → L) D) = algebraMap O L (u x w).det

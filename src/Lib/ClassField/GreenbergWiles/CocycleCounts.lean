@@ -508,7 +508,6 @@ lemma New.IsLargeLevel.SplitPlaces.card_trivialized_of_isHigmanProjective {G K R
   rw [DiscreteModule.HasFewCocycles, h_left, h_right]
   refine ⟨⟨?_, ?_⟩, fun h_cyc _ ↦ ?_⟩
   · have h_nonempty : Nonempty H₀ := ⟨0, by simp⟩
-    have : Nonempty r.range := ⟨0⟩
     exact mul_pos (mul_pos card_pos card_pos) card_pos
   · grw [r.range.card_le_card_addGroup, Finite.card_subtype_le]
   -- Equality, first part: every `x` kills torsion, since `z` acts on a torsion element `y` by an
@@ -634,11 +633,9 @@ private lemma New.IsLargeLevel.SplitPlaces.card_trivialized_eq_of_map_range_eq_t
     Nat.card (X.trivializedCocycles (PlaceAboveLevel N) I) / (Nat.card X ^ (Fintype.card ι + 1) : ℕ)
   have hone : ratio W hW = 1 := by
     refine IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective R l U ratio hcentral
-      (fun hses hX ↦ ?_)
-      hW fun hX hhig ↦ ?_
+      (fun hses hX ↦ ?_) hW fun hX hhig ↦ ?_
     · simp [ratio, mul_pow, hses.card_eq_card_mul_card, mul_div_mul_comm,
-      card_eq_of_isShortExact _ I hses,
-        hlift hses hX]
+        card_eq_of_isShortExact _ I hses, hlift hses hX]
     · -- The count for a projective module is exact.
       have hX_finite : Finite _ := hX.finite
       simp [ratio, S.card_trivializedCocycles_eq_of_isHigmanProjective hX hhig

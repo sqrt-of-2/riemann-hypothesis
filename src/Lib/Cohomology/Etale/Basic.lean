@@ -95,13 +95,15 @@ variable (C : Type 1)
   {D T : Type*} [Category* D] [Category* T]
 
 /-- A functor is applied to an object. -/
-scoped instance : CoeFun (D ⥤ T) fun _ ↦ D → T := ⟨obj⟩
+scoped instance functorCoeFun : CoeFun (D ⥤ T) fun _ ↦ D → T := ⟨obj⟩
 
 /-- A map of functors is applied to an object. -/
-scoped instance {F G : D ⥤ T} : CoeFun (F ⟶ G) fun _ ↦ ∀ A : D, F A ⟶ G A := ⟨(·.app)⟩
+scoped instance natTransCoeFun {F G : D ⥤ T} : CoeFun (F ⟶ G) fun _ ↦ ∀ A : D, F A ⟶ G A :=
+  ⟨(·.app)⟩
 
 /-- A subfunctor is applied to an object. -/
-scoped instance {F : D ⥤ Type _} : CoeFun (Subfunctor F) fun _ ↦ ∀ A : D, Set (F A) := ⟨(·.obj)⟩
+scoped instance subfunctorCoeFun {F : D ⥤ Type _} :
+    CoeFun (Subfunctor F) fun _ ↦ ∀ A : D, Set (F A) := ⟨(·.obj)⟩
 
 /-- The category of covariant functors from `D` to abelian groups. -/
 abbrev AbFunctor (D : Type*) [Category* D] := D ⥤ AddCommGrpCat.{1}
@@ -443,13 +445,9 @@ def pointsToBase {X : Scheme} {R : CommRingCat} (s : X ⟶ Spec R) :
   naturality := by
     -- the goal is the naturality of `Spec.preimage` under precomposition, after unfolding `h_R`
     delta reprBy reprFunctor
-    intro X_2 Y_1 f
-    simp_all only [Functor.comp_obj, Functor.rightOp_obj, Scheme.Spec_obj, uliftYoneda_obj_obj, Functor.flip_obj_obj,
-      Functor.comp_map, Functor.rightOp_map, Scheme.Spec_map, Quiver.Hom.unop_op, uliftYoneda_obj_map, yoneda_obj_obj,
-      Functor.flip_obj_map, uliftYoneda_map_app]
-    ext x x_1 : 6
-    simp_all only [TypeCat.Fun.toFun_apply, comp_apply, TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, Category.assoc,
-      Spec.preimage_comp, preimage_map, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+    intro _ _ f
+    ext : 6
+    simp [Spec.preimage_comp, preimage_map]
 
 /-- For s: X → h_R and a point x ∈ X(B), the ring homomorphism R → B that is the image of x
 under s. -/

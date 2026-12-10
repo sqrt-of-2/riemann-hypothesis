@@ -343,7 +343,6 @@ private lemma integral_mul_modKernel_translate_right (a : AutChar E) {β' : AutC
       rw [hβ'.apply_det_eq_charOfTamePart (𝔪 := 𝔪) (by simp)]
       exact finprod_eq_one_of_forall_eq_one fun w ↦
         MulChar.one_apply (((isUnit_iff_isUnit_det _).1 (Units.isUnit _)).map _)
-    ext x
     simp [I, modKernel_mul_stdLevel_left, h_char, hF_level _ (liftMod γ).property]
   simpa [I, I_translate, I_rapid.integrable I_cont] using
     V'.integral_comp_mul_right (1, (liftMod γ).val) I_rat I_cont

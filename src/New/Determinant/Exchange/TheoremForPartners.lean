@@ -348,7 +348,6 @@ lemma exists_rowColExchangeIdentity_of_even_rank (U : Space E b u)
       simp +arith [negCount_sumElim, negCount_one_and_neg_one]
     rw [h_count, card_sum]
     lia
-  have : Nonempty (b ⊕ p) := ⟨.inr (Classical.arbitrary p)⟩
   have h_zero_term : realSlice ((removePlanes b W₀).symm.comp A) U 0 x' = y := by
     rw [realSlice_zero_comp U W (removePlanes b W₀).symm A x', hx'_zero, hw_zero]
   rw [← h_zero_term]

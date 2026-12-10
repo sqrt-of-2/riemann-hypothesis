@@ -765,15 +765,12 @@ lemma exists_isStdMinorFamily_of_isEmpty {Φ J m : Type} [Fintype m] [IsEmpty m]
   rcases eq_or_ne h 0 with rfl | h_ne
   · refine ⟨Unit, inferInstance, nofun, ⟨?indep, ?span, ?character⟩⟩
     case indep =>
-      intro R _
       simp [Fintype.linearIndependent_iff, minorProduct, minor, ← C_mul', Unique.forall_iff]
     case span =>
       intro R _ f _
       rw [f.eq_C_of_isEmpty]
       simp [minorProduct, minor, ← one_eq_span]
     case character =>
-      intro _ t N e x
-      obtain rfl : N = 0 := by simpa using Fintype.card_congr e
       simp [alternant, columnWeight, univ_eq_empty]
   · have h_sum : ∑ j, h j ≠ 0 := by simpa using Function.ne_iff.mp h_ne
     refine ⟨Empty, inferInstance, nofun,

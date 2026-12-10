@@ -765,8 +765,6 @@ lemma SiegelWeil.isSharp_vacuumDatum_of_mul_eq_one {S : Space E n s} (T : Space 
   simpa [stdLevelIndex_levelOfSubgroup] using
     (isSharpFn_of_mul_eq_one S T b hψ (fun h ↦ h_norm (by simp [h])) A hA).isSharp hn
 
-/-! ### The value of the vacuum coefficient -/
-
 /-! ### The vacuum sum in rank one -/
 
 open scoped Classical in

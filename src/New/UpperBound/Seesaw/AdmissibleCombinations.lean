@@ -187,7 +187,6 @@ def gluedGram {K : Type*} [CommRing K] (p q : K) :
 /-- For odd `s`, the reversal `c ↦ s - 1 - c` of `Fin s` fixes exactly the middle index. -/
 lemma eq_rev_iff_of_odd (hs : Odd s) (c : Fin s) : c = c.rev ↔ c = ⟨s / 2, by grind⟩ := by
   rcases hs with ⟨k, rfl⟩
-  have hc : (c : ℕ) < 2 * k + 1 := c.isLt
   rw [Fin.ext_iff, Fin.ext_iff, Fin.val_rev]
   dsimp only
   lia
@@ -305,7 +304,6 @@ lemma gram_gradedLatticeBasis_eq_gluedGram
   let C : Matrix (X ⊕ Unit) (Fin s) R := of (0 ⊕ᵥ fun _ b ↦ if b = b.rev then -1 else 0)
   -- The unit `u` drops out as `ū u = 1`. For even `s` the factors `a⁻¹` and `ā` on partners in
   -- the string cancel; for odd `s` the last vector of `X ⊕ Unit` is glued, by `π π̄ = N`.
-  have hu : star (u : R) * u = 1 := Unitary.coe_star_mul_self u
   have hu : star (u : R) * u = 1 := Unitary.coe_star_mul_self u
   have hπ1 : ((star π)⁻¹ : Rˣ).val * star (π : R) = 1 := (star π).inv_mul
   have hπ2 : (π⁻¹ : Rˣ).val * (π : R) = 1 := π.inv_mul

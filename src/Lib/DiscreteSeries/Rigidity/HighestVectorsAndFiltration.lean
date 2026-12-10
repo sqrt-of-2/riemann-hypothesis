@@ -396,7 +396,6 @@ theorem HCParam.IsKHighest.casimirK_bound_of_highest (hx : l.IsKHighest ρ ν x)
     simpa [T, hρ.inner_E_left, ← mul_apply_eq_comp, -FunLike.coe_mul_eq_comp, sub_mul,
       (hD_comm ..).eq, hab, ((hD_comm ..).mul_right (commute_E_casimirK ..)).eq] using
       hz_orth (ρ.E b a u) (hU_stable b a hab.symm hu)
-  have : FiniteDimensional ℂ W := finiteDimensional_of_le inf_le_left
   obtain ⟨μ, z, ⟨hzU, hz_orth⟩, hz_ne, hz_wt, hz_high⟩ := l.exists_highest_vector W hW_ne hW_stable
   -- `z` is not orthogonal to all words of length `≤ s`: the orthogonal complement of `z` is stable
   -- under the compact lowering operators, whose adjoints kill `z`, so it would contain

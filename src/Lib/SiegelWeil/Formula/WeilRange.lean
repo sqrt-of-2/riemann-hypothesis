@@ -123,8 +123,6 @@ lemma exists_compact_parabolic_normal_form :
     refine ⟨Ω, hN.prod (isCompact_maxCompact.mul (hM.image h_levi)).inv, fun g γ ↦ ?_⟩
   obtain ⟨κ, hκ, a, -, -, c, z, u, h_iwa⟩ := P.iwasawa ((S.ratEmbed γ)⁻¹ * g) (wt := 0)
   -- The complement of the splitting is zero-dimensional.
-  obtain rfl : c = 0 := eq_zero c
-  obtain rfl : u = 1 := eq_one u
   obtain ⟨x, y, hy, -⟩ := h_bases a
   obtain ⟨r, hr, hr_mem⟩ := hN_cover ((y⁻¹.map toAdele).val * z * (y⁻¹.map toAdele).valᴴ)
   obtain ⟨δ, hδ⟩ := mul_mem (P.radicalElement_mem_Gamma 0 hr) (P.levi_mem_Gamma y⁻¹ (one_mem _))

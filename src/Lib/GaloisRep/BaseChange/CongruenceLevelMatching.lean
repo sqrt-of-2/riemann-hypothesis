@@ -316,7 +316,6 @@ lemma New.exists_isNormRoot_and_mem_of_mem {O R n : Type} [CommRing O] [CommRing
   rw [conjTranspose_map _ hι, map_aeval_matrix, map_aeval_matrix, map_aeval_matrix,
     aeval_map_algebraMap, aeval_map_algebraMap, aeval_map_algebraMap, hY, smul_sub v a.val.val 1,
     h_va_eq, ← hmv, mul_comm (ι m) v, mul_smul, ← smul_sub]
-  congr 1
   rw [map_add (aeval _), map_one, map_smul, map_add (aeval _), map_one, map_smul,
     conjTranspose_add, conjTranspose_one, conjTranspose_smul, hm_star, mul_add, mul_one,
     mul_smul_comm, algebraMap_smul, smul_add, add_assoc, add_sub_cancel_left]

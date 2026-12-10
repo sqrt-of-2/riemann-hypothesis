@@ -19,7 +19,6 @@ modules, and counts continuous 1-cocycles along exact sequences.
 
 ## Main definitions and results
 
-* `New.B1`: the 1-coboundaries among the continuous 1-cocycles `New.Z1`.
 * `New.Z2`, `New.B2`, `New.H2`: continuous 2-cocycles, coboundaries and their quotient.
 * `New.QZ`, `New.QZ.carry`, `New.QZChar`: the discrete group `ℚ/ℤ`, the carry of two representatives
   in `[0, 1)`, and continuous characters into `ℚ/ℤ`.
@@ -696,9 +695,7 @@ discrete, with action (gf)(x) = g·f(g⁻¹x). -/
 abbrev funModule : DiscreteModule R Γ :=
   of
     { toFun g := LinearMap.pi fun x : Γ ⧸ U ↦ A.ρ g ∘ₗ LinearMap.proj (g⁻¹ • x)
-      map_one' := by
-        simp_all only [map_one, inv_one, one_smul]
-        rfl
+      map_one' := by ext; simp
       map_mul' := by aesop (add simp mul_smul) }
 
 /-- The Γ-equivariant linear map from A to A-valued functions on Γ/U sending m to the constant

@@ -305,7 +305,6 @@ theorem LeGramFiber.append {E : Matrix ι n ℂ} {E₁ : Matrix ι n₁ ℂ} {E�
   have h_both : LeFibreMeasure volume (volume.prod volume) (fun Y ↦ φ (gramCoords J Y))
       (φ (gramCoords J E)) ((m ∗ₘ m').map fun g : U J ↦ g.val.val * E) := by
     simpa only [h_base, φ_gram] using h₁.trans h₂ π₂_cont
-  have : BorelSpace (Matrix n₁ n₁ ℝ × Matrix n₁ n₂ ℂ × Matrix n₂ n₂ ℝ) := Prod.borelSpace
   simpa only [LeGramFiber, Function.comp_def, φ.symm_apply_apply] using
     h_both.comp_homeomorph φ.symm (φ_vol.symm φ.toMeasurableEquiv)
 

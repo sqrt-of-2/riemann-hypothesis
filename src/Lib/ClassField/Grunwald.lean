@@ -197,10 +197,16 @@ private lemma locIdele_mem_inf_iInf_pow {p : ℕ} {ι : Type} {S T : Set (FinPla
     (hu : u ∈ S ∨ ¬ u.q.Prime ∧ v x.val = 1) :
     locIdele u x ∈ idelesUnitOff T ⊓ ⨅ q, (powMonoidHom p).range.comap (ideleAt (w q)) := by
   -- `u` is none of the `w q`, which lie outside `T` and have prime norm
-  have h_ne (q : ι) : w q ≠ u := by grind
+  have h_ne (q : ι) : w q ≠ u := by
+    rintro rfl
+    rcases hu with hu_S | ⟨hu_not_prime, -⟩
+    · exact hwT q (hST hu_S)
+    · exact hu_not_prime (hw_prime q)
   refine ⟨locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one (hu.imp (fun hu_S ↦ hST hu_S) And.right),
     mem_iInf.mpr fun q ↦ ?_⟩
-  simp_all
+  change ideleAt (w q) (locIdele u x) ∈ (powMonoidHom p).range
+  rw [ideleAt_locIdele_of_ne (h_ne q) x]
+  exact one_mem _
 
 /-- If `x : Eˣ` is not a `p`-th power in `Eˣ` for a prime `p`, and `T` is a finite set of finite
 places, then Chebotarev yields a place `w ∉ T` of prime norm at which `x` is not a local `p`-th

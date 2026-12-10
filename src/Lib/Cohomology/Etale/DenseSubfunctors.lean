@@ -377,19 +377,7 @@ lemma _root_.CategoryTheory.HasPartitions.isCohomDense_partition (hF : HasPartit
   intro A e he
   by_cases h_trivial : e = 1 ∨ e = 0
   · -- for `e = 1` or `e = 0` every map kills `e` or `1 - e`
-    exact isCohomEquiv (of_top_le (by
-      simp_all only [top_le_iff]
-      cases h_trivial with
-      | inl h =>
-        subst h
-        simp_all only [sub_self]
-        ext x x_1 : 3
-        simp
-      | inr h_1 =>
-        subst h_1
-        simp_all only [sub_zero]
-        ext x x_1 : 3
-        simp))
+    exact isCohomEquiv (of_top_le fun _ _ _ ↦ by rcases h_trivial with rfl | rfl <;> simp)
   obtain ⟨he_ne_one, he_ne_zero⟩ := not_or.mp h_trivial
   -- The two pieces are represented by the cuts `π` and `ρ`: they give projective functors, and a
   -- section on a piece is determined by its value at the cut. Here `π` kills `e` (`π_kill`),
@@ -422,21 +410,11 @@ lemma _root_.CategoryTheory.HasPartitions.isCohomDense_partition (hF : HasPartit
     (w.app B (.of ⟨_, .inl π_kill⟩), w.app E (.of ⟨_, .inr ρ_kill⟩))
   have ev_inj : Injective ev := by
     intro w w' h_eq
-    obtain ⟨h_π, h_ρ⟩ := Prod.ext_iff.mp h_eq
     -- the sum of the two pieces maps onto the union, and a section on a piece is read at its cut
     refine h_mv.epi_g.left_cancellation _ _
       (Limits.biprod.hom_ext' _ _ (hπ_rep.injective ?_) (hρ_rep.injective ?_))
     -- `aesop` reads `freeAb.map` of the inclusion on a generator and uses `h_π`, `h_ρ`
-    · simp_all only [or_self, not_false_eq_true, map_sub, map_one, Subfunctor.toFunctor_obj, yoneda_obj_obj,
-        Set.mem_ofPred_eq, Subfunctor.max_obj, Prod.mk.injEq, biprod.inl_desc_assoc, NatTrans.comp_app,
-        AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, ev]
-      obtain ⟨left, right⟩ := h_eq
-      exact left
-    · simp_all only [or_self, not_false_eq_true, map_sub, map_one, Subfunctor.toFunctor_obj, yoneda_obj_obj,
-        Set.mem_ofPred_eq, Subfunctor.max_obj, Prod.mk.injEq, biprod.inr_desc_assoc, NatTrans.comp_app,
-        AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, ev]
-      obtain ⟨left, right⟩ := h_eq
-      exact right
+    all_goals aesop
   -- `isBijective_reprBy_iff`: it suffices that `F A` be the sections on the union, and that the
   -- union have no cohomology in positive degrees.
   refine IsBijective.eqv
@@ -472,10 +450,7 @@ lemma _root_.CategoryTheory.HasPartitions.hasZariskiDescent (hF : HasPartitions 
   let U_y : Subfunctor (reprBy A) := U.preimage (pointMap y)
   -- The `a` in the ring `κ.obj A` such that `U_y` together with the maps that kill `a` is dense
   -- form an ideal, since density passes to intersections and larger subfunctors.
-  have h_zero_top : ⊤ ≤ elemKillingMaps (0 : κ.obj A) ⊔ U_y := by
-    simp_all only [top_le_iff, U_y]
-    ext x x_1 : 3
-    simp
+  have h_zero_top : ⊤ ≤ elemKillingMaps (0 : κ.obj A) ⊔ U_y := fun _ _ _ ↦ by simp
   let I : Ideal (κ.obj A) :=
     .ofLinearComb {a | IsCohomDense F (elemKillingMaps a ⊔ U_y)} ⟨0, of_top_le h_zero_top⟩
       fun a₁ ha₁ a₂ ha₂ c₁ c₂ ↦ (ha₁.inf ha₂).mono fun _ _ ↦ by simp +contextual [or_imp]
@@ -572,17 +547,7 @@ lemma hasPartitions_locConstCoeff {Λ : Ab} :
     refine ⟨⟨_, A.property.quotient (A.property.isRadical_span_idempotent he)⟩,
       ⟨ofHom (mk (span {e}))⟩, mk_singleton_self _, exists_rep, by simp, fun B f _ ↦ ?_⟩
     -- `f` kills `e`, hence the ideal `(e)`, so it factors through the quotient
-    exact ⟨⟨ofHom (lift _ f.hom.hom (by simp_all [mem_span_singleton']))⟩, by
-      simp_all only [CategoryTheory.ObjectProperty.ι_obj, ne_eq]
-      apply And.intro
-      · rfl
-      · intro y a
-        subst a
-        simp_all only [CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, hom_comp,
-          CategoryTheory.ConcreteCategory.hom_ofHom]
-        ext x_1 : 4
-        simp_all only [RingHom.coe_comp, Function.comp_apply, CategoryTheory.ConcreteCategory.hom_ofHom,
-          Ideal.Quotient.lift_mk]⟩
+    exact ⟨⟨ofHom (lift _ f.hom.hom (by simp_all [mem_span_singleton']))⟩, by aesop⟩
   · -- the spectrum of `A ≃ B₁ × B₂` is the disjoint union of the two spectra
     let spec_sum : PrimeSpectrum A.obj ≃ₜ PrimeSpectrum B₁.obj ⊕ PrimeSpectrum B₂.obj :=
       (homeomorphOfRingEquiv (.ofBijective (RingHom.prod ..) h_bij)).trans primeSpectrumProdHomeo

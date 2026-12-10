@@ -461,7 +461,6 @@ lemma exists_inf_trivialOn_le {H : Subgroup (Gf E n)} (hH : H.IsOpen) :
     have hoff_u : u ∈ (↑(S \ {w, star w}) : Set (FinPlace E)) → (a * b).atPlace u = 1 :=
       mem_trivialOn.1 hoff u
     grind [mem_trivialOn, mem_supportedOn, atPlace_star_eq_one_iff, star_star]
-  have hsub : S ⊆ S \ {w, star w} := hmin hdrop Finset.sdiff_subset
   grind
 
 /-- An open subgroup `K` of the finite adelic group contains `maxCompactAt n v`, the integral

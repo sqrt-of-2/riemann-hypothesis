@@ -165,7 +165,6 @@ lemma rho_integrated {y : n → 𝔸 E} (hy : ∀ i : n, (y i).fst = 0) :
     V.ϱ y (V.integrated v f) = V.integrated v (V.ϱ y f) := by
   -- `ϱ y` commutes with the operators of real vectors, as the real part of `y` is zero.
   apply map_integrated
-  intro z u
   simp_all [left, adelicHeisenberg, dotProduct, add_comm, stdAddChar, stdForm, realVec, mul,
     mulVec_diagonal, fst_sum, snd_sum]
 

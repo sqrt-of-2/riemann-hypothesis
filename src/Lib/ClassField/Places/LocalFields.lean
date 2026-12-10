@@ -625,7 +625,6 @@ private lemma qzChar_eq_of_agree_on_frobenius_and_inertia {φ : Γ}
   refine Subtype.ext ((L.denseRange_frob_pow_mul_inertia hφ).equalizer
     (QZChar.continuous_val a) (QZChar.continuous_val b) ?_)
   ext ⟨n, g⟩
-  apply Multiplicative.ofAdd.injective
   change QZChar.toHom a (φ ^ n * (g : Γ)) = QZChar.toHom b (φ ^ n * (g : Γ))
   simp only [map_mul, map_pow, QZChar.toHom_apply, h_frob, h_inertia _ g.property]
 

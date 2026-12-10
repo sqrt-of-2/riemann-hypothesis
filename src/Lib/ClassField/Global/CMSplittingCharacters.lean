@@ -672,7 +672,6 @@ private lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E]
   -- each factor is that of `Φ w y`, as `b_w b̄_w = ‖b_w‖² > 0`; and `∏ Φ w y = ∏ Φ w a`
   have h_factor (w : InfinitePlace E) :
       (x : 𝔸 E).1 w / ‖(x : 𝔸 E).1 w‖ = Φ w (y : E) / ‖Φ w (y : E)‖ := by
-    have hb : (b : 𝔸 E).1 w ≠ 0 := val_fst_apply_ne_zero b w
     simp [← hx_eq, mul_conj', field]
   have h_prod_a : ∏ w : InfinitePlace E, Φ w (a : E) = ∏ w : InfinitePlace E, Φ w (y : E) := by
     simp [a, prod_mul_distrib, hδ_prod]

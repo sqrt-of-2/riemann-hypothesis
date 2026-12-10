@@ -252,7 +252,6 @@ lemma exists_isBranchingPairing [DecidableEq n'] [DecidableEq n] [Nonempty n]
   -- pairing `A` between `κ'` and `κ₀`.
   subst ht
   obtain rfl : s = 1 := funext fun i ↦ by simpa using congrFun hσ (σ (.inl i))
-  obtain rfl : r = 1 := funext fun i ↦ by simpa using congrFun hσ (σ (.inr i))
   have hn : card n' = card n + 1 := by simpa using card_congr σ.symm
   obtain ⟨κ₀, e₀, hl₀⟩ : ∃ κ₀ e₀, IsHCParam κ₀ e₀ l :=
     exists_isHCParam_of_hasGap fun w ↦ by simpa using (hl.hasGap w 0).neg

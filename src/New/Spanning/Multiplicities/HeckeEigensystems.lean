@@ -218,7 +218,7 @@ variable {D}
     HAdd.hAdd (α := D.OperatorFamily) @S @T V = S V + T V := rfl
 
 /-- The product of two families of operators acts on `V` as the product `S V * T V`. -/
-@[simp] lemma mul_apply (S T : D.OperatorFamily) :
+lemma mul_apply (S T : D.OperatorFamily) :
     HMul.hMul (α := D.OperatorFamily) @S @T V = S V * T V := rfl
 
 /-- The scalar multiple `c • T` of a family of operators acts on `V` as `c • T V`. -/

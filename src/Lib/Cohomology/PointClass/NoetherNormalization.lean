@@ -171,8 +171,6 @@ lemma exists_algHom_comp_eq_of_integral [IsAlgClosed L] (hφ_int : φ.IsIntegral
       ∃ q ≥ (⊥ : Ideal C), q.IsPrime ∧ q.comap (algebraMap A C) = ker ψ :=
     exists_ideal_over_prime_of_isIntegral (ker ψ) (⊥ : Ideal C) h_ker
   have : q.LiesOver (ker ψ) := ⟨hq.symm⟩
-  have h_alg : Algebra.IsAlgebraic (A ⧸ ker ψ) (C ⧸ q) :=
-    (Algebra.IsIntegral.tower_top A).isAlgebraic
   have : Module.IsTorsionFree (A ⧸ ker ψ) L :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (kerLiftAlg_injective ψ)
   have : Module.IsTorsionFree (A ⧸ ker ψ) (C ⧸ q) :=

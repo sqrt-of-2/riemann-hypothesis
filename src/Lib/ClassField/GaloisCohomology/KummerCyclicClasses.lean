@@ -218,7 +218,7 @@ lemma card_mul_dvd_of_pairingAnnihilator_le (e : QZ ≃+ C)
 /-! ### Hom modules and cup products -/
 
 /-- Additive maps between two groups carry the discrete topology. -/
-instance : TopologicalSpace (A →+ B) := ⊥
+instance topologicalSpaceAddMonoidHom : TopologicalSpace (A →+ B) := ⊥
 
 instance : DiscreteTopology (A →+ B) := ⟨rfl⟩
 

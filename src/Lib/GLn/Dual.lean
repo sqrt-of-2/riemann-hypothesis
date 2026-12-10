@@ -312,7 +312,6 @@ lemma GL.exists_star_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     of fun T T' ↦ if fillingComplement hκ T = T' then (sign T : ℤ) else 0
   refine ⟨P, ?_, fun R _ y z hy hz ↦ ?_⟩
   · ext T T'
-    obtain ⟨S, rfl⟩ := (fillingComplement_bijective hκ).surjective T
     obtain ⟨S', rfl⟩ := (fillingComplement_bijective hκ).surjective T'
     simp [P, Matrix.mul_apply, Matrix.one_apply, (fillingComplement_bijective hκ).injective.eq_iff,
       eq_comm]

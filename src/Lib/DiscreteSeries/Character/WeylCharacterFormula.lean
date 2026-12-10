@@ -355,7 +355,6 @@ lemma torusEval_rootProd_noncompact {l : HCParam ε} (hl : l.Injective) (x : n �
         (fun p ↦ if l p.2 < l p.1 then p else p.swap) ?_ ?_ ?_ ?_ ?_
       -- Each of the five conditions is a case split on the signs and on the order of `l a`, `l b`.
       all_goals
-        rintro ⟨a, b⟩
         grind [mem_oppositePairs]
     _ = _ := prod_mul_distrib
 

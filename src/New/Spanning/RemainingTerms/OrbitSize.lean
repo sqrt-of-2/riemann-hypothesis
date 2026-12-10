@@ -372,7 +372,6 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
   have h_scale : 0 < S.frameScaleProd := S.frameScaleProd_pos
   have h_degree : 0 < S.besselDegree := S.besselDegree_pos
   have h_const : 0 < 𝔰.openCellConst := 𝔰.openCellConst_pos
-  have h_volume : (0 : ℝ) < volÔ E := by rw [volÔ_eq]; positivity [rootDiscr_pos E]
   have h_moment : 0 ≤ S.mainSecondMoment := mainSecondMoment_nonneg
   have h_pairs : 0 < S.pairCountScale := pairCountScale_pos
   have hM : 2 ≤ S.M := two_le_M

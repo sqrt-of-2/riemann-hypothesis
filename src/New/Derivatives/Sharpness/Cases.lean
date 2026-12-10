@@ -149,7 +149,6 @@ at most `1`. -/
 lemma isIntegralAbove_resolutionVectors {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M) (h_nonsplit : chiK P.d p ≠ 1) (i : J) (x : Unit) :
     IsIntegralAbove p (D.resolutionVectors w i x) := by
-  cases x
   -- `q₁ M u = (q₁ w) π_M`, and `q₁ w` is an integer because `q₁ 𝔞₀ ⊆ 𝓞 E`
   refine isIntegralAbove_iff_exists_coprime_denominator.mpr
     ⟨D.q₁ * D.M, (Fact.out : p.Prime).coprime_iff_not_dvd.2 (D.not_dvd_q₁_mul_M h_nonsplit), ?_⟩

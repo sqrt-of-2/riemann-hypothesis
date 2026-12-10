@@ -357,7 +357,6 @@ lemma inclMatrix_mulVec_flatChart_eq_heisenbergElem_mulVec (a : Fin 𝔰.ϱ) (t 
         (floorWeyl a t.val : T.G).val.val *ᵥ Pi.single (.inl a) 1 := by
   have h_weyl : (floorWeyl a t.val : T.G).val.val *ᵥ Pi.single (.inl a) 1 =
       Pi.single (eStar a) t.val := by
-    ext i
     simp [floorWeyl, weylOn, level, ← Pi.single_apply, col_apply']
   -- `c = h(u, u)`, written with the Gram matrix of the higher floors or after extension by zero
   set c : A := star u ⬝ᵥ upperGram (T := T) (a + 1) *ᵥ u with hc

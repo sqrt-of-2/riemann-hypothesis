@@ -180,7 +180,6 @@ lemma IsEigenform.of_mem_cyclicSpan {y : localFormRep V κ hw} {P : FinPlace E �
     -- is an eigenvector with eigenvalue `t j`
     apply End.mem_eigenspace_iff.mp (hy ((heckeSplit _ hsplit j).eigenspace (t j)) ?_)
     rintro _ ⟨g, rfl⟩
-    apply End.mem_eigenspace_iff.mpr
     simpa [h_hecke j] using
       (heckeSplit_comm_of_trivialOn (π := V.formTranslation κ) (v := x) hsplit j (h_triv g)).symm
 

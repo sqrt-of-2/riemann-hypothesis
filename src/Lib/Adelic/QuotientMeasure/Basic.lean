@@ -408,10 +408,8 @@ noncomputable abbrev cosetProdEquiv : (G ⧸ N) × N ≃ G where
   invFun γ :=
     -- with `q` the coset of `γ⁻¹`, the element `γ * q.out` lies in `N`
     (↑γ⁻¹, ⟨γ⁻¹⁻¹ * (↑γ⁻¹ : G ⧸ N).out, QuotientGroup.eq.1 (↑γ⁻¹ : G ⧸ N).out_eq.symm⟩)
-  left_inv x := by
-    simp_all only [mul_inv_rev, inv_inv, inv_mem_iff, SetLike.coe_mem, QuotientGroup.mk_mul_of_mem, Quotient.out_eq,
-        inv_mul_cancel_right, Subtype.coe_eta, Prod.mk.eta]
-  right_inv x := by simp_all only [inv_inv, mul_inv_cancel_right]
+  left_inv x := by simp [QuotientGroup.mk_mul_of_mem]
+  right_inv x := by simp
 
 instance : DiscreteTopology ↥(Γ ⊓ N) :=
   .of_subset (s := (Γ : Set G)) (inferInstanceAs (DiscreteTopology Γ)) (by simp)

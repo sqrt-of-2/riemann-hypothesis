@@ -255,12 +255,13 @@ paired with the identity of G_p, the Frobenius φ. -/
 def frobEnd : A →+* A := toRingHom FrobGal A (Multiplicative.ofAdd 1, 1)
 
 /-- `W(R)` is a `ℤ_p = W(𝔽_p)`-algebra for every ring `R` of characteristic `p`. -/
-instance : Algebra ℤ_[p] (WittVector p R) :=
+instance padicIntAlgebraWittVector : Algebra ℤ_[p] (WittVector p R) :=
   ((WittVector.map (castHom dvd_rfl R)).comp (equiv p).symm).toAlgebra
 
 /-- For an `A`-algebra `S`, the Witt vectors `W(S)` are a `W(A)`-algebra through `W` of the
 structure map. -/
-instance (priority := low) [Algebra A S] : Algebra (WittVector p A) (WittVector p S) :=
+instance (priority := low) wittVectorAlgebra [Algebra A S] :
+    Algebra (WittVector p A) (WittVector p S) :=
   (WittVector.map (algebraMap ..)).toAlgebra
 
 /-- Frobenius and `G_p` act on `O^♭`. -/
@@ -268,9 +269,7 @@ instance actOFlat : MulSemiringAction FrobGal OFlat := by
   -- `(n, g)` acts by the map induced by `g` on the tilt, followed by `x ↦ x ^ p ^ n`
   apply actionOfHoms _
     fun m ↦ (iterateFrobenius _ p m.1.toAdd).comp (PreTilt.map p (toRingHom _ _ m.2))
-  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by
-    ext x_1 : 2
-    simp_all only [toRingHom_apply, one_smul, RingHom.id_apply], RingHom.ext_iff]
+  · simp [show toRingHom (Gp p) OC 1 = RingHom.id OC by ext; simp, RingHom.ext_iff]
   · have hab (a b : Gp p) :
         toRingHom (Gp p) OC (a * b) = (toRingHom (Gp p) OC a).comp (toRingHom (Gp p) OC b) := by
       aesop (add simp mul_smul)
@@ -354,10 +353,7 @@ instance [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (Wit
 lemma OFlat.frobEnd_apply : frobEnd x = x ^ p := by
   -- `φ = (ofAdd 1, 1)` acts by the identity of `G_p` on the tilt followed by `x ↦ x ^ p`
   have h_frob : frobEnd x = PreTilt.map p (toRingHom (Gp p) OC 1) x ^ p ^ 1 := rfl
-  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by
-    simp_all only [pow_one]
-    ext x_1 : 2
-    simp_all only [toRingHom_apply, one_smul, RingHom.id_apply]]
+  simp [h_frob, show toRingHom (Gp p) OC 1 = RingHom.id OC by ext; simp]
 
 variable {G : Type*} [Group G] [MulSemiringAction G OFlat] [MulSemiringAction FrobGal S]
 

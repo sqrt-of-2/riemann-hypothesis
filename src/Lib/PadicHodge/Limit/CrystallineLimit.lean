@@ -328,9 +328,6 @@ lemma exists_finite_groupRing_quotient [IsTopologicalGroup G] [Finite κ] {τ : 
   -- The image is a finite module (`finite_range_pi_groupRingHom`).
   have h_finite : Module.Finite ℤ_[p] Φ.range := finite_range_pi_groupRingHom hτ
   -- It is torsion free, being inside matrices over `Q̄_p`, hence free.
-  let : Algebra ℤ_[p] Φ.range := Φ.range.algebra
-  let : Module ℤ_[p] Φ.range := Φ.range.algebra.toModule
-  have h_comm : SMulCommClass Φ.range ℤ_[p] Φ.range := ⟨fun x r y ↦ mul_smul_comm r x y⟩
   have h_tf : IsTorsionFree ℤ_[p] Φ.range :=
     have : IsTorsionFree ℤ_[p] (∀ s, Matrix (τ s).Index (τ s).Index (PadicAlgCl p)) :=
       IsTorsionFree.trans_faithfulSMul ℤ_[p] (PadicAlgCl p) _

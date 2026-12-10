@@ -994,7 +994,6 @@ lemma isThetaFunctional_rawTheta : V.IsThetaFunctional V.rawTheta := by
   -- In the second branch of the definition, `rawTheta` is a theta functional by choice.
   refine dite_mem (s := {θ | V.IsThetaFunctional θ}).2
     ⟨fun h_move ↦ ?_, fun _ ↦ V.exists_isThetaFunctional.choose_spec⟩
-  have h_constSMul : ContinuousConstSMul (G E s) (n → 𝔸 E) := ContinuousSMul.continuousConstSMul
   -- Transport the standard theta functional along the chosen g, which acts by ω(g) on data and
   -- by its matrix on adelic vectors. As ω(g) keeps inner products, the image of the vacuum has
   -- inner square one.

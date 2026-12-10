@@ -364,8 +364,6 @@ private lemma New.GaloisRep.exists_baseChange_productLabel_of_inertStep {p : ℕ
       fun l ↦ (charName T).symm (Units.map j.toMonoidHom (charName T (χ l)))
     ∃ (f' : Gf (stepField μ) n → WeylIndex n κ.baseChange.1 → ℂ)
       (P' : FinPlace (stepField μ) → ℂ[X]) (r' : GalRep ℓ (stepField μ) n),
-      letI : IsStep (stepField μ) (ideleChar μ) := h_step.isStep
-      letI : WeilData (stepField μ) := h_step.nonempty_weilData.some
       f' ∈ (stdSpace (stepField μ) n).forms κ.baseChange ∧
       IsEigenform f' P' ∧ Attached P' r' ∧ DescendsAt μ r' r A ∧
       HasProductLabel f' h_step.isSplit T d (c.map j) χ' t := by

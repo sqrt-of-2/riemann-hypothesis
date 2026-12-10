@@ -350,8 +350,6 @@ then every entry of `Λ = New.HCParam.lowestKType l`, the vector `λ + ρ - 2ρ_
 theorem abs_lowestKType_le {L : ℕ} (hL : ∀ a : n, |l a| ≤ L) (a : n) :
     |l.lowestKType a| ≤ ↑(L + Fintype.card n) := by
   -- Twice `|Λ a|` is at most `|l a|` plus two terms `|twoRho l r a| ≤ n`.
-  have h_two : 2 * l.lowestKType a = l a + twoRho l (fun a b : n ↦ ε a ≠ ε b) a -
-      twoRho l (fun a b : n ↦ ε a = ε b) a := two_mul_lowestKType hg a
   have h_ne : |twoRho l (fun a b : n ↦ ε a ≠ ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
   have h_eq : |twoRho l (fun a b : n ↦ ε a = ε b) a| ≤ Fintype.card n := abs_twoRho_le _ a l
   grind

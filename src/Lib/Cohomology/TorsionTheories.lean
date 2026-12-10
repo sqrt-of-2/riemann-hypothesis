@@ -327,7 +327,6 @@ lemma surjective_restrict_of_quotient_sieve {A : C'} {R : Subfunctor (reprBy A)}
     simpa [H.map] using congrArg mk₀ h_maps
   | succ n =>
     -- the target is zero
-    have := h_vanish n
     exact surjective_to_subsingleton _
 
 /-- Let `φ : C' ⥤ C` be full and faithful, `q : φ A ⟶ b`, and `R` a sieve on `A` that
@@ -422,10 +421,7 @@ lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
   intro b y
   -- the universal point over `y : a.fst ⟶ b` is `y` itself, read as a map from `a` to the
   -- point `E.map y a.snd` over `b`; the coefficient map is the identity of `G b`
-  refine ⟨E.elementsMk b (E.map y.down a.val), ⟨⟨y.down, rfl⟩⟩, 𝟙 b, by
-    simp_all only [yoneda_obj_obj, Functor.comp_obj, Functor.Elements.π_obj, ConcreteCategory.hom_ofHom,
-      CategoryTheory.Functor.map_id, CategoryTheory.id_apply]
-    rfl, ?_,
+  refine ⟨E.elementsMk b (E.map y.down a.val), ⟨⟨y.down, rfl⟩⟩, 𝟙 b, by aesop, ?_,
     ConcreteCategory.bijective_of_isIso (G.map (𝟙 b))⟩
   rintro d ⟨z, hz⟩ f ⟨⟩
   -- the map `f : b ⟶ d.fst` respects the elements of `E`, as `y ≫ f` does; it gives the unique
@@ -433,12 +429,7 @@ lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
   have hf_el : E.map f (E.map y.down a.val) = d.val :=
     (E.map_comp_apply y.down f a.val).symm.trans hz
   refine ⟨⟨f, hf_el⟩, ?_⟩
-  simp_all only [yoneda_obj_obj, Functor.Elements.π_obj, Functor.Elements.π_map, Category.id_comp, and_true, and_imp]
-  apply And.intro
-  · rfl
-  · intro y_1 a_1 a_2
-    subst a_2
-    rfl
+  aesop
 
 /-- The tautological section (c, x) ↦ x of the pull-back of X to its own category of elements. -/
 def tautologicalSection : onePointFunctor X.Elements ⟶ elementsProj X ⋙ X :=
@@ -455,19 +446,10 @@ lemma hasUniversalPoints_elements :
   refine ⟨X.elementsMk a y, PUnit.unit, 𝟙 a, ?_, fun d z f hf ↦ ?_,
     ConcreteCategory.bijective_of_isIso (G.map (𝟙 a))⟩
   · -- the tautological section at `(a, y)` is `y`
-    simp_all only [Functor.comp_obj, Functor.Elements.π_obj, Functor.const_obj_obj, CategoryTheory.Functor.map_id,
-      CategoryTheory.id_apply]
-    rfl
+    aesop
   · refine ⟨⟨f, hf.symm⟩, ?_⟩
     -- it is unique, as maps between elements are determined by their underlying maps
-    simp_all only [Functor.const_obj_obj, Functor.const_obj_map, CategoryTheory.id_apply, Functor.Elements.π_obj,
-      Functor.Elements.π_map, Category.id_comp, and_true, and_imp]
-    apply And.intro
-    · simp_all only [Functor.comp_obj, Functor.Elements.π_obj, Functor.const_obj_obj]
-      rfl
-    · intro y_1 a_1 a_2
-      subst a_1 a_2
-      rfl
+    aesop
 
 /-- The relative cohomology of a pair `U ⊆ X` is computed on the category of elements of `X`, as
 that of the point relative to the preimage of `U`: restricting to the elements of `X` and pulling
@@ -743,7 +725,6 @@ lemma TestOver.exists_quotient (B : TestOver A) (I : Ideal ((ringOf (𝟭 (TestO
       I.map π.hom.hom' = ⊥ := by
   -- `D` is the quotient of `B` by the radical of `I`, a test since the radical is a radical ideal
   let J : Ideal B.obj := I
-  let : J.radical.IsTwoSided := ⟨fun b hb ↦ mul_comm b _ ▸ J.radical.smul_mem b hb⟩
   let D : TestOver A :=
     ⟨CommAlgCat.of A (B.obj ⧸ radical J), B.property.quotient J.radical_isRadical⟩
   let π : B ⟶ D := ⟨ofHom (Quotient.mkₐ ..)⟩

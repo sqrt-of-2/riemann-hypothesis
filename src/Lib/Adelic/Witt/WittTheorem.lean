@@ -130,9 +130,8 @@ lemma HasLeftInv.of_ne_zero {x : n → R} (h_ne : x ≠ 0) : HasLeftInv (replica
   classical
   obtain ⟨i, hi⟩ : ∃ i : n, x i ≠ 0 := Function.ne_iff.1 h_ne
   exact ⟨single () i (x i)⁻¹, by
-    simp_all only [ne_eq]
-    ext i_1 j : 1
-    simp_all only [single_mul_apply_same, replicateCol_apply, ne_eq, not_false_eq_true, inv_mul_cancel₀, one_apply_eq]⟩
+    ext
+    simp [single_mul_apply_same, hi]⟩
 
 omit [DecidableEq n] in
 /-- A subspace `L` of `n → R` has a basis written as the columns of an `n × d` matrix `x`, where `d`
@@ -657,7 +656,7 @@ lemma Filling.frameGram_eq_frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselI
 
 /-- If the split form `T.splitGram` is hermitian and invertible, then `Z(γ⁻¹) = Z(γ)ᴴ` for unitary
 `γ`, where `Z(γ) = T.frameGram γ` is the matrix of the products `h(f_j, γ f_l)`. -/
-@[simp]
+@[simp, nolint simpNF]
 lemma Filling.frameGram_inv [h : Floors.IsHermitianUnit T.splitGram] :
     T.frameGram ↑γ⁻¹ = (T.frameGram γ)ᴴ := by
   -- `J γ⁻¹ = γᴴ J` for unitary `γ`, and `J` is hermitian.

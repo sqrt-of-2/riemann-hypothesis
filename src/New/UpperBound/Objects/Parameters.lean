@@ -481,7 +481,6 @@ lemma targetParameter_add_liftWeight_le_neg_halfGap {p : ℕ} (hp : D.posRank j 
   -- The entry is `halfGap - w_a` with `a = p + 2 - k > j`, and `w_a ≥ w_j + D.gap` with
   -- `D.gap = 2 halfGap`.
   rw [posRank] at hp
-  have h_k : 0 < D.k := D.k_pos
   have h_gap := D.gap_eq_two_mul_halfGap
   have h_above : D.liftWeight j τ + (if j + 1 < p + 2 - D.k then 2 else 1) * D.gap ≤ D.liftWeight
     (p + 2 - D.k) τ :=
@@ -692,7 +691,8 @@ private lemma isParam_compactForm_gridParam {j : ℕ} {P : Parameters} (D : Data
     rw [card_gridIndex, CentreSystem.rank, card_stem_gridCentres]
     simp [gridBlocks, gridCentres, add_assoc]
   · change univ.image (fun x ↦ D.gridParam z o i j τ x +
-        (D.gridCentres τ z).lowering (gridBlocks o i j)) = (D.gridCentres τ z).entries (gridBlocks o i j)
+        (D.gridCentres τ z).lowering (gridBlocks o i j)) =
+      (D.gridCentres τ z).entries (gridBlocks o i j)
     have h_shift (p : ℕ → Prop) :
         (∃ l : ℕ, (o ≤ l ∧ l < o + j) ∧ p l) ↔ ∃ l < j, p (o + l) :=
       ⟨fun ⟨l, _, hp⟩ ↦ ⟨l - o, by grind⟩, fun ⟨l, _, hp⟩ ↦ ⟨o + l, by omega, hp⟩⟩

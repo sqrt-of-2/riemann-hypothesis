@@ -351,7 +351,6 @@ lemma prod_rescale_theta_mem [PrimeSevenModEight d] (C : CMLattice d) {n : ℕ} 
     _ = expSubst (∑ c, -g.rescale (η (δ c))) :=
       (expSubst_sum fun c ↦ by simp_all).symm
     _ = expSubst (∑ c, (η (δ c) ^ 2 • g - g.rescale (η (δ c)))) := by
-      congr 1
       rw [sum_sub_distrib, ← sum_smul, h_sum, zero_smul, zero_sub, sum_neg_distrib]
     _ = ∏ c, expSubst (η (δ c) ^ 2 • g - g.rescale (η (δ c))) :=
       expSubst_sum fun c ↦ by simp_all

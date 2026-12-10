@@ -71,7 +71,6 @@ lemma _root_.New.CoordChange.exists_theta_omega_map [RingHomInvPair σ σ] (V : 
   -- the functional `f ↦ σ (θ_V (ω(g) (D.map f)))`
   let F : Heisenberg.IsVacuum.Model (adelicHeisenberg E s₁) →L[ℂ] ℂ :=
     σ.toSemilinearMap.mkContinuous 1 (by simp) ∘SL V.rawTheta ∘SL (V.ω g ∘SL D.map (V₁ := V₁))
-  have : ContinuousConstSMul (G E s) (n → 𝔸 E) := ContinuousSMul.continuousConstSMul
   obtain ⟨h_inv, h_mean⟩ : V₁.IsThetaFunctional F :=
     V.isThetaFunctional_rawTheta.comp V (V.ω g ∘SL D.map (V₁ := V₁))
       (D.φ.symm.trans (.mk' (.smul g) (mulVec_add _))) h_rat h_heis h_norm

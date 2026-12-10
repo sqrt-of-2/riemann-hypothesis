@@ -323,7 +323,6 @@ lemma exists_haar_ideleParts : ∃ ρ : Measure (𝔸f E)ˣ, IsHaarMeasure ρ �
     ∀ β : Bool,
       MeasurePreserving ((poissonVariable E β).trans (ideleParts E)) haar (haar.prod ρ) := by
   let m : Measure ((InfinitePlace E → ℂ)ˣ × (𝔸f E)ˣ) := haar.prod haar
-  have : IsHaarMeasure m := prod.instIsHaarMeasure haar haar
   let c : NNReal := haarScalarFactor (haar.map (ideleParts E)) m
   have h_map : haar.map (ideleParts E) = haar.prod (c • haar) :=
     (isMulLeftInvariant_eq_smul (haar.map (ideleParts E)) m).trans (prod_smul_right c).symm

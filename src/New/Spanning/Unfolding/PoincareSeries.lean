@@ -510,7 +510,6 @@ theorem exists_levelSpace_tsum_cutBessel_eq :
     classical
     rw [cutBessel, cutBessel, show (g * ((1 : GInf E ε), k)).1 = g.1 from mul_one g.1]
     exact if_congr (by rw [Prod.snd_mul, ← mul_assoc, mul_mem_cancel_right hk]) rfl rfl
-  have : Countable (S.G E ⧸ S.classUnipotent a.1) := inferInstanceAs (Countable (Quotient _))
   obtain ⟨y, hy⟩ :
       ∃ y : levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel.toSubgroup,
         (y.val : New.G E ε → ℂ) = fun g : New.G E ε ↦

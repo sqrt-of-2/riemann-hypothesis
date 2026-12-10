@@ -468,8 +468,6 @@ lemma isAffinelyCovered_algPointsOf {C : Type 1} [Category C] {ι : C ⥤ CommAl
   -- Take the affine scheme `Spec T` of `exists_locallyOfFiniteType_forall_factors` for the base
   -- change of `W` to `k`: every point with values in a comparable ring factors through `t`.
   let b : Spec (.of k) ⟶ Spec R := specMap (algebraMap R k)
-  have : CompactSpace (Limits.pullback W.hom b : Scheme) :=
-    QuasiCompact.compactSpace_of_compactSpace (snd W.hom b)
   obtain ⟨T, t, -, h_lift⟩ := exists_locallyOfFiniteType_forall_factors (Limits.pullback W.hom b)
   obtain ⟨ρ, hρ⟩ : ∃ ρ : CommRingCat.of k ⟶ T, Spec.map ρ = t ≫ snd W.hom b := map_surjective _
   let : Algebra k T := ρ.hom.toAlgebra

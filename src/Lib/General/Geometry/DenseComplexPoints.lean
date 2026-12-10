@@ -296,7 +296,6 @@ lemma exists_nnreal_valuation
     ∃ v : Valuation K NNReal, v.valuationSubring = V := by
   -- The canonical valuation of the valuative relation of `V` is equivalent to that of `V`.
   let : ValuativeRel K := ofValuation V.valuation
-  have : V.valuation.Compatible := .ofValuation V.valuation
   have h : (valuation K).IsEquiv V.valuation := isEquiv _ _
   -- The value group is archimedean, hence has rank at most one and embeds into `ℝ≥0` by some `g`.
   obtain ⟨g, hg⟩ : IsRankLeOne K := isRankLeOne_iff_mulArchimedean.2

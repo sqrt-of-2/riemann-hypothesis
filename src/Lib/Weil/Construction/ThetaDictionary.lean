@@ -170,11 +170,8 @@ lemma ratRiemannForm_swap (γ γ' : n → E) : ratRiemannForm γ' γ = -ratRiema
 /-- The commutator of `T_γ` and `T_γ'` is `exp (2 π i {γ, γ'})`. -/
 lemma ratShift_comm (γ γ' : n → E) :
     ratShift γ (ratShift γ' F) = ratPhase γ γ' • ratShift γ' (ratShift γ F) := by
-  rw [ratShift_ratShift, ratShift_ratShift, smul_smul, ratPhase, ← exp_add, add_comm γ',
-    ratRiemannForm_swap γ γ']
-  congr 2
-  push_cast
-  ring
+  rw [ratShift, ratShift, isAppellHumbert_fockForm.thetaShift_comm, RealComplexForm.riemannPhase,
+    coe_fourierChar_eq_exp, ratPhase, ratRiemannForm]
 
 variable [DecidableEq n]
 
