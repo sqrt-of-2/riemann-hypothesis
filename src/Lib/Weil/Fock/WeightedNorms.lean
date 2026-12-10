@@ -128,7 +128,7 @@ lemma enorm_le_mul_fockMoment {S : ℝ} {ℓ : fockSpace ε →L[ℂ] ℂ}
       simp
     _ = .ofReal S * fockMoment N v := by
       rw [fockMoment_eq, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-      simp (disch := bound) [ENNReal.ofReal_mul', mul_comm, mul_left_comm]
+      simp (disch := bound) [ENNReal.ofReal_mul', mul_comm, mul_assoc]
 
 /-- For every complex polynomial `P`, the polynomial vector `polyVector ε P` has finite moment of
 every order `N`. Here `polyVector ε P` is x ↦ P(ζ(x)) exp(−|x|²/2), with ζ(x)ᵢ equal to x̄ᵢ where
@@ -211,7 +211,7 @@ lemma lintegral_fockMoment_smul_le {κ : Type*} [Fintype κ] [DecidableEq κ] {�
       grw [h_growth]
     _ = C * fockMoment N v := by
       rw [fockMoment, ← lintegral_const_mul C (by fun_prop)]
-      simp only [mul_comm, mul_left_comm]
+      exact lintegral_congr fun y ↦ by ring
 
 /-! ### Approximation by polynomial vectors -/
 
@@ -402,7 +402,7 @@ lemma fockMoment_realWeil_le (u : USign ε) :
     fockMoment N (realWeil u v) = ‖realMultiplier u‖ₑ * fockMoment N
         (∫ y, v y • realHeisenbergOp ((u : Matrix ι ι ℂ) *ᵥ y) (vacVector : fockSpace ε)
           ∂normalizedVolume ι) := by
-      rw [realWeil, weilRep]
+      rw [realWeil, weilRep_eq_smul_integral]
       exact fockMoment_smul ..
     _ ≤ ‖realMultiplier u‖ₑ * ∫⁻ y, fockMoment N
         (v y • realHeisenbergOp ((u : Matrix ι ι ℂ) *ᵥ y) (vacVector : fockSpace ε))

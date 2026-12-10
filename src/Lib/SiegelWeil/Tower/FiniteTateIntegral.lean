@@ -402,7 +402,7 @@ lemma integral_ideleClass_tsum {β : Bool} {ρ : Measure (𝔸f E)ˣ} [SFinite �
       (Y₁ × Y₂ × (InfinitePlace E → ℂ)ˣ) × (𝔸f E)ˣ :=
     fun (((a, y₁), y₂), ξ) ↦ ((y₁, y₂, (φ (a, ξ)).1), (φ (a, ξ)).2)
   have hφ : MeasurePreserving φ (((principalAdeleUnits E).quotMeasure haar).prod count)
-      (haar.prod ρ) := hρ.comp (measurePreserving_orbitMeasure.mul_right _ (j.symm c))
+      (haar.prod ρ) := hρ.comp (measurePreserving_cutoffMeasure.mul_right _ (j.symm c))
   have hT : MeasurePreserving T (m.prod count) ((m₁.prod (m₂.prod haar)).prod ρ) :=
     measurePreserving_prod_parameters hφ m₁ m₂
   obtain ⟨J, hJ⟩ := exists_equiv_principalAdeleUnits E β

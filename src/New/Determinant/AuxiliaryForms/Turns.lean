@@ -50,6 +50,8 @@ Notions from other files:
 
 noncomputable section
 
+open TauCeti (GridPath TwoGridPath)
+
 namespace New.Data
 
 /-!

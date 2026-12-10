@@ -767,9 +767,9 @@ def _root_.New.Shape.besselHaar : Measure (besselU (T := 𝔰.middleGram (1 : �
   (volume.prod 𝔰.besselHaar₀).map (β := besselU) fun q ↦
     ⟨q.2.val * liftUnitriangular q.1, mul_mem q.2.property.1 (liftUnitriangular_mem_besselU q.1)⟩
 
-/-- The measure on G₁ that computes integrals over 𝖴\G₁: Haar measure weighted by a cutoff for the
-measure `New.Shape.besselHaar` on 𝖴. -/
-abbrev _root_.New.besselQuotMeasure : Measure 𝔰.G₁ := orbitMeasure 𝔰.besselHaar volume
+/-- The measure on G₁ that computes integrals over 𝖴\G₁: Haar measure weighted by an orbit cutoff
+for the measure `New.Shape.besselHaar` on 𝖴. -/
+abbrev _root_.New.besselQuotMeasure : Measure 𝔰.G₁ := 𝔰.besselHaar.cutoffMeasure volume
 
 end New.RealPlace
 

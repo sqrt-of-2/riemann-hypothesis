@@ -16,7 +16,7 @@ The finite half of the input of the sieve `New.Filling.sieve`.
   set `T` of places as one ring `LocProd T`. There is a subgroup `Z` of the unitary group over it
   that contains the components at `T` of the integral elements fixing given vectors at a set `Sg` of
   chosen places, and for which the forms `New.Floors.PlaceData.floorForm` and the density
-  `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `New.SieveSystem`.
+  `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `TauCeti.SieveSystem`.
 
 The subgroup is that of `New.Filling.IsFillingData.exists_intermediateGroup_norm_floorForm_div_le`,
 which bounds the form of floor `0`: it saves the power `b ^ (6 * 𝔰.k)` of the base `b` of the
@@ -30,7 +30,7 @@ Notions from other files:
 * `New.Floors.PlaceData.massIntegral`: `ϰ(Z) = ∫ |∫_Z phase(y x y⁻¹) dy| ^ 2 dx`.
 * `New.Floors.PlaceData.IntermediateGroup.massRatio`: `vol(Z) vol(K(g)) / unipotentMass ^ 2`, where
   `vol` is `New.Floors.PlaceData.groupMeasure` and `Z` lies between `K(g)` and the integral points.
-* `New.SieveSystem`: the recursion, positivity, continuity and bounds that the sieve asks of a
+* `TauCeti.SieveSystem`: the recursion, positivity, continuity and bounds that the sieve asks of a
   family of forms at a place.
 
 ## Relation to the literature
@@ -271,7 +271,7 @@ lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmis
       -- (a)
       (∀ k : S.latticeStabilizer, S.reduction k ∈ S.fixer Sg d → S.toPlaces T k ∈ Z.val) ∧
       -- (b)
-      SieveSystem unitOrOne (fun u : (LocProd T)ˣ ↦ ratToPlaces T S.M⁻¹ * ↑u⁻¹) 𝔰.ϱ
+      TauCeti.SieveSystem unitOrOne (fun u : (LocProd T)ˣ ↦ ratToPlaces T S.M⁻¹ * ↑u⁻¹) 𝔰.ϱ
         (fun (j : ℕ) (p q : ℕ → (LocProd T)ˣ) ↦ (if j ≤ 𝔰.ϱ then F.floorForm j p q Z.besselVector 1
           else F.lastEntryDensity (S.piNAt T) Z p q) / Z.massRatio.toReal)
         (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg)
@@ -282,8 +282,9 @@ lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmis
   obtain ⟨pow_four_le, half_pow_le_inv_pow_six, pow_seven_le⟩ : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧
     3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k := S.pow_chain
   rw [← hF.psi_eq]
-  refine ⟨Z, h_mem, by simp, fun j p q ξ hj ↦ ?step, fun a t ha ↦ ?posSemidef, ?continuous,
-    fun p q ↦ ?bottom, fun j p q hj hξ ↦ ?off_diagonal⟩
+  refine ⟨Z, h_mem, sieveSystem_of_integrable_and_integral_update (by simp)
+    (fun j p q ξ hj ↦ ?step) (fun a t ha ↦ ?posSemidef) ?continuous (fun p q ↦ ?bottom)
+    (fun j hj p q hξ ↦ ?off_diagonal)⟩
   case step =>
     -- floor `j` is the integral of floor `j + 1`
     simp_rw [← mul_div_assoc, integral_div, ite_eq_left hj]

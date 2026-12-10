@@ -507,7 +507,7 @@ lemma measurePreserving_quotMeasure_unfold (S : Space E n s) :
       ((S.quotMeasure.prod S.quotMeasure).prod .count) (S.quotMeasure.prod volume) :=
   -- Reassociate, map `(g, γ)` to `γ * g`, then translate the second component by `g'⁻¹`.
   (measurePreserving_prod_inv_mul S.quotMeasure volume).comp
-    (measurePreserving_prod_orbitMeasure (ν := Measure.count (α := S.Γ)) S.quotMeasure)
+    (measurePreserving_prod_cutoffMeasure (ν := Measure.count (α := S.Γ)) S.quotMeasure)
 
 omit [WeilData E] in
 /-- If `‖y g‖ * height g ^ l ≤ B` and `‖y' g‖ * height g ^ l ≤ B'` for all `g`, then a constant `C`

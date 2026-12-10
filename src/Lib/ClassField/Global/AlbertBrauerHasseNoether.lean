@@ -226,15 +226,15 @@ include hW_open hW_pos
 /-- Let `W` be an open subgroup of the finite ideles (`hW_open`) containing the principal ideles of
 the totally positive elements (`hW_pos`), and `f` a character of the quotient by `W`, written
 additively (so `f = 0` is the trivial character). The mean of `f` at the uniformiser ideles
-(`New.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
+(`TauCeti.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
 otherwise, for some natural number `m`. -/
 lemma New.exists_hasPrimeDensity_addChar_uniformizer (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
     ∃ m : ℕ,
-      HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
+      TauCeti.HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
         ((if f = 0 then 1 else 0) - m) := by
   split_ifs with hf
   · -- The trivial character is `1` everywhere, with mean `1`.
-    exact ⟨0, by simp_all [hasPrimeDensity_const]⟩
+    exact ⟨0, by simp_all [TauCeti.hasPrimeDensity_const]⟩
   let ψ : (𝔸f K)ˣ →* ℂ := f.toMonoidHom.comp (mk' W)
   have hW : W ≤ ψ.ker := le_comap_mk' W f.toMonoidHom.ker
   -- Let `Φ w` be the embedding into `ℂ` at the infinite place `w`. On `Kˣ`, `ψ` is trivial where no
@@ -273,7 +273,7 @@ private lemma index_re_le_sum_of_hasPrimeDensity [FiniteIndex W]
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W)
     (d : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ → ℂ)
     (hd : ∀ f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ,
-      HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
+      TauCeti.HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
         (d f)) :
     (W.index : ℂ).re ≤ (∑ f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ, (finrank K L : ℂ) * d f).re := by
   classical
@@ -295,7 +295,8 @@ private lemma index_re_le_sum_of_hasPrimeDensity [FiniteIndex W]
     simp_all [v_localNorm (f := 1), ← adeleNorm_locIdele, (eq_one_iff _).mpr]
   -- For almost all `v`, `[W] * #(D v) ≤ [L : K] * ∑ f, f(ϖ_v)` with `[W]` the index: the sum is
   -- `[W]` if `ϖ_v ∈ W` and `0` otherwise. Compare the densities of the two sides.
-  refine (hasPrimeDensity_card_degree_one L W.index).re_le_re (.sum (fun _ ↦ finrank K L) hd)
+  refine (hasPrimeDensity_card_degree_one L W.index).re_le_re
+    (hasPrimeDensity_sum_mul (fun _ ↦ finrank K L) hd)
     (h_mem.mono fun v hv _ ↦ ?_)
   rcases (D v).eq_empty_or_nonempty with hD | hD
   · simp_all [D, ← mul_sum, sum_apply_eq_ite, apply_ite, mul_nonneg]
@@ -309,7 +310,7 @@ character `f` of the quotient by `W` has mean `1` at the uniformiser ideles if i
 private lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W)
     (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
-    HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
+    TauCeti.HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
       (if f = 0 then 1 else 0) := by
   classical
   have h_fin : FiniteIndex W := finiteIndex_idele_subgroup_of_isOpen W hW_open hW_pos
@@ -347,9 +348,9 @@ lemma New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem
   -- With `ϖ_v` the uniformiser idele at `v`, `∑ f, f(ϖ_v / a)` has mean 1. If the claim failed,
   -- this sum would vanish for almost all `v` of prime norm, so its mean would be 0.
   intro h_not
-  refine ((HasPrimeDensity.sum (fun f ↦ f (.ofMul a⁻¹))
+  refine ((hasPrimeDensity_sum_mul (fun f ↦ f (.ofMul a⁻¹))
       (hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem L hW_open hW_pos h_norm)).re_le_re
-      (hasPrimeDensity_const 0) (h_not.mono ?_)).not_gt (by simp)
+      (TauCeti.hasPrimeDensity_const 0) (h_not.mono ?_)).not_gt (by simp)
   simp +contextual [← map_add_eq_mul, sum_apply_eq_ite, neg_add_eq_sub, eq_iff_div_mem, sub_eq_zero]
 
 /-- The second inequality of class field theory, with equidistribution. Let `L / K` be Galois and

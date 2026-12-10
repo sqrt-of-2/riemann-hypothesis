@@ -707,7 +707,7 @@ lemma Space.lintegral_ne_top_of_le_encard_profileBases {N : Set (GL n (𝔸 E))}
     ∫⁻ g, f g ∂V.quotMeasure ≤ ∫⁻ g, ∫⁻ γ : V.Γ, ∑' p, F p (γ • g) ∂.count ∂V.quotMeasure :=
       lintegral_mono fun g ↦ (hf g).elim fun x hx ↦ hx.trans (bases_le g x)
     _ = ∑' p, ∫⁻ g, F p g := by
-      rw [lintegral_orbitMeasure_lintegral (.tsum F_meas),
+      rw [lintegral_cutoffMeasure_lintegral (.tsum F_meas),
         lintegral_tsum fun p ↦ (F_meas p).aemeasurable]
     -- Each pair `(x, T)` contributes at most `ω x` times the measure of `A x T * B`.
     _ ≤ ∑' p : Σ x, gram x, ω p.1 * volume B :=

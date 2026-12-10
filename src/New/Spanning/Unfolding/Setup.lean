@@ -673,14 +673,14 @@ lemma exists_cutoff_classUnipotent :
       Measurable β ∧
       (∀ y : InfinitePlace E → 𝔰.G₁, ∑' u : K, β (S.ratToInf u * y) = 1) ∧
       DiscreteTopology Γ ∧
-      IsCutoff (H := Γ) Measure.count β := by
+      IsOrbitCutoff (H := Γ) Measure.count β := by
   intro Γ
   have h_disc : DiscreteTopology Γ := S.discreteTopology_map_ratToInf K
   -- An entry of `u` is determined by its image under an embedding, so `K` maps injectively.
   have h_inj : Function.Injective (S.ratToInf.domRestrict (S.classUnipotent c)) :=
     S.ratToInf_injective.comp Subtype.val_injective
   -- Take a cutoff `β` of `Γ` for the counting measure; `K` maps bijectively onto `Γ`.
-  obtain ⟨β, hβ_meas, hβ_int⟩ := (hasCutoff_count (Γ := Γ)).out
+  obtain ⟨β, hβ_meas, hβ_int⟩ := (hasOrbitCutoff_count Γ).exists_isOrbitCutoff
   refine ⟨β, hβ_meas, fun y ↦ ?_, h_disc, hβ_meas, hβ_int⟩
   calc
     ∑' u : K, β (S.ratToInf u * y) = ∑' γ : Γ, β (γ • y) :=

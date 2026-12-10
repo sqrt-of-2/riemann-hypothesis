@@ -330,8 +330,13 @@ lemma omega_integrated (g : G E s) (v : Model (realHeisenberg (realSigns E s))) 
   have h_pure a b :
       V.ω g (V.integrated v (tm a b)) =
         V.integrated (realWeil (blockU g.fst) v) (V.ω g.snd (tm a b)) := by
-    have h_integrated_tm u a b : V.integrated u (tm a b) = a 0 • tm u b :=
-      V.integrated_integrated u a _
+    have h_integrated_tm u a b : V.integrated u (tm a b) = a 0 • tm u b := by
+      -- The restriction of `a ⊗ b` to the finite coordinates is `a 0 • b`.
+      obtain ⟨r, hr_apply, hr_integrated⟩ := (adelicSum E s).exists_restriction
+      have h_restrict : r ((adelicSum E s).tmul a b) = a 0 • b := by
+        ext c
+        rw [hr_apply, tmul_apply, ContinuousAddEquiv.symm_apply_apply, IsVacuum.smul_apply]
+      exact (hr_integrated u (tm a b)).trans (by rw [h_restrict, map_smul]; rfl)
     simp [h_integrated_tm, h_tmul]
   -- Both sides are bounded in `f`, so test on translates of the vacuum, which are pure tensors.
   suffices h_comp : V.ω g ∘L V.integrated v =
@@ -531,14 +536,14 @@ lemma projOn_val (f : 𝒮 V) (y : n → 𝔸 E) :
 /-- Triviality of projection on the empty set of places. Projecting onto the empty set `∅` acts
 as the identity operator on Schwartz test vectors. -/
 lemma projOn_empty (f : 𝒮 V) : V.projOn ∅ f = f := by
-  refine IsVacuum.ext ?_
+  refine Subtype.ext (funext ?_)
   simp [projOn_val, mem_integralBox, idem_mul_mem_Ô]
 
 /-- The projection for S ∪ S′ is the projection for S after the projection for S′. -/
 lemma projOn_union {S' : Set (FinPlace E)} (f : 𝒮 V) :
     V.projOn (S ∪ S') f = V.projOn S (V.projOn S' f) := by
   classical
-  refine IsVacuum.ext ?_
+  refine Subtype.ext (funext ?_)
   -- By `projOn_val` both sides are `f x` times indicators of integrality conditions above the
   -- places; the condition for `S ∪ S'` is the conjunction of those for `S` and for `S'`.
   -- (`grind` alone does not unfold `boxIndicator`, so `simp` first states them place by place.)

@@ -640,7 +640,7 @@ lemma integral_tsum_adelicTent_eq_mul [DiscreteTopology (principalIdeles K)]
       (∫ t : (mixedSpace K)ˣ, A t ∂.haar) * ∫ x : (𝔸f K)ˣ, B x ∂.haar := by
   -- Apply Weil's formula for the principal ideles to `a ↦ A t * B x` at `g * a`.
   obtain ⟨h_weil_int, h_weil_eq⟩ :=
-    integral_quotMeasure_tsum (principalIdeles K) ((hA.mul_prod hB).comp_mul_left g)
+    (principalIdeles K).integral_cutoffMeasure_tsum ((hA.mul_prod hB).comp_mul_left g)
   -- As `X γ = 1` and `|γ| = 1` for principal `γ` and `|g| = 1`, the integrand is the sum of
   -- `A t * B x` over the translates `g * γ * a`.
   have h_integrand (a : (mixedSpace K)ˣ × (𝔸f K)ˣ) : X g * X a *
@@ -898,14 +898,14 @@ lemma continuousOn_eulerProd (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : 
 /-- Let `ψ ≠ 1` be the finite part of a Hecke character of type `n` (`IsHeckeOfType ψ n`), and let
 `S` be a finite set of finite places. For some natural number `m`, the coefficients `heckeCoeff ψ S`
 (the values of `ψ` at uniformisers) have mean `-m` over the primes of degree one outside `S`
-(`HasPrimeDensity`: for `s → 1⁺`, `∑ heckeCoeff ψ S v * q ^ (-s) = -m * log (1 / (s - 1)) + O(1)`).
-If `m = 0`, the partial `L`-function `eulerProd (heckeCoeff ψ S)` has no zero on real `s ≥ 1`, where
-its value at `s = 1` is the limit of the Euler product as `s → 1⁺`. In the proof, `m` is the order
-of vanishing at `1` of a function analytic at `1` that agrees with the `L`-function for `s > 1` near
-`1`. -/
+(`TauCeti.HasPrimeDensity`: for `s → 1⁺`,
+`∑ heckeCoeff ψ S v * q ^ (-s) = -m * log (1 / (s - 1)) + O(1)`). If `m = 0`, the partial
+`L`-function `eulerProd (heckeCoeff ψ S)` has no zero on real `s ≥ 1`, where its value at `s = 1`
+is the limit of the Euler product as `s → 1⁺`. In the proof, `m` is the order of vanishing at `1` of
+a function analytic at `1` that agrees with the `L`-function for `s > 1` near `1`. -/
 lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : ψ ≠ 1) :
     ∃ m : ℕ, (m = 0 → ∀ s : ℝ, 1 ≤ s → eulerProd (heckeCoeff ψ S) s ≠ 0) ∧
-      HasPrimeDensity (heckeCoeff ψ S) (-m) := by
+      TauCeti.HasPrimeDensity (heckeCoeff ψ S) (-m) := by
   -- By Hecke's theorem the `L`-function agrees, to the right of `1`, with a function `F` analytic
   -- at `1`. Write `F s = (s - 1) ^ m * f s` with `f 1 ≠ 0`.
   obtain ⟨F, hF, hF_eq⟩ := h.exists_analyticAt_one_eulerProd hS hψ_ne
@@ -922,7 +922,7 @@ lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite
       ∀ᶠ s : ℝ in nhds 1, F s = (s - 1) ^ m • f s :=
     hF.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr hF_ne
   -- The mean is `-m` once `(s - 1) ^ (-m)` times the `L`-function has a nonzero limit at `1⁺`.
-  refine ⟨m, ?_, hasPrimeDensity_of_tendsto h.norm_heckeCoeff_le hf_ne ?_⟩
+  refine ⟨m, ?_, mod_cast hasPrimeDensity_of_tendsto (l := -m) h.norm_heckeCoeff_le hf_ne ?_⟩
   · rintro rfl s hs
     obtain rfl | hs := hs.eq_or_lt
     · -- The `L`-function and `F` are continuous at `1` from the right, so agree at `1`.
@@ -938,7 +938,7 @@ lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite
     filter_upwards [hF_eq, hF_fac] with s h_eq h_fac hs
     have hs_ne : (s : ℂ) - 1 ≠ 0 := mod_cast sub_ne_zero.mpr (Set.mem_Ioi.mp hs).ne'
     rw [← h_eq hs, h_fac]
-    simp [cpow_neg, hs_ne]
+    simp [hs_ne]
 
 /-- Let `ψ` be the finite part of a Hecke character of type `n` (`IsHeckeOfType ψ n`) with
 `ψ ^ 2 ≠ 1`, and let `S` be a finite set of finite places. The partial `L`-function
@@ -954,9 +954,9 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
   have hψ_ne : ψ ≠ 1 := fun h_one ↦ hψ_sq (by rw [h_one, one_pow])
   obtain ⟨m₁, h_nonvanishing, h_dens₁⟩ := h.exists_hasPrimeDensity_neg_natCast hS hψ_ne
   obtain ⟨m₂, -, h_dens₂⟩ := (h.pow 2).exists_hasPrimeDensity_neg_natCast hS hψ_sq
-  -- The two densities, as a family indexed by `Fin 2` for `HasPrimeDensity.sum`.
+  -- The two densities, as a family indexed by `Fin 2` for `hasPrimeDensity_sum_mul`.
   let a : Fin 2 → FinPlace K → ℂ := ![heckeCoeff ψ S, heckeCoeff (ψ ^ 2) S]
-  have h_dens : ∀ i : Fin 2, HasPrimeDensity (a i) (![-(m₁ : ℂ), -(m₂ : ℂ)] i) := by
+  have h_dens : ∀ i : Fin 2, TauCeti.HasPrimeDensity (a i) (![-(m₁ : ℂ), -(m₂ : ℂ)] i) := by
     simpa [a, Fin.forall_fin_two] using ⟨h_dens₁, h_dens₂⟩
   have h_re_sum_ge (v : FinPlace K) (hv : v ∉ S) :
       (-3 : ℂ).re ≤ (∑ i : Fin 2, ![4, 1] i * a i v).re := by
@@ -969,7 +969,7 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
     linarith [sq_nonneg (z.re + 1)]
   -- An inequality at almost all primes passes to the means.
   have h_mean_re : (-3 : ℂ).re ≤ (∑ i : Fin 2, ![4, 1] i * ![-(m₁ : ℂ), -(m₂ : ℂ)] i).re :=
-    (hasPrimeDensity_const (-3)).re_le_re (.sum ![4, 1] h_dens)
+    (TauCeti.hasPrimeDensity_const (-3)).re_le_re (hasPrimeDensity_sum_mul ![4, 1] h_dens)
       (.mono hS.compl_mem_cofinite fun v hv _ ↦ h_re_sum_ge v hv)
   have h_mean : (m₂ + 4 * m₁ : ℝ) ≤ 3 := by simpa using h_mean_re
   norm_cast at h_mean

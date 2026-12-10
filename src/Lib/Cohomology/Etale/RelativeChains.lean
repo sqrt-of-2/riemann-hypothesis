@@ -101,7 +101,7 @@ instance : HasFlatValues (relFreeAb U) := by
   exact .of_retract s _ hs
 
 /-- For set-valued functors X, Y, the map ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y] sending [(x, y)] to [x] ⊗ [y]. -/
-def freeAb.prod (X Y : C ⥤ Type 1) : freeAb (X ⊗ Y : C ⥤ Type 1) ⟶ abTensor (freeAb X) (freeAb Y) :=
+noncomputable def freeAb.prod (X Y : C ⥤ Type 1) : freeAb (X ⊗ Y : C ⥤ Type 1) ⟶ abTensor (freeAb X) (freeAb Y) :=
   desc (fun _ x ↦ FreeAddCommGroup.of x.1 ⊗ₜ FreeAddCommGroup.of x.2) fun _ _ _ _ ↦ rfl
 
 /-- The map `ℤ[V × V'] → ℤ[V] ⊗ ℤ[V']`, `[(x, y)] ↦ [x] ⊗ [y]`, is an isomorphism. -/
@@ -554,7 +554,7 @@ lemma relFreeAb.exists_glued_class {r : ℕ} {F : AbFunctor C} {d : ℕ} (S : Se
 
 /-- For `U ⊆ V` and `W ⊆ X`, the map `ℤ[V × X] / ℤ[U × X ∪ V × W] → ℤ[V] / ℤ[U] ⊗ ℤ[X] / ℤ[W]` that
 sends `[(v, w)]` to `[v] ⊗ [w]`. -/
-def relFreeAb.prod (W : Subfunctor X) :
+noncomputable def relFreeAb.prod (W : Subfunctor X) :
     relFreeAb (U.preimage (fst V X) ⊔ Subfunctor.preimage W (snd V X)) ⟶
       (abTensor.obj (relFreeAb U)).obj (relFreeAb W) :=
   abCoker.desc

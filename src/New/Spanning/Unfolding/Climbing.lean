@@ -464,7 +464,7 @@ lemma integral_besselKernel_eq_zero_of_not_charsAgree {γ : S.G E} (side : FullO
     (hγ : ¬S.CharsAgree γ) {c c' : S.Classes} {Γ : Subgroup (InfinitePlace E → 𝔰.G₁)}
     (hΓ : Γ = (stabilizer (S.classUnipotent c) (γ : S.G E ⧸ S.classUnipotent c')).map
       (S.ratToInf.domRestrict (S.classUnipotent c))) [DiscreteTopology Γ]
-    {β : (InfinitePlace E → 𝔰.G₁) → ENNReal} (hβ : IsCutoff (H := Γ) Measure.count β) :
+    {β : (InfinitePlace E → 𝔰.G₁) → ENNReal} (hβ : IsOrbitCutoff (H := Γ) Measure.count β) :
     ∫ y : InfinitePlace E → 𝔰.G₁, (β y).toReal • S.besselKernel side γ y = 0 := by
   -- The kernel is invariant under `Γ`, so this is its integral over the quotient by `Γ`; and some
   -- `u` twists the kernel by a scalar `≠ 1`.
@@ -519,7 +519,7 @@ lemma amplitudeSum_eq_zero_of_not_charsAgree [HasEnoughRootsOfUnity E 5040]
     (stabilizer (S.classUnipotent c) x).map (S.ratToInf.domRestrict (S.classUnipotent c))
   have h_cutoff (x : S.G E ⧸ S.classUnipotent c') : ∃ β : (InfinitePlace E → 𝔰.G₁) → ENNReal,
       Measurable β ∧ (∀ y, ∑' u : stabilizer (S.classUnipotent c) x, β (S.ratToInf u * y) = 1) ∧
-        DiscreteTopology (Γ x) ∧ IsCutoff (H := Γ x) Measure.count β :=
+        DiscreteTopology (Γ x) ∧ IsOrbitCutoff (H := Γ x) Measure.count β :=
     S.exists_cutoff_classUnipotent (stabilizer (S.classUnipotent c) x)
   choose φ hφ_meas hφ_sum h_discrete hφ_cutoff using h_cutoff
   -- `a x • x` is a chosen representative of the orbit of the coset `x` under `S.classUnipotent c`.

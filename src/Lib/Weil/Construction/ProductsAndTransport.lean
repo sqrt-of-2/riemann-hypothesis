@@ -366,7 +366,8 @@ variable [RingHomIsometric σ]
 def map : 𝒮 V₁ →SL[σ] 𝒮 V := IsVacuum.transport D.beta_phi D.vacuumFn_apply
 
 private lemma map_val (f : 𝒮 V₁) (z : n → 𝔸 E) :
-    (D.map (V := V) f).val z = σ (f.val (D.φ z)) := rfl
+    (D.map (V := V) f).val z = σ (f.val (D.φ z)) :=
+  transport_apply D.beta_phi D.vacuumFn_apply f z
 
 private lemma rho_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ} {W : Space E m r}
     (x z : m → 𝔸 E) (f : 𝒮 W) :
@@ -380,18 +381,20 @@ private lemma omega_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ
         ∫ y : m → 𝔸 E, f.val y *
           ((heisenbergRep.moveBy adelicAction g).ρ y IsVacuum.vacElem).val x ∂vacuumMeasure := by
   let f' : Model (adelicHeisenberg E r) := f
-  have h_w : (W.ω g f : Model (adelicHeisenberg E r)) = weilOp adelicAction g f' := by
+  have h_w : @Eq (Model (adelicHeisenberg E r)) (W.ω g f) (weilOp adelicAction g f') := by
     unfold Space.ω weilRep
     rfl
-  rw [h_w, weilOp, _root_.smul_apply, ContinuousLinearMap.flip_apply, IsVacuum.smul_apply,
-    adelicAction_Δ, integrated_apply_eq_integral]
+  have h := DFunLike.congr_fun h_w x
+  rw [weilOp, _root_.smul_apply, ContinuousLinearMap.flip_apply, IsVacuum.smul_apply,
+    adelicAction_Δ, integrated_apply_eq_integral] at h
+  exact h
 
 /-- For a vacuum-preserving change of coordinates D with underlying map φ, the induced map from
 𝒮(V₁) to 𝒮(V) intertwines the Heisenberg operators: it sends ϱ(φx)f to ϱ(x) applied to the
 image of f, for all x and f. -/
 lemma map_rho (x : n → 𝔸 E) (f : 𝒮 V₁) : D.map (V₁.ϱ (D.φ x) f) = V.ϱ x (D.map f) := by
   -- At a point `z` both sides are `β x z` times `σ` of the value of `f` at `D.φ (z - x)`.
-  refine ext fun z ↦ ?_
+  refine Subtype.ext (funext fun z ↦ ?_)
   rw [map_val, rho_val, rho_val, map_val, map_mul, D.beta_phi, map_sub D.φ]
 
 /-- For a change of adelic coordinates `D` from signs `s₁` to signs `s` (a map φ = A × B that keeps
@@ -401,8 +404,8 @@ the Heisenberg bicharacter β up to `σ`, where A keeps the Gaussian and B keeps
 indicator. -/
 @[simp]
 lemma map_vacElem : D.map V₁.vacElem = V.vacElem :=
-  ext (map_integral_and_map_vacuum (adelicHeisenberg E s₁) (adelicHeisenberg E s)
-      D.vacuumFn_apply).2
+  Subtype.ext (funext fun x ↦ (map_val ..).trans ((map_integral_and_map_vacuum
+    (adelicHeisenberg E s₁) (adelicHeisenberg E s) D.vacuumFn_apply).2 x))
 
 /-- Let φ be a vacuum-preserving change of coordinates with twist σ. If φ(gx) = g₁φ(x) for all x and
 σ(Δ(g₁)) = c·Δ(g), then (ω(g₁)f)^φ = c·ω(g)(f^φ) for all f in 𝒮(V₁), where f^φ = `D.map f` and
@@ -413,8 +416,9 @@ lemma map_omega {g : G E s} {g₁ : G E s₁}
     D.map (V₁.ω g₁ f) = c • V.ω g (D.map f) := by
   -- The left side at `x` is `σ` of the value of `ω(g₁) f` at `D.φ x`, the right side `c` times
   -- the value of `ω(g) (D.map f)` at `x`.
-  refine ext fun x ↦ ?_
-  change σ ((V₁.ω g₁ f).val (D.φ x)) = c * (V.ω g (D.map f)).val x
+  refine Subtype.ext (funext fun x ↦ ?_)
+  change (D.map (V₁.ω g₁ f)).val x = c * (V.ω g (D.map f)).val x
+  rw [map_val]
   -- write both values at `x` as `weilMultiplier` times an integral
   rw [omega_val, omega_val]
   -- substitute `D.φ` in the integral on the left: `σ (∫ F) = ∫ σ ∘ F ∘ D.φ` for every `F`, and
@@ -427,8 +431,9 @@ lemma map_omega {g : G E s} {g₁ : G E s₁}
   rw [map_mul, hc, h_int, mul_assoc]
   refine congrArg (c * ·) (congrArg (weilMultiplier g * ·)
     (MeasureTheory.integral_congr_ae (.of_forall fun y ↦ ?_)))
-  have h_val : (D.map (V := V) f).val y = σ (f.val (D.φ y)) := rfl
+  have h_val : (D.map (V := V) f).val y = σ (f.val (D.φ y)) := map_val ..
   dsimp only [Rep.moveBy]
+  simp only [IsVacuum.val_eq_coe] at h_val ⊢
   rw [heisenbergOp_apply, heisenbergOp_apply, vacElem_apply, vacElem_apply,
     smul_eq_adeleMatrix_mulVec, smul_eq_adeleMatrix_mulVec, map_mul, map_mul, h_val,
     ← h_phi_mulVec y, D.beta_phi, ← map_sub D.φ, h_vac]
@@ -461,15 +466,15 @@ private lemma map_rho_adelicSum_real (y : NumberField.InfinitePlace E × n → �
 Fock vector `D.realMap v` inserted into the transport of f. -/
 lemma map_integrated (v : Model (realHeisenberg (realSigns E s₁))) (f : 𝒮 V₁) :
     D.map (V₁.integrated v f) = V.integrated (D.realMap v) (D.map f) := by
-  refine ext fun x ↦ ?_
+  refine Subtype.ext (funext fun x ↦ ?_)
   -- write both values at `x` as integrals over real vectors and substitute `A = D.realEquiv` on the
   -- left: `σ (∫ F) = ∫ σ ∘ F ∘ A` for every `F`
   have h_lhs : (D.map (V := V) (V₁.integrated v f)).val x =
       σ (∫ y : NumberField.InfinitePlace E × n₁ → ℂ,
         v y • valueAt (D.φ x) ((V₁.heisenbergRep.left (adelicSum E s₁)).ρ y f)
           ∂normalizedVolume (NumberField.InfinitePlace E × n₁)) :=
-    congrArg σ (Rep.map_integrated_eq_integral (V₁.heisenbergRep.left (adelicSum E s₁))
-      (valueAt (D.φ x)) v f)
+    (map_val ..).trans (congrArg σ (Rep.map_integrated_eq_integral
+      (V₁.heisenbergRep.left (adelicSum E s₁)) (valueAt (D.φ x)) v f))
   have h_rhs : (V.integrated (D.realMap v) (D.map f)).val x =
       ∫ y : NumberField.InfinitePlace E × n → ℂ,
         (D.realMap v) y • valueAt x ((V.heisenbergRep.left (adelicSum E s)).ρ y (D.map f))

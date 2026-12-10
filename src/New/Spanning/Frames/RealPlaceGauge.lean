@@ -535,9 +535,10 @@ lemma RealPlaceSizes.identDistrib_quotientMeasureFrom_haarRatio_smul
   have h_unfold : MeasurePreserving (fun p : 𝔰.G₁ × besselU ↦ p.2 • p.1) (θ.prod 𝔰.besselHaar)
       (hF.haarRatio • volume) := h_mul.comp h_incl
   have h_law : ProbabilityTheory.IdentDistrib f f
-      (orbitMeasure 𝔰.besselHaar (hF.haarRatio • volume)) θ :=
-    identDistrib_orbitMeasure_of_unfold (.id _) h_unfold hf measurable_id fun u ↦ h_inv u u.property
-  simpa only [orbitMeasure, withDensity_smul_measure] using h_law.symm
+      (𝔰.besselHaar.cutoffMeasure (hF.haarRatio • volume)) θ :=
+    identDistrib_cutoffMeasure_of_measurePreserving (.id _) h_unfold hf measurable_id
+      fun u ↦ h_inv u u.property
+  simpa only [cutoffMeasure_smul] using h_law.symm
 
 open PlaceData Shape in
 /-- Assume the numerical hypotheses `hF` on the ranks and the box radius. The measure `groupMeasure`

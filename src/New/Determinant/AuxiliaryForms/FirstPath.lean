@@ -49,6 +49,8 @@ See `New.Determinant.AuxiliaryForms.DeepLevelVanishing` for related work.
 
 @[expose] public section
 
+open TauCeti (GridPath TwoGridPath)
+
 namespace New.Data
 
 open TauCeti.ArrowTriangle

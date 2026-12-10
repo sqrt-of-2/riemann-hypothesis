@@ -5,6 +5,9 @@ import Mathlib.Topology.Sheaves.Presheaf
 public import Lib.Weil.Construction.HeisenbergModel
 import Lib.General.Analysis.HolomorphicIntegrals
 import Lib.General.Measure.HaarNormalisation
+public import TauCeti.Analysis.HeisenbergModel.OrthogonalSum
+public import TauCeti.Analysis.HeisenbergModel.WeilOperators
+import TauCeti.Analysis.HeisenbergModel.Wiener
 
 /-!
 # Weil operators, orthogonal sums and transport of the reproducing model
@@ -14,7 +17,9 @@ reproducing model of a vacuum. It proves their cocycle relation, and shows that 
 inner product. For cocycle `1` it defines the Weil representation and proves that it intertwines
 the Heisenberg operators and is continuous. The file then treats orthogonal sums `W = W₁ × W₂`,
 with tensor products of model vectors and Wiener's bound, and the transport of the model along
-isomorphisms.
+isomorphisms. The proofs are those of Tau Ceti (`TauCeti.ReproducingModel.weilOp`,
+`TauCeti.HeisenbergDatum.OrthogonalSum`, `TauCeti.ReproducingModel.transport`), read through
+`New.Heisenberg.MultiplierAction.toMultiplier` and `New.Heisenberg.OrthogonalSum.toTau`.
 
 ## Main definitions and results
 
@@ -63,10 +68,28 @@ Below, `B` is an action of `G` on `W` with multiplier `Δ` and cocycle `c`
 `vac = vacElem`.
 
 * `New.Heisenberg.IsVacuum.weilOp`: the operator v ↦ Δ(g) ∫ v(y) ρ(gy) vac dμ(y).
-* `New.Heisenberg.IsVacuum.integrated_moveBy_vacElem_eq_smul`: a nonzero overlap with the vacuum
-  determines a unitary intertwining operator.
 * `New.Heisenberg.IsVacuum.cocycleRadical`: the elements s with c(g, s) = 1 for all g, a subgroup.
 -/
+
+namespace New.Heisenberg.MultiplierAction
+
+variable {W : Type*} [AddCommGroup W] [TopologicalSpace W] [MeasurableSpace W] {H : Heisenberg W}
+  {μ : MeasureTheory.Measure W} {e : W → ℂ} {G : Type*} [Group G] [TopologicalSpace G]
+  [DistribMulAction G W] {c : G → G → ℂ} (B : H.MultiplierAction μ e G c)
+
+/-- The multiplier of `B` as a multiplier of Tau Ceti for the datum `H.toDatum`. -/
+def toMultiplier : H.toDatum.Multiplier μ G :=
+  ⟨B.Δ, B.beta_smul, B.measurePreserving, B.continuous_delta, B.Δ_one, B.Δ_inv⟩
+
+@[simp]
+lemma toMultiplier_apply (g : G) : B.toMultiplier g = B.Δ g := rfl
+
+/-- The cocycle of `B.toMultiplier` for `e` is the cocycle `c` of `B`. -/
+lemma cocycle_toMultiplier (g h : G) : B.toMultiplier.cocycle e g h = c g h := by
+  rw [TauCeti.HeisenbergDatum.Multiplier.cocycle_def]
+  exact B.cocycle g h
+
+end New.Heisenberg.MultiplierAction
 
 namespace New.Heisenberg.IsVacuum
 
@@ -88,27 +111,11 @@ integrated action of `v` on `vac` for the representation `y ↦ ρ (g • y)`
 (`New.Heisenberg.Rep.moveBy`). -/
 def weilOp : Model H →L[ℂ] Model H := B.Δ g • (heisenbergRep.moveBy B g).integrated.flip vacElem
 
-/-- Write P_g(w) for the operator ∫ w(y) ρ(g • y) dμ(y) on the model space, the integrated action
-`(heisenbergRep.moveBy B g).integrated w` of `w`. For vectors `v`, `w`, `x` of the model space,
-P_g(P_k(w) v) x = P_{gk}(w) (P_g(v) x). -/
-lemma integrated_moveBy_integrated (x v w : Model H) :
-    (heisenbergRep.moveBy B g).integrated ((heisenbergRep.moveBy B k).integrated w v) x =
-      (heisenbergRep.moveBy B (g * k)).integrated w
-        ((heisenbergRep.moveBy B g).integrated v x) := by
-  -- `v ↦ (heisenbergRep.moveBy B g).integrated v x` intertwines the twists by `k` and `g * k`, so
-  -- it commutes with the integral that defines `integrated w`.
-  rw [← flip_apply, map_integrated]
-  · rfl
-  · simp [mul_smul]
-
-/-- For a bounded functional `T` on the model space, `T` of the integrated action of `w` on `v` for
-the representation `y ↦ ρ (g • y)` is ∫ w(g⁻¹ • y) T(ρ(y) v) dμ(y). -/
-lemma map_integrated_moveBy (T : Model H →L[ℂ] ℂ) :
-    T ((heisenbergRep.moveBy B g).integrated w v) =
-      ∫ y : W, w (g⁻¹ • y) * T (heisenbergOp y v) ∂μ := by
-  -- Substitute `y ↦ g • y`, which preserves `μ`.
-  rw [← (B.measurePreserving g).integral_comp' (f := .smul g)]
-  simp [map_integrated_eq_integral]
+/-- `weilOp B g` is the Weil operator `TauCeti.ReproducingModel.weilOp` of Tau Ceti. -/
+lemma weilOp_eq_weilOp : weilOp B g = TauCeti.ReproducingModel.weilOp e B.toMultiplier g := by
+  ext v x
+  rw [TauCeti.ReproducingModel.weilOp_apply]
+  simp [weilOp, integrated_apply_eq_integral]
 
 /-- Let `e` be a vacuum for the Heisenberg datum `H` and Haar measure `μ`, and let `Model H` be the
 space of integrable `v` with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y). Then the pairing ∫ conj(e) v dμ
@@ -116,123 +123,35 @@ space of integrable `v` with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y). Then the p
 v(0). -/
 @[simp]
 lemma modelInner_vacElem : he.modelInner vacElem v = v 0 := by
-  simp [← modelInner_heisenbergOp_vacElem]
-
-/-- Let `B` be a multiplier action of `G` on the vacuum datum (`H`, `μ`, `e`), let `g : G`, and on
-the model space of `e` let ρ(y) = `heisenbergOp y` and vac = `vacElem`. If `T` is a bounded
-surjective operator on the model that preserves `modelInner` and satisfies T ρ(y) = ρ(g • y) T, then
-for every model vector `v`, ∫ v(y) ρ(g • y) vac dμ(y) = conj((T vac)(0)) · T v. So the overlap ⟨vac,
-T vac⟩ = (T vac)(0) determines `T` when it is not zero. -/
-lemma integrated_moveBy_vacElem_eq_smul (T : Model H →L[ℂ] Model H)
-    (hT_surj : Function.Surjective T)
-    (hT_inner : ∀ v w : Model H, modelInner (T v) (T w) = modelInner v w)
-    (hT_heis : ∀ (y : W) (w : Model H), T (heisenbergOp y w) = heisenbergOp (g • y) (T w)) :
-    (heisenbergRep.moveBy B g).integrated v vacElem = starRingEnd ℂ (T vacElem 0) • T v := by
-  -- Apply `T` to `integrated_eq_smul` for the vector `u` with `T u = vac`.
-  obtain ⟨u, hu⟩ : ∃ u : Model H, T u = vacElem := hT_surj vacElem
-  have h_overlap : u 0 = starRingEnd ℂ (T vacElem 0) := by
-    calc u 0 = modelInner vacElem u := (modelInner_vacElem u).symm
-      _ = modelInner (T vacElem) vacElem := by grind
-      _ = starRingEnd ℂ (T vacElem 0) := by rw [← conj_modelInner, modelInner_vacElem]
-  calc (heisenbergRep.moveBy B g).integrated v vacElem
-      = (heisenbergRep.moveBy B g).integrated v (T u) := by simp_all
-    _ = T (heisenbergRep.integrated v u) := (map_integrated heisenbergRep T v u hT_heis).symm
-    _ = starRingEnd ℂ (T vacElem 0) • T v := by simp_all
+  rw [vacElem_eq_vacuum]
+  exact TauCeti.ReproducingModel.innerSL_vacuum v
 
 /-- The cocycle relation: the product of the Weil operators of (gh)⁻¹, g and h, in this order, is
 the scalar c(g, h). -/
 lemma weilOp_inv_mul_weilOp_mul_weilOp : weilOp B (g * h)⁻¹ * weilOp B g * weilOp B h = c g h •
   1 := by
-  have h_move (k : G) (y : W) :
-      weilOp B k * heisenbergOp y = heisenbergOp (k • y) * weilOp B k := by
-    ext1 v
-    simp [weilOp]
-  -- The product moves `ρ(y)` to `ρ((g * h)⁻¹ • g • h • y) = ρ(y)`, so by Schur's lemma it is a
-  -- scalar: the value at `0` of the image of the vacuum.
-  have h_commute (y : W) :
-      Commute (weilOp B (g * h)⁻¹ * weilOp B g * weilOp B h) (heisenbergOp y) := by
-    rw [commute_iff_eq, mul_assoc, h_move, ← mul_assoc, mul_assoc _ (weilOp B g), h_move,
-      ← mul_assoc, h_move, ← mul_smul g h, inv_smul_smul]
-    simp only [mul_assoc]
-  -- Write `P k w` for the operator `∫ w y • ρ (k • y)`. By `integrated_moveBy_integrated` the three
-  -- integrals rearrange into the double integral that defines the cocycle `c g h`.
-  let P (k : G) : Model H →L[ℂ] Model H →L[ℂ] Model H := (heisenbergRep.moveBy B k).integrated
-  have hP_apply (k : G) (w v : Model H) (x : W) :
-      P k w v x = ∫ y : W, w (k⁻¹ • y) * heisenbergOp y v x ∂μ :=
-    map_integrated_moveBy B k v w (valueAt x)
-  have hP_comp (k l : G) (x v w : Model H) : P k (P l w v) x = P (k * l) w (P k v x) :=
-    integrated_moveBy_integrated B k l x v w
-  have hP_one (w v : Model H) : P 1 w v = v 0 • w := by
-    simp only [P, moveBy_one, integrated_eq_smul]
-  have h_inner (x : W) : P (g * h)⁻¹ vacElem vacElem (-x) =
-      ∫ y : W, e ((g * h) • y) * (H.β x y * e (x + y)) ∂μ := by
-    simp only [hP_apply, inv_inv, vacElem_apply, heisenbergOp_apply, beta_neg_right, ← neg_add',
-      he.apply_neg]
-  have h_value : P h⁻¹ vacElem (P (g * h)⁻¹ vacElem vacElem) 0 =
-      ∫ x : W, ∫ y : W, e (h • x) * e ((g * h) • y) * H.β x y * e (x + y) ∂μ ∂μ := by
-    rw [hP_apply]
-    simp only [inv_inv, vacElem_apply, heisenbergOp_apply, beta_zero_right, one_mul, zero_sub,
-      h_inner,
-      mul_assoc, integral_const_mul]
-  have h_scalar : (weilOp B (g * h)⁻¹ * weilOp B g * weilOp B h) vacElem 0 = c g h := by
-    calc (weilOp B (g * h)⁻¹ * weilOp B g * weilOp B h) vacElem 0
-      _ = B.Δ g * B.Δ h * B.Δ (g * h)⁻¹ *
-            P (g * h)⁻¹ (P g (P h vacElem vacElem) vacElem) vacElem 0 := by
-        simp only [weilOp, P, mul_def, comp_apply, _root_.smul_apply, flip_apply,
-          map_smul, smul_apply]
-        ring
-      _ = B.Δ g * B.Δ h * B.Δ (g * h)⁻¹ *
-            P 1 vacElem (P h⁻¹ vacElem (P (g * h)⁻¹ vacElem vacElem)) 0 := by simp_all
-      _ = c g h := by
-        rw [hP_one, smul_apply, vacElem_apply, he.apply_zero, mul_one, h_value, B.cocycle]
-  rw [eq_smul_one_of_commute _ h_commute, h_scalar]
-
-omit [μ.IsAddHaarMeasure] in
-/-- For a representation R on the model space and a vector v, the operator sending w in the model
-space to ∫ w(y) R.ρ(y) v dμ(y) has norm at most ‖v‖. -/
-lemma norm_integrated_flip_le (R : H.Rep (Model H)) : ‖R.integrated.flip v‖ ≤ ‖v‖ := by
-  -- `integrated` is built by `LinearMap.mkContinuous₂` with the bound `1`; unfold it to use that.
-  grw [le_opNorm, opNorm_flip, integrated, kernelIntegral, LinearMap.mkContinuous₂_norm_le]
-  · simp
-  · simp
+  simpa only [weilOp_eq_weilOp, B.cocycle_toMultiplier] using
+    TauCeti.ReproducingModel.weilOp_inv_mul_weilOp_mul_weilOp (e := e) B.toMultiplier g h
 
 /-- The Weil representation operator associated to the identity element is the identity. -/
 lemma weilOp_one : weilOp B 1 = 1 := by
-  refine hom_ext fun y ↦ ?_
-  simp [weilOp, he.apply_zero, MultiplierAction.Δ_one]
+  rw [weilOp_eq_weilOp, TauCeti.ReproducingModel.weilOp_one]
 
 /-- Cocycle relation for the Weil operators ω = `weilOp B` of an action with cocycle c: if
 c(g, 1) = 1 for all g, then ω(g)ω(h) = c(g, h)·ω(gh). -/
 lemma weilOp_mul (hc_one : ∀ g : G, c g 1 = 1) (h : G) :
     weilOp B g * weilOp B h = c g h • weilOp B (g * h) := by
-  -- By `weilOp_inv_mul_weilOp_mul_weilOp` for `(g * h)⁻¹` and `1`, the operator of `g * h` is a
-  -- left inverse of that of `(g * h)⁻¹`; multiply `weilOp_inv_mul_weilOp_mul_weilOp` for `g` and
-  -- `h` by it.
-  have h_inv : weilOp B (g * h) * weilOp B (g * h)⁻¹ = 1 := by
-    simpa [weilOp_one, hc_one] using weilOp_inv_mul_weilOp_mul_weilOp B (g * h)⁻¹ 1
-  rw [← mul_smul_one, ← weilOp_inv_mul_weilOp_mul_weilOp B g h, ← mul_assoc, ← mul_assoc, h_inv,
-    one_mul]
+  simpa only [weilOp_eq_weilOp, B.cocycle_toMultiplier] using
+    TauCeti.ReproducingModel.weilOp_mul (e := e) B.toMultiplier g h
+      (by simpa only [B.cocycle_toMultiplier] using hc_one)
 
 /-- If c(g, 1) = 1, the Weil operator `weilOp B g` preserves the inner product
 `New.Heisenberg.IsVacuum.modelInner` (v, w) ↦ ∫ conj(v) w dμ of the model space. -/
 lemma modelInner_weilOp (hc_one : c g 1 = 1) :
     modelInner (weilOp B g v) (weilOp B g w) = modelInner v w := by
-  -- The operator of `g⁻¹` is both a left inverse and an adjoint of the operator of `g`.
-  have h_inv : weilOp B g⁻¹ (weilOp B g v) = v := by
-    simpa [weilOp_one, hc_one] using DFunLike.congr_fun (weilOp_inv_mul_weilOp_mul_weilOp B g 1) v
-  -- Both sides are `Δ g` times the integral of `w (g⁻¹ • y) * conj (u y)`, as `Δ g⁻¹ = conj (Δ g)`.
-  have h_coeff (u : he.Model) (y : W) :
-      modelInner u (heisenbergOp y vacElem) = starRingEnd ℂ (u y) := by
-    rw [← conj_modelInner, modelInner_heisenbergOp_vacElem]
-  have h_adjoint (u : he.Model) :
-      modelInner u (weilOp B g w) = starRingEnd ℂ (modelInner w (weilOp B g⁻¹ u)) := by
-    calc modelInner u (weilOp B g w)
-      _ = B.Δ g * ∫ y : W, w (g⁻¹ • y) * starRingEnd ℂ (u y) ∂μ := by
-        simp [weilOp, map_integrated_moveBy _ g, h_coeff]
-      _ = starRingEnd ℂ (modelInner w (weilOp B g⁻¹ u)) := by
-        simp [weilOp, map_integrated_eq_integral, h_coeff, ← integral_conj, mul_comm,
-          MultiplierAction.Δ_inv]
-  rw [h_adjoint, h_inv, conj_modelInner]
+  rw [weilOp_eq_weilOp]
+  exact TauCeti.ReproducingModel.innerSL_weilOp B.toMultiplier g v w
+    ((B.cocycle_toMultiplier g 1).trans hc_one)
 
 /-- For an action `B` with cocycle c such that c(g, 1) = 1 for all g, the subgroup of those s in G
 with c(g, s) = 1 for every g. -/
@@ -256,6 +175,13 @@ value at g is `weilOp A g`. -/
 def weilRep : G →* Model H →L[ℂ] Model H :=
   MonoidHom.mk ⟨weilOp A, weilOp_one A⟩ (by simp [weilOp_mul])
 
+/-- `weilRep A g` is the Weil representation `TauCeti.ReproducingModel.weilRep` of Tau Ceti. -/
+lemma weilRep_eq_weilRep :
+    weilRep A g = TauCeti.ReproducingModel.weilRep e A.toMultiplier A.cocycle_toMultiplier g := by
+  ext1 v
+  rw [TauCeti.ReproducingModel.weilRep_apply_eq]
+  exact congr($(weilOp_eq_weilOp A g) v)
+
 /-- Let `e` be a vacuum for `H` and `μ`, with model space `Model H` of integrable `v` satisfying
 v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y). Let `A` be an action of `G` on `W` that preserves β and μ and has
 multiplier Δ and cocycle 1. Then each Weil operator `weilRep A g`, v ↦ Δ(g) ∫ v(y) ρ(g • y) e dμ(y),
@@ -270,15 +196,21 @@ attribute [simp] weilOp modelInner_weilRep
 `A` is an action of `G` on `W` that preserves β and μ and has multiplier Δ and cocycle 1. -/
 lemma weilRep_heisenbergOp :
     weilRep A g (heisenbergOp x v) = heisenbergOp (g • x) (weilRep A g v) := by
-  simp [weilRep]
+  rw [weilRep_eq_weilRep]
+  exact TauCeti.ReproducingModel.weilRep_heisenbergRep _ g x v _
+
+/-- The Weil operator of `g` sends `v` to Δ(g) ∫ v(y) ρ(g • y) vac dμ(y). -/
+lemma weilRep_eq_smul_integral :
+    weilRep A g v = A.Δ g • ∫ y : W, v y • heisenbergOp (g • y) vacElem ∂μ := by
+  simp [weilRep, Rep.integrated_apply, Rep.moveBy]
 
 /-- The Weil operator of `g` sends `v` to Δ(g) ∫ v(g⁻¹ • y) ρ(y) vac dμ(y). -/
 lemma weilRep_eq_integral :
     weilRep A g v = A.Δ g • ∫ y : W, v (g⁻¹ • y) • heisenbergOp y vacElem ∂μ := by
   -- Substitute `y ↦ g • y`, which preserves `μ`.
-  rw [← (A.measurePreserving g).integral_comp' (f := .smul g)]
+  rw [weilRep_eq_smul_integral, ← (A.measurePreserving g).integral_comp' (f := .smul g)
+    fun y ↦ v (g⁻¹ • y) • heisenbergOp y vacElem]
   simp only [MeasurableEquiv.smul_apply, inv_smul_smul]
-  simp [weilRep, Rep.integrated_apply, Rep.moveBy]
 
 /-- Let `A` be a multiplier action of `G` on the vacuum datum (`H`, `μ`, `e`) with cocycle 1 and
 multiplier `A.Δ`, and let ω = `weilRep A` be its Weil representation on the model space of `e`. If
@@ -286,16 +218,8 @@ multiplier `A.Δ`, and let ω = `weilRep A` be its Weil representation on the mo
 substitution up to its multiplier: for every model vector `v`, `(ω g v) x = Δ g * v (g⁻¹ x)`. -/
 lemma weilRep_apply_of_vacuum_smul (hg : ∀ y : W, e (g • y) = e y) (x : W) :
     weilRep A g v x = A.Δ g * v (g⁻¹ • x) := by
-  -- Substituting `g` in the kernel turns the integral that defines `ω g v` at `x` into the
-  -- reproducing identity of `v` at `g⁻¹ x`.
-  have h_kernel (y : W) :
-      H.β (g • y) x * e (x - g • y) = H.β y (g⁻¹ • x) * e (g⁻¹ • x - y) := by
-    rw [← A.beta_smul g y, ← hg (g⁻¹ • x - y), smul_sub, smul_inv_smul]
-  calc weilRep A g v x
-    _ = A.Δ g * ∫ y : W, v y * (H.β (g • y) x * e (x - g • y)) ∂μ :=
-      weilRep_apply_eq_integral A g x v
-    _ = A.Δ g * ∫ y : W, v y * (H.β y (g⁻¹ • x) * e (g⁻¹ • x - y)) ∂μ := by grind
-    _ = A.Δ g * v (g⁻¹ • x) := by rw [v.integral_mul_beta_mul_eq (g⁻¹ • x)]
+  rw [weilRep_eq_weilRep]
+  exact TauCeti.ReproducingModel.weilRep_apply_of_vacuum _ g x v _ hg
 
 /-- Let e be a vacuum for β and μ, and let `A` be a multiplier action of G on W with trivial
 cocycle, that is, an action preserving β and μ with multiplier Δ. Let ω = `weilRep A` be the Weil
@@ -303,24 +227,17 @@ representation on `Model H` (the integrable v with v(x) = ∫ v(y) β(y,x) e(x�
 ω(g)v = Δ(g) ∫ v(y) ρ(g • y) e dμ(y). Then the overlap ⟨vac, ω(g) vac⟩ = (ω(g) vac)(0) of the Weil
 operator of `g` is the inverse of conj Δ(g): conj Δ(g) · (ω(g) e)(0) = 1. -/
 lemma conj_delta_mul_weilRep_vacElem : starRingEnd ℂ (A.Δ g) * weilRep A g vacElem 0 = 1 := by
-  -- The overlap determines `ω(g)` (`integrated_moveBy_vacElem_eq_smul`); pair with `ω(g) vac`.
-  have h_eq : weilRep A g vacElem =
-      A.Δ g • (starRingEnd ℂ (weilRep A g vacElem 0) • weilRep A g vacElem) :=
-    congrArg (A.Δ g • ·) <| integrated_moveBy_vacElem_eq_smul A g vacElem (weilRep A g)
-      (fun v ↦ ⟨weilRep A g⁻¹ v, by
-        rw [rep_apply_apply, mul_inv_cancel, map_one, one_apply_eq_self]⟩)
-      (modelInner_weilRep A g) (weilRep_heisenbergOp A g)
-  simpa [modelInner_weilRep, modelInner_vacElem, vacElem_apply, he.apply_zero] using
-    congrArg (fun v ↦ starRingEnd ℂ (modelInner (weilRep A g vacElem) v)) h_eq.symm
+  rw [weilRep_eq_weilRep, vacElem_eq_vacuum]
+  exact TauCeti.ReproducingModel.conj_mul_weilRep_vacuum_apply_zero A.toMultiplier g
+    A.cocycle_toMultiplier
 
 /-- For a multiplier action `A` of `G` on `W` with cocycle 1, preserving β and `μ`, with vacuum `e`,
 consider the Weil operator `weilRep A g` on the model space `Model H`, which carries the L¹ norm.
 Its operator norm is at most the norm of `he.vacElem` (the vacuum `e` as an element of the model
 space) times the modulus of the complex multiplier `A.Δ g`. -/
 lemma norm_weilRep_le : ‖weilRep A g‖ ≤ ‖he.vacElem‖ * ‖A.Δ g‖ := by
-  have h_def : weilRep A g = A.Δ g • (heisenbergRep.moveBy A g).integrated.flip he.vacElem := rfl
-  rw [h_def, norm_smul, mul_comm]
-  exact mul_le_mul_of_nonneg_right (norm_integrated_flip_le he.vacElem _) (norm_nonneg _)
+  rw [weilRep_eq_weilRep, vacElem_eq_vacuum]
+  exact TauCeti.ReproducingModel.norm_weilRep_le A.toMultiplier g A.cocycle_toMultiplier
 
 /-- Let e be a vacuum for β and μ, and let `A` be a multiplier action of G on W with trivial
 cocycle, that is, a continuous action preserving β and μ with multiplier Δ. For a first countable
@@ -330,20 +247,9 @@ dμ(y), with the L¹ norm. -/
 @[fun_prop]
 lemma continuous_weilRep [FirstCountableTopology G] :
     Continuous ↿(fun (g : G) (v : Model H) ↦ weilRep A g v) := by
-  -- `weilRep A g v = Δ g • ∫ v y • heisenbergOp (g • y) vacElem`. The integral is Lipschitz in `v`
-  -- with the constant `‖vacElem‖` for every `g`, so it suffices to prove continuity in `g` for
-  -- fixed `v`.
-  have h_lip (g : G) : LipschitzWith ‖he.vacElem‖₊
-    ((heisenbergRep.moveBy A g).integrated.flip vacElem) :=
-    lipschitzWith_of_opNorm_le (norm_integrated_flip_le he.vacElem (heisenbergRep.moveBy A g))
-  -- Dominated convergence: `heisenbergOp` is isometric, so the integrand has the norm of
-  -- `v y • vacElem`.
-  have h_cont (v : Model H) :
-      Continuous fun g : G ↦ ∫ y : W, v y • he.heisenbergOp (g • y) vacElem ∂μ :=
-    continuous_of_dominated (bound := fun y ↦ ‖v y • he.vacElem‖) (by fun_prop)
-      (fun g ↦ .of_forall fun y ↦ by simp [norm_smul, Rep.norm_map])
-      (v.integrable.smul_const he.vacElem).norm (.of_forall (by fun_prop))
-  exact A.continuous_delta.fst'.smul (continuous_prod_of_continuous_lipschitzWith' _ _ h_lip h_cont)
+  have h := TauCeti.ReproducingModel.continuous_weilRep A.toMultiplier A.cocycle_toMultiplier
+  simp only [← weilRep_eq_weilRep] at h
+  exact h
 
 attribute [irreducible] weilRep
 
@@ -390,6 +296,10 @@ structure OrthogonalSum (H : Heisenberg W) (H₁ : Heisenberg W₁) (H₂ : Heis
 variable (R : Rep H X) [IsVacuum H₁ μ₁ e₁] [IsVacuum H₂ μ₂ e₂]
   (S : H.OrthogonalSum H₁ H₂ e) [he : H.IsVacuum μ e]
   (v : Model H₁) (w : Model H₂) (x : W) (f : X)
+
+/-- The orthogonal sum `S` as an orthogonal sum of Tau Ceti. -/
+def OrthogonalSum.toTau : H.toDatum.OrthogonalSum H₁.toDatum H₂.toDatum e e₁ e₂ :=
+  ⟨S.equiv, S.beta_equiv, S.vac_equiv⟩
 
 /-! ### Wiener's bound -/
 
@@ -568,22 +478,9 @@ noncomputable def tmul : Model H₁ →L[ℂ] Model H₂ →L[ℂ] Model H :=
 `S.equiv`. -/
 lemma isVacuum [LocallyCompactSpace W₁] [LocallyCompactSpace W₂] :
     H.IsVacuum ((μ₁.prod μ₂).map S.equiv) e := by
-  -- Read through `S.equiv`, `e` is the product of the two vacua, and each property holds
-  -- factorwise.
-  have ⟨h₁, h₂⟩ : H₁.IsVacuum μ₁ e₁ ∧ H₂.IsVacuum μ₂ e₂ := ⟨inferInstance, inferInstance⟩
-  have he_eq : e = (fun x : W₁ × W₂ ↦ e₁ x.1 * e₂ x.2) ∘ S.equiv.symm :=
-    funext fun x ↦ by simp [← S.vac_equiv]
-  have h_cont := he_eq.symm ▸ (h₁.cont.fst'.mul h₂.cont.snd').comp S.equiv.symm.continuous
-  refine ⟨h_cont, by simp [he_eq, h₁.apply_zero, h₂.apply_zero],
-    by simp [he_eq, h₁.apply_neg, h₂.apply_neg], by simp [he_eq, h₁.conj_apply, h₂.conj_apply],
-    S.equiv.surjective.forall₂.mpr fun y x ↦ ?_, ?_⟩
-  · -- The convolution integral over the product is the product of the two convolutions.
-    rw [integral_map (by fun_prop) (by fun_prop), S.vac_equiv, S.vac_equiv, mul_mul_mul_comm,
-      ← h₁.twisted_conv, ← h₂.twisted_conv]
-    simp [← map_sub, ← map_add, vac_equiv, beta_equiv, ← integral_prod_mul, mul_comm, mul_assoc,
-      mul_left_comm]
-  · rw [integrable_map_measure (by fun_prop) (by fun_prop)]
-    simpa [Function.comp_def, vac_equiv] using h₁.integrable.mul_prod h₂.integrable
+  have h := S.toTau.isVacuum (isVacuum_toDatum (he := ‹IsVacuum H₁ μ₁ e₁›))
+    (isVacuum_toDatum (he := ‹IsVacuum H₂ μ₂ e₂›))
+  exact ⟨h.continuous, h.apply_zero, h.apply_neg, h.conj_apply, h.integral_mul_apply, h.integrable⟩
 
 /-- A vacuum fixes the normalisation of the Haar measure, so `S.equiv` carries `μ₁ × μ₂` to `μ`. -/
 lemma measurePreserving_equiv [LocallyCompactSpace W] [LocallyCompactSpace W₁]
@@ -646,14 +543,8 @@ of the reproducing spaces of e₁ and e₂) is multiplicative for the inner prod
 w dμ: `⟨v ⊗ w, v' ⊗ w'⟩ = ⟨v, v'⟩ ⟨w, w'⟩`. -/
 lemma modelInner_tmul [LocallyCompactSpace W] [LocallyCompactSpace W₁]
     [LocallyCompactSpace W₂] (v v' : Model H₁) (w w' : Model H₂) :
-    modelInner (S.tmul v w) (S.tmul v' w') = modelInner v v' * modelInner w w' := by
-  -- Read through `S.equiv`, the integrand on `W₁ × W₂` is a function of the first coordinate
-  -- times a function of the second, and Fubini's theorem splits the integral.
-  simp only [modelInner_apply]
-  apply S.integral_eq_mul
-  intro x
-  simp only [S.tmul_apply, S.equiv.symm_apply_apply, map_mul]
-  ring
+    modelInner (S.tmul v w) (S.tmul v' w') = modelInner v v' * modelInner w w' :=
+  S.toTau.innerSL_tmul v v' w w'
 
 /-- The product rule for the Weil representation of an orthogonal sum. Identify `W` with
 `W₁ × W₂` by `S.equiv`, and let `A`, `A₁`, `A₂` be actions with cocycle 1 of groups `G`, `G₁`,
@@ -669,18 +560,9 @@ lemma weilRep_tmul [LocallyCompactSpace W] [LocallyCompactSpace W₁]
     (h_smul_equiv : ∀ x : W₁ × W₂, g • S.equiv x = S.equiv (g₁ • x.1, g₂ • x.2)) (v : Model H₁)
     (w : Model H₂) :
     weilRep A g (S.tmul v w) = S.tmul (weilRep A₁ g₁ v) (weilRep A₂ g₂ w) := by
-  -- Evaluate at a point `S.equiv (a, b)`: the integral over `W` that defines `weilRep` splits into
-  -- the product of the two integrals over `W₁` and `W₂`.
-  ext x
-  obtain ⟨⟨a, b⟩, rfl⟩ := S.equiv.surjective x
-  rw [S.tmul_apply, S.equiv.symm_apply_apply, weilRep_apply_eq_integral,
-    weilRep_apply_eq_integral, weilRep_apply_eq_integral, h_delta_eq, mul_mul_mul_comm]
-  congr 1
-  apply S.integral_eq_mul
-  intro y
-  simp only [h_smul_equiv, ← map_sub, S.beta_equiv, S.vac_equiv, S.tmul_apply,
-    S.equiv.symm_apply_apply, Prod.mk_sub_mk]
-  ring
+  rw [weilRep_eq_weilRep, weilRep_eq_weilRep, weilRep_eq_weilRep]
+  exact S.toTau.weilRep_tmul v w A.toMultiplier A₁.toMultiplier A₂.toMultiplier _ _ _ h_delta_eq
+    h_smul_equiv
 
 end OrthogonalSum
 
@@ -721,7 +603,8 @@ lemma heisenbergOp_tmul :
 lemma heisenbergOp_equiv_vacElem (a : W₁) (b : W₂) :
     IsVacuum.heisenbergOp (S.equiv (a, b)) vacElem =
       S.tmul (IsVacuum.heisenbergOp a vacElem) (IsVacuum.heisenbergOp b vacElem) := by
-  rw [← S.tmul_vacElem, S.heisenbergOp_tmul, S.equiv.symm_apply_apply]
+  simp only [vacElem_eq_vacuum]
+  exact S.toTau.heisenbergRep_equiv_vacuum a b
 
 /-- Restriction of functions to `W₂` along `φ = S.equiv` is a bounded map `r` from the model of `e`
 to the model of `e₂`, and ∫ v(y) ρ(φ(y, 0)) u dμ₁(y) = v ⊗ r u for `v` in the model of `e₁` and
@@ -730,42 +613,16 @@ lemma exists_restriction :
     ∃ r : Model H →L[ℂ] Model H₂,
       (∀ (u : Model H) (b : W₂), r u b = u (S.equiv (0, b))) ∧
       ∀ (v : Model H₁) (u : Model H), (heisenbergRep.left S).integrated v u = S.tmul v (r u) := by
-  -- Translates of the vacuum are products, so their restrictions `K y` are bounded, and
-  -- superposition gives `r`. On products the formula is `integrated_eq_smul`.
-  let K (y : W) : Model H₂ :=
-    (heisenbergOp (S.equiv.symm y).1 vacElem : Model H₁) 0 • heisenbergOp (S.equiv.symm y).2 vacElem
-  have hK_bound (y : W) : ‖K y‖ ≤ ‖(vacElem : Model H₁)‖ * ‖(vacElem : Model H₂)‖ := by
-    rw [norm_smul, heisenbergRep.norm_map, ← heisenbergRep.norm_map (S.equiv.symm y).1]
-    exact mul_le_mul_of_nonneg_right (norm_apply_le 0 _) (norm_nonneg _)
-  have h_cont : Continuous e₁ := IsVacuum.cont H₁
-  have hK_cont : Continuous K := by
-    simp only [K, heisenbergOp_apply, vacElem_apply]
-    fun_prop
-  obtain ⟨r, hr⟩ : ∃ r : Model H →L[ℂ] Model H₂, ∀ (M : Model H₂ →L[ℂ] ℂ) (N : Model H →L[ℂ] ℂ),
-      (∀ y : W, M (K y) = N (heisenbergOp y vacElem)) → ∀ u : Model H, M (r u) = N u :=
-    exists_lift hK_cont hK_bound
-  have h_apply (u : Model H) (b : W₂) : r u b = u (S.equiv (0, b)) := by
-    refine hr (valueAt b) (valueAt (S.equiv (0, b))) (S.equiv.surjective.forall.mpr ?_) u
-    rintro ⟨a, c⟩
-    simp only [K, S.heisenbergOp_equiv_vacElem, valueAt_apply, IsVacuum.smul_apply, S.tmul_apply,
-      S.equiv.symm_apply_apply]
-  have h_tmul (v f : Model H₁) (w : Model H₂) :
-      (heisenbergRep.left S).integrated v (S.tmul f w) = S.tmul v (r (S.tmul f w)) := by
-    have h_restrict : r (S.tmul f w) = f 0 • w := by
-      ext b
-      simp_all
-    have h_intertwine (y : W₁) (f : Model H₁) :
-        S.tmul.flip w (heisenbergRep.ρ y f) = (heisenbergRep.left S).ρ y (S.tmul.flip w f) := by
-      simpa using (S.heisenbergOp_tmul f w (S.equiv (y, 0))).symm
-    simpa [h_restrict] using
-      (map_integrated heisenbergRep (S.tmul.flip w) v f h_intertwine).symm
-  refine ⟨r, h_apply, fun v u ↦ ?_⟩
-  suffices h_eq : (heisenbergRep.left S).integrated v = S.tmul v ∘L r by
-    simp_all
-  refine hom_ext (S.equiv.surjective.forall.mpr ?_)
-  rintro ⟨a, b⟩
-  rw [S.heisenbergOp_equiv_vacElem]
-  simp_all
+  -- The integrated actions of `heisenbergRep.left S` and of its Tau Ceti counterpart agree.
+  obtain ⟨r, hr, h_integrated⟩ := S.toTau.exists_restriction (μ := μ) (μ₁ := μ₁) (μ₂ := μ₂)
+  refine ⟨r, hr, fun v u ↦ ext fun x ↦ ?_⟩
+  have h := congr(TauCeti.ReproducingModel.evalCLM x $(h_integrated v u))
+  simp only [TauCeti.HeisenbergDatum.Representation.map_integrated,
+    TauCeti.HeisenbergDatum.Representation.restrictLeft_apply,
+    TauCeti.ReproducingModel.evalCLM_apply] at h
+  rw [← valueAt_apply, Rep.map_integrated_eq_integral]
+  simp only [valueAt_apply]
+  exact h
 
 end OrthogonalSum
 
@@ -801,15 +658,8 @@ include he he'
 variable (H H') in
 /-- Let `e`, `e'` be vacua for the Haar measures `μ`, `μ'`. An isomorphism of topological groups
 `φ : W' ≃ W` with `e ∘ φ = e'` carries `μ'` to `μ`. -/
-lemma measurePreserving_equiv (hφ : ∀ x : W', e (φ x) = e' x) : MeasurePreserving φ μ' μ := by
-  -- Both `μ` and the image of `μ'` are Haar measures, and both give `‖e‖ ^ 2` the integral `1`.
-  have h_one : ∫ x : W, ‖e x‖ ^ 2 ∂map φ μ' = 1 := by
-    calc ∫ x : W, ‖e x‖ ^ 2 ∂map φ μ'
-        = ∫ x : W', ‖e (φ x)‖ ^ 2 ∂μ' := φ.isClosedEmbedding.integral_map _
-      _ = ∫ x : W', ‖e' x‖ ^ 2 ∂μ' := by grind
-      _ = 1 := he'.integral_norm_sq_eq_one
-  have h_map : map φ μ' = μ := addHaar_eq_of_integral_eq_one he.integral_norm_sq_eq_one h_one
-  exact ⟨by fun_prop, h_map⟩
+lemma measurePreserving_equiv (hφ : ∀ x : W', e (φ x) = e' x) : MeasurePreserving φ μ' μ :=
+  TauCeti.ReproducingModel.measurePreserving_of_vacuum (β := H.toDatum) (β' := H'.toDatum) μ μ' hφ
 
 variable (H H') in
 /-- Let `e`, `e'` be vacua for the Haar measures `μ`, `μ'`. Change of variables along an isometric
@@ -849,35 +699,14 @@ variable [SecondCountableTopology W']
 bicharacters, the continuous `σ`-semilinear map `v ↦ σ ∘ v ∘ φ` between the reproducing spaces. -/
 noncomputable def transport (hβ : ∀ x y : W', σ (H.β (φ x) (φ y)) = H'.β x y)
     (hφ : ∀ x : W', e (φ x) = e' x) : Model H →SL[σ] Model H' :=
-  have h_pres : MeasurePreserving φ μ' μ := measurePreserving_equiv H H' hφ
-  let σL : ℂ →SL[σ] ℂ := σ.toSemilinearMap.mkContinuous 1 (by simp)
-  LinearMap.mkContinuous
-    { toFun v :=
-        ⟨fun x ↦ σL ((v.1 ∘ φ) x), σL.integrable_comp (h_pres.integrable_comp_of_integrable v.2.1),
-          -- Apply `σ` to the reproducing formula of `v` at `φ x` and substitute `φ`.
-          fun x ↦ by
-            simpa [σL, map_integral_and_map_vacuum H H' hφ, ← map_sub, hβ] using
-              congrArg σ (v.property.2 (φ x))⟩
-      map_add' := by
-        intro x y
-        simp_all [σL]
-        rfl
-      map_smul' := by
-        intro m x
-        simp_all [σL]
-        rfl }
-    1 fun v ↦ by
-      -- `σ` is isometric and `φ` preserves the measure, so the `L¹` norm is kept.
-      refine le_of_eq ?_
-      rw [norm_eq_integral_norm, norm_eq_integral_norm, one_mul,
-        ← h_pres.integral_comp φ.measurableEmbedding]
-      exact integral_congr_ae (.of_forall fun _ ↦ RingHomIsometric.norm_map)
+  TauCeti.ReproducingModel.transport μ μ' hβ hφ
 
 /-- The transport of `v` along `φ` takes the value `σ (v (φ x))` at `x`. -/
 @[simp]
 lemma transport_apply (hβ : ∀ x y : W', σ (H.β (φ x) (φ y)) = H'.β x y)
     (hφ : ∀ x : W', e (φ x) = e' x) (v : Model H) (x : W') :
-    transport hβ hφ v x = σ (v (φ x)) := rfl
+    transport hβ hφ v x = σ (v (φ x)) :=
+  TauCeti.ReproducingModel.transport_apply hβ hφ v x
 
 end New.Heisenberg.IsVacuum
 

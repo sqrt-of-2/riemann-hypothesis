@@ -20,7 +20,7 @@ bounds `New.HasLocalBounds` read by the sieve, given bounds on the matrix coeffi
 volumes of balls. The place ℂ lies over a real place of the totally real subfield, and the
 docstrings call it a real place.
 
-`New.HasLocalBounds` asks for a system of forms `New.SieveSystem` on floors `0, …, ϱ + 1`, each
+`New.HasLocalBounds` asks for a system of forms `TauCeti.SieveSystem` on floors `0, …, ϱ + 1`, each
 below the top an integral of the next one.
 
 Throughout `F` is the cut of the Bessel function `W`, n = ϱ + 1, k = card κ and r is the rank of G₁.
@@ -789,13 +789,8 @@ lemma exists_hasLocalBounds_of_isCutBessel :
     ite_eq_right (Nat.not_succ_le_self 𝔰.ϱ)
   -- The local bounds do not keep the factor `card I` of the bounds for the decay.
   have one_le_card : (1 : ℝ) ≤ card I := mod_cast card_pos
-  refine ⟨J,
-    { psi_zero := by simp [wave]
-      integrable_and_integral_update := fun i p q ξ hi ↦ ?_
-      posSemidef := fun a _ _ ↦ ?_
-      continuous := ?_
-      norm_bot_le := fun p q ↦ ?_
-      norm_le_of_isUnit_sub := fun i p q hi ξ_unit ↦ ?_ },
+  refine ⟨J, sieveSystem_of_integrable_and_integral_update (by simp [wave])
+      (fun i p q ξ hi ↦ ?_) (fun a _ _ ↦ ?_) ?_ (fun p q ↦ ?_) (fun i hi p q ξ_unit ↦ ?_),
     fun σ hσ p q hp hq ↦ (J_top p q).trans
       (hF.inner_normalizedCellIntegral_eq_of_last_entry hσ hp hq)⟩
   · -- Descent: the transform in the next entry is the form of floor `i` with the weight `ω`.

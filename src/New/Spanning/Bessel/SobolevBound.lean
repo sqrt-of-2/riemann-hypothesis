@@ -145,7 +145,7 @@ lemma New.lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ �
       K * ENNReal.ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y : 𝔰.G₁, w y ∂besselQuotMeasure := by
   -- Unfold along `besselU`; it suffices to bound the integral of `φ (s * y)` over `s ∈ besselU`.
   calc _ = ∫⁻ y, ∫⁻ u, φ (u • y) * w (u • y) ∂𝔰.besselHaar ∂besselQuotMeasure :=
-      (lintegral_orbitMeasure_lintegral (hφ.mul hw)).symm
+      (lintegral_cutoffMeasure_lintegral (hφ.mul hw)).symm
     -- The weight `w` is left invariant, so it leaves the inner integral.
     _ = ∫⁻ y, (∫⁻ u, φ (u.val * y) ∂𝔰.besselHaar) * w y ∂besselQuotMeasure := by
       refine lintegral_congr fun y ↦ ?_
@@ -360,7 +360,9 @@ lemma New.RealPlace.lintegral_lintegral_gramSection_le {P c : ℝ} (hP : 1 ≤ P
   -- Let `χ` be a cutoff function for `𝖴⁰` and `χQ` its restriction to `realFrameGram ⁻¹' Q`.
   -- Compare both sides with `∫ χQ w` over `G₁`: by the open cell coordinates and by unfolding.
   obtain ⟨χ, χ_meas, χ_orbit⟩ : ∃ χ : 𝔰.G₁ → ENNReal,
-      Measurable χ ∧ ∀ γ, ∫⁻ u, χ (u.val * γ) ∂𝔰.besselHaar₀ = 1 := isUnimodularHaar_besselHaar₀.out
+      Measurable χ ∧ ∀ γ, ∫⁻ u, χ (u.val * γ) ∂𝔰.besselHaar₀ = 1 :=
+    let ⟨χ, hχ⟩ := isUnimodularHaar_besselHaar₀.exists_isOrbitCutoff
+    ⟨χ, hχ.measurable, hχ.lintegral_smul⟩
   let χQ : 𝔰.G₁ → ENNReal := (realFrameGram ⁻¹' Q).indicator χ
   have χQ_meas : Measurable χQ := χ_meas.indicator (hQ.preimage (by fun_prop [frameGram]))
   have Q_subset : Q ⊆ 𝔰.openCell := fun Z hZ ↦ (h_cell Z hZ).mem_openCell

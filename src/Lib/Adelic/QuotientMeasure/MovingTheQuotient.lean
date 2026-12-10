@@ -9,12 +9,9 @@ import TauCeti.MeasureTheory.Group.Arithmetic
 
 Let `Λ → R` be a homomorphism from a countable group to a subgroup `R` of a group `G`, and let `F`
 on `R × G` be invariant under the diagonal action of `Λ`. The integral of `F` over
-`Λ \ (R × G)` may be computed as an integral over `R × (Λ \ G)` or over `(Λ \ R) × G`
-(`New.integral_cutoff_swap`).
-
-Notions from other files:
-* `New.orbitMeasure ν μ`: the measure `μ` weighted by a chosen cutoff; it computes integrals over
-  the quotient.
+`Λ \ (R × G)` may be computed as an integral over `R × (Λ \ G)` or over `(Λ \ R) × G`; this is
+Tau Ceti's `MeasureTheory.integral_cutoff_swap`. This file gives the integrability of the functions
+`(s, x) ↦ a s * e (g * s⁻¹ * x)` to which it is applied.
 
 ## Relation to the literature
 

@@ -281,7 +281,7 @@ lemma integral_quotMeasure_integral {V : Space E n 1} {Φ : G E (1 : n → ℤˣ
     Integrable (fun g : G E (1 : n → ℤˣ) ↦ ∫ γ : V.Γ, Φ (γ • g) ∂count) V.quotMeasure ∧
       ∫ g : G E (1 : n → ℤˣ), ∫ γ : V.Γ, Φ (γ • g) ∂count ∂V.quotMeasure =
         ∫ g : G E (1 : n → ℤˣ), Φ g := by
-  obtain ⟨h_prod, h_eq⟩ := (measurePreserving_orbitMeasure (ν := count (α := V.Γ))).fubini hΦ
+  obtain ⟨h_prod, h_eq⟩ := (measurePreserving_cutoffMeasure (ν := count (α := V.Γ))).fubini hΦ
   exact ⟨h_prod.integral_prod_left, h_eq⟩
 
 /-- Let `f g` be the integral of `F` over `G_∞ × {g}` (`G_∞ = GInf E 1` is the group at the

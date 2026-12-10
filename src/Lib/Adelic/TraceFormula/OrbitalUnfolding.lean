@@ -225,7 +225,7 @@ lemma inner_kernel_form (he : IsCuspKernel B e)
       (.comp_mul_left (μ := volume) (he.integrable.mul_prod hχ_int) g⁻¹) id measurable_id
   calc ⟪F, v⟫_ℂ
       = ∫ y : G E s, e (g⁻¹ * y).1 * χ (g⁻¹ * y).2 * v.val.val y := by
-        rw [← (integral_quotMeasure_tsum V.Γ h_int).2]
+        rw [← (V.Γ.integral_cutoffMeasure_tsum h_int).2]
         have h_rat (γ : V.Γ) (y : G E s) : v.1.1 (γ * y) = v.1.1 y := v.1.2.rat_mul γ γ.2 y
         -- Insert the kernel for the conjugate of `F` in the Petersson product.
         simp [χ, inner_eq_petersson, petersson, hF, h_rat, mul_assoc, ← tsum_mul_right]
@@ -504,8 +504,8 @@ lemma integral_comp_tripleRotate {γ : U V.J} {f : G E s × GInf E s × GInf E s
         simpa only [h_rotate] using integral_prod_symm _ hf_rotate
     _ = ∫ q, ∫ x, f (x, T x q) ∂ν ∂μ := by
         congr with q
-        exact (identDistrib_orbitMeasure_mul_right (F := fun x ↦ f (x, T x q)) (q.1, 1)
-          (h_fix q) (by fun_prop)).integral_eq
+        exact (identDistrib_cutoffMeasure_mul_right (F := fun x ↦ f (x, T x q)) (q.1, 1)
+          (by fun_prop) (h_fix q)).integral_eq
     _ = ∫ x, ∫ q, f (x, q) ∂μ ∂ν := integral_integral_skew_product hT hf (by fun_prop)
     _ = ∫ p, f p ∂V.tripleMeasure γ := (integral_prod _ hf).symm
 

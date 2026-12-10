@@ -81,7 +81,7 @@ lemma lintegral_encard_rat_points {S : Set (n → 𝔸 E)} (hS : MeasurableSet S
     ⟨by fun_prop, (volume_map_mulVec_adele y⁻¹).trans (by simp)⟩
   have h_unfold : MeasurePreserving (fun p : (n → 𝔸 E) × ratVectors E n ↦ y⁻¹.val *ᵥ (p.2 +ᵥ p.1))
       ((ratVectors E n).quotMeasure.prod count) (ENNReal.ofReal (ideleAbs y.det) • volume) :=
-    h_scale.comp measurePreserving_addOrbitMeasure
+    h_scale.comp measurePreserving_addQuotMeasure
   rw [← smul_eq_mul, ← smul_apply, ← h_unfold.measure_preimage hS.nullMeasurableSet,
     Measure.prod_apply (h_unfold.measurable hS)]
   refine lintegral_congr fun x ↦ ?_

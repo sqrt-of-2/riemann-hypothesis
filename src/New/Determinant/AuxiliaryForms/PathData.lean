@@ -4,7 +4,7 @@ import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Std.Tactic.BVDecide.Normalize.Bool
 public import Lib.Weil.DualPair.Flip
-public import New.Determinant.AuxiliaryForms.GridPaths
+public import TauCeti.Combinatorics.GridPath.TwoGrid
 public import New.Determinant.Chain.SquareLaw
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.Weil.Seesaw
@@ -418,6 +418,7 @@ the invertible matrices modulo `𝔪`.
 namespace New
 
 open Fintype Finset Function
+open TauCeti (GridPath TwoGridPath)
 
 /-- `z` is a sum of at most `N` roots of unity (elements of finite multiplicative order). -/
 def IsSumOfRootsOfUnity {R : Type*} [Semiring R] (N : ℕ) (z : R) : Prop :=
@@ -691,7 +692,13 @@ abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a
 
 end Data
 
-open Data Exchange Space
+end New
+
+/-! The edges of grid paths and the maps on forms along them. -/
+
+namespace TauCeti
+
+open New New.Data New.Exchange New.Space Finset
 
 variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {S S' : EdgeTuple ϑ}
   {z : Bool} {a₀ b₀ a b a' b' m : ℕ}
@@ -720,15 +727,15 @@ sets of paths through an inner corner for period transfer. -/
 lemma edges_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
     (p.append q).edges z = p.edges z ∪ q.edges z := by
   induction q with
-  | nil => simp [append, edges]
-  | down q ih | right q ih => simp [append, edges, ih]
+  | nil => simp [edges]
+  | down q ih | right q ih => simp [edges, ih]
 
 /-- The map on forms along a concatenation of two paths is the composite of the two maps. -/
 lemma formMap_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
     (p.append q).formMap S z = q.formMap S z ∘ₗ p.formMap S z := by
   induction q with
-  | nil => simp [append, formMap]
-  | down q ih | right q ih => simp [append, formMap, ih, LinearMap.comp_assoc]
+  | nil => simp [formMap]
+  | down q ih | right q ih => simp [formMap, ih, LinearMap.comp_assoc]
 
 /-- The map on forms along a path depends only on the matrices at the edges of the path. -/
 lemma formMap_congr (p : GridPath a₀ b₀ a b) (h_edges : ∀ e ∈ p.edges z, S e = S' e) :
@@ -806,6 +813,28 @@ lemma TwoGridPath.card_edges (Γ : TwoGridPath m) : #Γ.edges = 2 * m := by
   have h₀ := (Γ.half false).card_edges (z := false)
   have h₁ := (Γ.half true).card_edges (z := true)
   lia
+
+/-- A turn at `(i, j)` with `i < j` replaces a corner in `Γ.half false`; a turn at `(j, i)` replaces
+the same corner, recorded at `(i, j)`, in `Γ.half true`. The half `z` splits as a path `q` to
+`(i, j + 1)`, a step down, a step right and a path `r` to the diagonal, and `Γ'` has these two steps
+exchanged. -/
+lemma TwoGridPath.Turn.exists_corner {Γ Γ' : TwoGridPath m} {i j : ℕ} {z : Bool}
+    (h_turn : Γ.Turn (bif z then (j, i) else (i, j)) Γ') (hij : i < j) :
+    ∃ (q : GridPath 0 m i (j + 1)) (r : GridPath (i + 1) j Γ.diagonalIndex Γ.diagonalIndex),
+      Γ.half z = q.down.right.append r ∧
+      Γ' = ⟨Γ.diagonalIndex, Function.update Γ.half z (q.right.down.append r)⟩ := by
+  cases z
+  · exact h_turn.exists_half_false_eq_of_lt hij
+  · exact h_turn.exists_half_true_eq_of_gt hij
+
+end TauCeti
+
+namespace New
+
+open Fintype Finset Function Data Exchange Space
+open TauCeti (GridPath TwoGridPath)
+
+variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist}
 
 namespace Data
 

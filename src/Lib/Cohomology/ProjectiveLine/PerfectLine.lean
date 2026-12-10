@@ -57,9 +57,9 @@ open CommAlgCat hiding of
 instance {C : Type 1} [Category C] {F A : AbFunctor C} [HasFlatValues F] [HasFlatValues A] :
     HasFlatValues (abTensor F A) := by
   refine ⟨fun c ↦ ?_⟩
-  -- The field `HasFlatValues.flat` is not an instance, so the two facts are stated here.
-  have h_flat_F : Module.Flat ℤ (F.obj c) := HasFlatValues.flat c
-  have h_flat_A : Module.Flat ℤ (A.obj c) := HasFlatValues.flat c
+  -- The field `Functor.HasFlatValues.flat` is not an instance, so the two facts are stated here.
+  have h_flat_F : Module.Flat ℤ (F.obj c) := Functor.HasFlatValues.flat c
+  have h_flat_A : Module.Flat ℤ (A.obj c) := Functor.HasFlatValues.flat c
   exact .instTensorProduct
 
 namespace PerfectLine

@@ -441,7 +441,7 @@ lemma integral_comp_mul_right (x : G E s) (h_rat : V.Γ.FixesLeft F)
     ∫ g : G E s, F (g * x) ∂V.quotMeasure = ∫ g : G E s, F g ∂V.quotMeasure ∧
     (Integrable (fun g : G E s ↦ F (g * x)) V.quotMeasure ↔ Integrable F V.quotMeasure) := by
   have h : ProbabilityTheory.IdentDistrib (fun g ↦ F (g * x)) F V.quotMeasure V.quotMeasure :=
-    identDistrib_orbitMeasure_mul_right x fun γ ↦ h_rat γ γ.property
+    identDistrib_cutoffMeasure_mul_right x hF.measurable fun γ ↦ h_rat γ γ.property
   exact ⟨h.integral_eq, h.integrable_iff⟩
 
 /-- Identifies the inner product `⟪y, y'⟫_ℂ` on `V.Form e` with the Petersson

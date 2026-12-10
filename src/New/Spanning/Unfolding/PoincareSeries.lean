@@ -392,7 +392,7 @@ theorem integrable_cutBessel : Integrable (X.cutBessel a) := by
   refine ⟨by fun_prop, ?_⟩
   calc ∫⁻ g, ‖X.cutBessel a g‖ₑ
     _ = ∫⁻ g, ∫⁻ γ : V.Γ, ‖X.cutBessel a (γ • g)‖ₑ ∂.count ∂V.quotMeasure :=
-      (lintegral_orbitMeasure_lintegral (by fun_prop)).symm
+      (lintegral_cutoffMeasure_lintegral (by fun_prop)).symm
     _ < ⊤ := by
       simp_rw [lintegral_count]
       exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _
@@ -419,7 +419,7 @@ theorem integrable_mul_tsum_cutBessel {e : GInf E ε → ℂ} {y : New.G E ε �
     Integrable (fun g : New.G E ε ↦ y g * ∑' γ : V.Γ, X.cutBessel a (γ * g)) V.Γ.quotMeasure := by
   have hy_inv (γ : V.Γ) (g : New.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
   simpa only [mul_tsum_cutBessel a _ hy_inv] using
-    integrable_quotMeasure_tsum V.Γ (integrable_mul_cutBessel a hy)
+    (V.Γ.integral_cutoffMeasure_tsum (integrable_mul_cutBessel a hy)).1
 
 /-- Unfolding of one term, for admissible filling data and a form y on V of any type e: the
 integral over Γ∖G of y times the sum over Γ = `V.Γ` of the translates of `X.cutBessel a` is
@@ -429,7 +429,7 @@ theorem integral_mul_tsum_cutBessel {e : GInf E ε → ℂ} {y : New.G E ε → 
       ∫ g : New.G E ε, y g * X.cutBessel a g := by
   have hy_inv (γ : V.Γ) (g : New.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
   simpa only [mul_tsum_cutBessel a _ hy_inv] using
-    integral_quotMeasure_tsum_eq V.Γ (integrable_mul_cutBessel a hy)
+    (V.Γ.integral_cutoffMeasure_tsum (integrable_mul_cutBessel a hy)).2
 
 /-- Unfolding, for admissible filling data and a form y on V of any type e (a bounded automorphic
 function): the integral over Γ∖G of y times the Poincaré series of φ is

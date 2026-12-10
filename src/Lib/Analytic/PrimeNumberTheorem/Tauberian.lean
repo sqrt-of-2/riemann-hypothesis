@@ -1,5 +1,6 @@
 module
 
+import TauCeti.Analysis.Complex.Taylor.RapidDecay
 import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.Probability.Distributions.Gamma.Lipschitz
 public import Mathlib.Analysis.CStarAlgebra.Classes
@@ -21,7 +22,8 @@ prime powers with weights that vanish at the cutoff `x`: at `x = e ^ v` it is Li
 
 The proof reads one Taylor coefficient of the transform at a far point `1 + H` in two ways. It is a
 mean of `R` against a Gamma density that is concentrated at the given point `u`, hence close to
-`R(u)`; and it is small by Cauchy's estimate on a disc that reaches left of the line `re s = 1`.
+`R(u)`; and it is small by Cauchy's estimate on a disc that reaches left of the line `re s = 1`
+(`TauCeti.eventually_norm_normalized_iteratedDeriv_dslope_le_inv_pow`).
 
 ## Relation to the literature
 
@@ -48,45 +50,25 @@ lemma iteratedDeriv_transform {R : ℝ → ℝ} {C : ℝ} {Φ : ℂ → ℂ} (hR
     (hs : 2 < s.re) :
     IntegrableOn (fun v : ℝ ↦ (-v) ^ k * R v * cexp ((1 - s) * v)) (Ioi 0) ∧
       iteratedDeriv k Φ s = ∫ v in Ioi (0 : ℝ), (-v) ^ k * R v * cexp ((1 - s) * v) := by
-  induction k generalizing s with
-  | zero => simp [integrableOn_laplace_of_abs_le hR R_le hs, Φ_eq s hs]
-  | succ k ih =>
-    obtain ⟨ε, hε, hεs⟩ : ∃ ε > 0, 2 * ε < s.re - 2 := exists_pos_mul_lt (sub_pos.2 hs) 2
-    have h_nhds : {z : ℂ | 2 < z.re} ∈ 𝓝 s := (isOpen_re_gt _).mem_nhds hs
-    let G (z : ℂ) (v : ℝ) : ℂ := (-v) ^ k * R v * cexp ((1 - z) * v)
-    -- On `re z > 2 ε + 2` the derivative in `z` is dominated by `‖G (ε + 2)‖ / ε`, since
-    -- `ε v ≤ e^{ε v}`.
-    have h_dom (v : ℝ) (hv : 0 < v) (z : ℂ) (hz : 2 * ε + 2 < z.re) :
-        ‖-v * G z v‖ ≤ ‖G (ε + 2) v‖ / ε := by
-      have h_exp_le : v * ε * rexp ((1 - z.re) * v) ≤ rexp ((1 - (ε + 2)) * v) := by
-        grw [lt_add_one (v * ε), Real.add_one_le_exp, ← Real.exp_add, Real.exp_le_exp]
-        nlinarith
-      have h_norm (w : ℂ) : ‖G w v‖ = v ^ k * |R v| * rexp ((1 - w.re) * v) := by
-        simp [G, abs_of_pos hv, norm_exp]
-      rw [norm_mul, norm_neg, norm_real, Real.norm_of_nonneg hv.le, h_norm, h_norm, add_re,
-        ofReal_re, re_ofNat, le_div_iff₀ hε]
-      calc v * (v ^ k * |R v| * rexp ((1 - z.re) * v)) * ε
-          = v ^ k * |R v| * (v * ε * rexp ((1 - z.re) * v)) := by ring
-        _ ≤ v ^ k * |R v| * rexp ((1 - (ε + 2)) * v) := by gcongr
-    have h_diff (v : ℝ) (z : ℂ) : HasDerivAt (fun z : ℂ ↦ G z v) (-v * G z v) z := by
-      simpa [G, mul_comm, mul_left_comm] using
-        (((hasDerivAt_id z).const_sub 1).mul_const (v : ℂ)).cexp.const_mul ((-v : ℂ) ^ k * R v)
-    have h_meas : ∀ᶠ z in 𝓝 s, AEStronglyMeasurable (G z) (volume.restrict (Ioi 0)) :=
-      .mono h_nhds fun z hz ↦ (ih z hz).left.aestronglyMeasurable
-    have h_bound_int : IntegrableOn (fun v : ℝ ↦ ‖G (ε + 2) v‖ / ε) (Ioi 0) :=
-      (ih (ε + 2) (by simpa)).left.norm.div_const ε
-    obtain ⟨h_int, h_deriv⟩ : IntegrableOn (fun v : ℝ ↦ -v * G s v) (Ioi 0) volume ∧
-        HasDerivAt (fun z : ℂ ↦ ∫ v in Ioi 0, G z v) (∫ v in Ioi 0, -v * G s v) s :=
-      hasDerivAt_integral_of_dominated_loc_of_deriv_le
-        ((isOpen_re_gt _).mem_nhds (lt_tsub_iff_right.1 hεs)) h_meas (ih s hs).left (by fun_prop)
-        (ae_restrict_of_forall_mem measurableSet_Ioi h_dom) h_bound_int
-        (.of_forall fun v z _ ↦ h_diff v z)
-    have h_eq : iteratedDeriv k Φ =ᶠ[𝓝 s] fun z : ℂ ↦ ∫ v in Ioi 0, G z v :=
-      .mono h_nhds fun z hz ↦ (ih z hz).right
-    have h_succ (v : ℝ) : (-v : ℂ) ^ (k + 1) * R v * cexp ((1 - s) * v) = -v * G s v := by
-      simp [G, pow_succ', mul_assoc]
-    simp only [h_succ, iteratedDeriv_succ]
-    exact ⟨h_int, (h_deriv.congr_of_eventuallyEq h_eq).deriv⟩
+  have h_integrand (z : ℂ) (v : ℝ) :
+      cexp (-z * v) • ((R v * Real.exp v : ℝ) : ℂ) = R v * cexp ((1 - z) * v) := by
+    push_cast
+    rw [smul_eq_mul, show (1 - z) * v = -z * v + v by ring, Complex.exp_add]
+    ring
+  have h_transform : ∀ᶠ z in 𝓝 s,
+      TauCeti.HasLaplace (fun v ↦ ((R v * Real.exp v : ℝ) : ℂ)) z (Φ z) := by
+    filter_upwards [(isOpen_re_gt _).mem_nhds hs] with z hz
+    rw [TauCeti.hasLaplace_iff]
+    simp only [h_integrand]
+    exact ⟨integrableOn_laplace_of_abs_le hR R_le hz, (Φ_eq z hz).symm⟩
+  have h_weighted (v : ℝ) :
+      cexp (-s * v) • ((-(v : ℂ)) ^ k • ((R v * Real.exp v : ℝ) : ℂ)) =
+        (-v : ℂ) ^ k * R v * cexp ((1 - s) * v) := by
+    rw [smul_comm, h_integrand, smul_eq_mul, mul_assoc]
+  obtain ⟨h_int, h_eq⟩ :=
+    TauCeti.hasLaplace_iff.mp (TauCeti.hasLaplace_neg_pow_smul_iteratedDeriv h_transform k)
+  simp only [h_weighted] at h_int h_eq
+  exact ⟨h_int, h_eq.symm⟩
 
 variable {R : ℝ → ℝ} {F Φ : ℂ → ℂ} {C L : ℝ}
 
@@ -296,31 +278,18 @@ private lemma abs_le_inv_pow_of_transform_at (hR : Measurable R)
   have hu_pos : 0 < u := one_pos.trans_le hu_one
   let k : ℕ := ⌊u ^ (2 * B + 4)⌋₊
   have hk_ge : u ^ (2 * B + 4) ≤ k + 1 := (Nat.lt_floor_add_one _).le
-  have hk_le : (k : ℝ) ≤ u ^ (2 * B + 4) := Nat.floor_le (by positivity)
   let H : ℝ := (k + 1) / u
   have hH_gt : 1 < H :=
     (one_lt_div hu_pos).2 ((lt_self_pow₀ (by linarith) (by omega)).trans_le hk_ge)
-  have hH_le : H ≤ 2 * u ^ (2 * B + 4) :=
-    (div_le_self (by positivity) hu_one).trans (by linarith [one_le_pow₀ hu_one (n := 2 * B + 4)])
-  let η : ℝ := 1 / l ^ A
-  have hη_le : η ≤ 1 := (div_le_one (by positivity)).2 (one_le_pow₀ hl_one)
   let coeff : ℂ := (-H) ^ k * H / k ! * iteratedDeriv k (dslope F 1) (1 + H)
-  -- As `u ≥ 8`, the factor `u` absorbs the numerical constants below.
-  have h_const_mul_le : 8 * u ^ (2 * B + 4) ≤ u * u ^ (2 * B + 4) := by nlinarith
   have h_close : ‖coeff - R u‖ ≤ L / u ^ (B + 1) := by
     refine (norm_taylorCoeff_transform_sub_le_of_lipschitz hR
       (fun x hx y hy ↦ abs_sub_le_of_unit_steps h_lip hx hy) Φ_eq hu_pos rfl hH_gt).trans ?_
     grw [← hk_ge, show 2 * B + 4 = (B + 2) * 2 by omega, pow_mul, Real.sqrt_sq (by positivity)]
     exact le_of_eq (by field)
-  have h_disc (s : ℂ) (hs : s ∈ closedBall (1 + H : ℂ) (H + η)) :
-      DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A := by
-    obtain ⟨h_re, h_norm⟩ := one_sub_le_re_and_norm_le_of_mem_closedBall (by positivity) hs
-    refine hF_region s h_re (h_norm.trans ?_)
-    rw [l_def, Real.exp_natCast_mul, Real.exp_log hu_pos, pow_succ']
-    linarith
-  have h_small : ‖coeff‖ ≤ 1 / u ^ (B + 1) :=
-    norm_taylorCoeff_dslope_le_inv_pow hu_pos hl_one rfl hH_gt (by linarith) h_log_pow_le
-      h_pow_le_exp h_disc
+  have h_small : ‖coeff‖ ≤ 1 / u ^ (B + 1) := by
+    rw [one_div]
+    exact h_cauchy
   calc |R u| = ‖coeff - (coeff - R u)‖ := by simp
     _ ≤ 1 / u ^ (B + 1) + L / u ^ (B + 1) := norm_sub_le_of_le h_small h_close
     _ = (1 + L) / u / u ^ B := by field

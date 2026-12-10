@@ -88,23 +88,23 @@ lemma isStable_besselS : S.IsStable (S.ratMiddle E).besselS := by
 
 /-- The quotient measure of a unimodular Haar measure `ν` on a subgroup of `G₁` is σ-finite, as its
 density, a chosen cutoff for `ν`, is almost everywhere finite. -/
-instance sigmaFinite_orbitMeasure
-    {A : Subgroup 𝔰.G₁} (ν : Measure A) [h : RealPlace.IsUnimodularHaar ν] :
-    SigmaFinite (orbitMeasure ν (@volume 𝔰.G₁ _)) :=
-  have h_cutoff : IsCutoff ν (chosenCutoff ν) := Classical.epsilon_spec h.out
-  .withDensity_of_ne_top (h_cutoff.ae_cutoff_lt_top.mono fun _ hy ↦ hy.ne)
+instance sigmaFinite_cutoffMeasure
+    {A : Subgroup 𝔰.G₁} (ν : Measure A) [RealPlace.IsUnimodularHaar ν] :
+    SigmaFinite (ν.cutoffMeasure (@volume 𝔰.G₁ _)) := by
+  rw [cutoffMeasure_def]
+  exact .withDensity_of_ne_top ((isOrbitCutoff_orbitCutoff ν).ae_lt_top.mono fun _ hy ↦ hy.ne)
 
 /-- Unfolding at several places: if `ν` is a unimodular Haar measure on a subgroup of `G₁`, then
 `(x, u) ↦ (u v * x v)_v` carries the product of the quotient measures and of the copies of `ν` to
 the Haar measure on `P → G₁`, for a finite type `P`. -/
-lemma measurePreserving_pi_orbitMeasure {A : Subgroup 𝔰.G₁} (ν : Measure A)
+lemma measurePreserving_pi_cutoffMeasure {A : Subgroup 𝔰.G₁} (ν : Measure A)
     [RealPlace.IsUnimodularHaar ν] {P : Type*} [Fintype P] :
     MeasurePreserving (fun p : (P → 𝔰.G₁) × (P → A) ↦ (fun v : P ↦ (p.2 v).val) * p.1)
-      ((Measure.pi fun _ : P ↦ orbitMeasure ν (volume : Measure 𝔰.G₁)).prod
+      ((Measure.pi fun _ : P ↦ ν.cutoffMeasure (volume : Measure 𝔰.G₁)).prod
         (Measure.pi fun _ : P ↦ ν))
       (volume : Measure (P → 𝔰.G₁)) :=
   (measurePreserving_pi _ _ fun _ : P ↦
-      measurePreserving_orbitMeasure (ν := ν) (μ := (volume : Measure 𝔰.G₁))).comp
+      measurePreserving_cutoffMeasure (ν := ν) (μ := (volume : Measure 𝔰.G₁))).comp
     (measurePreserving_arrowProdEquivProdArrow ..).symm
 
 /-- Let `g j`, for `j` in a countable index set `J`, be measurable functions with values in a
@@ -182,7 +182,7 @@ lemma lintegral_classCutoff_mul_prod [HasEnoughRootsOfUnity E 5040] [S.IsAdmissi
           ∂(Measure.pi fun _ : InfinitePlace E ↦ 𝔰.besselHaar)) *
         ∏ v, w v (x v) ∂(Measure.pi fun _ : InfinitePlace E ↦ besselQuotMeasure) := by
       simp (disch := first | fun_prop | simp) [lintegral_prod, Pi.mul_def, hw_inv,
-        lintegral_mul_const, ← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar).lintegral_comp]
+        lintegral_mul_const, ← (measurePreserving_pi_cutoffMeasure 𝔰.besselHaar).lintegral_comp]
     _ = .ofReal S.unipotentCovolume *
         ∫⁻ x, ∏ v, w v (x v) ∂(.pi fun _ : InfinitePlace E ↦ besselQuotMeasure) := by
       simp only [lintegral_classCutoff_eq_unipotentCovolume]
@@ -699,20 +699,17 @@ lemma mul_mul_inv_mem_inter_termsOver (hT : S.IsStable T) {c : S.Classes} {s : S
     by simpa using termsOver.mul (termsOver.mul hu_over hγ_mem.2) hu'_over⟩
 
 /-- Let the group `H`, with an s-finite inversion invariant measure `η`, act measurably on `Z` and
-preserve the s-finite measure `μ`. A cutoff (`IsCutoff η β`) is a measurable `β : Z → [0, ∞]` with
-`∫ β (u • p) dη(u) = 1` for every `p`. Two cutoffs `β`, `β'` give every invariant measurable `F` the
-same integral: `∫ β F dμ = ∫ β' F dμ`. -/
+preserve the s-finite measure `μ`. A cutoff (`IsOrbitCutoff η β`) is a measurable
+`β : Z → [0, ∞]` with `∫ β (u • p) dη(u) = 1` for every `p`. Two cutoffs `β`, `β'` give every
+invariant measurable `F` the same integral: `∫ β F dμ = ∫ β' F dμ`. -/
 lemma lintegral_mul_eq_of_isCutoff {H Z : Type*} [MeasurableSpace H] [MeasurableSpace Z] [Group H]
     [MulAction H Z] [MeasurableInv H] [MeasurableSMul₂ H Z] {η : Measure H} [SFinite η]
     [IsInvInvariant η] {μ : Measure Z} [SFinite μ] [SMulInvariantMeasure H Z μ] {β β' F : Z → ℝ≥0∞}
-    (hβ : IsCutoff η β) (hβ' : IsCutoff η β') (hF : Measurable F)
+    (hβ : IsOrbitCutoff η β) (hβ' : IsOrbitCutoff η β') (hF : Measurable F)
     (h_inv : ∀ (u : H) (p : Z), F (u • p) = F p) :
     ∫⁻ p : Z, β p * F p ∂μ = ∫⁻ p : Z, β' p * F p ∂μ := by
-  -- Under both weighted measures `F` has the law it has on the quotient.
-  simpa [lintegral_withDensity_eq_lintegral_mul μ hβ.1 hF,
-    lintegral_withDensity_eq_lintegral_mul μ hβ'.1 hF] using
-    ((identDistrib_orbitMeasure (μ := μ) hβ hF h_inv).symm.trans
-      (identDistrib_orbitMeasure hβ' hF h_inv)).lintegral_eq
+  -- Both are the integral of `F` over the quotient.
+  rw [← hβ.lintegral_cutoffMeasure hF h_inv, ← hβ'.lintegral_cutoffMeasure hF h_inv]
 
 /-- Let `S` be admissible and `T` stable. Let `X` be the set of `γ ∈ T` with h_c⁻¹ γ h_c' integral
 of reduction `s` (`termsOver`). Let `φ γ y ∈ [0, ∞]` be measurable in `y` with sum `1` on each orbit
@@ -773,7 +770,7 @@ lemma hasSum_amplitudeSum_of_cutoff (hT : S.IsStable T) (c : S.Classes) (s : S.R
     measurable_from_prod_countable_right fun _ ↦ by
       dsimp only [kernel]; exact continuous_besselKernel.measurable
   let β₀ (p : X × Y) : ℝ≥0∞ := S.classCutoff c p.2 * S.classCutoff c' ((S.ratToInf p.1)⁻¹ * p.2)
-  have β₀_cutoff : IsCutoff (count : Measure Δ) β₀ := by
+  have β₀_cutoff : IsOrbitCutoff (count : Measure Δ) β₀ := by
     refine ⟨by fun_prop, fun p ↦ ?_⟩
     simp +zetaDelta [HSMul.hSMul, S.ratToInf.map_mul, S.ratToInf.map_inv,
       tsum_classCutoff_eq_one, mul_assoc, lintegral_count, tsum_prod', ENNReal.tsum_mul_left,
@@ -782,26 +779,26 @@ lemma hasSum_amplitudeSum_of_cutoff (hT : S.IsStable T) (c : S.Classes) (s : S.R
     ⟨measurable_from_prod_countable_right fun γ ↦ hφ_meas γ,
       fun p ↦ (lintegral_count _).trans (h_sum p.1 p.1.property p.2)⟩
   -- The integral of an invariant `F` against any cutoff is at most the sum of integrals for `β₀`.
-  have lintegral_le {β F : X × Y → ℝ≥0∞} (hβ : IsCutoff (count : Measure Δ) β)
+  have lintegral_le {β F : X × Y → ℝ≥0∞} (hβ : IsOrbitCutoff (count : Measure Δ) β)
       (hF : Measurable F) (h_inv : ∀ (u : Δ) (p : X × Y), F (u • p) = F p) :
       ∫⁻ p, β p * F p ∂ρ ≤ ∑' γ : X, ∫⁻ y, β₀ (γ, y) * F (γ, y) :=
     (lintegral_mul_eq_of_isCutoff hβ β₀_cutoff hF h_inv).le.trans
       ((lintegral_prod_le _).trans_eq (lintegral_count _))
-  have integrable {β : X × Y → ℝ≥0∞} (hβ : IsCutoff (count : Measure Δ) β) :
+  have integrable {β : X × Y → ℝ≥0∞} (hβ : IsOrbitCutoff (count : Measure Δ) β) :
       Integrable (fun p ↦ (β p).toReal • kernel side p) ρ :=
     integrable_toReal_smul hβ.1 (kernel_meas side).aestronglyMeasurable
       ((lintegral_le hβ (kernel_meas side).eNorm (by simp [kernel_smul])).trans_lt
         ((le_tsum _ c').trans_lt (tsum_amplitudeMajorant_lt_top T c s)))
   -- Fubini: for every cutoff the integrals over `y` sum to that of the kernel over the quotient.
-  have hasSum {β : X × Y → ℝ≥0∞} (hβ : IsCutoff (count : Measure Δ) β) :
+  have hasSum {β : X × Y → ℝ≥0∞} (hβ : IsOrbitCutoff (count : Measure Δ) β) :
       HasSum (fun γ : X ↦ ∫ y, (β (γ, y)).toReal • S.besselKernel side γ y)
-        (∫ p, kernel side p ∂orbitMeasure (count : Measure Δ) ρ) := by
-    rw [hβ.integral_orbitMeasure (kernel_smul side) (kernel_meas side),
+        (∫ p, kernel side p ∂(count : Measure Δ).cutoffMeasure ρ) := by
+    rw [hβ.integral_cutoffMeasure (kernel_meas side) (kernel_smul side),
       integral_prod _ (integrable hβ)]
     exact (hasSum_integral_measure (integrable hβ).integral_prod_left).congr_fun
       (by simp [kernel, Y])
   have block_eq :
-      S.amplitudeSum side T c s c' = ∫ p, kernel side p ∂orbitMeasure (count : Measure Δ) ρ :=
+      S.amplitudeSum side T c s c' = ∫ p, kernel side p ∂(count : Measure Δ).cutoffMeasure ρ :=
     (hasSum β₀_cutoff).tsum_eq
   refine ⟨by simpa only [block_eq] using hasSum φ_cutoff,
     ae_count_iff.1 (integrable φ_cutoff).prod_right_ae, ?_⟩
@@ -961,7 +958,7 @@ lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Sh
         eval_integral_piLp (integrable ⟨1, one_term⟩).eval_piLp]
       simp [φ, ker_one]
     _ = ∫ x, S.unipotentCovolume * ∏ v, F v (x v) ∂.pi fun _ ↦ besselQuotMeasure := by
-      rw [← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar).integral_integral_comp h_int_prod]
+      rw [← (measurePreserving_pi_cutoffMeasure 𝔰.besselHaar).integral_integral_comp h_int_prod]
       simp [Pi.mul_def, F_mul, integral_mul_const, integral_const_mul,
         integral_classCutoff_eq_unipotentCovolume]
     _ = S.unipotentCovolume * ∏ v, if i v = j v then 1 else 0 := by

@@ -208,7 +208,7 @@ lemma slice_realHeisenbergOp_vacElem_apply (h : D.IsAdapted 1 b) (a : InfinitePl
       (realHeisenberg 1).β (a + (a + c)) c * cexp (-(star (a + c) ⬝ᵥ (a + c))) *
         ((realHeisenberg (realSigns E s')).β z u * realVac (u - z)) := by
     rw [framePoint, slice_realHeisenbergOp, two_nsmul, add_assoc a a c]
-    simp [slice_vac, IsVacuum.smul_apply, heisenbergOp_apply, vacElem_apply, mul_assoc]
+    simp [slice_vac, heisenbergOp_apply, vacElem_apply, mul_assoc]
   -- Both sides are exponentials. It remains to compare the exponents.
   rw [h_slice, heisenbergOp_apply, vacElem_apply, framePoint_sub]
   simp only [realHeisenberg, realVac, signMatrix_mulVec_framePoint h, star_framePoint_dotProduct h,

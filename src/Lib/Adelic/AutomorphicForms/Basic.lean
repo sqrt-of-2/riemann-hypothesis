@@ -188,7 +188,7 @@ lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F)
   have h_int : ∫ g, ‖F g‖ ^ 2 ∂V.quotMeasure = 0 := by
     simpa [RCLike.conj_mul, ← Complex.ofReal_pow, integral_complex_ofReal, petersson] using h_pet
   have h_dense : Dense {g | F g = 0} := by
-    simpa using dense_eq_zero_of_integral_orbitMeasure_eq_zero (ρ := fun g ↦ ‖F g‖ ^ 2)
+    simpa using dense_eq_zero_of_integral_cutoffMeasure_eq_zero (ρ := fun g ↦ ‖F g‖ ^ 2)
       (fun g ↦ sq_nonneg _) (fun (γ : V.Γ) g ↦ congrArg (fun z : ℂ ↦ ‖z‖ ^ 2)
         (h.rat_mul γ γ.property g))
       hF.norm.integrable_sq h_int

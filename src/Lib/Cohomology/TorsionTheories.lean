@@ -204,7 +204,7 @@ lemma exists_isTensorClass [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2) :
   have h_flat_ker {J : Type 1} {d : J → C} {M : AbFunctor C}
       (p : freeAb.obj (sigma fun i ↦ reprBy (d i)) ⟶ M) : HasFlatValues (kerComplex p).X₁ :=
     ⟨fun A ↦
-      have := HasFlatValues.flat A (F := freeAb.obj (sigma fun i ↦ reprBy (d i)))
+      have := Functor.HasFlatValues.flat A (F := freeAb.obj (sigma fun i ↦ reprBy (d i)))
       inferInstanceAs (Module.Flat ℤ (p.app A).hom.toIntLinearMap.ker)⟩
   -- ξ comes from degree 1 on the kernel N₁ and that from degree 0, so from a map u (`h_onto`)
   obtain ⟨u, rfl⟩ : ∃ u : (kerComplex g₁).X₁ ⟶ K,
@@ -957,7 +957,7 @@ lemma shortExact_nsmul_abCoker [NeZero ℓ] :
       ShortComplex.ShortExact ⟨ℓ • 𝟙 N, abCoker.π (ℓ • 𝟙 N), w⟩ := by
   refine shortExact_of_app (fun c ↦ ?_) (fun _ ↦ eq_zero_iff) fun _ ↦ mk_surjective
   -- a flat `ℤ`-module is torsion-free, so multiplication by `ℓ ≠ 0` is injective
-  have h_flat : Module.Flat ℤ (N.obj c) := HasFlatValues.flat c
+  have h_flat : Module.Flat ℤ (N.obj c) := Functor.HasFlatValues.flat c
   exact (HasUniqueDiv.of_isTorsionFree ℤ _).nsmul_right_injective NeZero.out
 
 /-- For a coefficient `M` along `g` and a functor `N` with flat values, pull-back along the quotient

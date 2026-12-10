@@ -375,7 +375,7 @@ lemma Space.boxProd_projOn (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
   classical
   -- The coefficient function of a product is the product of the coefficient functions, and
   -- `projOn S` multiplies a coefficient function by the indicator of a box.
-  refine IsVacuum.ext fun x ↦ ?_
+  refine Subtype.ext (funext fun x ↦ ?_)
   rw [projOn_val, boxProd_val, boxProd_val]
   -- A vector lies in the box for `n` iff its two parts lie in the boxes for `n₁` and `n₂`.
   -- (`using!`: one condition reads the finite coordinates of `x` at `e (.inl a)`, the other those

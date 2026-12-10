@@ -17,6 +17,7 @@ public import Lib.General.NumberTheory.ImaginaryQuadraticField
 import Lib.Analytic.PolyaVinogradov
 import Lib.Analytic.ZeroSymmetry
 import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.OddPart
+import TauCeti.NumberTheory.LegendreSymbol.JacobiSymbol.PolyaVinogradov
 
 /-!
 # A prime `d` in a class whose quadratic twists have no zero in a box

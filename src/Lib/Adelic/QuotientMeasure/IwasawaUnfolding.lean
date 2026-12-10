@@ -3,6 +3,7 @@ module
 import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.Topology.Algebra.ProperAction.Torsor
 import Mathlib.Topology.Separation.CompletelyRegular
+import TauCeti.MeasureTheory.Group.OrbitCutoff.Iwasawa
 import TauCeti.MeasureTheory.Group.OrbitCutoff.OrbitSum
 public import Lib.Adelic.QuotientMeasure.Basic
 
@@ -24,11 +25,13 @@ under a closed subgroup `N` are then written in Iwasawa coordinates `G = N · i(
   It also gives integrability and termwise integration.
 * `New.integral_tsum_orbit_eq_integral_stabilizer`: the case of one orbit, with `S` the image of the
   stabiliser of a point.
-* `New.lintegral_iwasawa`: `dn dm dk` in the coordinates `i m * n * k` is a multiple of Haar
-  measure.
 * `New.integral_quotMeasure_iwasawa`: the integral over `Γ \ G` of a function `F` invariant under
   `N` and `Γ` is a nonzero constant times the integral of `w m * F (i m * k)`, where conjugation by
   `i m` scales the Haar measure of `N` by `w m`.
+
+The proofs are Tau Ceti's (`Subgroup.integral_tsum_block`,
+`MeasureTheory.exists_integral_cutoffMeasure_iwasawa`); the statements here take the acting group
+through an injective homomorphism and complex-valued functions.
 
 ## Relation to the literature
 
@@ -164,18 +167,9 @@ lemma integral_tsum_block
     ∑' y : D, ∫ x : G, k y x ∂Γ.quotMeasure μ = ∫ x : G, ∑' y : C, k y x ∂S.quotMeasure μ := by
   subst Γ
   obtain ⟨action, hC, hD, hk⟩ := exists_range_action_on_block hi hC hD hk
-  obtain ⟨hD_norm, hC_norm⟩ := identDistrib_tsum_block (μ := μ) (k := fun y x ↦ ‖k y x‖ₑ)
-    hS hC hD (fun T ↦ Measurable.tsum fun y : T ↦ (hk_meas y).eNorm)
-    (fun γ y x ↦ congrArg eNorm (hk γ y x))
-  obtain ⟨h_left, h_right⟩ := identDistrib_tsum_block (μ := μ) (k := k) hS hC hD
-    (fun T ↦ Measurable.tsum fun y : T ↦ hk_meas y) hk
-  rw [← hD_norm.lintegral_eq, ← hC_norm.lintegral_eq] at h_fin
   obtain ⟨hD_fin, _, _, hC_int, h_eq⟩ := Subgroup.integral_tsum_block hS hC hD hk_meas hk h_fin
-  rw [hD_norm.lintegral_eq] at hD_fin
-  have h_integral := h_left.integral_eq.symm.trans (h_eq.trans h_right.integral_eq)
-  exact ⟨h_right.integrable_iff.mp hC_int, h_integral,
-    (hasSum_integral_of_lintegral_tsum_lt_top hD_fin
-      (fun y : D ↦ (hk_meas y).aestronglyMeasurable)).tsum_eq.trans h_integral⟩
+  exact ⟨hC_int, h_eq, (hasSum_integral_of_lintegral_tsum_lt_top hD_fin
+    (fun y : D ↦ (hk_meas y).aestronglyMeasurable)).tsum_eq.trans h_eq⟩
 
 end BlockUnfolding
 
@@ -276,90 +270,13 @@ compact and `i : M →* G` continuous. It is used for constant terms along a uni
 
 section IwasawaIntegration
 
-open MeasureTheory Measure ENNReal NeZero ProbabilityTheory Function
+open MeasureTheory Measure
 
-/-- Let `J f x` be measurable in `x`, and let `J f x₀` be obtained from `J f y` by a finite nonzero
-factor that depends on `y` only. Then this factor can be absorbed into a measurable weight: for
-measurable `β` there is a measurable `g` with `g y * J f y = β y * J f x₀`. -/
-lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
-    {J : (X → ℝ≥0∞) → X → ℝ≥0∞} {x₀ : X} (hJ : ∀ f : X → ℝ≥0∞, Measurable f → Measurable (J f))
-    (h_scale : ∀ y : X, ∃ r : ℝ≥0∞, r ≠ 0 ∧ r ≠ ∞ ∧
-      ∀ f : X → ℝ≥0∞, Measurable f → r * J f y = J f x₀)
-    {β : X → ℝ≥0∞} (hβ : Measurable β) :
-    ∃ g : X → ℝ≥0∞, Measurable g ∧
-      ∀ (y : X) (f : X → ℝ≥0∞), Measurable f → g y * J f y = β y * J f x₀ := by
-  by_cases! h_const : ∀ (y : X) (f : X → ℝ≥0∞), Measurable f → J f y = J f x₀
-  · grind
-  -- Otherwise some `J f` is everywhere finite and nonzero; the factor at `x` is `J f x₀ / J f x`.
-  obtain ⟨y₀, f, hf, h_ne⟩ := h_const
-  obtain ⟨r, hr_zero, hr_top, hr⟩ := h_scale y₀
-  have h_zero : J f x₀ ≠ 0 := fun h ↦ h_ne (by simpa [h, hr_zero] using hr f hf)
-  have h_top : J f x₀ ≠ ∞ := fun h ↦
-    h_ne (by simpa [h, hr_zero, hr_top, mul_eq_top] using hr f hf)
-  refine ⟨fun x ↦ β x * (J f x₀ / J f x), hβ.mul (measurable_const.div (hJ f hf)),
-    fun x φ hφ ↦ ?_⟩
-  obtain ⟨s, hs_zero, -, hs⟩ := h_scale x
-  have hx_zero : J f x ≠ 0 := fun h ↦ h_zero (by grind)
-  have hx_top : J f x ≠ ∞ := fun h ↦ h_top (by rw [← hs f hf, h, mul_top hs_zero])
-  have h_div : J f x₀ / J f x = s := by
-    rw [← hs f hf, ENNReal.mul_div_cancel_right hx_zero hx_top]
-  simp only [h_div, mul_assoc, hs φ hφ]
-
-/-- A function that is integrable for `∞ • q` vanishes `q`-almost everywhere. -/
-lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q : Measure X}
-    {F : X → ℂ} (h_int : Integrable F (∞ • q)) : F =ᵐ[q] 0 := by
-  have hF : AEStronglyMeasurable F q :=
-    h_int.aestronglyMeasurable.mono_ac (absolutelyContinuous_smul top_ne_zero)
-  have h_lt : ∞ * ∫⁻ x, ‖F x‖ₑ ∂q < ∞ := by
-    simpa [HasFiniteIntegral] using h_int.hasFiniteIntegral
-  have h_norm : ∫⁻ x, ‖F x‖ₑ ∂q = 0 := by simpa [mul_lt_top_iff] using h_lt
-  filter_upwards [(lintegral_eq_zero_iff' hF.eNorm).1 h_norm] with x hx using by simpa using hx
-
-/-- Division of an integral formula by a factor `c ∈ (0, ∞]` of the measure. For finite nonzero `V`
-there is `a ≠ 0` such that, if `F` is measurable and integrable for `c • q` with integral `V * I`,
-then `F` is integrable for `q` with integral `a * I`. -/
-lemma New.exists_integral_eq_mul_of_smul_measure {X : Type*} [MeasurableSpace X] (q : Measure X)
-    {c V : ℝ≥0∞} (hc : c ≠ 0) (hV_zero : V ≠ 0) (hV_top : V ≠ ∞) :
-    ∃ a ≠ (0 : ℝ), ∀ (F : X → ℂ) (I : ℂ), Measurable F → Integrable F (c • q) →
-      ∫ x : X, F x ∂(c • q) = V.toReal * I → Integrable F q ∧ ∫ x : X, F x ∂q = a * I := by
-  have hV : V.toReal ≠ 0 := toReal_ne_zero.2 ⟨hV_zero, hV_top⟩
-  rcases eq_or_ne c ∞ with rfl | hc_top
-  · -- For `c = ∞`, integrability forces `F = 0` almost everywhere, and both sides vanish.
-    refine ⟨1, one_ne_zero, fun F I _ h_int h_eq ↦ ?_⟩
-    have hF_zero : F =ᵐ[q] 0 := ae_eq_zero_of_integrable_top_smul h_int
-    obtain rfl : I = 0 := by simp_all
-    exact ⟨(integrable_zero X ℂ q).congr hF_zero.symm, by simp [integral_eq_zero_of_ae hF_zero]⟩
-  · have hc_real : c.toReal ≠ 0 := toReal_ne_zero.2 ⟨hc, hc_top⟩
-    refine ⟨V.toReal / c.toReal, div_ne_zero hV hc_real,
-      fun F I _ h_int h_eq ↦ ⟨(integrable_smul_measure hc hc_top).1 h_int, ?_⟩⟩
-    rw [integral_smul_measure, Complex.real_smul] at h_eq
-    simp [div_mul_eq_mul_div, ← h_eq, hc_real]
-
-/-- Let `i a` lie in `N` only for `a = 1`, let `δ` be injective, and let `Γ` contain every `i (δ d)`
-and lie in the union of the `N · i (δ d)⁻¹`. Then every element of `Γ` is uniquely `i (δ d) * γ`
-with `γ ∈ Γ ∩ N`. -/
-lemma New.exists_equiv_prod_subgroupOf {G M D : Type*} [Group G] [Group M] {N Γ : Subgroup G}
-    {i : M →* G} (h_triv : ∀ a : M, i a ∈ N → a = 1) {δ : D → M} (hδ : δ.Injective)
-    (hδ_mem : ∀ d : D, i (δ d) ∈ Γ) (hΓ : ∀ g ∈ Γ, ∃ d : D, g * i (δ d) ∈ N) :
-    ∃ e : D × Γ.subgroupOf N ≃ Γ,
-      ∀ (d : D) (γ : Γ.subgroupOf N), (e (d, γ) : G) = i (δ d) * (γ : N) := by
-  let φ (p : D × Γ.subgroupOf N) : Γ :=
-    ⟨i (δ p.1) * (p.2 : N), mul_mem (hδ_mem p.1) (Subgroup.mem_subgroupOf.1 p.2.property)⟩
-  refine ⟨.ofBijective φ ⟨?_, fun g ↦ ?_⟩, fun d γ ↦ rfl⟩
-  · rintro ⟨d, γ⟩ ⟨d', γ'⟩ h
-    have h_eq : i (δ d) * (γ : N) = i (δ d') * (γ' : N) := congrArg Subtype.val h
-    have h_mem : i ((δ d)⁻¹ * δ d') ∈ N := by
-      simpa [QuotientGroup.eq] using congrArg (QuotientGroup.mk : G → G ⧸ N) h_eq
-    obtain rfl : d = d' := hδ (inv_mul_eq_one.1 (h_triv _ h_mem))
-    simpa using h_eq
-  · obtain ⟨d, h_mem⟩ : ∃ d : D, (g : G)⁻¹ * i (δ d) ∈ N := hΓ _ (inv_mem g.property)
-    let γ : Γ.subgroupOf N :=
-      ⟨⟨(g : G)⁻¹ * i (δ d), h_mem⟩, mul_mem (inv_mem g.property) (hδ_mem d)⟩
-    exact ⟨(d, γ⁻¹), by simp [φ, γ]⟩
+open scoped ENNReal
 
 variable {G M : Type*} [Group G] [Group M] [TopologicalSpace G] [IsTopologicalGroup G]
-  [PolishSpace G] (w : M → ℝ) [MeasurableSpace G] [BorelSpace G] [TopologicalSpace M]
-  [IsTopologicalGroup M] [MeasurableSpace M] [BorelSpace M]
+  [PolishSpace G] [LocallyCompactSpace G] (w : M → ℝ) [MeasurableSpace G] [BorelSpace G]
+  [TopologicalSpace M] [IsTopologicalGroup M] [MeasurableSpace M] [BorelSpace M]
   (μ : Measure G) [IsHaarMeasure μ] [IsMulRightInvariant μ]
   (ν : Measure M) [IsHaarMeasure ν]
   {N K Γ : Subgroup G} [IsMulRightInvariant ν] [CompactSpace K]
@@ -542,50 +459,12 @@ lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
       Integrable F (Γ.quotMeasure μ) ∧
       ∫ g : G, F g ∂Γ.quotMeasure μ =
         c * ∫ p : M × K, (w p.1 : ℂ) * F (i p.1 * p.2) ∂α.prod κ := by
-  -- The Iwasawa formula with factor `r`, unfolded along `Γ = {i (δ d) * γ}`, says that the measure
-  -- `w · (α × κ) × (Γ ∩ N)\N` in the coordinates `n * i m * k` is the quotient of `r • μ` by `Γ`.
-  -- The cocompact subgroup `Γ ∩ N` is a lattice in `N`, so `N` is unimodular.
-  let lam' : Measure N := (Γ.subgroupOf N).quotMeasure lam
-  have h_finite : IsFiniteMeasure lam' := isFiniteMeasure_quotMeasure_of_cocompact lam h_cocpt
-  have : lam.IsMulRightInvariant := isMulRightInvariant_of_finite_covolume h_finite
-  obtain ⟨r, h_iwa⟩ := lintegral_iwasawa (lam := lam) w μ ν κ i hN hw_pos hi h_dec h_conj
-  -- For `f = 1` the left side of `h_iwa` is a product of nonzero total masses.
-  have hr : r ≠ 0 := fun h ↦ by simpa [h, NeZero.ne] using h_iwa 1 measurable_one
-  have hw_meas : Measurable fun p : M × K ↦ ENNReal.ofReal (w p.1) := by fun_prop
-  let ρ : Measure (M × K) := (α.prod κ).withDensity fun p ↦ .ofReal (w p.1)
-  let σ (p : M × K) : G := i p.1 * p.2
-  let τ (p : (M × K) × N) : G := p.2 * σ p.1
-  have h_unfold : MeasurePreserving (fun p : ((M × K) × N) × Γ ↦ p.2 • τ p.1)
-      ((ρ.prod lam').prod count) (r • μ) := by
-    refine ⟨by fun_prop, ext_of_lintegral _ fun f hf ↦ ?_⟩
-    calc
-      _ = ∫⁻ p : M × K, ∫⁻ n : N, ∑' γ : Γ, f (γ * (n * (i p.1 * p.2))) ∂lam' ∂ρ := by
-        simp (disch := fun_prop) only [lintegral_map, lintegral_prod, lintegral_count,
-          Subgroup.smul_def, smul_eq_mul, τ, σ]
-      _ = ∫⁻ k : K, ∫⁻ m : M, ∑' d : D, ∫⁻ n : N, f (i (δ d * m) * n * k) ∂lam ∂α ∂κ := by
-        rw [lintegral_withDensity_eq_lintegral_mul _ hw_meas (by fun_prop),
-          lintegral_prod_symm _ (by fun_prop)]
-        simp only [Pi.mul_apply, lam',
-          ofReal_mul_lintegral_quotMeasure_tsum w i hN h_conj h_triv hδ hδ_mem hΓ hf]
-      _ = ∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f (i m * n * k) ∂lam ∂ν ∂κ :=
-        lintegral_congr fun k ↦ (hα (fun m ↦ ∫⁻ n : N, f (i m * n * k) ∂lam) (by fun_prop)).symm
-      _ = ∫⁻ g, f g ∂(r • μ) := by simp_all
-  obtain ⟨c, hc, h_div⟩ := exists_integral_eq_mul_of_smul_measure (Γ.quotMeasure μ) hr
-    (NeZero.ne (lam' .univ)) (measure_ne_top lam' .univ)
-  refine ⟨c, hc, fun F hF hFN hFΓ h_weighted ↦ ?_⟩
-  -- By `h_unfold`, `F` on `Γ \ G` has the law of `F ∘ τ`, and `F ∘ τ` does not depend on `n`.
-  have hFτ (p : (M × K) × N) : F (τ p) = F (σ p.1) := hFN p.2 p.2.property (σ p.1)
-  have h_law : IdentDistrib F (fun p : M × K ↦ F (σ p)) (r • Γ.quotMeasure μ)
-      (lam' .univ • ρ) := by
-    rw [← show Γ.quotMeasure (r • μ) = r • Γ.quotMeasure μ from withDensity_smul_measure r _]
-    refine (identDistrib_orbitMeasure_of_unfold (T := τ) (.id (count : Measure Γ)) h_unfold hF
-      (by fun_prop) fun γ x ↦ hFΓ γ γ.property x).trans ⟨by fun_prop, by fun_prop, ?_⟩
-    simp (disch := fun_prop) only [hFτ, ← map_fst_prod, map_map, comp_def]
-  have h_int : Integrable (fun p : M × K ↦ F (σ p)) ρ := by
-    simpa [ρ, integrable_withDensity_iff_integrable_smul' hw_meas, hw_pos, le_of_lt]
-      using h_weighted
-  refine h_div F _ hF (h_law.integrable_iff.2 (h_int.smul_measure (measure_ne_top lam' .univ))) ?_
-  rw [h_law.integral_eq, integral_smul_measure,
-    integral_withDensity_eq_integral_toReal_smul hw_meas (by simp)]
-  simp [σ, hw_pos, le_of_lt]
+  -- Tau Ceti asks for a compact `C` with `(Γ ∩ N) C = N`, and writes `w m • F` for `w m * F`.
+  obtain ⟨C, hC, hΓC⟩ := h_cocpt.exists_mul_eq_univ
+  obtain ⟨c, hc, h_iwa⟩ := exists_integral_cutoffMeasure_iwasawa (E := ℂ) (ν := ν) (κ := κ)
+    (lam := lam) μ hN hw.measurable hw_pos hi h_dec h_conj h_triv hδ α hα hδ_mem hΓ hC hΓC
+  refine ⟨c, hc, fun F hF hFN hFΓ h_int ↦ ?_⟩
+  simp only [← Complex.real_smul] at h_int ⊢
+  exact h_iwa F hF hFN hFΓ h_int
+
 end IwasawaIntegration

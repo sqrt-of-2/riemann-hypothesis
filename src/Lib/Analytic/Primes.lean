@@ -10,7 +10,6 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.NumberTheory.LSeries.Linearity
 import Mathlib.Order.CompletePartialOrder
-public import Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth
 import Lib.Analytic.EntireLFunction
 
 /-!
@@ -26,7 +25,7 @@ on its boundary yields the prime.
 
 Notions from other files:
 * `entireL χ` is `L(s, χ)`, times `s - 1` if `χ` is principal;
-* `regularL χ` is `L(s, χ)`, times `(s - 1) / s` if `χ` is principal.
+* `χ.regularizedLFunction` is `L(s, χ)`, times `(s - 1) / s` if `χ` is principal.
 
 ## Relation to the literature
 

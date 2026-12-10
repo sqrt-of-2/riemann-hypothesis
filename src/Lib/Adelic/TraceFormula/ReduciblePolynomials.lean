@@ -214,8 +214,8 @@ lemma geometricSide_translate (S : Set E[X]) (g : Gf E n) (φ : TestFunction (Gf
     rintro ⟨_, δ₀, rfl⟩ x
     exact V.tsum_polyTerm_ratEmbed_mul φ S δ₀ x
   simp only [geometricSide_apply, h_term]
-  exact (identDistrib_orbitMeasure_mul_right (X := G E s) (1, g) h_inv
-    (V.measurable_tsum_polyTerm he.continuous.measurable φ S)).integral_eq
+  exact (identDistrib_cutoffMeasure_mul_right (X := G E s) (1, g)
+    (V.measurable_tsum_polyTerm he.continuous.measurable φ S) h_inv).integral_eq
 
 /-- For a cusp kernel `k` of order `B ≥ 13 * card n ^ 3`, the part of the geometric side given by
 the polynomial `R` (the integral of the sum over the rational points with characteristic polynomial

@@ -48,7 +48,7 @@ Notions from other files:
   (the `T`-integers) that are integral at every finite place outside `T`.
 * `New.genIndex a`, `New.denomIndex O a`: the generalised index `[O : a O]` and the denominator
   `[O : O ∩ a⁻¹ O]`.
-* `New.SieveSystem`: the axioms of the sieve for a family of forms `J i` on pairs of heads, at a
+* `TauCeti.SieveSystem`: the axioms of the sieve for a family of forms `J i` on pairs of heads, at a
   place or a product of places.
 
 ## Relation to the literature
@@ -539,7 +539,7 @@ decay `β ξ` times the weights `Λ i` of the two heads. For `i < n`, the same b
 `ξ = 1 / t - 1 / s` (divided by the level `M = S.M` at `T`) is a unit. -/
 abbrev IsGlobalSieveSystem (n : ℕ) (J : ℕ → GlobalHead T → GlobalHead T → ℂ) (En : ℝ)
     (Λ : ℕ → GlobalHead T → ℝ) (β : (InfinitePlace E → ℂ) × LocProd T → ℝ) : Prop :=
-  SieveSystem (unitOrOneAtPlaces T)
+  TauCeti.SieveSystem (unitOrOneAtPlaces T)
     (Prod.map (fun z : InfinitePlace E → ℂˣ ↦ (fun w : ℂˣ ↦ ((w⁻¹ : ℂˣ) : ℂ)) ∘ z)
       fun w : (LocProd T)ˣ ↦ ratToPlaces T (S.M : E)⁻¹ * ((w⁻¹ : (LocProd T)ˣ) : LocProd T))
     n J (S.globalChar T) En Λ β
@@ -706,9 +706,9 @@ lemma re_le_of_last_entries_ne [S.IsAdmissible]
     simpa [ξ] using hβ i (fun _ ↦ S.M) h_scale {y} (by simpa using y_ne) (by simpa using y_mem)
   have h_off : ‖J (i + 1) (S.scaledHead T p t) (S.scaledHead T q s)‖ ≤
       β ξ * (Λ (i + 1) (S.scaledHead T p t) * Λ (i + 1) (S.scaledHead T q s)) := by
-    have h_raw := K.norm_le_of_isUnit_sub i (S.scaledHead T p t) (S.scaledHead T q s) hi
+    have h_raw := K.norm_le_of_isUnit_sub i hi (S.scaledHead T p t) (S.scaledHead T q s)
     -- The frequency `ξ'` of the sieve system at these two heads is `ξ`.
-    extract_lets ξ' at h_raw
+    generalize hξ'_def : (_ : (InfinitePlace E → ℂ) × LocProd T) - _ = ξ' at h_raw
     have hξ : ξ' = ξ := by
       simp [ξ', ξ, scaledHead, scaledEntry, ratPoint, padTuple, y, field, funext_iff,
         IsUnit.map, (S.frameScaleSq_pos _ i).ne', ↓map_sub, ↓map_mul, ↓map_units_inv]
@@ -1151,7 +1151,7 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T ∧ ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T)
     {J_T : ℕ → (ℕ → (LocProd T)ˣ) → (ℕ → (LocProd T)ˣ) → ℂ} {mass_T : ℝ} {U : Finset Eˣ}
-    (hJ_T : SieveSystem unitOrOne
+    (hJ_T : TauCeti.SieveSystem unitOrOne
       (fun w : (LocProd T)ˣ ↦ ratToPlaces T (S.M : E)⁻¹ * ((w⁻¹ : (LocProd T)ˣ) : LocProd T))
       𝔰.ϱ J_T (S.charOnPlaces T) mass_T (finHeadWeight (𝔰.n ^ 6)) (S.frequencyDecay T))
     (hU : U ⊆ A) :
@@ -1182,7 +1182,7 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
   have K : S.IsGlobalSieveSystem T 𝔰.ϱ J massBound (S.globalWeight T) fun ξ ↦
       (∏ v, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) *
         S.frequencyDecay T ξ.2 :=
-    hJ_T.pi fun v ↦ (S.besselSystem v).hasLocalBounds.1
+    (TauCeti.SieveSystem.pi fun v ↦ (S.besselSystem v).hasLocalBounds.1).prod hJ_T
   have hx (v : InfinitePlace E) (p : Fin 𝔰.ϱ → A) (t : Eˣ) :
       (·.1 v) ∘ S.scaledHead T p t = x v p t := rfl
   have hy (p : Fin 𝔰.ϱ → A) (t : Eˣ) : (·.2) ∘ S.scaledHead T p t = y p t := by

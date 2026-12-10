@@ -193,7 +193,7 @@ lemma New.Space.hasSum_integral_translates {E n : Type} {s : n → ℤˣ} [Field
   obtain ⟨h_int, h_eq⟩ :
       Integrable (fun p : V.Γ × G E s ↦ f (p.1 * p.2)) (Measure.count.prod V.quotMeasure) ∧
       ∫ δ : V.Γ, ∫ h : G E s, f (δ * h) ∂V.quotMeasure ∂Measure.count = ∫ g : G E s, f g :=
-    (measurePreserving_orbitMeasure.comp (measurePreserving_swap (ν := V.quotMeasure))).fubini hf
+    (measurePreserving_cutoffMeasure.comp (measurePreserving_swap (ν := V.quotMeasure))).fubini hf
   exact ⟨by simpa using h_int.prod_right_ae,
     by simpa [← h_eq] using! hasSum_integral_measure h_int.integral_prod_left⟩
 

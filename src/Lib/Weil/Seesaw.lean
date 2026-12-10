@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Integral.CompactlySupported
 import TauCeti.MeasureTheory.Integral.Bochner.PointwiseOperator
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.Bochner.PointwiseOperator
 public import Lib.Weil.DualPair.KernelLaws
 public import Lib.Weil.Lift
 import Lib.Adelic.AutomorphicForms.Cuspidality

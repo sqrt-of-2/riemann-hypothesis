@@ -145,7 +145,8 @@ lemma IsSchwartzVector.adjointDatum {y : PairFock E u s} (hy : IsSchwartzVector 
   intro N
   calc fockMoment N (Exchange.adjointDatum y)
       = ∫⁻ x, (1 + ‖f.realEquiv x‖ₑ) ^ N * ‖y (f.realEquiv x)‖ₑ ∂normalizedVolume _ := by
-        simp only [eNorm_eq_nnNorm, h_norm]
+        simp only [fockMoment, Exchange.adjointDatum, CoordChange.realMap_apply, RingHom.id_apply,
+          eNorm_eq_nnNorm, h_norm]
         rfl
     _ = fockMoment N y := h_measure.lintegral_comp_emb f.realEquiv.measurableEmbedding
         fun x ↦ (1 + ‖x‖ₑ) ^ N * ‖y x‖ₑ

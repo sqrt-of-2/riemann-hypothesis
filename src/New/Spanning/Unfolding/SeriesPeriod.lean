@@ -577,14 +577,14 @@ theorem exists_integral_besselMeasure_eq_sum [S.IsAdmissible] :
   refine ⟨volJ', h_vol, fun {F} hF hF_rat hF_level hF_int ↦ ?_⟩
   let Φ (c : S.Classes) (s : Y.besselReal) : ℂ :=
     (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s)
-  have h_cut : IsCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
+  have h_cut : IsOrbitCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
       fun r : Y.besselGroup ↦ ∑ c : S.Classes, h.classWeight c r := h.isCutoff_sum_classWeight
   have h_inv (γ : Y.ratBessel.subgroupOf Y.besselGroup) (r : Y.besselGroup) : F (γ • r) = F r :=
     hF_rat γ γ.property r
-  have h_fin : ∀ᵐ r : Y.besselGroup ∂haar, ∑ c, h.classWeight c r < ⊤ := h_cut.ae_cutoff_lt_top
+  have h_fin : ∀ᵐ r : Y.besselGroup ∂haar, ∑ c, h.classWeight c r < ⊤ := h_cut.ae_lt_top
   have h_int (c : S.Classes) : Integrable (fun r ↦ (h.classWeight c r).toReal • F r) haar := by
     have h_sum : Integrable (fun r ↦ (∑ c, h.classWeight c r).toReal • F r) haar :=
-      (h_cut.integrable_orbitMeasure_iff h_inv hF).mp hF_int
+      (h_cut.integrable_cutoffMeasure_iff hF h_inv).mp hF_int
     refine h_sum.mono (by fun_prop) (h_fin.mono fun r hr ↦ ?_)
     simp only [norm_smul, Real.norm_of_nonneg ENNReal.toReal_nonneg]
     gcongr
@@ -603,7 +603,7 @@ theorem exists_integral_besselMeasure_eq_sum [S.IsAdmissible] :
       simpa only [classSection, ← map_mul, Prod.mk_mul_mk, mul_one] using h_prod c s k) (h_int c)
   refine ⟨fun c ↦ (h_class c).1, ?_⟩
   calc ∫ r, F r ∂Y.besselMeasure
-      = ∫ r, (∑ c, h.classWeight c r).toReal • F r ∂haar := h_cut.integral_orbitMeasure h_inv
+      = ∫ r, (∑ c, h.classWeight c r).toReal • F r ∂haar := h_cut.integral_cutoffMeasure hF h_inv
     _ = ∫ r, ∑ c, (h.classWeight c r).toReal • F r ∂haar := by
         refine integral_congr_ae (h_fin.mono fun r hr ↦ ?_)
         simp only [ENNReal.toReal_sum fun c hc ↦ (ENNReal.sum_lt_top.mp hr c hc).ne,

@@ -43,6 +43,8 @@ Notions from other files:
 
 noncomputable section
 
+open TauCeti (GridPath TwoGridPath)
+
 namespace New.Data
 
 open MeasureTheory Fintype Function Exchange Finset Space Matrix Submodule

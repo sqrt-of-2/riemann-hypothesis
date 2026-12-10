@@ -112,7 +112,7 @@ lemma integrable_slice (f : 𝒮 V) : Integrable fun x : p → 𝔸 E ↦ D.slic
   refine ⟨by fun_prop, ?_⟩
   -- Unfold the integral into an integral over the quotient of sums over the lattice `E^p`.
   calc ∫⁻ x : p → 𝔸 E, ‖D.slice x f‖ₑ
-    _ ≤ _ := (lintegral_addOrbitMeasure_lintegral (H := New.ratVectors E p) (ν := .count)
+    _ ≤ _ := (lintegral_addQuotMeasure_lintegral (N := New.ratVectors E p)
         (D.continuous_slice f).eNorm.measurable).ge
     _ < ⊤ := by
       refine IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _ ⟨C * ‖f‖₊, fun x ↦ ?_⟩

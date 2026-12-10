@@ -2,7 +2,6 @@ module
 
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
@@ -27,15 +26,12 @@ over the primes `v` of `K`, as functions of a real variable `s > 1`.
   `New.hasProd_eulerProd` says that it is the limit of the partial products.
 * `New.hasSum_eulerProd`: for a completely multiplicative function on ideals, of modulus at most
   `1`, the product equals the Dirichlet series.
-* `New.HasPrimeDensity`: the Dirichlet mean of `a` over the primes of degree one. Densities are
-  linear and monotone (`New.HasPrimeDensity.sum`, `New.HasPrimeDensity.re_le_re`).
-* `New.hasPrimeDensity_of_tendsto`: the density is read off from the order of the pole or zero of
-  the product at `1`.
+* `New.hasPrimeDensity_of_tendsto`: the Dirichlet mean `TauCeti.HasPrimeDensity` of `a` over the
+  primes of degree one is read off from the order of the pole or zero of the product at `1`.
 
-Up to a bounded error, the logarithm of the product is the sum of `a v * q ^ (-s)` over the primes
-of degree one (`New.norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one`,
-`New.sum_inv_minFac_sq_le_finrank`). Here `New.FinPlace K` is the type of nonzero primes of `𝓞 K`,
-`q = v.q` is the absolute norm of `v`, and degree one means that `q` is prime.
+Here `New.FinPlace K` is the type of nonzero primes of `𝓞 K`, `q = v.q` is the absolute norm of `v`,
+and degree one means that `q` is prime. For `s > 1` the product is Tau Ceti's
+`TauCeti.primeEulerProduct` (`New.eulerProd_eq_primeEulerProduct`).
 
 Notions from other files:
 * `New.locIdele v`: sends `x ∈ K_vˣ` to the finite idele with component `x` at `v` and `1`
@@ -58,7 +54,7 @@ open NumberField IsDedekindDomain.HeightOneSpectrum Filter Topology Complex Fins
 namespace New
 
 variable {K : Type*} [Field K] [NumberField K]
-  (ψ : (𝔸f K)ˣ →* ℂˣ) (n : InfinitePlace K → ℤ) (a b : FinPlace K → ℂ) {s : ℝ}
+  (ψ : (𝔸f K)ˣ →* ℂˣ) (n : InfinitePlace K → ℤ) (a : FinPlace K → ℂ) {s : ℝ}
 
 /-- The character `ψ` of the finite ideles is the finite part of a Hecke character of type `n`,
 where `n` gives an integer exponent `n w` to each infinite place `w`: the kernel of `ψ` is open,
@@ -88,18 +84,6 @@ exists, and for `s < 1` it has no meaning. With `a = heckeCoeff ψ S` and `ψ` u
 def eulerProd : ℝ → ℂ :=
   extendFrom (Set.Ioi 1) fun s : ℝ ↦
     exp (-∑' v : FinPlace K, Complex.log (1 + -(a v * v.q ^ (-s : ℂ))))
-
-/-- The Dirichlet mean of `a` over the primes of degree one (those of prime norm `q`) is `l`, with
-a bounded error: for `s > 1` near `1` the series `∑ a v * q ^ (-s)` over these primes converges,
-and its sum is `l * log (1 / (s - 1)) + x s` with `x` bounded as `s → 1⁺`. -/
-def HasPrimeDensity (l : ℂ) : Prop :=
-  ∃ x : ℝ → ℂ,
-    -- `∑ a v * q ^ (-s) = -l * log (s - 1) + O(1)` as `s → 1⁺`, over the `v` whose norm `q` is
-    -- prime
-    x =O[𝓝[>] 1] (1 : ℝ → ℝ) ∧
-    ∀ᶠ s : ℝ in 𝓝[>] 1,
-      HasSum (fun v : FinPlace K ↦ ite v.q.Prime (a v) 0 * v.q ^ (-s : ℂ))
-        (x s - l * Real.log (s - 1))
 
 /-- For a finite set `u` of primes of `K`, the sum over `v ∈ u` of `1 / p ^ 2`, with `p` the least
 prime factor of the norm `v.q`, is at most the degree `[K : ℚ]`. -/
@@ -135,7 +119,7 @@ lemma sum_inv_minFac_sq_le_finrank (u : Finset (FinPlace K)) :
       grw [← smul_sum, h_range, sum_Ioo_inv_sq_le]
     _ = finrank ℚ K := by norm_num
 
-variable {a b} {l l' : ℂ}
+variable {a}
 
 /-- For real `s > 1` the series of `N(I) ^ (-s)` over all ideals `I` of `𝓞 K` converges, with
 `N(I) = absNorm I` (the zero ideal has norm `0` and term `0`). -/
@@ -175,33 +159,6 @@ lemma norm_log_one_add_neg_mul_cpow_le_of_norm_le_one (ha : ∀ v : FinPlace K, 
   exact (norm_log_one_add_half_le_self h_half).trans
     (mul_le_mul (by norm_num) (norm_neg_mul_cpow_le_rpow_of_norm_le_one ha hσs v)
       (norm_nonneg w) zero_le_two)
-
-/-- For `‖a v‖ ≤ 1` and real `s ≥ 1`, the logarithm of the Euler factor `1 - a v * q ^ (-s)`
-differs from `-(a v * q ^ (-s))` (if `q` is prime) or from `0` (if not) by at most `2 / p ^ 2`, with
-`p` the least prime factor of `q`. -/
-lemma norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1)
-    (hs : 1 ≤ s) (v : FinPlace K) :
-    ‖Complex.log (1 + -(a v * v.q ^ (-s : ℂ))) -
-        (if v.q.Prime then -(a v * v.q ^ (-s : ℂ)) else 0)‖ ≤ 2 / v.q.minFac ^ 2 := by
-  set w : ℂ := -(a v * v.q ^ (-s : ℂ))
-  split_ifs with hq
-  · -- `q` is its own least factor, and `‖log (1 + w) - w‖ ≤ ‖w‖ ^ 2 / (1 - ‖w‖) / 2 ≤ 1 / q ^ 2`.
-    have h_inv : ‖w‖ ≤ (v.q : ℝ)⁻¹ := norm_neg_mul_cpow_le_inv_of_norm_le_one ha hs v
-    have h_half : ‖w‖ ≤ 2⁻¹ := h_inv.trans (inv_anti₀ two_pos (mod_cast v.one_lt_q))
-    grw [norm_log_one_add_sub_self_le (h_half.trans_lt (by norm_num)),
-      ← sub_le_sub_left h_half, h_inv, hq.minFac_eq]
-    ring_nf
-    simp
-  · -- Nothing is subtracted, `‖log (1 + w)‖ ≤ 2 / q` and `minFac q ^ 2 ≤ q`.
-    have h_sq : ((v.q.minFac : ℝ) ^ 2) ≤ v.q :=
-      mod_cast Nat.minFac_sq_le_self (zero_lt_one.trans v.one_lt_q) hq
-    rw [sub_zero]
-    calc
-      ‖log (1 + w)‖ ≤ 2 / v.q := by
-        simpa only [Real.rpow_neg_one, div_eq_mul_inv] using
-          norm_log_one_add_neg_mul_cpow_le_of_norm_le_one ha (le_refl 1) hs v
-      _ ≤ 2 / v.q.minFac ^ 2 := div_le_div_of_nonneg_left zero_le_two
-        (pow_pos (mod_cast v.q.minFac_pos) 2) h_sq
 
 /-- For `‖a v‖ ≤ 1` and real `s ≥ 1`, the Euler factor `1 - a v * q ^ (-s)` lies in the slit plane,
 where the logarithm is continuous. -/
@@ -485,81 +442,16 @@ lemma hasSum_eulerProd (χ : Ideal (𝓞 K) →* ℂ) (hχ : ∀ I : Ideal (𝓞
 
 /-- Densities are linear: if each `a i` has density `l i` over the primes of degree one, then
 `∑ i, w i * a i` has density `∑ i, w i * l i`. -/
-lemma HasPrimeDensity.sum {ι : Type*} [Fintype ι] {a : ι → FinPlace K → ℂ} (w : ι → ℂ) {l : ι → ℂ}
-    (h : ∀ i : ι, HasPrimeDensity (a i) (l i)) :
-    HasPrimeDensity (fun v : FinPlace K ↦ ∑ i : ι, w i * a i v) (∑ i : ι, w i * l i) := by
-  -- Take the same combination of the bounded error terms.
-  choose x h_bdd h_sum using h
-  refine ⟨∑ i, fun s ↦ w i * x i s, .sum fun i _ ↦ (h_bdd i).const_mul_left (w i), ?_⟩
-  filter_upwards [eventually_all.mpr h_sum] with s hs
-  convert hasSum_sum (s := Finset.univ) fun i _ ↦ (hs i).mul_left (w i) using 1
-  · ext v
-    by_cases hq : v.q.Prime <;> simp [hq, Finset.sum_mul, mul_assoc]
-  · simp [Finset.sum_apply, mul_sub, Finset.sum_sub_distrib, Finset.sum_mul, mul_assoc]
-
-/-- Suppose `a` has density `l` and `b` has density `l'` in the Dirichlet sense of
-`HasPrimeDensity`: over the primes `v` of degree one (prime norm `q_v`),
-`∑ a v * q_v ^ (-s) = l * log (1 / (s - 1)) + O(1)` as `s ↓ 1`, and likewise for `b` and `l'`.
-Suppose also that `Re (a v) ≤ Re (b v)` for all but finitely many primes `v` of degree one. Then
-`Re l ≤ Re l'`. -/
-lemma HasPrimeDensity.re_le_re (ha : HasPrimeDensity a l) (hb : HasPrimeDensity b l')
-    (h_le : ∀ᶠ v : FinPlace K in cofinite, v.q.Prime → (a v).re ≤ (b v).re) :
-    l.re ≤ l'.re := by
-  -- Subtract the two series. Outside a finite set `S` the terms `d s v` have real part `≥ 0`, so
-  -- `∑ v ∈ S, re (d s v) + re (l' - l) log (s - 1) ≤ ‖y s - x s‖`, which is bounded as `s ↓ 1`.
-  -- If `re l' < re l` the left side tends to `+∞`.
-  obtain ⟨x, hx_bdd, hx_sum⟩ := ha
-  obtain ⟨y, hy_bdd, hy_sum⟩ := hb
-  by_contra! h_lt
-  let S := (eventually_cofinite.mp h_le).toFinset
-  let d (s : ℝ) (v : FinPlace K) : ℂ :=
-    ite v.q.Prime (b v) 0 * v.q ^ (-s : ℂ) - ite v.q.Prime (a v) 0 * v.q ^ (-s : ℂ)
-  have h_nonneg s v (hv : v ∉ S) : 0 ≤ (d s v).re := by
-    have h_real : (v.q : ℂ) ^ (-s : ℂ) = ((v.q : ℝ) ^ (-s) : ℝ) := by simp [ofReal_cpow]
-    simp only [d, h_real, ← sub_mul, re_mul_ofReal, sub_re]
-    refine mul_nonneg ?_ (by positivity)
-    by_cases hq : v.q.Prime <;> simp_all [S]
-  have h_bound : ∀ᶠ s : ℝ in 𝓝[>] 1,
-      ∑ v ∈ S, (d s v).re + (l'.re - l.re) * (s - 1).log ≤ ‖y s - x s‖ := by
-    filter_upwards [hx_sum, hy_sum] with s has hbs
-    refine le_trans ?_ (re_le_norm _)
-    grw [sum_le_hasSum S (h_nonneg s) (hasSum_re (hbs.sub has))]
-    grind [sub_re, re_mul_ofReal]
-  -- As `re l' < re l`, the left side of `h_bound` tends to `+∞`, but the right side is bounded.
-  have h_cont : ContinuousAt (fun s ↦ ∑ v ∈ S, (d s v).re) 1 := by fun_prop (disch := simp)
-  have h_log : Tendsto (fun s : ℝ ↦ (s - 1).log) (𝓝[>] 1) atBot :=
-    tendsto_log_nhdsGT_zero.comp (by simp [Tendsto, map_subRight_nhdsGT])
-  exact not_isBoundedUnder_of_tendsto_atTop
-    (h_cont.continuousWithinAt.tendsto.add_atTop (h_log.const_mul_atBot_of_neg (sub_neg.mpr h_lt)))
-    ((hy_bdd.sub hx_bdd).isBoundedUnder_le.mono_le h_bound)
-
-/-- For `c ∈ ℂ` the constant family `v ↦ c` has density `c` over the primes of degree one of `K`, in
-the sense of `New.HasPrimeDensity`. -/
-lemma hasPrimeDensity_const (c : ℂ) : HasPrimeDensity (fun _ : FinPlace K ↦ c) c := by
-  -- The simple pole of `ζ_K` at `s = 1` gives the constant family `1` mean `1`; scale by `c`.
-  suffices HasPrimeDensity (fun _ : FinPlace K ↦ 1) 1 by
-    simpa using HasPrimeDensity.sum (ι := Unit) (fun _ ↦ c) fun _ ↦ this
-  refine hasPrimeDensity_of_tendsto (fun _ ↦ by simp)
-    (ofReal_ne_zero.mpr (dedekindZeta_residue_ne_zero K))
-    (tendsto_nhdsWithin_congr (fun s hs ↦ ?_) (tendsto_sub_one_mul_dedekindZeta_nhdsGT K))
-  -- For `s > 1` the Euler product with coefficients `1` is `ζ_K(s)`: group the ideals by norm.
-  rw [cpow_one]
-  refine congrArg _ (((hasSum_eulerProd (K := K) 1 (fun _ ↦ by simp) hs).tsum_fiberwise
-    absNorm).congr_fun fun n ↦ ?_).tsum_eq
-  rw [tsum_congr fun I : absNorm ⁻¹' {n} ↦ by rw [I.property, MonoidHom.one_apply, one_mul],
-    tsum_const, nsmul_eq_mul]
-  rcases eq_or_ne n 0 with rfl | hn <;> simp [*, zero_cpow, (zero_lt_one.trans hs).ne',
-    LSeries.term_of_ne_zero, cpow_neg, div_eq_mul_inv, Set.preimage, Set.coe_ofPred]
+lemma hasPrimeDensity_sum_mul {ι : Type*} [Fintype ι] {a : ι → FinPlace K → ℂ} (w : ι → ℂ)
+    {l : ι → ℂ} (h : ∀ i : ι, TauCeti.HasPrimeDensity (a i) (l i)) :
+    TauCeti.HasPrimeDensity (fun v : FinPlace K ↦ ∑ i : ι, w i * a i v) (∑ i : ι, w i * l i) := by
+  simpa [← Finset.sum_fn] using
+    TauCeti.HasPrimeDensity.sum Finset.univ fun i _ ↦ (h i).const_mul (w i)
 
 /-- A number field `K` has infinitely many primes of degree one, that is, finite places `w` whose
 absolute norm `w.q` is a prime number. -/
-lemma frequently_prime_q : ∃ᶠ w : FinPlace K in cofinite, w.q.Prime := by
-  -- Otherwise the hypothesis of `HasPrimeDensity.re_le_re` for the constants `1` and `0` holds
-  -- vacuously outside a finite set, and it gives `1 ≤ 0`.
-  by_contra h_few
-  have h_le := (hasPrimeDensity_const (K := K) 1).re_le_re (hasPrimeDensity_const 0)
-    ((not_frequently.mp h_few).mono fun _ h_not h_prime ↦ (h_not h_prime).elim)
-  norm_num at h_le
+lemma frequently_prime_q : ∃ᶠ w : FinPlace K in cofinite, w.q.Prime :=
+  frequently_cofinite_iff_infinite.mpr TauCeti.infinite_setOf_prime_absNorm
 
 /-- Let `L/K` be an extension of number fields and `c ∈ ℂ`. Consider the family that sends `v` to
 `c` times the number of places `w` of `L` above `v` whose residue field has the same cardinality
@@ -567,40 +459,11 @@ lemma frequently_prime_q : ∃ᶠ w : FinPlace K in cofinite, w.q.Prime := by
 primes of degree one of `K`: the sum of its values times `q_v ^ (-s)` over the `v` of prime norm is
 `c * log (1 / (s - 1))` plus a term bounded as `s ↓ 1`. -/
 lemma hasPrimeDensity_card_degree_one (L : Type*) [Field L] [NumberField L] [Algebra K L] (c : ℂ) :
-    HasPrimeDensity (fun v : FinPlace K ↦ c * {w : FinPlace L | w.below K = v ∧ w.q = v.q}.ncard)
-      c := by
-  -- The constant family `c` on the primes of `L` has mean `c`; group its series by the prime of
-  -- `K` below.
-  obtain ⟨x, hx, h_sum⟩ : HasPrimeDensity (fun _ : FinPlace L ↦ c) c := hasPrimeDensity_const c
-  refine ⟨x, hx, h_sum.mono fun s hs ↦ ?_⟩
-  -- It remains to compare, for each `v`, the term of `v` with the sum over the primes above `v`.
-  have h_fiber (v : FinPlace K) :
-      ite v.q.Prime (c * {w : FinPlace L | w.below K = v ∧ w.q = v.q}.ncard) 0 * v.q ^ (-s : ℂ) =
-        ∑' w : (fun w : FinPlace L ↦ w.below K) ⁻¹' {v},
-          ite (w : FinPlace L).q.Prime c 0 * (w : FinPlace L).q ^ (-s : ℂ) := by
-    set S : Set (FinPlace L) := {w : FinPlace L | w.below K = v ∧ w.q = v.q}
-    have hS : S ⊆ (fun w : FinPlace L ↦ w.below K) ⁻¹' {v} := fun _ ⟨h_below, _⟩ ↦ h_below
-    -- A prime `w` above `v` of prime norm lies in `S`, because `w.q` is a power of `v.q`.
-    have h_prime (w : FinPlace L) (hw : w.below K = v) (hq : w.q.Prime) : w ∈ S := by
-      subst hw
-      obtain ⟨h_q_eq, -⟩ :=
-        hq.pow_eq_iff.mp ((Ideal.under (𝓞 K) w.asIdeal).absNorm_pow_inertiaDeg w.asIdeal)
-      exact ⟨rfl, h_q_eq.symm⟩
-    -- On `S` every term is the same, since `w.q = v.q` there.
-    have h_term (w : S) : ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ) =
-        ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ) := by grind
-    -- Only the `w ∈ S` contribute to the sum over the primes above `v`.
-    have h_support : Function.support (fun w : (fun w : FinPlace L ↦ w.below K) ⁻¹' {v} ↦
-        ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ)) ⊆
-          Set.range (Set.inclusion hS) := fun w hw ↦
-      have hq : (w : FinPlace L).q.Prime := of_not_not fun hq ↦ by simp [hq] at hw
-      ⟨⟨w, h_prime w w.property hq⟩, rfl⟩
-    calc ite v.q.Prime (c * S.ncard) 0 * (v.q : ℂ) ^ (-s : ℂ)
-        = S.ncard • (ite v.q.Prime c 0 * (v.q : ℂ) ^ (-s : ℂ)) := by grind
-      _ = ∑' w : S, ite (w : FinPlace L).q.Prime c 0 * ((w : FinPlace L).q : ℂ) ^ (-s : ℂ) := by
-          simp_all
-      _ = _ := (Set.inclusion_injective hS).tsum_eq h_support
-  exact (hs.tsum_fiberwise fun w : FinPlace L ↦ w.below K).congr_fun h_fiber
+    TauCeti.HasPrimeDensity
+      (fun v : FinPlace K ↦ c * {w : FinPlace L | w.below K = v ∧ w.q = v.q}.ncard) c := by
+  have h_below (w : FinPlace L) : w.below K = w.under (𝓞 K) := rfl
+  simpa only [h_below] using
+    TauCeti.hasPrimeDensity_mul_ncard_setOf_under_eq_and_absNorm_eq (K := K) L c
 
 end New
 

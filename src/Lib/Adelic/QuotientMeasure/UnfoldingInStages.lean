@@ -1,35 +1,29 @@
 module
 
-import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
+public import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 public import Lib.Adelic.QuotientMeasure.Basic
 
 /-!
-# Pushing forward quotient measures, unfolding in stages and vanishing criteria
+# Unfolding in stages and vanishing criteria
 
 This file studies integrals over a quotient `Γ \ G` by a discrete subgroup `Γ`, with `μ` a Haar
-measure. For a `Γ`-invariant `F`, `(Γ.quotMeasure μ)[F]` is the integral of `F` over `Γ \ G`. Such
-integrals are compared with integrals over a quotient `Λ \ H` of a second group mapping to `G`, and
-are written as iterated integrals with inner integral over `Λ \ H`. From this follow two criteria
-for the integral of a continuous left `Γ`-invariant function to vanish.
+measure. For a `Γ`-invariant `F`, `(Γ.quotMeasure μ)[F]` is the integral of `F` over `Γ \ G`. Tau
+Ceti (`TauCeti.MeasureTheory.Group.OrbitCutoff.Stages`) writes such integrals as iterated integrals
+with inner integral over `Λ \ H` for a second group `H` mapping to `G`, the outer integral being
+over `i(H) \ G` (`MeasureTheory.Measure.cosetMeasure`) for a closed embedding `i`. From this follow
+a criterion for the integral of a continuous left `Γ`-invariant function to vanish, and the
+following results.
 
 ## Main definitions and results
 
-* `New.exists_integral_comp_quotMeasure_eq_smul`: for a continuous surjection `H → G` of unimodular
-  groups taking `Λ` into `Γ`, the integral over `Λ \ H` of a pulled-back invariant function is a
-  fixed multiple of its integral over `Γ \ G`. Unimodular means the Haar measures are also right
-  invariant.
-* `New.integral_quotMeasure_stages`: the integral over `Γ \ G` is an iterated integral whose inner
-  integral is over `Λ \ H`.
-* `New.integral_quotMeasure_eq_integral_cosetMeasure`: the case of a closed subgroup, with the outer
-  integral over `i(H) \ G` (`New.cosetMeasure`).
+* `New.integral_quotMeasure_eq_integral_cosetMeasure_prod`: unfolding in stages along a closed
+  subgroup `L × H`, with inner integrals over `Λ \ H` and then over `L`.
 * `New.Exchange.exists_integral_stages_eq_mul`: for a subgroup `L × H`, if the inner integrals
   through every `g` are `ρ g * c`, with `re ρ` nonnegative and nonzero near some point, then the
   integral over `Γ \ G` is `R * c` for a fixed `R ≠ 0`, with `Γ` the image of `Λ ≤ H`.
 * `New.integral_quotMeasure_eq_zero_of_mean`: the integral vanishes if an average of translates of
   `F` by elements of a closed subgroup `H ≥ Γ` is `a • F` and these elements scale the Haar measure
   of `H` by `d ≠ a`.
-* `New.integral_quotMeasure_eq_zero_of_twist`: the integral vanishes if `F (u * y) = c • F y` with
-  `‖c‖ = 1` and `c ≠ 1`.
 
 ## Relation to the literature
 
@@ -38,7 +32,7 @@ Known; see `Lib.Adelic.QuotientMeasure.Basic` for sources.
 
 @[expose] public section
 
-/-! ## Pushing forward quotient measures and unfolding in stages -/
+/-! ## Unfolding in stages -/
 
 section UnfoldingInStages
 
@@ -205,8 +199,8 @@ lemma New.integral_integral_quotMeasure_translate [MeasurableMul L] {i : L × H 
     have h_left (γ : Λ) (a : H) : F (i (l, γ • a) * g) = F (i (l, a) * g) := by
       simpa [Subgroup.smul_def, ← mul_assoc, ← map_mul] using
         hF_inv (i (1, γ)) ⟨γ, γ.property, rfl⟩ (i (l, a) * g)
-    exact (identDistrib_orbitMeasure_mul_right (F := fun a ↦ F (i (l, a) * g)) k.2 h_left
-      (Continuous.measurable (by fun_prop))).integral_eq
+    exact (identDistrib_cutoffMeasure_mul_right (F := fun a ↦ F (i (l, a) * g)) k.2
+      (Continuous.measurable (by fun_prop)) h_left).integral_eq
   calc
     _ = ∫ l, ∫ a, F (i (l * k.1, a * k.2) * g) ∂Λ.quotMeasure ν ∂κ := by
       simp [Prod.mul_def, ← mul_assoc, ← map_mul]
@@ -226,20 +220,20 @@ lemma New.integral_quotMeasure_eq_integral_cosetMeasure_prod {i : L × H →* G}
     (hF_inv : (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F)
     (hF_int : Integrable F ((Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ)) :
     Integrable (fun g : G ↦ ∫ l : L, ∫ a : H, F (i (l, a) * g) ∂Λ.quotMeasure ν ∂κ)
-      (cosetMeasure μ (κ.prod ν) i) ∧
+      (μ.cosetMeasure (κ.prod ν) i) ∧
     ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ =
       ∫ g : G, ∫ l : L, ∫ a : H, F (i (l, a) * g) ∂Λ.quotMeasure ν ∂κ
-        ∂cosetMeasure μ (κ.prod ν) i := by
+        ∂μ.cosetMeasure (κ.prod ν) i := by
   -- Unfold `Γ \ G` over `((L × H) \ G) × L` with fibre `Λ \ H`, then integrate over `L` first.
   have hi_inr : IsEmbedding (i ∘ Prod.mk 1) := hi.isEmbedding.comp (isEmbedding_prodMkRight 1)
   have : DiscreteTopology (Λ.map (i.comp (.inr L H))) := (hi_inr.homeomorphImage Λ).discreteTopology
-  let m : Measure G := cosetMeasure μ (κ.prod ν) i -- the measure on the quotient by `L × H`
-  obtain ⟨h_sfinite, h_orbit⟩ := cosetMeasure_unfold μ (κ.prod ν) hi
+  let m : Measure G := μ.cosetMeasure (κ.prod ν) i -- the measure on the quotient by `L × H`
+  have h_orbit := measurePreserving_cosetMeasure μ (κ.prod ν) hi
   have h_unfold : MeasurePreserving
       (fun p : (G × L) × H ↦ i (1, p.2) * (i (p.1.2, 1) * p.1.1)) ((m.prod κ).prod ν) μ := by
     simpa [Function.comp_def, MeasurableEquiv.prodAssoc, ← mul_assoc, ← map_mul] using
       h_orbit.comp (measurePreserving_prodAssoc m κ ν)
-  obtain ⟨h_int, h_eq⟩ := integral_quotMeasure_stages Λ ν
+  obtain ⟨h_int, h_eq⟩ := Subgroup.integral_cutoffMeasure_stages Λ μ ν
     (T := fun p : G × L ↦ i (p.2, 1) * p.1) (i := i.comp (.inr L H)) hi_inr.injective h_unfold
     (hΓ := rfl) hF.measurable hF_inv hF_int
   rw [h_eq, integral_prod _ h_int]
@@ -266,7 +260,7 @@ lemma New.Exchange.exists_integral_stages_eq_mul (i : L × H →* G) (hi : IsClo
         ∫ g : G, F g ∂(Λ.map (i.comp (MonoidHom.inr L H))).quotMeasure μ = R * c := by
   -- By unfolding in stages the integral of `F` is `ρ_integral * c`. If `c ≠ 0`, then `ρ_integral`
   -- is nonzero, as `ρ` is then invariant and integrable on the quotient.
-  let ρ_integral : ℂ := ∫ g : G, ρ g ∂cosetMeasure μ (κ.prod ν) i
+  let ρ_integral : ℂ := ∫ g : G, ρ g ∂μ.cosetMeasure (κ.prod ν) i
   obtain ⟨R, hR_ne, hR_eq⟩ : ∃ R : ℂ, R ≠ 0 ∧ (ρ_integral ≠ 0 → R = ρ_integral) :=
     ⟨if ρ_integral = 0 then 1 else ρ_integral, by grind⟩
   refine ⟨R, hR_ne, fun F hF hF_inv hF_int c h_inner ↦ ?_⟩
@@ -276,15 +270,15 @@ lemma New.Exchange.exists_integral_stages_eq_mul (i : L × H →* G) (hi : IsClo
     integral_integral_quotMeasure_translate Λ ν κ hi.continuous hF hF_inv k g
   have h_inner_eq : innerIntegral = fun g : G ↦ ρ g * c :=
     funext fun g ↦ (h_inner g).elim fun k hk ↦ (h_translate k g).symm.trans hk
-  obtain ⟨h_int, h_stages⟩ : Integrable innerIntegral (cosetMeasure μ (κ.prod ν) i) ∧
-      _ = ∫ g : G, innerIntegral g ∂cosetMeasure μ (κ.prod ν) i :=
+  obtain ⟨h_int, h_stages⟩ : Integrable innerIntegral (μ.cosetMeasure (κ.prod ν) i) ∧
+      _ = ∫ g : G, innerIntegral g ∂μ.cosetMeasure (κ.prod ν) i :=
     integral_quotMeasure_eq_integral_cosetMeasure_prod Λ μ ν κ hi hF hF_inv hF_int
   rw [h_inner_eq, integral_mul_const] at h_stages
   obtain rfl | hc := eq_or_ne c 0
   · grind
   suffices h_ne : ρ_integral ≠ 0 by grind
   intro h_zero
-  have hρ_int : Integrable ρ (cosetMeasure μ (κ.prod ν) i) := by
+  have hρ_int : Integrable ρ (μ.cosetMeasure (κ.prod ν) i) := by
     simpa [h_inner_eq, hc] using h_int.div_const c
   have hρ_inv (k : L × H) (g : G) : ρ (i k * g) = ρ g :=
     mul_right_cancel₀ hc (by simp_all)
@@ -294,11 +288,11 @@ lemma New.Exchange.exists_integral_stages_eq_mul (i : L × H →* G) (hi : IsClo
 end UnfoldingInStages
 
 /-!
-## Vanishing of quotient integrals by averaging or by a twist
+## Vanishing of quotient integrals by averaging
 
-The first criterion is proved by unfolding the integral along `H`
-(`New.integral_quotMeasure_stages`). The second follows from the first, applied to a closed
-subgroup built from the twist.
+The criterion is Tau Ceti's `Subgroup.integral_cutoffMeasure_eq_zero_of_mean`, for the Haar measure
+of the closed subgroup `H`; vanishing by a twist is
+`Subgroup.integral_cutoffMeasure_eq_zero_of_twist`.
 -/
 
 section QuotientVanishing
@@ -323,20 +317,8 @@ lemma New.integral_quotMeasure_eq_zero_of_mean (hF_inv : Γ.FixesLeft F) (hF : C
     (h_scale : ∀ (x : G) (b : C), (haar : Measure H).map (· * translator x b) = d • haar)
     {a : ℂ} (ha : a ≠ (d : ℂ))
     (h_mean : ∀ (s : H) (x : G), ∫ b : C, F (↑(s * translator x b) * x) ∂κ = a • F (s * x)) :
-    (Γ.quotMeasure μ)[F] = 0 := by
-  borelize V
-  rw [← (identDistrib_cutoffMeasure_quotMeasure hF.measurable hF_inv).integral_eq]
-  exact Subgroup.integral_cutoffMeasure_eq_zero_of_mean μ hF hF_inv inferInstance hΓH haar κ
-    translator h_meas d h_scale ha h_mean
-
-/-- Let `F` be continuous and left invariant under the discrete subgroup `Γ`. If left translation
-by some `u` multiplies `F` by a constant `c ≠ 1` of modulus one, the integral of `F` over
-`Γ \ G` vanishes. -/
-lemma New.integral_quotMeasure_eq_zero_of_twist (hF_inv : Γ.FixesLeft F) (hF : Continuous F)
-    {u : G} {c : ℂ} (hc : ‖c‖ = 1) (hc_ne : c ≠ 1) (hu : ∀ y : G, F (u * y) = c • F y) :
-    (Γ.quotMeasure μ)[F] = 0 := by
-  borelize V
-  rw [← (identDistrib_cutoffMeasure_quotMeasure hF.measurable hF_inv).integral_eq]
-  exact Subgroup.integral_cutoffMeasure_eq_zero_of_twist μ hF hF_inv hc hc_ne hu
+    (Γ.quotMeasure μ)[F] = 0 :=
+  Subgroup.integral_cutoffMeasure_eq_zero_of_mean μ hF hF_inv inferInstance hΓH haar κ translator
+    h_meas d h_scale ha h_mean
 
 end QuotientVanishing

@@ -301,15 +301,15 @@ written with `β`. -/
 theorem orbitalIntegral_eq_prod_mul (φ : TestFunction (Gf E n)) {l : InfinitePlace E → n → ℤ}
     (hl : Measurable (typeKernel l s)) {γ : U V.J} {g : G E s} {t : GInf E s} {y : Gf E n}
     (hγ : V.ratEmbed γ = g * (t, y) * g⁻¹) {β : Gf E n → ℝ≥0∞}
-    (hβ : IsCutoff (Measure.count : Measure ((centralizer {γ}).map V.ratEmbed))
+    (hβ : IsOrbitCutoff (Measure.count : Measure ((centralizer {γ}).map V.ratEmbed))
       fun x : G E s ↦ β (g⁻¹ * x).2) :
     V.orbitalIntegral (typeKernel l s) φ γ =
       (∏ w : InfinitePlace E, ∫ h : USign s, (toHCParam s (l w)).dsKernel (h⁻¹ * t w * h)) *
         ∫ v : Gf E n, (β v).toReal • (φ : Gf E n → ℂ) (v⁻¹ * y * v) := by
   -- Insert the cutoff, translate by `g`, and split `G` into its real and finite parts.
   rw [orbitalIntegral,
-    hβ.integral_orbitMeasure (fun u ↦ V.fixesLeft_orbitalIntegrand (typeKernel l s) φ γ _ u.2)
-      (V.measurable_orbitalIntegrand hl φ γ),
+    hβ.integral_cutoffMeasure (V.measurable_orbitalIntegrand hl φ γ)
+      (fun u ↦ V.fixesLeft_orbitalIntegrand (typeKernel l s) φ γ _ u.2),
     ← integral_fintype_prod_eq_prod, ← integral_prod_mul, ← integral_mul_left_eq_self _ g]
   refine integral_congr_ae (.of_forall fun x ↦ ?_)
   simp only [typeKernel, orbitalIntegrand, hγ, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel_left,
@@ -443,7 +443,7 @@ theorem exists_classIntegral_eq (hB : 13 * card n ^ 3 ≤ B)
   -- The centraliser is cut with `W₀.Γf`, which contains it, so that it is seen to be discrete.
   obtain ⟨β, hβ⟩ : ∃ β : Gf E n → ℝ≥0∞, IsCutoff
       (Measure.count : Measure ↥(W₀.Γf ⊓ (centralizer {⟨y, hy₀⟩}).map W₀.embFin)) β :=
-    (hasCutoff_count _).out
+    HasOrbitCutoff.exists_isOrbitCutoff
   refine ⟨∫ v, (β v).toReal • φ.val (v⁻¹ * W₀.embFin ⟨y, hy₀⟩ * v),
     fun {s} V l σ x he hx same_conj ↦ ?_⟩
   -- `W` is a space of signs `s` with frame `x` in which `y` is diagonal at infinity.

@@ -209,7 +209,7 @@ lemma lintegral_classCutoff_mul_sq_le [HasEnoughRootsOfUnity E 5040] [S.IsAdmiss
 of its copies at the infinite places of the CM field `E`. The integral of `f` is an iterated
 integral. The inner one runs over the orbit of `a` under `besselU0`, the unipotent elements that fix
 the frame vectors e₁, …, e_ϱ, z, with the measure `𝔰.besselHaar₀` at each place. The outer one runs
-over `a`, with `orbitMeasure 𝔰.besselHaar₀ volume` at each place: `volume` weighted by a cutoff, a
+over `a`, with `𝔰.besselHaar₀.cutoffMeasure volume` at each place: `volume` weighted by a cutoff, a
 function with integral one over each orbit. -/
 lemma lintegral_eq_lintegral_orbit
     {f : (NumberField.InfinitePlace E → 𝔰.G₁) → ENNReal} (hf : Measurable f) :
@@ -218,8 +218,8 @@ lemma lintegral_eq_lintegral_orbit
           ∫⁻ u : NumberField.InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU0,
             f ((fun v : NumberField.InfinitePlace E ↦ (u v : 𝔰.G₁)) * a) ∂Measure.pi
               fun _ ↦ 𝔰.besselHaar₀
-        ∂Measure.pi fun _ ↦ orbitMeasure 𝔰.besselHaar₀ volume := by
-  rw [← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar₀).lintegral_comp hf,
+        ∂Measure.pi fun _ ↦ 𝔰.besselHaar₀.cutoffMeasure volume := by
+  rw [← (measurePreserving_pi_cutoffMeasure 𝔰.besselHaar₀).lintegral_comp hf,
     lintegral_prod _ (by fun_prop)]
 
 /-- Inclusion of a tuple of elements of `besselU0` at the infinite places into

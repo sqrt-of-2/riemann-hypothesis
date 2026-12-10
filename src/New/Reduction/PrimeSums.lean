@@ -51,15 +51,6 @@ lemma lambdaKResidueClass_eq_ite (n : ℕ) :
   simp [lambdaKResidueClass, ArithmeticFunction.vonMangoldt.residueClass, Set.indicator,
     Subsingleton.elim (n : ZMod 1) 1]
 
-/-- For `0 < z ≤ A` with `A` an integer, the sum of `Λ_K(n) (A / n - A / z)₊` over the `n ≤ A` with
-`n ≡ 1` modulo `q` equals `A (R_q(z) + log z / φ(q) + c_q)`. -/
-lemma sum_lambdaKResidueClass_mul_posPart [NeZero q] (A : ℕ) {z : ℝ} (hz : 0 < z) (hzA : z ≤ A) :
-    ∑ n ∈ Icc 1 A, lambdaKResidueClass d q n * (A / n - A / z : ℝ)⁺ =
-      A * (primeRemainder d q z + log z / q.totient + (logDerivMean d q 1).re) := by
-  have hA : (A : ℝ) ≠ 0 := (hz.trans_le hzA).ne'
-  rw [primeRemainder_eq_sum A hz hzA, ← sum_div]
-  grind
-
 namespace Data
 
 open Parameters
