@@ -770,6 +770,7 @@ lemma IsAppellHumbert.normalizedShift_normalizedShift {χ : V → ℂ} (h : IsAp
         B.riemannPhase (b x) y * (canonicalMultiplier B b (x + y))⁻¹ := by
     simp only [canonicalMultiplier, RealComplexForm.riemannPhase, coe_fourierChar_eq_exp,
       ← exp_neg, ← exp_add, map_add, LinearMap.add_apply]
+    congr 1
     simp only [h_exponent]
     push_cast
     ring

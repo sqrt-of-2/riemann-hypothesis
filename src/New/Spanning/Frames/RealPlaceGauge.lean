@@ -206,6 +206,7 @@ lemma dualColumnGaussian_inv (y : 𝔰.G₁) :
   -- Since `y⁻¹ = J y* J`, column `e*_a` of `y⁻¹` is row `e_a` of `y` up to conjugation, signs and
   -- the exchange of `e_b` with `e*_b`.
   rw [dualColumnGaussian, U.coe_inv IsHermitianInvolution.mul_self]
+  congr 3
   simp [sum_filter, sum_prod_type, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply,
     sum_add_distrib]
   ring

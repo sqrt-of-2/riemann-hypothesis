@@ -499,6 +499,7 @@ private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpa
       have hq : exp (q x x) ^ 2 * exp (q z z) ^ 2 =
           exp (q (x - z) (x - z)) * exp (q (x + z) (x + z)) := by
         rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, ← exp_add]
+        congr 1
         simp only [map_sub, map_add, sub_apply, add_apply, Nat.cast_ofNat]
         ring
       rw [show (σ x ^ 4 * (exp (q x x) * C (e x) (e x)) *
