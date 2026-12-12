@@ -474,18 +474,21 @@ lemma New.le_pow_div_gramDiscReal {ρ : ℝ} (hZ : 0 < gramDiscReal Z)
 
 /-- Let `W = X.besselFn .full` be the Bessel function of a Bessel system `X` before its cut, with
 values in `ℂ^I`, `I = X.Index`; the scale `B` and the rate of decay `f` of `X` do not enter the
-bound. Let `A` be a measurable set of elements of operator norm at most `R`, `1 ≤ R`, in `G₁`, the
+bound. Let `A` be a measurable set of elements of operator norm at most `R` in `G₁`, the
 unitary group of the form with middle block `middleGram 1 = diag(1, …, 1, -1)`. Suppose that for
 every `y` the set of `u` in the frame-fixing unipotent subgroup `besselU0` with `u y ∈ A` has Haar
 measure (`besselHaar₀`) at most `K`. Then `∫_A ‖W‖ ^ 2 ≤ K (2 R²) ^ (2 n²) |I|`, where
 `n = 𝔰.n = ϱ + 1`. -/
 lemma New.BesselSystem.lintegral_indicator_mul_enorm_sq_le
-    {A : Set 𝔰.G₁} {R : ℝ} {K : ℝ≥0∞} (hA : MeasurableSet A) (hR : 1 ≤ R)
+    {A : Set 𝔰.G₁} {R : ℝ} {K : ℝ≥0∞} (hA : MeasurableSet A)
     (hA_norm : ∀ y ∈ A, ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R)
     (h_fibre : ∀ y : 𝔰.G₁, ∫⁻ u : besselU0 (T := 𝔰.middleGram (1 : ℂ)),
       A.indicator 1 (u * y) ∂𝔰.besselHaar₀ ≤ K) :
     ∫⁻ y : 𝔰.G₁, A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2 ≤
       K * .ofReal ((2 * (R * R)) ^ (2 * 𝔰.n ^ 2)) * card X.Index := by
+  rcases A.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
+  · simp
+  have hR : 1 ≤ R := (U.one_le_norm y).trans (hA_norm y hy)
   have hW : IsBesselFunction X.rep (X.besselFn .full) := X.isCutPair.isBesselFunction .full
   -- an `s` with `y` and `s * y` in `A` has norm at most `R * R`, so its entries lie in a disc
   have h_frame (y : 𝔰.G₁) (hy : A.indicator (1 : 𝔰.G₁ → ℝ≥0∞) y ≠ 0) (s : 𝔰.G₁) (_ : s ∈ besselU)
@@ -773,17 +776,17 @@ private lemma cast_frameRank_le_rank : (𝔰.n : ℝ) ≤ 𝔰.r :=
 
 /-- The mass of `‖W‖²` on a tube, for the uncut function `W = X.besselFn .full` of a Bessel system
 `X`. Let `A` be a tube of size `T ≥ 3` over a set `Ω` of the frame-fixing unipotent subgroup
-`besselU0` (`IsTube`), and let all `y ∈ A` have operator norm at most `R`, where `1 ≤ R`. Then for
+`besselU0` (`IsTube`), and let all `y ∈ A` have operator norm at most `R`. Then for
 `M ≥ 2` the integral of `‖W‖²` over `A` is at most `T · besselHaar₀ Ω · (M R²) ^ (2 n²) · |I|`,
 where `n = ϱ + 1` and `I = X.Index`. -/
 private lemma New.BesselSystem.lintegral_indicator_mul_enorm_sq_le_of_isTube {T M R : ℝ}
     {A : Set 𝔰.G₁} {Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0} (h_tube : IsTube T A Ω) (hT : 3 ≤ T)
-    (hM : 2 ≤ M) (hR : 1 ≤ R)
+    (hM : 2 ≤ M)
     (hA_norm : ∀ y ∈ A, ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R) :
     ∫⁻ y, A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2 ≤
       .ofReal T * 𝔰.besselHaar₀ Ω * .ofReal ((M * (R * R)) ^ (2 * 𝔰.n ^ 2)) * card X.Index := by
-  have hR_sq : 0 ≤ R * R := mul_nonneg (zero_le_one.trans hR) (zero_le_one.trans hR)
-  refine (X.lintegral_indicator_mul_enorm_sq_le h_tube.isCompact.measurableSet hR hA_norm
+  have hR_sq : 0 ≤ R * R := mul_self_nonneg R
+  refine (X.lintegral_indicator_mul_enorm_sq_le h_tube.isCompact.measurableSet hA_norm
     h_tube.lintegral_indicator_le).trans (mul_le_mul' (mul_le_mul' ?_ ?_) le_rfl)
   · exact mul_le_mul' (ofNat_le_ofReal.2 hT) le_rfl
   · exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (mul_nonneg (by norm_num) hR_sq)
@@ -877,8 +880,7 @@ lemma New.BesselSystem.exists_isKernelBound_gramSection {M : ℝ}
   have h_mass : ∫⁻ y, A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2 ≤
       .ofReal (M₀ ^ 5) * 𝔰.besselHaar₀ Ω * .ofReal ((M * (P ^ 20 * P ^ 20)) ^ (2 * 𝔰.n ^ 2)) *
         card X.Index :=
-    X.lintegral_indicator_mul_enorm_sq_le_of_isTube h_tube (by linarith) hM_two
-      (one_le_pow₀ hP_one) hA_norm
+    X.lintegral_indicator_mul_enorm_sq_le_of_isTube h_tube (by linarith) hM_two hA_norm
   -- `μ` is the measure and `K` the constant of Schur's bound
   set c : ℝ := 𝔰.openCellConst * (gramDiscReal Z / 2) ^ (𝔰.k - 1) with hc_def
   have hc : 0 < c := mul_pos 𝔰.openCellConst_pos (pow_pos h_disc_half _)
