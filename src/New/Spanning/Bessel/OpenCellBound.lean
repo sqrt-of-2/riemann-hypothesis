@@ -287,17 +287,23 @@ lemma New.inv_apply_eStar_eq_sum_frameVector
     rw [submatrix_apply, id_eq, sectionCoeff_apply_castSucc, snoc_castSucc, Pi.one_apply, one_mul,
       mul_neg, neg_neg, mul_comm]
 
-/-- Let `w ∈ besselU`, let `Z` lie in the open cell with `M⁻¹ ≤ gramDiscReal Z`, and let
+/-- A positive reciprocal lower bound on the discriminant puts the matrix in the open cell. -/
+private lemma mem_openCell_of_inv_le_gramDiscReal {M : ℝ} (hM : 0 < M)
+    (h_disc : M⁻¹ ≤ gramDiscReal Z) : Z ∈ 𝔰.openCell :=
+  mem_openCell_iff.2 ((inv_pos.2 hM).trans_le h_disc)
+
+/-- Let `w ∈ besselU` and `M⁻¹ ≤ gramDiscReal Z`, and let
 `𝔰.n ≤ M` and `M ^ (9 * 𝔰.n) ≤ R`. If the frame vectors at `z` and at `w * (gramSection Z * z)`
 have norm at most `M`, then `Z' = realFrameGram (w * gramSection Z)` satisfies `‖Z'⁻¹‖ ≤ R`. -/
 private lemma New.norm_inv_realFrameGram_mul_gramSection_le {M R : ℝ}
-    {w z : 𝔰.G₁} (hZ_mem : Z ∈ 𝔰.openCell) (hw : w ∈ besselU)
+    {w z : 𝔰.G₁} (hw : w ∈ besselU)
     (h_disc : M⁻¹ ≤ gramDiscReal Z) (hnM : 𝔰.n ≤ M) (h_pow_le : M ^ (9 * 𝔰.n) ≤ R)
     (hz : z ∈ frameBox M)
     (hy : ∀ a : Fin (𝔰.ϱ + 1), ‖frameVector (w * (gramSection Z * z)) a‖ ≤ M) :
     ‖(realFrameGram (w * gramSection Z))⁻¹‖ ≤ R := by
   -- `Z'` has entries at most `M ^ 2` and the same `gramDiscReal` as `Z`; this bounds its inverse.
   have hM : 1 ≤ M := (Nat.one_le_cast.2 𝔰.ϱ.succ_pos).trans hnM
+  have hZ_mem := mem_openCell_of_inv_le_gramDiscReal (one_pos.trans_le hM) h_disc
   set y : 𝔰.G₁ := w * (gramSection Z * z) with hy_def
   set Z' : 𝔰.FrameMatrix := realFrameGram (w * gramSection Z)
   have h_disc_eq : gramDiscReal Z' = gramDiscReal Z := by
@@ -372,8 +378,7 @@ lemma New.norm_le_of_besselLength_gramSection_mul_le {M R : ℝ}
   have hM : 1 ≤ M := by linarith
   have hnM : 𝔰.n ≤ M := (Nat.cast_succ 𝔰.ϱ).trans_le (by linarith)
   have hMR : M ≤ R := (le_self_pow₀ hM (by dsimp only [Shape.n]; omega)).trans h_pow_le
-  have hZ_mem : Z ∈ 𝔰.openCell :=
-    mem_openCell_iff.2 (h_disc.trans_lt' (inv_pos.2 (one_pos.trans_le hM)))
+  have hZ_mem := mem_openCell_of_inv_le_gramDiscReal (one_pos.trans_le hM) h_disc
   have hR : 1 ≤ R := hM.trans hMR
   have hR0 : 0 ≤ R := zero_le_one.trans hR
   have hϱR : 8 * (𝔰.ϱ + 1) ≤ R := h_size_le.trans hMR
@@ -383,7 +388,7 @@ lemma New.norm_le_of_besselLength_gramSection_mul_le {M R : ℝ}
     (norm_frameVector_le a).trans hw_le
   -- `Z'` has entries at most `M ^ 2` and the same `gramDiscReal` as `Z`; this bounds its inverse.
   have hZ'_norm : ‖Z'⁻¹‖ ≤ R :=
-    norm_inv_realFrameGram_mul_gramSection_le hZ_mem hw h_disc hnM h_pow_le hz hy_frame
+    norm_inv_realFrameGram_mul_gramSection_le hw h_disc hnM h_pow_le hz hy_frame
   -- hence each column of `z⁻¹` at a dual vector has norm at most `R ^ 4`
   have h_col (a : Fin 𝔰.ϱ) :
       ‖WithLp.toLp 2 fun x : 𝔰.BesselIndex ↦ z⁻¹.val x (eStar a)‖ ≤ R ^ 4 :=
